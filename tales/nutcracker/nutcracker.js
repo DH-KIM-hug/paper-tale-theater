@@ -65,6 +65,8 @@
     nc_prince_bow: [.46, .365], nc_prince_knot: [.5, .365], nc_prince_invite: [.53, .365], nc_prince_guide: [.51, .365], nc_prince_follow_flake: [.47, .365], nc_prince_cross: [.55, .365],
     nc_prince_gate: [.37, .365], nc_prince_guest: [.46, .375], nc_prince_listen: [.46, .365], nc_prince_petal: [.42, .385],
   };
+  const SCARF_CUT = .3, SCARF_DY = -.12;   // 스카프 그림에서 뒤쪽 호를 자르는 높이 비율, 위로 올리는 비율
+  const PRINCE_SCARF = 54;   // 왕자 스카프 폭(머리 폭의 약 0.9, 사진으로 맞춤) — 컷 그림 nc_cut_prince 처럼 목에 크게 감긴 파란 스카프
   const JAW = { nc_doll_rest: [.5, .38], nc_doll_open: [.62, .37], nc_doll_loose: [.52, .38] };
   const HAND = {   // 손에 든 소품(가운데)
     nc_godfather_arrive: [.16, .5], nc_godfather_nod: [.18, .5], nc_godfather_offer: [.06, .49],
@@ -105,7 +107,17 @@
     a.jaw = () => a.world(JAW[looks[a.cur].f] || KNOT[looks[a.cur].f] || [.5, .4]);
     const draw = () => {
       decoG.innerHTML = '';
-      if (a.knot) { const p = KNOT[looks[a.cur].f]; if (p) { const [x, y] = a.at(p); picW(T, decoG, 'nc_prop_cloth_knot', x, y, who === 'prince' ? 26 : 18); } }
+      if (a.knot) {
+        const p = KNOT[looks[a.cur].f];
+        if (p) {
+          const [x, y] = a.at(p);
+          if (who === 'prince') {   // 왕자: 고리 뒤쪽 호(위쪽)는 잘라 내고 앞으로 감긴 띠와 매듭만 — 목에 두른 스카프로 보이게
+            const w = PRINCE_SCARF, h = w / asp('nc_prop_cloth_knot'), id = 'ncSc' + Math.random().toString(36).slice(2, 8), cp = T.el('clipPath', { id }, decoG);
+            T.el('rect', { x: x - w / 2 - 4, y: y - h / 2 + h * SCARF_CUT, width: w + 8, height: h }, cp);
+            picW(T, T.el('g', { 'clip-path': `url(#${id})` }, decoG), 'nc_prop_cloth_knot', x, y + SCARF_DY * h, w);
+          } else picW(T, decoG, 'nc_prop_cloth_knot', x, y, 18);
+        }
+      }
       holdG.innerHTML = '';
       if (a.item) { const p = HAND[looks[a.cur].f]; if (p) { const [x, y] = a.at(p); if (a.item.draw) a.item.draw(holdG, x, y); else picW(T, holdG, a.item.f, x + (a.item.dx || 0), y + (a.item.dy || 0), a.item.w); } }
     };
@@ -237,10 +249,14 @@
     const cutPic = async (id, hold = 3000) => { if (await T.preload(src(id))) { sfx('slide_up', .4); await T.cutImage([{ src: src(id), hold: +hold }]); } };
 
     /* ---- 누르는 판: 투명 판(짧은 변 88px 이상) ---- */
-    function zone(parent, cx, cy, w, h) {
+    /* art(g): 선택 트레이(세로 폰) 카드에 보일 그림. 엔진은 카드 속 그림을 이 판(o.el)을 복제해 만들므로, 투명 판 안에 실제 그림을 넣어 둔다.
+       무대에서는 안 보이고(.ncv 투명) 트레이 카드 안에서만 보인다(#choiceTray .ncv). 좌표는 판과 같은 세계 좌표다 */
+    if (!document.getElementById('ncTrayStyle')) { const st = document.createElement('style'); st.id = 'ncTrayStyle'; st.textContent = '.ncv{opacity:0}#choiceTray .ncv{opacity:1}'; document.head.appendChild(st); }
+    function zone(parent, cx, cy, w, h, art) {
       const g = T.el('g', { 'pointer-events': 'all' }, parent);
       const W = minZ(w), H = minZ(h);
       T.el('rect', { x: cx - W / 2, y: cy - H / 2, width: W, height: H, rx: 14, fill: '#000', 'fill-opacity': 0 }, g);
+      if (art) art(T.el('g', { 'class': 'ncv', filter: 'url(#pp)' }, g));
       return g;
     }
 
@@ -256,11 +272,19 @@
       T.el('image', { href: src(key), x: BGBOX.x, y: BGBOX.y, width: BGBOX.w, height: BGBOX.h, preserveAspectRatio: 'none' }, g);
       return g;
     };
-    /* 위쪽만 보이는 그룹(바구니 안의 인형): y 아래는 가린다 */
-    const clipAbove = (y, parent) => {
-      const id = 'ncCa' + Math.random().toString(36).slice(2, 8), cp = T.el('clipPath', { id }, T.world);
-      T.el('rect', { x: -200, y: -400, width: 1400, height: y + 400 }, cp);
-      return T.el('g', { 'clip-path': `url(#${id})` }, parent);
+    /* 바구니 (배경 그림 속 바구니, 2026-12-02): 인형이 바구니 속에 들어 있게 — 인형 그룹(basketG) 뒤에 배경의 바구니 앞면(크림 천 + 몸통)을 오려 다시 얹는다.
+       rim = 크림 천 윗선 y, 인형은 이 선 아래가 천에 가려진다. 장면마다 배경 그림이 달라 바구니 자리가 다르다 */
+    const BASKETS = {
+      chair: { key: 'nc_bg_chair_evening', cx: 810, rim: 419, poly: [[726, 417], [895, 417], [895, 447], [888, 453], [889, 482], [872, 507], [842, 514], [776, 514], [746, 507], [730, 482], [731, 453], [726, 447]] },
+      parlor: { key: 'nc_bg_parlor_night', cx: 905, rim: 438, poly: [[837, 436], [974, 436], [974, 462], [968, 468], [968, 492], [946, 514], [930, 519], [880, 519], [858, 514], [844, 492], [843, 468], [837, 462]] },
+      morning: { key: 'nc_bg_morning', cx: 810, rim: 419, poly: [[726, 417], [895, 417], [895, 447], [888, 453], [889, 482], [872, 507], [842, 514], [776, 514], [746, 507], [730, 482], [731, 453], [726, 447]] },
+    };
+    const NEST = 3;                                          // 누운 인형 바닥이 천 윗선보다 아래로 들어간 만큼
+    const basketAt = k => {
+      const b = BASKETS[k];
+      S.basket = [b.cx, b.rim]; S.nestY = b.rim + NEST;
+      S.basketG = T.el('g', {}, S.mid);
+      bgFront(b.key, [b.poly], S.mid);                       // 바구니 앞면(인형 앞)
     };
     const fg = (f, x, by, h, flip) => { const g = stand(T, S.ui, f, x, by, h); if (flip) g.setAttribute('transform', `translate(${2 * x} 0) scale(-1 1)`); return g; };
     const reset = () => { tok++; T.clear(); S = {}; ALL.forEach(a => { a.hold(null); }); layers(); };
@@ -272,11 +296,17 @@
     const doorAt = { x: 932, by: 462, h: 338 };
     /* 상자(뚜껑 포함) 그리기: 바닥 가운데 (0,0) 기준 그룹 */
     const BOXW = 112;
+    /* 상자는 세 겹: 뒤(속·테두리) → 안에 선 인형 → 앞판(앞 그림을 앞판 윗선 아래만 오려 다시 얹음). 인형은 앞판 뒤에 서서 머리·어깨만 테두리 위로 보인다 */
+    const BOX_FRONT = 105 / 600;                             // 상자 그림에서 앞판 윗선의 높이 비율(위에서부터)
     const boxGroup = (parent, withLid = true) => {
       const g = T.el('g', { 'pointer-events': 'none' }, parent);
       const bh = BOXW / asp('nc_prop_box');
-      S.boxInner = T.el('g', {}, g);                         // 상자 속(인형)
       S.boxImg = standW(T, g, 'nc_prop_box', 0, 0, BOXW);
+      S.boxInner = T.el('g', {}, g);                         // 상자 속(인형)
+      const id = 'ncBx' + Math.random().toString(36).slice(2, 8), cp = T.el('clipPath', { id }, g);
+      T.el('rect', { x: -BOXW, y: -bh * (1 - BOX_FRONT), width: BOXW * 2, height: bh }, cp);
+      S.boxFront = T.el('g', { 'clip-path': `url(#${id})` }, g);
+      sprite(T, S.boxFront, 'nc_prop_box', -BOXW / 2, -bh, BOXW, bh);
       if (withLid) { S.lid = T.el('g', {}, g); standW(T, S.lid, 'nc_prop_lid', 0, -bh + 50, BOXW + 8); }
       S.boxH = bh;
       return g;
@@ -305,8 +335,8 @@
         S.boxAt = [X(480, 470), TABLE_Y];
         C.godfather.hold({ draw: (g, x, y) => { g.appendChild(box); box.setAttribute('transform', `translate(${x + 34} ${y + 8})`); } });
         S.boxG = box;
-        /* 상자 속 인형: 바닥에서 살짝 들린 받침에 서서 모자와 턱만 테두리 위로 */
-        put(T, C.doll, 0, -26, { look: 'rest', to: 'left', parent: S.boxInner });
+        /* 상자 속 인형: 뚜껑이 덮인 동안은 뚜껑 밑에 숨고(발 -20), 열리면 위로 올라와 머리·어깨가 앞판 위로 보인다 */
+        put(T, C.doll, 0, -20, { look: 'rest', to: 'left', parent: S.boxInner });
         fg('nc_fg_table', X(900, 700), 590, 60);
       },
       3() {
@@ -333,21 +363,19 @@
       /* 4장 뒤(의자): 손수건을 맨 뒤 */
       chair() {
         reset(); bgImage('nc_bg_chair_evening'); setView(X(500, 680));
-        S.basket = [808, 462];
-        S.basketG = clipAbove(S.basket[1], S.mid);
+        basketAt('chair');
         put(T, C.clara, X(650, 650), 530, { look: 'kneel_hug', to: 'right', parent: S.act });
         put(T, C.doll, 0, 0, { look: 'tucked', to: 'left', parent: S.top }); C.doll.setKnot(true);
         const [hx, hy] = C.clara.hand(); C.doll.place(hx + 6, hy + 34);
       },
       5() {
         reset(); bgImage('nc_bg_parlor_night'); setView(X(500, 300));
-        S.home = X(500, 300); S.basketLx = 700;
+        S.home = X(500, 300); S.basketLx = 770;
         S.tree = T.el('g', { 'pointer-events': 'none' }, S.back); stand(T, S.tree, 'nc_prop_tree', 742, 474, 440);
         S.tree.style.transformBox = 'view-box'; S.tree.style.transformOrigin = '742px 474px';
-        S.basket = [945, 470];
-        S.basketG = clipAbove(S.basket[1], S.mid);
+        basketAt('parlor');
         put(T, C.clara, 222, 508, { look: 'doze', to: 'right', parent: S.act });
-        put(T, C.doll, S.basket[0], S.basket[1] + 22, { look: 'tucked', to: 'left', parent: S.basketG }); C.doll.setKnot(true);
+        put(T, C.doll, S.basket[0], S.nestY, { look: 'tucked', to: 'left', parent: S.basketG }); C.doll.setKnot(true);
         fg('nc_fg_pine', X(60, 120), 120, 110, false);
       },
       6() { floorSet(); },
@@ -391,10 +419,9 @@
       },
       11() {
         reset(); bgImage('nc_bg_morning'); setView(X(500, 330), 1.05, 420, 300);
-        S.basket = [808, 462];
-        S.basketG = clipAbove(S.basket[1], S.mid);
+        basketAt('morning');
         put(T, C.clara, 185, 528, { look: 'stretch', parent: S.act });
-        put(T, C.doll, S.basket[0], S.basket[1] + 22, { look: 'tucked', to: 'left', parent: S.basketG }); C.doll.setKnot(true);
+        put(T, C.doll, S.basket[0], S.nestY, { look: 'tucked', to: 'left', parent: S.basketG }); C.doll.setKnot(true);
       },
     };
     /* 6·7장 마루(의자 왼쪽, 오른쪽 벽구멍, 가운데 깔개) */
@@ -468,7 +495,7 @@
         if (!live(t)) return;
         musOff(1.6);   // 행진곡 응답구가 뚜껑과 함께 끝난다
         const d = C.doll;
-        await glide(d, d.x, d.y - 18, 500, { n: 1, hopH: .1 });
+        await glide(d, d.x, d.y - 30, 500, { n: 1, hopH: .1 });
         if (live(t)) d.hop(6, 300);
       },
       /* 3장 */
@@ -537,10 +564,10 @@
       },
       async basket_tuck() {
         const t = tok, d = C.doll;
-        await glide(d, S.basket[0], S.basket[1] - 34, 900, { hopH: .2, n: 1 });
+        await glide(d, S.basket[0], S.nestY - 56, 900, { hopH: .2, n: 1 });
         if (!live(t)) return;
-        S.basketG.appendChild(d.pos);
-        await glide(d, S.basket[0], S.basket[1] + 22, 400, { hopH: 0, n: 1 });
+        S.basketG.appendChild(d.pos);                        // 바구니 앞면 뒤로 들어가 눕는다
+        await glide(d, S.basket[0], S.nestY, 400, { hopH: 0, n: 1 });
         if (!live(t)) return;
         sfx('basket_set', .55);
         await sleep(300);
@@ -562,8 +589,8 @@
       },
       async doll_rise() {
         const t = tok, d = C.doll;
-        d.look('rise', 'left'); d.place(S.basket[0], S.basket[1] + 30);
-        await glide(d, S.basket[0] - 6, S.basket[1] + 12, 700, { n: 1, hopH: .08 });
+        d.look('rise', 'left'); d.place(S.basket[0], S.basket[1] + d.h + 2);        // 바구니 속에 숨은 채로 시작(천 뒤)
+        await glide(d, S.basket[0], S.basket[1] + 28, 800, { n: 1, hopH: .06 });   // 머리·어깨가 천 위로 올라온다
         if (!live(t)) return;
         sfx('wink_ting', .6);
       },
@@ -706,8 +733,13 @@
         const t = tok, c = C.clara, d = C.doll;
         c.look('cradle', 'right');
         const [hx, hy] = c.hand();
-        S.top.appendChild(d.pos); d.look('nestle', 'left');
         sfx('chime_up', .35);
+        if (S.basketG && d.pos.parentNode === S.basketG) {   // 바구니 안에서 먼저 일어나 천 위로 나온 뒤 앞으로 옮겨 간다(갑자기 앞에 튀어나오지 않게)
+          d.look('nestle', 'left'); d.place(S.basket[0], S.basket[1] + d.h * .55);
+          await glide(d, S.basket[0], S.basket[1] - 2, 450, { n: 1, hopH: 0 });
+          if (!live(t)) return;
+        }
+        S.top.appendChild(d.pos); d.look('nestle', 'left');
         await glide(d, hx + 4, hy + 46, 1300, { n: 1, hopH: .4 });
         if (!live(t)) return;
         sfx('warm_chord', .4);
@@ -728,7 +760,7 @@
       },
       async cloth() {
         await A.cloth_show();
-        const mkOpt = k => { const c = S.cloths[k]; const z = zone(S.ui, c.x, c.y, 96, 80); return { k, el: z, ok: k === 'blue', c }; };
+        const mkOpt = k => { const c = S.cloths[k]; const z = zone(S.ui, c.x, c.y, 96, 80, ag => picW(T, ag, 'nc_prop_cloth_' + k, c.x, c.y, 92)); return { k, el: z, ok: k === 'blue', c }; };
         const opts = ['blue', 'yellow'].map(mkOpt).map(o => ({ ...o, onWrong: async () => { sfx('doop', .4); await wiggle(o.c.g); await say('D_NO'); } }));
         const r = await T.ask(line('D_ASK'), () => T.choose(opts, { prompt: line('D_ASK') }));
         opts.forEach(o => o.el.remove());
@@ -745,7 +777,15 @@
         await A.slipper_toss();
       },
       async flake() {
-        const zu = zone(S.ui, S.flUp[0], S.flUp[1], 88, 88), zd = zone(S.ui, S.flDn[0], S.flDn[1], 88, 88);
+        /* 트레이 카드: 두 눈송이가 똑같아 보이지 않게 널빤지(다리)와의 위치를 함께 그린다 — 위 카드는 널빤지 위, 아래 카드는 널빤지 아래 */
+        const flakeArt = ([fx, fy], up) => ag => {
+          const py = fy + (up ? 26 : -26);
+          T.el('rect', { x: fx - 46, y: py - 8, width: 92, height: 16, rx: 4, fill: '#8B5A3C' }, ag);
+          T.el('rect', { x: fx - 46, y: py - 8, width: 92, height: 5, rx: 2.5, fill: '#F4F6FA' }, ag);
+          T.el('circle', { cx: fx, cy: fy + (up ? -14 : 14), r: 31, fill: '#8EA7C8' }, ag);   // 흰 눈송이가 흰 카드에 묻히지 않게 밤하늘색 둥근 종이
+          picW(T, ag, 'nc_prop_flake', fx, fy + (up ? -14 : 14), 54);
+        };
+        const zu = zone(S.ui, S.flUp[0], S.flUp[1], 88, 88, flakeArt(S.flUp, true)), zd = zone(S.ui, S.flDn[0], S.flDn[1], 88, 88, flakeArt(S.flDn, false));
         const opts = [{ el: zu, ok: true }, { el: zd, ok: false, onWrong: async () => {
           sfx('doop', .4);
           if (!document.hidden) { S.branch.animate([{ rotate: '0deg' }, { rotate: '-4deg' }, { rotate: '3deg' }, { rotate: '0deg' }], 600); S.flakeDn.animate([{ translate: '0 0' }, { translate: '-6px -4px' }, { translate: '5px 0' }, { translate: '0 0' }], 600); }
