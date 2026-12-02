@@ -1,24 +1,24 @@
 /* princess_pea — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "옛날에 진짜 공주와 결혼하고 싶은 왕자가 있었어요.": {
-  "t": "Once upon a time, there was a prince who wanted to marry a true princess.",
-  "c": "audio/el/princess_pea/en/nar_e8ab0c9dca.mp3"
+  "t": "Once upon a time, a prince wanted to marry a true princess.",
+  "c": "audio/el/princess_pea/en/nar_f1db555215.mp3"
  },
  "왕자는 커다란 배에 훌쩍 올라탔어요.": {
-  "t": "The prince hopped, hup, onto a great big boat.",
-  "c": "audio/el/princess_pea/en/nar_e771eed88e.mp3"
+  "t": "The prince hopped onto a great big boat.",
+  "c": "audio/el/princess_pea/en/nar_5d14e4f046.mp3"
  },
  "왕자는 배를 타고 온 세상을 돌아다녔어요.": {
   "t": "The prince sailed all around the world on his boat.",
   "c": "audio/el/princess_pea/en/nar_cf9ed70d46.mp3"
  },
  "파도가 출렁출렁, 배는 이 나라 저 나라로 둥실둥실 떠갔어요.": {
-  "t": "The waves went splish, splosh, and the boat bobbed along from land to land.",
-  "c": "audio/el/princess_pea/en/nar_896439a5e1.mp3"
+  "t": "The waves went splish, splosh. The boat bobbed from land to land.",
+  "c": "audio/el/princess_pea/en/nar_4b26a44f45.mp3"
  },
  "온 세상을 다 가 봤지만, 진짜 공주인지 알 수 없었어요.": {
-  "t": "I went all around the world, but I could never tell if a princess was a true princess.",
-  "c": "audio/el/princess_pea/en/prince_b4f27a54f1.mp3"
+  "t": "I went all around the world. But I couldn't tell who was a true princess.",
+  "c": "audio/el/princess_pea/en/prince_9cfd4edf21.mp3"
  },
  "여행을 마친 왕자는 자기 성으로 돌아왔어요.": {
   "t": "After his journey, the prince came home to his castle.",
@@ -37,8 +37,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/princess_pea/en/nar_cc6a73d134.mp3"
  },
  "성문이 끼익 열리고, 왕과 왕비가 등불을 들고 나왔어요.": {
-  "t": "The gate creaked open, creeeak, and the king and queen came out holding a lantern.",
-  "c": "audio/el/princess_pea/en/nar_1668a3c7d3.mp3"
+  "t": "The gate creaked open, creeeak. The king and queen came out with a lantern.",
+  "c": "audio/el/princess_pea/en/nar_611e10ef94.mp3"
  },
  "이 밤에 누구지?": {
   "t": "Who could it be at this hour?",
@@ -73,12 +73,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/princess_pea/en/nar_f00a90bfce.mp3"
  },
  "왕비님은 두리번두리번, 아무도 없는지 살폈어요.": {
-  "t": "The queen looked this way and that, peek, peek, to make sure no one was watching.",
-  "c": "audio/el/princess_pea/en/nar_879f3588a6.mp3"
+  "t": "The queen looked this way and that, peek, peek. She made sure no one was watching.",
+  "c": "audio/el/princess_pea/en/nar_a93b3f2b5d.mp3"
  },
  "요 조그만 완두콩 한 알을 침대 판자에 톡. 아무도 못 본 척!": {
-  "t": "This tiny little pea goes on the bed board, tap. Nobody saw a thing!",
-  "c": "audio/el/princess_pea/en/queen_63369c1ca8.mp3"
+  "t": "This tiny pea goes on the bed board. Plink! Nobody saw a thing!",
+  "c": "audio/el/princess_pea/en/queen_ddbc24c3d8.mp3"
  },
  "왕비는 손님방 침대 앞에서 준비를 계속했어요.": {
   "t": "The queen kept getting the bed ready in the guest room.",
@@ -89,8 +89,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/princess_pea/en/queen_541fcee4d8.mp3"
  },
  "왕비님은 매트리스를 한 장, 또 한 장, 차곡차곡 쌓았어요.": {
-  "t": "The queen piled up the mattresses, one, then another, neat and tidy, stack, stack.",
-  "c": "audio/el/princess_pea/en/nar_66e7858c78.mp3"
+  "t": "The queen piled up the mattresses. One, then another. Stack, stack.",
+  "c": "audio/el/princess_pea/en/nar_e401189229.mp3"
  },
  "영차, 영차! 매트리스가 점점 높이높이 올라갔어요.": {
   "t": "Heave-ho, heave-ho! The mattresses rose higher and higher.",
@@ -125,8 +125,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/princess_pea/en/pea_5667d7983a.mp3"
  },
  "공주는 높은 침대 위에 혼자 누웠어요.": {
-  "t": "The princess lay alone on top of the tall bed.",
-  "c": "audio/el/princess_pea/en/nar_a51b53b6fe.mp3"
+  "t": "The princess lay down alone on the tall bed.",
+  "c": "audio/el/princess_pea/en/nar_ea0985999b.mp3"
  },
  "밤이 깊었는데… 공주는 이리 뒤척, 저리 뒤척.": {
   "t": "Late into the night... the princess tossed this way, and turned that way.",
@@ -141,16 +141,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/princess_pea/en/nar_bde3452c91.mp3"
  },
  "공주는 밤새 뒤척뒤척, 한숨도 자지 못했어요.": {
-  "t": "The princess tossed and turned all night long, and did not sleep a wink.",
-  "c": "audio/el/princess_pea/en/nar_25695680a4.mp3"
+  "t": "The princess tossed and turned all night long, and did not sleep at all.",
+  "c": "audio/el/princess_pea/en/nar_526ecc3a8b.mp3"
  },
  "아침이 되었어요. 공주가 사다리를 내려왔어요.": {
   "t": "Morning came. The princess climbed down the ladder.",
   "c": "audio/el/princess_pea/en/nar_b855837d34.mp3"
  },
  "공주의 눈은 게슴츠레, 하품이 하암 나왔어요.": {
-  "t": "The princess's eyes were droopy, and out came a big yawn, yaaawn.",
-  "c": "audio/el/princess_pea/en/nar_afe7f9c3b5.mp3"
+  "t": "The princess's eyes were droopy, and she let out a big yawn, yaaawn.",
+  "c": "audio/el/princess_pea/en/nar_1a3d469119.mp3"
  },
  "침대 아래에서 왕비와 왕자가 공주를 기다렸어요.": {
   "t": "The queen and the prince waited for her beside the bed.",
@@ -165,8 +165,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/princess_pea/en/queen_83f2f27ca9.mp3"
  },
  "아니요, 솔직히 한숨도 못 잤어요. 뭔가 딱딱한 게 있어서 몸이 뻐근하고 졸려요.": {
-  "t": "No. To be honest, I didn't sleep a wink. Something hard was in the bed, and now I'm stiff and sleepy.",
-  "c": "audio/el/princess_pea/en/pea_97b9d08b6f.mp3"
+  "t": "No. To be honest, I didn't sleep at all. Something hard was in the bed. Now I'm stiff and sleepy.",
+  "c": "audio/el/princess_pea/en/pea_232909c35b.mp3"
  },
  "공주의 대답을 듣고 왕비가 깜짝 놀랐어요.": {
   "t": "The queen gasped when she heard the princess’s answer.",
@@ -201,8 +201,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/princess_pea/en/nar_856401605f.mp3"
  },
  "완두콩은 박물관에 갔대요.": {
-  "t": "And the pea was sent to a museum.",
-  "c": "audio/el/princess_pea/en/nar_a63ef23ffc.mp3"
+  "t": "The pea went to a museum.",
+  "c": "audio/el/princess_pea/en/nar_85bfcf3a0f.mp3"
  },
  "유리 상자 속 완두콩이 반짝반짝 빛났어요.": {
   "t": "Inside the glass case, the pea sparkled, twinkle, twinkle.",

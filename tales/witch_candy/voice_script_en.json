@@ -1,8 +1,8 @@
 {
  "voices": {
   "nar": "pFZP5JQG7iQjIQuC4Bku",
-  "kid": "Lb7qkOn5hF8p7qfCDH8q",
-  "witch": "FGY2WhTYpPnrIDTdsKH5",
+  "kid": "UiDW9qKjB9LaJDdoINsZ",
+  "witch": "TC0Zp7WVFzhA8zpTlRqV",
   "cat": "ygoBNrnmTEdu5NtDTmAY",
   "rabbit": "piI8Kku0DcvcL6TTSeQt",
   "bear": "rBkiq5ZQ43ogwd6i4uIQ",
@@ -33,11 +33,11 @@
   },
   {
    "text": "거리 끝 사탕 가게 창이 환하게 켜졌어요.",
-   "en": "At the end of the street, the candy shop window lit up bright.",
+   "en": "At the end of the street, the candy shop lit up bright.",
    "segs": [
     [
      "nar",
-     "At the end of the street, the candy shop window lit up bright.",
+     "At the end of the street, the candy shop lit up bright.",
      "toneup"
     ]
    ]
@@ -55,11 +55,11 @@
   },
   {
    "text": "다현이랑 친구들은 사탕 가게로 쪼르르 들어갔어요.",
-   "en": "Dahyun and her friends scurried right into the candy shop.",
+   "en": "Dahyun and her friends ran right into the candy shop.",
    "segs": [
     [
      "nar",
-     "Dahyun and her friends scurried right into the candy shop.",
+     "Dahyun and her friends ran right into the candy shop.",
      null
     ]
    ],
@@ -67,11 +67,11 @@
   },
   {
    "text": "오늘은 핼러윈 특별 사탕을 만들 거야. 먼저 솥을 끓여야지.",
-   "en": "Today we're making special Halloween candy. First, we have to get the cauldron bubbling.",
+   "en": "Today we're making special Halloween candy. First, we have to get the pot bubbling.",
    "segs": [
     [
      "witch",
-     "Today we're making special Halloween candy. First, we have to get the cauldron bubbling.",
+     "Today we're making special Halloween candy. First, we have to get the pot bubbling.",
      "happy"
     ]
    ]
@@ -89,11 +89,11 @@
   },
   {
    "text": "화르륵! 불이 활활, 솥이 뽀글뽀글 끓기 시작했어요.",
-   "en": "Whoosh! The fire blazed, and the cauldron began to bubble, bubble, bubble.",
+   "en": "Whoosh! The fire got big, and the pot went bubble, bubble.",
    "segs": [
     [
      "nar",
-     "Whoosh! The fire blazed, and the cauldron began to bubble, bubble, bubble.",
+     "Whoosh! The fire got big, and the pot went bubble, bubble.",
      "toneup"
     ]
    ]
@@ -111,11 +111,16 @@
   },
   {
    "text": "핼러윈 사탕 재료야! 빨간 건 아기 용 콧물이랑 소방차, 노란 건 호박 등이랑 병아리 방귀!",
-   "en": "These are the Halloween candy ingredients! For red, baby dragon snot and a fire truck. For yellow, a pumpkin lantern and chick toots!",
+   "en": "Here are the Halloween candy ingredients! For red, baby dragon snot and a fire truck. For yellow, a pumpkin lantern and chick toots!",
    "segs": [
     [
      "witch",
-     "These are the Halloween candy ingredients! For red, baby dragon snot and a fire truck. For yellow, a pumpkin lantern and chick toots!",
+     "Here are the Halloween candy ingredients! For red, baby dragon snot and a fire truck.",
+     "happy"
+    ],
+    [
+     "witch",
+     "For yellow, a pumpkin lantern and chick toots!",
      "happy"
     ]
    ]
@@ -188,11 +193,11 @@
   },
   {
    "text": "병아리 방귀랑",
-   "en": "chick fart and",
+   "en": "chick toots and",
    "segs": [
     [
      "nar",
-     "chick fart and",
+     "chick toots and",
      null
     ]
    ]
@@ -320,11 +325,11 @@
   },
   {
    "text": "병아리 방귀를 넣었어요!",
-   "en": "chick fart went in!",
+   "en": "chick toots went in!",
    "segs": [
     [
      "nar",
-     "chick fart went in!",
+     "chick toots went in!",
      "toneup"
     ]
    ]
@@ -441,11 +446,16 @@
   },
   {
    "text": "히히, 색을 섞으면 다른 색 사탕이 돼. 먹으면 어떻게 되는지는… 비밀! 같이 만들까?",
-   "en": "Hee hee, mix the colours and you get a different colour candy. What happens when you eat it is... a secret! Shall we make some together?",
+   "en": "Hee hee, mix the colours and you get a different colour candy! What happens when you eat it? It's a secret! Shall we make some together?",
    "segs": [
     [
      "witch",
-     "Hee hee, mix the colours and you get a different colour candy. What happens when you eat it is... a secret! Shall we make some together?",
+     "Hee hee, mix the colours and you get a different colour candy!",
+     "happy"
+    ],
+    [
+     "witch",
+     "What happens when you eat it? It's a secret! Shall we make some together?",
      "happy"
     ]
    ]
@@ -463,11 +473,11 @@
   },
   {
    "text": "넣고 싶은 재료를 톡 눌러 솥에 넣어요.",
-   "en": "Tap the ingredients you want to drop into the cauldron.",
+   "en": "Tap the ingredients you want to drop into the pot.",
    "segs": [
     [
      "nar",
-     "Tap the ingredients you want to drop into the cauldron.",
+     "Tap the ingredients you want to drop into the pot.",
      null
     ]
    ]
@@ -486,11 +496,11 @@
   },
   {
    "text": "세 가지는 맨 마지막에!",
-   "en": "Three colours? That's for the very end!",
+   "en": "Three colours go in at the very end!",
    "segs": [
     [
      "witch",
-     "Three colours? That's for the very end!",
+     "Three colours go in at the very end!",
      null
     ]
    ]
@@ -794,55 +804,55 @@
   },
   {
    "text": "빨강이랑 노랑을 섞었더니 주황색이 됐어요!",
-   "en": "Red and yellow mixed together made orange!",
+   "en": "Mixing red and yellow made orange!",
    "segs": [
     [
      "nar",
-     "Red and yellow mixed together made orange!",
+     "Mixing red and yellow made orange!",
      "toneup"
     ]
    ]
   },
   {
    "text": "노랑이랑 파랑을 섞었더니 초록색이 됐어요!",
-   "en": "Yellow and blue mixed together made green!",
+   "en": "Mixing yellow and blue made green!",
    "segs": [
     [
      "nar",
-     "Yellow and blue mixed together made green!",
+     "Mixing yellow and blue made green!",
      "toneup"
     ]
    ]
   },
   {
    "text": "빨강이랑 파랑을 섞었더니 보라색이 됐어요!",
-   "en": "Red and blue mixed together made purple!",
+   "en": "Mixing red and blue made purple!",
    "segs": [
     [
      "nar",
-     "Red and blue mixed together made purple!",
+     "Mixing red and blue made purple!",
      "toneup"
     ]
    ]
   },
   {
    "text": "빨강이랑 초록을 섞었더니 갈색이 됐어요!",
-   "en": "Red and green mixed together made brown!",
+   "en": "Mixing red and green made brown!",
    "segs": [
     [
      "nar",
-     "Red and green mixed together made brown!",
+     "Mixing red and green made brown!",
      "toneup"
     ]
    ]
   },
   {
    "text": "초록이랑 파랑을 섞었더니 청록색이 됐어요!",
-   "en": "Green and blue mixed together made teal!",
+   "en": "Mixing green and blue made blue-green!",
    "segs": [
     [
      "nar",
-     "Green and blue mixed together made teal!",
+     "Mixing green and blue made blue-green!",
      "toneup"
     ]
    ]
@@ -882,11 +892,11 @@
   },
   {
    "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-   "en": "Pop! Candies came popping out of the cauldron.",
+   "en": "Pop! Candy popped out of the pot!",
    "segs": [
     [
      "nar",
-     "Pop! Candies came popping out of the cauldron.",
+     "Pop! Candy popped out of the pot!",
      "toneup"
     ]
    ]
@@ -1117,11 +1127,11 @@
   },
   {
    "text": "뿅! 다현이 등에 박쥐 날개가 돋았어요!",
-   "en": "Poof! On Dahyun's back, bat wings sprouted!",
+   "en": "Poof! Dahyun grew bat wings!",
    "segs": [
     [
      "nar",
-     "Poof! On Dahyun's back, bat wings sprouted!",
+     "Poof! Dahyun grew bat wings!",
      "toneup"
     ]
    ],
@@ -1229,11 +1239,11 @@
   },
   {
    "text": "길을 데굴데굴 굴러가다 호박 등에 통!",
-   "en": "She rolled and rolled down the street and bonked into a pumpkin lantern!",
+   "en": "She rolled and rolled, then bonked into a pumpkin lantern!",
    "segs": [
     [
      "nar",
-     "She rolled and rolled down the street and bonked into a pumpkin lantern!",
+     "She rolled and rolled, then bonked into a pumpkin lantern!",
      "happy"
     ]
    ],
@@ -1264,11 +1274,11 @@
   },
   {
    "text": "폴짝, 폴짝, 폴짝! 지붕 위에서 손을 흔들었어요.",
-   "en": "Hop, hop, hop! She waved from up on the roof.",
+   "en": "Hop, hop, hop! She waved from the roof.",
    "segs": [
     [
      "nar",
-     "Hop, hop, hop! She waved from up on the roof.",
+     "Hop, hop, hop! She waved from the roof.",
      "happy"
     ]
    ],
@@ -1288,11 +1298,11 @@
   },
   {
    "text": "박쥐 친구들이랑 달 앞을 빙글 돌았어요.",
-   "en": "She circled in front of the moon with her bat friends.",
+   "en": "She flew in circles by the moon with her bat friends.",
    "segs": [
     [
      "nar",
-     "She circled in front of the moon with her bat friends.",
+     "She flew in circles by the moon with her bat friends.",
      "happy"
     ]
    ],
@@ -1300,11 +1310,11 @@
   },
   {
    "text": "납작해졌다가… 뿅!",
-   "en": "She went flat as a pancake... then poof!",
+   "en": "She went flat... then poof!",
    "segs": [
     [
      "nar",
-     "She went flat as a pancake... then poof!",
+     "She went flat... then poof!",
      "happy"
     ]
    ],
@@ -1391,22 +1401,22 @@
   },
   {
    "text": "한 번 더 하려면 솥을 톡 눌러요.",
-   "en": "To go one more time, tap the cauldron.",
+   "en": "To do it again, tap the pot.",
    "segs": [
     [
      "nar",
-     "To go one more time, tap the cauldron.",
+     "To do it again, tap the pot.",
      null
     ]
    ]
   },
   {
    "text": "솥 물이 쏴아, 다시 맑아졌어요.",
-   "en": "Whoosh, the cauldron water turned clear again.",
+   "en": "Whoosh, the water in the pot turned clear again.",
    "segs": [
     [
      "nar",
-     "Whoosh, the cauldron water turned clear again.",
+     "Whoosh, the water in the pot turned clear again.",
      null
     ]
    ]
@@ -1424,11 +1434,11 @@
   },
   {
    "text": "전부 다요?",
-   "en": "Every single one?",
+   "en": "All of them?",
    "segs": [
     [
      "kid",
-     "Every single one?",
+     "All of them?",
      null
     ]
    ]
@@ -1534,11 +1544,11 @@
   },
   {
    "text": "솥에서 사탕이 퐁퐁퐁 쏟아졌어요. 모두 하나씩… 마녀는 두 개!",
-   "en": "Candy came pouring out of the cauldron, pop, pop, pop. One for everyone... and two for the witch!",
+   "en": "Candy poured out of the pot, pop, pop, pop. One for everyone... and two for the witch!",
    "segs": [
     [
      "nar",
-     "Candy came pouring out of the cauldron, pop, pop, pop. One for everyone... and two for the witch!",
+     "Candy poured out of the pot, pop, pop, pop. One for everyone... and two for the witch!",
      "happy"
     ]
    ]
@@ -1578,11 +1588,11 @@
   },
   {
    "text": "다현이 덕분에 사탕이 가득! 내년에도 같이 섞자.",
-   "en": "Thanks to Dahyun, we have candy galore! Let's mix again next year.",
+   "en": "Thanks to Dahyun, we have lots of candy! Let's mix again next year.",
    "segs": [
     [
      "witch",
-     "Thanks to Dahyun, we have candy galore! Let's mix again next year.",
+     "Thanks to Dahyun, we have lots of candy! Let's mix again next year.",
      "happy"
     ]
    ],
@@ -1612,11 +1622,11 @@
   },
   {
    "text": "초록이랑 노랑을 섞었더니 연두색이 됐어요!",
-   "en": "Green and yellow mixed together made lime green!",
+   "en": "Mixing green and yellow made yellow-green!",
    "segs": [
     [
      "nar",
-     "Green and yellow mixed together made lime green!",
+     "Mixing green and yellow made yellow-green!",
      "toneup"
     ]
    ]
@@ -1656,11 +1666,11 @@
   },
   {
    "text": "뿅! 다현이가 동그란 연두 키위가 됐어요!",
-   "en": "Poof! Dahyun turned into a round lime-green kiwi!",
+   "en": "Poof! Dahyun turned into a round yellow-green kiwi!",
    "segs": [
     [
      "nar",
-     "Poof! Dahyun turned into a round lime-green kiwi!",
+     "Poof! Dahyun turned into a round yellow-green kiwi!",
      "toneup"
     ]
    ],
@@ -1726,11 +1736,11 @@
   },
   {
    "text": "뿅! 다현이가 청록 개구리가 됐어요!",
-   "en": "Poof! Dahyun turned into a teal frog!",
+   "en": "Poof! Dahyun turned into a blue-green frog!",
    "segs": [
     [
      "nar",
-     "Poof! Dahyun turned into a teal frog!",
+     "Poof! Dahyun turned into a blue-green frog!",
      "toneup"
     ]
    ],
@@ -1968,8 +1978,8 @@
   "사탕 마녀의 핼러윈": "The Candy Witch's Halloween",
   "다음엔 다른 색을 섞어 볼까요?": "Next time, shall we mix different colours?",
   "초대장이 날아왔어요": "An Invitation Flies In",
-  "뽀글뽀글 솥을 끓여요": "Bubble, Bubble, Cauldron",
-  "으엑, 이게 재료라고?": "Eww, These Are Ingredients?",
+  "뽀글뽀글 솥을 끓여요": "Bubble, Bubble, Pot",
+  "으엑, 이게 재료라고?": "Eww, Ingredients?",
   "솥에 퐁퐁": "Plop Into the Pot",
   "펑! 무슨 색?": "Pop! What Colour?",
   "뿅! 몸이 변했어요": "Poof! A New Body",
@@ -1988,7 +1998,7 @@
   "꽥!": "Quack!",
   "뿌직!": "Squelch!",
   "첨벙!": "Splash!",
-  "철썩!": "Splosh!",
+  "철썩!": "Slosh!",
   "개굴!": "Ribbit!",
   "크앙!": "Rawr!",
   "화르륵!": "Whoosh!",

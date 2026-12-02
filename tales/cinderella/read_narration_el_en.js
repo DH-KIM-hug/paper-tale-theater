@@ -1,8 +1,8 @@
 /* cinderella — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "옛날에 마음씨 고운 아가씨가 살았어요.": {
-  "t": "Once upon a time, there lived a kind-hearted girl.",
-  "c": "audio/el/cinderella/en/nar_4dade43b5f.mp3"
+  "t": "Once upon a time, there lived a kind girl.",
+  "c": "audio/el/cinderella/en/nar_8b589caca0.mp3"
  },
  "아가씨는 새엄마와 두 언니와 함께 살았지요.": {
   "t": "She lived with her stepmother and her two stepsisters.",
@@ -17,8 +17,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/step_2122e59eca.mp3"
  },
  "아가씨는 날마다 아궁이 옆에서 재를 싹싹 쓸고, 바닥을 박박 닦았어요.": {
-  "t": "Every day she swept up the ashes by the fireplace, swish, swish, and scrubbed the floor, scrub, scrub.",
-  "c": "audio/el/cinderella/en/nar_7edd053f59.mp3"
+  "t": "Every day she swept the ashes by the fireplace, swish, swish. She scrubbed the floor, scrub, scrub.",
+  "c": "audio/el/cinderella/en/nar_c7d19fe403.mp3"
  },
  "재투성이래요~ 재투성이래요~": {
   "t": "Ashy girl! Ashy girl!",
@@ -28,20 +28,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "그래서 아가씨는 신데렐라라고 불렸어요.": {
-  "t": "So the girl was called Cinderella.",
-  "c": "audio/el/cinderella/en/nar_5885f15076.mp3"
+  "t": "So people called her Cinderella.",
+  "c": "audio/el/cinderella/en/nar_7d9fa2bf5a.mp3"
  },
  "어느 날, 궁전에서 무도회 편지가 왔어요.": {
   "t": "One day, a letter came from the palace. There was a ball!",
   "c": "audio/el/cinderella/en/nar_a31a28d338.mp3"
  },
  "집 안 응접실에서 두 언니가 편지를 보았어요.": {
-  "t": "The two sisters looked at the letter in the sitting room.",
-  "c": "audio/el/cinderella/en/nar_202b8c2744.mp3"
+  "t": "The two sisters looked at the letter in the living room.",
+  "c": "audio/el/cinderella/en/nar_ffbf9602dc.mp3"
  },
  "언니들은 신이 나서 폴짝폴짝 뛰며 호들갑을 떨었어요.": {
-  "t": "The sisters were so excited that they hopped and bounced and made a great big fuss.",
-  "c": "audio/el/cinderella/en/nar_14ecfdf1ba.mp3"
+  "t": "The sisters were so excited. They hopped and bounced and made a big fuss!",
+  "c": "audio/el/cinderella/en/nar_7c7f9ff6fa.mp3"
  },
  "언니가 신데렐라를 불렀어요.": {
   "t": "One sister called to Cinderella.",
@@ -56,8 +56,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/cind_205ddc70d2.mp3"
  },
  "신데렐라는 언니 머리를 정성껏 땋고, 리본을 퐁 달아 주었어요.": {
-  "t": "Cinderella braided her sister's hair ever so carefully and popped a ribbon on top. Pop!",
-  "c": "audio/el/cinderella/en/nar_5b2f1065c4.mp3"
+  "t": "Cinderella carefully braided her sister's hair and put a ribbon on top. Pop!",
+  "c": "audio/el/cinderella/en/nar_535edf4e75.mp3"
  },
  "어머, 예쁘다!": {
   "t": "Oh, how pretty!",
@@ -72,16 +72,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/nar_2414f2c3b0.mp3"
  },
  "혼자 남은 신데렐라는 훌쩍훌쩍 울었어요.": {
-  "t": "Cinderella, left all alone, sobbed and sobbed.",
-  "c": "audio/el/cinderella/en/nar_38438a95e3.mp3"
+  "t": "Cinderella was all alone, and she cried and cried.",
+  "c": "audio/el/cinderella/en/nar_8747653261.mp3"
  },
  "나도 무도회에 가고 싶어요.": {
   "t": "I wish I could go to the ball, too.",
   "c": "audio/el/cinderella/en/cind_69837ead7b.mp3"
  },
  "그때 부엌에 환한 빛이 반짝반짝 비치더니, 누군가 사뿐 내려섰어요.": {
-  "t": "Just then a bright light twinkled and sparkled in the kitchen, and someone floated gently down.",
-  "c": "audio/el/cinderella/en/nar_dcd09c37d7.mp3"
+  "t": "Just then, a bright light twinkled in the kitchen. Someone floated gently down.",
+  "c": "audio/el/cinderella/en/nar_eabf528f64.mp3"
  },
  "그때 요정 대모가 나타났어요.": {
   "t": "Then her fairy godmother appeared.",
@@ -112,8 +112,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/nar_d287694f72.mp3"
  },
  "텃밭의 마차 곁에서 요정 대모가 쥐덫을 살펴보았어요.": {
-  "t": "Beside the coach in the garden, her fairy godmother looked at a mousetrap.",
-  "c": "audio/el/cinderella/en/nar_1f260940ab.mp3"
+  "t": "By the coach in the garden, her fairy godmother looked at a mousetrap.",
+  "c": "audio/el/cinderella/en/nar_de958f0c7e.mp3"
  },
  "쥐덫에 생쥐가 있구나.": {
   "t": "There are mice in the trap.",
@@ -128,12 +128,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/nar_49b29d4631.mp3"
  },
  "하얀 말들이 히힝! 마차 앞에 나란히 섰어요.": {
-  "t": "The white horses whinnied, neigh! and lined up in front of the coach.",
-  "c": "audio/el/cinderella/en/nar_c4497e5acb.mp3"
+  "t": "Neigh! The white horses lined up in front of the coach.",
+  "c": "audio/el/cinderella/en/nar_e349ae0553.mp3"
  },
  "큰 쥐는 마부가, 도마뱀은 시종이 되었어요.": {
-  "t": "The big rat became the coachman, and the lizards became footmen.",
-  "c": "audio/el/cinderella/en/nar_c3d22c3c5d.mp3"
+  "t": "The big rat became the driver, and the lizards became helpers.",
+  "c": "audio/el/cinderella/en/nar_357935d1a9.mp3"
  },
  "텃밭에 선 요정 대모가 신데렐라에게 지팡이를 향했어요.": {
   "t": "In the garden, her fairy godmother pointed her wand at Cinderella.",
@@ -144,12 +144,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/fairy_8b5b0dd1ff.mp3"
  },
  "반짝반짝, 재 묻은 옷이 환한 빛에 포근히 감싸였어요.": {
-  "t": "Twinkle, twinkle! Her ashy dress was wrapped up in a soft, shining light.",
-  "c": "audio/el/cinderella/en/nar_123daa1b66.mp3"
+  "t": "Twinkle, twinkle! A soft, shining light wrapped around her ashy dress.",
+  "c": "audio/el/cinderella/en/nar_64f32dd404.mp3"
  },
  "신데렐라는 은빛 드레스에 유리 구두를 신었어요.": {
-  "t": "Cinderella wore a silver gown and glass slippers.",
-  "c": "audio/el/cinderella/en/nar_b01f84f4e1.mp3"
+  "t": "Cinderella wore a silver dress and glass slippers.",
+  "c": "audio/el/cinderella/en/nar_4d93126faa.mp3"
  },
  "와, 정말 고맙습니다!": {
   "t": "Oh, thank you so much!",
@@ -168,20 +168,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/nar_ffd72a861b.mp3"
  },
  "황금 마차가 달그락달그락, 궁전으로 달려갔어요.": {
-  "t": "The golden coach rattled off to the palace, clip-clop, clip-clop.",
-  "c": "audio/el/cinderella/en/nar_d54f3dede7.mp3"
+  "t": "The golden coach rolled to the palace, clip-clop, clip-clop.",
+  "c": "audio/el/cinderella/en/nar_a9ebb51e9b.mp3"
  },
  "신데렐라는 궁전의 무도회장 안으로 들어갔어요.": {
-  "t": "Cinderella stepped into the palace ballroom.",
-  "c": "audio/el/cinderella/en/nar_af1473894e.mp3"
+  "t": "Cinderella stepped into the palace dance hall.",
+  "c": "audio/el/cinderella/en/nar_9b8c95f60a.mp3"
  },
  "궁전에 가니 모두 신데렐라를 바라보았어요.": {
-  "t": "When she arrived at the palace, everyone stared at Cinderella.",
-  "c": "audio/el/cinderella/en/nar_87627206c4.mp3"
+  "t": "When she came to the palace, everyone looked at Cinderella.",
+  "c": "audio/el/cinderella/en/nar_c78c17126f.mp3"
  },
  "왕자님이 성큼성큼 다가와 손을 내밀었어요.": {
-  "t": "The prince strode right over, step, step, step, and held out his hand.",
-  "c": "audio/el/cinderella/en/nar_e4de29b29f.mp3"
+  "t": "The prince walked right over, step, step, step, and held out his hand.",
+  "c": "audio/el/cinderella/en/nar_54b65f6259.mp3"
  },
  "함께 춤춰요.": {
   "t": "Please, dance with me.",
@@ -228,16 +228,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/cind_73db26c229.mp3"
  },
  "신데렐라는 왕자님의 손을 놓고 후다닥 달려 나갔어요.": {
-  "t": "Cinderella let go of the prince's hand and dashed away, pitter-patter, as fast as she could.",
-  "c": "audio/el/cinderella/en/nar_a85396b627.mp3"
+  "t": "Cinderella let go of the prince's hand and ran away, pitter-patter.",
+  "c": "audio/el/cinderella/en/nar_bae0eae7ff.mp3"
  },
  "왕자님이 달려가는 신데렐라를 불렀어요.": {
   "t": "The prince called after Cinderella as she ran away.",
   "c": "audio/el/cinderella/en/nar_be27ec5101.mp3"
  },
  "\"잠깐만요! 가지 마세요!\"": {
-  "t": "Wait! Please do not go!",
-  "c": "audio/el/cinderella/en/prince_9326e66dc4.mp3"
+  "t": "Wait! Please don't go!",
+  "c": "audio/el/cinderella/en/prince_7b021615f8.mp3"
  },
  "궁전 밖 계단까지 왕자님이 뒤따라왔어요.": {
   "t": "The prince followed her out to the palace steps.",
@@ -248,24 +248,24 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/nar_81de6c8013.mp3"
  },
  "열두 시가 지나자 황금 마차는 펑! 다시 호박이 되었어요.": {
-  "t": "When midnight passed, the golden coach went poof! and turned back into a pumpkin.",
-  "c": "audio/el/cinderella/en/nar_878d4bbe8b.mp3"
+  "t": "At midnight, poof! The golden coach turned back into a pumpkin.",
+  "c": "audio/el/cinderella/en/nar_f5c56b3312.mp3"
  },
  "신데렐라는 재 묻은 옷차림으로 집에 돌아갔어요.": {
   "t": "Cinderella went home in her old, ashy clothes.",
   "c": "audio/el/cinderella/en/nar_de4675544e.mp3"
  },
  "왕자님은 계단에 남은 유리 구두를 살며시 주워 들었어요.": {
-  "t": "The prince gently picked up the glass slipper left on the stairs.",
-  "c": "audio/el/cinderella/en/nar_ddbb6e389c.mp3"
+  "t": "The prince gently picked up the glass slipper on the stairs.",
+  "c": "audio/el/cinderella/en/nar_900b888e79.mp3"
  },
  "구두는 달빛에 반짝반짝 빛났지요.": {
   "t": "The slipper twinkled and sparkled in the moonlight.",
   "c": "audio/el/cinderella/en/nar_e6b2511315.mp3"
  },
  "이 구두가 꼭 맞는 사람을 찾을 거예요.": {
-  "t": "I will find the person this slipper fits.",
-  "c": "audio/el/cinderella/en/prince_7e337458c0.mp3"
+  "t": "I will find the girl whose foot fits this slipper.",
+  "c": "audio/el/cinderella/en/prince_4803870045.mp3"
  },
  "왕자님이 유리 구두를 들고 집집마다 찾아다녔어요.": {
   "t": "The prince carried the glass slipper from house to house.",
@@ -276,8 +276,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/nar_b50dd3e38c.mp3"
  },
  "응접실에서 두 언니가 구두를 신어 보겠다고 나섰어요.": {
-  "t": "In the sitting room, both sisters stepped forward to try on the slipper.",
-  "c": "audio/el/cinderella/en/nar_200940e5b9.mp3"
+  "t": "In the living room, both sisters wanted to try on the slipper.",
+  "c": "audio/el/cinderella/en/nar_ffa8812da2.mp3"
  },
  "내 발이 들어갈 거야!": {
   "t": "My foot will fit!",
@@ -296,38 +296,38 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/cind_a300cd13c2.mp3"
  },
  "언니들은 피식 코웃음을 쳤지만, 왕자님은 고개를 끄덕였어요.": {
-  "t": "The sisters snickered, tee-hee, but the prince nodded his head.",
-  "c": "audio/el/cinderella/en/nar_d741362d2d.mp3"
+  "t": "The sisters laughed at her, but the prince just nodded.",
+  "c": "audio/el/cinderella/en/nar_bc0bbb64a0.mp3"
  },
  "왕자님이 무릎을 꿇자, 작은 발이 유리 구두에 쏙 들어갔어요.": {
-  "t": "The prince knelt down, and her little foot slipped right into the glass slipper. Slip!",
-  "c": "audio/el/cinderella/en/nar_94c8f0aabd.mp3"
+  "t": "The prince knelt down, and her little foot slipped right in. Slip!",
+  "c": "audio/el/cinderella/en/nar_b11590eb53.mp3"
  },
  "구두가 꼭 맞았어요!": {
-  "t": "The slipper fit perfectly!",
-  "c": "audio/el/cinderella/en/nar_0ec6ce1da5.mp3"
+  "t": "The slipper fit just right!",
+  "c": "audio/el/cinderella/en/nar_feb98c87bb.mp3"
  },
  "신데렐라는 주머니에서 다른 한 짝을 꺼냈어요.": {
   "t": "Cinderella took the other slipper out of her pocket.",
   "c": "audio/el/cinderella/en/nar_312945dde9.mp3"
  },
  "모두가 모인 응접실에 요정 대모가 나타났어요.": {
-  "t": "Her fairy godmother appeared in the sitting room where everyone had gathered.",
-  "c": "audio/el/cinderella/en/nar_001b16bbaf.mp3"
+  "t": "Her fairy godmother appeared in the living room, where everyone was.",
+  "c": "audio/el/cinderella/en/nar_cafab4b526.mp3"
  },
  "요정 대모가 다시 고운 옷을 입혀 주었어요.": {
-  "t": "Her fairy godmother dressed her in a beautiful gown again.",
-  "c": "audio/el/cinderella/en/nar_6409a078ee.mp3"
+  "t": "Her fairy godmother put a beautiful dress on her again.",
+  "c": "audio/el/cinderella/en/nar_4c27d0547f.mp3"
  },
  "두 언니는 신데렐라에게 미안하다고 말했어요.": {
   "t": "The two sisters told Cinderella they were sorry.",
   "c": "audio/el/cinderella/en/nar_634800a504.mp3"
  },
  "신데렐라, 그동안 미안해. 정말 미안해.": {
-  "t": "Cinderella, we are sorry for all that time. We are truly sorry.",
+  "t": "Cinderella, we are sorry for everything. We are so sorry.",
   "c": [
-   "audio/el/cinderella/en/sisa_b5e1b55bf5.mp3",
-   "audio/el/cinderella/en/sisb_dfc41526a0.mp3"
+   "audio/el/cinderella/en/sisa_c51198ade1.mp3",
+   "audio/el/cinderella/en/sisb_95d57eae21.mp3"
   ]
  },
  "신데렐라는 언니들을 꼬옥 안아 주었어요.": {
@@ -339,8 +339,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/cind_19df62d614.mp3"
  },
  "\"언니들, 이제 우리 사이좋게 지내요.\"": {
-  "t": "Sisters, from now on, let us be kind to one another.",
-  "c": "audio/el/cinderella/en/cind_6a69a9ada0.mp3"
+  "t": "Sisters, let's be nice to each other from now on.",
+  "c": "audio/el/cinderella/en/cind_2081497f9b.mp3"
  },
  "모두 함께 웃었어요.": {
   "t": "Everyone laughed together.",

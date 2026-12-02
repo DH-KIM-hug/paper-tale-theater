@@ -21,8 +21,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_car/en/nar_da85d0ff54.mp3"
  },
  "밥 먹을 때도 냠냠, 잠잘 때도 쌔근, 언제나 손에 꼭 쥐고 있었지요.": {
-  "t": "Munch munch at mealtime, snore snore at bedtime, Ihyun always held the red car tight.",
-  "c": "audio/el/red_car/en/name/fe55716d38.mp3"
+  "t": "Munch, munch at mealtime. Snore, snore at bedtime. Ihyun always held the red car tight.",
+  "c": "audio/el/red_car/en/name/0177046eb9.mp3"
  },
  "그러던 어느 날, 밖에서 놀고 있었어요.": {
   "t": "Then one day, Ihyun was playing outside.",
@@ -33,28 +33,28 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_car/en/child_a5b895cb15.mp3"
  },
  "노느라 그만 빨간 자동차를 톡, 놓고 말았어요.": {
-  "t": "Ihyun was so busy playing that the red car slipped out, plop, onto the grass.",
-  "c": "audio/el/red_car/en/name/a1456fbf65.mp3"
+  "t": "Ihyun was busy playing. Plop! The red car slipped onto the grass.",
+  "c": "audio/el/red_car/en/name/3dc7f086d3.mp3"
  },
  "정신을 차려 보니… 어라? 빨간 자동차가 보이지 않아요!": {
-  "t": "And then... huh? The red car was nowhere to be seen!",
-  "c": "audio/el/red_car/en/nar_f057564148.mp3"
+  "t": "And then... huh? The red car was gone!",
+  "c": "audio/el/red_car/en/nar_bbdf2bcc62.mp3"
  },
  "잉잉, 내 빨간 자동차 어디 갔지?": {
   "t": "Boo-hoo, where did my red car go?",
   "c": "audio/el/red_car/en/child_93c308c9f4.mp3"
  },
  "빨간 자동차는 홀로 남았어요. 이현이를 찾기로 했어요. 용기 있게 출발!": {
-  "t": "The little red car, all alone, decided to go and find Ihyun. Off it went, brave and bold!",
-  "c": "audio/el/red_car/en/name/317d0aa080.mp3"
+  "t": "The little red car was all alone. It decided to find Ihyun. It drove off bravely!",
+  "c": "audio/el/red_car/en/name/9f70654551.mp3"
  },
  "부릉부릉! 이현이를 찾아 장난감 세상으로 가자!": {
   "t": "Vroom vroom! To find Ihyun, let's go to Toy Land!",
   "c": "audio/el/red_car/en/name/eef9fb6220.mp3"
  },
  "조금 가다 보니, 삐뽀삐뽀 우렁찬 소리가 들렸어요.": {
-  "t": "A little way down the road, there came a loud wee-woo, wee-woo!",
-  "c": "audio/el/red_car/en/nar_958626fc18.mp3"
+  "t": "A little way down the road, the red car heard a loud wee-woo, wee-woo!",
+  "c": "audio/el/red_car/en/nar_53673119c6.mp3"
  },
  "게 멈춰라!": {
   "t": "Stop right there!",
@@ -73,24 +73,24 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_car/en/red_1d638a4c56.mp3"
  },
  "좋아! 도둑을 다 잡았으니 같이 가자!": {
-  "t": "Sure! I've caught all the robbers, so let's go together!",
-  "c": "audio/el/red_car/en/police_7b4d4bf92d.mp3"
+  "t": "Sure! I caught all the robbers, so let's go together!",
+  "c": "audio/el/red_car/en/police_ed589fff4f.mp3"
  },
  "경찰차 형아가 앞장섰어요.": {
   "t": "Big brother police car led the way.",
   "c": "audio/el/red_car/en/nar_7ac8f34764.mp3"
  },
  "가다 보니 이번엔 위이잉, 소리가 났어요.": {
-  "t": "A little farther on, there came a wee-ooo sound.",
-  "c": "audio/el/red_car/en/nar_1a4cf57e7d.mp3"
+  "t": "A little farther on, the red car heard a wee-ooo sound.",
+  "c": "audio/el/red_car/en/nar_3b6cc0a0e8.mp3"
  },
  "조심하세요! 불을 끕니다!": {
   "t": "Stand back! I'm putting out the fire!",
   "c": "audio/el/red_car/en/fire_3203054951.mp3"
  },
  "소방차가 블록으로 만든 장난감 집에 난 불을 쉭쉭 끄고 있었어요.": {
-  "t": "A fire truck was spraying water, whoosh whoosh, on a fire at a little block house.",
-  "c": "audio/el/red_car/en/nar_d1f4498b31.mp3"
+  "t": "A fire truck sprayed water, whoosh, whoosh, on a fire in a little block house.",
+  "c": "audio/el/red_car/en/nar_45f0b5c074.mp3"
  },
  "불을 톡톡 눌러서 꺼 줘요!": {
   "t": "Tap the flames to put them out!",
@@ -109,8 +109,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_car/en/nar_c98985f13e.mp3"
  },
  "셋이서 길을 가다 보니 삐용삐용, 바쁜 소리가 들렸어요.": {
-  "t": "As the three drove on, there came a busy nee-naw, nee-naw!",
-  "c": "audio/el/red_car/en/nar_6e47331f1e.mp3"
+  "t": "As the three drove on, they heard a busy nee-naw, nee-naw!",
+  "c": "audio/el/red_car/en/nar_45d9927a2a.mp3"
  },
  "구급차 삼촌이 아픈 인형들을 태우고 병원으로 가고 있었지요.": {
   "t": "Uncle ambulance was taking some sick dolls to the hospital.",
@@ -121,8 +121,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_car/en/name/b051a7a043.mp3"
  },
  "오냐오냐, 아픈 친구들을 다 데려다주었으니, 이제 이현이에게 가자!": {
-  "t": "All right, all right! I've brought the sick friends to the hospital, so now let's go to Ihyun!",
-  "c": "audio/el/red_car/en/name/f91db03ff5.mp3"
+  "t": "All right! I took the sick friends to the hospital. Now let's go to Ihyun!",
+  "c": "audio/el/red_car/en/name/9c94359cec.mp3"
  },
  "구급차 삼촌도 든든하게 따라나섰어요.": {
   "t": "Uncle ambulance came along too, strong and steady.",
@@ -137,20 +137,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_car/en/name/5e19b14b4e.mp3"
  },
  "하지만 너무 오래 달린 빨간 자동차는 그만 툭, 멈춰 서고 말았어요.": {
-  "t": "But the little red car had driven for so long that it stopped with a clunk.",
-  "c": "audio/el/red_car/en/nar_5b3b06837c.mp3"
+  "t": "But the little red car drove for too long. Then it stopped with a clunk.",
+  "c": "audio/el/red_car/en/nar_d4f1c6444c.mp3"
  },
  "아이고, 힘들어. 더는 못 가겠어…": {
   "t": "Oh dear, I'm so tired. I can't go any farther...",
   "c": "audio/el/red_car/en/red_b843e713fd.mp3"
  },
  "바퀴가 무거워 꼼짝할 수가 없었지요.": {
-  "t": "Its wheels felt so heavy it couldn't move at all.",
-  "c": "audio/el/red_car/en/nar_5668c554c2.mp3"
+  "t": "Its wheels were too heavy. It could not move at all.",
+  "c": "audio/el/red_car/en/nar_8b78200654.mp3"
  },
  "그때, 저 멀리서 덜컹덜컹 든든한 소리가 들렸어요.": {
-  "t": "Just then, from far away, came a sturdy clatter, clatter sound.",
-  "c": "audio/el/red_car/en/nar_634453ae01.mp3"
+  "t": "Just then, the red car heard a sturdy clatter, clatter from far away!",
+  "c": "audio/el/red_car/en/nar_7f48731f48.mp3"
  },
  "걱정 마! 내가 도와줄게!": {
   "t": "Don't worry! I'll help you!",
@@ -161,16 +161,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_car/en/name/e8250b0e84.mp3"
  },
  "견인차가 튼튼한 고리로 빨간 자동차를 찰칵! 걸어 주었어요.": {
-  "t": "The tow truck hooked its strong hook onto the red car. Click!",
-  "c": "audio/el/red_car/en/nar_02405b688a.mp3"
+  "t": "The tow truck hooked the red car with its strong hook. Click!",
+  "c": "audio/el/red_car/en/nar_a10896f917.mp3"
  },
  "영차, 영차!": {
   "t": "Heave-ho, heave-ho!",
   "c": "audio/el/red_car/en/tow_0e6440a0ea.mp3"
  },
  "견인차가 빨간 자동차를 앞에서 끌고, 그 뒤로 다른 차들이 든든하게 따랐어요.": {
-  "t": "The tow truck pulled the red car from the front, and the other cars followed close behind.",
-  "c": "audio/el/red_car/en/nar_d04359885d.mp3"
+  "t": "The tow truck pulled the red car from the front. The other cars followed close behind.",
+  "c": "audio/el/red_car/en/nar_df074df3ec.mp3"
  },
  "맨 앞에서 끌어 주는 건 누구일까요? 골라 봐요.": {
   "t": "Who is pulling at the very front? Pick one!",
@@ -261,8 +261,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_car/en/child_5840581374.mp3"
  },
  "경찰차랑 소방차, 구급차랑 견인차도 다 여기 있네!": {
-  "t": "And the police car, the fire truck, the ambulance and the tow truck are all here too!",
-  "c": "audio/el/red_car/en/child_984f1fcdea.mp3"
+  "t": "The police car, fire truck, ambulance, and tow truck are here too!",
+  "c": "audio/el/red_car/en/child_bae6ca4829.mp3"
  },
  "이현이는 소중한 보물 자동차들을 모두 품에 안고 펄쩍펄쩍 기뻐했답니다.": {
   "t": "Ihyun hugged all the precious toy cars and jumped for joy.",
@@ -272,9 +272,13 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Now let's all go home together!",
   "c": "audio/el/red_car/en/nar_3aac6ef126.mp3"
  },
- "친구 자동차 네 대는 침대 옆 차고에 쏙. 빨간 자동차는 오늘도 손에 꼭.": {
-  "t": "Four friend cars, tucked into the garage by the bed. The red car, held tight in a hand, just like every night.",
-  "c": "audio/el/red_car/en/nar_affd154a81.mp3"
+ "친구 자동차 네 대는 침대 옆 차고에 쏙.": {
+  "t": "Four friend cars are tucked into the garage by the bed.",
+  "c": "audio/el/red_car/en/nar_a00af0b216.mp3"
+ },
+ "빨간 자동차는 오늘도 손에 꼭.": {
+  "t": "The red car is held tight in a little hand, just like every night.",
+  "c": "audio/el/red_car/en/nar_8f09dbef24.mp3"
  },
  "\"잘 자, 친구들.\"": {
   "t": "Good night, friends.",

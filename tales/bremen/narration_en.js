@@ -103,10 +103,6 @@ const NARRATION_CLIPS_EN = {
   "t": "Donkey, dog, cat, and rooster. Four friends together at last!",
   "c": "audio/tc/bremen/en/nar_6ff9e22006.mp3"
  },
- "길가 풀밭에서 노래 연습을 해요. 당나귀가 먼저 들려줄게요. 잘 듣고 똑같이 톡톡!": {
-  "t": "Let's practice singing on the grassy roadside. The donkey will go first. Listen well, then tap just the same!",
-  "c": "audio/tc/bremen/en/nar_e183cd727d.mp3"
- },
  "이번엔 세 개! 잘 들어 봐요.": {
   "t": "This time there are three! Listen carefully.",
   "c": "audio/tc/bremen/en/nar_416c139f0e.mp3"
@@ -166,10 +162,6 @@ const NARRATION_CLIPS_EN = {
  "불빛이 새어 나오는 창문이에요. 그런데 너무 높아서 아무도 안 닿아요.": {
   "t": "Light is shining out of a window. But it's so high that no one can reach it.",
   "c": "audio/tc/bremen/en/nar_859d313a97.mp3"
- },
- "서로 등에 올라서 탑을 쌓아요! 크고 무거운 친구가 맨 아래예요.": {
-  "t": "Let's climb onto each other's backs and build a tower! The biggest, heaviest friend goes at the bottom.",
-  "c": "audio/tc/bremen/en/nar_ee1eba0f6d.mp3"
  },
  "누가 맨 아래에 설까요?": {
   "t": "Who will stand at the bottom?",
@@ -286,10 +278,6 @@ const NARRATION_CLIPS_EN = {
  "도둑: \"살려 줘~!\"": {
   "t": "Robber: \"Help me~!\"",
   "c": "audio/tc/bremen/en/robber_1419decefe.mp3"
- },
- "도둑: \"그 집엔 귀신이 할퀴고, 누가 다리를 콕 찌르고, 거인이 쿵 차고, 지붕에선 재판관이 도둑 잡아라! 소리쳤어!\"": {
-  "t": "Robber: \"In that house, a ghost scratched me, someone poked my leg, a giant kicked me, and up on the roof a judge shouted, 'Catch the thief!'\"",
-  "c": "audio/tc/bremen/en/robber_2f19d0b567.mp3"
  },
  "사실은 고양이, 강아지, 당나귀, 닭이었는데 말이에요! 도둑들은 다시는 오지 않았어요.": {
   "t": "It was really a cat, a dog, a donkey, and a rooster! The robbers never came back.",

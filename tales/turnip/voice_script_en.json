@@ -115,11 +115,11 @@
   },
   {
    "text": "순무는 꿈쩍도 안 해요.",
-   "en": "The turnip won't budge.",
+   "en": "The turnip won't move at all.",
    "segs": [
     [
      "nar",
-     "The turnip won't budge.",
+     "The turnip won't move at all.",
      "tonedown:1.1"
     ]
    ]
@@ -213,11 +213,11 @@
   },
   {
    "text": "음매~ 소는 풀을 먹고 있대요. 사람 친구를 먼저 불러요!",
-   "en": "Moo~ The cow is busy eating grass. Let's call a people friend first!",
+   "en": "Moo~ The cow is busy eating grass. Let's call a human friend first!",
    "segs": [
     [
      "nar",
-     "Moo~ The cow is busy eating grass. Let's call a people friend first!",
+     "Moo~ The cow is busy eating grass. Let's call a human friend first!",
      "happy:1.1"
     ]
    ]
@@ -366,11 +366,11 @@
   },
   {
    "text": "어? 강아지랑 고양이가 서로 째려봐요.",
-   "en": "Huh? The puppy and the cat are glaring at each other.",
+   "en": "Huh? The puppy and the cat are looking mad at each other.",
    "segs": [
     [
      "nar",
-     "Huh? The puppy and the cat are glaring at each other.",
+     "Huh? The puppy and the cat are looking mad at each other.",
      "tonedown:1.2"
     ]
    ]
@@ -426,11 +426,11 @@
   },
   {
    "text": "아주 작은 생쥐가 쪼르르 나왔어요.",
-   "en": "A teeny tiny mouse scurried out.",
+   "en": "A teeny tiny mouse ran out.",
    "segs": [
     [
      "nar",
-     "A teeny tiny mouse scurried out.",
+     "A teeny tiny mouse ran out.",
      "happy:1.1"
     ]
    ]
@@ -815,7 +815,7 @@
   "쑥!": "Pop!",
   "벌렁!": "Flop!",
   "냠냠!": "Yum yum!",
-  "째릿!": "Glare!",
+  "째릿!": "Grr!",
   "하나": "One",
   "둘": "Two",
   "셋": "Three",

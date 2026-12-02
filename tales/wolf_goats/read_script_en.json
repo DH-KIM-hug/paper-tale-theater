@@ -2,7 +2,7 @@
  "mode": "read",
  "tale": "wolf_goats",
  "lang": "en",
- "title": "The Wolf and the Seven Kids",
+ "title": "The Wolf and the Seven Little Goats",
  "voices_from": "voice_script_el.json",
  "moral": "Remember what Mother says, and never open the door to a stranger.",
  "notes": "영어 읽어 주기 대본(docs/READ_MODE.md §3-4). text 는 한국어 줄(키), en 이 읽는 문장. reuse 는 voice_script_en.json 의 en 그대로, trim 은 같은 문장 경계에서 자른 것, new 만 새로 녹음한다. 배역·연기 지시는 read_script_el.json 의 같은 줄을 따른다.",
@@ -31,22 +31,22 @@
     {
      "text": "아주 먼 옛날, 엄마 염소와 일곱 마리 아기 염소가 살았어요.",
      "src": "reuse",
-     "en": "Long, long ago, a mother goat and seven little kids lived together.",
+     "en": "Long, long ago, a mother goat and seven little goats lived together.",
      "segs": [
       [
        "nar",
-       "Long, long ago, a mother goat and seven little kids lived together."
+       "Long, long ago, a mother goat and seven little goats lived together."
       ]
      ]
     },
     {
      "text": "아기 염소들은 날마다 깡충깡충, 집 안을 뛰어다녔지요.",
      "src": "new",
-     "en": "Every day the little kids hopped and skipped, boing, boing, all around the house.",
+     "en": "Every day the little goats hopped around the house, boing, boing.",
      "segs": [
       [
        "nar",
-       "Every day the little kids hopped and skipped, boing, boing, all around the house."
+       "Every day the little goats hopped around the house, boing, boing."
       ]
      ],
      "before": [
@@ -91,7 +91,7 @@
     {
      "text": "\"네, 엄마!\" 아기 염소들이 큰 소리로 대답했어요.",
      "src": "reuse",
-     "en": "Yes, Mother! The little goats answered in loud voices.",
+     "en": "Yes, Mother! The little goats answered loudly.",
      "segs": [
       [
        "kid",
@@ -100,7 +100,7 @@
       ],
       [
        "nar",
-       "The little goats answered in loud voices."
+       "The little goats answered loudly."
       ]
      ],
      "after": [
@@ -110,11 +110,11 @@
     {
      "text": "엄마는 문을 꼭 닫고, 터벅터벅 들판으로 나갔어요.",
      "src": "new",
-     "en": "Mother shut the door tight and plodded off, trudge, trudge, to the meadow.",
+     "en": "Mother shut the door tight and walked to the meadow, trudge, trudge.",
      "segs": [
       [
        "nar",
-       "Mother shut the door tight and plodded off, trudge, trudge, to the meadow."
+       "Mother shut the door tight and walked to the meadow, trudge, trudge."
       ]
      ],
      "before": [
@@ -205,7 +205,7 @@
     {
      "text": "\"목소리가 굵고 거칠어. 우리 엄마가 아니야!\" 첫째가 말했어요.",
      "src": "reuse",
-     "en": "That voice is rough. You're not our mother! said the oldest kid.",
+     "en": "That voice is rough. You're not our mother! said the oldest goat.",
      "segs": [
       [
        "kid",
@@ -214,7 +214,7 @@
       ],
       [
        "nar",
-       "said the oldest kid."
+       "said the oldest goat."
       ]
      ]
     },
@@ -240,11 +240,11 @@
     {
      "text": "문은 꽁꽁 잠긴 채 꼼짝도 하지 않았어요.",
      "src": "new",
-     "en": "The door stayed locked up tight and did not budge one bit.",
+     "en": "The door stayed locked tight and did not move.",
      "segs": [
       [
        "nar",
-       "The door stayed locked up tight and did not budge one bit."
+       "The door stayed locked tight and did not move."
       ]
      ]
     },
@@ -275,11 +275,11 @@
      "text": "집 밖에서 늑대는 아기 염소들을 속일 궁리를 했어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Outside the house, the wolf thought of a way to trick the little goats.",
+     "en": "Outside, the wolf thought of a way to trick the little goats.",
      "segs": [
       [
        "nar",
-       "Outside the house, the wolf thought of a way to trick the little goats.",
+       "Outside, the wolf thought of a way to trick the little goats.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -326,11 +326,11 @@
     {
      "text": "늑대의 목소리가 가늘고 고와졌어요.",
      "src": "reuse",
-     "en": "The wolf's voice became thin and sweet.",
+     "en": "The wolf's voice became high and sweet.",
      "segs": [
       [
        "nar",
-       "The wolf's voice became thin and sweet."
+       "The wolf's voice became high and sweet."
       ]
      ],
      "after": [
@@ -414,11 +414,11 @@
     {
      "text": "늑대는 방앗간으로 쪼르르 달려가 밀가루 자루를 찾았어요.",
      "src": "new",
-     "en": "The wolf scurried off to the mill and found a sack of flour.",
+     "en": "The wolf ran off to the mill and found a sack of flour.",
      "segs": [
       [
        "nar",
-       "The wolf scurried off to the mill and found a sack of flour."
+       "The wolf ran off to the mill and found a sack of flour."
       ]
      ]
     },
@@ -439,11 +439,11 @@
     {
      "text": "늑대는 밀가루를 발에 묻혀서, 하얀 발을 쑥 내밀었어요.",
      "src": "reuse",
-     "en": "The wolf dipped his paw in flour and stuck out a white paw.",
+     "en": "The wolf dipped his paw in flour. He stuck out a white paw.",
      "segs": [
       [
        "nar",
-       "The wolf dipped his paw in flour and stuck out a white paw."
+       "The wolf dipped his paw in flour. He stuck out a white paw."
       ]
      ],
      "before": [
@@ -515,11 +515,11 @@
     {
      "text": "그런데 들어온 건 엄마가 아니라 늑대였어요!",
      "src": "reuse",
-     "en": "But it was not Mother who came in. It was the wolf!",
+     "en": "But it was not Mother. It was the wolf!",
      "segs": [
       [
        "nar",
-       "But it was not Mother who came in. It was the wolf!"
+       "But it was not Mother. It was the wolf!"
       ]
      ],
      "before": [
@@ -535,7 +535,7 @@
     {
      "text": "\"숨자, 숨자!\" 아기 염소들이 이불 속, 빨래 바구니 속으로 쏙쏙 숨었어요.",
      "src": "reuse",
-     "en": "Hide, hide! The little goats hid in the blankets and in the laundry basket, pop, pop.",
+     "en": "Hide, hide! The little goats hid in the blankets and the laundry basket, pop, pop.",
      "segs": [
       [
        "kid",
@@ -544,7 +544,7 @@
       ],
       [
        "nar",
-       "The little goats hid in the blankets and in the laundry basket, pop, pop."
+       "The little goats hid in the blankets and the laundry basket, pop, pop."
       ]
      ],
      "before": [
@@ -556,11 +556,11 @@
     {
      "text": "막내는 두리번두리번하다가 키 큰 시계를 보았어요.",
      "src": "new",
-     "en": "The youngest looked this way and that, and then spotted the tall clock.",
+     "en": "The youngest looked this way and that. Then he saw the tall clock.",
      "segs": [
       [
        "nar",
-       "The youngest looked this way and that, and then spotted the tall clock."
+       "The youngest looked this way and that. Then he saw the tall clock."
       ]
      ],
      "before": [
@@ -588,11 +588,11 @@
     {
      "text": "\"어디 숨었나? 다 찾아낼 테다!\" 늑대가 집 안을 뒤졌어요.",
      "src": "reuse",
-     "en": "Where did you hide? I'll find every one of you! The wolf searched the house.",
+     "en": "Where did you hide? I'll find you all! The wolf searched the house.",
      "segs": [
       [
        "wolf",
-       "Where did you hide? I'll find every one of you!",
+       "Where did you hide? I'll find you all!",
        "tonedown:1.1"
       ],
       [
@@ -608,22 +608,22 @@
     {
      "text": "이불을 휙, 바구니를 뒤적뒤적. 늑대는 킁킁 냄새를 맡았어요.",
      "src": "new",
-     "en": "Whoosh went the blanket, rummage, rummage went the basket. The wolf sniffed, sniff, sniff.",
+     "en": "Whoosh went the blanket. Dig, dig through the basket. The wolf sniffed, sniff, sniff.",
      "segs": [
       [
        "nar",
-       "Whoosh went the blanket, rummage, rummage went the basket. The wolf sniffed, sniff, sniff."
+       "Whoosh went the blanket. Dig, dig through the basket. The wolf sniffed, sniff, sniff."
       ]
      ]
     },
     {
      "text": "늑대는 시계 속만 빼고, 아기 염소들을 모두 찾아내서 꿀꺽 삼켜 버렸어요.",
      "src": "reuse",
-     "en": "The wolf found all the little goats except the one in the clock, and gulped them down.",
+     "en": "The wolf found all the little goats except the one in the clock. Gulp! He swallowed them.",
      "segs": [
       [
        "nar",
-       "The wolf found all the little goats except the one in the clock, and gulped them down."
+       "The wolf found all the little goats except the one in the clock. Gulp! He swallowed them."
       ]
      ],
      "after": [
@@ -658,11 +658,11 @@
      "text": "늑대가 떠난 집 안에는 막내만 숨어 있었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "After the wolf left, only the youngest goat was hiding in the house.",
+     "en": "After the wolf left, only the youngest goat was still hiding.",
      "segs": [
       [
        "nar",
-       "After the wolf left, only the youngest goat was hiding in the house.",
+       "After the wolf left, only the youngest goat was still hiding.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -685,11 +685,11 @@
     {
      "text": "이불은 엉망진창, 의자는 와르르 넘어져 있었어요.",
      "src": "new",
-     "en": "The blankets were a jumbled mess, and the chairs were tipped over, crash, bang.",
+     "en": "The blankets were a mess. The chairs fell over, crash, bang.",
      "segs": [
       [
        "nar",
-       "The blankets were a jumbled mess, and the chairs were tipped over, crash, bang."
+       "The blankets were a mess. The chairs fell over, crash, bang."
       ]
      ]
     },
@@ -741,11 +741,11 @@
     {
      "text": "막내는 엄마 품에 안겨 훌쩍훌쩍 울었어요.",
      "src": "new",
-     "en": "The youngest buried his face in Mother and cried, sniff, sniff, sob.",
+     "en": "The youngest hugged Mother and cried, sniff, sniff.",
      "segs": [
       [
        "nar",
-       "The youngest buried his face in Mother and cried, sniff, sniff, sob.",
+       "The youngest hugged Mother and cried, sniff, sniff.",
        "sad:1.1"
       ]
      ]
@@ -787,11 +787,11 @@
      "text": "엄마와 막내는 집을 나와 늑대가 있는 나무를 찾았어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Mom and the youngest left the house and found the tree where the wolf was.",
+     "en": "Mom and the youngest left the house. They found the wolf under a tree.",
      "segs": [
       [
        "nar",
-       "Mom and the youngest left the house and found the tree where the wolf was.",
+       "Mom and the youngest left the house. They found the wolf under a tree.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -842,11 +842,11 @@
     {
      "text": "\"쉿! 늑대가 깨지 않게, 살살 배에서 아기들을 꺼내 줄게.\"",
      "src": "reuse",
-     "en": "Shh! So the wolf won't wake up, I'll gently take the little ones out of his tummy.",
+     "en": "Shh! Don't wake the wolf. I'll gently take my little ones out of his tummy.",
      "segs": [
       [
        "mom",
-       "Shh! So the wolf won't wake up, I'll gently take the little ones out of his tummy.",
+       "Shh! Don't wake the wolf. I'll gently take my little ones out of his tummy.",
        "happy"
       ]
      ]
@@ -918,11 +918,11 @@
     {
      "text": "하나, 둘, 셋… 아기 염소들이 폴짝폴짝 뛰어나왔어요.",
      "src": "new",
-     "en": "One, two, three... out hopped the little goats, boing, boing, boing.",
+     "en": "One, two, three... The little goats hopped out, boing, boing, boing.",
      "segs": [
       [
        "nar",
-       "One, two, three... out hopped the little goats, boing, boing, boing."
+       "One, two, three... The little goats hopped out, boing, boing, boing."
       ]
      ],
      "before": [
@@ -979,11 +979,11 @@
      "text": "엄마는 늑대 배에 돌멩이를 넣었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Mom put the stones into the wolf’s belly.",
+     "en": "Mom put the stones into the wolf's tummy.",
      "segs": [
       [
        "nar",
-       "Mom put the stones into the wolf’s belly.",
+       "Mom put the stones into the wolf's tummy.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -992,11 +992,11 @@
     {
      "text": "엄마가 바늘로 콕콕콕 꿰맸어요. 늑대는 아무것도 몰랐어요.",
      "src": "reuse",
-     "en": "Mother stitched with her needle, poke, poke, poke. The wolf did not notice a thing.",
+     "en": "Mother sewed up his tummy, poke, poke, poke. The wolf did not notice.",
      "segs": [
       [
        "nar",
-       "Mother stitched with her needle, poke, poke, poke. The wolf did not notice a thing."
+       "Mother sewed up his tummy, poke, poke, poke. The wolf did not notice."
       ]
      ],
      "before": [
@@ -1019,11 +1019,11 @@
      "text": "염소 가족이 물러난 뒤에도 늑대는 나무 아래에서 잤어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "After the goat family moved away, the wolf kept sleeping under the tree.",
+     "en": "The goat family went away. The wolf kept sleeping under the tree.",
      "segs": [
       [
        "nar",
-       "After the goat family moved away, the wolf kept sleeping under the tree.",
+       "The goat family went away. The wolf kept sleeping under the tree.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1032,22 +1032,22 @@
     {
      "text": "잠에서 깬 늑대가 비틀비틀 일어났어요.",
      "src": "reuse",
-     "en": "The wolf woke up and stumbled to his feet.",
+     "en": "The wolf woke up and wobbled to his feet.",
      "segs": [
       [
        "nar",
-       "The wolf woke up and stumbled to his feet."
+       "The wolf woke up and wobbled to his feet."
       ]
      ]
     },
     {
      "text": "\"아이고, 배가 무거워. 목이 말라!\"",
      "src": "reuse",
-     "en": "Oh dear, my tummy is so heavy. I'm thirsty!",
+     "en": "Oh no, my tummy is so heavy. I'm thirsty!",
      "segs": [
       [
        "wolf",
-       "Oh dear, my tummy is so heavy. I'm thirsty!",
+       "Oh no, my tummy is so heavy. I'm thirsty!",
        "tonedown:1.1"
       ]
      ],
@@ -1058,22 +1058,22 @@
     {
      "text": "뒤뚱뒤뚱, 늑대는 무거운 배를 안고 우물로 갔어요.",
      "src": "new",
-     "en": "Waddle, waddle, the wolf lugged his heavy tummy over to the well.",
+     "en": "Waddle, waddle, the wolf carried his heavy tummy to the well.",
      "segs": [
       [
        "nar",
-       "Waddle, waddle, the wolf lugged his heavy tummy over to the well."
+       "Waddle, waddle, the wolf carried his heavy tummy to the well."
       ]
      ]
     },
     {
      "text": "\"우물에서 물을 마셔야지.\"",
      "src": "reuse",
-     "en": "I must drink water from the well.",
+     "en": "I need to drink water from the well.",
      "segs": [
       [
        "wolf",
-       "I must drink water from the well.",
+       "I need to drink water from the well.",
        "tonedown:1.1"
       ]
      ],
@@ -1164,11 +1164,11 @@
      "text": "늑대가 달아난 우물가에 염소 가족이 모였어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The goat family gathered by the well after the wolf ran away.",
+     "en": "After the wolf ran away, the goat family came together by the well.",
      "segs": [
       [
        "nar",
-       "The goat family gathered by the well after the wolf ran away.",
+       "After the wolf ran away, the goat family came together by the well.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1221,11 +1221,11 @@
     {
      "text": "엄마 목소리를 잘 아는 아기 염소들은 오래오래 행복하게 살았답니다.",
      "src": "reuse",
-     "en": "The little goats who knew Mother's voice well lived happily for a long, long time.",
+     "en": "The little goats who knew Mother's voice well lived happily ever after.",
      "segs": [
       [
        "nar",
-       "The little goats who knew Mother's voice well lived happily for a long, long time."
+       "The little goats who knew Mother's voice well lived happily ever after."
       ]
      ]
     },

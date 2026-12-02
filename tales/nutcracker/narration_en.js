@@ -37,7 +37,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "아, 턱이 빠졌어!": {
-  "t": "Oh! His jaw came loose!",
+  "t": "Oh! His chin came off!",
   "c": null
  },
  "내가 너무 세게 눌렀어. 미안해.": {
@@ -45,23 +45,23 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "가만있어. 내가 턱을 감싸 줄게.": {
-  "t": "Hold still. I'll wrap up your jaw.",
+  "t": "Hold still. I'll wrap your chin.",
   "c": null
  },
  "모자띠랑 같은 파란 손수건을 찾아봐요.": {
-  "t": "Find the blue scarf that matches his hatband.",
+  "t": "Find the scarf that's the same blue as his hat band.",
   "c": null
  },
  "파란색이 꼭 같네!": {
-  "t": "The blues match!",
+  "t": "It's the same blue!",
   "c": null
  },
  "이건 노란색이네. 모자띠는 파란색이야.": {
-  "t": "That one's yellow. His hatband is blue.",
+  "t": "That one is yellow. His hat band is blue.",
   "c": null
  },
  "클라라가 파란 손수건으로 인형의 턱을 살며시 묶었어요.": {
-  "t": "Clara gently tied the blue scarf around the doll's jaw.",
+  "t": "Clara gently tied the blue scarf around the doll's chin.",
   "c": null
  },
  "이제 내 옆에서 쉬어.": {
@@ -69,7 +69,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "인형은 바구니에, 클라라는 그 곁 의자에 포근히 누웠어요.": {
-  "t": "The doll lay snug in his basket. Clara curled up in the chair beside him.",
+  "t": "The doll rested in his basket. Clara curled up in the chair beside him.",
   "c": null
  },
  "한밤중, 시계가 뎅 울렸어요.": {
@@ -113,7 +113,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "작은 꼬리들이 우르르, 구멍 속으로 쏙!": {
-  "t": "Off they went, little tails whisking into the hole!",
+  "t": "Whoosh! Their little tails zipped into the hole!",
   "c": null
  },
  "클라라, 도와줘서 고마워.": {
@@ -125,7 +125,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "응, 나야. 함께 과자 나라에 갈래?": {
-  "t": "Yes, it's me. Shall we visit the Land of Sweets?",
+  "t": "Yes, it's me! Want to visit the Land of Sweets?",
   "c": null
  },
  "좋아!": {
@@ -161,7 +161,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "저 문 안이 과자 나라야.": {
-  "t": "Through that gate is the Land of Sweets.",
+  "t": "The Land of Sweets is through that gate.",
   "c": null
  },
  "어서 와! 너희를 위한 춤이야.": {

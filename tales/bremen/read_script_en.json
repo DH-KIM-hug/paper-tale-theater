@@ -41,11 +41,11 @@
     {
      "text": "당나귀는 오랫동안 무거운 곡식 자루를 날랐어요. 이제는 힘이 없어요.",
      "src": "reuse",
-     "en": "The donkey had carried heavy sacks of grain for a very long time. Now the donkey was too tired.",
+     "en": "The donkey carried heavy sacks of grain for a long time. Now the donkey is too tired.",
      "segs": [
       [
        "nar",
-       "The donkey had carried heavy sacks of grain for a very long time. Now the donkey was too tired.",
+       "The donkey carried heavy sacks of grain for a long time. Now the donkey is too tired.",
        "sad:1.2"
       ]
      ]
@@ -80,11 +80,11 @@
     {
      "text": "당나귀는 잠깐 슬펐지만, 곧 귀를 쫑긋 세웠어요.",
      "src": "new",
-     "en": "The donkey felt sad for a moment, but soon its ears perked right up.",
+     "en": "The donkey felt sad for a moment, but soon its ears perked up.",
      "segs": [
       [
        "nar",
-       "The donkey felt sad for a moment, but soon its ears perked right up."
+       "The donkey felt sad for a moment, but soon its ears perked up."
       ]
      ],
      "after": [
@@ -151,11 +151,11 @@
     {
      "text": "덤불 뒤에서 늙은 강아지가 엉금엉금 나왔어요.",
      "src": "new",
-     "en": "Out from behind the bush crawled an old dog, slow and creaky.",
+     "en": "An old dog came slowly out from behind the bush.",
      "segs": [
       [
        "nar",
-       "Out from behind the bush crawled an old dog, slow and creaky."
+       "An old dog came slowly out from behind the bush."
       ]
      ],
      "before": [
@@ -222,11 +222,11 @@
     {
      "text": "두 친구가 마을 길을 터벅터벅 걷는데, 담장 위에서 소리가 났어요.",
      "src": "new",
-     "en": "As the two friends plodded along the village road, a sound came from up on the wall.",
+     "en": "The two friends walked slowly along the village road. Then a sound came from up on the wall.",
      "segs": [
       [
        "nar",
-       "As the two friends plodded along the village road, a sound came from up on the wall."
+       "The two friends walked slowly along the village road. Then a sound came from up on the wall."
       ]
      ]
     },
@@ -289,11 +289,11 @@
     {
      "text": "고양이는 담장에서 사뿐사뿐 뛰어내려 친구들 곁에 섰어요.",
      "src": "new",
-     "en": "The cat hopped lightly, pit-pat, down from the wall and stood beside its new friends.",
+     "en": "The cat hopped down lightly, pit-pat, and stood beside its new friends.",
      "segs": [
       [
        "nar",
-       "The cat hopped lightly, pit-pat, down from the wall and stood beside its new friends."
+       "The cat hopped down lightly, pit-pat, and stood beside its new friends."
       ]
      ],
      "after": [
@@ -383,11 +383,11 @@
     {
      "text": "닭은 푸드덕 날아 내려와 친구들 앞에 폴짝 섰어요.",
      "src": "new",
-     "en": "The rooster flapped down, flutter, flutter, and hopped right in front of the friends.",
+     "en": "The rooster flew down, flutter, flutter, and hopped in front of the friends.",
      "segs": [
       [
        "nar",
-       "The rooster flapped down, flutter, flutter, and hopped right in front of the friends."
+       "The rooster flew down, flutter, flutter, and hopped in front of the friends."
       ]
      ],
      "before": [
@@ -429,11 +429,11 @@
     {
      "text": "친구 넷은 길가 풀밭에서 신나게 노래 연습을 했어요.",
      "src": "new",
-     "en": "The four friends practiced their songs on the grassy roadside, full of cheer.",
+     "en": "The four friends happily practiced their songs on the grass by the road.",
      "segs": [
       [
        "nar",
-       "The four friends practiced their songs on the grassy roadside, full of cheer.",
+       "The four friends happily practiced their songs on the grass by the road.",
        "happy:1.1"
       ]
      ]
@@ -490,11 +490,11 @@
      "text": "노래 연습을 마친 친구 넷은 숲길로 들어섰어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "After singing practice, the four friends set off along a forest path.",
+     "en": "After practice, the four friends walked down a forest path.",
      "segs": [
       [
        "nar",
-       "After singing practice, the four friends set off along a forest path.",
+       "After practice, the four friends walked down a forest path.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -657,11 +657,11 @@
     {
      "text": "그 위에 강아지가 폴짝, 또 그 위에 고양이가 사뿐 올라갔어요.",
      "src": "new",
-     "en": "Hop! The dog climbed on top, and then, pit-pat, the cat climbed up on the dog.",
+     "en": "Hop! The dog climbed on top. Then, pit-pat, the cat climbed up.",
      "segs": [
       [
        "nar",
-       "Hop! The dog climbed on top, and then, pit-pat, the cat climbed up on the dog."
+       "Hop! The dog climbed on top. Then, pit-pat, the cat climbed up."
       ]
      ],
      "before": [
@@ -835,11 +835,11 @@
     {
      "text": "히힝! 멍멍! 야옹! 꼬끼오! 그리고 와장창, 창문으로 뛰어들었어요!",
      "src": "new",
-     "en": "Hee-haw! Woof! Meow! Cock-a-doodle-doo! And then, crash, they tumbled in through the window!",
+     "en": "Hee-haw! Woof! Meow! Cock-a-doodle-doo! And then, crash! They jumped in through the window!",
      "segs": [
       [
        "nar",
-       "Hee-haw! Woof! Meow! Cock-a-doodle-doo! And then, crash, they tumbled in through the window!",
+       "Hee-haw! Woof! Meow! Cock-a-doodle-doo! And then, crash! They jumped in through the window!",
        "happy:1.3"
       ]
      ],
@@ -923,11 +923,11 @@
      "text": "고양이는 아궁이에, 강아지는 문 앞에 누웠어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Cat lay by the fireplace, and Dog lay by the door.",
+     "en": "The cat lay by the fireplace, and the dog lay by the door.",
      "segs": [
       [
        "nar",
-       "Cat lay by the fireplace, and Dog lay by the door.",
+       "The cat lay by the fireplace, and the dog lay by the door.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -937,11 +937,11 @@
      "text": "당나귀는 짚더미에, 닭은 천장 아래 나무 위에 있었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Donkey rested in the straw, and Rooster perched on a beam overhead.",
+     "en": "The donkey rested in the straw, and the rooster sat on a beam up high.",
      "segs": [
       [
        "nar",
-       "Donkey rested in the straw, and Rooster perched on a beam overhead.",
+       "The donkey rested in the straw, and the rooster sat on a beam up high.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -965,11 +965,11 @@
     {
      "text": "아궁이에서 뭔가 반짝반짝! 도둑은 불씨인 줄 알고 손을 살며시 내밀었지요.",
      "src": "new",
-     "en": "Something twinkled in the fireplace! The robber thought it was an ember and slowly reached out his hand.",
+     "en": "Something twinkled in the fireplace! The robber thought it was a hot coal and reached out.",
      "segs": [
       [
        "nar",
-       "Something twinkled in the fireplace! The robber thought it was an ember and slowly reached out his hand.",
+       "Something twinkled in the fireplace! The robber thought it was a hot coal and reached out.",
        "whisper:1.1"
       ]
      ],
@@ -982,11 +982,11 @@
      "text": "반짝이던 것은 고양이의 두 눈이었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Those two little lights were Cat’s eyes.",
+     "en": "Those two little lights were the cat's eyes.",
      "segs": [
       [
        "nar",
-       "Those two little lights were Cat’s eyes.",
+       "Those two little lights were the cat's eyes.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -996,11 +996,11 @@
      "text": "잠에서 깬 고양이가 도둑의 손을 할퀴었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Cat woke up and scratched the robber’s hand.",
+     "en": "The cat woke up and scratched the robber's hand.",
      "segs": [
       [
        "nar",
-       "Cat woke up and scratched the robber’s hand.",
+       "The cat woke up and scratched the robber's hand.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1009,11 +1009,11 @@
     {
      "text": "도둑: \"앗, 따가워! 불씨인 줄 알았는데!\"",
      "src": "reuse",
-     "en": "Robber: \"Ouch, that stings! I thought it was a glowing ember!\"",
+     "en": "Robber: \"Ouch, that stings! I thought it was a hot coal!\"",
      "segs": [
       [
        "robber",
-       "Ouch, that stings! I thought it was a glowing ember!",
+       "Ouch, that stings! I thought it was a hot coal!",
        "toneup:1.5"
       ]
      ],
@@ -1127,13 +1127,25 @@
      ]
     },
     {
-     "text": "도둑: \"그 집엔 귀신이 할퀴고, 누가 다리를 콕 찌르고, 거인이 쿵 차고, 지붕에선 재판관이 도둑 잡아라! 소리쳤어!\"",
+     "text": "도둑: \"그 집엔 귀신이 할퀴고, 누가 다리를 콕 찌르고, 거인이 쿵 찼어!\"",
      "src": "reuse",
-     "en": "Robber: \"In that house, a ghost scratched me, someone poked my leg, a giant kicked me, and up on the roof a judge shouted, 'Catch the thief!'\"",
+     "en": "Robber: \"In that house, a ghost scratched me, someone poked my leg, and a giant kicked me!\"",
      "segs": [
       [
        "robber",
-       "In that house, a ghost scratched me, someone poked my leg, a giant kicked me, and up on the roof a judge shouted, 'Catch the thief!'",
+       "In that house, a ghost scratched me, someone poked my leg, and a giant kicked me!",
+       "toneup:1.4"
+      ]
+     ]
+    },
+    {
+     "text": "도둑: \"지붕에선 재판관이 도둑 잡아라! 소리쳤어!\"",
+     "src": "reuse",
+     "en": "Robber: \"Up on the roof, a judge shouted, 'Catch the thief!'\"",
+     "segs": [
+      [
+       "robber",
+       "Up on the roof, a judge shouted, 'Catch the thief!'",
        "toneup:1.4"
       ]
      ]

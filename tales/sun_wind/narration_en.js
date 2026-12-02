@@ -297,7 +297,7 @@ const TEXT_EN = {
  "악수!": "Shake!",
  "쨍쨍!": "Blazing!",
  "주룩주룩": "Pitter-patter",
- "펑펑": "Flurry",
+ "펑펑": "Snow, snow!",
  "반팔": "Short sleeves",
  "우비": "Raincoat",
  "외투": "Coat",

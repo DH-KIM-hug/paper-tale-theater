@@ -598,7 +598,8 @@
     if (P) camSnap(520, 280, 1);
     await T.curtain(true);
     intro.go(); // 시작 음악 (놀이)
-    await say('옛날에 상인에게 딸이 셋 있었어요. 막내 벨은 마음이 고와서 모두 \'미녀\'라고 불렀어요.');
+    await say('옛날에 상인에게 딸이 셋 있었어요.');
+    await say('막내 벨은 마음이 고와서 모두 \'미녀\'라고 불렀어요.');
     const w1 = father.wiggle(4, 600);
     await say('어느 날 배들이 가라앉아, 가족은 시골 작은 집으로 갔어요.');
     await w1;
@@ -645,11 +646,12 @@
     }, father.pos);
     (async () => { for (let i = 0; i < 6; i++) { father.hop(5, 400); await sleep(600); } })();
     if (P) T.camTo(500, 280, 1, 3200);   /* 아버지를 따라가며 궁전(빛나는 창·문)이 화면에 들어온다 */
-    await Promise.all([father.move(X(480, 500), FL, 3200, 'linear'), say('그런데 배의 짐은 남의 것이 되어, 아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.')]);
+    await Promise.all([father.move(X(480, 500), FL, 3200, 'linear'), (async () => { await say('그런데 배의 짐은 남의 것이 되었어요.'); await say('아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.'); })()]);
     await sleep(300);
     const h10 = father.hop(8, 400);
     cue('door_heavy_1', .5);
-    await say('멀리 불빛! 커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.');
+    await say('멀리 불빛!');
+    await say('커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.');
     await h10;
     SC = SCN.dining_v2; T.clear(); bgImage(T, 'dining_v2'); camSnap(500, 280, 1);
     diningBack();
@@ -728,7 +730,8 @@
     await say('죄송해요, 나리. 막내딸이 부탁한 거예요.');
     await w5;
     beast.hop(6, 500);
-    await say('나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해. 네가 돌아오든지, 딸 하나가 스스로 오든지.');
+    await say('나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해.');
+    await say('네가 돌아오든지, 딸 하나가 스스로 오든지.');
     await sleep(500);
 
     /* ===== 6. 벨의 결심 ===== */
@@ -877,10 +880,12 @@
     belle.wiggle(3, 500);
     await say('아버지가 아파요…');
     beast.hop(6, 500);
-    await say('다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요. 안 오면 나는 너무 슬플 거예요.');
+    await say('다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요.');
+    await say('안 오면 나는 너무 슬플 거예요.');
     put(T, ring, beast.x - beast.w * .28, FL - beast.h * .48); fadeIn(ring);
     const rg = (async () => { await sleep(1500); const m = ring.move(belle.x + 22, FL - 100, 900); glow(ring, 1200); sparkleSfx(T); await m; })();
-    await say('자기 전에 이 반지를 탁자에 놓으면, 아침에 여기로 돌아와요.');
+    await say('자기 전에 이 반지를 탁자에 놓아요.');
+    await say('그러면 아침에 여기로 돌아와요.');
     await rg;
     mf.hide();
     await say('꼭 돌아올게요, 약속해요.');

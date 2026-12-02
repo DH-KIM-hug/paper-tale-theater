@@ -1,8 +1,8 @@
 /* unicorn — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "언덕 위에 다현이가 서 있어요. 하늘을 올려다보고 있어요.": {
-  "t": "On a hill stands Dahyun, looking up at the sky.",
-  "c": "audio/el/unicorn/en/name/33e24938b1.mp3"
+  "t": "Dahyun stands on a hill, looking up at the sky.",
+  "c": "audio/el/unicorn/en/name/6c0ab07782.mp3"
  },
  "진짜 유니콘을 만나고 싶어요.": {
   "t": "I want to meet a real unicorn.",
@@ -65,8 +65,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/nar_06140795c6.mp3"
  },
  "다현이는 바람에 떨어진 꽃 한 송이를 살며시 주워 바구니에 쏙 넣었어요.": {
-  "t": "Dahyun gently picked up a flower the wind had dropped and popped it into her basket.",
-  "c": "audio/el/unicorn/en/name/ad5b45976b.mp3"
+  "t": "Dahyun gently picked up a flower the wind dropped. She popped it into her basket.",
+  "c": "audio/el/unicorn/en/name/e3c6829693.mp3"
  },
  "다현이는 구름 나라로 올라가 보기로 했어요.": {
   "t": "Dahyun decided to climb up to the cloud country.",
@@ -157,8 +157,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/nar_772f8c3d3e.mp3"
  },
  "고마워! 정말 맛있었어.": {
-  "t": "Thank you! That was delicious.",
-  "c": "audio/el/unicorn/en/horse_d31522e814.mp3"
+  "t": "Thank you! That was yummy.",
+  "c": "audio/el/unicorn/en/horse_80bdc98ea3.mp3"
  },
  "너도… 유니콘은 아니구나.": {
   "t": "You're not... a unicorn either.",
@@ -173,8 +173,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/kid_837955384f.mp3"
  },
  "다현이는 땅만 보며 터벅터벅 걸었어요.": {
-  "t": "Dahyun trudged along, looking only at the ground.",
-  "c": "audio/el/unicorn/en/name/6fbf3c4399.mp3"
+  "t": "Dahyun walked slowly, looking only at the ground.",
+  "c": "audio/el/unicorn/en/name/77e8e2db67.mp3"
  },
  "그때, 뒤에서 작은 소리가 났어요.": {
   "t": "Just then, a small sound came from behind.",
@@ -185,16 +185,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/nar_8aea402ab6.mp3"
  },
  "달빛 아래, 하얀 유니콘이 서 있었어요.": {
-  "t": "There in the moonlight stood a white unicorn.",
-  "c": "audio/el/unicorn/en/nar_8442343573.mp3"
+  "t": "A white unicorn stood in the moonlight.",
+  "c": "audio/el/unicorn/en/nar_129d6aa409.mp3"
  },
  "나는 계속 여기 있었어.": {
-  "t": "I was here all along.",
-  "c": "audio/el/unicorn/en/uni_13b8589e81.mp3"
+  "t": "I was here the whole time.",
+  "c": "audio/el/unicorn/en/uni_e370e17d5b.mp3"
  },
  "네가 친절한 걸 다 보고 있었어.": {
-  "t": "I saw how kind you were, every time.",
-  "c": "audio/el/unicorn/en/uni_da909726a0.mp3"
+  "t": "I saw all the kind things you did.",
+  "c": "audio/el/unicorn/en/uni_2a14cb35a0.mp3"
  },
  "유니콘…!": {
   "t": "A unicorn...!",
@@ -209,36 +209,36 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/name/25f0f32410.mp3"
  },
  "다음 날 아침, 다현이는 유니콘과 함께 집 앞 언덕으로 돌아왔어요.": {
-  "t": "The next morning, Dahyun came back to the hill by her home with the unicorn.",
-  "c": "audio/el/unicorn/en/name/c70fb4ccb2.mp3"
+  "t": "The next morning, Dahyun came back to the hill by her home. The unicorn came with her.",
+  "c": "audio/el/unicorn/en/name/89c078c337.mp3"
  },
  "다현이는 바구니 속 빨간 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.": {
-  "t": "Dahyun gently tucked the red flower from her basket into the unicorn's mane.",
-  "c": "audio/el/unicorn/en/name/8a390743da.mp3"
+  "t": "Dahyun gently put the red flower in the unicorn's mane.",
+  "c": "audio/el/unicorn/en/name/0cca562518.mp3"
  },
  "다현이는 바구니 속 주황 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.": {
-  "t": "Dahyun gently tucked the orange flower from her basket into the unicorn's mane.",
-  "c": "audio/el/unicorn/en/name/5fedb1d605.mp3"
+  "t": "Dahyun gently put the orange flower in the unicorn's mane.",
+  "c": "audio/el/unicorn/en/name/4c9b879caf.mp3"
  },
  "다현이는 바구니 속 노란 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.": {
-  "t": "Dahyun gently tucked the yellow flower from her basket into the unicorn's mane.",
-  "c": "audio/el/unicorn/en/name/2cc0fb6f75.mp3"
+  "t": "Dahyun gently put the yellow flower in the unicorn's mane.",
+  "c": "audio/el/unicorn/en/name/2249971f4a.mp3"
  },
  "다현이는 바구니 속 분홍 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.": {
-  "t": "Dahyun gently tucked the pink flower from her basket into the unicorn's mane.",
-  "c": "audio/el/unicorn/en/name/f17d4c3932.mp3"
+  "t": "Dahyun gently put the pink flower in the unicorn's mane.",
+  "c": "audio/el/unicorn/en/name/c61c990f0f.mp3"
  },
  "다현이는 바구니 속 보라 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.": {
-  "t": "Dahyun gently tucked the purple flower from her basket into the unicorn's mane.",
-  "c": "audio/el/unicorn/en/name/6d6d25cd1b.mp3"
+  "t": "Dahyun gently put the purple flower in the unicorn's mane.",
+  "c": "audio/el/unicorn/en/name/3d3a0d782f.mp3"
  },
  "다현이는 바구니 속 파란 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.": {
-  "t": "Dahyun gently tucked the blue flower from her basket into the unicorn's mane.",
-  "c": "audio/el/unicorn/en/name/080dbfb0f2.mp3"
+  "t": "Dahyun gently put the blue flower in the unicorn's mane.",
+  "c": "audio/el/unicorn/en/name/46bc4c2bf5.mp3"
  },
  "다현이는 바구니 속 하얀 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.": {
-  "t": "Dahyun gently tucked the white flower from her basket into the unicorn's mane.",
-  "c": "audio/el/unicorn/en/name/a17aec4cb3.mp3"
+  "t": "Dahyun gently put the white flower in the unicorn's mane.",
+  "c": "audio/el/unicorn/en/name/59435f6895.mp3"
  },
  "고마워, 정말 예뻐!": {
   "t": "Thank you. It's so pretty!",
@@ -257,12 +257,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/uni_2762e51555.mp3"
  },
  "창밖 언덕 위에서 유니콘 뿔이 반짝, 하늘에 별 하나가 켜졌어요.": {
-  "t": "On the hill outside the window, the unicorn's horn twinkled, and a star lit up in the sky.",
-  "c": "audio/el/unicorn/en/nar_b6411e3de4.mp3"
+  "t": "On the hill outside the window, the unicorn's horn twinkled. A star lit up in the sky.",
+  "c": "audio/el/unicorn/en/nar_c2a45a295c.mp3"
  },
  "다현이는 친절한 마음을 꼭 안고 스르르 잠이 들었어요.": {
-  "t": "Holding her kind heart close, Dahyun drifted off to sleep.",
-  "c": "audio/el/unicorn/en/name/e45ca3cf75.mp3"
+  "t": "Dahyun held her kind heart close and slowly fell asleep.",
+  "c": "audio/el/unicorn/en/name/580d15e224.mp3"
  }
 });
 Object.assign(VOICE_LINES_EN, {

@@ -1,16 +1,24 @@
 /* little_mermaid — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
- "깊고 깊은 바다 밑에 인어 나라가 있었어요. 바다 왕님과 할머니, 여섯 공주가 살았지요.": {
-  "t": "Deep, deep under the sea there was a kingdom of merfolk. The Sea King, the grandmother and six princesses lived there.",
-  "c": "audio/el/little_mermaid/en/nar_176a689b79.mp3"
+ "깊고 깊은 바다 밑에 인어 나라가 있었어요.": {
+  "t": "Deep, deep under the sea, there was a mermaid kingdom.",
+  "c": "audio/el/little_mermaid/en/nar_170d99f422.mp3"
  },
- "막내 인어공주는 조용하고 생각이 많았어요. 정원에는 배에서 떨어진 물건을 모았어요.": {
-  "t": "The youngest, the little mermaid, was quiet and thoughtful. In her garden she collected things that had fallen from ships.",
-  "c": "audio/el/little_mermaid/en/nar_5a6ebde4c2.mp3"
+ "바다 왕님과 할머니, 여섯 공주가 살았지요.": {
+  "t": "The Sea King, Grandmother, and six princesses lived there.",
+  "c": "audio/el/little_mermaid/en/nar_d9c8fd0162.mp3"
+ },
+ "막내 인어공주는 조용하고 생각이 많았어요.": {
+  "t": "The youngest, the little mermaid, was quiet and thought a lot.",
+  "c": "audio/el/little_mermaid/en/nar_f97cbedab9.mp3"
+ },
+ "정원에는 배에서 떨어진 물건을 모았어요.": {
+  "t": "In her garden, she gathered things that fell off ships.",
+  "c": "audio/el/little_mermaid/en/nar_517b7ac25e.mp3"
  },
  "나무토막과 돌을 물에 넣으면 어떻게 될까요? 바닥에 닿을 것을 골라 봐요.": {
-  "t": "If we put the wood and the stone in the water, what will happen? Pick the one that reaches the bottom.",
-  "c": "audio/el/little_mermaid/en/nar_f26f1c9b43.mp3"
+  "t": "If we put the wood and the stone in the water, what will happen? Pick the one that sinks.",
+  "c": "audio/el/little_mermaid/en/nar_6dbaa4137b.mp3"
  },
  "나무토막은 물 위에 둥둥 떠요.": {
   "t": "The piece of wood floats on the water.",
@@ -32,9 +40,13 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The anchor sank to the bottom!",
   "c": "audio/el/little_mermaid/en/nar_c0a83e5c08.mp3"
  },
- "언니들은 열다섯 살이 되면 바다 위로 올라갔어요. 드디어 막내 차례예요!": {
-  "t": "When each sister turned fifteen, she was allowed to swim up above the sea. At last it was the youngest one's turn!",
-  "c": "audio/el/little_mermaid/en/nar_20fe13ac93.mp3"
+ "언니들은 열다섯 살이 되면 바다 위로 올라갔어요.": {
+  "t": "When the sisters turned fifteen, they swam up above the sea.",
+  "c": "audio/el/little_mermaid/en/nar_1455180d7f.mp3"
+ },
+ "드디어 막내 차례예요!": {
+  "t": "At last, it's the youngest one's turn!",
+  "c": "audio/el/little_mermaid/en/nar_3d43530b43.mp3"
  },
  "조심해서 다녀오렴.": {
   "t": "Be careful, and come back safely.",
@@ -53,8 +65,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/little_mermaid/en/nar_9e3fc72feb.mp3"
  },
  "펑! 펑! 불꽃이 하늘에 피었어요.": {
-  "t": "Pop! Pop! Fireworks bloomed in the sky.",
-  "c": "audio/el/little_mermaid/en/nar_cd75bfff42.mp3"
+  "t": "Pop! Pop! Fireworks lit up the sky.",
+  "c": "audio/el/little_mermaid/en/nar_31b5da550e.mp3"
  },
  "저 사람이 왕자님이구나.": {
   "t": "So that is the prince.",
@@ -77,8 +89,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/little_mermaid/en/nar_9b04ab6f48.mp3"
  },
  "인어공주는 왕자님을 모래밭에 눕히고, 바위 뒤에 숨었어요.": {
-  "t": "The little mermaid laid the prince on the sand and hid behind a rock.",
-  "c": "audio/el/little_mermaid/en/nar_bd5a5a3d88.mp3"
+  "t": "The little mermaid put the prince on the sand and hid behind a rock.",
+  "c": "audio/el/little_mermaid/en/nar_06f04aed90.mp3"
  },
  "어머, 괜찮으세요?": {
   "t": "Oh my, are you all right?",
@@ -96,9 +108,13 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Grandmother, how do people live?",
   "c": "audio/el/little_mermaid/en/mer_8258cec317.mp3"
  },
- "사람은 땅 위에서 살고, 우리는 바다에서 살지. 사람에겐 별처럼 영원히 남는 마음이 있단다.": {
-  "t": "People live on the land, and we live in the sea. But people have a heart that lasts forever, like a star.",
-  "c": "audio/el/little_mermaid/en/granny_e66c8d2f96.mp3"
+ "사람은 땅 위에서 살고, 우리는 바다에서 살지.": {
+  "t": "People live on land, and we live in the sea.",
+  "c": "audio/el/little_mermaid/en/granny_4e512688d5.mp3"
+ },
+ "사람에겐 별처럼 영원히 남는 마음이 있단다.": {
+  "t": "But people have a heart that lasts forever, like a star.",
+  "c": "audio/el/little_mermaid/en/granny_7886404713.mp3"
  },
  "나도 왕자님 곁에서 그런 마음을 갖고 싶어요.": {
   "t": "I want to have a heart like that too, beside the prince.",
@@ -109,28 +125,32 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/little_mermaid/en/nar_ee69c25876.mp3"
  },
  "다리를 갖고 싶다고? 좋아. 대신 네 고운 목소리를 다오.": {
-  "t": "You want legs? Very well. But in return, give me your lovely voice.",
-  "c": "audio/el/little_mermaid/en/witch_cb6cd77e4e.mp3"
+  "t": "You want legs? Okay. But you must give me your lovely voice.",
+  "c": "audio/el/little_mermaid/en/witch_3394dacba6.mp3"
  },
- "다리는 조금 흔들흔들할 거야. 그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.": {
-  "t": "Your legs will wobble a little. And if the prince marries someone else, you will turn into sea foam.",
-  "c": "audio/el/little_mermaid/en/witch_46794d2efd.mp3"
+ "다리는 조금 흔들흔들할 거야.": {
+  "t": "Your legs will wobble a little.",
+  "c": "audio/el/little_mermaid/en/witch_34f6512238.mp3"
+ },
+ "그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.": {
+  "t": "And if the prince marries someone else, you will turn into sea foam.",
+  "c": "audio/el/little_mermaid/en/witch_aae93b6b24.mp3"
  },
  "그래도 갈래요.": {
   "t": "I will go anyway.",
   "c": "audio/el/little_mermaid/en/mer_82b41117ed.mp3"
  },
  "가마솥을 톡 눌러 봐요.": {
-  "t": "Tap the cauldron!",
-  "c": "audio/el/little_mermaid/en/nar_269e351bf6.mp3"
+  "t": "Tap the big pot!",
+  "c": "audio/el/little_mermaid/en/nar_76a215a05c.mp3"
  },
  "마녀가 목소리를 진주처럼 가져갔어요. 이제 인어공주는 말을 할 수 없어요.": {
   "t": "The witch took her voice away like a little pearl. Now the little mermaid could not speak.",
   "c": "audio/el/little_mermaid/en/nar_121affe833.mp3"
  },
  "새벽, 궁전 계단에서 인어공주는 약을 마셨어요.": {
-  "t": "At dawn, on the palace steps, the little mermaid drank the potion.",
-  "c": "audio/el/little_mermaid/en/nar_a7fa2e2f56.mp3"
+  "t": "At dawn, on the palace steps, the little mermaid drank the magic drink.",
+  "c": "audio/el/little_mermaid/en/nar_a339f749a2.mp3"
  },
  "꼬리가 사라지고 다리가 생겼어요! 걸음은 흔들흔들.": {
   "t": "Her tail was gone and she had legs! Her steps went wobble, wobble.",
@@ -149,8 +169,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/little_mermaid/en/prince_00d25a212a.mp3"
  },
  "정원에 바다 친구가 섞였네. 바다에 사는 친구를 찾아봐요.": {
-  "t": "Some sea friends got mixed into the garden. Let's find the friends that live in the sea.",
-  "c": "audio/el/little_mermaid/en/prince_826e768eac.mp3"
+  "t": "Some sea friends got mixed into our garden. Find the ones that live in the sea.",
+  "c": "audio/el/little_mermaid/en/prince_1df2f7ebb8.mp3"
  },
  "바다에 사는 친구는 누구일까요?": {
   "t": "Which friend lives in the sea?",
@@ -193,8 +213,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/little_mermaid/en/nar_c422c5a784.mp3"
  },
  "바다에서 온 아이 같아요. 내 귀여운 동생처럼 지내요.": {
-  "t": "You seem like a child from the sea. Stay with me like my sweet little sister.",
-  "c": "audio/el/little_mermaid/en/prince_7e1eea5086.mp3"
+  "t": "You look like a child from the sea. Stay with me, like a little sister.",
+  "c": "audio/el/little_mermaid/en/prince_8612740f8d.mp3"
  },
  "인어공주는 흔들흔들해도 왕자님과 함께 춤추었어요.": {
   "t": "Even with wobbly steps, the little mermaid danced with the prince.",
@@ -204,29 +224,41 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "You are the one who saved me on the beach!",
   "c": "audio/el/little_mermaid/en/prince_e19a3f22e6.mp3"
  },
- "왕자님은 이웃 나라 공주님과 결혼했어요. 인어공주는 말없이 웃었어요. 마음은 아팠지요.": {
-  "t": "The prince married the princess of the neighbouring kingdom. The little mermaid smiled without a word. But her heart ached.",
-  "c": "audio/el/little_mermaid/en/nar_1f9d15ebbf.mp3"
+ "왕자님은 이웃 나라 공주님과 결혼했어요.": {
+  "t": "The prince married a princess from the next kingdom.",
+  "c": "audio/el/little_mermaid/en/nar_3b6bb17eb1.mp3"
+ },
+ "인어공주는 말없이 웃었어요. 마음은 아팠지요.": {
+  "t": "The little mermaid smiled quietly, but her heart hurt.",
+  "c": "audio/el/little_mermaid/en/nar_1676bf6a62.mp3"
  },
  "새벽, 배 옆에 언니들이 올라왔어요. 긴 머리가 짧아졌어요.": {
-  "t": "At dawn, the sisters came up beside the ship. Their long hair had been cut short.",
-  "c": "audio/el/little_mermaid/en/nar_5d0b831633.mp3"
+  "t": "At dawn, the sisters came up by the ship. Their long hair was cut short.",
+  "c": "audio/el/little_mermaid/en/nar_caa19c0064.mp3"
  },
  "인어공주는 잠든 왕자님과 공주님을 보았어요. 그리고 고개를 저었지요.": {
   "t": "The little mermaid looked at the sleeping prince and princess. Then she shook her head.",
   "c": "audio/el/little_mermaid/en/nar_8872d35449.mp3"
  },
- "인어공주는 단검을 칼집째 바다에 던졌어요. 물결이 붉은 금빛으로 반짝였어요. 해가 떠올랐어요.": {
-  "t": "The little mermaid threw the dagger, still in its sheath, into the sea. The waves sparkled red and gold. The sun rose.",
-  "c": "audio/el/little_mermaid/en/nar_148dbe5cc9.mp3"
+ "인어공주는 단검을 칼집째 바다에 던졌어요.": {
+  "t": "The little mermaid threw the dagger, still in its case, into the sea.",
+  "c": "audio/el/little_mermaid/en/nar_249d0627fc.mp3"
+ },
+ "물결이 붉은 금빛으로 반짝였어요. 해가 떠올랐어요.": {
+  "t": "The waves sparkled red and gold. The sun rose.",
+  "c": "audio/el/little_mermaid/en/nar_f76c9689e3.mp3"
  },
  "인어공주는 반짝이는 거품이 되어 하늘로 둥실 올라갔어요.": {
   "t": "The little mermaid turned into shining bubbles and floated up into the sky.",
   "c": "audio/el/little_mermaid/en/nar_3beef0126a.mp3"
  },
- "인어공주는 부드러운 바닷바람이 되었어요. 길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.": {
-  "t": "The little mermaid became a soft sea breeze. She pushes the sails of lost ships, and sends a cool wind on hot days.",
-  "c": "audio/el/little_mermaid/en/nar_24b8fcbe08.mp3"
+ "인어공주는 부드러운 바닷바람이 되었어요.": {
+  "t": "The little mermaid became a soft sea breeze.",
+  "c": "audio/el/little_mermaid/en/nar_19c6f3799a.mp3"
+ },
+ "길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.": {
+  "t": "She pushes the sails of lost ships, and sends a cool wind on hot days.",
+  "c": "audio/el/little_mermaid/en/nar_7aaf0ae299.mp3"
  },
  "거품 빛을 톡 눌러 인사해요.": {
   "t": "Tap the bubble light to say hello!",
@@ -249,11 +281,18 @@ Object.assign(VOICE_LINES_EN, {
   "audio/el/little_mermaid/en/sisd_d291e46dca.mp3",
   "audio/el/little_mermaid/en/sise_7c1be607b2.mp3"
  ],
- "ch2": [
-  "audio/el/little_mermaid/en/sisa_34792cc0f7.mp3",
-  "audio/el/little_mermaid/en/sisb_f5c0724b74.mp3",
-  "audio/el/little_mermaid/en/sisc_97f7c7a89a.mp3",
-  "audio/el/little_mermaid/en/sisd_fef8cb7cc6.mp3",
-  "audio/el/little_mermaid/en/sise_d61e53e64b.mp3"
+ "ch2a": [
+  "audio/el/little_mermaid/en/sisa_7073d35154.mp3",
+  "audio/el/little_mermaid/en/sisb_5ca8760c5b.mp3",
+  "audio/el/little_mermaid/en/sisc_80d841497c.mp3",
+  "audio/el/little_mermaid/en/sisd_c9c58844fb.mp3",
+  "audio/el/little_mermaid/en/sise_42124f0d12.mp3"
+ ],
+ "ch2b": [
+  "audio/el/little_mermaid/en/sisa_09cdf649ab.mp3",
+  "audio/el/little_mermaid/en/sisb_5fd5ee7f91.mp3",
+  "audio/el/little_mermaid/en/sisc_92d9db17e2.mp3",
+  "audio/el/little_mermaid/en/sisd_8c144cb61e.mp3",
+  "audio/el/little_mermaid/en/sise_6ecc3a61b8.mp3"
  ]
 });

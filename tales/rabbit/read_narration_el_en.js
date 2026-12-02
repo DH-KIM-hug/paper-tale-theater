@@ -25,8 +25,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/rabbit_d40f11272f.mp3"
  },
  "숲속 길에서 토끼와 거북이가 마주 섰어요.": {
-  "t": "Rabbit and Tortoise stood face to face on the forest path.",
-  "c": "audio/el/rabbit/en/nar_e60e69f644.mp3"
+  "t": "The rabbit and the turtle stood face to face on the forest path.",
+  "c": "audio/el/rabbit/en/nar_f16f464338.mp3"
  },
  "토끼는 거북이의 짧은 다리를 보고 킥킥 웃었어요.": {
   "t": "The rabbit looked at the turtle's short little legs and giggled.",
@@ -51,8 +51,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/turtle_01d6bf9c92.mp3"
  },
  "거북이는 느릿느릿 걸어도 한 번 마음먹으면 끝까지 하는 친구였거든요.": {
-  "t": "The turtle plodded along ever so slowly, but once he made up his mind, he never gave up.",
-  "c": "audio/el/rabbit/en/nar_90a1e069b2.mp3"
+  "t": "The turtle walked very slowly. But once he set his mind to something, he never gave up.",
+  "c": "audio/el/rabbit/en/nar_98f394ae78.mp3"
  },
  "\"숲속 친구들한테 응원해 달라고 하자!\"": {
   "t": "\"Let's ask our forest friends to cheer for us!\"",
@@ -67,8 +67,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/nar_dfa3b8de22.mp3"
  },
  "똑똑! 문을 두드리자 오리, 소, 돼지, 강아지가 얼굴을 쏙 내밀었어요.": {
-  "t": "Knock, knock! When the owl tapped on the doors, the duck, the cow, the pig and the puppy all peeked out.",
-  "c": "audio/el/rabbit/en/nar_329f276d62.mp3"
+  "t": "Knock, knock! The owl knocked on the doors. The duck, the cow, the pig, and the puppy peeked out.",
+  "c": "audio/el/rabbit/en/nar_c56d9d857c.mp3"
  },
  "닭이랑 양이랑 고양이도 초대장을 받았어요!": {
   "t": "The rooster, the sheep, and the cat got invitations too!",
@@ -91,12 +91,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/nar_0adb773985.mp3"
  },
  "모두 응원석에 옹기종기 앉아 두근두근 경주를 기다렸지요.": {
-  "t": "Everyone snuggled up together in the cheering seats, hearts going pitter-patter, waiting for the race.",
-  "c": "audio/el/rabbit/en/nar_42b3dae196.mp3"
+  "t": "Everyone sat close together in the cheering seats. Their hearts went pitter-patter while they waited.",
+  "c": "audio/el/rabbit/en/nar_01364d7b3d.mp3"
  },
  "토끼와 거북이는 친구들 앞 출발선에 나란히 섰어요.": {
-  "t": "Rabbit and Tortoise lined up at the start in front of their friends.",
-  "c": "audio/el/rabbit/en/nar_5daf6fdcb9.mp3"
+  "t": "The rabbit and the turtle lined up at the start, in front of their friends.",
+  "c": "audio/el/rabbit/en/nar_e5d7f23d1a.mp3"
  },
  "달리기 전에 준비 운동을 해요.": {
   "t": "Before the race, let's do warm-up exercises.",
@@ -119,12 +119,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/nar_fa74009286.mp3"
  },
  "친구들은 모두 숨을 죽이고 두근두근 북을 바라보았어요.": {
-  "t": "All the friends held their breath, hearts thumping, and stared at the drum.",
-  "c": "audio/el/rabbit/en/nar_be9d76a7bc.mp3"
+  "t": "All the friends held their breath and stared at the drum. Their hearts went thump, thump.",
+  "c": "audio/el/rabbit/en/nar_4756f64075.mp3"
  },
  "둥둥! 북소리가 쿵쿵 울리자 둘은 나란히 출발했어요.": {
-  "t": "Boom, boom! The drum thumped and thundered, and off they went, side by side.",
-  "c": "audio/el/rabbit/en/nar_d28199db42.mp3"
+  "t": "Boom, boom! The drum thumped and thundered. Then they started off, side by side.",
+  "c": "audio/el/rabbit/en/nar_84a3def022.mp3"
  },
  "토끼는 쌩~ 거북이는 엉금 한 발!": {
   "t": "The rabbit zooms off~ The turtle takes one slow step!",
@@ -135,8 +135,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/nar_ac8679647f.mp3"
  },
  "돌멩이도 개울도 폴짝폴짝, 눈 깜짝할 사이에 지나갔지요.": {
-  "t": "Hop, hop! Over the rocks and across the stream, quick as a wink.",
-  "c": "audio/el/rabbit/en/nar_61e7ba5ee4.mp3"
+  "t": "Hop, hop! Over the rocks and across the stream, in a flash.",
+  "c": "audio/el/rabbit/en/nar_d270673812.mp3"
  },
  "금세 언덕 위 나무 그늘까지 왔어요.": {
   "t": "Soon the rabbit reached the shady tree on the hill.",
@@ -171,8 +171,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/nar_817f3f62bd.mp3"
  },
  "구름도 뭉게뭉게 다가와 해님을 살며시 가려 주었어요.": {
-  "t": "A fluffy, puffy cloud drifted over, soft and slow, and covered up the sun.",
-  "c": "audio/el/rabbit/en/nar_e18eae527c.mp3"
+  "t": "A fluffy cloud drifted over. It covered up the sun, soft and slow.",
+  "c": "audio/el/rabbit/en/nar_7fbf7d1d08.mp3"
  },
  "토끼가 쿨쿨 잠이 들었어요.": {
   "t": "The rabbit fell fast asleep. Zzz.",
@@ -195,8 +195,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/nar_dfd732b261.mp3"
  },
  "토끼가 자는 동안, 거북이는 숲속 경주 길을 따라갔어요.": {
-  "t": "While Rabbit slept, Tortoise followed the race path through the forest.",
-  "c": "audio/el/rabbit/en/nar_efb8fc2173.mp3"
+  "t": "While the rabbit slept, the turtle followed the race path through the forest.",
+  "c": "audio/el/rabbit/en/nar_45720dbaf9.mp3"
  },
  "그동안 거북이는? 엉금엉금 걷고 있어요.": {
   "t": "Meanwhile, what about the turtle? Plod, plod, walking along.",
@@ -222,8 +222,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/nar_270b564c7b.mp3"
  },
  "첨벙첨벙, 거북이는 물살을 가르며 헤엄쳤어요.": {
-  "t": "Splish, splash! The turtle paddled right through the rippling water.",
-  "c": "audio/el/rabbit/en/nar_535fbafe55.mp3"
+  "t": "Splish, splash! The turtle paddled right through the water.",
+  "c": "audio/el/rabbit/en/nar_551e3917d8.mp3"
  },
  "물고기랑 같이 개울을 건넜어요!": {
   "t": "The turtle crossed the stream with the fish!",
@@ -234,8 +234,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/nar_c685c4b2a2.mp3"
  },
  "영차, 영차. 거북이는 느릿느릿, 그래도 멈추지 않고 올라갔어요.": {
-  "t": "Heave-ho, heave-ho. Slowly, slowly, but without stopping, the turtle climbed on up.",
-  "c": "audio/el/rabbit/en/nar_a9ff967d00.mp3"
+  "t": "Heave-ho, heave-ho! Slowly, slowly, the turtle climbed up and never stopped.",
+  "c": "audio/el/rabbit/en/nar_5cd552523c.mp3"
  },
  "영차! 언덕 꼭대기에 올라왔어요.": {
   "t": "Heave-ho! The turtle reached the top of the hill.",
@@ -245,8 +245,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "언덕을 오른 거북이가 토끼가 자는 나무 곁에 왔어요.": {
-  "t": "At the top of the hill, Tortoise reached the tree where Rabbit slept.",
-  "c": "audio/el/rabbit/en/nar_1b091f98c4.mp3"
+  "t": "At the top of the hill, the turtle reached the tree where the rabbit slept.",
+  "c": "audio/el/rabbit/en/nar_4662b6c996.mp3"
  },
  "위에는 쿨쿨 자는 토끼, 아래에는 거북이!": {
   "t": "Up above, the rabbit sleeps. Down below, the turtle!",
@@ -265,8 +265,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/nar_ebab0ffa3c.mp3"
  },
  "그때 닭이 큰 소리로 울었어요. 꼬끼오!": {
-  "t": "Just then the rooster crowed as loud as he could. Cock-a-doodle-doo!",
-  "c": "audio/el/rabbit/en/nar_c1cc2bb6d9.mp3"
+  "t": "Just then, the rooster crowed loudly. Cock-a-doodle-doo!",
+  "c": "audio/el/rabbit/en/nar_b7b0563333.mp3"
  },
  "토끼가 벌떡 일어났어요! \"앗, 내가 잠들었네!\"": {
   "t": "The rabbit jumped right up! \"Oh no, I fell asleep!\"",
@@ -276,8 +276,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "거북이가 결승선 가까이 오자 친구들이 몸을 쭉 내밀었어요.": {
-  "t": "As Tortoise neared the finish line, the friends leaned forward to watch.",
-  "c": "audio/el/rabbit/en/nar_eff95db2f4.mp3"
+  "t": "As the turtle neared the finish line, the friends leaned forward to watch.",
+  "c": "audio/el/rabbit/en/nar_61b9c024a8.mp3"
  },
  "응원하던 친구들이 모두 일어났어요!": {
   "t": "All the cheering friends stood up!",
@@ -292,8 +292,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/turtle_ff31c2d746.mp3"
  },
  "거북이는 후우 숨을 크게 쉬고 마지막 한 발을 쿵 내디뎠어요.": {
-  "t": "The turtle took a big, deep breath, whoosh, and stomped out one last step. Thump!",
-  "c": "audio/el/rabbit/en/nar_89a30cae86.mp3"
+  "t": "The turtle took a big breath, whoosh, and took one last step. Thump!",
+  "c": "audio/el/rabbit/en/nar_ed1ca7c0ff.mp3"
  },
  "찰칵! 둘이 결승선에 닿는 순간이 사진에 담겼어요.": {
   "t": "Click! A photo caught the moment they reached the finish line.",
@@ -308,8 +308,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/nar_bed644769d.mp3"
  },
  "경주가 끝나고, 거북이는 시상대 위로 올라갔어요.": {
-  "t": "After the race, Tortoise climbed onto the prize stand.",
-  "c": "audio/el/rabbit/en/nar_7f9a78dfab.mp3"
+  "t": "After the race, the turtle climbed onto the prize stand.",
+  "c": "audio/el/rabbit/en/nar_d6ceb40a1a.mp3"
  },
  "시상식이에요! 응원하던 친구들이 파도타기를 해요.": {
   "t": "It's the award ceremony! The cheering friends do the wave.",
@@ -320,8 +320,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/nar_6112771d0d.mp3"
  },
  "거북이는 반짝반짝 메달을 목에 걸고 활짝 웃었어요.": {
-  "t": "The turtle wore the sparkly, twinkly medal around his neck and smiled a great big smile.",
-  "c": "audio/el/rabbit/en/nar_a5dd738952.mp3"
+  "t": "The turtle wore the sparkly medal around his neck and smiled a big smile.",
+  "c": "audio/el/rabbit/en/nar_9cc14fa65e.mp3"
  },
  "토끼가 다가와 말했어요.": {
   "t": "The rabbit came over and said,",

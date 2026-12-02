@@ -2,7 +2,7 @@
 // 줄: id, key(녹음 맵 열쇠 = 한국어 글), keyEn(영어 맵 열쇠, 홈만 영어 글), mode(play|read|both|home), tpl/tplEn(화면 글 템플릿), en(영어 글), g(영어 대명사 자리)
 //     ko/enRec: 그 언어 녹음 {seg, segs, voice, model, settings, tag, whole, n(이름 조각 번호|null), send(이름 조각 보낼 글), pieces[{k:S|N|K, tpl, gap, url|urls, slots, g}], orig, url, urlLook, chars, look?}
 //     서버는 이름 조각(pieces[n])만 녹음한다(앞뒤 조각 글은 previous_text/next_text 문맥). 고정 조각은 앱 묶음에 있고 기기에서 합친다(engine/names.js)
-export const NAME_LINES_VERSION = "nl3-d243c5b4d6";
+export const NAME_LINES_VERSION = "nl3-ba4bb30b83";
 export const NAME_LINES = {
  "kkultteok": [
   {
@@ -3889,8 +3889,8 @@ export const NAME_LINES = {
    "keyEn": "밥 먹을 때도 냠냠, 잠잘 때도 쌔근, 언제나 손에 꼭 쥐고 있었지요.",
    "mode": "both",
    "tpl": "밥 먹을 때도 냠냠, 잠잘 때도 쌔근, 언제나 손에 꼭 쥐고 있었지요.",
-   "en": "Munch munch at mealtime, snore snore at bedtime, Ihyun always held the red car tight.",
-   "tplEn": "Munch munch at mealtime, snore snore at bedtime, {B_en} always held the red car tight.",
+   "en": "Munch, munch at mealtime. Snore, snore at bedtime. Ihyun always held the red car tight.",
+   "tplEn": "Munch, munch at mealtime. Snore, snore at bedtime. {B_en} always held the red car tight.",
    "ko": null,
    "enRec": {
     "seg": null,
@@ -3898,20 +3898,20 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.5,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.35
+     "style": 0.7
     },
-    "tag": "[warm, playful rhythm, slow]",
+    "tag": "",
     "whole": false,
     "n": 1,
     "send": "{B_en}",
     "pieces": [
      {
       "k": "S",
-      "tpl": "Munch munch at mealtime, snore snore at bedtime,",
-      "gap": 0.22,
-      "url": "audio/el/red_car/parts/en_f2d5f7aefb7b.mp3"
+      "tpl": "Munch, munch at mealtime. Snore, snore at bedtime.",
+      "gap": 0.36,
+      "url": "audio/el/red_car/parts/en_d69f57ccd2d7.mp3"
      },
      {
       "k": "N",
@@ -3926,13 +3926,13 @@ export const NAME_LINES = {
       "k": "S",
       "tpl": "always held the red car tight.",
       "gap": 0,
-      "url": "audio/el/red_car/parts/en_c63e3eb92491.mp3"
+      "url": "audio/el/red_car/parts/en_15201aeef0e4.mp3"
      }
     ],
     "orig": {
      "B_en": "Ee-hyun"
     },
-    "url": "audio/el/red_car/en/name/fe55716d38.mp3",
+    "url": "audio/el/red_car/en/name/0177046eb9.mp3",
     "urlLook": {},
     "chars": 7
    },
@@ -3999,8 +3999,8 @@ export const NAME_LINES = {
    "keyEn": "노느라 그만 빨간 자동차를 톡, 놓고 말았어요.",
    "mode": "both",
    "tpl": "노느라 그만 빨간 자동차를 톡, 놓고 말았어요.",
-   "en": "Ihyun was so busy playing that the red car slipped out, plop, onto the grass.",
-   "tplEn": "{B_en} was so busy playing that the red car slipped out, plop, onto the grass.",
+   "en": "Ihyun was busy playing. Plop! The red car slipped onto the grass.",
+   "tplEn": "{B_en} was busy playing. Plop! The red car slipped onto the grass.",
    "ko": null,
    "enRec": {
     "seg": null,
@@ -4008,11 +4008,11 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.5,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.35
+     "style": 0.7
     },
-    "tag": "[gentle]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{B_en}",
@@ -4028,15 +4028,15 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "was so busy playing that the red car slipped out, plop, onto the grass.",
+      "tpl": "was busy playing. Plop! The red car slipped onto the grass.",
       "gap": 0,
-      "url": "audio/el/red_car/parts/en_4798b0559b21.mp3"
+      "url": "audio/el/red_car/parts/en_fd67fe1a57fd.mp3"
      }
     ],
     "orig": {
      "B_en": "Ee-hyun"
     },
-    "url": "audio/el/red_car/en/name/a1456fbf65.mp3",
+    "url": "audio/el/red_car/en/name/3dc7f086d3.mp3",
     "urlLook": {},
     "chars": 7
    },
@@ -4048,8 +4048,8 @@ export const NAME_LINES = {
    "keyEn": "빨간 자동차는 홀로 남았어요. 이현이를 찾기로 했어요. 용기 있게 출발!",
    "mode": "both",
    "tpl": "빨간 자동차는 홀로 남았어요. {B:이를/를} 찾기로 했어요. 용기 있게 출발!",
-   "en": "The little red car, all alone, decided to go and find Ihyun. Off it went, brave and bold!",
-   "tplEn": "The little red car, all alone, decided to go and find {B_en}. Off it went, brave and bold!",
+   "en": "The little red car was all alone. It decided to find Ihyun. It drove off bravely!",
+   "tplEn": "The little red car was all alone. It decided to find {B_en}. It drove off bravely!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -4098,24 +4098,24 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.5,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.35
+     "style": 0.7
     },
-    "tag": "[warm, building courage]",
+    "tag": "",
     "whole": false,
     "n": 1,
-    "send": "decided to go and find {B_en}.",
+    "send": "It decided to find {B_en}.",
     "pieces": [
      {
       "k": "S",
-      "tpl": "The little red car, all alone,",
-      "gap": 0.22,
-      "url": "audio/el/red_car/parts/en_d98a6c2e9d94.mp3"
+      "tpl": "The little red car was all alone.",
+      "gap": 0.36,
+      "url": "audio/el/red_car/parts/en_b077bc1b1a13.mp3"
      },
      {
       "k": "N",
-      "tpl": "decided to go and find {B_en}.",
+      "tpl": "It decided to find {B_en}.",
       "gap": 0.36,
       "slots": [
        "B"
@@ -4124,17 +4124,17 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "Off it went, brave and bold!",
+      "tpl": "It drove off bravely!",
       "gap": 0,
-      "url": "audio/el/red_car/parts/en_39b1b0671891.mp3"
+      "url": "audio/el/red_car/parts/en_b261bcb8ffc1.mp3"
      }
     ],
     "orig": {
      "B_en": "Ee-hyun"
     },
-    "url": "audio/el/red_car/en/name/317d0aa080.mp3",
+    "url": "audio/el/red_car/en/name/9f70654551.mp3",
     "urlLook": {},
-    "chars": 31
+    "chars": 27
    },
    "g": []
   },
@@ -4600,8 +4600,8 @@ export const NAME_LINES = {
    "keyEn": "오냐오냐, 아픈 친구들을 다 데려다주었으니, 이제 이현이에게 가자!",
    "mode": "both",
    "tpl": "오냐오냐, 아픈 친구들을 다 데려다주었으니, 이제 {B:이에게/에게} 가자!",
-   "en": "All right, all right! I've brought the sick friends to the hospital, so now let's go to Ihyun!",
-   "tplEn": "All right, all right! I've brought the sick friends to the hospital, so now let's go to {B_en}!",
+   "en": "All right! I took the sick friends to the hospital. Now let's go to Ihyun!",
+   "tplEn": "All right! I took the sick friends to the hospital. Now let's go to {B_en}!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -4644,24 +4644,24 @@ export const NAME_LINES = {
     "voice": "qAZH0aMXY8tw1QufPN0D",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[kind uncle voice, deep, reassuring, unhurried]",
+    "tag": "[warmly]",
     "whole": false,
     "n": 1,
-    "send": "so now let's go to {B_en}!",
+    "send": "Now let's go to {B_en}!",
     "pieces": [
      {
       "k": "S",
-      "tpl": "All right, all right! I've brought the sick friends to the hospital,",
-      "gap": 0.22,
-      "url": "audio/el/red_car/parts/en_66911a8a6752.mp3"
+      "tpl": "All right! I took the sick friends to the hospital.",
+      "gap": 0.36,
+      "url": "audio/el/red_car/parts/en_1fbfc3515dd5.mp3"
      },
      {
       "k": "N",
-      "tpl": "so now let's go to {B_en}!",
+      "tpl": "Now let's go to {B_en}!",
       "gap": 0,
       "slots": [
        "B"
@@ -4672,9 +4672,9 @@ export const NAME_LINES = {
     "orig": {
      "B_en": "Ee-hyun"
     },
-    "url": "audio/el/red_car/en/name/f91db03ff5.mp3",
+    "url": "audio/el/red_car/en/name/9c94359cec.mp3",
     "urlLook": {},
-    "chars": 27
+    "chars": 24
    },
    "g": []
   },
@@ -5198,8 +5198,8 @@ export const NAME_LINES = {
    "keyEn": "방 안에는 파란 블록, 노란 오리, 그리고 반짝반짝 빨간 자동차가 있었지요.",
    "mode": "read",
    "tpl": "방 안에는 파란 블록, 노란 오리, 그리고 반짝반짝 빨간 자동차가 있었지요.",
-   "en": "In his room were a blue block, a yellow duck, and a shiny, sparkly little red car.",
-   "tplEn": "In {B_g:his/her} room were a blue block, a yellow duck, and a shiny, sparkly little red car.",
+   "en": "His room had a blue block, a yellow duck, and a sparkly red car.",
+   "tplEn": "{B_g:His/Her} room had a blue block, a yellow duck, and a sparkly red car.",
    "ko": null,
    "enRec": {
     "seg": null,
@@ -5207,25 +5207,25 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.5,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.35
+     "style": 0.7
     },
-    "tag": "[calm, warm storytelling, slow, unhurried]",
+    "tag": "",
     "whole": true,
     "n": null,
     "send": null,
     "pieces": [
      {
       "k": "S",
-      "tpl": "In {B_g:his/her} room were a blue block, a yellow duck, and a shiny, sparkly little red car.",
+      "tpl": "{B_g:His/Her} room had a blue block, a yellow duck, and a sparkly red car.",
       "gap": 0
      }
     ],
     "orig": {},
-    "url": "audio/el/red_car/en/nar_332916f959.mp3",
+    "url": "audio/el/red_car/en/nar_6b70cf97c3.mp3",
     "urlLook": {
-     "Bg": "audio/el/red_car/look/Bg/en/name/431f05cbd1.mp3"
+     "Bg": "audio/el/red_car/look/Bg/en/name/8ada9f3b56.mp3"
     },
     "chars": 0
    },
@@ -5607,8 +5607,8 @@ export const NAME_LINES = {
    "keyEn": "이현이가 떠난 자리에 빨간 자동차만 혼자 남았어요.",
    "mode": "read",
    "tpl": "{B:이가/가} 떠난 자리에 빨간 자동차만 혼자 남았어요.",
-   "en": "Ihyun went away, and the red car was left all alone on the grass.",
-   "tplEn": "{B_en} went away, and the red car was left all alone on the grass.",
+   "en": "Ihyun went away. The red car was all alone on the grass.",
+   "tplEn": "{B_en} went away. The red car was all alone on the grass.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -5651,11 +5651,11 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.5,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.35
+     "style": 0.7
     },
-    "tag": "[calm, warm, gentle storytelling]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{B_en}",
@@ -5671,13 +5671,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "went away, and the red car was left all alone on the grass.",
+      "tpl": "went away. The red car was all alone on the grass.",
       "gap": 0,
-      "url": "audio/el/red_car/parts/en_1b0281089ef1.mp3"
+      "url": "audio/el/red_car/parts/en_7a0a5c70cfc3.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/red_car/en/name/0e06eb2d2d.mp3",
+    "url": "audio/el/red_car/en/name/072bc65a47.mp3",
     "urlLook": {},
     "chars": 5
    },
@@ -5691,8 +5691,8 @@ export const NAME_LINES = {
    "keyEn": "언덕 위에 다현이가 서 있어요. 하늘을 올려다보고 있어요.",
    "mode": "both",
    "tpl": "언덕 위에 {A:이가/가} 서 있어요. 하늘을 올려다보고 있어요.",
-   "en": "On a hill stands Dahyun, looking up at the sky.",
-   "tplEn": "On a hill stands {A_en}, looking up at the sky.",
+   "en": "Dahyun stands on a hill, looking up at the sky.",
+   "tplEn": "{A_en} stands on a hill, looking up at the sky.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -5735,19 +5735,19 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[calm, warm storytelling, slow, unhurried]",
+    "tag": "",
     "whole": false,
     "n": 0,
-    "send": "On a hill stands {A_en},",
+    "send": "{A_en}",
     "pieces": [
      {
       "k": "N",
-      "tpl": "On a hill stands {A_en},",
-      "gap": 0.16,
+      "tpl": "{A_en}",
+      "gap": 0.05,
       "slots": [
        "A"
       ],
@@ -5755,15 +5755,15 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "looking up at the sky.",
+      "tpl": "stands on a hill, looking up at the sky.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_67407e736c39.mp3"
+      "url": "audio/el/unicorn/parts/en_35f086b40259.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/33e24938b1.mp3",
+    "url": "audio/el/unicorn/en/name/6c0ab07782.mp3",
     "urlLook": {},
-    "chars": 24
+    "chars": 6
    },
    "g": []
   },
@@ -5773,8 +5773,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 바람에 떨어진 꽃 한 송이를 살며시 주워 바구니에 쏙 넣었어요.",
    "mode": "both",
    "tpl": "{A:이는/는} 바람에 떨어진 꽃 한 송이를 살며시 주워 바구니에 쏙 넣었어요.",
-   "en": "Dahyun gently picked up a flower the wind had dropped and popped it into her basket.",
-   "tplEn": "{A_en} gently picked up a flower the wind had dropped and popped it into {A_g:his/her} basket.",
+   "en": "Dahyun gently picked up a flower the wind dropped. She popped it into her basket.",
+   "tplEn": "{A_en} gently picked up a flower the wind dropped. {A_g:He/She} popped it into {A_g:his/her} basket.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -5817,11 +5817,11 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[warm, playful, light, storybook tone]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -5837,19 +5837,19 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "gently picked up a flower the wind had dropped and popped it into {A_g:his/her} basket.",
+      "tpl": "gently picked up a flower the wind dropped. {A_g:He/She} popped it into {A_g:his/her} basket.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_c8916b8e5d35.mp3",
+      "url": "audio/el/unicorn/parts/en_2b241785f077.mp3",
       "urls": {
-       "b": "audio/el/unicorn/parts/en_9e625ddab68c.mp3",
-       "g": "audio/el/unicorn/parts/en_c8916b8e5d35.mp3"
+       "b": "audio/el/unicorn/parts/en_8c4e3ecc4130.mp3",
+       "g": "audio/el/unicorn/parts/en_2b241785f077.mp3"
       }
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/ad5b45976b.mp3",
+    "url": "audio/el/unicorn/en/name/e3c6829693.mp3",
     "urlLook": {
-     "Ab": "audio/el/unicorn/look/Ab/en/name/fe57beb4c4.mp3"
+     "Ab": "audio/el/unicorn/look/Ab/en/name/2135976d72.mp3"
     },
     "chars": 6
    },
@@ -6273,8 +6273,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 땅만 보며 터벅터벅 걸었어요.",
    "mode": "both",
    "tpl": "{A:이는/는} 땅만 보며 터벅터벅 걸었어요.",
-   "en": "Dahyun trudged along, looking only at the ground.",
-   "tplEn": "{A_en} trudged along, looking only at the ground.",
+   "en": "Dahyun walked slowly, looking only at the ground.",
+   "tplEn": "{A_en} walked slowly, looking only at the ground.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -6317,11 +6317,11 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[slow, soft, trudging rhythm]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -6337,13 +6337,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "trudged along, looking only at the ground.",
+      "tpl": "walked slowly, looking only at the ground.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_fb25f0b395f2.mp3"
+      "url": "audio/el/unicorn/parts/en_8280edbcdc72.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/6fbf3c4399.mp3",
+    "url": "audio/el/unicorn/en/name/77e8e2db67.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -6513,8 +6513,8 @@ export const NAME_LINES = {
    "keyEn": "다음 날 아침, 다현이는 유니콘과 함께 집 앞 언덕으로 돌아왔어요.",
    "mode": "both",
    "tpl": "다음 날 아침, {A:이는/는} 유니콘과 함께 집 앞 언덕으로 돌아왔어요.",
-   "en": "The next morning, Dahyun came back to the hill by her home with the unicorn.",
-   "tplEn": "The next morning, {A_en} came back to the hill by {A_g:his/her} home with the unicorn.",
+   "en": "The next morning, Dahyun came back to the hill by her home. The unicorn came with her.",
+   "tplEn": "The next morning, {A_en} came back to the hill by {A_g:his/her} home. The unicorn came with {A_g:his/her}.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -6563,11 +6563,11 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[warm, calm, gentle storybook ending tone, slow]",
+    "tag": "",
     "whole": false,
     "n": 1,
     "send": "{A_en}",
@@ -6576,7 +6576,7 @@ export const NAME_LINES = {
       "k": "S",
       "tpl": "The next morning,",
       "gap": 0.22,
-      "url": "audio/el/unicorn/parts/en_f4c4607d8d04.mp3"
+      "url": "audio/el/unicorn/parts/en_c81691fdb20e.mp3"
      },
      {
       "k": "N",
@@ -6589,19 +6589,19 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "came back to the hill by {A_g:his/her} home with the unicorn.",
+      "tpl": "came back to the hill by {A_g:his/her} home. The unicorn came with {A_g:him/her}.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_40b86dd47f5e.mp3",
+      "url": "audio/el/unicorn/parts/en_4f811a3ca017.mp3",
       "urls": {
-       "b": "audio/el/unicorn/parts/en_b87957917518.mp3",
-       "g": "audio/el/unicorn/parts/en_40b86dd47f5e.mp3"
+       "b": "audio/el/unicorn/parts/en_3aeceb9ca266.mp3",
+       "g": "audio/el/unicorn/parts/en_4f811a3ca017.mp3"
       }
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/c70fb4ccb2.mp3",
+    "url": "audio/el/unicorn/en/name/89c078c337.mp3",
     "urlLook": {
-     "Ab": "audio/el/unicorn/look/Ab/en/name/de7205ded9.mp3"
+     "Ab": "audio/el/unicorn/look/Ab/en/name/3babb0ba88.mp3"
     },
     "chars": 6
    },
@@ -6615,8 +6615,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 바구니 속 빨간 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
    "mode": "both",
    "tpl": "{A:이는/는} 바구니 속 빨간 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
-   "en": "Dahyun gently tucked the red flower from her basket into the unicorn's mane.",
-   "tplEn": "{A_en} gently tucked the red flower from {A_g:his/her} basket into the unicorn's mane.",
+   "en": "Dahyun gently put the red flower in the unicorn's mane.",
+   "tplEn": "{A_en} gently put the red flower in the unicorn's mane.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -6659,11 +6659,11 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[warm, tender, joyful, slow]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -6679,20 +6679,14 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "gently tucked the red flower from {A_g:his/her} basket into the unicorn's mane.",
+      "tpl": "gently put the red flower in the unicorn's mane.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_030a07868409.mp3",
-      "urls": {
-       "b": "audio/el/unicorn/parts/en_8da8421d0b04.mp3",
-       "g": "audio/el/unicorn/parts/en_030a07868409.mp3"
-      }
+      "url": "audio/el/unicorn/parts/en_91a279dce8aa.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/8a390743da.mp3",
-    "urlLook": {
-     "Ab": "audio/el/unicorn/look/Ab/en/name/7415c695b4.mp3"
-    },
+    "url": "audio/el/unicorn/en/name/0cca562518.mp3",
+    "urlLook": {},
     "chars": 6
    },
    "g": [
@@ -6705,8 +6699,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 바구니 속 주황 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
    "mode": "play",
    "tpl": "{A:이는/는} 바구니 속 주황 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
-   "en": "Dahyun gently tucked the orange flower from her basket into the unicorn's mane.",
-   "tplEn": "{A_en} gently tucked the orange flower from {A_g:his/her} basket into the unicorn's mane.",
+   "en": "Dahyun gently put the orange flower in the unicorn's mane.",
+   "tplEn": "{A_en} gently put the orange flower in the unicorn's mane.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -6749,11 +6743,11 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[warm, tender, joyful, slow]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -6769,20 +6763,14 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "gently tucked the orange flower from {A_g:his/her} basket into the unicorn's mane.",
+      "tpl": "gently put the orange flower in the unicorn's mane.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_11da756a702c.mp3",
-      "urls": {
-       "b": "audio/el/unicorn/parts/en_f3205e5321e3.mp3",
-       "g": "audio/el/unicorn/parts/en_11da756a702c.mp3"
-      }
+      "url": "audio/el/unicorn/parts/en_c48c33b1be80.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/5fedb1d605.mp3",
-    "urlLook": {
-     "Ab": "audio/el/unicorn/look/Ab/en/name/53deb44610.mp3"
-    },
+    "url": "audio/el/unicorn/en/name/4c9b879caf.mp3",
+    "urlLook": {},
     "chars": 6
    },
    "g": [
@@ -6795,8 +6783,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 바구니 속 노란 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
    "mode": "play",
    "tpl": "{A:이는/는} 바구니 속 노란 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
-   "en": "Dahyun gently tucked the yellow flower from her basket into the unicorn's mane.",
-   "tplEn": "{A_en} gently tucked the yellow flower from {A_g:his/her} basket into the unicorn's mane.",
+   "en": "Dahyun gently put the yellow flower in the unicorn's mane.",
+   "tplEn": "{A_en} gently put the yellow flower in the unicorn's mane.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -6839,11 +6827,11 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[warm, tender, joyful, slow]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -6859,20 +6847,14 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "gently tucked the yellow flower from {A_g:his/her} basket into the unicorn's mane.",
+      "tpl": "gently put the yellow flower in the unicorn's mane.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_39f156d77d95.mp3",
-      "urls": {
-       "b": "audio/el/unicorn/parts/en_86ba36411067.mp3",
-       "g": "audio/el/unicorn/parts/en_39f156d77d95.mp3"
-      }
+      "url": "audio/el/unicorn/parts/en_f699f619732c.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/2cc0fb6f75.mp3",
-    "urlLook": {
-     "Ab": "audio/el/unicorn/look/Ab/en/name/65b55508bb.mp3"
-    },
+    "url": "audio/el/unicorn/en/name/2249971f4a.mp3",
+    "urlLook": {},
     "chars": 6
    },
    "g": [
@@ -6885,8 +6867,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 바구니 속 분홍 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
    "mode": "play",
    "tpl": "{A:이는/는} 바구니 속 분홍 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
-   "en": "Dahyun gently tucked the pink flower from her basket into the unicorn's mane.",
-   "tplEn": "{A_en} gently tucked the pink flower from {A_g:his/her} basket into the unicorn's mane.",
+   "en": "Dahyun gently put the pink flower in the unicorn's mane.",
+   "tplEn": "{A_en} gently put the pink flower in the unicorn's mane.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -6929,11 +6911,11 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[warm, tender, joyful, slow]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -6949,20 +6931,14 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "gently tucked the pink flower from {A_g:his/her} basket into the unicorn's mane.",
+      "tpl": "gently put the pink flower in the unicorn's mane.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_942ee294156d.mp3",
-      "urls": {
-       "b": "audio/el/unicorn/parts/en_836a076e737b.mp3",
-       "g": "audio/el/unicorn/parts/en_942ee294156d.mp3"
-      }
+      "url": "audio/el/unicorn/parts/en_f0d76bc2cd92.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/f17d4c3932.mp3",
-    "urlLook": {
-     "Ab": "audio/el/unicorn/look/Ab/en/name/6e68033324.mp3"
-    },
+    "url": "audio/el/unicorn/en/name/c61c990f0f.mp3",
+    "urlLook": {},
     "chars": 6
    },
    "g": [
@@ -6975,8 +6951,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 바구니 속 보라 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
    "mode": "play",
    "tpl": "{A:이는/는} 바구니 속 보라 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
-   "en": "Dahyun gently tucked the purple flower from her basket into the unicorn's mane.",
-   "tplEn": "{A_en} gently tucked the purple flower from {A_g:his/her} basket into the unicorn's mane.",
+   "en": "Dahyun gently put the purple flower in the unicorn's mane.",
+   "tplEn": "{A_en} gently put the purple flower in the unicorn's mane.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -7019,11 +6995,11 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[warm, tender, joyful, slow]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -7039,20 +7015,14 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "gently tucked the purple flower from {A_g:his/her} basket into the unicorn's mane.",
+      "tpl": "gently put the purple flower in the unicorn's mane.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_41cc74ca196a.mp3",
-      "urls": {
-       "b": "audio/el/unicorn/parts/en_424a3784243f.mp3",
-       "g": "audio/el/unicorn/parts/en_41cc74ca196a.mp3"
-      }
+      "url": "audio/el/unicorn/parts/en_21e33030abcf.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/6d6d25cd1b.mp3",
-    "urlLook": {
-     "Ab": "audio/el/unicorn/look/Ab/en/name/4f7e27ee85.mp3"
-    },
+    "url": "audio/el/unicorn/en/name/3d3a0d782f.mp3",
+    "urlLook": {},
     "chars": 6
    },
    "g": [
@@ -7065,8 +7035,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 바구니 속 파란 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
    "mode": "play",
    "tpl": "{A:이는/는} 바구니 속 파란 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
-   "en": "Dahyun gently tucked the blue flower from her basket into the unicorn's mane.",
-   "tplEn": "{A_en} gently tucked the blue flower from {A_g:his/her} basket into the unicorn's mane.",
+   "en": "Dahyun gently put the blue flower in the unicorn's mane.",
+   "tplEn": "{A_en} gently put the blue flower in the unicorn's mane.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -7109,11 +7079,11 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[warm, tender, joyful, slow]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -7129,20 +7099,14 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "gently tucked the blue flower from {A_g:his/her} basket into the unicorn's mane.",
+      "tpl": "gently put the blue flower in the unicorn's mane.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_3c5db8234648.mp3",
-      "urls": {
-       "b": "audio/el/unicorn/parts/en_caceec3f0cbb.mp3",
-       "g": "audio/el/unicorn/parts/en_3c5db8234648.mp3"
-      }
+      "url": "audio/el/unicorn/parts/en_56843c186304.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/080dbfb0f2.mp3",
-    "urlLook": {
-     "Ab": "audio/el/unicorn/look/Ab/en/name/16b56e0991.mp3"
-    },
+    "url": "audio/el/unicorn/en/name/46bc4c2bf5.mp3",
+    "urlLook": {},
     "chars": 6
    },
    "g": [
@@ -7155,8 +7119,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 바구니 속 하얀 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
    "mode": "play",
    "tpl": "{A:이는/는} 바구니 속 하얀 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
-   "en": "Dahyun gently tucked the white flower from her basket into the unicorn's mane.",
-   "tplEn": "{A_en} gently tucked the white flower from {A_g:his/her} basket into the unicorn's mane.",
+   "en": "Dahyun gently put the white flower in the unicorn's mane.",
+   "tplEn": "{A_en} gently put the white flower in the unicorn's mane.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -7199,11 +7163,11 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[warm, tender, joyful, slow]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -7219,20 +7183,14 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "gently tucked the white flower from {A_g:his/her} basket into the unicorn's mane.",
+      "tpl": "gently put the white flower in the unicorn's mane.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_a41f883f2f25.mp3",
-      "urls": {
-       "b": "audio/el/unicorn/parts/en_29f1fc5a6ebc.mp3",
-       "g": "audio/el/unicorn/parts/en_a41f883f2f25.mp3"
-      }
+      "url": "audio/el/unicorn/parts/en_2398daaa4b6b.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/a17aec4cb3.mp3",
-    "urlLook": {
-     "Ab": "audio/el/unicorn/look/Ab/en/name/2927a91f55.mp3"
-    },
+    "url": "audio/el/unicorn/en/name/59435f6895.mp3",
+    "urlLook": {},
     "chars": 6
    },
    "g": [
@@ -7347,8 +7305,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 친절한 마음을 꼭 안고 스르르 잠이 들었어요.",
    "mode": "both",
    "tpl": "{A:이는/는} 친절한 마음을 꼭 안고 스르르 잠이 들었어요.",
-   "en": "Holding her kind heart close, Dahyun drifted off to sleep.",
-   "tplEn": "Holding {A_g:his/her} kind heart close, {A_en} drifted off to sleep.",
+   "en": "Dahyun held her kind heart close and slowly fell asleep.",
+   "tplEn": "{A_en} held {A_g:his/her} kind heart close and slowly fell asleep.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -7391,25 +7349,15 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[calm, warm storytelling, slow, unhurried, sleepy, soft]",
+    "tag": "",
     "whole": false,
-    "n": 1,
+    "n": 0,
     "send": "{A_en}",
     "pieces": [
-     {
-      "k": "S",
-      "tpl": "Holding {A_g:his/her} kind heart close,",
-      "gap": 0.22,
-      "url": "audio/el/unicorn/parts/en_08aed3055b8b.mp3",
-      "urls": {
-       "b": "audio/el/unicorn/parts/en_0af352b6451c.mp3",
-       "g": "audio/el/unicorn/parts/en_08aed3055b8b.mp3"
-      }
-     },
      {
       "k": "N",
       "tpl": "{A_en}",
@@ -7421,15 +7369,19 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "drifted off to sleep.",
+      "tpl": "held {A_g:his/her} kind heart close and slowly fell asleep.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_29a367c61a98.mp3"
+      "url": "audio/el/unicorn/parts/en_597a6b40c0ab.mp3",
+      "urls": {
+       "b": "audio/el/unicorn/parts/en_7a48b41e78e2.mp3",
+       "g": "audio/el/unicorn/parts/en_597a6b40c0ab.mp3"
+      }
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/e45ca3cf75.mp3",
+    "url": "audio/el/unicorn/en/name/580d15e224.mp3",
     "urlLook": {
-     "Ab": "audio/el/unicorn/look/Ab/en/name/ffc539b318.mp3"
+     "Ab": "audio/el/unicorn/look/Ab/en/name/1840f5b71b.mp3"
     },
     "chars": 6
    },
@@ -7533,8 +7485,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 간식 바구니를 들고 사뿐사뿐 언덕을 올라갔어요.",
    "mode": "read",
    "tpl": "{A:이는/는} 간식 바구니를 들고 사뿐사뿐 언덕을 올라갔어요.",
-   "en": "Dahyun picked up her snack basket and tiptoed lightly, step, step, up the hill.",
-   "tplEn": "{A_en} picked up {A_g:his/her} snack basket and tiptoed lightly, step, step, up the hill.",
+   "en": "Dahyun picked up her snack basket. She tiptoed up the hill, step, step.",
+   "tplEn": "{A_en} picked up {A_g:his/her} snack basket. {A_g:He/She} tiptoed up the hill, step, step.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -7577,11 +7529,11 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[calm, warm storytelling, slow, unhurried]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -7597,19 +7549,19 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "picked up {A_g:his/her} snack basket and tiptoed lightly, step, step, up the hill.",
+      "tpl": "picked up {A_g:his/her} snack basket. {A_g:He/She} tiptoed up the hill, step, step.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_975795eb8453.mp3",
+      "url": "audio/el/unicorn/parts/en_1410a949cc2e.mp3",
       "urls": {
-       "b": "audio/el/unicorn/parts/en_7c492573dbf1.mp3",
-       "g": "audio/el/unicorn/parts/en_975795eb8453.mp3"
+       "b": "audio/el/unicorn/parts/en_50b31eeb5570.mp3",
+       "g": "audio/el/unicorn/parts/en_1410a949cc2e.mp3"
       }
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/cfc078a520.mp3",
+    "url": "audio/el/unicorn/en/name/8bb30ee90c.mp3",
     "urlLook": {
-     "Ab": "audio/el/unicorn/look/Ab/en/name/f0c8f0f0e5.mp3"
+     "Ab": "audio/el/unicorn/look/Ab/en/name/fea129c638.mp3"
     },
     "chars": 6
    },
@@ -7623,8 +7575,8 @@ export const NAME_LINES = {
    "keyEn": "다현이가 언덕을 올라 구름 나라에 다다랐어요.",
    "mode": "read",
    "tpl": "{A:이가/가} 언덕을 올라 구름 나라에 다다랐어요.",
-   "en": "Dahyun climbed the hill and reached cloudland.",
-   "tplEn": "{A_en} climbed the hill and reached cloudland.",
+   "en": "Dahyun climbed the hill and reached the cloud country.",
+   "tplEn": "{A_en} climbed the hill and reached the cloud country.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -7667,11 +7619,11 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[calm, warm storytelling]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -7687,13 +7639,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "climbed the hill and reached cloudland.",
+      "tpl": "climbed the hill and reached the cloud country.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_b987142ff028.mp3"
+      "url": "audio/el/unicorn/parts/en_e033e8ec3c36.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/b299c1a284.mp3",
+    "url": "audio/el/unicorn/en/name/364eab0b9b.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -7971,8 +7923,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 살살, 조심조심 가시를 하나씩 뽑았어요. 쏙, 쏙, 쏙!",
    "mode": "read",
    "tpl": "{A:이는/는} 살살, 조심조심 가시를 하나씩 뽑았어요. 쏙, 쏙, 쏙!",
-   "en": "Gently, ever so carefully, Dahyun pulled out the thorns one by one. Pop, pop, pop!",
-   "tplEn": "Gently, ever so carefully, {A_en} pulled out the thorns one by one. Pop, pop, pop!",
+   "en": "Dahyun gently and carefully pulled out the thorns, one by one. Pop, pop, pop!",
+   "tplEn": "{A_en} gently and carefully pulled out the thorns, one by one. Pop, pop, pop!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -8015,21 +7967,15 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[calm, warm storytelling, slow, unhurried]",
+    "tag": "",
     "whole": false,
-    "n": 1,
+    "n": 0,
     "send": "{A_en}",
     "pieces": [
-     {
-      "k": "S",
-      "tpl": "Gently, ever so carefully,",
-      "gap": 0.22,
-      "url": "audio/el/unicorn/parts/en_2ab731365dbc.mp3"
-     },
      {
       "k": "N",
       "tpl": "{A_en}",
@@ -8041,13 +7987,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "pulled out the thorns one by one. Pop, pop, pop!",
+      "tpl": "gently and carefully pulled out the thorns, one by one. Pop, pop, pop!",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_2c852c285cc1.mp3"
+      "url": "audio/el/unicorn/parts/en_6a35e3fec332.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/b5bdd14204.mp3",
+    "url": "audio/el/unicorn/en/name/250e020eb9.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -8059,8 +8005,8 @@ export const NAME_LINES = {
    "keyEn": "가시를 뺀 뒤에도, 다현이는 숲에서 사슴 곁에 있었어요.",
    "mode": "read",
    "tpl": "가시를 뺀 뒤에도, {A:이는/는} 숲에서 사슴 곁에 있었어요.",
-   "en": "After pulling out the thorns, Dahyun stayed beside the deer in the forest.",
-   "tplEn": "After pulling out the thorns, {A_en} stayed beside the deer in the forest.",
+   "en": "Even after the thorns were out, Dahyun stayed with the deer in the forest.",
+   "tplEn": "Even after the thorns were out, {A_en} stayed with the deer in the forest.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -8109,20 +8055,20 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[calm, warm storytelling]",
+    "tag": "",
     "whole": false,
     "n": 1,
     "send": "{A_en}",
     "pieces": [
      {
       "k": "S",
-      "tpl": "After pulling out the thorns,",
+      "tpl": "Even after the thorns were out,",
       "gap": 0.22,
-      "url": "audio/el/unicorn/parts/en_8e13b7d54cd4.mp3"
+      "url": "audio/el/unicorn/parts/en_8136b4a75b8c.mp3"
      },
      {
       "k": "N",
@@ -8135,13 +8081,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "stayed beside the deer in the forest.",
+      "tpl": "stayed with the deer in the forest.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_a30d5a9c5301.mp3"
+      "url": "audio/el/unicorn/parts/en_28b57ef85a33.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/f3eb515e0f.mp3",
+    "url": "audio/el/unicorn/en/name/96518f196c.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -8464,8 +8410,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 말과 헤어져 혼자 길로 나왔어요.",
    "mode": "read",
    "tpl": "{A:이는/는} 말과 헤어져 혼자 길로 나왔어요.",
-   "en": "After saying goodbye to the horse, Dahyun came out onto the road alone.",
-   "tplEn": "After saying goodbye to the horse, {A_en} came out onto the road alone.",
+   "en": "Dahyun said goodbye to the horse and came out onto the road alone.",
+   "tplEn": "{A_en} said goodbye to the horse and came out onto the road alone.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -8508,21 +8454,15 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[calm, warm storytelling]",
+    "tag": "",
     "whole": false,
-    "n": 1,
+    "n": 0,
     "send": "{A_en}",
     "pieces": [
-     {
-      "k": "S",
-      "tpl": "After saying goodbye to the horse,",
-      "gap": 0.22,
-      "url": "audio/el/unicorn/parts/en_5b7125da47cc.mp3"
-     },
      {
       "k": "N",
       "tpl": "{A_en}",
@@ -8534,13 +8474,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "came out onto the road alone.",
+      "tpl": "said goodbye to the horse and came out onto the road alone.",
       "gap": 0,
-      "url": "audio/el/unicorn/parts/en_09c0b75802cc.mp3"
+      "url": "audio/el/unicorn/parts/en_71f5ffe3bc69.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/name/f79cb45649.mp3",
+    "url": "audio/el/unicorn/en/name/88d64428fc.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -8552,8 +8492,8 @@ export const NAME_LINES = {
    "keyEn": "다리는 무겁고, 눈은 자꾸 깜빡깜빡 감겼어요.",
    "mode": "read",
    "tpl": "다리는 무겁고, 눈은 자꾸 깜빡깜빡 감겼어요.",
-   "en": "Her legs felt heavy, and her eyes kept drooping, blink, blink.",
-   "tplEn": "{A_g:His/Her} legs felt heavy, and {A_g:his/her} eyes kept drooping, blink, blink.",
+   "en": "Her legs felt heavy, and her eyes kept closing, blink, blink.",
+   "tplEn": "{A_g:His/Her} legs felt heavy, and {A_g:his/her} eyes kept closing, blink, blink.",
    "ko": null,
    "enRec": {
     "seg": null,
@@ -8561,25 +8501,25 @@ export const NAME_LINES = {
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[calm, warm storytelling, slow, unhurried]",
+    "tag": "",
     "whole": true,
     "n": null,
     "send": null,
     "pieces": [
      {
       "k": "S",
-      "tpl": "{A_g:His/Her} legs felt heavy, and {A_g:his/her} eyes kept drooping, blink, blink.",
+      "tpl": "{A_g:His/Her} legs felt heavy, and {A_g:his/her} eyes kept closing, blink, blink.",
       "gap": 0
      }
     ],
     "orig": {},
-    "url": "audio/el/unicorn/en/nar_31b937762d.mp3",
+    "url": "audio/el/unicorn/en/nar_3d51191b5a.mp3",
     "urlLook": {
-     "Ab": "audio/el/unicorn/look/Ab/en/name/f4189f3ac9.mp3"
+     "Ab": "audio/el/unicorn/look/Ab/en/name/be27e62fb4.mp3"
     },
     "chars": 0
    },
@@ -8919,8 +8859,8 @@ export const NAME_LINES = {
    "keyEn": "다현이랑 친구들은 사탕 가게로 쪼르르 들어갔어요.",
    "mode": "both",
    "tpl": "{A:이랑/랑} 친구들은 사탕 가게로 쪼르르 들어갔어요.",
-   "en": "Dahyun and her friends scurried right into the candy shop.",
-   "tplEn": "{A_en} and {A_g:his/her} friends scurried right into the candy shop.",
+   "en": "Dahyun and her friends ran right into the candy shop.",
+   "tplEn": "{A_en} and {A_g:his/her} friends ran right into the candy shop.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -8963,11 +8903,11 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[warm, playful storytelling, slow, clear, cosy Halloween night, never scary]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -8983,19 +8923,19 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "and {A_g:his/her} friends scurried right into the candy shop.",
+      "tpl": "and {A_g:his/her} friends ran right into the candy shop.",
       "gap": 0,
-      "url": "audio/el/witch_candy/parts/en_b4fc5793a126.mp3",
+      "url": "audio/el/witch_candy/parts/en_928b6ed19a4f.mp3",
       "urls": {
-       "b": "audio/el/witch_candy/parts/en_5dc38e4596cd.mp3",
-       "g": "audio/el/witch_candy/parts/en_b4fc5793a126.mp3"
+       "b": "audio/el/witch_candy/parts/en_2055cf563275.mp3",
+       "g": "audio/el/witch_candy/parts/en_928b6ed19a4f.mp3"
       }
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/name/3ee9c8eab8.mp3",
+    "url": "audio/el/witch_candy/en/name/ad9e4e1be1.mp3",
     "urlLook": {
-     "Ab": "audio/el/witch_candy/look/Ab/en/name/0e0ab17794.mp3"
+     "Ab": "audio/el/witch_candy/look/Ab/en/name/8bbcd59d9a.mp3"
     },
     "chars": 6
    },
@@ -9467,8 +9407,8 @@ export const NAME_LINES = {
    "keyEn": "뿅! 다현이 등에 박쥐 날개가 돋았어요!",
    "mode": "both",
    "tpl": "뿅! {A:이/} 등에 박쥐 날개가 돋았어요!",
-   "en": "Poof! On Dahyun's back, bat wings sprouted!",
-   "tplEn": "Poof! On {A_en}'s back, bat wings sprouted!",
+   "en": "Poof! Dahyun grew bat wings!",
+   "tplEn": "Poof! {A_en} grew bat wings!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -9517,25 +9457,25 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[bright, magical, excited storytelling]",
+    "tag": "[excited]",
     "whole": false,
     "n": 1,
-    "send": "On {A_en}'s back,",
+    "send": "{A_en}",
     "pieces": [
      {
       "k": "S",
       "tpl": "Poof!",
       "gap": 0.4,
-      "url": "audio/el/witch_candy/parts/en_cfb93a25896b.mp3"
+      "url": "audio/el/witch_candy/parts/en_48f4b13ff902.mp3"
      },
      {
       "k": "N",
-      "tpl": "On {A_en}'s back,",
-      "gap": 0.16,
+      "tpl": "{A_en}",
+      "gap": 0.05,
       "slots": [
        "A"
       ],
@@ -9543,15 +9483,15 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "bat wings sprouted!",
+      "tpl": "grew bat wings!",
       "gap": 0,
-      "url": "audio/el/witch_candy/parts/en_96befbfb008c.mp3"
+      "url": "audio/el/witch_candy/parts/en_e32887d5b7e9.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/name/55880cd3bd.mp3",
+    "url": "audio/el/witch_candy/en/name/5c639bd91d.mp3",
     "urlLook": {},
-    "chars": 17
+    "chars": 6
    },
    "g": []
   },
@@ -9655,8 +9595,8 @@ export const NAME_LINES = {
    "keyEn": "길을 데굴데굴 굴러가다 호박 등에 통!",
    "mode": "both",
    "tpl": "길을 데굴데굴 굴러가다 호박 등에 통!",
-   "en": "She rolled and rolled down the street and bonked into a pumpkin lantern!",
-   "tplEn": "{A_g:He/She} rolled and rolled down the street and bonked into a pumpkin lantern!",
+   "en": "She rolled and rolled, then bonked into a pumpkin lantern!",
+   "tplEn": "{A_g:He/She} rolled and rolled, then bonked into a pumpkin lantern!",
    "ko": null,
    "enRec": {
     "seg": null,
@@ -9664,25 +9604,25 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[playful storytelling, rhythmic on the sound words, smiling]",
+    "tag": "",
     "whole": true,
     "n": null,
     "send": null,
     "pieces": [
      {
       "k": "S",
-      "tpl": "{A_g:He/She} rolled and rolled down the street and bonked into a pumpkin lantern!",
+      "tpl": "{A_g:He/She} rolled and rolled, then bonked into a pumpkin lantern!",
       "gap": 0
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/nar_8e35e93283.mp3",
+    "url": "audio/el/witch_candy/en/nar_ba226143da.mp3",
     "urlLook": {
-     "Ab": "audio/el/witch_candy/look/Ab/en/name/7ecd0469a7.mp3"
+     "Ab": "audio/el/witch_candy/look/Ab/en/name/7fdc86ea59.mp3"
     },
     "chars": 0
    },
@@ -9737,8 +9677,8 @@ export const NAME_LINES = {
    "keyEn": "폴짝, 폴짝, 폴짝! 지붕 위에서 손을 흔들었어요.",
    "mode": "both",
    "tpl": "폴짝, 폴짝, 폴짝! 지붕 위에서 손을 흔들었어요.",
-   "en": "Hop, hop, hop! She waved from up on the roof.",
-   "tplEn": "Hop, hop, hop! {A_g:He/She} waved from up on the roof.",
+   "en": "Hop, hop, hop! She waved from the roof.",
+   "tplEn": "Hop, hop, hop! {A_g:He/She} waved from the roof.",
    "ko": null,
    "enRec": {
     "seg": null,
@@ -9746,25 +9686,25 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[playful storytelling, rhythmic on the sound words, smiling]",
+    "tag": "",
     "whole": true,
     "n": null,
     "send": null,
     "pieces": [
      {
       "k": "S",
-      "tpl": "Hop, hop, hop! {A_g:He/She} waved from up on the roof.",
+      "tpl": "Hop, hop, hop! {A_g:He/She} waved from the roof.",
       "gap": 0
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/nar_5e596d6d47.mp3",
+    "url": "audio/el/witch_candy/en/nar_cacd41b33d.mp3",
     "urlLook": {
-     "Ab": "audio/el/witch_candy/look/Ab/en/name/9aed6d969c.mp3"
+     "Ab": "audio/el/witch_candy/look/Ab/en/name/8a3eb27206.mp3"
     },
     "chars": 0
    },
@@ -9860,8 +9800,8 @@ export const NAME_LINES = {
    "keyEn": "박쥐 친구들이랑 달 앞을 빙글 돌았어요.",
    "mode": "both",
    "tpl": "박쥐 친구들이랑 달 앞을 빙글 돌았어요.",
-   "en": "She circled in front of the moon with her bat friends.",
-   "tplEn": "{A_g:He/She} circled in front of the moon with {A_g:his/her} bat friends.",
+   "en": "She flew in circles by the moon with her bat friends.",
+   "tplEn": "{A_g:He/She} flew in circles by the moon with {A_g:his/her} bat friends.",
    "ko": null,
    "enRec": {
     "seg": null,
@@ -9869,25 +9809,25 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[playful storytelling, rhythmic on the sound words, smiling]",
+    "tag": "",
     "whole": true,
     "n": null,
     "send": null,
     "pieces": [
      {
       "k": "S",
-      "tpl": "{A_g:He/She} circled in front of the moon with {A_g:his/her} bat friends.",
+      "tpl": "{A_g:He/She} flew in circles by the moon with {A_g:his/her} bat friends.",
       "gap": 0
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/nar_b72a57c69c.mp3",
+    "url": "audio/el/witch_candy/en/nar_33661393cc.mp3",
     "urlLook": {
-     "Ab": "audio/el/witch_candy/look/Ab/en/name/8dcc0221d5.mp3"
+     "Ab": "audio/el/witch_candy/look/Ab/en/name/1e9a5d2aa6.mp3"
     },
     "chars": 0
    },
@@ -9901,8 +9841,8 @@ export const NAME_LINES = {
    "keyEn": "납작해졌다가… 뿅!",
    "mode": "both",
    "tpl": "납작해졌다가… 뿅!",
-   "en": "She went flat as a pancake... then poof!",
-   "tplEn": "{A_g:He/She} went flat as a pancake... then poof!",
+   "en": "She went flat... then poof!",
+   "tplEn": "{A_g:He/She} went flat... then poof!",
    "ko": null,
    "enRec": {
     "seg": null,
@@ -9910,25 +9850,25 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[playful storytelling, rhythmic on the sound words, smiling]",
+    "tag": "[excited]",
     "whole": true,
     "n": null,
     "send": null,
     "pieces": [
      {
       "k": "S",
-      "tpl": "{A_g:He/She} went flat as a pancake... then poof!",
+      "tpl": "{A_g:He/She} went flat... then poof!",
       "gap": 0
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/nar_e80f5d8fe5.mp3",
+    "url": "audio/el/witch_candy/en/nar_a004766ccf.mp3",
     "urlLook": {
-     "Ab": "audio/el/witch_candy/look/Ab/en/name/5acc8fe963.mp3"
+     "Ab": "audio/el/witch_candy/look/Ab/en/name/354f735246.mp3"
     },
     "chars": 0
    },
@@ -10077,8 +10017,8 @@ export const NAME_LINES = {
    "keyEn": "다현이 덕분에 사탕이 가득! 내년에도 같이 섞자.",
    "mode": "both",
    "tpl": "{A:이/} 덕분에 사탕이 가득! 내년에도 같이 섞자.",
-   "en": "Thanks to Dahyun, we have candy galore! Let's mix again next year.",
-   "tplEn": "Thanks to {A_en}, we have candy galore! Let's mix again next year.",
+   "en": "Thanks to Dahyun, we have lots of candy! Let's mix again next year.",
+   "tplEn": "Thanks to {A_en}, we have lots of candy! Let's mix again next year.",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -10121,11 +10061,11 @@ export const NAME_LINES = {
     "voice": "TC0Zp7WVFzhA8zpTlRqV",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.35,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.55
+     "style": 0.7
     },
-    "tag": "[kind quirky witch, grateful, warm, smiling]",
+    "tag": "[cheerful]",
     "whole": false,
     "n": 0,
     "send": "Thanks to {A_en},",
@@ -10141,13 +10081,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "we have candy galore! Let's mix again next year.",
+      "tpl": "we have lots of candy! Let's mix again next year.",
       "gap": 0,
-      "url": "audio/el/witch_candy/parts/en_dcb1c5ba369b.mp3"
+      "url": "audio/el/witch_candy/parts/en_3036d5565b39.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/name/1ab3257558.mp3",
+    "url": "audio/el/witch_candy/en/name/694f69c2b7.mp3",
     "urlLook": {},
     "chars": 17
    },
@@ -10159,8 +10099,8 @@ export const NAME_LINES = {
    "keyEn": "뿅! 다현이가 동그란 연두 키위가 됐어요!",
    "mode": "both",
    "tpl": "뿅! {A:이가/가} 동그란 연두 키위가 됐어요!",
-   "en": "Poof! Dahyun turned into a round lime-green kiwi!",
-   "tplEn": "Poof! {A_en} turned into a round lime-green kiwi!",
+   "en": "Poof! Dahyun turned into a round yellow-green kiwi!",
+   "tplEn": "Poof! {A_en} turned into a round yellow-green kiwi!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -10209,11 +10149,11 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[bright, magical, excited storytelling]",
+    "tag": "[excited]",
     "whole": false,
     "n": 1,
     "send": "{A_en}",
@@ -10222,7 +10162,7 @@ export const NAME_LINES = {
       "k": "S",
       "tpl": "Poof!",
       "gap": 0.4,
-      "url": "audio/el/witch_candy/parts/en_cfb93a25896b.mp3"
+      "url": "audio/el/witch_candy/parts/en_48f4b13ff902.mp3"
      },
      {
       "k": "N",
@@ -10235,13 +10175,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "turned into a round lime-green kiwi!",
+      "tpl": "turned into a round yellow-green kiwi!",
       "gap": 0,
-      "url": "audio/el/witch_candy/parts/en_0fc839291165.mp3"
+      "url": "audio/el/witch_candy/parts/en_013d83d2f3ce.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/name/1572ea43f7.mp3",
+    "url": "audio/el/witch_candy/en/name/592619041e.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -10429,8 +10369,8 @@ export const NAME_LINES = {
    "keyEn": "뿅! 다현이가 청록 개구리가 됐어요!",
    "mode": "both",
    "tpl": "뿅! {A:이가/가} 청록 개구리가 됐어요!",
-   "en": "Poof! Dahyun turned into a teal frog!",
-   "tplEn": "Poof! {A_en} turned into a teal frog!",
+   "en": "Poof! Dahyun turned into a blue-green frog!",
+   "tplEn": "Poof! {A_en} turned into a blue-green frog!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -10479,11 +10419,11 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[bright, magical, excited storytelling]",
+    "tag": "[excited]",
     "whole": false,
     "n": 1,
     "send": "{A_en}",
@@ -10492,7 +10432,7 @@ export const NAME_LINES = {
       "k": "S",
       "tpl": "Poof!",
       "gap": 0.4,
-      "url": "audio/el/witch_candy/parts/en_cfb93a25896b.mp3"
+      "url": "audio/el/witch_candy/parts/en_48f4b13ff902.mp3"
      },
      {
       "k": "N",
@@ -10505,13 +10445,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "turned into a teal frog!",
+      "tpl": "turned into a blue-green frog!",
       "gap": 0,
-      "url": "audio/el/witch_candy/parts/en_7fe89998585e.mp3"
+      "url": "audio/el/witch_candy/parts/en_c4ce1f4d3e1a.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/name/ca428aa5f3.mp3",
+    "url": "audio/el/witch_candy/en/name/7adcbc56e8.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -10605,8 +10545,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 아기 용 콧물이랑 빨간 소방차를 솥에 넣었어요. 뚝, 삐뽀삐뽀!",
    "mode": "read",
    "tpl": "{A:이는/는} 아기 용 콧물이랑 빨간 소방차를 솥에 넣었어요. 뚝, 삐뽀삐뽀!",
-   "en": "Dahyun dropped baby dragon snot and the red fire truck into the cauldron. Drip, nee-naw nee-naw!",
-   "tplEn": "{A_en} dropped baby dragon snot and the red fire truck into the cauldron. Drip, nee-naw nee-naw!",
+   "en": "Dahyun dropped baby dragon snot and the red fire truck into the pot. Drip, nee-naw nee-naw!",
+   "tplEn": "{A_en} dropped baby dragon snot and the red fire truck into the pot. Drip, nee-naw nee-naw!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -10649,11 +10589,11 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[playful storytelling, comic on the sound words, clear]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -10669,13 +10609,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "dropped baby dragon snot and the red fire truck into the cauldron. Drip, nee-naw nee-naw!",
+      "tpl": "dropped baby dragon snot and the red fire truck into the pot. Drip, nee-naw nee-naw!",
       "gap": 0,
-      "url": "audio/el/witch_candy/parts/en_fdd237bd842c.mp3"
+      "url": "audio/el/witch_candy/parts/en_92c75a79861d.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/name/d5a9ddf90d.mp3",
+    "url": "audio/el/witch_candy/en/name/b8b5496920.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -10687,8 +10627,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 병아리 방귀랑 고무 오리를 솥에 넣었어요. 뿡, 꽥!",
    "mode": "read",
    "tpl": "{A:이는/는} 병아리 방귀랑 고무 오리를 솥에 넣었어요. 뿡, 꽥!",
-   "en": "Dahyun dropped the chick toots and the rubber duck into the cauldron. Toot, quack!",
-   "tplEn": "{A_en} dropped the chick toots and the rubber duck into the cauldron. Toot, quack!",
+   "en": "Dahyun dropped the chick toots and the rubber duck into the pot. Toot, quack!",
+   "tplEn": "{A_en} dropped the chick toots and the rubber duck into the pot. Toot, quack!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -10731,11 +10671,11 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[playful storytelling, comic on the sound words, clear]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -10751,13 +10691,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "dropped the chick toots and the rubber duck into the cauldron. Toot, quack!",
+      "tpl": "dropped the chick toots and the rubber duck into the pot. Toot, quack!",
       "gap": 0,
-      "url": "audio/el/witch_candy/parts/en_67fbb71597a0.mp3"
+      "url": "audio/el/witch_candy/parts/en_e6e11617f9d7.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/name/a72d5c7c98.mp3",
+    "url": "audio/el/witch_candy/en/name/7c99c163ec.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -10769,8 +10709,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 괴물 응가랑 파란 생선을 솥에 넣었어요. 퐁, 첨벙!",
    "mode": "read",
    "tpl": "{A:이는/는} 괴물 응가랑 파란 생선을 솥에 넣었어요. 퐁, 첨벙!",
-   "en": "Dahyun dropped the monster poo and the blue fish into the cauldron. Plop, splash!",
-   "tplEn": "{A_en} dropped the monster poo and the blue fish into the cauldron. Plop, splash!",
+   "en": "Dahyun dropped the monster poo and the blue fish into the pot. Plop, splash!",
+   "tplEn": "{A_en} dropped the monster poo and the blue fish into the pot. Plop, splash!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -10813,11 +10753,11 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[playful storytelling, comic on the sound words, clear]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -10833,13 +10773,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "dropped the monster poo and the blue fish into the cauldron. Plop, splash!",
+      "tpl": "dropped the monster poo and the blue fish into the pot. Plop, splash!",
       "gap": 0,
-      "url": "audio/el/witch_candy/parts/en_93fb0533fd81.mp3"
+      "url": "audio/el/witch_candy/parts/en_43d1b6d75bcd.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/name/4330d09367.mp3",
+    "url": "audio/el/witch_candy/en/name/ef10ea34d0.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -10851,8 +10791,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 초록 개구리랑 파란 파도를 솥에 넣었어요. 개굴, 철썩!",
    "mode": "read",
    "tpl": "{A:이는/는} 초록 개구리랑 파란 파도를 솥에 넣었어요. 개굴, 철썩!",
-   "en": "Dahyun dropped the green frog and the blue wave into the cauldron. Ribbit, splosh!",
-   "tplEn": "{A_en} dropped the green frog and the blue wave into the cauldron. Ribbit, splosh!",
+   "en": "Dahyun dropped the green frog and the blue wave into the pot. Ribbit, slosh!",
+   "tplEn": "{A_en} dropped the green frog and the blue wave into the pot. Ribbit, slosh!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -10895,11 +10835,11 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[playful storytelling, comic on the sound words, clear]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -10915,13 +10855,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "dropped the green frog and the blue wave into the cauldron. Ribbit, splosh!",
+      "tpl": "dropped the green frog and the blue wave into the pot. Ribbit, slosh!",
       "gap": 0,
-      "url": "audio/el/witch_candy/parts/en_a67862808191.mp3"
+      "url": "audio/el/witch_candy/parts/en_a92cbf5bc14d.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/name/c452d10491.mp3",
+    "url": "audio/el/witch_candy/en/name/55afb662ce.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -10933,8 +10873,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 아기 용 콧물이랑 노란 호박 등을 솥에 넣었어요. 뚝, 퐁!",
    "mode": "read",
    "tpl": "{A:이는/는} 아기 용 콧물이랑 노란 호박 등을 솥에 넣었어요. 뚝, 퐁!",
-   "en": "Dahyun dropped baby dragon snot and the yellow pumpkin lantern into the cauldron. Drip, plop!",
-   "tplEn": "{A_en} dropped baby dragon snot and the yellow pumpkin lantern into the cauldron. Drip, plop!",
+   "en": "Dahyun dropped baby dragon snot and the yellow pumpkin lantern into the pot. Drip, plop!",
+   "tplEn": "{A_en} dropped baby dragon snot and the yellow pumpkin lantern into the pot. Drip, plop!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -10977,11 +10917,11 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[playful storytelling, comic on the sound words, clear]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -10997,13 +10937,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "dropped baby dragon snot and the yellow pumpkin lantern into the cauldron. Drip, plop!",
+      "tpl": "dropped baby dragon snot and the yellow pumpkin lantern into the pot. Drip, plop!",
       "gap": 0,
-      "url": "audio/el/witch_candy/parts/en_eae210e112d9.mp3"
+      "url": "audio/el/witch_candy/parts/en_5ab2d4618c6b.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/name/32b79721fc.mp3",
+    "url": "audio/el/witch_candy/en/name/f33125e075.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -11015,8 +10955,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 무당벌레랑 파란 생선을 솥에 넣었어요. 붕, 첨벙!",
    "mode": "read",
    "tpl": "{A:이는/는} 무당벌레랑 파란 생선을 솥에 넣었어요. 붕, 첨벙!",
-   "en": "Dahyun dropped the ladybug and the blue fish into the cauldron. Bzzz, splash!",
-   "tplEn": "{A_en} dropped the ladybug and the blue fish into the cauldron. Bzzz, splash!",
+   "en": "Dahyun dropped the ladybug and the blue fish into the pot. Bzzz, splash!",
+   "tplEn": "{A_en} dropped the ladybug and the blue fish into the pot. Bzzz, splash!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -11059,11 +10999,11 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[playful storytelling, comic on the sound words, clear]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -11079,13 +11019,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "dropped the ladybug and the blue fish into the cauldron. Bzzz, splash!",
+      "tpl": "dropped the ladybug and the blue fish into the pot. Bzzz, splash!",
       "gap": 0,
-      "url": "audio/el/witch_candy/parts/en_a2c36ba09b06.mp3"
+      "url": "audio/el/witch_candy/parts/en_b74203c6973e.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/name/9abfcfefdc.mp3",
+    "url": "audio/el/witch_candy/en/name/d904f791dd.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -11097,8 +11037,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 빨간 소방차랑 초록 공룡을 솥에 넣었어요. 삐뽀삐뽀, 크앙!",
    "mode": "read",
    "tpl": "{A:이는/는} 빨간 소방차랑 초록 공룡을 솥에 넣었어요. 삐뽀삐뽀, 크앙!",
-   "en": "Dahyun dropped the red fire truck and the green dinosaur into the cauldron. Nee-naw nee-naw, rawr!",
-   "tplEn": "{A_en} dropped the red fire truck and the green dinosaur into the cauldron. Nee-naw nee-naw, rawr!",
+   "en": "Dahyun dropped the red fire truck and the green dinosaur into the pot. Nee-naw nee-naw, rawr!",
+   "tplEn": "{A_en} dropped the red fire truck and the green dinosaur into the pot. Nee-naw nee-naw, rawr!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -11141,11 +11081,11 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[playful storytelling, comic on the sound words, clear]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -11161,13 +11101,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "dropped the red fire truck and the green dinosaur into the cauldron. Nee-naw nee-naw, rawr!",
+      "tpl": "dropped the red fire truck and the green dinosaur into the pot. Nee-naw nee-naw, rawr!",
       "gap": 0,
-      "url": "audio/el/witch_candy/parts/en_f0e41c25435f.mp3"
+      "url": "audio/el/witch_candy/parts/en_0a4a5e9518b8.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/name/8bea652988.mp3",
+    "url": "audio/el/witch_candy/en/name/127b421892.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -11179,8 +11119,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 병아리 방귀랑 구운 초록 대파를 솥에 넣었어요. 뿡, 지글지글!",
    "mode": "read",
    "tpl": "{A:이는/는} 병아리 방귀랑 구운 초록 대파를 솥에 넣었어요. 뿡, 지글지글!",
-   "en": "Dahyun dropped chick toots and the grilled green onion into the cauldron. Toot, sizzle!",
-   "tplEn": "{A_en} dropped chick toots and the grilled green onion into the cauldron. Toot, sizzle!",
+   "en": "Dahyun dropped chick toots and the grilled green onion into the pot. Toot, sizzle!",
+   "tplEn": "{A_en} dropped chick toots and the grilled green onion into the pot. Toot, sizzle!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -11223,11 +11163,11 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[playful storytelling, two funny sound words]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -11243,13 +11183,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "dropped chick toots and the grilled green onion into the cauldron. Toot, sizzle!",
+      "tpl": "dropped chick toots and the grilled green onion into the pot. Toot, sizzle!",
       "gap": 0,
-      "url": "audio/el/witch_candy/parts/en_92c1abd56d68.mp3"
+      "url": "audio/el/witch_candy/parts/en_a18d2068d21f.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/name/9e933f0f59.mp3",
+    "url": "audio/el/witch_candy/en/name/07e66b44cc.mp3",
     "urlLook": {},
     "chars": 6
    },
@@ -11261,8 +11201,8 @@ export const NAME_LINES = {
    "keyEn": "다현이는 초록 공룡이랑 구운 초록 대파를 솥에 넣었어요. 쿵, 지글지글!",
    "mode": "read",
    "tpl": "{A:이는/는} 초록 공룡이랑 구운 초록 대파를 솥에 넣었어요. 쿵, 지글지글!",
-   "en": "Dahyun dropped the green dinosaur and the grilled green onion into the cauldron. Stomp, sizzle!",
-   "tplEn": "{A_en} dropped the green dinosaur and the grilled green onion into the cauldron. Stomp, sizzle!",
+   "en": "Dahyun dropped the green dinosaur and the grilled green onion into the pot. Stomp, sizzle!",
+   "tplEn": "{A_en} dropped the green dinosaur and the grilled green onion into the pot. Stomp, sizzle!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -11305,11 +11245,11 @@ export const NAME_LINES = {
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "tag": "[playful storytelling, two funny sound words]",
+    "tag": "",
     "whole": false,
     "n": 0,
     "send": "{A_en}",
@@ -11325,13 +11265,13 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "dropped the green dinosaur and the grilled green onion into the cauldron. Stomp, sizzle!",
+      "tpl": "dropped the green dinosaur and the grilled green onion into the pot. Stomp, sizzle!",
       "gap": 0,
-      "url": "audio/el/witch_candy/parts/en_777f872258cb.mp3"
+      "url": "audio/el/witch_candy/parts/en_fe3f54fcc603.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/witch_candy/en/name/b75a8fc677.mp3",
+    "url": "audio/el/witch_candy/en/name/d9feea0228.mp3",
     "urlLook": {},
     "chars": 6
    },

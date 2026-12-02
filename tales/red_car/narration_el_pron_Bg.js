@@ -4,9 +4,9 @@ window.NARRATION_PRON_CLIPS = Object.assign(window.NARRATION_PRON_CLIPS || {}, {
  "play": {},
  "read": {
   "방 안에는 파란 블록, 노란 오리, 그리고 반짝반짝 빨간 자동차가 있었지요.": {
-   "t": "In her room were a blue block, a yellow duck, and a shiny, sparkly little red car.",
-   "c": "audio/el/red_car/look/Bg/en/name/431f05cbd1.mp3",
-   "o": "audio/el/red_car/en/nar_332916f959.mp3"
+   "t": "Her room had a blue block, a yellow duck, and a sparkly red car.",
+   "c": "audio/el/red_car/look/Bg/en/name/8ada9f3b56.mp3",
+   "o": "audio/el/red_car/en/nar_6b70cf97c3.mp3"
   },
   "이현이는 빨간 자동차를 손에 들고 나비를 보았어요.": {
    "t": "Ihyun held the red car in her hand and saw a butterfly. Look!",

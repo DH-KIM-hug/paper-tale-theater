@@ -59,10 +59,6 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/magic_jar/father_783b692054.mp3"
  ],
  "풍덩! 아버지가 항아리에 거꾸로 쏙 빠졌어요. 다치지는 않았어요.": "audio/el/magic_jar/nar_c066fdcad0.mp3",
- "\"아버지가 어디 계시지?\" 항아리를 여덟 번 톡톡 눌러서 아버지를 세어 봐요!": [
-  "audio/el/magic_jar/rich_16e1f048e6.mp3",
-  "audio/el/magic_jar/nar_d7074e63ab.mp3"
- ],
  "\"아버지가 어디 계시지?\" 항아리를 톡 눌러 봐요. 무엇이 몇 개 나오는지 함께 세어요!": [
   "audio/el/magic_jar/rich_16e1f048e6.mp3",
   "audio/el/magic_jar/nar_cd452bd905.mp3"

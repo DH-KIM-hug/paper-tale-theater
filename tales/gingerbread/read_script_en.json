@@ -4,7 +4,7 @@
  "lang": "en",
  "title": "The Gingerbread Man",
  "voices_from": "voice_script_el.json",
- "moral": "잘 달린다고 뽐내지 말아요. 나보다 빠른 이는 어디에나 있어요.",
+ "moral": "Don't brag about running fast. There is always someone faster.",
  "notes": "읽어 주기 대본(docs/READ_MODE.md, 2026-11-28, mk_script.py). 놀이판 11장 그대로. 조작을 뺀 자리: 2장 위치어 3회 → S2-R, 3장 오븐 톡 → S3-R, 4장 진저브레드맨 톡 → 바로 반복 구절, 7장 빠른 쪽 고르기 → 없음(S7-4 가 비교를 말함), 8장 맨 뒤 고르기 → S8-R. 정답·오답 줄은 뺐다. 반복 구절(RUN)은 한 클립, 합창(S5-2, S6-2)은 chorus_el.js 의 겹친 클립. 먹는 장면은 놀이와 같게 눈가루로 가린다(PLAN 판단 1). 녹음 없는 줄은 말풍선만 읽을 만큼 띄우고 넘어간다(gingerbread.js 가 readPlay 의 say 를 감쌈, TTS 없음).",
  "acts": {
   "set:<n>": "장면 n(1~11)을 차린다(놀이판 장면 차리기 그대로)",
@@ -25,11 +25,11 @@
      "before": [
       "go:S1-1"
      ],
-     "en": "It is the day before Christmas, and snow is falling softly. In a little house at the edge of the woods lived a little old woman and a little old man.",
+     "en": "It is the day before Christmas. Snow is falling softly. A little old woman and a little old man lived in a little house at the edge of the woods.",
      "segs": [
       [
        "nar",
-       "It is the day before Christmas, and snow is falling softly. In a little house at the edge of the woods lived a little old woman and a little old man.",
+       "It is the day before Christmas. Snow is falling softly. A little old woman and a little old man lived in a little house at the edge of the woods.",
        null
       ]
      ]
@@ -41,11 +41,11 @@
      "before": [
       "go:S1-2"
      ],
-     "en": "They were happy together, but they had no little child, and that made them a little lonely.",
+     "en": "They were happy together. But they had no little child. That made them a little lonely.",
      "segs": [
       [
        "nar",
-       "They were happy together, but they had no little child, and that made them a little lonely.",
+       "They were happy together. But they had no little child. That made them a little lonely.",
        null
       ]
      ]
@@ -57,11 +57,11 @@
      "before": [
       "go:S1-3"
      ],
-     "en": "Shall I make a little gingerbread boy today?",
+     "en": "Shall we make a little gingerbread boy today?",
      "segs": [
       [
        "granny",
-       "Shall I make a little gingerbread boy today?",
+       "Shall we make a little gingerbread boy today?",
        null
       ]
      ]
@@ -89,11 +89,11 @@
      "before": [
       "go:S1-5"
      ],
-     "en": "The little old woman rolled out the dough and pressed down the boy-shaped cutter.",
+     "en": "The little old woman rolled out the dough. She pressed a boy-shaped cookie cutter into it.",
      "segs": [
       [
        "nar",
-       "The little old woman rolled out the dough and pressed down the boy-shaped cutter.",
+       "The little old woman rolled out the dough. She pressed a boy-shaped cookie cutter into it.",
        null
       ]
      ],
@@ -148,11 +148,11 @@
      "before": [
       "go:S2-R"
      ],
-     "en": "She put the raisin eyes on top, the candy buttons in the middle, and the sugar shoes at the bottom.",
+     "en": "She put the raisin eyes on top. The candy buttons went in the middle. The sugar shoes went at the bottom.",
      "segs": [
       [
        "nar",
-       "She put the raisin eyes on top, the candy buttons in the middle, and the sugar shoes at the bottom.",
+       "She put the raisin eyes on top. The candy buttons went in the middle. The sugar shoes went at the bottom.",
        null
       ]
      ]
@@ -239,11 +239,11 @@
      "before": [
       "go:S3-3"
      ],
-     "en": "Clunk! The moment the door opened, out jumped the Gingerbread Man!",
+     "en": "Clunk! The door opened, and the Gingerbread Man jumped out!",
      "segs": [
       [
        "nar",
-       "Clunk! The moment the door opened, out jumped the Gingerbread Man!",
+       "Clunk! The door opened, and the Gingerbread Man jumped out!",
        null
       ]
      ]
@@ -378,11 +378,11 @@
      "before": [
       "go:S4-3"
      ],
-     "en": "The little old woman and the little old man ran after him, huffing and puffing. But the Gingerbread Man was much faster.",
+     "en": "The little old woman and the little old man ran after him, huffing and puffing. But he was much faster!",
      "segs": [
       [
        "nar",
-       "The little old woman and the little old man ran after him, huffing and puffing. But the Gingerbread Man was much faster.",
+       "The little old woman and the little old man ran after him, huffing and puffing. But he was much faster!",
        null
       ]
      ],
@@ -405,11 +405,11 @@
      "before": [
       "go:S5-1"
      ],
-     "en": "He ran past a barn, where threshers were beating the grain, thump, thump.",
+     "en": "He ran past a barn. Farmers called threshers were beating the grain with flails, thump, thump!",
      "segs": [
       [
        "nar",
-       "He ran past a barn, where threshers were beating the grain, thump, thump.",
+       "He ran past a barn. Farmers called threshers were beating the grain with flails, thump, thump!",
        null
       ]
      ]
@@ -442,11 +442,11 @@
      "before": [
       "go:S5-3"
      ],
-     "en": "I've run away from a little old woman, and a little old man, and I can run away from you, I can!",
+     "en": "I ran away from a little old woman and a little old man. I can run away from you too!",
      "segs": [
       [
        "man",
-       "I've run away from a little old woman, and a little old man, and I can run away from you, I can!",
+       "I ran away from a little old woman and a little old man. I can run away from you too!",
        null
       ]
      ]
@@ -474,11 +474,11 @@
      "before": [
       "go:S5-4"
      ],
-     "en": "The threshers dropped their flails and ran after him. But they could not catch him.",
+     "en": "The threshers dropped their flails, their beating sticks, and ran after him. But they could not catch him.",
      "segs": [
       [
        "nar",
-       "The threshers dropped their flails and ran after him. But they could not catch him.",
+       "The threshers dropped their flails, their beating sticks, and ran after him. But they could not catch him.",
        null
       ]
      ],
@@ -538,11 +538,11 @@
      "before": [
       "go:S6-3"
      ],
-     "en": "I've run away from a little old woman, a little old man, and a barn full of threshers, and I can run away from you, I can!",
+     "en": "I ran away from a little old woman, a little old man, and the threshers. I can run away from you too!",
      "segs": [
       [
        "man",
-       "I've run away from a little old woman, a little old man, and a barn full of threshers, and I can run away from you, I can!",
+       "I ran away from a little old woman, a little old man, and the threshers. I can run away from you too!",
        null
       ]
      ]
@@ -570,11 +570,11 @@
      "before": [
       "go:S6-4"
      ],
-     "en": "The mowers put down their scythes and ran after him too. The line grew longer and longer.",
+     "en": "The mowers put down their scythes, their big grass knives, and ran after him too. The line grew longer and longer.",
      "segs": [
       [
        "nar",
-       "The mowers put down their scythes and ran after him too. The line grew longer and longer.",
+       "The mowers put down their scythes, their big grass knives, and ran after him too. The line grew longer and longer.",
        null
       ]
      ],
@@ -629,11 +629,11 @@
      "before": [
       "go:S7-3"
      ],
-     "en": "I've run away from a little old woman, a little old man, a barn full of threshers, and a field full of mowers, and I can run away from you, I can!",
+     "en": "I ran away from a little old woman, a little old man, the threshers, and the mowers. I can run away from you too!",
      "segs": [
       [
        "man",
-       "I've run away from a little old woman, a little old man, a barn full of threshers, and a field full of mowers, and I can run away from you, I can!",
+       "I ran away from a little old woman, a little old man, the threshers, and the mowers. I can run away from you too!",
        null
       ]
      ]
@@ -661,11 +661,11 @@
      "before": [
       "go:S7-4"
      ],
-     "en": "The cow plodded along slowly. The Gingerbread Man zipped ahead.",
+     "en": "The cow followed slowly. The Gingerbread Man zipped ahead.",
      "segs": [
       [
        "nar",
-       "The cow plodded along slowly. The Gingerbread Man zipped ahead.",
+       "The cow followed slowly. The Gingerbread Man zipped ahead.",
        null
       ]
      ],
@@ -688,11 +688,11 @@
      "before": [
       "go:S8-1"
      ],
-     "en": "As he passed the pigpen, a pig poked its head over the fence. Oink!",
+     "en": "As he passed the pigpen, a pig popped its head over the fence. Oink!",
      "segs": [
       [
        "nar",
-       "As he passed the pigpen, a pig poked its head over the fence. Oink!",
+       "As he passed the pigpen, a pig popped its head over the fence. Oink!",
        null
       ]
      ]
@@ -720,11 +720,11 @@
      "before": [
       "go:S8-3"
      ],
-     "en": "I've run away from a little old woman, a little old man, a barn full of threshers, a field full of mowers, and a cow, and I can run away from you, I can!",
+     "en": "I ran away from a little old woman, a little old man, the threshers, the mowers, and a cow. I can run away from you too!",
      "segs": [
       [
        "man",
-       "I've run away from a little old woman, a little old man, a barn full of threshers, a field full of mowers, and a cow, and I can run away from you, I can!",
+       "I ran away from a little old woman, a little old man, the threshers, the mowers, and a cow. I can run away from you too!",
        null
       ]
      ]
@@ -768,11 +768,11 @@
      "before": [
       "go:S8-R"
      ],
-     "en": "The Gingerbread Man was at the front, and the little old woman was at the very back.",
+     "en": "The Gingerbread Man was at the front. The little old woman was at the very back.",
      "segs": [
       [
        "nar",
-       "The Gingerbread Man was at the front, and the little old woman was at the very back.",
+       "The Gingerbread Man was at the front. The little old woman was at the very back.",
        null
       ]
      ],
@@ -795,11 +795,11 @@
      "before": [
       "go:S9-1"
      ],
-     "en": "The Gingerbread Man ran all the way to the edge of the woods. Under a tree, a fox was lying lazily.",
+     "en": "The Gingerbread Man ran to the edge of the woods. Under a tree, a fox was lying lazily.",
      "segs": [
       [
        "nar",
-       "The Gingerbread Man ran all the way to the edge of the woods. Under a tree, a fox was lying lazily.",
+       "The Gingerbread Man ran to the edge of the woods. Under a tree, a fox was lying lazily.",
        null
       ]
      ]
@@ -827,11 +827,11 @@
      "before": [
       "go:S9-3"
      ],
-     "en": "I've run away from a little old woman, a little old man, a barn full of threshers, a field full of mowers, a cow, and a pig, and I can run away from you, I can!",
+     "en": "I ran away from a little old woman, a little old man, the threshers, the mowers, a cow, and a pig. I can run away from you too!",
      "segs": [
       [
        "man",
-       "I've run away from a little old woman, a little old man, a barn full of threshers, a field full of mowers, a cow, and a pig, and I can run away from you, I can!",
+       "I ran away from a little old woman, a little old man, the threshers, the mowers, a cow, and a pig. I can run away from you too!",
        null
       ]
      ]
@@ -891,11 +891,11 @@
      "before": [
       "go:S9-6"
      ],
-     "en": "Is that so? Let's see.",
+     "en": "Oh, really? Let's see!",
      "segs": [
       [
        "fox",
-       "Is that so? Let's see.",
+       "Oh, really? Let's see!",
        null
       ]
      ]
@@ -998,11 +998,11 @@
      "before": [
       "go:S10-5"
      ],
-     "en": "Oh dear! I'm quarter gone!",
+     "en": "Oh dear! A little bit of me is gone!",
      "segs": [
       [
        "man",
-       "Oh dear! I'm quarter gone!",
+       "Oh dear! A little bit of me is gone!",
        null
       ]
      ]
@@ -1046,11 +1046,11 @@
      "before": [
       "go:S10-8"
      ],
-     "en": "And after that, the Gingerbread Man never said another word.",
+     "en": "And after that, the Gingerbread Man did not say a word.",
      "segs": [
       [
        "nar",
-       "And after that, the Gingerbread Man never said another word.",
+       "And after that, the Gingerbread Man did not say a word.",
        null
       ]
      ]
@@ -1062,11 +1062,11 @@
      "before": [
       "go:S10-9"
      ],
-     "en": "Mmm. Sweet and gingery.",
+     "en": "Mmm. It tastes like sweet ginger.",
      "segs": [
       [
        "fox",
-       "Mmm. Sweet and gingery.",
+       "Mmm. It tastes like sweet ginger.",
        null
       ]
      ],
@@ -1089,11 +1089,11 @@
      "before": [
       "go:S11-1"
      ],
-     "en": "The fox patted his tummy and strolled away into the woods.",
+     "en": "The fox patted his tummy and walked slowly into the woods.",
      "segs": [
       [
        "nar",
-       "The fox patted his tummy and strolled away into the woods.",
+       "The fox patted his tummy and walked slowly into the woods.",
        null
       ]
      ]
@@ -1105,11 +1105,11 @@
      "before": [
       "go:S11-2"
      ],
-     "en": "The people, the cow, and the pig all stopped at the edge of the woods, huffing and puffing.",
+     "en": "The people, the cow, and the pig stopped at the edge of the woods. They were huffing and puffing.",
      "segs": [
       [
        "nar",
-       "The people, the cow, and the pig all stopped at the edge of the woods, huffing and puffing.",
+       "The people, the cow, and the pig stopped at the edge of the woods. They were huffing and puffing.",
        null
       ]
      ]

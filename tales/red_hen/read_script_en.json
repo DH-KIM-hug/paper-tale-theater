@@ -4,7 +4,7 @@
  "lang": "en",
  "title": "The Little Red Hen",
  "voices_from": "voice_script_el.json",
- "moral": "일할 때 같이 하면 먹을 때도 같이 먹어요.",
+ "moral": "When we work together, we eat together too.",
  "notes": "읽어 주기 대본(docs/READ_MODE.md, 2026-10-31). 놀이판 10장 그대로(조작 전용 장면 없음). 조작을 뺀 자리: 1장 얼굴 카드(A7) → A8 줄만, 2장 자루 톡(B1a) → 새 줄 \"씨앗 자루를 열었어요\", 5장 찾기 → 새 줄 \"병아리들이 밀가루와 물을 가져왔어요\", 8장 순서 카드 → 카드가 저절로 놓이고 H12 줄, 9장 재료 찾기 → 새 줄 \"○, ○, ○를 차례로 얹었어요\"(판마다), 10장 인사 톡(J7) → 바로 합창 J8. 낱말 이름 부르기(W_*)는 낱말당 한 번 남김. 두 번째 요리(8·9장)는 sandwich|pizza|pancake 중 무작위(rounds=1, ?mix= 로 고정). 합창(C2·I_done_*·J8)은 chorus_el.js 의 겹친 클립. 새 줄은 내레이터 5개.",
  "rounds": 1,
  "variants": {
@@ -25,11 +25,11 @@
    "lines": [
     {
      "text": "농장에 빨간 암탉이 살았어요. 병아리 셋이랑요.",
-     "en": "On a farm lived a little red hen, with her three chicks.",
+     "en": "A little red hen lived on a farm with her three chicks.",
      "segs": [
       [
        "nar",
-       "On a farm lived a little red hen, with her three chicks.",
+       "A little red hen lived on a farm with her three chicks.",
        null
       ]
      ],
@@ -74,11 +74,11 @@
     },
     {
      "text": "하암… 난 싫어.",
-     "en": "Yawn… Not I.",
+     "en": "Yawn… I won't.",
      "segs": [
       [
        "cat",
-       "Yawn… Not I.",
+       "Yawn… I won't.",
        "tonedown"
       ]
      ],
@@ -95,11 +95,11 @@
     },
     {
      "text": "난 싫어, 낮잠 잘래!",
-     "en": "Not I! I want a nap!",
+     "en": "I won't! I want a nap!",
      "segs": [
       [
        "dog",
-       "Not I! I want a nap!",
+       "I won't! I want a nap!",
        null
       ]
      ],
@@ -115,11 +115,11 @@
     },
     {
      "text": "난 싫어… 쩝.",
-     "en": "Not I… smack, smack.",
+     "en": "I won't… smack, smack.",
      "segs": [
       [
        "pig",
-       "Not I… smack, smack.",
+       "I won't… smack, smack.",
        "tonedown"
       ]
      ],
@@ -248,11 +248,11 @@
     },
     {
      "text": "해가 뜨고 지고, 또 뜨고… 밀이 쑥쑥 자랐어요!",
-     "en": "The sun rose and set, and rose again… and the wheat grew tall!",
+     "en": "The sun came up and went down, again and again… and the wheat grew tall!",
      "segs": [
       [
        "nar",
-       "The sun rose and set, and rose again… and the wheat grew tall!",
+       "The sun came up and went down, again and again… and the wheat grew tall!",
        null
       ]
      ],
@@ -322,7 +322,7 @@
     },
     {
      "text": "난 싫어!",
-     "en": "Not I!",
+     "en": "I won't!",
      "segs": [],
      "src": "chorus",
      "from": "ch_C2",
@@ -411,7 +411,7 @@
     },
     {
      "text": "난 싫어!",
-     "en": "Not I!",
+     "en": "I won't!",
      "segs": [],
      "src": "chorus",
      "from": "ch_C2",
@@ -440,11 +440,11 @@
     },
     {
      "text": "풍차가 빙글빙글, 밀을 곱게 빻았어요.",
-     "en": "Round and round went the windmill, grinding the wheat fine.",
+     "en": "The windmill went round and round, grinding the wheat into fine flour.",
      "segs": [
       [
        "nar",
-       "Round and round went the windmill, grinding the wheat fine.",
+       "The windmill went round and round, grinding the wheat into fine flour.",
        null
       ]
      ],
@@ -502,7 +502,7 @@
     },
     {
      "text": "난 싫어!",
-     "en": "Not I!",
+     "en": "I won't!",
      "segs": [],
      "src": "chorus",
      "from": "ch_C2",
@@ -693,11 +693,11 @@
     },
     {
      "text": "냄새가 마당까지 퍼졌어요. 고양이도, 개도, 돼지도 코를 킁킁.",
-     "en": "The smell drifted out to the yard. The cat, the dog and the pig went sniff, sniff.",
+     "en": "The smell went out to the yard. The cat, the dog, and the pig went sniff, sniff.",
      "segs": [
       [
        "nar",
-       "The smell drifted out to the yard. The cat, the dog and the pig went sniff, sniff.",
+       "The smell went out to the yard. The cat, the dog, and the pig went sniff, sniff.",
        null
       ]
      ],
@@ -787,11 +787,11 @@
     },
     {
      "text": "아니. 심을 때도, 벨 때도, 만들 때도 너희는 싫다고 했지.",
-     "en": "No. When I planted, when I cut, and when I baked, you all said, \"Not I.\"",
+     "en": "No. When I planted, cut, and baked, you all said, \"I won't.\"",
      "segs": [
       [
        "hen",
-       "No. When I planted, when I cut, and when I baked, you all said, \"Not I.\"",
+       "No. When I planted, cut, and baked, you all said, \"I won't.\"",
        "tonedown"
       ]
      ],
@@ -976,11 +976,11 @@
     },
     {
      "text": "씨앗부터 차례대로 보여 줄게.",
-     "en": "I'll show you, one step at a time, starting with the seeds.",
+     "en": "I'll show you step by step, starting with the seeds.",
      "segs": [
       [
        "hen",
-       "I'll show you, one step at a time, starting with the seeds.",
+       "I'll show you step by step, starting with the seeds.",
        "happy"
       ]
      ],
@@ -1142,11 +1142,11 @@
     },
     {
      "text": "씨앗부터 차례대로 보여 줄게.",
-     "en": "I'll show you, one step at a time, starting with the seeds.",
+     "en": "I'll show you step by step, starting with the seeds.",
      "segs": [
       [
        "hen",
-       "I'll show you, one step at a time, starting with the seeds.",
+       "I'll show you step by step, starting with the seeds.",
        "happy"
       ]
      ],
@@ -1308,11 +1308,11 @@
     },
     {
      "text": "씨앗부터 차례대로 보여 줄게.",
-     "en": "I'll show you, one step at a time, starting with the seeds.",
+     "en": "I'll show you step by step, starting with the seeds.",
      "segs": [
       [
        "hen",
-       "I'll show you, one step at a time, starting with the seeds.",
+       "I'll show you step by step, starting with the seeds.",
        "happy"
       ]
      ],
@@ -1462,11 +1462,11 @@
    "lines": [
     {
      "text": "반죽을 동글납작하게 펴고…",
-     "en": "I roll the dough out round and flat…",
+     "en": "I flatten the dough into a round shape…",
      "segs": [
       [
        "hen",
-       "I roll the dough out round and flat…",
+       "I flatten the dough into a round shape…",
        null
       ]
      ],
@@ -1515,11 +1515,11 @@
     },
     {
      "text": "딸기는 다음 요리에 쓰자!",
-     "en": "Let's save the strawberries for the next dish!",
+     "en": "Let's save the strawberries for next time!",
      "segs": [
       [
        "cat",
-       "Let's save the strawberries for the next dish!",
+       "Let's save the strawberries for next time!",
        "happy"
       ]
      ],
@@ -1679,11 +1679,11 @@
     },
     {
      "text": "토마토는 다음 요리에 쓰자!",
-     "en": "Let's save the tomatoes for the next dish!",
+     "en": "Let's save the tomatoes for next time!",
      "segs": [
       [
        "dog",
-       "Let's save the tomatoes for the next dish!",
+       "Let's save the tomatoes for next time!",
        "happy"
       ]
      ],

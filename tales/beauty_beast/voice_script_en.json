@@ -1,32 +1,43 @@
 {
  "voices": {
   "nar": "gnWujHp24oqX3I03lRbU",
-  "belle": "lFG74KW6EG0aRXg1kKfh",
-  "beast": "JBFqnCBsd6RMkjVDRZzb",
-  "father": "5ON5Fnz24cnOozEQfGAm",
-  "sisa": "DGDjWy2CQ8Ishu0meQte",
+  "belle": "tnSpp4vdxKPjI9w0GnoV",
+  "beast": "qNkzaJoHLLdpvgh5tISm",
+  "father": "qAZH0aMXY8tw1QufPN0D",
+  "sisa": "piI8Kku0DcvcL6TTSeQt",
   "sisb": "FGY2WhTYpPnrIDTdsKH5",
-  "prince": "JBFqnCBsd6RMkjVDRZzb"
+  "prince": "qNkzaJoHLLdpvgh5tISm"
  },
  "lines": [
   {
-   "text": "옛날에 상인에게 딸이 셋 있었어요. 막내 벨은 마음이 고와서 모두 '미녀'라고 불렀어요.",
-   "en": "Once upon a time, a merchant had three daughters. The youngest, Belle, was so kind-hearted that everyone called her Beauty.",
+   "text": "옛날에 상인에게 딸이 셋 있었어요.",
+   "en": "Once upon a time, a trader had three daughters.",
    "segs": [
     [
      "nar",
-     "Once upon a time, a merchant had three daughters. The youngest, Belle, was so kind-hearted that everyone called her Beauty.",
+     "Once upon a time, a trader had three daughters.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "막내 벨은 마음이 고와서 모두 '미녀'라고 불렀어요.",
+   "en": "The youngest, Belle, was so kind that everyone called her Beauty.",
+   "segs": [
+    [
+     "nar",
+     "The youngest, Belle, was so kind that everyone called her Beauty.",
      null
     ]
    ]
   },
   {
    "text": "어느 날 배들이 가라앉아, 가족은 시골 작은 집으로 갔어요.",
-   "en": "One day his ships sank, and the family moved to a small cottage in the countryside.",
+   "en": "One day his ships sank, and the family moved to a little house in the country.",
    "segs": [
     [
      "nar",
-     "One day his ships sank, and the family moved to a small cottage in the countryside.",
+     "One day his ships sank, and the family moved to a little house in the country.",
      "sad"
     ]
    ]
@@ -114,23 +125,45 @@
    ]
   },
   {
-   "text": "그런데 배의 짐은 남의 것이 되어, 아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.",
-   "en": "But the ship's goods now belonged to someone else. Father came home empty-handed and lost his way in a snowstorm.",
+   "text": "그런데 배의 짐은 남의 것이 되었어요.",
+   "en": "But the ship's goods now belonged to someone else.",
    "segs": [
     [
      "nar",
-     "But the ship's goods now belonged to someone else. Father came home empty-handed and lost his way in a snowstorm.",
+     "But the ship's goods now belonged to someone else.",
      "sad"
     ]
    ]
   },
   {
-   "text": "멀리 불빛! 커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.",
-   "en": "A light far away! In a huge palace there was no one at all, only a warm supper laid out on the table.",
+   "text": "아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.",
+   "en": "Father came home with nothing and lost his way in a snowstorm.",
    "segs": [
     [
      "nar",
-     "A light far away! In a huge palace there was no one at all, only a warm supper laid out on the table.",
+     "Father came home with nothing and lost his way in a snowstorm.",
+     "sad"
+    ]
+   ]
+  },
+  {
+   "text": "멀리 불빛!",
+   "en": "A light far away!",
+   "segs": [
+    [
+     "nar",
+     "A light far away!",
+     "toneup"
+    ]
+   ]
+  },
+  {
+   "text": "커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.",
+   "en": "In a big palace, no one was there. Only a warm supper was on the table.",
+   "segs": [
+    [
+     "nar",
+     "In a big palace, no one was there. Only a warm supper was on the table.",
      "toneup"
     ]
    ]
@@ -148,11 +181,11 @@
   },
   {
    "text": "아버지는 배불리 먹고, 푹신한 의자에서 잠이 들었어요.",
-   "en": "Father ate his fill and fell asleep in a soft armchair.",
+   "en": "Father ate until he was full and fell asleep in a soft chair.",
    "segs": [
     [
      "nar",
-     "Father ate his fill and fell asleep in a soft armchair.",
+     "Father ate until he was full and fell asleep in a soft chair.",
      "tonedown"
     ]
    ]
@@ -279,12 +312,23 @@
    ]
   },
   {
-   "text": "나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해. 네가 돌아오든지, 딸 하나가 스스로 오든지.",
-   "en": "Do not call me lord. Call me Beast. You picked my rose, so you must be punished. Either you come back, or one of your daughters comes here of her own free will.",
+   "text": "나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해.",
+   "en": "Do not call me lord. Call me Beast. You picked my rose, so you must be punished.",
    "segs": [
     [
      "beast",
-     "Do not call me lord. Call me Beast. You picked my rose, so you must be punished. Either you come back, or one of your daughters comes here of her own free will.",
+     "Do not call me lord. Call me Beast. You picked my rose, so you must be punished.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "네가 돌아오든지, 딸 하나가 스스로 오든지.",
+   "en": "Either you come back, or one of your daughters chooses to come here.",
+   "segs": [
+    [
+     "beast",
+     "Either you come back, or one of your daughters chooses to come here.",
      null
     ]
    ]
@@ -302,7 +346,7 @@
   },
   {
    "text": "아버지는 짐을 챙기며 말했어요. \"내가 궁전으로 돌아가야 한단다.\"",
-   "en": "Father packed his bag and said. \"I must go back to the palace.\"",
+   "en": "Father packed his bag and said, \"I must go back to the palace.\"",
    "segs": [
     [
      "nar",
@@ -362,11 +406,11 @@
   },
   {
    "text": "스스로 온 거니?",
-   "en": "Did you come here of your own free will?",
+   "en": "Did you choose to come here?",
    "segs": [
     [
      "beast",
-     "Did you come here of your own free will?",
+     "Did you choose to come here?",
      null
     ]
    ]
@@ -384,11 +428,11 @@
   },
   {
    "text": "착하구나. 아버지는 내일 아침 집으로 가거라.",
-   "en": "You are a good girl. Your father shall go home tomorrow morning.",
+   "en": "You are a good girl. Your father will go home tomorrow morning.",
    "segs": [
     [
      "beast",
-     "You are a good girl. Your father shall go home tomorrow morning.",
+     "You are a good girl. Your father will go home tomorrow morning.",
      null
     ]
    ]
@@ -560,11 +604,11 @@
   },
   {
    "text": "창밖은 아침, 낮, 밤으로 바뀌어요. 아침부터 차례로 눌러 봐요.",
-   "en": "Outside the window it turns morning, day, and night. Tap them in order, starting with morning.",
+   "en": "Outside the window, it goes morning, day, and night. Tap them in order, starting with morning.",
    "segs": [
     [
      "nar",
-     "Outside the window it turns morning, day, and night. Tap them in order, starting with morning.",
+     "Outside the window, it goes morning, day, and night. Tap them in order, starting with morning.",
      "happy"
     ]
    ]
@@ -648,33 +692,55 @@
   },
   {
    "text": "아버지가 아파요…",
-   "en": "Father is ill...",
+   "en": "Father is sick...",
    "segs": [
     [
      "belle",
-     "Father is ill...",
+     "Father is sick...",
      "sad"
     ]
    ]
   },
   {
-   "text": "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요. 안 오면 나는 너무 슬플 거예요.",
-   "en": "Go to him. But come back in one week, without fail. If you do not, I will be so very sad.",
+   "text": "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요.",
+   "en": "Go to him. But please come back in one week.",
    "segs": [
     [
      "beast",
-     "Go to him. But come back in one week, without fail. If you do not, I will be so very sad.",
+     "Go to him. But please come back in one week.",
      "sad"
     ]
    ]
   },
   {
-   "text": "자기 전에 이 반지를 탁자에 놓으면, 아침에 여기로 돌아와요.",
-   "en": "Put this ring on the table before you sleep, and in the morning you will be back here.",
+   "text": "안 오면 나는 너무 슬플 거예요.",
+   "en": "If you do not, I will be so sad.",
    "segs": [
     [
      "beast",
-     "Put this ring on the table before you sleep, and in the morning you will be back here.",
+     "If you do not, I will be so sad.",
+     "sad"
+    ]
+   ]
+  },
+  {
+   "text": "자기 전에 이 반지를 탁자에 놓아요.",
+   "en": "Put this ring on the table before you sleep.",
+   "segs": [
+    [
+     "beast",
+     "Put this ring on the table before you sleep.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "그러면 아침에 여기로 돌아와요.",
+   "en": "Then in the morning, you will be back here.",
+   "segs": [
+    [
+     "beast",
+     "Then in the morning, you will be back here.",
      null
     ]
    ]

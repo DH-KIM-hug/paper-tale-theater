@@ -15,7 +15,7 @@
  "lines": [
   {
    "text": "따뜻한 여름날, 엄마 오리가 둥지에서 알을 품고 있었어요.",
-   "en": "On a warm summer day, Mama Duck sat on her nest, keeping her eggs warm."
+   "en": "On a warm summer day, Mama Duck sat on her eggs."
   },
   {
    "text": "노란 아기 오리 넷이 나왔어요. 삐약삐약!",
@@ -137,7 +137,7 @@
   },
   {
    "text": "농장 마당에 닭이랑 오리들이 모여 있어요.",
-   "en": "Chickens and ducks are gathered in the farmyard."
+   "en": "Chickens and ducks are all together in the farmyard."
   },
   {
    "text": "수탉이 말했어요. \"꼬꼬댁! 너는 못생겼어!\"",
@@ -322,11 +322,11 @@
   },
   {
    "text": "수탉과 오리들이 머쓱해서 말했어요. \"놀려서 미안해.\"",
-   "en": "The rooster and the ducks felt shy and said. \"Sorry for teasing you.\"",
+   "en": "The rooster and the ducks felt shy. \"Sorry for teasing you.\"",
    "segs": [
     [
      "nar",
-     "The rooster and the ducks felt shy and said."
+     "The rooster and the ducks felt shy."
     ],
     [
      "rooster",
@@ -337,11 +337,11 @@
   },
   {
    "text": "그래도 아기 오리는 마음이 쓸쓸했어요. 넓은 세상을 보러 길을 떠났어요.",
-   "en": "Still, the duckling felt lonely. So it set off to see the wide world.",
+   "en": "Still, the duckling felt lonely. So it went out to see the wide world.",
    "segs": [
     [
      "nar",
-     "Still, the duckling felt lonely. So it set off to see the wide world.",
+     "Still, the duckling felt lonely. So it went out to see the wide world.",
      "sad:1.3"
     ]
    ]
@@ -374,11 +374,11 @@
   },
   {
    "text": "뒤뚱뒤뚱, 갈대숲을 지나 넓은 늪에 닿았어요.",
-   "en": "Waddle, waddle, past the reeds, and on to a wide marsh."
+   "en": "Waddle, waddle, past the reeds, to a wide muddy pond."
   },
   {
    "text": "늪에는 기러기들이 살고 있었어요.",
-   "en": "Geese lived in the marsh."
+   "en": "Geese lived in the muddy pond."
   },
   {
    "text": "기러기들이 말했어요. \"안녕! 우리랑 같이 놀자!\"",
@@ -397,11 +397,11 @@
   },
   {
    "text": "맞아요! 친구가 생겨서 기뻐요.",
-   "en": "That's right! The duckling is happy to have made friends.",
+   "en": "That's right! The duckling is happy. It has new friends.",
    "segs": [
     [
      "nar",
-     "That's right! The duckling is happy to have made friends.",
+     "That's right! The duckling is happy. It has new friends.",
      "happy:1.3"
     ]
    ]
@@ -419,11 +419,11 @@
   },
   {
    "text": "저 멀리서 큰 소리가 났어요. 깜짝 놀란 기러기들이 모두 날아가 버렸어요.",
-   "en": "A loud noise came from far away. The startled geese all flew off.",
+   "en": "A loud noise came from far away. The geese all got scared and flew off!",
    "segs": [
     [
      "nar",
-     "A loud noise came from far away. The startled geese all flew off.",
+     "A loud noise came from far away. The geese all got scared and flew off!",
      "toneup:1.2"
     ]
    ]
@@ -474,7 +474,7 @@
   },
   {
    "text": "어느덧 가을이 되었어요. 아기 오리는 조금 더 자라 어린 새가 되었어요.",
-   "en": "Before long, it was autumn. The duckling had grown a little and become a young bird."
+   "en": "Soon it was autumn. The duckling grew a little and became a young bird."
   },
   {
    "text": "하늘 높이 하얀 새들이 줄지어 날아가요.",
@@ -500,11 +500,11 @@
   },
   {
    "text": "아기 오리는 오래오래 하늘을 올려다보았어요. \"나도 저렇게 날고 싶다.\"",
-   "en": "The duckling gazed up at the sky for a long, long time. \"I want to fly like that, too.\"",
+   "en": "The duckling looked up at the sky for a long, long time. \"I want to fly like that, too.\"",
    "segs": [
     [
      "nar",
-     "The duckling gazed up at the sky for a long, long time.",
+     "The duckling looked up at the sky for a long, long time.",
      "tonedown:1.0"
     ],
     [
@@ -516,11 +516,11 @@
   },
   {
    "text": "추운 겨울이 왔어요. 호수가 꽁꽁 얼어서 발이 얼음에 붙어 버렸어요.",
-   "en": "Cold winter came. The lake froze solid, and the duckling's feet got stuck in the ice.",
+   "en": "Cold winter came. The lake froze solid. The duckling's feet got stuck in the ice.",
    "segs": [
     [
      "nar",
-     "Cold winter came. The lake froze solid, and the duckling's feet got stuck in the ice.",
+     "Cold winter came. The lake froze solid. The duckling's feet got stuck in the ice.",
      "sad:1.3"
     ]
    ]
@@ -542,7 +542,7 @@
   },
   {
    "text": "그때 농부 할아버지가 지나가다 아기 오리를 보았어요. \"저런, 얼음에 발이 붙었구나!\"",
-   "en": "Then an old farmer passed by and saw the duckling. \"Oh dear, your feet are stuck in the ice!\"",
+   "en": "Then an old farmer passed by and saw the duckling. \"Oh no, your feet are stuck in the ice!\"",
    "segs": [
     [
      "nar",
@@ -550,7 +550,7 @@
     ],
     [
      "farmer",
-     "Oh dear, your feet are stuck in the ice!",
+     "Oh no, your feet are stuck in the ice!",
      "sad:1.2"
     ]
    ]
@@ -608,11 +608,11 @@
   },
   {
    "text": "가르릉이 아니라 꽥! 모두 깔깔 웃었어요. 아기 오리도 웃었어요.",
-   "en": "Not a purr, but a quack! Everyone burst out laughing. The duckling laughed too.",
+   "en": "Not a purr, but a quack! Everyone giggled. The duckling giggled too.",
    "segs": [
     [
      "nar",
-     "Not a purr, but a quack! Everyone burst out laughing. The duckling laughed too.",
+     "Not a purr, but a quack! Everyone giggled. The duckling giggled too.",
      "happy:1.4"
     ]
    ]
@@ -978,11 +978,11 @@
   },
   {
    "text": "다르게 생겼던 아기 오리는 이렇게 멋진 백조로 자랐답니다.",
-   "en": "The duckling who looked different grew into a wonderful swan, just like this.",
+   "en": "The duckling that looked different grew into a wonderful swan.",
    "segs": [
     [
      "nar",
-     "The duckling who looked different grew into a wonderful swan, just like this.",
+     "The duckling that looked different grew into a wonderful swan.",
      "happy:1.3"
     ]
    ]
@@ -1040,8 +1040,8 @@
   "연못": "The Pond",
   "농장 마당": "The Farmyard",
   "갈대숲": "The Reeds",
-  "늪": "The Marsh",
-  "늪 한가운데": "Middle of the Marsh",
+  "늪": "The Muddy Pond",
+  "늪 한가운데": "Middle of the Muddy Pond",
   "둘째 막 · 가을": "Act Two · Autumn",
   "할머니 집": "Grandma's House",
   "물에 비친 모습": "Reflection in the Water",

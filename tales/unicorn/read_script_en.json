@@ -38,11 +38,11 @@
     {
      "text": "언덕 위에 다현이가 서 있어요. 하늘을 올려다보고 있어요.",
      "src": "reuse",
-     "en": "On a hill stands Dahyun, looking up at the sky.",
+     "en": "Dahyun stands on a hill, looking up at the sky.",
      "segs": [
       [
        "nar",
-       "On a hill stands Dahyun, looking up at the sky.",
+       "Dahyun stands on a hill, looking up at the sky.",
        null
       ]
      ],
@@ -51,11 +51,11 @@
     {
      "text": "파란 하늘에 하얀 구름이 두둥실 떠가고, 풀잎은 살랑살랑 흔들렸어요.",
      "src": "new",
-     "en": "White clouds drifted, drifted across the blue sky, and the grass swayed softly, swish, swish.",
+     "en": "White clouds floated across the blue sky. The grass swayed, swish, swish.",
      "segs": [
       [
        "nar",
-       "White clouds drifted, drifted across the blue sky, and the grass swayed softly, swish, swish.",
+       "White clouds floated across the blue sky. The grass swayed, swish, swish.",
        null
       ]
      ]
@@ -93,11 +93,11 @@
     {
      "text": "다현이는 바람에 떨어진 꽃 한 송이를 살며시 주워 바구니에 쏙 넣었어요.",
      "src": "reuse",
-     "en": "Dahyun gently picked up a flower the wind had dropped and popped it into her basket.",
+     "en": "Dahyun gently picked up a flower the wind dropped. She popped it into her basket.",
      "segs": [
       [
        "nar",
-       "Dahyun gently picked up a flower the wind had dropped and popped it into her basket.",
+       "Dahyun gently picked up a flower the wind dropped. She popped it into her basket.",
        null
       ]
      ],
@@ -122,11 +122,11 @@
     {
      "text": "다현이는 간식 바구니를 들고 사뿐사뿐 언덕을 올라갔어요.",
      "src": "new",
-     "en": "Dahyun picked up her snack basket and tiptoed lightly, step, step, up the hill.",
+     "en": "Dahyun picked up her snack basket. She tiptoed up the hill, step, step.",
      "segs": [
       [
        "nar",
-       "Dahyun picked up her snack basket and tiptoed lightly, step, step, up the hill.",
+       "Dahyun picked up her snack basket. She tiptoed up the hill, step, step.",
        null
       ]
      ],
@@ -159,11 +159,11 @@
      "text": "다현이가 언덕을 올라 구름 나라에 다다랐어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Dahyun climbed the hill and reached cloudland.",
+     "en": "Dahyun climbed the hill and reached the cloud country.",
      "segs": [
       [
        "nar",
-       "Dahyun climbed the hill and reached cloudland.",
+       "Dahyun climbed the hill and reached the cloud country.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -333,11 +333,11 @@
     {
      "text": "구름 길은 폭신폭신, 걸을 때마다 발밑이 통통 튀었어요.",
      "src": "new",
-     "en": "The cloud path was soft and fluffy, and it bounced, boing, boing, under their feet with every step.",
+     "en": "The cloud path was soft and fluffy. It bounced under their feet, boing, boing!",
      "segs": [
       [
        "nar",
-       "The cloud path was soft and fluffy, and it bounced, boing, boing, under their feet with every step.",
+       "The cloud path was soft and fluffy. It bounced under their feet, boing, boing!",
        null
       ]
      ],
@@ -349,11 +349,11 @@
     {
      "text": "저 멀리 작은 지붕이 보였어요. 양이 귀를 쫑긋 세웠지요.",
      "src": "new",
-     "en": "Far away, a little roof came into view. The sheep's ears perked right up.",
+     "en": "Far away, a little roof appeared. The sheep's ears stood up tall.",
      "segs": [
       [
        "nar",
-       "Far away, a little roof came into view. The sheep's ears perked right up.",
+       "Far away, a little roof appeared. The sheep's ears stood up tall.",
        null
       ]
      ],
@@ -501,11 +501,11 @@
     {
      "text": "다현이는 살살, 조심조심 가시를 하나씩 뽑았어요. 쏙, 쏙, 쏙!",
      "src": "new",
-     "en": "Gently, ever so carefully, Dahyun pulled out the thorns one by one. Pop, pop, pop!",
+     "en": "Dahyun gently and carefully pulled out the thorns, one by one. Pop, pop, pop!",
      "segs": [
       [
        "nar",
-       "Gently, ever so carefully, Dahyun pulled out the thorns one by one. Pop, pop, pop!",
+       "Dahyun gently and carefully pulled out the thorns, one by one. Pop, pop, pop!",
        null
       ]
      ],
@@ -572,11 +572,11 @@
      "text": "가시를 뺀 뒤에도, 다현이는 숲에서 사슴 곁에 있었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "After pulling out the thorns, Dahyun stayed beside the deer in the forest.",
+     "en": "Even after the thorns were out, Dahyun stayed with the deer in the forest.",
      "segs": [
       [
        "nar",
-       "After pulling out the thorns, Dahyun stayed beside the deer in the forest.",
+       "Even after the thorns were out, Dahyun stayed with the deer in the forest.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -611,11 +611,11 @@
     {
      "text": "사슴은 고개를 끄덕끄덕 인사하고, 사뿐사뿐 숲속으로 돌아갔어요.",
      "src": "new",
-     "en": "The deer nodded, nod, nod, to say goodbye, and stepped softly, step, step, back into the forest.",
+     "en": "The deer nodded goodbye, nod, nod. Step, step, it went back into the forest.",
      "segs": [
       [
        "nar",
-       "The deer nodded, nod, nod, to say goodbye, and stepped softly, step, step, back into the forest.",
+       "The deer nodded goodbye, nod, nod. Step, step, it went back into the forest.",
        null
       ]
      ],
@@ -855,11 +855,11 @@
     {
      "text": "고마워! 정말 맛있었어.",
      "src": "reuse",
-     "en": "Thank you! That was delicious.",
+     "en": "Thank you! That was yummy.",
      "segs": [
       [
        "horse",
-       "Thank you! That was delicious.",
+       "Thank you! That was yummy.",
        "happy"
       ]
      ]
@@ -882,11 +882,11 @@
     {
      "text": "말은 히힝 인사하고, 다그닥다그닥 무지개 너머로 달려갔어요.",
      "src": "new",
-     "en": "The horse neighed goodbye, neigh, and galloped away, clip-clop, clip-clop, over the rainbow.",
+     "en": "The horse neighed goodbye, neigh. Clip-clop, clip-clop, it galloped over the rainbow.",
      "segs": [
       [
        "nar",
-       "The horse neighed goodbye, neigh, and galloped away, clip-clop, clip-clop, over the rainbow.",
+       "The horse neighed goodbye, neigh. Clip-clop, clip-clop, it galloped over the rainbow.",
        null
       ]
      ],
@@ -918,11 +918,11 @@
      "text": "다현이는 말과 헤어져 혼자 길로 나왔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "After saying goodbye to the horse, Dahyun came out onto the road alone.",
+     "en": "Dahyun said goodbye to the horse and came out onto the road alone.",
      "segs": [
       [
        "nar",
-       "After saying goodbye to the horse, Dahyun came out onto the road alone.",
+       "Dahyun said goodbye to the horse and came out onto the road alone.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -971,11 +971,11 @@
     {
      "text": "다현이는 땅만 보며 터벅터벅 걸었어요.",
      "src": "reuse",
-     "en": "Dahyun trudged along, looking only at the ground.",
+     "en": "Dahyun walked slowly, looking only at the ground.",
      "segs": [
       [
        "nar",
-       "Dahyun trudged along, looking only at the ground.",
+       "Dahyun walked slowly, looking only at the ground.",
        null
       ]
      ],
@@ -988,11 +988,11 @@
     {
      "text": "다리는 무겁고, 눈은 자꾸 깜빡깜빡 감겼어요.",
      "src": "new",
-     "en": "Her legs felt heavy, and her eyes kept drooping, blink, blink.",
+     "en": "Her legs felt heavy, and her eyes kept closing, blink, blink.",
      "segs": [
       [
        "nar",
-       "Her legs felt heavy, and her eyes kept drooping, blink, blink.",
+       "Her legs felt heavy, and her eyes kept closing, blink, blink.",
        null
       ]
      ],
@@ -1017,11 +1017,11 @@
     {
      "text": "둥근 달이 두둥실 떠올라 길을 환하게 비추었어요.",
      "src": "new",
-     "en": "A round moon floated up, up into the sky and lit the road bright.",
+     "en": "A round moon floated up into the sky. It lit the road bright.",
      "segs": [
       [
        "nar",
-       "A round moon floated up, up into the sky and lit the road bright.",
+       "A round moon floated up into the sky. It lit the road bright.",
        null
       ]
      ]
@@ -1122,11 +1122,11 @@
     {
      "text": "달빛 아래, 하얀 유니콘이 서 있었어요.",
      "src": "reuse",
-     "en": "There in the moonlight stood a white unicorn.",
+     "en": "A white unicorn stood in the moonlight.",
      "segs": [
       [
        "nar",
-       "There in the moonlight stood a white unicorn.",
+       "A white unicorn stood in the moonlight.",
        "toneup"
       ]
      ],
@@ -1155,11 +1155,11 @@
     {
      "text": "나는 계속 여기 있었어.",
      "src": "reuse",
-     "en": "I was here all along.",
+     "en": "I was here the whole time.",
      "segs": [
       [
        "uni",
-       "I was here all along.",
+       "I was here the whole time.",
        null
       ]
      ]
@@ -1167,11 +1167,11 @@
     {
      "text": "네가 친절한 걸 다 보고 있었어.",
      "src": "reuse",
-     "en": "I saw how kind you were, every time.",
+     "en": "I saw all the kind things you did.",
      "segs": [
       [
        "uni",
-       "I saw how kind you were, every time.",
+       "I saw all the kind things you did.",
        "happy"
       ]
      ]
@@ -1264,11 +1264,11 @@
     {
      "text": "다음 날 아침, 다현이는 유니콘과 함께 집 앞 언덕으로 돌아왔어요.",
      "src": "reuse",
-     "en": "The next morning, Dahyun came back to the hill by her home with the unicorn.",
+     "en": "The next morning, Dahyun came back to the hill by her home. The unicorn came with her.",
      "segs": [
       [
        "nar",
-       "The next morning, Dahyun came back to the hill by her home with the unicorn.",
+       "The next morning, Dahyun came back to the hill by her home. The unicorn came with her.",
        null
       ]
      ],
@@ -1277,11 +1277,11 @@
     {
      "text": "다현이는 바구니 속 빨간 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
      "src": "reuse",
-     "en": "Dahyun gently tucked the red flower from her basket into the unicorn's mane.",
+     "en": "Dahyun gently put the red flower in the unicorn's mane.",
      "segs": [
       [
        "nar",
-       "Dahyun gently tucked the red flower from her basket into the unicorn's mane.",
+       "Dahyun gently put the red flower in the unicorn's mane.",
        "happy"
       ]
      ],
@@ -1333,7 +1333,7 @@
   },
   {
    "key": "R_bed",
-   "card": "잘 자요",
+   "card": "Good Night",
    "enter": [
     "bed:open"
    ],
@@ -1378,11 +1378,11 @@
     {
      "text": "창밖 언덕 위에서 유니콘 뿔이 반짝, 하늘에 별 하나가 켜졌어요.",
      "src": "new",
-     "en": "On the hill outside the window, the unicorn's horn twinkled, and a star lit up in the sky.",
+     "en": "On the hill outside the window, the unicorn's horn twinkled. A star lit up in the sky.",
      "segs": [
       [
        "nar",
-       "On the hill outside the window, the unicorn's horn twinkled, and a star lit up in the sky.",
+       "On the hill outside the window, the unicorn's horn twinkled. A star lit up in the sky.",
        null
       ]
      ],
@@ -1393,11 +1393,11 @@
     {
      "text": "다현이는 친절한 마음을 꼭 안고 스르르 잠이 들었어요.",
      "src": "new",
-     "en": "Holding her kind heart close, Dahyun drifted off to sleep.",
+     "en": "Dahyun held her kind heart close and slowly fell asleep.",
      "segs": [
       [
        "nar",
-       "Holding her kind heart close, Dahyun drifted off to sleep.",
+       "Dahyun held her kind heart close and slowly fell asleep.",
        null
       ]
      ],

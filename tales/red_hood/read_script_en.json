@@ -58,11 +58,11 @@
     {
      "text": "빨간 모자는 빵과 우유와 사과를 바구니에 차곡차곡 담았어요.",
      "src": "new",
-     "en": "Red Hood packed the bread, the milk, and the apple neatly into her basket, one, two, three.",
+     "en": "Red Hood packed the bread, milk, and apple in her basket. One, two, three!",
      "segs": [
       [
        "nar",
-       "Red Hood packed the bread, the milk, and the apple neatly into her basket, one, two, three."
+       "Red Hood packed the bread, milk, and apple in her basket. One, two, three!"
       ]
      ],
      "before": [
@@ -89,11 +89,11 @@
     {
      "text": "할머니 댁은 숲 건너 저쪽, 꼬불꼬불 숲길 끝에 있었지요.",
      "src": "new",
-     "en": "Grandmother's house was across the forest, at the end of a long, winding path.",
+     "en": "Grandmother's house was across the forest, at the end of a winding path.",
      "segs": [
       [
        "nar",
-       "Grandmother's house was across the forest, at the end of a long, winding path."
+       "Grandmother's house was across the forest, at the end of a winding path."
       ]
      ]
     }
@@ -113,11 +113,11 @@
      "text": "집을 나서기 전, 엄마가 빨간 모자를 불렀어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Before Little Red Riding Hood left home, Mother called to her.",
+     "en": "Before Red Hood left home, Mother called to her.",
      "segs": [
       [
        "nar",
-       "Before Little Red Riding Hood left home, Mother called to her.",
+       "Before Red Hood left home, Mother called to her.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -152,11 +152,11 @@
     {
      "text": "엄마와 빨간 모자는 새끼손가락을 걸었어요.",
      "src": "reuse",
-     "en": "Mother and Red Hood hooked their little fingers together.",
+     "en": "Mother and Red Hood made a pinky promise.",
      "segs": [
       [
        "nar",
-       "Mother and Red Hood hooked their little fingers together."
+       "Mother and Red Hood made a pinky promise."
       ]
      ],
      "before": [
@@ -251,7 +251,7 @@
     {
      "text": "나무 옆에서 늑대가 슬그머니 나왔어요. \"빨간 모자 아가씨, 어디 가니?\"",
      "src": "reuse",
-     "en": "The wolf slipped out from beside a tree. Little Red Riding Hood, where are you going?",
+     "en": "The wolf slipped out from beside a tree. Red Hood, where are you going?",
      "segs": [
       [
        "nar",
@@ -259,7 +259,7 @@
       ],
       [
        "wolf",
-       "Little Red Riding Hood, where are you going?",
+       "Red Hood, where are you going?",
        "normal"
       ]
      ],
@@ -300,11 +300,11 @@
     {
      "text": "\"꽃을 따 가면 할머니가 참 좋아하실 텐데~\"",
      "src": "reuse",
-     "en": "Grandmother would love it if you picked some flowers~",
+     "en": "Grandmother would love some flowers. Pick some for her~",
      "segs": [
       [
        "wolf",
-       "Grandmother would love it if you picked some flowers~",
+       "Grandmother would love some flowers. Pick some for her~",
        "normal"
       ]
      ]
@@ -344,11 +344,11 @@
      "text": "빨간 모자는 숲길을 벗어나 꽃밭으로 들어갔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Little Red Riding Hood left the forest path and went into the flower patch.",
+     "en": "Red Hood left the forest path and went into the flower patch.",
      "segs": [
       [
        "nar",
-       "Little Red Riding Hood left the forest path and went into the flower patch.",
+       "Red Hood left the forest path and went into the flower patch.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -357,11 +357,11 @@
     {
      "text": "꽃밭에는 빨간 꽃, 노란 꽃, 파란 꽃이 알록달록 가득했어요.",
      "src": "new",
-     "en": "The flower field was full of red flowers, yellow flowers, and blue flowers, all bright and colorful.",
+     "en": "The flower field was full of red, yellow, and blue flowers. So colorful!",
      "segs": [
       [
        "nar",
-       "The flower field was full of red flowers, yellow flowers, and blue flowers, all bright and colorful."
+       "The flower field was full of red, yellow, and blue flowers. So colorful!"
       ]
      ]
     },
@@ -394,11 +394,11 @@
     {
      "text": "꽃병마다 꽃다발이 활짝! 빨간 모자는 꽃을 따느라 시간 가는 줄 몰랐어요.",
      "src": "reuse",
-     "en": "Bouquets in every vase! Red Hood was so busy picking flowers, she lost track of time.",
+     "en": "Bouquets in every vase! Red Hood was busy picking flowers. She forgot all about the time.",
      "segs": [
       [
        "nar",
-       "Bouquets in every vase! Red Hood was so busy picking flowers, she lost track of time."
+       "Bouquets in every vase! Red Hood was busy picking flowers. She forgot all about the time."
       ]
      ]
     }
@@ -419,11 +419,11 @@
      "text": "늑대는 빨간 모자보다 먼저 할머니 집에 가려 했어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Wolf wanted to reach Grandmother’s house before Little Red Riding Hood.",
+     "en": "The wolf wanted to reach Grandmother's house before Red Hood.",
      "segs": [
       [
        "nar",
-       "Wolf wanted to reach Grandmother’s house before Little Red Riding Hood.",
+       "The wolf wanted to reach Grandmother's house before Red Hood.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -452,11 +452,11 @@
      "text": "늑대는 할머니 집 문 앞에 도착했어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Wolf reached the door of Grandmother’s house.",
+     "en": "The wolf reached the door of Grandmother's house.",
      "segs": [
       [
        "nar",
-       "Wolf reached the door of Grandmother’s house.",
+       "The wolf reached the door of Grandmother's house.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -485,11 +485,11 @@
      "text": "집 안으로 들어간 늑대가 할머니를 삼켜 버렸어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Wolf went inside and swallowed Grandmother.",
+     "en": "The wolf went inside and swallowed Grandmother.",
      "segs": [
       [
        "nar",
-       "Wolf went inside and swallowed Grandmother.",
+       "The wolf went inside and swallowed Grandmother.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -498,11 +498,11 @@
     {
      "text": "늑대는 할머니의 잠옷을 입고 침대에 누웠어요.",
      "src": "reuse",
-     "en": "The wolf put on Grandmother's nightgown and lay down in her bed.",
+     "en": "The wolf put on Grandmother's pajamas and lay down in her bed.",
      "segs": [
       [
        "nar",
-       "The wolf put on Grandmother's nightgown and lay down in her bed."
+       "The wolf put on Grandmother's pajamas and lay down in her bed."
       ]
      ],
      "before": [
@@ -515,16 +515,16 @@
     {
      "text": "\"흐흐, 이제 빨간 모자만 기다리면 되겠군.\" 늑대는 이불을 코까지 끌어올렸어요.",
      "src": "new",
-     "en": "\"Heh heh, now I just have to wait for Red Hood.\" The wolf pulled the blanket right up to his nose.",
+     "en": "Heh heh, now I just wait for Red Hood. The wolf pulled the blanket up to his nose.",
      "segs": [
       [
        "wolf",
-       "Heh heh, now I just have to wait for Red Hood.",
+       "Heh heh, now I just wait for Red Hood.",
        "normal"
       ],
       [
        "nar",
-       "The wolf pulled the blanket right up to his nose."
+       "The wolf pulled the blanket up to his nose."
       ]
      ]
     }
@@ -544,11 +544,11 @@
      "text": "꽃을 다 딴 빨간 모자는 다시 숲길을 걸어갔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "After picking flowers, Little Red Riding Hood walked along the forest path again.",
+     "en": "After picking flowers, Red Hood walked along the forest path again.",
      "segs": [
       [
        "nar",
-       "After picking flowers, Little Red Riding Hood walked along the forest path again.",
+       "After picking flowers, Red Hood walked along the forest path again.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -557,11 +557,11 @@
     {
      "text": "빨간 모자는 숲속 할머니 집에 도착해 문을 똑똑똑 두드렸어요.",
      "src": "new",
-     "en": "Red Hood reached Grandmother's house in the forest and knocked on the door, knock, knock, knock.",
+     "en": "Red Hood reached Grandmother's house in the forest. She knocked on the door, knock, knock, knock!",
      "segs": [
       [
        "nar",
-       "Red Hood reached Grandmother's house in the forest and knocked on the door, knock, knock, knock."
+       "Red Hood reached Grandmother's house in the forest. She knocked on the door, knock, knock, knock!"
       ]
      ],
      "before": [
@@ -573,7 +573,7 @@
     {
      "text": "\"들어오렴~\" 안에서 쉰 목소리가 들렸어요.",
      "src": "reuse",
-     "en": "Come in~ A hoarse voice came from inside.",
+     "en": "Come in~ A scratchy voice came from inside.",
      "segs": [
       [
        "wolf",
@@ -582,7 +582,7 @@
       ],
       [
        "nar",
-       "A hoarse voice came from inside."
+       "A scratchy voice came from inside."
       ]
      ],
      "after": [
@@ -593,11 +593,11 @@
      "text": "빨간 모자는 문을 열고 침대 곁으로 다가갔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Little Red Riding Hood opened the door and went over to the bed.",
+     "en": "Red Hood opened the door and went over to the bed.",
      "segs": [
       [
        "nar",
-       "Little Red Riding Hood opened the door and went over to the bed.",
+       "Red Hood opened the door and went over to the bed.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -606,16 +606,16 @@
     {
      "text": "\"할머니, 저 왔어요!\" 그런데 침대에 누운 할머니가 어딘가 이상해요.",
      "src": "reuse",
-     "en": "Grandma, I am here! But the grandma lying in bed looked a little odd.",
+     "en": "Grandma, I'm here! But Grandma in bed looks a little strange.",
      "segs": [
       [
        "hood",
-       "Grandma, I am here!",
+       "Grandma, I'm here!",
        "happy"
       ],
       [
        "nar",
-       "But the grandma lying in bed looked a little odd."
+       "But Grandma in bed looks a little strange."
       ]
      ],
      "before": [
@@ -643,11 +643,11 @@
     {
      "text": "\"네 말을 잘 들으려고 그렇지~\"",
      "src": "reuse",
-     "en": "All the better to hear you with~",
+     "en": "So I can hear you better, dear~",
      "segs": [
       [
        "wolf",
-       "All the better to hear you with~",
+       "So I can hear you better, dear~",
        "normal"
       ]
      ]
@@ -670,11 +670,11 @@
     {
      "text": "\"너를 잘 보려고 그렇지~\"",
      "src": "reuse",
-     "en": "All the better to see you with~",
+     "en": "So I can see you better, dear~",
      "segs": [
       [
        "wolf",
-       "All the better to see you with~",
+       "So I can see you better, dear~",
        "normal"
       ]
      ]
@@ -709,11 +709,11 @@
     {
      "text": "빨간 모자는 깜짝 놀랐어요. 이 사람은 할머니가 아니에요!",
      "src": "reuse",
-     "en": "Red Hood was startled. This is not Grandmother!",
+     "en": "Red Hood was surprised. This is not Grandmother!",
      "segs": [
       [
        "nar",
-       "Red Hood was startled. This is not Grandmother!"
+       "Red Hood was surprised. This is not Grandmother!"
       ]
      ],
      "after": [
@@ -752,11 +752,11 @@
     {
      "text": "빨간 모자는 후다닥, 옷장 쪽으로 달려갔어요.",
      "src": "new",
-     "en": "Red Hood dashed, quick as a flash, over to the wardrobe.",
+     "en": "Red Hood dashed over to the wardrobe.",
      "segs": [
       [
        "nar",
-       "Red Hood dashed, quick as a flash, over to the wardrobe."
+       "Red Hood dashed over to the wardrobe."
       ]
      ],
      "before": [
@@ -781,11 +781,11 @@
     {
      "text": "옷장 안은 깜깜했어요. 빨간 모자는 숨을 꼭 참고 가슴이 콩닥콩닥 뛰었지요.",
      "src": "new",
-     "en": "It was pitch dark inside the wardrobe. Red Hood held her breath, her heart going thump, thump, thump.",
+     "en": "It was dark inside the wardrobe. Red Hood held her breath. Her heart went thump, thump, thump!",
      "segs": [
       [
        "nar",
-       "It was pitch dark inside the wardrobe. Red Hood held her breath, her heart going thump, thump, thump."
+       "It was dark inside the wardrobe. Red Hood held her breath. Her heart went thump, thump, thump!"
       ]
      ]
     },
@@ -855,11 +855,11 @@
     {
      "text": "\"늑대잖아! 이럴 땐 간질간질 간지럼이 최고지!\"",
      "src": "reuse",
-     "en": "It's a wolf! At a time like this, a tickle is the best!",
+     "en": "It's a wolf! Tickling is the best!",
      "segs": [
       [
        "hunter",
-       "It's a wolf! At a time like this, a tickle is the best!"
+       "It's a wolf! Tickling is the best!"
       ]
      ]
     },
@@ -902,20 +902,20 @@
     {
      "text": "늑대는 깜짝 놀라서 \"걸음아 날 살려라~\" 하고 창밖으로 달아났어요.",
      "src": "reuse",
-     "en": "The wolf was so startled that Run for your life! and he ran away out the window.",
+     "en": "The wolf was so scared! \"Run, run, run!\" he yelled, and he ran out the window.",
      "segs": [
       [
        "nar",
-       "The wolf was so startled that"
+       "The wolf was so scared!"
       ],
       [
        "wolf",
-       "Run for your life!",
+       "Run, run, run!",
        "normal"
       ],
       [
        "nar",
-       "and he ran away out the window."
+       "he yelled, and he ran out the window."
       ]
      ],
      "before": [
@@ -982,11 +982,11 @@
      "text": "이제 안심한 세 사람은 침대 곁에서 식탁으로 자리를 옮겼어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Safe at last, the three of them moved from the bedside to the table.",
+     "en": "Now they were safe. The three of them moved to the table.",
      "segs": [
       [
        "nar",
-       "Safe at last, the three of them moved from the bedside to the table.",
+       "Now they were safe. The three of them moved to the table.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1007,11 +1007,11 @@
     {
      "text": "빵은 할머니, 우유는 빨간 모자, 사과는 아저씨! 모두 냠냠 맛있게 먹었어요.",
      "src": "new",
-     "en": "Bread for Grandmother, milk for Red Hood, and the apple for Mr. Hunter! Everyone ate happily, yum, yum.",
+     "en": "Bread for Grandmother! Milk for Red Hood! An apple for Mr. Hunter! Everyone ate, yum, yum!",
      "segs": [
       [
        "nar",
-       "Bread for Grandmother, milk for Red Hood, and the apple for Mr. Hunter! Everyone ate happily, yum, yum."
+       "Bread for Grandmother! Milk for Red Hood! An apple for Mr. Hunter! Everyone ate, yum, yum!"
       ]
      ],
      "before": [
@@ -1065,11 +1065,11 @@
     {
      "text": "빨간 모자는 새끼손가락을 걸고, 오늘 일을 오래오래 기억했어요.",
      "src": "reuse",
-     "en": "Red Hood hooked her little finger again, and remembered today for a long, long time.",
+     "en": "Red Hood made a pinky promise again. She remembered today for a long, long time.",
      "segs": [
       [
        "nar",
-       "Red Hood hooked her little finger again, and remembered today for a long, long time."
+       "Red Hood made a pinky promise again. She remembered today for a long, long time."
       ]
      ],
      "before": [

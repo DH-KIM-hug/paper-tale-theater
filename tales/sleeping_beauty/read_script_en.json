@@ -63,11 +63,11 @@
     {
      "text": "온 나라 사람들을 불러 잔치를 열자!",
      "src": "reuse",
-     "en": "Let's invite the whole kingdom and hold a feast!",
+     "en": "Let's invite everyone in the kingdom to a big party!",
      "segs": [
       [
        "king",
-       "Let's invite the whole kingdom and hold a feast!",
+       "Let's invite everyone in the kingdom to a big party!",
        "happy"
       ]
      ],
@@ -78,11 +78,11 @@
     {
      "text": "요람이 흔들흔들, 방울이 딸랑딸랑 울렸어요.",
      "src": "new",
-     "en": "The cradle rocked to and fro, and the little bell went ting-a-ling.",
+     "en": "The cradle rocked back and forth. The little bell went ting-a-ling.",
      "segs": [
       [
        "nar",
-       "The cradle rocked to and fro, and the little bell went ting-a-ling.",
+       "The cradle rocked back and forth. The little bell went ting-a-ling.",
        null
       ]
      ],
@@ -112,11 +112,11 @@
     {
      "text": "왕비는 아기의 볼을 살살 쓰다듬으며 방긋 웃었어요.",
      "src": "new",
-     "en": "The queen gently stroked the baby's cheek, soft, soft, and smiled a sweet smile.",
+     "en": "The queen stroked the baby's cheek, soft, soft, and smiled.",
      "segs": [
       [
        "nar",
-       "The queen gently stroked the baby's cheek, soft, soft, and smiled a sweet smile.",
+       "The queen stroked the baby's cheek, soft, soft, and smiled.",
        null
       ]
      ]
@@ -137,11 +137,11 @@
      "text": "잔칫날, 성 안 식탁에 손님 맞을 준비가 한창이었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "On the feast day, the table in the castle was being set for the guests.",
+     "en": "On the feast day, everyone was getting the castle table ready for the guests.",
      "segs": [
       [
        "nar",
-       "On the feast day, the table in the castle was being set for the guests.",
+       "On the feast day, everyone was getting the castle table ready for the guests.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -150,11 +150,11 @@
     {
      "text": "요정 일곱 명을 아기의 대모로 모셨어요. 금 접시도 일곱 개 놓았지요.",
      "src": "reuse",
-     "en": "Seven fairies were invited to be the baby's godmothers. Seven golden plates were set out for them.",
+     "en": "The king and queen invited seven fairies to be the baby's godmothers. They set out seven golden plates, too.",
      "segs": [
       [
        "nar",
-       "Seven fairies were invited to be the baby's godmothers. Seven golden plates were set out for them.",
+       "The king and queen invited seven fairies to be the baby's godmothers. They set out seven golden plates, too.",
        null
       ]
      ]
@@ -162,11 +162,11 @@
     {
      "text": "요정들은 알록달록 고운 옷을 입고 나란히 서 있었어요.",
      "src": "new",
-     "en": "The fairies stood side by side in their pretty dresses, every color of the rainbow.",
+     "en": "The fairies stood side by side in pretty dresses. Every color of the rainbow!",
      "segs": [
       [
        "nar",
-       "The fairies stood side by side in their pretty dresses, every color of the rainbow.",
+       "The fairies stood side by side in pretty dresses. Every color of the rainbow!",
        null
       ]
      ]
@@ -227,11 +227,11 @@
     {
      "text": "탑에 너무 오래 살아서 모두가 잊어버린 요정이었어요.",
      "src": "reuse",
-     "en": "It was the fairy who had lived in a tower so long that everyone had forgotten her.",
+     "en": "It was a fairy who lived in a tower. She lived there so long that everyone forgot her.",
      "segs": [
       [
        "nar",
-       "It was the fairy who had lived in a tower so long that everyone had forgotten her.",
+       "It was a fairy who lived in a tower. She lived there so long that everyone forgot her.",
        null
       ]
      ]
@@ -268,11 +268,11 @@
     {
      "text": "늙은 요정은 입을 삐죽 내밀고 접시를 두리번두리번 찾았어요.",
      "src": "new",
-     "en": "The old fairy pouted and looked all around, this way and that, for her plate.",
+     "en": "The old fairy pouted. She looked all around for her plate.",
      "segs": [
       [
        "nar",
-       "The old fairy pouted and looked all around, this way and that, for her plate.",
+       "The old fairy pouted. She looked all around for her plate.",
        null
       ]
      ]
@@ -442,11 +442,11 @@
     {
      "text": "사뿐사뿐 춤을 줄게.",
      "src": "reuse",
-     "en": "I give you light, graceful dancing.",
+     "en": "I give you light, pretty dancing.",
      "segs": [
       [
        "fgreen",
-       "I give you light, graceful dancing.",
+       "I give you light, pretty dancing.",
        "happy"
       ]
      ],
@@ -520,11 +520,11 @@
      "text": "여섯 요정이 선물을 주자 늙은 요정이 아기에게 말했어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "After the six fairies gave their gifts, the old fairy spoke to the baby.",
+     "en": "The six fairies gave their gifts. Then the old fairy spoke to the baby.",
      "segs": [
       [
        "nar",
-       "After the six fairies gave their gifts, the old fairy spoke to the baby.",
+       "The six fairies gave their gifts. Then the old fairy spoke to the baby.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -533,11 +533,11 @@
     {
      "text": "열여섯 살이 되면 물레 바늘에 찔려 영영 깨어나지 않는 깊은 잠에 빠질 거야.",
      "src": "reuse",
-     "en": "When she turns sixteen, she will prick her finger on a spindle and fall into a deep sleep from which she will never wake.",
+     "en": "When she turns sixteen, she will prick her finger on a spinning wheel. She will fall into a deep sleep and never wake up.",
      "segs": [
       [
        "old",
-       "When she turns sixteen, she will prick her finger on a spindle and fall into a deep sleep from which she will never wake.",
+       "When she turns sixteen, she will prick her finger on a spinning wheel. She will fall into a deep sleep and never wake up.",
        "sad"
       ]
      ],
@@ -577,11 +577,11 @@
     {
      "text": "영영이 아니에요. 백 년이 지나면 깨어날 거예요. 그리고 왕자님이 올 거예요.",
      "src": "reuse",
-     "en": "Not never. After a hundred years she will wake up. And a prince will come.",
+     "en": "Not forever. After a hundred years, she will wake up. And a prince will come.",
      "segs": [
       [
        "young",
-       "Not never. After a hundred years she will wake up. And a prince will come.",
+       "Not forever. After a hundred years, she will wake up. And a prince will come.",
        null
       ]
      ],
@@ -594,11 +594,11 @@
     {
      "text": "온 나라의 물레를 모두 치워라!",
      "src": "reuse",
-     "en": "Take away every spindle in the whole kingdom!",
+     "en": "Take away every spinning wheel in the whole kingdom!",
      "segs": [
       [
        "king",
-       "Take away every spindle in the whole kingdom!",
+       "Take away every spinning wheel in the whole kingdom!",
        "toneup"
       ]
      ],
@@ -610,11 +610,11 @@
     {
      "text": "덜컹덜컹, 물레들이 수레에 실려 멀리멀리 떠났어요.",
      "src": "new",
-     "en": "Rattle, rattle! The spinning wheels were loaded onto carts and taken far, far away.",
+     "en": "Rattle, rattle! The spinning wheels went far, far away on carts.",
      "segs": [
       [
        "nar",
-       "Rattle, rattle! The spinning wheels were loaded onto carts and taken far, far away.",
+       "Rattle, rattle! The spinning wheels went far, far away on carts.",
        null
       ]
      ],
@@ -629,11 +629,11 @@
     {
      "text": "사람들은 마을의 물레를 모두 거두었어요. 탑 꼭대기까지는 소식이 닿지 않았지요.",
      "src": "new",
-     "en": "People gathered up every spindle in the villages. But the news never reached the top of the tower.",
+     "en": "People took all the spinning wheels from the villages. But the news did not reach the top of the tower.",
      "segs": [
       [
        "nar",
-       "People gathered up every spindle in the villages. But the news never reached the top of the tower.",
+       "People took all the spinning wheels from the villages. But the news did not reach the top of the tower.",
        null,
        "[calm, slow]"
       ]
@@ -656,11 +656,11 @@
     {
      "text": "공주님이 열여섯 살이 되던 날, 왕과 왕비는 멀리 나들이를 갔어요.",
      "src": "reuse",
-     "en": "On the day the princess turned sixteen, the king and queen went away on a journey.",
+     "en": "On the princess's sixteenth birthday, the king and queen went on a trip.",
      "segs": [
       [
        "nar",
-       "On the day the princess turned sixteen, the king and queen went away on a journey.",
+       "On the princess's sixteenth birthday, the king and queen went on a trip.",
        null
       ]
      ]
@@ -668,11 +668,11 @@
     {
      "text": "공주님은 성 구석구석을 돌아다니다 탑 꼭대기까지 올라갔어요.",
      "src": "reuse",
-     "en": "The princess wandered all around the castle, and climbed up to the very top of the tower.",
+     "en": "The princess went all around the castle. Then she climbed to the top of the tower.",
      "segs": [
       [
        "nar",
-       "The princess wandered all around the castle, and climbed up to the very top of the tower.",
+       "The princess went all around the castle. Then she climbed to the top of the tower.",
        null
       ]
      ],
@@ -683,11 +683,11 @@
     {
      "text": "계단은 빙글빙글, 끝없이 위로 이어졌어요.",
      "src": "new",
-     "en": "The stairs wound round and round, up and up, as if they would never end.",
+     "en": "The stairs went round and round, up and up and up!",
      "segs": [
       [
        "nar",
-       "The stairs wound round and round, up and up, as if they would never end.",
+       "The stairs went round and round, up and up and up!",
        null
       ]
      ]
@@ -696,11 +696,11 @@
      "text": "탑 꼭대기 방에서는 할머니가 물레 앞에 앉아 있었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "In the room at the top of the tower, an old woman sat at a spinning wheel.",
+     "en": "At the top of the tower, an old woman sat at a spinning wheel.",
      "segs": [
       [
        "nar",
-       "In the room at the top of the tower, an old woman sat at a spinning wheel.",
+       "At the top of the tower, an old woman sat at a spinning wheel.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -726,11 +726,11 @@
     {
      "text": "실을 잣고 있단다. 물레를 치우라는 말은 못 들었거든.",
      "src": "reuse",
-     "en": "I'm spinning thread, dear. Nobody told me the spindles had to go.",
+     "en": "I'm spinning thread, dear. No one told me to put my spinning wheel away.",
      "segs": [
       [
        "granny",
-       "I'm spinning thread, dear. Nobody told me the spindles had to go.",
+       "I'm spinning thread, dear. No one told me to put my spinning wheel away.",
        null
       ]
      ],
@@ -741,11 +741,11 @@
     {
      "text": "물레가 빙글빙글 돌고, 실이 길게 짧게 늘어졌어요.",
      "src": "new",
-     "en": "The spinning wheel whirred round and round, and threads hung down, some long, some short.",
+     "en": "The spinning wheel went round and round. The threads hung down, some long, some short.",
      "segs": [
       [
        "nar",
-       "The spinning wheel whirred round and round, and threads hung down, some long, some short.",
+       "The spinning wheel went round and round. The threads hung down, some long, some short.",
        null
       ]
      ]
@@ -754,7 +754,7 @@
   },
   {
    "key": "R07_prick",
-   "card": "Prick... and Drifting Off",
+   "card": "Prick... and Fall Asleep",
    "set": "sb_bg_tower",
    "enter": [
     "tower:set",
@@ -795,11 +795,11 @@
     {
      "text": "공주님이 손을 쑥 내민 순간, 바늘 끝이 손가락을 콕!",
      "src": "new",
-     "en": "The moment the princess reached out her hand, the tip of the spindle pricked her finger, prick!",
+     "en": "The princess reached out her hand. The needle pricked her finger, prick!",
      "segs": [
       [
        "nar",
-       "The moment the princess reached out her hand, the tip of the spindle pricked her finger, prick!",
+       "The princess reached out her hand. The needle pricked her finger, prick!",
        null
       ]
      ],
@@ -831,11 +831,11 @@
      "text": "공주님은 눈을 감고 스르르 잠이 들었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The princess closed her eyes and drifted off to sleep.",
+     "en": "The princess closed her eyes and fell fast asleep.",
      "segs": [
       [
        "nar",
-       "The princess closed her eyes and drifted off to sleep.",
+       "The princess closed her eyes and fell fast asleep.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -876,11 +876,11 @@
      "text": "왕과 왕비는 잠든 공주님을 침실 침대에 눕혔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The king and queen laid the sleeping princess on her bed.",
+     "en": "The king and queen put the sleeping princess on her bed.",
      "segs": [
       [
        "nar",
-       "The king and queen laid the sleeping princess on her bed.",
+       "The king and queen put the sleeping princess on her bed.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -889,11 +889,11 @@
     {
      "text": "우리 아가, 막내 요정 말대로 백 년을 자는구나.",
      "src": "reuse",
-     "en": "My darling, just as the youngest fairy said, you will sleep a hundred years.",
+     "en": "My darling, the youngest fairy was right. You will sleep for a hundred years.",
      "segs": [
       [
        "queen",
-       "My darling, just as the youngest fairy said, you will sleep a hundred years.",
+       "My darling, the youngest fairy was right. You will sleep for a hundred years.",
        "sad"
       ]
      ],
@@ -956,11 +956,11 @@
     {
      "text": "막내 요정이 지팡이를 살랑 흔들자, 강아지도 요리사도 쿨쿨 잠들었어요.",
      "src": "new",
-     "en": "The youngest fairy gave her wand a little wave, and the puppy and the cook and everyone fell fast asleep, zzz.",
+     "en": "The youngest fairy waved her wand. The puppy, the cook, and everyone fell fast asleep. Zzz.",
      "segs": [
       [
        "nar",
-       "The youngest fairy gave her wand a little wave, and the puppy and the cook and everyone fell fast asleep, zzz.",
+       "The youngest fairy waved her wand. The puppy, the cook, and everyone fell fast asleep. Zzz.",
        null
       ]
      ],
@@ -972,11 +972,11 @@
     {
      "text": "촛불이 후 꺼지고, 성 안이 조용조용해졌어요.",
      "src": "new",
-     "en": "The candle went out, whoo, and the whole castle grew hushed and still.",
+     "en": "The candle went out, whoo. The whole castle grew quiet and still.",
      "segs": [
       [
        "nar",
-       "The candle went out, whoo, and the whole castle grew hushed and still.",
+       "The candle went out, whoo. The whole castle grew quiet and still.",
        null
       ]
      ],
@@ -988,11 +988,11 @@
     {
      "text": "촛불도 잠들고, 성 둘레에는 가시덤불이 높이높이 자랐어요.",
      "src": "reuse",
-     "en": "The candles went to sleep too, and all around the castle, a thorn hedge grew higher and higher.",
+     "en": "The candles went to sleep too. All around the castle, thorns grew higher and higher.",
      "segs": [
       [
        "nar",
-       "The candles went to sleep too, and all around the castle, a thorn hedge grew higher and higher.",
+       "The candles went to sleep too. All around the castle, thorns grew higher and higher.",
        null
       ]
      ],
@@ -1038,11 +1038,11 @@
     {
      "text": "나무는 쑥쑥 자라고, 가시덤불은 더욱 빽빽해졌어요.",
      "src": "new",
-     "en": "The tree grew tall, up, up, up, and the thorn hedge grew thicker and thicker.",
+     "en": "The tree grew tall, up, up, up. The thorns grew thicker and thicker.",
      "segs": [
       [
        "nar",
-       "The tree grew tall, up, up, up, and the thorn hedge grew thicker and thicker.",
+       "The tree grew tall, up, up, up. The thorns grew thicker and thicker.",
        null
       ]
      ]
@@ -1051,11 +1051,11 @@
      "text": "어느 날 성 밖에서, 할아버지가 찾아온 왕자에게 말했어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "One day outside the castle, an old man spoke to a visiting prince.",
+     "en": "One day, an old man outside the castle spoke to a prince.",
      "segs": [
       [
        "nar",
-       "One day outside the castle, an old man spoke to a visiting prince.",
+       "One day, an old man outside the castle spoke to a prince.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1142,11 +1142,11 @@
      "text": "가시덤불을 지나온 왕자님은 성 안 부엌으로 들어갔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "After passing through the thorns, the prince stepped into the castle kitchen.",
+     "en": "The prince went through the thorns and into the castle kitchen.",
      "segs": [
       [
        "nar",
-       "After passing through the thorns, the prince stepped into the castle kitchen.",
+       "The prince went through the thorns and into the castle kitchen.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1186,11 +1186,11 @@
     {
      "text": "탁자 아래에서는 강아지가 쿨쿨, 선반 위에서는 새가 꾸벅꾸벅 졸았어요.",
      "src": "new",
-     "en": "Under the table the puppy snored, zzz, and up on the shelf the bird nodded, nod, nod.",
+     "en": "Under the table, the puppy snored, zzz. On the shelf, the bird nodded, nod, nod.",
      "segs": [
       [
        "nar",
-       "Under the table the puppy snored, zzz, and up on the shelf the bird nodded, nod, nod.",
+       "Under the table, the puppy snored, zzz. On the shelf, the bird nodded, nod, nod.",
        null
       ]
      ],
@@ -1204,11 +1204,11 @@
     {
      "text": "요리사 옆에서는 꼬마 요리사가 국자를 든 채 드르렁 코를 골았어요.",
      "src": "new",
-     "en": "Next to the cook, the little cook snored, zzz, still holding his ladle.",
+     "en": "Next to the cook, the little cook snored, zzz. He was still holding his ladle.",
      "segs": [
       [
        "nar",
-       "Next to the cook, the little cook snored, zzz, still holding his ladle.",
+       "Next to the cook, the little cook snored, zzz. He was still holding his ladle.",
        null
       ]
      ],
@@ -1219,11 +1219,11 @@
     {
      "text": "왕자님은 살금살금, 공주님의 방을 찾아 올라갔어요.",
      "src": "new",
-     "en": "The prince crept, creep, creep, up the stairs to find the princess's room.",
+     "en": "The prince crept, creep, creep, up the stairs to find her room.",
      "segs": [
       [
        "nar",
-       "The prince crept, creep, creep, up the stairs to find the princess's room.",
+       "The prince crept, creep, creep, up the stairs to find her room.",
        null
       ]
      ],
@@ -1278,11 +1278,11 @@
     {
      "text": "바로 그때, 백 년이 꽉 찼어요. 공주님이 스스로 눈을 떴어요.",
      "src": "reuse",
-     "en": "Just then, the hundred years were up. The princess opened her eyes all by herself.",
+     "en": "Just then, the hundred years were over. The princess opened her eyes by herself.",
      "segs": [
       [
        "nar",
-       "Just then, the hundred years were up. The princess opened her eyes all by herself.",
+       "Just then, the hundred years were over. The princess opened her eyes by herself.",
        "toneup"
       ]
      ],
@@ -1345,11 +1345,11 @@
     {
      "text": "그날 저녁 예배당에서 결혼식을 올렸지요. 이번에는 요정 여덟 명을 모두 불렀어요. 접시도 여덟 개!",
      "src": "reuse",
-     "en": "That evening they were married in the chapel. This time, all eight fairies were invited. And eight plates, too!",
+     "en": "That evening they had a wedding in the chapel. This time, they invited all eight fairies. And eight plates, too!",
      "segs": [
       [
        "nar",
-       "That evening they were married in the chapel. This time, all eight fairies were invited. And eight plates, too!",
+       "That evening they had a wedding in the chapel. This time, they invited all eight fairies. And eight plates, too!",
        "happy"
       ]
      ],

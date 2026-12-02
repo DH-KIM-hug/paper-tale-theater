@@ -144,11 +144,11 @@
      "text": "숲속 길에서 토끼와 거북이가 마주 섰어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Rabbit and Tortoise stood face to face on the forest path.",
+     "en": "The rabbit and the turtle stood face to face on the forest path.",
      "segs": [
       [
        "nar",
-       "Rabbit and Tortoise stood face to face on the forest path.",
+       "The rabbit and the turtle stood face to face on the forest path.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -215,11 +215,11 @@
     {
      "text": "거북이는 느릿느릿 걸어도 한 번 마음먹으면 끝까지 하는 친구였거든요.",
      "src": "new",
-     "en": "The turtle plodded along ever so slowly, but once he made up his mind, he never gave up.",
+     "en": "The turtle walked very slowly. But once he set his mind to something, he never gave up.",
      "segs": [
       [
        "nar",
-       "The turtle plodded along ever so slowly, but once he made up his mind, he never gave up."
+       "The turtle walked very slowly. But once he set his mind to something, he never gave up."
       ]
      ]
     },
@@ -279,11 +279,11 @@
     {
      "text": "똑똑! 문을 두드리자 오리, 소, 돼지, 강아지가 얼굴을 쏙 내밀었어요.",
      "src": "new",
-     "en": "Knock, knock! When the owl tapped on the doors, the duck, the cow, the pig and the puppy all peeked out.",
+     "en": "Knock, knock! The owl knocked on the doors. The duck, the cow, the pig, and the puppy peeked out.",
      "segs": [
       [
        "nar",
-       "Knock, knock! When the owl tapped on the doors, the duck, the cow, the pig and the puppy all peeked out."
+       "Knock, knock! The owl knocked on the doors. The duck, the cow, the pig, and the puppy peeked out."
       ]
      ],
      "before": [
@@ -362,11 +362,11 @@
     {
      "text": "모두 응원석에 옹기종기 앉아 두근두근 경주를 기다렸지요.",
      "src": "new",
-     "en": "Everyone snuggled up together in the cheering seats, hearts going pitter-patter, waiting for the race.",
+     "en": "Everyone sat close together in the cheering seats. Their hearts went pitter-patter while they waited.",
      "segs": [
       [
        "nar",
-       "Everyone snuggled up together in the cheering seats, hearts going pitter-patter, waiting for the race."
+       "Everyone sat close together in the cheering seats. Their hearts went pitter-patter while they waited."
       ]
      ],
      "before": [
@@ -390,11 +390,11 @@
      "text": "토끼와 거북이는 친구들 앞 출발선에 나란히 섰어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Rabbit and Tortoise lined up at the start in front of their friends.",
+     "en": "The rabbit and the turtle lined up at the start, in front of their friends.",
      "segs": [
       [
        "nar",
-       "Rabbit and Tortoise lined up at the start in front of their friends.",
+       "The rabbit and the turtle lined up at the start, in front of their friends.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -479,22 +479,22 @@
     {
      "text": "친구들은 모두 숨을 죽이고 두근두근 북을 바라보았어요.",
      "src": "new",
-     "en": "All the friends held their breath, hearts thumping, and stared at the drum.",
+     "en": "All the friends held their breath and stared at the drum. Their hearts went thump, thump.",
      "segs": [
       [
        "nar",
-       "All the friends held their breath, hearts thumping, and stared at the drum."
+       "All the friends held their breath and stared at the drum. Their hearts went thump, thump."
       ]
      ]
     },
     {
      "text": "둥둥! 북소리가 쿵쿵 울리자 둘은 나란히 출발했어요.",
      "src": "new",
-     "en": "Boom, boom! The drum thumped and thundered, and off they went, side by side.",
+     "en": "Boom, boom! The drum thumped and thundered. Then they started off, side by side.",
      "segs": [
       [
        "nar",
-       "Boom, boom! The drum thumped and thundered, and off they went, side by side.",
+       "Boom, boom! The drum thumped and thundered. Then they started off, side by side.",
        "toneup:1.2"
       ]
      ],
@@ -566,11 +566,11 @@
     {
      "text": "돌멩이도 개울도 폴짝폴짝, 눈 깜짝할 사이에 지나갔지요.",
      "src": "new",
-     "en": "Hop, hop! Over the rocks and across the stream, quick as a wink.",
+     "en": "Hop, hop! Over the rocks and across the stream, in a flash.",
      "segs": [
       [
        "nar",
-       "Hop, hop! Over the rocks and across the stream, quick as a wink."
+       "Hop, hop! Over the rocks and across the stream, in a flash."
       ]
      ],
      "before": [
@@ -711,11 +711,11 @@
     {
      "text": "구름도 뭉게뭉게 다가와 해님을 살며시 가려 주었어요.",
      "src": "new",
-     "en": "A fluffy, puffy cloud drifted over, soft and slow, and covered up the sun.",
+     "en": "A fluffy cloud drifted over. It covered up the sun, soft and slow.",
      "segs": [
       [
        "nar",
-       "A fluffy, puffy cloud drifted over, soft and slow, and covered up the sun.",
+       "A fluffy cloud drifted over. It covered up the sun, soft and slow.",
        "whisper"
       ]
      ],
@@ -837,11 +837,11 @@
      "text": "토끼가 자는 동안, 거북이는 숲속 경주 길을 따라갔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "While Rabbit slept, Tortoise followed the race path through the forest.",
+     "en": "While the rabbit slept, the turtle followed the race path through the forest.",
      "segs": [
       [
        "nar",
-       "While Rabbit slept, Tortoise followed the race path through the forest.",
+       "While the rabbit slept, the turtle followed the race path through the forest.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -933,11 +933,11 @@
     {
      "text": "첨벙첨벙, 거북이는 물살을 가르며 헤엄쳤어요.",
      "src": "new",
-     "en": "Splish, splash! The turtle paddled right through the rippling water.",
+     "en": "Splish, splash! The turtle paddled right through the water.",
      "segs": [
       [
        "nar",
-       "Splish, splash! The turtle paddled right through the rippling water."
+       "Splish, splash! The turtle paddled right through the water."
       ]
      ],
      "before": [
@@ -978,11 +978,11 @@
     {
      "text": "영차, 영차. 거북이는 느릿느릿, 그래도 멈추지 않고 올라갔어요.",
      "src": "new",
-     "en": "Heave-ho, heave-ho. Slowly, slowly, but without stopping, the turtle climbed on up.",
+     "en": "Heave-ho, heave-ho! Slowly, slowly, the turtle climbed up and never stopped.",
      "segs": [
       [
        "nar",
-       "Heave-ho, heave-ho. Slowly, slowly, but without stopping, the turtle climbed on up."
+       "Heave-ho, heave-ho! Slowly, slowly, the turtle climbed up and never stopped."
       ]
      ],
      "before": [
@@ -1033,11 +1033,11 @@
      "text": "언덕을 오른 거북이가 토끼가 자는 나무 곁에 왔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "At the top of the hill, Tortoise reached the tree where Rabbit slept.",
+     "en": "At the top of the hill, the turtle reached the tree where the rabbit slept.",
      "segs": [
       [
        "nar",
-       "At the top of the hill, Tortoise reached the tree where Rabbit slept.",
+       "At the top of the hill, the turtle reached the tree where the rabbit slept.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1109,11 +1109,11 @@
     {
      "text": "그때 닭이 큰 소리로 울었어요. 꼬끼오!",
      "src": "new",
-     "en": "Just then the rooster crowed as loud as he could. Cock-a-doodle-doo!",
+     "en": "Just then, the rooster crowed loudly. Cock-a-doodle-doo!",
      "segs": [
       [
        "nar",
-       "Just then the rooster crowed as loud as he could. Cock-a-doodle-doo!",
+       "Just then, the rooster crowed loudly. Cock-a-doodle-doo!",
        "toneup:1.2"
       ]
      ],
@@ -1171,11 +1171,11 @@
      "text": "거북이가 결승선 가까이 오자 친구들이 몸을 쭉 내밀었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "As Tortoise neared the finish line, the friends leaned forward to watch.",
+     "en": "As the turtle neared the finish line, the friends leaned forward to watch.",
      "segs": [
       [
        "nar",
-       "As Tortoise neared the finish line, the friends leaned forward to watch.",
+       "As the turtle neared the finish line, the friends leaned forward to watch.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1227,11 +1227,11 @@
     {
      "text": "거북이는 후우 숨을 크게 쉬고 마지막 한 발을 쿵 내디뎠어요.",
      "src": "new",
-     "en": "The turtle took a big, deep breath, whoosh, and stomped out one last step. Thump!",
+     "en": "The turtle took a big breath, whoosh, and took one last step. Thump!",
      "segs": [
       [
        "nar",
-       "The turtle took a big, deep breath, whoosh, and stomped out one last step. Thump!",
+       "The turtle took a big breath, whoosh, and took one last step. Thump!",
        "toneup:1.3"
       ]
      ],
@@ -1311,11 +1311,11 @@
      "text": "경주가 끝나고, 거북이는 시상대 위로 올라갔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "After the race, Tortoise climbed onto the prize stand.",
+     "en": "After the race, the turtle climbed onto the prize stand.",
      "segs": [
       [
        "nar",
-       "After the race, Tortoise climbed onto the prize stand.",
+       "After the race, the turtle climbed onto the prize stand.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1355,11 +1355,11 @@
     {
      "text": "거북이는 반짝반짝 메달을 목에 걸고 활짝 웃었어요.",
      "src": "new",
-     "en": "The turtle wore the sparkly, twinkly medal around his neck and smiled a great big smile.",
+     "en": "The turtle wore the sparkly medal around his neck and smiled a big smile.",
      "segs": [
       [
        "nar",
-       "The turtle wore the sparkly, twinkly medal around his neck and smiled a great big smile.",
+       "The turtle wore the sparkly medal around his neck and smiled a big smile.",
        "happy:1.2"
       ]
      ]

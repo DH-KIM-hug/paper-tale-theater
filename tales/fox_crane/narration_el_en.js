@@ -1,8 +1,8 @@
 /* fox_crane — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "숲속에 여우랑 두루미가 살았어요.": {
-  "t": "In the forest lived a fox and a crane.",
-  "c": "audio/el/fox_crane/en/nar_0930d4669f.mp3"
+  "t": "A fox and a crane lived in the forest.",
+  "c": "audio/el/fox_crane/en/nar_add1646977.mp3"
  },
  "여우가 초대장을 가져왔어요.": {
   "t": "Fox brought an invitation.",
@@ -32,10 +32,10 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/fox_crane/en/nar_06fb0b0693.mp3"
  },
  "여우가 킥킥 웃어요. \"납작 접시에 담아야지~\"": {
-  "t": "Fox giggles. \"I'll serve it on a flat plate~\"",
+  "t": "Fox giggles. \"I'll put it on a flat plate~\"",
   "c": [
    "audio/el/fox_crane/en/nar_44f504a60c.mp3",
-   "audio/el/fox_crane/en/fox_6b20447fde.mp3"
+   "audio/el/fox_crane/en/fox_fc978e75cf.mp3"
   ]
  },
  "두루미가 놀러 왔어요. 그런데 접시가 아주 납작해요!": {
@@ -88,10 +88,6 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Tap Fox's nose!",
   "c": "audio/el/fox_crane/en/nar_e966a66c0d.mp3"
  },
- "여우 코를 한 번 더 톡!": {
-  "t": "Tap Fox's nose one more time!",
-  "c": "audio/el/fox_crane/en/nar_0c08cafccd.mp3"
- },
  "여우 코를 톡! 폴짝 뛰어 봐요!": {
   "t": "Tap Fox's nose! Let's hop!",
   "c": "audio/el/fox_crane/en/nar_088c54ecef.mp3"
@@ -109,8 +105,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/fox_crane/en/nar_1898424814.mp3"
  },
  "여우도 두루미도 친구 집에 간 날은 배가 고팠어요. 왜 그랬을까요?": {
-  "t": "Fox and Crane were both still hungry after visiting a friend's house. Why was that?",
-  "c": "audio/el/fox_crane/en/nar_30d0c07dc9.mp3"
+  "t": "Fox and Crane were still hungry after visiting a friend. Why was that?",
+  "c": "audio/el/fox_crane/en/nar_26e17638b0.mp3"
  },
  "두루미는 부리가 길쭉해요. 어떤 그릇이 좋을까요?": {
   "t": "Crane has a long, thin beak. Which dish is best?",
@@ -129,8 +125,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/fox_crane/en/nar_97f4a1ba6e.mp3"
  },
  "여우랑 두루미가 함께 잔치를 열었어요. 손님들도 와요!": {
-  "t": "Fox and Crane are having a feast together. The guests are coming too!",
-  "c": "audio/el/fox_crane/en/nar_0e7bd66392.mp3"
+  "t": "Fox and Crane are having a party together. Their friends are coming too!",
+  "c": "audio/el/fox_crane/en/nar_fc41b3a7bb.mp3"
  },
  "입 모양을 잘 보고, 알맞은 그릇을 골라 줘요!": {
   "t": "Look at each mouth, and pick the right dish!",
@@ -213,8 +209,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/fox_crane/en/nar_35b8a2ec0f.mp3"
  },
  "등불이 반짝, 모두 모여 잔치를 해요.": {
-  "t": "The lanterns twinkle, and everyone gathers for the feast.",
-  "c": "audio/el/fox_crane/en/nar_33de048ffd.mp3"
+  "t": "The lanterns twinkle, and everyone gathers for the party.",
+  "c": "audio/el/fox_crane/en/nar_4e4f0414c0.mp3"
  },
  "여우가 말했어요. \"두루미야, 미안해.\"": {
   "t": "Fox said, \"I'm sorry, Crane.\"",
@@ -250,7 +246,7 @@ Object.assign(NARRATION_CLIPS_EN, {
 Object.assign(VOICE_LINES_EN, {
  "cut_peck": "audio/el/fox_crane/en/crane_14daeb04d8.mp3",
  "cut_lick": "audio/el/fox_crane/en/fox_d33202c614.mp3",
- "cut_stuck": "audio/el/fox_crane/en/fox_210d5d1958.mp3",
+ "cut_stuck": "audio/el/fox_crane/en/fox_b1e95cc801.mp3",
  "hi_crane": "audio/el/fox_crane/en/crane_808d3f2d88.mp3",
  "hi_fox": "audio/el/fox_crane/en/fox_8f6f4f9f63.mp3",
  "hi_duck": "audio/el/fox_crane/en/duck_139dddd3eb.mp3",

@@ -14,11 +14,11 @@
  "lines": [
   {
    "text": "옛날 옛날, 깊은 산골에 팥죽을 아주 잘 쑤는 할멈이 살았어요.",
-   "en": "Once upon a time, deep in the mountains, there lived an old grandma who made the yummiest red bean porridge.",
+   "en": "Once upon a time, a grandma lived deep in the mountains. She made the yummiest red bean porridge.",
    "segs": [
     [
      "nar",
-     "Once upon a time, deep in the mountains, there lived an old grandma who made the yummiest red bean porridge.",
+     "Once upon a time, a grandma lived deep in the mountains. She made the yummiest red bean porridge.",
      "smart"
     ]
    ]
@@ -41,7 +41,7 @@
   },
   {
    "text": "\"호랑이야, 동짓날에 맛있는 팥죽을 쑤어 줄게. 그때까지 기다려 다오.\" 호랑이는 어슬렁어슬렁 돌아갔어요.",
-   "en": "Tiger, on the longest night of the year, I'll cook you some yummy red bean porridge. Please wait until then. The tiger prowled away, slow and heavy.",
+   "en": "Tiger, on the longest night of the year, I'll cook you some yummy red bean porridge. Please wait until then. The tiger walked away, slowly, slowly.",
    "segs": [
     [
      "halmi",
@@ -50,36 +50,36 @@
     ],
     [
      "nar",
-     "The tiger prowled away, slow and heavy.",
+     "The tiger walked away, slowly, slowly.",
      "smart"
     ]
    ]
   },
   {
    "text": "드디어 동짓날이 되었어요. 할멈은 팥죽을 쑤면서 훌쩍훌쩍 울었어요.",
-   "en": "At last, the longest night came. Grandma cooked the porridge, and she sniffled and cried.",
+   "en": "At last, the longest night came. Grandma cooked the porridge and cried, sniff, sniff.",
    "segs": [
     [
      "nar",
-     "At last, the longest night came. Grandma cooked the porridge, and she sniffled and cried.",
+     "At last, the longest night came. Grandma cooked the porridge and cried, sniff, sniff.",
      "sad:1.1"
     ]
    ]
   },
   {
    "text": "깜깜한 밤이 되었어요. 어흥! 호랑이가 어슬렁어슬렁 찾아왔어요!",
-   "en": "It was a dark, dark night. Roar! The tiger came prowling back!",
+   "en": "It was a dark, dark night. Roar! The tiger came back, slowly, slowly!",
    "segs": [
     [
      "nar",
-     "It was a dark, dark night. Roar! The tiger came prowling back!",
+     "It was a dark, dark night. Roar! The tiger came back, slowly, slowly!",
      "tonedown:1.4"
     ]
    ]
   },
   {
    "text": "\"얘들아, 도와줘!\" 친구들을 순서대로 눌러서 호랑이를 혼내 주세요!",
-   "en": "Friends, help me! Tap your friends, one after another, to give that tiger a lesson!",
+   "en": "Friends, help me! Tap your friends, one by one, to teach that tiger a lesson!",
    "segs": [
     [
      "halmi",
@@ -88,7 +88,7 @@
     ],
     [
      "nar",
-     "Tap your friends, one after another, to give that tiger a lesson!",
+     "Tap your friends, one by one, to teach that tiger a lesson!",
      "happy:1.1"
     ]
    ]
@@ -116,18 +116,18 @@
   },
   {
    "text": "알밤이 아궁이에서 톡! 튀어나와 호랑이 눈을 딱 때렸어요!",
-   "en": "Chestnut popped out of the fireplace — pop! — and bonked the tiger right in the eye!",
+   "en": "Chestnut popped out of the fireplace. Pop! It bonked the tiger right in the eye!",
    "segs": [
     [
      "nar",
-     "Chestnut popped out of the fireplace — pop! — and bonked the tiger right in the eye!",
+     "Chestnut popped out of the fireplace. Pop! It bonked the tiger right in the eye!",
      "happy:1.3"
     ]
    ]
   },
   {
    "text": "알밤이 톡 튀어나왔지만, 호랑이는 아궁이 앞에 없었어요!",
-   "en": "Chestnut popped out — pop! — but the tiger wasn't by the fireplace!",
+   "en": "Chestnut popped out. Pop! But the tiger wasn't by the fireplace!",
    "segs": [
     [
      "nar",
@@ -159,7 +159,7 @@
   },
   {
    "text": "물독 속 자라가 호랑이 입을 앙! 물었어요!",
-   "en": "Turtle, hiding in the water jar, bit the tiger's mouth — chomp!",
+   "en": "Turtle, hiding in the water jar, bit the tiger's mouth. Chomp!",
    "segs": [
     [
      "nar",
@@ -170,18 +170,18 @@
   },
   {
    "text": "자라가 물독에서 두리번두리번… 호랑이 얼굴이 없네요!",
-   "en": "Turtle peeked out of the water jar, looking this way and that... no tiger face in sight!",
+   "en": "Turtle peeked out of the water jar, left and right... No tiger face here!",
    "segs": [
     [
      "nar",
-     "Turtle peeked out of the water jar, looking this way and that... no tiger face in sight!",
+     "Turtle peeked out of the water jar, left and right... No tiger face here!",
      "sad:1.0"
     ]
    ]
   },
   {
    "text": "철퍼덕! 쇠똥이 왔어요. \"팥죽 한 그릇 주면 나도 도울게!\" 쇠똥은 팥죽을 얻어먹고 부엌 바닥에 납작 엎드려 숨었어요.",
-   "en": "Splat! Cow Plop arrived. Give me a bowl of red bean porridge and I'll help too! Cow Plop ate the porridge, then lay flat on the kitchen floor to hide.",
+   "en": "Splat! Cow Plop arrived. Give me a bowl of red bean porridge and I'll help too! Cow Plop ate the porridge, then hid flat on the kitchen floor.",
    "segs": [
     [
      "nar",
@@ -195,7 +195,7 @@
     ],
     [
      "nar",
-     "Cow Plop ate the porridge, then lay flat on the kitchen floor to hide.",
+     "Cow Plop ate the porridge, then hid flat on the kitchen floor.",
      "smart"
     ]
    ]
@@ -224,7 +224,7 @@
   },
   {
    "text": "콕콕! 송곳이 왔어요. \"팥죽 한 그릇 주면 도와줄게!\" 송곳은 팥죽을 얻어먹고 바닥 틈에 뾰족 숨었어요.",
-   "en": "Poke, poke! Awl arrived. Give me a bowl of red bean porridge and I'll help! Awl ate the porridge, then hid, pointy and still, in a crack in the floor.",
+   "en": "Poke, poke! Awl arrived. Give me a bowl of red bean porridge and I'll help! Awl ate the porridge, then hid its pointy tip in a crack in the floor.",
    "segs": [
     [
      "nar",
@@ -238,7 +238,7 @@
     ],
     [
      "nar",
-     "Awl ate the porridge, then hid, pointy and still, in a crack in the floor.",
+     "Awl ate the porridge, then hid its pointy tip in a crack in the floor.",
      "smart"
     ]
    ]
@@ -256,7 +256,7 @@
   },
   {
    "text": "송곳이 콕! 찔렀지만, 호랑이는 저쪽에 있네요.",
-   "en": "Awl poked — poke! — but the tiger was over there.",
+   "en": "Awl poked. Poke! But the tiger was over there.",
    "segs": [
     [
      "nar",
@@ -288,7 +288,7 @@
   },
   {
    "text": "절구가 문 위에서 쿵! 호랑이 머리 위로 떨어졌어요!",
-   "en": "Mortar fell from above the door — thump! — right on the tiger's head!",
+   "en": "Mortar fell from above the door. Thump! Right on the tiger's head!",
    "segs": [
     [
      "nar",
@@ -299,7 +299,7 @@
   },
   {
    "text": "절구가 쿵! 떨어졌지만 호랑이를 못 맞혔어요!",
-   "en": "Mortar fell — thump! — but missed the tiger!",
+   "en": "Mortar fell. Thump! But missed the tiger!",
    "segs": [
     [
      "nar",
@@ -310,7 +310,7 @@
   },
   {
    "text": "펄럭펄럭~ 멍석이 왔어요. \"팥죽 한 그릇 주면 도와줄게!\" 멍석은 팥죽을 얻어먹고 마당에 돌돌 말려 숨었어요.",
-   "en": "Flap, flap! Straw Mat arrived. Give me a bowl of red bean porridge and I'll help! Straw Mat ate the porridge, then rolled up tight in the yard to hide.",
+   "en": "Flap, flap! Straw Mat arrived. Give me a bowl of red bean porridge and I'll help! Straw Mat ate the porridge, then rolled up in the yard to hide.",
    "segs": [
     [
      "nar",
@@ -324,7 +324,7 @@
     ],
     [
      "nar",
-     "Straw Mat ate the porridge, then rolled up tight in the yard to hide.",
+     "Straw Mat ate the porridge, then rolled up in the yard to hide.",
      "smart"
     ]
    ]
@@ -342,22 +342,22 @@
   },
   {
    "text": "멍석이 펄럭펄럭… 아무것도 못 말았어요!",
-   "en": "Straw Mat flapped and flapped... and didn't roll up a thing!",
+   "en": "Straw Mat flapped and flapped, but couldn't roll anything up!",
    "segs": [
     [
      "nar",
-     "Straw Mat flapped and flapped... and didn't roll up a thing!",
+     "Straw Mat flapped and flapped, but couldn't roll anything up!",
      "sad:1.0"
     ]
    ]
   },
   {
    "text": "성큼성큼! 지게가 왔어요. \"팥죽 한 그릇 주면 도와줄게!\" 지게는 팥죽을 얻어먹고 담벼락에 기대어 숨었어요.",
-   "en": "Stomp, stomp! Carrier came striding in. Give me a bowl of red bean porridge and I'll help! Carrier ate the porridge, then leaned against the garden wall to hide.",
+   "en": "Stomp, stomp! Carrier came marching in. Give me a bowl of red bean porridge and I'll help! Carrier ate the porridge, then leaned against the garden wall to hide.",
    "segs": [
     [
      "nar",
-     "Stomp, stomp! Carrier came striding in.",
+     "Stomp, stomp! Carrier came marching in.",
      "smart"
     ],
     [
@@ -374,29 +374,29 @@
   },
   {
    "text": "지게가 호랑이를 번쩍 지고 가서 바다에 풍덩! 던져 버렸어요!",
-   "en": "Carrier hoisted the tiger up, carried the tiger off, and — splash! — tossed the tiger into the sea!",
+   "en": "Carrier lifted up the tiger and carried him to the sea. Splash! Carrier threw him in!",
    "segs": [
     [
      "nar",
-     "Carrier hoisted the tiger up, carried the tiger off, and — splash! — tossed the tiger into the sea!",
+     "Carrier lifted up the tiger and carried him to the sea. Splash! Carrier threw him in!",
      "toneup:1.4"
     ]
    ]
   },
   {
    "text": "지게가 낑낑… 힘센 호랑이를 들 수가 없어요!",
-   "en": "Carrier groaned and strained... the strong tiger was too heavy to lift!",
+   "en": "Carrier grunted... The strong tiger was too heavy to lift!",
    "segs": [
     [
      "nar",
-     "Carrier groaned and strained... the strong tiger was too heavy to lift!",
+     "Carrier grunted... The strong tiger was too heavy to lift!",
      "sad:1.0"
     ]
    ]
   },
   {
    "text": "\"호랑아, 팥죽 먹기 전에 아궁이 불 좀 봐주렴.\" 할멈의 말에 호랑이가 아궁이 앞에 쪼그려 앉았어요. 누가 먼저 혼내 줄까요?",
-   "en": "Tiger, before we eat the porridge, please watch the fire for me. At Grandma's words, the tiger squatted down by the fireplace. Who should teach the tiger a lesson first?",
+   "en": "Tiger, before we eat the porridge, please watch the fire for me. At Grandma's words, the tiger sat down by the fireplace. Who should teach the tiger a lesson first?",
    "segs": [
     [
      "halmi",
@@ -405,14 +405,14 @@
     ],
     [
      "nar",
-     "At Grandma's words, the tiger squatted down by the fireplace. Who should teach the tiger a lesson first?",
+     "At Grandma's words, the tiger sat down by the fireplace. Who should teach the tiger a lesson first?",
      "smart"
     ]
    ]
   },
   {
    "text": "\"앗, 뜨거워! 눈이야!\" 호랑이가 눈을 씻으려고 물독에 얼굴을 쏙 넣었어요. 다음은 누구일까요?",
-   "en": "Ow, hot! My eyes! The tiger dunked its face into the water jar to wash its eyes. Who's next?",
+   "en": "Ow, hot! My eyes! The tiger dipped his face into the water jar to wash his eyes. Who's next?",
    "segs": [
     [
      "tiger",
@@ -421,14 +421,14 @@
     ],
     [
      "nar",
-     "The tiger dunked its face into the water jar to wash its eyes. Who's next?",
+     "The tiger dipped his face into the water jar to wash his eyes. Who's next?",
      "smart"
     ]
    ]
   },
   {
    "text": "\"아야야!\" 호랑이가 깜짝 놀라 뒷걸음질을 쳤어요. 다음은 누구죠?",
-   "en": "Yowch! The tiger jumped in surprise and stumbled backward. Who's next?",
+   "en": "Yowch! The tiger jumped in surprise and backed away. Who's next?",
    "segs": [
     [
      "tiger",
@@ -437,18 +437,18 @@
     ],
     [
      "nar",
-     "The tiger jumped in surprise and stumbled backward. Who's next?",
+     "The tiger jumped in surprise and backed away. Who's next?",
      "smart"
     ]
    ]
   },
   {
    "text": "미끌! 호랑이가 꽈당 넘어졌어요. 이번엔 누구일까요?",
-   "en": "Slip! The tiger went crash — flat on the floor! Who is it this time?",
+   "en": "Slip! Crash! The tiger fell flat on the floor. Who's next?",
    "segs": [
     [
      "nar",
-     "Slip! The tiger went crash — flat on the floor! Who is it this time?",
+     "Slip! Crash! The tiger fell flat on the floor. Who's next?",
      "happy:1.2"
     ]
    ]
@@ -471,44 +471,44 @@
   },
   {
    "text": "쿵! 절구에 맞은 호랑이가 마당으로 도망쳐 쭉 뻗어 버렸어요. 이제 누구 차례죠?",
-   "en": "Thump! Hit by the Mortar, the tiger ran out into the yard and stretched out flat. Whose turn is it now?",
+   "en": "Thump! Mortar hit the tiger. The tiger ran to the yard and lay flat. Whose turn is it now?",
    "segs": [
     [
      "nar",
-     "Thump! Hit by the Mortar, the tiger ran out into the yard and stretched out flat. Whose turn is it now?",
+     "Thump! Mortar hit the tiger. The tiger ran to the yard and lay flat. Whose turn is it now?",
      "happy:1.2"
     ]
    ]
   },
   {
    "text": "돌돌돌! 호랑이가 멍석에 꽁꽁 말렸어요. 마지막은 누구일까요?",
-   "en": "Round and round! The tiger got rolled up tight in the Straw Mat. Who's last?",
+   "en": "Round and round! Straw Mat rolled the tiger up tight. Who's last?",
    "segs": [
     [
      "nar",
-     "Round and round! The tiger got rolled up tight in the Straw Mat. Who's last?",
+     "Round and round! Straw Mat rolled the tiger up tight. Who's last?",
      "happy:1.2"
     ]
    ]
   },
   {
    "text": "만세! 호랑이를 물리쳤어요! 할멈은 친구들과 맛있는 팥죽을 나누어 먹었답니다.",
-   "en": "Hooray! The tiger was beaten! Grandma shared yummy red bean porridge with all her friends.",
+   "en": "Hooray! They chased the tiger away! Grandma shared yummy red bean porridge with all her friends.",
    "segs": [
     [
      "nar",
-     "Hooray! The tiger was beaten! Grandma shared yummy red bean porridge with all her friends.",
+     "Hooray! They chased the tiger away! Grandma shared yummy red bean porridge with all her friends.",
      "happy:1.4"
     ]
    ]
   },
   {
    "text": "친구들을 톡! 눌러서 인사해 봐요!",
-   "en": "Tap, and say hello to your friends!",
+   "en": "Tap your friends to say hi!",
    "segs": [
     [
      "nar",
-     "Tap, and say hello to your friends!",
+     "Tap your friends to say hi!",
      "happy:1.1"
     ]
    ]
@@ -537,11 +537,11 @@
   },
   {
    "text": "호랑이가 물독에 얼굴을 넣었어요. 물독 속에 누가 숨었지?",
-   "en": "The tiger dunked its face in the water jar. Who is hiding in the water jar?",
+   "en": "The tiger dipped his face in the water jar. Who is hiding in the water jar?",
    "segs": [
     [
      "nar",
-     "The tiger dunked its face in the water jar. Who is hiding in the water jar?",
+     "The tiger dipped his face in the water jar. Who is hiding in the water jar?",
      "smart"
     ]
    ]
@@ -786,7 +786,7 @@
   "cut_wrong_2": [
    [
     "tiger",
-    "Hee hee, that doesn't hurt one bit!",
+    "Hee hee, that doesn't hurt at all!",
     "happy:1.2",
     "A friend missed. The tiger teases."
    ]
@@ -936,8 +936,8 @@
   "모두 꾸벅": "Everybody Bows",
   "꾹 눌러 건너뛰기": "Hold to skip",
   "팥죽할멈과 호랑이": "The Tiger and the Red Bean Porridge",
-  "친구들을 순서대로 불러서 호랑이를 물리쳐요!": "Call your friends in order and send the tiger packing!",
+  "친구들을 순서대로 불러서 호랑이를 물리쳐요!": "Call your friends one by one and chase the tiger away!",
   "만세!": "Hooray!",
-  "친구들이 힘을 모아 호랑이를 물리쳤어요!": "The friends joined forces and beat the tiger!"
+  "친구들이 힘을 모아 호랑이를 물리쳤어요!": "The friends worked together and chased the tiger away!"
  }
 }

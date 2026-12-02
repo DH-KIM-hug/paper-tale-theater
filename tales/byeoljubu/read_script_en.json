@@ -94,11 +94,11 @@
     {
      "text": "뭍에 사는 토끼의 간을 드시면 나아요.",
      "src": "reuse",
-     "en": "If you eat the liver of a rabbit that lives on land, you will get better.",
+     "en": "If you eat a land rabbit's liver, you will get better.",
      "segs": [
       [
        "doctor",
-       "If you eat the liver of a rabbit that lives on land, you will get better.",
+       "If you eat a land rabbit's liver, you will get better.",
        null
       ]
      ],
@@ -117,11 +117,11 @@
     {
      "text": "용왕님은 신하들을 모두 큰 방으로 불렀어요.",
      "src": "new",
-     "en": "The Dragon King called all his courtiers into the great hall.",
+     "en": "The Dragon King called all his helpers into the big hall.",
      "segs": [
       [
        "nar",
-       "The Dragon King called all his courtiers into the great hall.",
+       "The Dragon King called all his helpers into the big hall.",
        null
       ]
      ]
@@ -174,11 +174,11 @@
     {
      "text": "걸을 수 있다니까!",
      "src": "reuse",
-     "en": "I can too walk!",
+     "en": "But I can walk!",
      "segs": [
       [
        "octo",
-       "I can too walk!",
+       "But I can walk!",
        null
       ]
      ],
@@ -204,11 +204,11 @@
     {
      "text": "신하들 가운데 물에서도 뭍에서도 걸을 수 있는 건 자라뿐이었어요.",
      "src": "new",
-     "en": "Of all the courtiers, only the terrapin could walk both in the water and on land.",
+     "en": "Of all the helpers, only the terrapin could walk in the water and on land.",
      "segs": [
       [
        "nar",
-       "Of all the courtiers, only the terrapin could walk both in the water and on land.",
+       "Of all the helpers, only the terrapin could walk in the water and on land.",
        null
       ]
      ],
@@ -287,11 +287,11 @@
     {
      "text": "자라는 바다 위로 올라왔어요. 햇빛이 눈부셔요.",
      "src": "reuse",
-     "en": "The terrapin came up out of the sea. The sunlight is dazzling.",
+     "en": "The terrapin came up out of the sea. The sunlight is so bright.",
      "segs": [
       [
        "nar",
-       "The terrapin came up out of the sea. The sunlight is dazzling.",
+       "The terrapin came up out of the sea. The sunlight is so bright.",
        null
       ]
      ],
@@ -314,11 +314,11 @@
     {
      "text": "처음 보는 뭍에서 자라는 두리번두리번 길을 찾았어요.",
      "src": "new",
-     "en": "On this new land, the terrapin looked this way and that for the path.",
+     "en": "On this new land, the terrapin looked all around for the path.",
      "segs": [
       [
        "nar",
-       "On this new land, the terrapin looked this way and that for the path.",
+       "On this new land, the terrapin looked all around for the path.",
        null
       ]
      ]
@@ -452,11 +452,11 @@
     {
      "text": "토끼는 저 바위 뒤에. 가운데로 가시오.",
      "src": "reuse",
-     "en": "The rabbit is behind that rock. Go straight up the middle.",
+     "en": "The rabbit is behind that rock. Take the middle path.",
      "segs": [
       [
        "boar",
-       "The rabbit is behind that rock. Go straight up the middle.",
+       "The rabbit is behind that rock. Take the middle path.",
        null
       ]
      ],
@@ -467,11 +467,11 @@
     {
      "text": "가운데 길 끝, 커다란 바위 뒤에서 무언가 바스락거렸어요.",
      "src": "new",
-     "en": "At the end of the middle path, something rustled behind a big rock.",
+     "en": "At the end of the middle path, something went rustle, rustle behind a big rock.",
      "segs": [
       [
        "nar",
-       "At the end of the middle path, something rustled behind a big rock.",
+       "At the end of the middle path, something went rustle, rustle behind a big rock.",
        null
       ]
      ],
@@ -533,11 +533,11 @@
     {
      "text": "토끼님, 용궁에 가면 높은 벼슬을 드려요.",
      "src": "reuse",
-     "en": "Mr. Rabbit, come to the sea palace and you will get a high post.",
+     "en": "Mr. Rabbit, come to the sea palace and you will get a big job.",
      "segs": [
       [
        "jara",
-       "Mr. Rabbit, come to the sea palace and you will get a high post.",
+       "Mr. Rabbit, come to the sea palace and you will get a big job.",
        null
       ]
      ]
@@ -560,11 +560,11 @@
     {
      "text": "토끼는 벼슬 모자와 떡을 떠올리며 싱글벙글 웃었어요.",
      "src": "new",
-     "en": "The rabbit pictured a fine official's hat and rice cakes, and grinned and grinned.",
+     "en": "The rabbit pictured a fancy hat and rice cakes, and grinned and grinned.",
      "segs": [
       [
        "nar",
-       "The rabbit pictured a fine official's hat and rice cakes, and grinned and grinned.",
+       "The rabbit pictured a fancy hat and rice cakes, and grinned and grinned.",
        null
       ]
      ],
@@ -575,11 +575,11 @@
     {
      "text": "벼슬? 맛있는 것? 좋아, 갈래!",
      "src": "reuse",
-     "en": "A high post? Tasty treats? Yes, I will go!",
+     "en": "A big job? Tasty treats? Yes, I will go!",
      "segs": [
       [
        "rabbit",
-       "A high post? Tasty treats? Yes, I will go!",
+       "A big job? Tasty treats? Yes, I will go!",
        null
       ]
      ],
@@ -610,11 +610,11 @@
     {
      "text": "해가 뉘엿뉘엿 질 무렵, 둘은 바닷가에 닿았어요.",
      "src": "new",
-     "en": "As the sun was setting, the two of them reached the seashore.",
+     "en": "As the sun went down, they reached the beach.",
      "segs": [
       [
        "nar",
-       "As the sun was setting, the two of them reached the seashore.",
+       "As the sun went down, they reached the beach.",
        null
       ]
      ]
@@ -784,11 +784,11 @@
     {
      "text": "자, 용왕님께 가요.",
      "src": "reuse",
-     "en": "Now, let us go to the Dragon King.",
+     "en": "Now, let's go to the Dragon King.",
      "segs": [
       [
        "jara",
-       "Now, let us go to the Dragon King.",
+       "Now, let's go to the Dragon King.",
        null
       ]
      ],
@@ -890,11 +890,11 @@
     {
      "text": "자, 용왕님께 가요.",
      "src": "reuse",
-     "en": "Now, let us go to the Dragon King.",
+     "en": "Now, let's go to the Dragon King.",
      "segs": [
       [
        "jara",
-       "Now, let us go to the Dragon King.",
+       "Now, let's go to the Dragon King.",
        null
       ]
      ],
@@ -996,11 +996,11 @@
     {
      "text": "자, 용왕님께 가요.",
      "src": "reuse",
-     "en": "Now, let us go to the Dragon King.",
+     "en": "Now, let's go to the Dragon King.",
      "segs": [
       [
        "jara",
-       "Now, let us go to the Dragon King.",
+       "Now, let's go to the Dragon King.",
        null
       ]
      ],
@@ -1077,11 +1077,11 @@
     {
      "text": "토끼는 그제야 알았어요. 자라가 거짓말을 한 거예요.",
      "src": "reuse",
-     "en": "Only then did the rabbit understand. The terrapin had told a lie.",
+     "en": "At last, the rabbit understood. The terrapin had told a lie.",
      "segs": [
       [
        "nar",
-       "Only then did the rabbit understand. The terrapin had told a lie.",
+       "At last, the rabbit understood. The terrapin had told a lie.",
        null
       ]
      ]
@@ -1112,11 +1112,11 @@
     {
      "text": "용왕님, 저는 간을 꺼내서 산속 바위에 널어 두고 왔어요.",
      "src": "reuse",
-     "en": "Your Majesty, I took my liver out and left it drying on a rock in the mountains.",
+     "en": "Your Majesty, I took my liver out. I left it to dry on a rock in the mountains.",
      "segs": [
       [
        "rabbit",
-       "Your Majesty, I took my liver out and left it drying on a rock in the mountains.",
+       "Your Majesty, I took my liver out. I left it to dry on a rock in the mountains.",
        null
       ]
      ],
@@ -1166,11 +1166,11 @@
     {
      "text": "토끼는 속으로 휴, 하고 숨을 내쉬었어요.",
      "src": "new",
-     "en": "Inside, the rabbit let out a quiet sigh of relief.",
+     "en": "The rabbit sighed quietly to himself. Whew!",
      "segs": [
       [
        "nar",
-       "Inside, the rabbit let out a quiet sigh of relief.",
+       "The rabbit sighed quietly to himself. Whew!",
        null
       ]
      ]
@@ -1178,11 +1178,11 @@
     {
      "text": "제가 모시고 다녀오겠습니다.",
      "src": "reuse",
-     "en": "I will take him there and back.",
+     "en": "I will go with him and come back.",
      "segs": [
       [
        "jara",
-       "I will take him there and back.",
+       "I will go with him and come back.",
        null
       ]
      ],
@@ -1217,11 +1217,11 @@
     {
      "text": "바위 위에 올라선 토끼가 자라를 내려다보며 웃었어요.",
      "src": "new",
-     "en": "Standing on top of a rock, the rabbit looked down at the terrapin and laughed.",
+     "en": "The rabbit stood on a rock and laughed down at the terrapin.",
      "segs": [
       [
        "nar",
-       "Standing on top of a rock, the rabbit looked down at the terrapin and laughed.",
+       "The rabbit stood on a rock and laughed down at the terrapin.",
        null
       ]
      ]
@@ -1229,11 +1229,11 @@
     {
      "text": "자라님, 간을 꺼내 놓고 다니는 동물이 어디 있어요? 하하!",
      "src": "reuse",
-     "en": "Mr. Terrapin, what animal takes its liver out and leaves it behind? Ha ha!",
+     "en": "Mr. Terrapin, what animal takes its liver out? Ha ha!",
      "segs": [
       [
        "rabbit",
-       "Mr. Terrapin, what animal takes its liver out and leaves it behind? Ha ha!",
+       "Mr. Terrapin, what animal takes its liver out? Ha ha!",
        null
       ]
      ],
@@ -1408,11 +1408,11 @@
     {
      "text": "자라는 용궁으로 돌아와 용왕님께 약을 드렸어요.",
      "src": "new",
-     "en": "The terrapin came back to the sea palace and gave the medicine to the Dragon King.",
+     "en": "Back at the sea palace, the terrapin gave the medicine to the Dragon King.",
      "segs": [
       [
        "nar",
-       "The terrapin came back to the sea palace and gave the medicine to the Dragon King.",
+       "Back at the sea palace, the terrapin gave the medicine to the Dragon King.",
        null
       ]
      ]

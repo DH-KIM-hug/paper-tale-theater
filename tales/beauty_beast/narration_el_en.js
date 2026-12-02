@@ -1,12 +1,16 @@
 /* beauty_beast — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
- "옛날에 상인에게 딸이 셋 있었어요. 막내 벨은 마음이 고와서 모두 '미녀'라고 불렀어요.": {
-  "t": "Once upon a time, a merchant had three daughters. The youngest, Belle, was so kind-hearted that everyone called her Beauty.",
-  "c": "audio/el/beauty_beast/en/nar_d72c38f74a.mp3"
+ "옛날에 상인에게 딸이 셋 있었어요.": {
+  "t": "Once upon a time, a trader had three daughters.",
+  "c": "audio/el/beauty_beast/en/nar_910c6d23af.mp3"
+ },
+ "막내 벨은 마음이 고와서 모두 '미녀'라고 불렀어요.": {
+  "t": "The youngest, Belle, was so kind that everyone called her Beauty.",
+  "c": "audio/el/beauty_beast/en/nar_888fec25fd.mp3"
  },
  "어느 날 배들이 가라앉아, 가족은 시골 작은 집으로 갔어요.": {
-  "t": "One day his ships sank, and the family moved to a small cottage in the countryside.",
-  "c": "audio/el/beauty_beast/en/nar_8b120d399c.mp3"
+  "t": "One day his ships sank, and the family moved to a little house in the country.",
+  "c": "audio/el/beauty_beast/en/nar_63b1d88917.mp3"
  },
  "괜찮아요, 제가 집안일을 할게요.": {
   "t": "It's all right. I will do the housework.",
@@ -39,21 +43,29 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Clip-clop, clip-clop. Father rode off to the city.",
   "c": "audio/el/beauty_beast/en/nar_7f8d29a3a6.mp3"
  },
- "그런데 배의 짐은 남의 것이 되어, 아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.": {
-  "t": "But the ship's goods now belonged to someone else. Father came home empty-handed and lost his way in a snowstorm.",
-  "c": "audio/el/beauty_beast/en/nar_087a4ee579.mp3"
+ "그런데 배의 짐은 남의 것이 되었어요.": {
+  "t": "But the ship's goods now belonged to someone else.",
+  "c": "audio/el/beauty_beast/en/nar_f590c09fad.mp3"
  },
- "멀리 불빛! 커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.": {
-  "t": "A light far away! In a huge palace there was no one at all, only a warm supper laid out on the table.",
-  "c": "audio/el/beauty_beast/en/nar_31bccc7a0a.mp3"
+ "아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.": {
+  "t": "Father came home with nothing and lost his way in a snowstorm.",
+  "c": "audio/el/beauty_beast/en/nar_4c826e2cc6.mp3"
+ },
+ "멀리 불빛!": {
+  "t": "A light far away!",
+  "c": "audio/el/beauty_beast/en/nar_eda78a6b27.mp3"
+ },
+ "커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.": {
+  "t": "In a big palace, no one was there. Only a warm supper was on the table.",
+  "c": "audio/el/beauty_beast/en/nar_61e3661bae.mp3"
  },
  "누구 계세요? …고맙게 먹겠습니다.": {
   "t": "Is anyone here? ... Thank you, I will gladly eat.",
   "c": "audio/el/beauty_beast/en/father_22b08b7e0a.mp3"
  },
  "아버지는 배불리 먹고, 푹신한 의자에서 잠이 들었어요.": {
-  "t": "Father ate his fill and fell asleep in a soft armchair.",
-  "c": "audio/el/beauty_beast/en/nar_751ad58c91.mp3"
+  "t": "Father ate until he was full and fell asleep in a soft chair.",
+  "c": "audio/el/beauty_beast/en/nar_cc6cc21aec.mp3"
  },
  "아침이 되자 눈 속에 장미가 활짝 피어 있었어요!": {
   "t": "In the morning, roses were blooming in the snow!",
@@ -99,16 +111,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "I am sorry, my lord. My youngest daughter asked for it.",
   "c": "audio/el/beauty_beast/en/father_cb9d0cc596.mp3"
  },
- "나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해. 네가 돌아오든지, 딸 하나가 스스로 오든지.": {
-  "t": "Do not call me lord. Call me Beast. You picked my rose, so you must be punished. Either you come back, or one of your daughters comes here of her own free will.",
-  "c": "audio/el/beauty_beast/en/beast_8281a5fdce.mp3"
+ "나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해.": {
+  "t": "Do not call me lord. Call me Beast. You picked my rose, so you must be punished.",
+  "c": "audio/el/beauty_beast/en/beast_63b4bec448.mp3"
+ },
+ "네가 돌아오든지, 딸 하나가 스스로 오든지.": {
+  "t": "Either you come back, or one of your daughters chooses to come here.",
+  "c": "audio/el/beauty_beast/en/beast_e82a0bf8b4.mp3"
  },
  "아버지는 장미를 들고 집으로 돌아왔어요.": {
   "t": "Father came home holding the rose.",
   "c": "audio/el/beauty_beast/en/nar_e08c35f28a.mp3"
  },
  "아버지는 짐을 챙기며 말했어요. \"내가 궁전으로 돌아가야 한단다.\"": {
-  "t": "Father packed his bag and said. \"I must go back to the palace.\"",
+  "t": "Father packed his bag and said, \"I must go back to the palace.\"",
   "c": [
    "audio/el/beauty_beast/en/nar_dd15825cb0.mp3",
    "audio/el/beauty_beast/en/father_8b2ab52fb9.mp3"
@@ -131,16 +147,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/beauty_beast/en/nar_cd1be36b12.mp3"
  },
  "스스로 온 거니?": {
-  "t": "Did you come here of your own free will?",
-  "c": "audio/el/beauty_beast/en/beast_84b7419296.mp3"
+  "t": "Did you choose to come here?",
+  "c": "audio/el/beauty_beast/en/beast_fc55ee8c91.mp3"
  },
  "네.": {
   "t": "Yes.",
   "c": "audio/el/beauty_beast/en/belle_8525ef3810.mp3"
  },
  "착하구나. 아버지는 내일 아침 집으로 가거라.": {
-  "t": "You are a good girl. Your father shall go home tomorrow morning.",
-  "c": "audio/el/beauty_beast/en/beast_43b7dcc81b.mp3"
+  "t": "You are a good girl. Your father will go home tomorrow morning.",
+  "c": "audio/el/beauty_beast/en/beast_4079f6bb50.mp3"
  },
  "방 문에 '벨의 방'이라고 쓰여 있어요. 책도 많고, 장미도 있어요.": {
   "t": "On the door it says 'Belle's Room'. There are lots of books, and roses too.",
@@ -203,8 +219,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/beauty_beast/en/nar_b1cfec0c99.mp3"
  },
  "창밖은 아침, 낮, 밤으로 바뀌어요. 아침부터 차례로 눌러 봐요.": {
-  "t": "Outside the window it turns morning, day, and night. Tap them in order, starting with morning.",
-  "c": "audio/el/beauty_beast/en/nar_a9f91d7a01.mp3"
+  "t": "Outside the window, it goes morning, day, and night. Tap them in order, starting with morning.",
+  "c": "audio/el/beauty_beast/en/nar_cf7c249e55.mp3"
  },
  "그건 낮이에요. 아침은 어디일까요?": {
   "t": "That is daytime. Where is the morning?",
@@ -235,16 +251,24 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/beauty_beast/en/nar_ba584abfd2.mp3"
  },
  "아버지가 아파요…": {
-  "t": "Father is ill...",
-  "c": "audio/el/beauty_beast/en/belle_d7a048797c.mp3"
+  "t": "Father is sick...",
+  "c": "audio/el/beauty_beast/en/belle_e565a47422.mp3"
  },
- "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요. 안 오면 나는 너무 슬플 거예요.": {
-  "t": "Go to him. But come back in one week, without fail. If you do not, I will be so very sad.",
-  "c": "audio/el/beauty_beast/en/beast_db87076091.mp3"
+ "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요.": {
+  "t": "Go to him. But please come back in one week.",
+  "c": "audio/el/beauty_beast/en/beast_f5bbb94543.mp3"
  },
- "자기 전에 이 반지를 탁자에 놓으면, 아침에 여기로 돌아와요.": {
-  "t": "Put this ring on the table before you sleep, and in the morning you will be back here.",
-  "c": "audio/el/beauty_beast/en/beast_988312fa6f.mp3"
+ "안 오면 나는 너무 슬플 거예요.": {
+  "t": "If you do not, I will be so sad.",
+  "c": "audio/el/beauty_beast/en/beast_d3a154ba64.mp3"
+ },
+ "자기 전에 이 반지를 탁자에 놓아요.": {
+  "t": "Put this ring on the table before you sleep.",
+  "c": "audio/el/beauty_beast/en/beast_a4789df2a5.mp3"
+ },
+ "그러면 아침에 여기로 돌아와요.": {
+  "t": "Then in the morning, you will be back here.",
+  "c": "audio/el/beauty_beast/en/beast_32b9c52412.mp3"
  },
  "꼭 돌아올게요, 약속해요.": {
   "t": "I will come back. I promise.",

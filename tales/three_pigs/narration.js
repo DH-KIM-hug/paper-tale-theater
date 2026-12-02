@@ -58,7 +58,6 @@ const NARRATION_CLIPS = {
  "벽돌 집이 가장 튼튼해요!": "audio/tc/three_pigs/nar_a148d977cf.mp3",
  "맞아요! 가장 튼튼한 벽돌 집이에요. 삼 형제는 문을 꼭 닫았어요.": "audio/tc/three_pigs/nar_176b0a04f8.mp3",
  "삼 형제는 모두 모였어요. 하나, 둘, 셋을 세어 볼까요?": "audio/tc/three_pigs/nar_7c77442822.mp3",
- "아기 돼지를 톡 눌러요.": "audio/tc/three_pigs/nar_43861febe6.mp3",
  "\"셋이서 함께라서 무섭지 않아!\"": "audio/tc/three_pigs/pigc_4fc62d70c0.mp3",
  "늑대가 벽돌 집에 왔어요. \"아기 돼지야, 문 열어라!\"": [
   "audio/tc/three_pigs/nar_9238c5ece7.mp3",

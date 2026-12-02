@@ -261,7 +261,7 @@ const TEXT_EN = {
  "일곱!": "Seven!",
  "여덟!": "Eight!",
  "냠냠!": "Yum yum!",
- "맛있다!": "Delicious!",
+ "맛있다!": "Yummy!",
  "요술 항아리": "The Magic Jar",
  "나누면 기쁨이 커져요": "Sharing makes joy grow",
  "나누면 기쁨이 커져요!": "Sharing makes joy grow!"

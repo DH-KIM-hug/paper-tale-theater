@@ -5,7 +5,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/three_pigs/en/nar_35cd5dafc5.mp3"
  },
  "엄마 돼지가 말했어요. \"이제 너희도 다 컸구나. 세상에 나가서 각자 집을 지어 보렴.\"": {
-  "t": "Mother Pig said. You are all grown up now. Go out into the world and build a house of your own.",
+  "t": "Mother Pig said, \"You are all grown up now. Go out into the world and build a house of your own.\"",
   "c": [
    "audio/el/three_pigs/en/nar_b3cdff74af.mp3",
    "audio/el/three_pigs/en/mom_369c39a08e.mp3"
@@ -56,8 +56,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/three_pigs/en/nar_545d770bb1.mp3"
  },
  "가게에서 바람을 불어 보기로 했어요.": {
-  "t": "At the shop, they decided to try blowing wind.",
-  "c": "audio/el/three_pigs/en/nar_d8f9bacef3.mp3"
+  "t": "At the shop, they decided to test them with a puff of wind.",
+  "c": "audio/el/three_pigs/en/nar_aaf884494a.mp3"
  },
  "짚은 훨훨 날아가요. 아주 가벼워요.": {
   "t": "Straw flies away. It is very light.",
@@ -68,12 +68,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/three_pigs/en/nar_85635beca3.mp3"
  },
  "벽돌은 끄떡없어요! 아주 아주 튼튼해요.": {
-  "t": "Bricks don't budge! They are very, very strong.",
-  "c": "audio/el/three_pigs/en/nar_1dd29a6c92.mp3"
+  "t": "Bricks don't move! They are very, very strong.",
+  "c": "audio/el/three_pigs/en/nar_10f95b1a2f.mp3"
  },
  "손가락으로 톡 눌러서 바람을 불어 봐요.": {
-  "t": "Tap with your finger to blow the wind.",
-  "c": "audio/el/three_pigs/en/nar_549fd38e41.mp3"
+  "t": "Tap with your finger to blow some wind!",
+  "c": "audio/el/three_pigs/en/nar_40f9e0fa6c.mp3"
  },
  "쌓을 것을 톡톡 눌러요.": {
   "t": "Tap what you want to build with.",
@@ -123,7 +123,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "첫째가 말했어요. \"싫어요, 싫어요!\" 늑대가 말했어요. \"그럼 후~ 불어서 날려 버릴 테야!\"": {
-  "t": "The first pig said. No, no, no! The wolf said. Then I'll huff and puff and blow it away!",
+  "t": "The first pig said, \"No, no, no!\" The wolf said, \"Then I'll huff and puff and blow it away!\"",
   "c": [
    "audio/el/three_pigs/en/nar_365f71df2d.mp3",
    "audio/el/three_pigs/en/piga_861dc209e0.mp3",
@@ -147,7 +147,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "첫째와 둘째가 말했어요. \"싫어요, 싫어요!\" 늑대가 말했어요. \"그럼 후~ 후~ 불어 주지!\"": {
-  "t": "The first and second pigs said. No, no, no! The wolf said. Then I'll huff and puff and blow it down!",
+  "t": "The first and second pigs said, \"No, no, no!\" The wolf said, \"Then I'll huff and puff and blow it down!\"",
   "c": [
    "audio/el/three_pigs/en/nar_8c20e4093a.mp3",
    "audio/el/three_pigs/en/pigb_8906c86ff0.mp3",
@@ -191,13 +191,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "All three brothers were together.",
   "c": "audio/el/three_pigs/en/nar_1a76fdb626.mp3"
  },
- "아기 돼지를 톡 눌러요.": {
-  "t": "Tap a little pig.",
-  "c": "audio/el/three_pigs/en/nar_39adb91c31.mp3"
- },
  "\"셋이서 함께라서 무섭지 않아!\"": {
-  "t": "We're together, all three. I'm not scared!",
-  "c": "audio/el/three_pigs/en/pigc_2f479d9080.mp3"
+  "t": "We're all together, so I'm not scared!",
+  "c": "audio/el/three_pigs/en/pigc_8b6a3eb29b.mp3"
  },
  "늑대가 벽돌 집에 왔어요. \"아기 돼지야, 문 열어라!\"": {
   "t": "The wolf came to the brick house. Little pig, little pig, open the door!",
@@ -218,8 +214,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/three_pigs/en/nar_099f100cec.mp3"
  },
  "후~ 후~ 여덟 번이나 불었지만 벽돌 집은 끄떡없어요!": {
-  "t": "Huff, puff! He blew eight times, but the brick house did not budge!",
-  "c": "audio/el/three_pigs/en/nar_7122c613f0.mp3"
+  "t": "Huff, puff! He blew eight times, but the brick house stayed strong!",
+  "c": "audio/el/three_pigs/en/nar_e511ec646e.mp3"
  },
  "늑대는 숨이 차서 털썩 주저앉았어요.": {
   "t": "The wolf was out of breath and plopped down.",

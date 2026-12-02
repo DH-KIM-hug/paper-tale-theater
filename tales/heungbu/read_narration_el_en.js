@@ -1,24 +1,24 @@
 /* heungbu — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "옛날 옛날에 마음씨 착한 동생 흥부와 욕심쟁이 형 놀부가 살았어요.": {
-  "t": "Once upon a time, there lived a kind younger brother, Heungbu, and his greedy older brother, Nolbu.",
-  "c": "audio/el/heungbu/en/nar_58997916c8.mp3"
+  "t": "Once upon a time, there was a kind younger brother named Heungbu. He had a greedy older brother named Nolbu.",
+  "c": "audio/el/heungbu/en/nar_dd7008fa38.mp3"
  },
  "흥부는 활짝 웃으며 인사했어요.": {
   "t": "Heungbu smiled and said hello.",
   "c": "audio/el/heungbu/en/nar_d23bdcedfa.mp3"
  },
  "흥부네 집은 작고 낡았지만, 아이들 웃음소리가 까르르 넘쳤지요.": {
-  "t": "Heungbu's house was small and shabby, but it was always full of children's giggles, tee-hee.",
-  "c": "audio/el/heungbu/en/nar_b13cd22132.mp3"
+  "t": "Heungbu's house was small and old. But it was always full of children's giggles, tee-hee.",
+  "c": "audio/el/heungbu/en/nar_80764e60b1.mp3"
  },
  "놀부네 집은 크고 으리으리했지만, 놀부는 늘 흥, 하고 콧방귀만 뀌었어요.": {
-  "t": "Nolbu's house was big and grand, but Nolbu only ever snorted, hmph, hmph.",
-  "c": "audio/el/heungbu/en/nar_d6423f424a.mp3"
+  "t": "Nolbu's house was big and fancy. But Nolbu only said, hmph, hmph!",
+  "c": "audio/el/heungbu/en/nar_015aae5ac8.mp3"
  },
  "흥부는 배가 고파서 형 집으로 밥을 얻으러 갔어요.": {
-  "t": "Heungbu was hungry, so he went to his brother's house to ask for some rice.",
-  "c": "audio/el/heungbu/en/nar_be63436d49.mp3"
+  "t": "Heungbu was hungry. He went to his brother's house to ask for rice.",
+  "c": "audio/el/heungbu/en/nar_4224744a71.mp3"
  },
  "배에서 꼬르륵꼬르륵 소리가 났어요. \"형수님, 밥 한 술만 주세요.\"": {
   "t": "His tummy rumbled, grumble, grumble. \"Sister-in-law, could I please have just one spoonful of rice?\"",
@@ -28,15 +28,15 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "형수는 화가 난 얼굴로 말했어요. \"밥이 어디 있어요! 저리 가요!\"": {
-  "t": "His sister-in-law said with an angry face. \"There is no rice here! Go away!\"",
+  "t": "His sister-in-law said angrily, \"There is no rice here! Go away!\"",
   "c": [
-   "audio/el/heungbu/en/nar_3c56931782.mp3",
+   "audio/el/heungbu/en/nar_326ca5252b.mp3",
    "audio/el/heungbu/en/nwife_3ebde40ac6.mp3"
   ]
  },
  "형수가 주걱을 휘두르자 흥부 볼에 밥알이 붙었어요. 흥부는 그 밥알을 맛있게 먹었어요.": {
-  "t": "She waved her rice paddle, and a few grains of rice stuck to Heungbu's cheek. Heungbu ate them happily.",
-  "c": "audio/el/heungbu/en/nar_e579a58e23.mp3"
+  "t": "She waved her rice paddle. A few grains of rice stuck to Heungbu's cheek. He ate them happily.",
+  "c": "audio/el/heungbu/en/nar_bf10e518e1.mp3"
  },
  "흥부는 웃으며 말했어요. \"괜찮아요. 밥알도 맛있어요!\"": {
   "t": "Heungbu said with a smile. \"It's okay. Even these grains are yummy!\"",
@@ -46,20 +46,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "흥부는 터벅터벅, 빈손으로 집에 돌아갔어요.": {
-  "t": "Heungbu trudged home, plod, plod, with empty hands.",
-  "c": "audio/el/heungbu/en/nar_abe319ce20.mp3"
+  "t": "Heungbu walked home, plod, plod, with empty hands.",
+  "c": "audio/el/heungbu/en/nar_8129c5e57c.mp3"
  },
  "집으로 돌아온 흥부는 처마 밑의 제비들을 바라보았어요.": {
   "t": "Back home, Heungbu looked at the swallows under his roof.",
   "c": "audio/el/heungbu/en/nar_b1b688aeae.mp3"
  },
  "흥부네 초가집 처마에는 제비 가족이 살았어요.": {
-  "t": "A swallow family lived under the eaves of Heungbu's little house.",
-  "c": "audio/el/heungbu/en/nar_8ab8a7ee79.mp3"
+  "t": "A swallow family lived under the roof of Heungbu's little house.",
+  "c": "audio/el/heungbu/en/nar_9cbf2dcf61.mp3"
  },
  "아기 제비 세 마리가 짹짹짹, 입을 쩍쩍 벌리며 먹이를 기다렸지요.": {
-  "t": "Three baby swallows chirped, tweet, tweet, tweet, opening their beaks wide for food.",
-  "c": "audio/el/heungbu/en/nar_44f57a7be8.mp3"
+  "t": "Three baby swallows went tweet, tweet, tweet. They opened their beaks wide for food.",
+  "c": "audio/el/heungbu/en/nar_23a16ad91a.mp3"
  },
  "앗! 아기 제비 한 마리가 둥지에서 떨어졌어요!": {
   "t": "Oh no! One baby swallow fell out of the nest!",
@@ -70,10 +70,10 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/heungbu/en/nar_0a3dd2a628.mp3"
  },
  "\"아이고, 아프겠다!\" 흥부는 아기 제비를 두 손으로 살포시 감쌌어요.": {
-  "t": "\"Oh dear, that must hurt!\" Heungbu cupped the baby swallow softly in both hands.",
+  "t": "\"Oh dear, that must hurt!\" Heungbu held the baby swallow softly in both hands.",
   "c": [
    "audio/el/heungbu/en/heung_4f5c152c03.mp3",
-   "audio/el/heungbu/en/nar_8fd039ba01.mp3"
+   "audio/el/heungbu/en/nar_5132ccbe72.mp3"
   ]
  },
  "흥부는 아기 제비의 다친 다리에 천을 감아 주었어요. 아기 제비는 금방 나았어요.": {
@@ -96,8 +96,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "추운 겨울이 지나고 흥부네 마당에도 봄볕이 들었어요.": {
-  "t": "The cold winter passed, and spring sunshine warmed Heungbu’s yard.",
-  "c": "audio/el/heungbu/en/nar_89574ffdb4.mp3"
+  "t": "The cold winter passed. Spring sunshine warmed Heungbu's yard.",
+  "c": "audio/el/heungbu/en/nar_9e6b0aa502.mp3"
  },
  "봄이 되자 제비가 돌아와서 박씨 하나를 떨어뜨렸어요.": {
   "t": "When spring came, the swallow flew back and dropped one gourd seed.",
@@ -116,7 +116,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/heungbu/en/nar_b9c38fec36.mp3"
  },
  "시간이 흘러 흥부네 마당의 박 덩굴이 자랐어요.": {
-  "t": "As time passed, the gourd vine grew in Heungbu’s yard.",
+  "t": "As time passed, the gourd vine grew in Heungbu's yard.",
   "c": "audio/el/heungbu/en/nar_2a758f7af2.mp3"
  },
  "줄기가 쑥쑥쑥 자라더니, 커다란 박이 세 통이나 열렸어요!": {
@@ -155,10 +155,10 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "\"여보, 제비부터 찾아요!\" 형수도 눈을 반짝반짝 빛냈어요.": {
-  "t": "\"Dear, go find a swallow first!\" Nolbu's wife's eyes sparkled with greed too.",
+  "t": "\"Dear, go find a swallow first!\" Nolbu's wife's eyes sparkled, too.",
   "c": [
    "audio/el/heungbu/en/nwife_f693462ba9.mp3",
-   "audio/el/heungbu/en/nar_76cd35a32d.mp3"
+   "audio/el/heungbu/en/nar_fafc501fb8.mp3"
   ]
  },
  "놀부는 제비집을 마구 흔들었어요. 아기 제비가 떨어졌어요!": {
@@ -166,9 +166,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/heungbu/en/nar_ab5efdeaef.mp3"
  },
  "놀부는 서둘러 천을 칭칭 감아 주었어요. \"자, 이제 박씨를 가져와라!\" 제비는 다치지 않고 날아갔어요.": {
-  "t": "Nolbu hurriedly wrapped a cloth around it. \"Now bring me a gourd seed!\" The swallow was not hurt and flew away.",
+  "t": "Nolbu quickly wrapped a cloth around it. \"Now bring me a gourd seed!\" The swallow was not hurt and flew away.",
   "c": [
-   "audio/el/heungbu/en/nar_eb00a23935.mp3",
+   "audio/el/heungbu/en/nar_396c0b32da.mp3",
    "audio/el/heungbu/en/nol_0cdf9a6fe3.mp3",
    "audio/el/heungbu/en/nar_4277d1ef58.mp3"
   ]
@@ -193,11 +193,11 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/heungbu/en/nar_6c588287e6.mp3"
  },
  "이번에는 방망이를 든 도깨비가 쑥 나왔어요. \"이 욕심쟁이야!\" 도깨비는 놀부를 놀라게 하고 사라졌어요.": {
-  "t": "This time, a Dokkaebi with a club popped out. \"You greedy man!\" The Dokkaebi gave Nolbu a fright and then disappeared.",
+  "t": "This time, a Dokkaebi with a club popped out. \"You greedy man!\" The Dokkaebi gave Nolbu a scare and then disappeared.",
   "c": [
    "audio/el/heungbu/en/nar_77473095b3.mp3",
    "audio/el/heungbu/en/dok_a6fc255981.mp3",
-   "audio/el/heungbu/en/nar_625df00695.mp3"
+   "audio/el/heungbu/en/nar_5947dabf4b.mp3"
   ]
  },
  "놀부는 덜덜 떨면서도 세 번째 박을 탔어요.": {
@@ -224,7 +224,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "흥부가 활짝 웃으며 말했어요. \"형님, 괜찮아요. 우리 함께 살아요!\"": {
-  "t": "Heungbu smiled and said. \"Brother, it's okay. Let's live together!\"",
+  "t": "Heungbu smiled and said, \"Brother, it's okay. Let's live together!\"",
   "c": [
    "audio/el/heungbu/en/nar_4c6b21b167.mp3",
    "audio/el/heungbu/en/heung_37f4557d6f.mp3"
@@ -235,11 +235,11 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/heungbu/en/nar_1cdd33547e.mp3"
  },
  "놀부는 눈물이 핑 돌아 소매로 슥슥 닦았어요.": {
-  "t": "Tears welled up in Nolbu's eyes, and he wiped them away with his sleeve, swipe, swipe.",
-  "c": "audio/el/heungbu/en/nar_4260e6ccc7.mp3"
+  "t": "Tears filled Nolbu's eyes. He wiped them away with his sleeve, swipe, swipe.",
+  "c": "audio/el/heungbu/en/nar_3866a9385c.mp3"
  },
  "흥부네 집에 모인 두 집안은 다시 한 가족이 되었어요.": {
-  "t": "Together at Heungbu’s home, the two families became one again.",
+  "t": "Together at Heungbu's home, the two families became one again.",
   "c": "audio/el/heungbu/en/nar_7ab7a1a8a3.mp3"
  },
  "두 형제는 손을 꼭 잡고 하하 호호 웃었어요.": {
@@ -247,8 +247,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/heungbu/en/nar_db0afa781b.mp3"
  },
  "그날 저녁, 모두 둘러앉아 따끈따끈한 밥을 냠냠 나눠 먹었지요.": {
-  "t": "That evening, everyone sat around together and shared piping hot rice, yum, yum.",
-  "c": "audio/el/heungbu/en/nar_a6c5eb379e.mp3"
+  "t": "That evening, everyone sat together and shared hot rice, yum, yum.",
+  "c": "audio/el/heungbu/en/nar_9b5853842f.mp3"
  },
  "흥부와 놀부는 그 뒤로 사이좋게 오래오래 살았대요. 착한 마음은 복이 되어 돌아와요.": {
   "t": "After that, Heungbu and Nolbu lived happily together for a very long time. A kind heart brings good fortune back.",

@@ -55,11 +55,11 @@
     {
      "text": "아기 개구리들이 기지개를 쭉, 눈을 깜빡깜빡 떴어요.",
      "src": "new",
-     "en": "The baby frogs stretched, s-t-r-e-t-c-h, and blinked their eyes open, blink, blink.",
+     "en": "The baby frogs stretched way up high and blinked their eyes open, blink, blink.",
      "segs": [
       [
        "nar",
-       "The baby frogs stretched, s-t-r-e-t-c-h, and blinked their eyes open, blink, blink.",
+       "The baby frogs stretched way up high and blinked their eyes open, blink, blink.",
        "happy:1.0"
       ]
      ],
@@ -130,11 +130,11 @@
     {
      "text": "풀잎이 살랑살랑, 아기 개구리들은 신이 나서 폴짝폴짝 뛰었어요.",
      "src": "new",
-     "en": "The grass swayed gently, swish, swish, and the baby frogs hopped about happily, hop, hop.",
+     "en": "The grass swayed, swish, swish. The baby frogs hopped about happily, hop, hop.",
      "segs": [
       [
        "nar",
-       "The grass swayed gently, swish, swish, and the baby frogs hopped about happily, hop, hop."
+       "The grass swayed, swish, swish. The baby frogs hopped about happily, hop, hop."
       ]
      ],
      "before": [
@@ -184,11 +184,11 @@
      "text": "풀밭에 멈춰 선 아기 개구리들은 커다란 몸을 올려다보았어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The baby frogs stood in the meadow and looked up at the huge animal.",
+     "en": "The baby frogs looked up at the huge animal in the meadow.",
      "segs": [
       [
        "nar",
-       "The baby frogs stood in the meadow and looked up at the huge animal.",
+       "The baby frogs looked up at the huge animal in the meadow.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -276,11 +276,11 @@
     {
      "text": "커다란 황소였어요! 아기 개구리들은 깜짝 놀라 도망쳤어요.",
      "src": "reuse",
-     "en": "It was a big, big ox! The baby frogs were so startled, they ran away.",
+     "en": "It was a big, big ox! The baby frogs were so scared, they ran away.",
      "segs": [
       [
        "nar",
-       "It was a big, big ox! The baby frogs were so startled, they ran away.",
+       "It was a big, big ox! The baby frogs were so scared, they ran away.",
        "toneup:1.3"
       ]
      ],
@@ -368,11 +368,11 @@
     {
      "text": "개구리보다 오리가, 오리보다 양이, 양보다 황소가 훨씬 커요.",
      "src": "new",
-     "en": "A duck is bigger than a frog, a sheep is bigger than a duck, and an ox is much, much bigger than a sheep.",
+     "en": "A duck is bigger than a frog. A sheep is bigger than a duck. An ox is much, much bigger than a sheep!",
      "segs": [
       [
        "nar",
-       "A duck is bigger than a frog, a sheep is bigger than a duck, and an ox is much, much bigger than a sheep."
+       "A duck is bigger than a frog. A sheep is bigger than a duck. An ox is much, much bigger than a sheep!"
       ]
      ],
      "before": [
@@ -429,11 +429,11 @@
     {
      "text": "후우, 후우! 엄마개구리 배가 볼록볼록, 점점 커졌어요.",
      "src": "new",
-     "en": "Puff, puff! Mama Frog's tummy bulged and swelled, bigger and bigger.",
+     "en": "Puff, puff! Mama Frog's tummy grew and grew, bigger and bigger.",
      "segs": [
       [
        "nar",
-       "Puff, puff! Mama Frog's tummy bulged and swelled, bigger and bigger.",
+       "Puff, puff! Mama Frog's tummy grew and grew, bigger and bigger.",
        "happy:1.1"
       ]
      ],
@@ -519,11 +519,11 @@
     {
      "text": "펑! 바람이 푸슈슈 빠지면서 엄마개구리가 하늘로 붕 떠올랐어요.",
      "src": "new",
-     "en": "Pop! The air came rushing out, fsss, and Mama Frog shot up into the sky, whoosh!",
+     "en": "Pop! The air rushed out, fsss, and Mama Frog shot up into the sky, whoosh!",
      "segs": [
       [
        "nar",
-       "Pop! The air came rushing out, fsss, and Mama Frog shot up into the sky, whoosh!",
+       "Pop! The air rushed out, fsss, and Mama Frog shot up into the sky, whoosh!",
        "toneup:1.4"
       ]
      ],
@@ -570,11 +570,11 @@
     {
      "text": "엄마개구리는 원래 크기로 돌아왔어요. 어지러워도 깔깔깔 웃었답니다.",
      "src": "reuse",
-     "en": "Mama Frog was back to her normal size. Dizzy as she was, she laughed ha ha ha.",
+     "en": "Mama Frog was back to her normal size. She was dizzy, but she laughed, ha ha ha!",
      "segs": [
       [
        "nar",
-       "Mama Frog was back to her normal size. Dizzy as she was, she laughed ha ha ha.",
+       "Mama Frog was back to her normal size. She was dizzy, but she laughed, ha ha ha!",
        "happy:1.3"
       ]
      ],
@@ -603,11 +603,11 @@
      "text": "그 뒤, 엄마개구리는 아기들과 황소가 있는 풀밭으로 갔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Later, Mama Frog went with her babies to the meadow where the ox was.",
+     "en": "Later, Mama Frog and her babies went to the meadow. The ox was there.",
      "segs": [
       [
        "nar",
-       "Later, Mama Frog went with her babies to the meadow where the ox was.",
+       "Later, Mama Frog and her babies went to the meadow. The ox was there.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -652,11 +652,11 @@
     {
      "text": "황소도 따라 뛰어 볼까요? 하나, 둘…",
      "src": "reuse",
-     "en": "Shall the ox try hopping too? One, two...",
+     "en": "Will the ox try hopping too? One, two...",
      "segs": [
       [
        "nar",
-       "Shall the ox try hopping too? One, two..."
+       "Will the ox try hopping too? One, two..."
       ]
      ],
      "before": [
@@ -748,11 +748,11 @@
     {
      "text": "개굴개굴, 개굴개굴! 반짝이는 별 아래 노랫소리가 울려 퍼졌어요.",
      "src": "new",
-     "en": "Ribbit, ribbit! Ribbit, ribbit! Under the twinkling stars, their song rang out across the pond.",
+     "en": "Ribbit, ribbit! Under the twinkling stars, their song rang out across the pond.",
      "segs": [
       [
        "nar",
-       "Ribbit, ribbit! Ribbit, ribbit! Under the twinkling stars, their song rang out across the pond.",
+       "Ribbit, ribbit! Under the twinkling stars, their song rang out across the pond.",
        "happy:1.1"
       ]
      ],

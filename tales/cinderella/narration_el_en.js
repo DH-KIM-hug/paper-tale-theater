@@ -1,8 +1,8 @@
 /* cinderella — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "옛날에 마음씨 고운 아가씨가 살았어요.": {
-  "t": "Once upon a time, there lived a kind-hearted girl.",
-  "c": "audio/el/cinderella/en/nar_4dade43b5f.mp3"
+  "t": "Once upon a time, there lived a kind girl.",
+  "c": "audio/el/cinderella/en/nar_8b589caca0.mp3"
  },
  "넌 부엌 일을 해!": {
   "t": "You work in the kitchen!",
@@ -16,8 +16,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "그래서 아가씨는 신데렐라라고 불렸어요.": {
-  "t": "So the girl was called Cinderella.",
-  "c": "audio/el/cinderella/en/nar_5885f15076.mp3"
+  "t": "So people called her Cinderella.",
+  "c": "audio/el/cinderella/en/nar_7d9fa2bf5a.mp3"
  },
  "어느 날, 궁전에서 무도회 편지가 왔어요.": {
   "t": "One day, a letter came from the palace. There was a ball!",
@@ -44,8 +44,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/nar_6b7a6bc225.mp3"
  },
  "혼자 남은 신데렐라는 훌쩍훌쩍 울었어요.": {
-  "t": "Cinderella, left all alone, sobbed and sobbed.",
-  "c": "audio/el/cinderella/en/nar_38438a95e3.mp3"
+  "t": "Cinderella was all alone, and she cried and cried.",
+  "c": "audio/el/cinderella/en/nar_8747653261.mp3"
  },
  "나도 무도회에 가고 싶어요.": {
   "t": "I wish I could go to the ball, too.",
@@ -84,16 +84,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/nar_49b29d4631.mp3"
  },
  "큰 쥐는 마부가, 도마뱀은 시종이 되었어요.": {
-  "t": "The big rat became the coachman, and the lizards became footmen.",
-  "c": "audio/el/cinderella/en/nar_c3d22c3c5d.mp3"
+  "t": "The big rat became the driver, and the lizards became helpers.",
+  "c": "audio/el/cinderella/en/nar_357935d1a9.mp3"
  },
  "이제 네 차례란다.": {
   "t": "Now it is your turn, dear.",
   "c": "audio/el/cinderella/en/fairy_8b5b0dd1ff.mp3"
  },
  "신데렐라는 은빛 드레스에 유리 구두를 신었어요.": {
-  "t": "Cinderella wore a silver gown and glass slippers.",
-  "c": "audio/el/cinderella/en/nar_b01f84f4e1.mp3"
+  "t": "Cinderella wore a silver dress and glass slippers.",
+  "c": "audio/el/cinderella/en/nar_4d93126faa.mp3"
  },
  "와, 정말 고맙습니다!": {
   "t": "Oh, thank you so much!",
@@ -108,8 +108,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/cind_d651723f11.mp3"
  },
  "궁전에 가니 모두 신데렐라를 바라보았어요.": {
-  "t": "When she arrived at the palace, everyone stared at Cinderella.",
-  "c": "audio/el/cinderella/en/nar_87627206c4.mp3"
+  "t": "When she came to the palace, everyone looked at Cinderella.",
+  "c": "audio/el/cinderella/en/nar_c78c17126f.mp3"
  },
  "함께 춤춰요.": {
   "t": "Please, dance with me.",
@@ -140,8 +140,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/nar_b2138f0723.mp3"
  },
  "긴 바늘과 짧은 바늘이 모두 12를 가리키면 열두 시예요. 열두 시 시계를 찾아봐요!": {
-  "t": "When the long hand and the short hand both point to twelve, it is twelve o'clock. Find the clock that says twelve!",
-  "c": "audio/el/cinderella/en/nar_02910a1a82.mp3"
+  "t": "The long hand and the short hand both point to twelve. That's twelve o'clock! Find the clock that says twelve!",
+  "c": "audio/el/cinderella/en/nar_5df6006990.mp3"
  },
  "열두 시 시계를 찾아봐요!": {
   "t": "Find the clock that says twelve!",
@@ -172,8 +172,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/nar_81de6c8013.mp3"
  },
  "이 구두가 꼭 맞는 사람을 찾을 거예요.": {
-  "t": "I will find the person this slipper fits.",
-  "c": "audio/el/cinderella/en/prince_7e337458c0.mp3"
+  "t": "I will find the girl whose foot fits this slipper.",
+  "c": "audio/el/cinderella/en/prince_4803870045.mp3"
  },
  "왕자님이 유리 구두를 들고 집집마다 찾아다녔어요.": {
   "t": "The prince carried the glass slipper from house to house.",
@@ -208,22 +208,22 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/cinderella/en/nar_e572437dbf.mp3"
  },
  "구두가 꼭 맞았어요!": {
-  "t": "The slipper fit perfectly!",
-  "c": "audio/el/cinderella/en/nar_0ec6ce1da5.mp3"
+  "t": "The slipper fit just right!",
+  "c": "audio/el/cinderella/en/nar_feb98c87bb.mp3"
  },
  "신데렐라는 주머니에서 다른 한 짝을 꺼냈어요.": {
   "t": "Cinderella took the other slipper out of her pocket.",
   "c": "audio/el/cinderella/en/nar_312945dde9.mp3"
  },
  "요정 대모가 다시 고운 옷을 입혀 주었어요.": {
-  "t": "Her fairy godmother dressed her in a beautiful gown again.",
-  "c": "audio/el/cinderella/en/nar_6409a078ee.mp3"
+  "t": "Her fairy godmother put a beautiful dress on her again.",
+  "c": "audio/el/cinderella/en/nar_4c27d0547f.mp3"
  },
  "신데렐라, 그동안 미안해. 정말 미안해.": {
-  "t": "Cinderella, we are sorry for all that time. We are truly sorry.",
+  "t": "Cinderella, we are sorry for everything. We are so sorry.",
   "c": [
-   "audio/el/cinderella/en/sisa_b5e1b55bf5.mp3",
-   "audio/el/cinderella/en/sisb_dfc41526a0.mp3"
+   "audio/el/cinderella/en/sisa_c51198ade1.mp3",
+   "audio/el/cinderella/en/sisb_95d57eae21.mp3"
   ]
  },
  "괜찮아요. 우리 함께 행복해요.": {

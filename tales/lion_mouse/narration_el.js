@@ -1,11 +1,8 @@
 /* lion_mouse — ElevenLabs 배역 내레이션 (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS, {
  "나무 그늘에서 사자가 쿨쿨 낮잠을 자요.": "audio/el/lion_mouse/nar_335a5ed030.mp3",
- "사자 코를 톡 눌러 봐요!": "audio/el/lion_mouse/nar_dd1aa0b50b.mp3",
  "콧방울이 퐁! 그래도 사자는 쿨쿨 자요.": "audio/el/lion_mouse/nar_b56997f4e0.mp3",
  "작은 생쥐가 산책을 나왔어요. 풀이 숲처럼 커다래요!": "audio/el/lion_mouse/nar_88ae2113f6.mp3",
- "화면을 톡톡 눌러서 폴짝폴짝 가 볼까요?": "audio/el/lion_mouse/nar_d167fd37db.mp3",
- "화면을 톡톡 눌러서 폴짝!": "audio/el/lion_mouse/nar_50dd86c37c.mp3",
  "어? 이건 뭐지? 폴짝!": "audio/el/lion_mouse/mouse_c574509b85.mp3",
  "와아! 사자 갈기는 커다란 미끄럼틀이었어요. 쭈르륵~ 히히!": [
   "audio/el/lion_mouse/mouse_17ee96e522.mp3",
@@ -22,15 +19,12 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/lion_mouse/nar_0db3e6f63d.mp3",
   "audio/el/lion_mouse/mouse_591a164c93.mp3"
  ],
- "생쥐를 톡 눌러서 부탁해 봐요.": "audio/el/lion_mouse/nar_a4d1b5cc7d.mp3",
- "생쥐를 톡 눌러 봐요!": "audio/el/lion_mouse/nar_20003cb527.mp3",
  "생쥐가 두 손을 모았어요. \"제발요, 사자님~\"": [
   "audio/el/lion_mouse/nar_6c045db2ce.mp3",
   "audio/el/lion_mouse/mouse_40018a0694.mp3"
  ],
  "\"네가? 나를 도와준다고?\"": "audio/el/lion_mouse/lion_4a091f3b11.mp3",
- "사자가 웃다가 앞발이 스르르 열렸어요. 앞발을 톡 눌러 봐요!": "audio/el/lion_mouse/nar_6323aea8f0.mp3",
- "사자 앞발을 톡 눌러 봐요!": "audio/el/lion_mouse/nar_52b0d0a5c8.mp3",
+ "사자가 웃다가 앞발이 스르르 열렸어요.": "audio/el/lion_mouse/nar_59eea04c62.mp3",
  "생쥐가 쏙 빠져나왔어요. \"고맙습니다, 사자님!\"": [
   "audio/el/lion_mouse/nar_1ad43fa2d3.mp3",
   "audio/el/lion_mouse/mouse_5e35f50010.mp3"
@@ -78,7 +72,6 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/lion_mouse/nar_2470f66109.mp3",
   "audio/el/lion_mouse/lion_9b953ad72b.mp3"
  ],
- "톡톡 눌러서 달려요!": "audio/el/lion_mouse/nar_b4c676e979.mp3",
  "바람을 가르며 초원을 달려요! 신난다!": [
   "audio/el/lion_mouse/nar_626ec3a01d.mp3",
   "audio/el/lion_mouse/mouse_0eefd0b6c3.mp3"

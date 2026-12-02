@@ -8,11 +8,11 @@
  "lines": [
   {
    "text": "아주 먼 옛날, 엄마 염소와 일곱 마리 아기 염소가 살았어요.",
-   "en": "Long, long ago, a mother goat and seven little kids lived together.",
+   "en": "Long, long ago, a mother goat and seven little goats lived together.",
    "segs": [
     [
      "nar",
-     "Long, long ago, a mother goat and seven little kids lived together."
+     "Long, long ago, a mother goat and seven little goats lived together."
     ]
    ]
   },
@@ -50,7 +50,7 @@
   },
   {
    "text": "\"네, 엄마!\" 아기 염소들이 큰 소리로 대답했어요.",
-   "en": "Yes, Mother! The little goats answered in loud voices.",
+   "en": "Yes, Mother! The little goats answered loudly.",
    "segs": [
     [
      "kid",
@@ -59,7 +59,7 @@
     ],
     [
      "nar",
-     "The little goats answered in loud voices."
+     "The little goats answered loudly."
     ]
    ]
   },
@@ -100,7 +100,7 @@
   },
   {
    "text": "\"목소리가 굵고 거칠어. 우리 엄마가 아니야!\" 첫째가 말했어요.",
-   "en": "That voice is rough. You're not our mother! said the oldest kid.",
+   "en": "That voice is rough. You're not our mother! said the oldest goat.",
    "segs": [
     [
      "kid",
@@ -109,7 +109,7 @@
     ],
     [
      "nar",
-     "said the oldest kid."
+     "said the oldest goat."
     ]
    ]
   },
@@ -151,11 +151,11 @@
   },
   {
    "text": "늑대의 목소리가 가늘고 고와졌어요.",
-   "en": "The wolf's voice became thin and sweet.",
+   "en": "The wolf's voice became high and sweet.",
    "segs": [
     [
      "nar",
-     "The wolf's voice became thin and sweet."
+     "The wolf's voice became high and sweet."
     ]
    ]
   },
@@ -187,11 +187,11 @@
   },
   {
    "text": "늑대는 밀가루를 발에 묻혀서, 하얀 발을 쑥 내밀었어요.",
-   "en": "The wolf dipped his paw in flour and stuck out a white paw.",
+   "en": "The wolf dipped his paw in flour. He stuck out a white paw.",
    "segs": [
     [
      "nar",
-     "The wolf dipped his paw in flour and stuck out a white paw."
+     "The wolf dipped his paw in flour. He stuck out a white paw."
     ]
    ]
   },
@@ -227,17 +227,17 @@
   },
   {
    "text": "그런데 들어온 건 엄마가 아니라 늑대였어요!",
-   "en": "But it was not Mother who came in. It was the wolf!",
+   "en": "But it was not Mother. It was the wolf!",
    "segs": [
     [
      "nar",
-     "But it was not Mother who came in. It was the wolf!"
+     "But it was not Mother. It was the wolf!"
     ]
    ]
   },
   {
    "text": "\"숨자, 숨자!\" 아기 염소들이 이불 속, 빨래 바구니 속으로 쏙쏙 숨었어요.",
-   "en": "Hide, hide! The little goats hid in the blankets and in the laundry basket, pop, pop.",
+   "en": "Hide, hide! The little goats hid in the blankets and the laundry basket, pop, pop.",
    "segs": [
     [
      "kid",
@@ -246,7 +246,7 @@
     ],
     [
      "nar",
-     "The little goats hid in the blankets and in the laundry basket, pop, pop."
+     "The little goats hid in the blankets and the laundry basket, pop, pop."
     ]
    ]
   },
@@ -272,11 +272,11 @@
   },
   {
    "text": "\"어디 숨었나? 다 찾아낼 테다!\" 늑대가 집 안을 뒤졌어요.",
-   "en": "Where did you hide? I'll find every one of you! The wolf searched the house.",
+   "en": "Where did you hide? I'll find you all! The wolf searched the house.",
    "segs": [
     [
      "wolf",
-     "Where did you hide? I'll find every one of you!",
+     "Where did you hide? I'll find you all!",
      "tonedown:1.1"
     ],
     [
@@ -287,11 +287,11 @@
   },
   {
    "text": "늑대는 시계 속만 빼고, 아기 염소들을 모두 찾아내서 꿀꺽 삼켜 버렸어요.",
-   "en": "The wolf found all the little goats except the one in the clock, and gulped them down.",
+   "en": "The wolf found all the little goats except the one in the clock. Gulp! He swallowed them.",
    "segs": [
     [
      "nar",
-     "The wolf found all the little goats except the one in the clock, and gulped them down."
+     "The wolf found all the little goats except the one in the clock. Gulp! He swallowed them."
     ]
    ]
   },
@@ -389,11 +389,11 @@
   },
   {
    "text": "\"쉿! 늑대가 깨지 않게, 살살 배에서 아기들을 꺼내 줄게.\"",
-   "en": "Shh! So the wolf won't wake up, I'll gently take the little ones out of his tummy.",
+   "en": "Shh! Don't wake the wolf. I'll gently take my little ones out of his tummy.",
    "segs": [
     [
      "mom",
-     "Shh! So the wolf won't wake up, I'll gently take the little ones out of his tummy.",
+     "Shh! Don't wake the wolf. I'll gently take my little ones out of his tummy.",
      "happy"
     ]
    ]
@@ -436,42 +436,42 @@
   },
   {
    "text": "엄마가 바늘로 콕콕콕 꿰맸어요. 늑대는 아무것도 몰랐어요.",
-   "en": "Mother stitched with her needle, poke, poke, poke. The wolf did not notice a thing.",
+   "en": "Mother sewed up his tummy, poke, poke, poke. The wolf did not notice.",
    "segs": [
     [
      "nar",
-     "Mother stitched with her needle, poke, poke, poke. The wolf did not notice a thing."
+     "Mother sewed up his tummy, poke, poke, poke. The wolf did not notice."
     ]
    ]
   },
   {
    "text": "잠에서 깬 늑대가 비틀비틀 일어났어요.",
-   "en": "The wolf woke up and stumbled to his feet.",
+   "en": "The wolf woke up and wobbled to his feet.",
    "segs": [
     [
      "nar",
-     "The wolf woke up and stumbled to his feet."
+     "The wolf woke up and wobbled to his feet."
     ]
    ]
   },
   {
    "text": "\"아이고, 배가 무거워. 목이 말라!\"",
-   "en": "Oh dear, my tummy is so heavy. I'm thirsty!",
+   "en": "Oh no, my tummy is so heavy. I'm thirsty!",
    "segs": [
     [
      "wolf",
-     "Oh dear, my tummy is so heavy. I'm thirsty!",
+     "Oh no, my tummy is so heavy. I'm thirsty!",
      "tonedown:1.1"
     ]
    ]
   },
   {
    "text": "\"우물에서 물을 마셔야지.\"",
-   "en": "I must drink water from the well.",
+   "en": "I need to drink water from the well.",
    "segs": [
     [
      "wolf",
-     "I must drink water from the well.",
+     "I need to drink water from the well.",
      "tonedown:1.1"
     ]
    ]
@@ -529,11 +529,11 @@
   },
   {
    "text": "엄마 목소리를 잘 아는 아기 염소들은 오래오래 행복하게 살았답니다.",
-   "en": "The little goats who knew Mother's voice well lived happily for a long, long time.",
+   "en": "The little goats who knew Mother's voice well lived happily ever after.",
    "segs": [
     [
      "nar",
-     "The little goats who knew Mother's voice well lived happily for a long, long time."
+     "The little goats who knew Mother's voice well lived happily ever after."
     ]
    ]
   },
@@ -577,7 +577,7 @@
  "ui": {
   "꺄악!": "Eek!",
   "나무 아래 늑대": "The wolf under the tree",
-  "늑대와 일곱 마리 아기 염소": "The Wolf and the Seven Kids",
+  "늑대와 일곱 마리 아기 염소": "The Wolf and the Seven Little Goats",
   "똑똑똑!": "Knock, knock, knock!",
   "모두 모였어요": "All together",
   "분필 먹은 늑대": "The wolf who ate chalk",

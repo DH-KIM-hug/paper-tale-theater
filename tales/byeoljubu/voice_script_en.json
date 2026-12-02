@@ -2,15 +2,15 @@
  "voices": {
   "nar": "gnWujHp24oqX3I03lRbU",
   "rabbit": "piI8Kku0DcvcL6TTSeQt",
-  "jara": "86GErZIiGJsPO3g7QNxZ",
+  "jara": "ljo9gAlSqKOvF6D8sOsX",
   "king": "tc",
   "octo": "IAETYMYM3nJvjnlkVTKI",
-  "doctor": "Pyj2w3lxZ0VMpAJ4CmRu",
-  "crab": "wMrz30qBeYiSkAtnZGtn",
-  "gull": "Cm89zxZzEGaMu7ajYw2K",
+  "doctor": "TC0Zp7WVFzhA8zpTlRqV",
+  "crab": "ZZ4xhVcc83kZBfNIlIIz",
+  "gull": "cgSgspJ2msm6clMCkdW9",
   "squirrel": "oZLQ9kHPMuIyd7Ja0YNU",
   "boar": "N2lVS1w4EtoT3dr4eOWO",
-  "sage": "PLfpgtLkFW07fDYbUiRJ"
+  "sage": "NOpBlnGInO9m6vDvFkFC"
  },
  "lines": [
   {
@@ -48,11 +48,11 @@
   },
   {
    "text": "뭍에 사는 토끼의 간을 드시면 나아요.",
-   "en": "If you eat the liver of a rabbit that lives on land, you will get better.",
+   "en": "If you eat a land rabbit's liver, you will get better.",
    "segs": [
     [
      "doctor",
-     "If you eat the liver of a rabbit that lives on land, you will get better.",
+     "If you eat a land rabbit's liver, you will get better.",
      null
     ]
    ]
@@ -92,11 +92,11 @@
   },
   {
    "text": "걸을 수 있다니까!",
-   "en": "I can too walk!",
+   "en": "But I can walk!",
    "segs": [
     [
      "octo",
-     "I can too walk!",
+     "But I can walk!",
      null
     ]
    ]
@@ -191,11 +191,11 @@
   },
   {
    "text": "자라는 바다 위로 올라왔어요. 햇빛이 눈부셔요.",
-   "en": "The terrapin came up out of the sea. The sunlight is dazzling.",
+   "en": "The terrapin came up out of the sea. The sunlight is so bright.",
    "segs": [
     [
      "nar",
-     "The terrapin came up out of the sea. The sunlight is dazzling.",
+     "The terrapin came up out of the sea. The sunlight is so bright.",
      null
     ]
    ]
@@ -323,11 +323,11 @@
   },
   {
    "text": "토끼는 저 바위 뒤에. 가운데로 가시오.",
-   "en": "The rabbit is behind that rock. Go straight up the middle.",
+   "en": "The rabbit is behind that rock. Take the middle path.",
    "segs": [
     [
      "boar",
-     "The rabbit is behind that rock. Go straight up the middle.",
+     "The rabbit is behind that rock. Take the middle path.",
      null
     ]
    ]
@@ -367,11 +367,11 @@
   },
   {
    "text": "토끼님, 용궁에 가면 높은 벼슬을 드려요.",
-   "en": "Mr. Rabbit, come to the sea palace and you will get a high post.",
+   "en": "Mr. Rabbit, come to the sea palace and you will get a big job.",
    "segs": [
     [
      "jara",
-     "Mr. Rabbit, come to the sea palace and you will get a high post.",
+     "Mr. Rabbit, come to the sea palace and you will get a big job.",
      null
     ]
    ]
@@ -389,11 +389,11 @@
   },
   {
    "text": "벼슬? 맛있는 것? 좋아, 갈래!",
-   "en": "A high post? Tasty treats? Yes, I will go!",
+   "en": "A big job? Tasty treats? Yes, I will go!",
    "segs": [
     [
      "rabbit",
-     "A high post? Tasty treats? Yes, I will go!",
+     "A big job? Tasty treats? Yes, I will go!",
      null
     ]
    ]
@@ -587,11 +587,11 @@
   },
   {
    "text": "자, 용왕님께 가요.",
-   "en": "Now, let us go to the Dragon King.",
+   "en": "Now, let's go to the Dragon King.",
    "segs": [
     [
      "jara",
-     "Now, let us go to the Dragon King.",
+     "Now, let's go to the Dragon King.",
      null
     ]
    ]
@@ -642,11 +642,11 @@
   },
   {
    "text": "토끼는 그제야 알았어요. 자라가 거짓말을 한 거예요.",
-   "en": "Only then did the rabbit understand. The terrapin had told a lie.",
+   "en": "At last, the rabbit understood. The terrapin had told a lie.",
    "segs": [
     [
      "nar",
-     "Only then did the rabbit understand. The terrapin had told a lie.",
+     "At last, the rabbit understood. The terrapin had told a lie.",
      null
     ]
    ]
@@ -664,11 +664,11 @@
   },
   {
    "text": "용왕님, 저는 간을 꺼내서 산속 바위에 널어 두고 왔어요.",
-   "en": "Your Majesty, I took my liver out and left it drying on a rock in the mountains.",
+   "en": "Your Majesty, I took my liver out. I left it to dry on a rock in the mountains.",
    "segs": [
     [
      "rabbit",
-     "Your Majesty, I took my liver out and left it drying on a rock in the mountains.",
+     "Your Majesty, I took my liver out. I left it to dry on a rock in the mountains.",
      null
     ]
    ]
@@ -708,11 +708,11 @@
   },
   {
    "text": "제가 모시고 다녀오겠습니다.",
-   "en": "I will take him there and back.",
+   "en": "I will go with him and come back.",
    "segs": [
     [
      "jara",
-     "I will take him there and back.",
+     "I will go with him and come back.",
      null
     ]
    ]
@@ -730,11 +730,11 @@
   },
   {
    "text": "자라님, 간을 꺼내 놓고 다니는 동물이 어디 있어요? 하하!",
-   "en": "Mr. Terrapin, what animal takes its liver out and leaves it behind? Ha ha!",
+   "en": "Mr. Terrapin, what animal takes its liver out? Ha ha!",
    "segs": [
     [
      "rabbit",
-     "Mr. Terrapin, what animal takes its liver out and leaves it behind? Ha ha!",
+     "Mr. Terrapin, what animal takes its liver out? Ha ha!",
      null
     ]
    ]

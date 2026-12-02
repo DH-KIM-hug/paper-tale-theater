@@ -1,12 +1,12 @@
 /* hansel — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "옛날 옛날에 숲 옆 작은 집에 헨젤과 그레텔이 살았어요.": {
-  "t": "Once upon a time, Hansel and Gretel lived in a little house beside the forest.",
-  "c": "audio/el/hansel/en/nar_86dd845615.mp3"
+  "t": "Once upon a time, Hansel and Gretel lived in a little house by the forest.",
+  "c": "audio/el/hansel/en/nar_54ed0dcaa4.mp3"
  },
  "그런데 집에는 먹을 것이 점점 떨어져, 찬장이 텅텅 비었지요.": {
-  "t": "But the food at home was running out, and the cupboard was bare, empty as could be.",
-  "c": "audio/el/hansel/en/nar_35413aa647.mp3"
+  "t": "But the food was running out. The cupboard was bare and empty.",
+  "c": "audio/el/hansel/en/nar_e725142aa8.mp3"
  },
  "헨젤과 그레텔은 밤마다 배가 꼬르륵꼬르륵 울었어요.": {
   "t": "Every night, Hansel's and Gretel's tummies went grumble, grumble.",
@@ -24,10 +24,10 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "\"음… 아이들이 가엾은데…\" 아빠는 망설였어요.": {
-  "t": "\"Hmm... the poor children...\" Father hesitated.",
+  "t": "\"Hmm... the poor children...\" Father was not sure.",
   "c": [
    "audio/el/hansel/en/father_35b2919c1e.mp3",
-   "audio/el/hansel/en/nar_31e3fb4d9c.mp3"
+   "audio/el/hansel/en/nar_56fef6337c.mp3"
   ]
  },
  "헨젤은 가슴이 콩닥콩닥 뛰었어요. 그래도 꼭 참고 생각했지요.": {
@@ -54,8 +54,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/hansel/en/nar_92f0771db3.mp3"
  },
  "헨젤은 하얀 조약돌을 하나, 또 하나, 주머니에 쏙쏙 넣었어요.": {
-  "t": "Hansel picked up the white pebbles, one, and another, and tucked them into his pockets, plop, plop.",
-  "c": "audio/el/hansel/en/nar_8d02001839.mp3"
+  "t": "Hansel picked up white pebbles, one, then another. He tucked them into his pockets, plop, plop.",
+  "c": "audio/el/hansel/en/nar_c38df13fa3.mp3"
  },
  "헨젤은 조약돌을 주머니에 가득 채웠어요. \"이제 괜찮아.\"": {
   "t": "Hansel filled his pockets with pebbles. \"Now we'll be fine.\"",
@@ -65,8 +65,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "다음 날, 아빠는 둘을 데리고 숲 깊은 곳으로 갔어요.": {
-  "t": "The next day, Father took the two of them deep into the forest.",
-  "c": "audio/el/hansel/en/nar_8838e7e045.mp3"
+  "t": "The next day, Father took them deep into the forest.",
+  "c": "audio/el/hansel/en/nar_b0baab7c68.mp3"
  },
  "뚜벅뚜벅, 셋은 숲속 깊이 들어갔어요. 나뭇잎이 바스락바스락 소리를 냈지요.": {
   "t": "Tramp, tramp, the three went deep into the forest. The leaves rustled, rustle, rustle.",
@@ -77,8 +77,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/hansel/en/nar_3013e6370d.mp3"
  },
  "아빠는 둘을 숲에 남겨 두고 돌아갔어요.": {
-  "t": "Father left the two of them in the forest and went back.",
-  "c": "audio/el/hansel/en/nar_d052db6ed3.mp3"
+  "t": "Father left them in the forest and went back home.",
+  "c": "audio/el/hansel/en/nar_89147265ca.mp3"
  },
  "\"아빠? 아빠!\" 그레텔이 불러 봤지만, 숲은 조용했어요.": {
   "t": "\"Papa? Papa!\" Gretel called, but the forest was silent.",
@@ -99,12 +99,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "하지만 얼마 뒤, 새엄마가 또 아이들을 숲에 두고 오자고 했어요.": {
-  "t": "But not long after, the stepmother said again to leave the children in the forest.",
-  "c": "audio/el/hansel/en/nar_5694f97680.mp3"
+  "t": "Soon after, the stepmother said again, \"Let's leave the children in the forest.\"",
+  "c": "audio/el/hansel/en/nar_f9c7681307.mp3"
  },
  "이번엔 밤에 문이 잠겨서, 조약돌을 주울 수 없었어요.": {
-  "t": "This time the door was locked at night, so Hansel could not gather pebbles.",
-  "c": "audio/el/hansel/en/nar_cde2202207.mp3"
+  "t": "This time the door was locked at night, so Hansel could not pick up pebbles.",
+  "c": "audio/el/hansel/en/nar_9b5fb1c77f.mp3"
  },
  "\"얘들아, 숲에 산딸기 따러 가자!\" 아빠가 말했어요.": {
   "t": "Children, let's go pick berries in the forest! said Papa.",
@@ -134,8 +134,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/hansel/en/nar_6a9bc10d4c.mp3"
  },
  "빈터에는 빨간 산딸기가 가득했어요. 둘은 냠냠 따 먹었어요.": {
-  "t": "The clearing was full of red berries. The two of them munched away.",
-  "c": "audio/el/hansel/en/nar_0c7cda53d4.mp3"
+  "t": "The open space was full of red berries. The two of them munched away.",
+  "c": "audio/el/hansel/en/nar_ac3b490c07.mp3"
  },
  "아삭아삭, 새콤달콤! 손가락이 빨갛게 물들었어요.": {
   "t": "Crunch, crunch, sweet and sour! Their fingers turned bright red with berry juice.",
@@ -149,12 +149,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "배가 부르니 졸려서 둘은 나무 밑에서 깜빡 잠이 들었어요.": {
-  "t": "With full tummies, they got sleepy and dozed off under a tree.",
-  "c": "audio/el/hansel/en/nar_cad8ce8c01.mp3"
+  "t": "With full tummies, they got sleepy and fell asleep under a tree.",
+  "c": "audio/el/hansel/en/nar_3075e8e4a9.mp3"
  },
  "눈을 떠 보니 아빠가 보이지 않았어요. 둘은 길을 잃었어요.": {
-  "t": "When they woke up, Papa was nowhere to be seen. They were lost.",
-  "c": "audio/el/hansel/en/nar_a16ef1001a.mp3"
+  "t": "When they woke up, Papa was gone. They were lost.",
+  "c": "audio/el/hansel/en/nar_6dded7ff60.mp3"
  },
  "그레텔은 마음이 조금 무서웠어요.": {
   "t": "Gretel felt a little scared.",
@@ -179,8 +179,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/hansel/en/nar_f537ecc67d.mp3"
  },
  "둘은 두리번두리번, 땅바닥을 샅샅이 살폈어요.": {
-  "t": "They looked all around, this way and that, searching every inch of the ground.",
-  "c": "audio/el/hansel/en/nar_a1ce98269f.mp3"
+  "t": "They looked here and there. They searched the whole ground.",
+  "c": "audio/el/hansel/en/nar_8d888e8707.mp3"
  },
  "작은 새가 빵 부스러기를 물고 있어요.": {
   "t": "A little bird has a crumb in its beak.",
@@ -194,10 +194,10 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "\"아이고, 우리 길이 없어졌네!\" 그레텔이 울상을 지었어요.": {
-  "t": "\"Oh no, our trail is gone!\" Gretel's face crumpled.",
+  "t": "\"Oh no, our trail is gone!\" Gretel made a sad face.",
   "c": [
    "audio/el/hansel/en/gret_e515591c0a.mp3",
-   "audio/el/hansel/en/nar_8dc48fa4fc.mp3"
+   "audio/el/hansel/en/nar_0eb8472e09.mp3"
   ]
  },
  "새는 포르르, 하늘로 날아가 버렸어요.": {
@@ -205,8 +205,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/hansel/en/nar_f7ed7c7ab3.mp3"
  },
  "헨젤은 눈물이 글썽했지만 그레텔의 손을 꼭 잡고 걸었어요.": {
-  "t": "Hansel's eyes got teary, but he held Gretel's hand tight and kept walking.",
-  "c": "audio/el/hansel/en/nar_3259c53195.mp3"
+  "t": "Hansel felt like crying, but he held Gretel's hand tight and kept walking.",
+  "c": "audio/el/hansel/en/nar_c63f652146.mp3"
  },
  "그때 달콤한 냄새가 솔솔 났어요. 앗, 과자 집이에요!": {
   "t": "Then a sweet smell drifted by. Oh! A candy house!",
@@ -241,15 +241,15 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/hansel/en/nar_dd3df6e703.mp3"
  },
  "\"내 과자 집을 누가 먹었니!\" 마녀가 투덜거렸어요.": {
-  "t": "Who ate my candy house? grumbled the witch.",
+  "t": "\"Who ate my candy house?\" the witch grumbled.",
   "c": [
    "audio/el/hansel/en/witch_c7be10c383.mp3",
-   "audio/el/hansel/en/nar_a69b381ca8.mp3"
+   "audio/el/hansel/en/nar_c13403ab2a.mp3"
   ]
  },
  "마녀는 과자를 아끼는 심술쟁이 할머니였어요.": {
-  "t": "The witch was a grumpy granny who kept all her sweets to herself.",
-  "c": "audio/el/hansel/en/nar_f2fd317fa9.mp3"
+  "t": "The witch was a grumpy granny. She kept all her sweets to herself.",
+  "c": "audio/el/hansel/en/nar_497de81f20.mp3"
  },
  "\"내 사탕! 내 쿠키! 으으, 아까워라!\" 마녀는 발을 쿵쿵 굴렀어요.": {
   "t": "\"My candy! My cookies! Oh, what a waste!\" The witch stamped her feet, stomp, stomp.",
@@ -280,12 +280,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "그레텔은 마녀가 낮잠을 자는 사이에 열쇠 세 개를 가져왔어요.": {
-  "t": "While the witch napped, Gretel fetched three keys.",
-  "c": "audio/el/hansel/en/nar_423f548e9d.mp3"
+  "t": "While the witch took a nap, Gretel got three keys.",
+  "c": "audio/el/hansel/en/nar_e811471cb8.mp3"
  },
  "동그라미, 세모, 별 모양. 그레텔은 자물쇠 구멍을 요리조리 살펴보았어요.": {
-  "t": "A circle, a triangle, and a star. Gretel peered at the keyhole this way and that.",
-  "c": "audio/el/hansel/en/nar_a30489cd2f.mp3"
+  "t": "A circle, a triangle, and a star. Gretel looked closely at the keyhole.",
+  "c": "audio/el/hansel/en/nar_33b0fd6ea6.mp3"
  },
  "새장 자물쇠에는 별 모양 구멍이 있어요. 별 모양 열쇠를 톡!": {
   "t": "The cage lock has a star-shaped hole. Tap the star key!",
@@ -326,23 +326,23 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "\"반짝이는 거? 어디, 어디?\" 마녀는 화덕 쪽으로 성큼성큼 갔어요.": {
-  "t": "\"Something shiny? Where, where?\" The witch strode over to the oven, stomp, stomp.",
+  "t": "\"Something shiny? Where, where?\" The witch walked over to the oven, stomp, stomp.",
   "c": [
    "audio/el/hansel/en/witch_dc9633c27e.mp3",
-   "audio/el/hansel/en/nar_b0ce38c922.mp3"
+   "audio/el/hansel/en/nar_ea59d38ab6.mp3"
   ]
  },
  "마녀가 화덕 안을 들여다봐요. 그레텔을 톡! 화덕 문을 쾅 밀어요.": {
-  "t": "The witch peeks into the oven. Tap Gretel and give the oven door a big push!",
-  "c": "audio/el/hansel/en/nar_f47cbc8fe9.mp3"
+  "t": "The witch peeks into the oven. Tap Gretel! Push the oven door, bang!",
+  "c": "audio/el/hansel/en/nar_36299191be.mp3"
  },
  "그레텔을 톡! 쾅 밀어요.": {
-  "t": "Tap Gretel! Push with a bang.",
-  "c": "audio/el/hansel/en/nar_017ca53a83.mp3"
+  "t": "Tap Gretel! Push, bang!",
+  "c": "audio/el/hansel/en/nar_b1c223e7bc.mp3"
  },
  "쾅! 마녀는 깜짝 놀라 모자가 휙 날아갔어요.": {
-  "t": "Bang! The witch jumped in fright, and her hat flew off.",
-  "c": "audio/el/hansel/en/nar_dbf35da523.mp3"
+  "t": "Bang! The witch jumped, and her hat flew off!",
+  "c": "audio/el/hansel/en/nar_c8ae595a6e.mp3"
  },
  "마녀는 빗자루를 타고 굴뚝으로 휘리릭 날아갔어요. \"다시는 안 올게~!\"": {
   "t": "The witch hopped on her broom and whooshed up the chimney. I won't come back again!",
@@ -352,9 +352,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "\"휴, 이제 집으로 가자!\" 헨젤이 그레텔의 손을 잡았어요.": {
-  "t": "\"Phew! Now let us go home!\" Hansel took Gretel's hand.",
+  "t": "\"Phew! Let's go home now!\" Hansel took Gretel's hand.",
   "c": [
-   "audio/el/hansel/en/hans_96526806d3.mp3",
+   "audio/el/hansel/en/hans_199cb03a38.mp3",
    "audio/el/hansel/en/nar_1c5a4058e3.mp3"
   ]
  },
@@ -363,13 +363,13 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/hansel/en/nar_b97c9135e8.mp3"
  },
  "강물이 콸콸, 세차게 흘렀어요.": {
-  "t": "The river rushed and roared, splash, splash, swift and strong.",
-  "c": "audio/el/hansel/en/nar_11f38d0322.mp3"
+  "t": "The river rushed and roared, splash, splash, fast and strong.",
+  "c": "audio/el/hansel/en/nar_35c51bc444.mp3"
  },
  "\"어떡하지? 우리는 헤엄을 못 치는데.\" 그레텔이 발을 동동 굴렀어요.": {
-  "t": "\"What do we do? We cannot swim.\" Gretel stamped her feet, worried.",
+  "t": "\"What do we do? We can't swim.\" Gretel stamped her feet, worried.",
   "c": [
-   "audio/el/hansel/en/gret_e3251f69d3.mp3",
+   "audio/el/hansel/en/gret_3a12deaf8a.mp3",
    "audio/el/hansel/en/nar_a9c85ad78e.mp3"
   ]
  },
@@ -396,8 +396,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "저 멀리 집이 보여요. 아빠가 숲에서 둘을 애타게 찾고 있었어요.": {
-  "t": "They could see their house far away. Papa had been searching the forest for them, so worried.",
-  "c": "audio/el/hansel/en/nar_b7ead2fd13.mp3"
+  "t": "They could see their house far away. Papa was looking for them in the forest. He was so worried.",
+  "c": "audio/el/hansel/en/nar_459d383c6f.mp3"
  },
  "\"아빠다! 아빠!\" 그레텔이 먼저 달려갔어요.": {
   "t": "\"Papa! It is Papa!\" Gretel ran ahead first.",
@@ -421,9 +421,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "\"얘들아, 너희를 숲에 두고 와서 미안하다. 얼마나 무서웠니?\" 아빠가 미안해하며 말했어요.": {
-  "t": "Children, I am sorry I left you in the forest. How scared you must have been! Papa said, feeling sorry.",
+  "t": "\"Children, I'm sorry I left you in the forest. You must have been so scared!\" Papa said, feeling sorry.",
   "c": [
-   "audio/el/hansel/en/father_f0c6431556.mp3",
+   "audio/el/hansel/en/father_96b367de6b.mp3",
    "audio/el/hansel/en/nar_88395cd1f7.mp3"
   ]
  },

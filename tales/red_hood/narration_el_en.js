@@ -28,8 +28,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_hood/en/hood_b29bd34d3a.mp3"
  },
  "엄마와 빨간 모자는 새끼손가락을 걸었어요.": {
-  "t": "Mother and Red Hood hooked their little fingers together.",
-  "c": "audio/el/red_hood/en/nar_6b698808a4.mp3"
+  "t": "Mother and Red Hood made a pinky promise.",
+  "c": "audio/el/red_hood/en/nar_15523c52ac.mp3"
  },
  "빨간 모자는 콧노래를 부르며 숲길을 걸어요.": {
   "t": "Red Hood hummed as she walked along the forest path.",
@@ -40,10 +40,10 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_hood/en/nar_a9b652bd61.mp3"
  },
  "나무 옆에서 늑대가 슬그머니 나왔어요. \"빨간 모자 아가씨, 어디 가니?\"": {
-  "t": "The wolf slipped out from beside a tree. Little Red Riding Hood, where are you going?",
+  "t": "The wolf slipped out from beside a tree. Red Hood, where are you going?",
   "c": [
    "audio/el/red_hood/en/nar_5322cd97f2.mp3",
-   "audio/el/red_hood/en/wolf_9a4d19110a.mp3"
+   "audio/el/red_hood/en/wolf_60a095d34f.mp3"
   ]
  },
  "\"할머니 댁에 가요.\" 빨간 모자가 대답했어요.": {
@@ -54,8 +54,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "\"꽃을 따 가면 할머니가 참 좋아하실 텐데~\"": {
-  "t": "Grandmother would love it if you picked some flowers~",
-  "c": "audio/el/red_hood/en/wolf_9ed41d178b.mp3"
+  "t": "Grandmother would love some flowers. Pick some for her~",
+  "c": "audio/el/red_hood/en/wolf_de9f36622b.mp3"
  },
  "\"좋은 생각이에요!\" 빨간 모자는 엄마와 한 약속을 깜빡하고 말았어요.": {
   "t": "What a good idea! Red Hood forgot her promise to Mother.",
@@ -65,12 +65,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "꽃밭에 알록달록 꽃이 가득해요. 꽃을 같은 색 꽃병에 쏙쏙 담아요!": {
-  "t": "The flower field is full of colorful flowers. Put each flower in the vase of the same color!",
-  "c": "audio/el/red_hood/en/nar_f35d5b651f.mp3"
+  "t": "Lots of colorful flowers! Put each flower in the vase of the same color!",
+  "c": "audio/el/red_hood/en/nar_df0deb1529.mp3"
  },
  "꽃병마다 꽃다발이 활짝! 빨간 모자는 꽃을 따느라 시간 가는 줄 몰랐어요.": {
-  "t": "Bouquets in every vase! Red Hood was so busy picking flowers, she lost track of time.",
-  "c": "audio/el/red_hood/en/nar_a3777788e7.mp3"
+  "t": "Bouquets in every vase! Red Hood was busy picking flowers. She forgot all about the time.",
+  "c": "audio/el/red_hood/en/nar_f35940666b.mp3"
  },
  "위에서는 빨간 모자가 꽃을 따요. 아래에서는 늑대가 지름길로 달려가요!": {
   "t": "Up above, Red Hood picks flowers. Down below, the wolf runs along the shortcut!",
@@ -81,35 +81,38 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_hood/en/nar_7ad85de60a.mp3"
  },
  "늑대는 할머니의 잠옷을 입고 침대에 누웠어요.": {
-  "t": "The wolf put on Grandmother's nightgown and lay down in her bed.",
-  "c": "audio/el/red_hood/en/nar_d09fa4039e.mp3"
+  "t": "The wolf put on Grandmother's pajamas and lay down in her bed.",
+  "c": "audio/el/red_hood/en/nar_c1c0396695.mp3"
  },
  "빨간 모자는 숲속 할머니 집에 도착했어요. 문을 톡 두드려요!": {
-  "t": "Red Hood arrived at Grandmother's house in the forest. Tap to knock on the door!",
-  "c": "audio/el/red_hood/en/nar_49af65c557.mp3"
+  "t": "Red Hood reached Grandmother's house in the forest. Tap the door to knock!",
+  "c": "audio/el/red_hood/en/nar_cabd86a6b2.mp3"
  },
  "\"들어오렴~\" 안에서 쉰 목소리가 들렸어요.": {
-  "t": "Come in~ A hoarse voice came from inside.",
+  "t": "Come in~ A scratchy voice came from inside.",
   "c": [
    "audio/el/red_hood/en/wolf_044a650f7c.mp3",
-   "audio/el/red_hood/en/nar_b9ab8710cd.mp3"
+   "audio/el/red_hood/en/nar_7d3bd47fa2.mp3"
   ]
  },
  "\"할머니, 저 왔어요!\" 그런데 침대에 누운 할머니가 어딘가 이상해요.": {
-  "t": "\"Grandma, I'm here!\" But the grandma lying in bed looks a little strange.",
-  "c": "audio/el/red_hood/en/nar_0b5487a537.mp3"
+  "t": "Grandma, I'm here! But Grandma in bed looks a little strange.",
+  "c": [
+   "audio/el/red_hood/en/hood_8f9daed407.mp3",
+   "audio/el/red_hood/en/nar_3034066f63.mp3"
+  ]
  },
  "벽에 걸린 진짜 할머니 사진과 비교해서 다른 곳을 찾아봐요!": {
-  "t": "Compare with the real Grandmother's picture on the wall and find what is different!",
-  "c": "audio/el/red_hood/en/nar_f94405e002.mp3"
+  "t": "Look at the picture of the real Grandmother on the wall. Find what is different!",
+  "c": "audio/el/red_hood/en/nar_a40687b36c.mp3"
  },
  "빨간 모자는 고개를 갸웃했어요. 또 이상한 곳이 있나 봐요.": {
   "t": "Red Hood tilted her head. There must be something else odd.",
   "c": "audio/el/red_hood/en/nar_df559bd1fb.mp3"
  },
  "빨간 모자는 깜짝 놀랐어요. 이 사람은 할머니가 아니에요!": {
-  "t": "Red Hood was startled. This is not Grandmother!",
-  "c": "audio/el/red_hood/en/nar_d370e190e1.mp3"
+  "t": "Red Hood was surprised. This is not Grandmother!",
+  "c": "audio/el/red_hood/en/nar_589f6d68c6.mp3"
  },
  "늑대가 벌떡 일어났어요! 빨간 모자야, 어서 숨어요! 옷장을 톡!": {
   "t": "The wolf jumped up! Red Hood, hide quickly! Tap the wardrobe!",
@@ -135,19 +138,19 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "\"늑대잖아! 이럴 땐 간질간질 간지럼이 최고지!\"": {
-  "t": "It's a wolf! At a time like this, a tickle is the best!",
-  "c": "audio/el/red_hood/en/hunter_ce3f2143f2.mp3"
+  "t": "It's a wolf! Tickling is the best!",
+  "c": "audio/el/red_hood/en/hunter_42b12ecee1.mp3"
  },
  "늑대가 딸꾹! 하자 할머니가 퐁! 하고 튀어나왔어요. 할머니는 다치지 않고 멀쩡했어요!": {
   "t": "The wolf hiccupped, hic! and Grandmother popped out, pop! Grandmother was not hurt at all!",
   "c": "audio/el/red_hood/en/nar_cbb04d4990.mp3"
  },
  "늑대는 깜짝 놀라서 \"걸음아 날 살려라~\" 하고 창밖으로 달아났어요.": {
-  "t": "The wolf was so startled that Run for your life! and he ran away out the window.",
+  "t": "The wolf was so scared! \"Run, run, run!\" he yelled, and he ran out the window.",
   "c": [
-   "audio/el/red_hood/en/nar_68cc1b9cf6.mp3",
-   "audio/el/red_hood/en/wolf_1f800f7168.mp3",
-   "audio/el/red_hood/en/nar_256fdd2744.mp3"
+   "audio/el/red_hood/en/nar_6b6730bcbe.mp3",
+   "audio/el/red_hood/en/wolf_2f9a278f50.mp3",
+   "audio/el/red_hood/en/nar_63ba4db118.mp3"
   ]
  },
  "빨간 모자도 옷장에서 살그머니 나왔어요. \"할머니!\"": {
@@ -173,16 +176,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_hood/en/hood_634d5e92cc.mp3"
  },
  "빨간 모자는 새끼손가락을 걸고, 오늘 일을 오래오래 기억했어요.": {
-  "t": "Red Hood hooked her little finger again, and remembered today for a long, long time.",
-  "c": "audio/el/red_hood/en/nar_335b102383.mp3"
+  "t": "Red Hood made a pinky promise again. She remembered today for a long, long time.",
+  "c": "audio/el/red_hood/en/nar_19005ffc46.mp3"
  },
  "톡! 바구니에 담아요.": {
   "t": "Tap! Put it in the basket.",
   "c": "audio/el/red_hood/en/nar_fed22d2ebb.mp3"
  },
  "빨간 모자를 톡! 새끼손가락을 걸어요.": {
-  "t": "Tap Red Hood! Hook your little finger.",
-  "c": "audio/el/red_hood/en/nar_d67025e791.mp3"
+  "t": "Tap Red Hood! Make a pinky promise!",
+  "c": "audio/el/red_hood/en/nar_aba90aa27e.mp3"
  },
  "빨간 모자를 톡톡톡! 한 걸음씩 걸어가요.": {
   "t": "Tap, tap, tap Red Hood! Walk one step at a time.",
@@ -201,28 +204,28 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_hood/en/hood_bc23d97850.mp3"
  },
  "\"네 말을 잘 들으려고 그렇지~\"": {
-  "t": "All the better to hear you with~",
-  "c": "audio/el/red_hood/en/wolf_5fedd32789.mp3"
+  "t": "So I can hear you better, dear~",
+  "c": "audio/el/red_hood/en/wolf_4421cb4831.mp3"
  },
  "\"할머니, 눈이 왜 이렇게 노랗고 커요?\"": {
   "t": "Grandmother, why are your eyes so big and yellow?",
   "c": "audio/el/red_hood/en/hood_5776519eed.mp3"
  },
  "\"너를 잘 보려고 그렇지~\"": {
-  "t": "All the better to see you with~",
-  "c": "audio/el/red_hood/en/wolf_0923f41626.mp3"
+  "t": "So I can see you better, dear~",
+  "c": "audio/el/red_hood/en/wolf_34fab74d30.mp3"
  },
  "\"할머니, 입이 왜 이렇게 길어요?\"": {
   "t": "Grandmother, why is your mouth so long?",
   "c": "audio/el/red_hood/en/hood_91265b9f26.mp3"
  },
  "\"너와 이야기를 나누려고 그렇지~\"": {
-  "t": "\"So that I can talk with you, my dear.\"",
-  "c": "audio/el/red_hood/en/nar_c426c0e8a0.mp3"
+  "t": "So I can talk with you, my dear~",
+  "c": "audio/el/red_hood/en/wolf_559bb83c69.mp3"
  },
  "\"어흥! 내가 누군지 알겠니?\"": {
   "t": "\"Roar! Do you know who I am?\"",
-  "c": "audio/el/red_hood/en/nar_0d0606c292.mp3"
+  "c": "audio/el/red_hood/en/wolf_eeef5045d1.mp3"
  },
  "사진 속 할머니와 달라 보이는 곳을 톡!": {
   "t": "Tap what looks different from Grandmother in the picture!",

@@ -31,11 +31,11 @@
     {
      "text": "옛날에 마음씨 고운 아가씨가 살았어요.",
      "src": "reuse",
-     "en": "Once upon a time, there lived a kind-hearted girl.",
+     "en": "Once upon a time, there lived a kind girl.",
      "segs": [
       [
        "nar",
-       "Once upon a time, there lived a kind-hearted girl.",
+       "Once upon a time, there lived a kind girl.",
        null
       ]
      ]
@@ -83,11 +83,11 @@
     {
      "text": "아가씨는 날마다 아궁이 옆에서 재를 싹싹 쓸고, 바닥을 박박 닦았어요.",
      "src": "new",
-     "en": "Every day she swept up the ashes by the fireplace, swish, swish, and scrubbed the floor, scrub, scrub.",
+     "en": "Every day she swept the ashes by the fireplace, swish, swish. She scrubbed the floor, scrub, scrub.",
      "segs": [
       [
        "nar",
-       "Every day she swept up the ashes by the fireplace, swish, swish, and scrubbed the floor, scrub, scrub."
+       "Every day she swept the ashes by the fireplace, swish, swish. She scrubbed the floor, scrub, scrub."
       ]
      ]
     },
@@ -115,11 +115,11 @@
     {
      "text": "그래서 아가씨는 신데렐라라고 불렸어요.",
      "src": "reuse",
-     "en": "So the girl was called Cinderella.",
+     "en": "So people called her Cinderella.",
      "segs": [
       [
        "nar",
-       "So the girl was called Cinderella.",
+       "So people called her Cinderella.",
        null
       ]
      ]
@@ -154,11 +154,11 @@
      "text": "집 안 응접실에서 두 언니가 편지를 보았어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The two sisters looked at the letter in the sitting room.",
+     "en": "The two sisters looked at the letter in the living room.",
      "segs": [
       [
        "nar",
-       "The two sisters looked at the letter in the sitting room.",
+       "The two sisters looked at the letter in the living room.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -167,11 +167,11 @@
     {
      "text": "언니들은 신이 나서 폴짝폴짝 뛰며 호들갑을 떨었어요.",
      "src": "new",
-     "en": "The sisters were so excited that they hopped and bounced and made a great big fuss.",
+     "en": "The sisters were so excited. They hopped and bounced and made a big fuss!",
      "segs": [
       [
        "nar",
-       "The sisters were so excited that they hopped and bounced and made a great big fuss."
+       "The sisters were so excited. They hopped and bounced and made a big fuss!"
       ]
      ],
      "before": [
@@ -225,11 +225,11 @@
     {
      "text": "신데렐라는 언니 머리를 정성껏 땋고, 리본을 퐁 달아 주었어요.",
      "src": "new",
-     "en": "Cinderella braided her sister's hair ever so carefully and popped a ribbon on top. Pop!",
+     "en": "Cinderella carefully braided her sister's hair and put a ribbon on top. Pop!",
      "segs": [
       [
        "nar",
-       "Cinderella braided her sister's hair ever so carefully and popped a ribbon on top. Pop!"
+       "Cinderella carefully braided her sister's hair and put a ribbon on top. Pop!"
       ]
      ],
      "after": [
@@ -298,11 +298,11 @@
     {
      "text": "혼자 남은 신데렐라는 훌쩍훌쩍 울었어요.",
      "src": "reuse",
-     "en": "Cinderella, left all alone, sobbed and sobbed.",
+     "en": "Cinderella was all alone, and she cried and cried.",
      "segs": [
       [
        "nar",
-       "Cinderella, left all alone, sobbed and sobbed.",
+       "Cinderella was all alone, and she cried and cried.",
        null
       ]
      ]
@@ -322,11 +322,11 @@
     {
      "text": "그때 부엌에 환한 빛이 반짝반짝 비치더니, 누군가 사뿐 내려섰어요.",
      "src": "new",
-     "en": "Just then a bright light twinkled and sparkled in the kitchen, and someone floated gently down.",
+     "en": "Just then, a bright light twinkled in the kitchen. Someone floated gently down.",
      "segs": [
       [
        "nar",
-       "Just then a bright light twinkled and sparkled in the kitchen, and someone floated gently down."
+       "Just then, a bright light twinkled in the kitchen. Someone floated gently down."
       ]
      ],
      "before": [
@@ -477,11 +477,11 @@
      "text": "텃밭의 마차 곁에서 요정 대모가 쥐덫을 살펴보았어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Beside the coach in the garden, her fairy godmother looked at a mousetrap.",
+     "en": "By the coach in the garden, her fairy godmother looked at a mousetrap.",
      "segs": [
       [
        "nar",
-       "Beside the coach in the garden, her fairy godmother looked at a mousetrap.",
+       "By the coach in the garden, her fairy godmother looked at a mousetrap.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -533,11 +533,11 @@
     {
      "text": "하얀 말들이 히힝! 마차 앞에 나란히 섰어요.",
      "src": "new",
-     "en": "The white horses whinnied, neigh! and lined up in front of the coach.",
+     "en": "Neigh! The white horses lined up in front of the coach.",
      "segs": [
       [
        "nar",
-       "The white horses whinnied, neigh! and lined up in front of the coach."
+       "Neigh! The white horses lined up in front of the coach."
       ]
      ],
      "before": [
@@ -547,11 +547,11 @@
     {
      "text": "큰 쥐는 마부가, 도마뱀은 시종이 되었어요.",
      "src": "reuse",
-     "en": "The big rat became the coachman, and the lizards became footmen.",
+     "en": "The big rat became the driver, and the lizards became helpers.",
      "segs": [
       [
        "nar",
-       "The big rat became the coachman, and the lizards became footmen.",
+       "The big rat became the driver, and the lizards became helpers.",
        null
       ]
      ],
@@ -564,7 +564,7 @@
   },
   {
    "key": "R06_gown",
-   "card": "The Silver Gown",
+   "card": "The Silver Dress",
    "set": "garden",
    "enter": [
     "cast:cind:look:stand",
@@ -602,11 +602,11 @@
     {
      "text": "반짝반짝, 재 묻은 옷이 환한 빛에 포근히 감싸였어요.",
      "src": "new",
-     "en": "Twinkle, twinkle! Her ashy dress was wrapped up in a soft, shining light.",
+     "en": "Twinkle, twinkle! A soft, shining light wrapped around her ashy dress.",
      "segs": [
       [
        "nar",
-       "Twinkle, twinkle! Her ashy dress was wrapped up in a soft, shining light."
+       "Twinkle, twinkle! A soft, shining light wrapped around her ashy dress."
       ]
      ],
      "before": [
@@ -620,11 +620,11 @@
     {
      "text": "신데렐라는 은빛 드레스에 유리 구두를 신었어요.",
      "src": "reuse",
-     "en": "Cinderella wore a silver gown and glass slippers.",
+     "en": "Cinderella wore a silver dress and glass slippers.",
      "segs": [
       [
        "nar",
-       "Cinderella wore a silver gown and glass slippers.",
+       "Cinderella wore a silver dress and glass slippers.",
        null
       ]
      ],
@@ -692,11 +692,11 @@
     {
      "text": "황금 마차가 달그락달그락, 궁전으로 달려갔어요.",
      "src": "new",
-     "en": "The golden coach rattled off to the palace, clip-clop, clip-clop.",
+     "en": "The golden coach rolled to the palace, clip-clop, clip-clop.",
      "segs": [
       [
        "nar",
-       "The golden coach rattled off to the palace, clip-clop, clip-clop."
+       "The golden coach rolled to the palace, clip-clop, clip-clop."
       ]
      ],
      "after": [
@@ -725,11 +725,11 @@
      "text": "신데렐라는 궁전의 무도회장 안으로 들어갔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Cinderella stepped into the palace ballroom.",
+     "en": "Cinderella stepped into the palace dance hall.",
      "segs": [
       [
        "nar",
-       "Cinderella stepped into the palace ballroom.",
+       "Cinderella stepped into the palace dance hall.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -741,11 +741,11 @@
     {
      "text": "궁전에 가니 모두 신데렐라를 바라보았어요.",
      "src": "reuse",
-     "en": "When she arrived at the palace, everyone stared at Cinderella.",
+     "en": "When she came to the palace, everyone looked at Cinderella.",
      "segs": [
       [
        "nar",
-       "When she arrived at the palace, everyone stared at Cinderella.",
+       "When she came to the palace, everyone looked at Cinderella.",
        null
       ]
      ]
@@ -753,11 +753,11 @@
     {
      "text": "왕자님이 성큼성큼 다가와 손을 내밀었어요.",
      "src": "new",
-     "en": "The prince strode right over, step, step, step, and held out his hand.",
+     "en": "The prince walked right over, step, step, step, and held out his hand.",
      "segs": [
       [
        "nar",
-       "The prince strode right over, step, step, step, and held out his hand."
+       "The prince walked right over, step, step, step, and held out his hand."
       ]
      ],
      "before": [
@@ -950,11 +950,11 @@
     {
      "text": "신데렐라는 왕자님의 손을 놓고 후다닥 달려 나갔어요.",
      "src": "new",
-     "en": "Cinderella let go of the prince's hand and dashed away, pitter-patter, as fast as she could.",
+     "en": "Cinderella let go of the prince's hand and ran away, pitter-patter.",
      "segs": [
       [
        "nar",
-       "Cinderella let go of the prince's hand and dashed away, pitter-patter, as fast as she could."
+       "Cinderella let go of the prince's hand and ran away, pitter-patter."
       ]
      ],
      "after": [
@@ -978,11 +978,11 @@
     {
      "text": "\"잠깐만요! 가지 마세요!\"",
      "src": "new",
-     "en": "Wait! Please do not go!",
+     "en": "Wait! Please don't go!",
      "segs": [
       [
        "prince",
-       "Wait! Please do not go!"
+       "Wait! Please don't go!"
       ]
      ]
     }
@@ -1033,11 +1033,11 @@
     {
      "text": "열두 시가 지나자 황금 마차는 펑! 다시 호박이 되었어요.",
      "src": "new",
-     "en": "When midnight passed, the golden coach went poof! and turned back into a pumpkin.",
+     "en": "At midnight, poof! The golden coach turned back into a pumpkin.",
      "segs": [
       [
        "nar",
-       "When midnight passed, the golden coach went poof! and turned back into a pumpkin."
+       "At midnight, poof! The golden coach turned back into a pumpkin."
       ]
      ],
      "before": [
@@ -1061,11 +1061,11 @@
     {
      "text": "왕자님은 계단에 남은 유리 구두를 살며시 주워 들었어요.",
      "src": "new",
-     "en": "The prince gently picked up the glass slipper left on the stairs.",
+     "en": "The prince gently picked up the glass slipper on the stairs.",
      "segs": [
       [
        "nar",
-       "The prince gently picked up the glass slipper left on the stairs."
+       "The prince gently picked up the glass slipper on the stairs."
       ]
      ],
      "before": [
@@ -1087,11 +1087,11 @@
     {
      "text": "이 구두가 꼭 맞는 사람을 찾을 거예요.",
      "src": "reuse",
-     "en": "I will find the person this slipper fits.",
+     "en": "I will find the girl whose foot fits this slipper.",
      "segs": [
       [
        "prince",
-       "I will find the person this slipper fits.",
+       "I will find the girl whose foot fits this slipper.",
        null
       ]
      ]
@@ -1143,11 +1143,11 @@
      "text": "응접실에서 두 언니가 구두를 신어 보겠다고 나섰어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "In the sitting room, both sisters stepped forward to try on the slipper.",
+     "en": "In the living room, both sisters wanted to try on the slipper.",
      "segs": [
       [
        "nar",
-       "In the sitting room, both sisters stepped forward to try on the slipper.",
+       "In the living room, both sisters wanted to try on the slipper.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1218,22 +1218,22 @@
     {
      "text": "언니들은 피식 코웃음을 쳤지만, 왕자님은 고개를 끄덕였어요.",
      "src": "new",
-     "en": "The sisters snickered, tee-hee, but the prince nodded his head.",
+     "en": "The sisters laughed at her, but the prince just nodded.",
      "segs": [
       [
        "nar",
-       "The sisters snickered, tee-hee, but the prince nodded his head."
+       "The sisters laughed at her, but the prince just nodded."
       ]
      ]
     },
     {
      "text": "왕자님이 무릎을 꿇자, 작은 발이 유리 구두에 쏙 들어갔어요.",
      "src": "new",
-     "en": "The prince knelt down, and her little foot slipped right into the glass slipper. Slip!",
+     "en": "The prince knelt down, and her little foot slipped right in. Slip!",
      "segs": [
       [
        "nar",
-       "The prince knelt down, and her little foot slipped right into the glass slipper. Slip!"
+       "The prince knelt down, and her little foot slipped right in. Slip!"
       ]
      ],
      "before": [
@@ -1246,11 +1246,11 @@
     {
      "text": "구두가 꼭 맞았어요!",
      "src": "reuse",
-     "en": "The slipper fit perfectly!",
+     "en": "The slipper fit just right!",
      "segs": [
       [
        "nar",
-       "The slipper fit perfectly!",
+       "The slipper fit just right!",
        null
       ]
      ],
@@ -1293,11 +1293,11 @@
      "text": "모두가 모인 응접실에 요정 대모가 나타났어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Her fairy godmother appeared in the sitting room where everyone had gathered.",
+     "en": "Her fairy godmother appeared in the living room, where everyone was.",
      "segs": [
       [
        "nar",
-       "Her fairy godmother appeared in the sitting room where everyone had gathered.",
+       "Her fairy godmother appeared in the living room, where everyone was.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1306,11 +1306,11 @@
     {
      "text": "요정 대모가 다시 고운 옷을 입혀 주었어요.",
      "src": "reuse",
-     "en": "Her fairy godmother dressed her in a beautiful gown again.",
+     "en": "Her fairy godmother put a beautiful dress on her again.",
      "segs": [
       [
        "nar",
-       "Her fairy godmother dressed her in a beautiful gown again.",
+       "Her fairy godmother put a beautiful dress on her again.",
        null
       ]
      ],
@@ -1337,16 +1337,16 @@
     {
      "text": "신데렐라, 그동안 미안해. 정말 미안해.",
      "src": "reuse",
-     "en": "Cinderella, we are sorry for all that time. We are truly sorry.",
+     "en": "Cinderella, we are sorry for everything. We are so sorry.",
      "segs": [
       [
        "sisa",
-       "Cinderella, we are sorry for all that time.",
+       "Cinderella, we are sorry for everything.",
        null
       ],
       [
        "sisb",
-       "We are truly sorry.",
+       "We are so sorry.",
        null
       ]
      ]
@@ -1381,11 +1381,11 @@
     {
      "text": "\"언니들, 이제 우리 사이좋게 지내요.\"",
      "src": "new",
-     "en": "Sisters, from now on, let us be kind to one another.",
+     "en": "Sisters, let's be nice to each other from now on.",
      "segs": [
       [
        "cind",
-       "Sisters, from now on, let us be kind to one another."
+       "Sisters, let's be nice to each other from now on."
       ]
      ]
     },

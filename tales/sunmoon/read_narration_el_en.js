@@ -1,29 +1,29 @@
 /* sunmoon — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "옛날 옛날 산골 오막살이에 엄마와 오누이가 살았어요.": {
-  "t": "Once upon a time, a mom and her two children, a brother and a sister, lived in a little hut in the mountains.",
-  "c": "audio/el/sunmoon/en/nar_1887173919.mp3"
+  "t": "Once upon a time, a mom lived with her son and daughter. Their little hut was in the mountains.",
+  "c": "audio/el/sunmoon/en/nar_37fe661a92.mp3"
  },
  "오빠는 씩씩하고, 동생은 까르르 웃음이 많았지요.": {
   "t": "The brother was brave, and the little sister giggled all day long.",
   "c": "audio/el/sunmoon/en/nar_f73d1204c7.mp3"
  },
  "아침 해가 반짝 뜨자, 엄마는 부지런히 일하러 나갈 채비를 했어요.": {
-  "t": "When the morning sun came up bright and shiny, Mom got ready to go to work.",
-  "c": "audio/el/sunmoon/en/nar_9b320df2b4.mp3"
+  "t": "The bright morning sun came up. Mom got ready to go to work.",
+  "c": "audio/el/sunmoon/en/nar_571973b615.mp3"
  },
  "\"다녀오세요!\" 오누이는 손을 흔들흔들 인사했어요.": {
-  "t": "\"Take care, Mom!\" The brother and sister waved and waved goodbye.",
+  "t": "\"Have a good day, Mom!\" The brother and sister waved and waved goodbye.",
   "c": [
-   "audio/el/sunmoon/en/boy_67568fb68e.mp3",
+   "audio/el/sunmoon/en/boy_bcc224c528.mp3",
    "audio/el/sunmoon/en/nar_dabccab536.mp3"
   ]
  },
  "엄마가 말했어요. \"문 꼭 잠그고 엄마 기다려라~\"": {
-  "t": "Mom said, \"Lock the door tight and wait for Mom~\"",
+  "t": "Mom said, \"Lock the door tight and wait for me~\"",
   "c": [
    "audio/el/sunmoon/en/nar_ae40c42f2b.mp3",
-   "audio/el/sunmoon/en/mom_1fa95856d7.mp3"
+   "audio/el/sunmoon/en/mom_efb8f09227.mp3"
   ]
  },
  "엄마가 떠나자 오누이는 문을 꼭 잠갔어요.": {
@@ -43,8 +43,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sunmoon/en/nar_74882050a0.mp3"
  },
  "저녁이 되자 부잣집 주인이 말랑말랑한 떡을 한 아름 내주었어요.": {
-  "t": "When evening came, the lady of the house gave her a big armful of soft, squishy rice cakes.",
-  "c": "audio/el/sunmoon/en/nar_d61847aefd.mp3"
+  "t": "That evening, the rich lady gave Mom an armful of soft, squishy rice cakes.",
+  "c": "audio/el/sunmoon/en/nar_cbfe926707.mp3"
  },
  "\"수고했어요. 떡 가져가요!\"": {
   "t": "Thank you for your hard work. Take these rice cakes!",
@@ -71,8 +71,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sunmoon/en/tiger_31e0b3a43e.mp3"
  },
  "엄마는 덜덜 떨리는 손으로 떡 한 개를 꺼내 주었어요.": {
-  "t": "With a hand shaking and trembling, Mom took out one rice cake and gave it to the tiger.",
-  "c": "audio/el/sunmoon/en/nar_08c40ffb63.mp3"
+  "t": "Mom's hand shook as she gave one rice cake to the tiger.",
+  "c": "audio/el/sunmoon/en/nar_4b03adb037.mp3"
  },
  "호랑이는 떡 한 개를 꿀꺽! 배가 볼록해졌어요.": {
   "t": "The tiger gulps down one rice cake! What a round tummy!",
@@ -91,8 +91,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sunmoon/en/tiger_b48fe363d1.mp3"
  },
  "엄마는 바구니에서 떡 두 개를 주섬주섬 꺼내 주었어요.": {
-  "t": "Mom fumbled in the basket and took out two rice cakes for the tiger.",
-  "c": "audio/el/sunmoon/en/nar_c3d71bd04c.mp3"
+  "t": "Mom searched the basket and gave two rice cakes to the tiger.",
+  "c": "audio/el/sunmoon/en/nar_e1ad5522d1.mp3"
  },
  "떡 두 개를 또 꿀꺽! 배가 더 볼록해졌어요.": {
   "t": "Gulp! Two more rice cakes! The tiger's tummy gets even rounder.",
@@ -103,8 +103,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sunmoon/en/nar_a896adc385.mp3"
  },
  "바위 뒤에서 또다시 불쑥! 호랑이 눈이 어둠 속에서 번쩍번쩍 빛났어요.": {
-  "t": "From behind the rock, pop, there it was again! The tiger's eyes flashed and glowed in the dark.",
-  "c": "audio/el/sunmoon/en/nar_81d88dacae.mp3"
+  "t": "From behind the rock, pop! There it was again. The tiger's eyes flashed in the dark.",
+  "c": "audio/el/sunmoon/en/nar_0ed373d701.mp3"
  },
  "\"어흥! 남은 떡 몽땅 주면 안 잡아먹지!\"": {
   "t": "\"Roar! Give me all the leftover rice cakes, and I won't eat you!\"",
@@ -119,9 +119,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sunmoon/en/nar_04453e8b2a.mp3"
  },
  "떡이 다 떨어지자 호랑이가 말했어요. \"떡이 없으면 너를 잡아먹어야지!\"": {
-  "t": "When the rice cakes were all gone, the tiger said, \"No more rice cakes? Then I'll have to eat you!\"",
+  "t": "The rice cakes were all gone. The tiger said, \"No more rice cakes? Then I'll have to eat you!\"",
   "c": [
-   "audio/el/sunmoon/en/nar_f80748f9d4.mp3",
+   "audio/el/sunmoon/en/nar_6a535cb7e4.mp3",
    "audio/el/sunmoon/en/tiger_44cdaa691e.mp3"
   ]
  },
@@ -130,28 +130,28 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sunmoon/en/nar_f741116ed8.mp3"
  },
  "호랑이는 엄마 옷을 입고, 오누이가 기다리는 집으로 갔어요.": {
-  "t": "The tiger put on Mom's clothes and went to the house where the brother and sister were waiting.",
-  "c": "audio/el/sunmoon/en/nar_70f3cef25d.mp3"
+  "t": "The tiger put on Mom's clothes. Then it went to the house where the kids waited.",
+  "c": "audio/el/sunmoon/en/nar_61020a023a.mp3"
  },
  "집에서는 오누이가 엄마를 기다리고 있었어요. 등잔불이 가물가물 흔들렸지요.": {
   "t": "Back at home, the brother and sister were waiting for Mom. The little lamp flickered and flickered.",
   "c": "audio/el/sunmoon/en/nar_0b4dd8b7c7.mp3"
  },
  "문밖에는 엄마 옷을 입은 호랑이가 서 있었어요.": {
-  "t": "Outside stood the tiger, wearing Mom’s clothes.",
-  "c": "audio/el/sunmoon/en/nar_7e245d2208.mp3"
+  "t": "The tiger in Mom's clothes was standing outside the door.",
+  "c": "audio/el/sunmoon/en/nar_dd87f7dde4.mp3"
  },
  "똑똑똑. \"얘들아~ 엄마 왔다. 문 열어라~\" 걸걸한 목소리예요.": {
-  "t": "Knock, knock, knock. \"Kids~ Mom's home. Open the door~\" The voice is rough and raspy.",
+  "t": "Knock, knock, knock. \"Kids~ Mom's home. Open the door~\" The voice is rough and scratchy.",
   "c": [
    "audio/el/sunmoon/en/nar_28874727f0.mp3",
    "audio/el/sunmoon/en/tiger_6af16880b6.mp3",
-   "audio/el/sunmoon/en/nar_4d4933212d.mp3"
+   "audio/el/sunmoon/en/nar_78fffc2b8a.mp3"
   ]
  },
  "오누이는 고개를 갸웃갸웃했어요. 엄마 목소리는 다정하고 부드러운데 말이에요.": {
-  "t": "The children tilted their heads this way and that. Mom's voice was always warm and soft.",
-  "c": "audio/el/sunmoon/en/nar_3ceb441aa2.mp3"
+  "t": "The children tilted their heads. Mom's voice was always warm and soft.",
+  "c": "audio/el/sunmoon/en/nar_90a4aad46c.mp3"
  },
  "오빠가 말했어요. \"우리 엄마 목소리가 아니에요! 손을 보여 주세요!\"": {
   "t": "The brother said, \"That is not our mom's voice! Show us your hand!\"",
@@ -165,16 +165,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sunmoon/en/nar_5eb362c657.mp3"
  },
  "그런데 문틈으로 들어온 손은… 하얀 밀가루 사이로 발톱이 쏙! 엄마 손이 아니에요!": {
-  "t": "But the hand through the crack in the door... Sharp claws poke out from the white flour! That is not Mom's hand!",
-  "c": "audio/el/sunmoon/en/nar_2af7c3c826.mp3"
+  "t": "But the hand that came through the crack... Sharp claws poked out of the white flour! That's not Mom's hand!",
+  "c": "audio/el/sunmoon/en/nar_86c5168551.mp3"
  },
  "문밖에 누가 있는지 보고 싶어요.": {
   "t": "We want to see who is outside.",
   "c": "audio/el/sunmoon/en/nar_e87809d52b.mp3"
  },
  "오빠가 창호지에 손가락으로 살며시 콕, 구멍을 냈어요.": {
-  "t": "The brother quietly poked, poke, a little hole in the paper door with his finger.",
-  "c": "audio/el/sunmoon/en/nar_0409678f44.mp3"
+  "t": "The brother gently poked a little hole in the paper door with his finger.",
+  "c": "audio/el/sunmoon/en/nar_c822e89170.mp3"
  },
  "구멍 너머에 커다랗고 동그란 눈이 깜빡깜빡! 호랑이예요!": {
   "t": "Through the hole, a big round eye blinks and blinks! It is the tiger!",
@@ -230,8 +230,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sunmoon/en/nar_c1c637c779.mp3"
  },
  "오누이는 영차영차, 나무를 타고 쑥쑥 올라갔어요.": {
-  "t": "Heave-ho, heave-ho, up and up the tree the brother and sister climbed.",
-  "c": "audio/el/sunmoon/en/nar_f8ca7a0461.mp3"
+  "t": "Heave-ho, heave-ho! The brother and sister climbed up and up the tree.",
+  "c": "audio/el/sunmoon/en/nar_0985f00345.mp3"
  },
  "오누이는 나무 꼭대기까지 올라갔어요!": {
   "t": "The brother and sister climbed all the way to the top of the tree!",
@@ -245,8 +245,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "호랑이가 우물 속을 들여다봤어요. 우물 물에 오누이 얼굴이 비쳤거든요!": {
-  "t": "The tiger peeked into the well. The brother's and sister's faces were shining in the water!",
-  "c": "audio/el/sunmoon/en/nar_20f3eb9245.mp3"
+  "t": "The tiger peeked into the well. The kids' faces showed in the water!",
+  "c": "audio/el/sunmoon/en/nar_15ef9190e5.mp3"
  },
  "\"두레박으로 건져야지~\" 영차!": {
   "t": "\"I'll scoop them up with the bucket~\" Heave-ho!",
@@ -261,10 +261,10 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sunmoon/en/nar_770a39c88b.mp3"
  },
  "\"어? 위에서 웃음소리가?\" 호랑이가 고개를 번쩍 들었어요.": {
-  "t": "\"Huh? A laugh from up above?\" The tiger looked up with a jerk.",
+  "t": "\"Huh? A laugh from up above?\" The tiger looked up quickly.",
   "c": [
    "audio/el/sunmoon/en/tiger_aa32efac28.mp3",
-   "audio/el/sunmoon/en/nar_44aabf0b61.mp3"
+   "audio/el/sunmoon/en/nar_d7315420cb.mp3"
   ]
  },
  "호랑이가 올려다보며 물었어요. \"얘들아, 거기 어떻게 올라갔니?\"": {
@@ -275,15 +275,15 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "오빠가 꾀를 냈어요. \"참기름 바르고 올라왔지!\"": {
-  "t": "The brother thought up a trick. \"We rubbed on sesame oil and climbed up!\"",
+  "t": "The brother had a clever idea. \"We rubbed on sesame oil and climbed up!\"",
   "c": [
-   "audio/el/sunmoon/en/nar_d19f7c1f6c.mp3",
+   "audio/el/sunmoon/en/nar_d41f395b55.mp3",
    "audio/el/sunmoon/en/boy_09d3b12522.mp3"
   ]
  },
  "호랑이는 참기름을 나무에 척척 바르고 영차, 올라가려 했어요.": {
-  "t": "The tiger slapped sesame oil all over the tree and, heave-ho, tried to climb.",
-  "c": "audio/el/sunmoon/en/nar_5df2ba9566.mp3"
+  "t": "The tiger rubbed sesame oil all over the tree and, heave-ho, tried to climb.",
+  "c": "audio/el/sunmoon/en/nar_a4ab3e17ae.mp3"
  },
  "미끌 쭈르륵! 호랑이는 자꾸자꾸 미끄러졌어요.": {
   "t": "Slip, slide! The tiger kept on slipping down.",
@@ -309,8 +309,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sunmoon/en/nar_7a5f6f6ef4.mp3"
  },
  "나무 꼭대기에서 오누이는 서로 꼭 붙어 있었어요.": {
-  "t": "At the top of the tree, the children huddled close.",
-  "c": "audio/el/sunmoon/en/nar_a68ad2b7ea.mp3"
+  "t": "At the top of the tree, the children snuggled close.",
+  "c": "audio/el/sunmoon/en/nar_a5165d2a7b.mp3"
  },
  "호랑이가 점점 가까이 올라와요. 오누이는 두 손을 모았어요.": {
   "t": "The tiger is getting closer and closer. The brother and sister put their hands together.",
@@ -329,8 +329,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sunmoon/en/nar_259201cd17.mp3"
  },
  "오누이는 줄을 꼭 붙잡고 대롱대롱 매달렸어요.": {
-  "t": "The brother and sister grabbed the rope tight and dangled, swinging to and fro.",
-  "c": "audio/el/sunmoon/en/nar_d99b89c43a.mp3"
+  "t": "The brother and sister grabbed the rope tight and dangled.",
+  "c": "audio/el/sunmoon/en/nar_a6157d0c1d.mp3"
  },
  "줄을 꼭 잡고, 영차영차 올라가요!": {
   "t": "Hold on tight and climb, heave-ho!",
@@ -345,18 +345,18 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sunmoon/en/nar_b9e5f5e8d4.mp3"
  },
  "오누이가 떠난 나무에 호랑이만 남았어요.": {
-  "t": "The children were gone, and the tiger was left in the tree.",
-  "c": "audio/el/sunmoon/en/nar_90a29a0193.mp3"
+  "t": "The children were gone. Only the tiger stayed in the tree.",
+  "c": "audio/el/sunmoon/en/nar_d0268ad813.mp3"
  },
  "호랑이도 하늘에 빌었어요. 그랬더니 낡은 줄이 스르르 내려왔어요.": {
   "t": "The tiger prayed to the sky too. And an old rope slid slowly down.",
   "c": "audio/el/sunmoon/en/nar_68e9ffa3d9.mp3"
  },
  "\"어흥, 나도 올라가야지!\" 호랑이는 신이 나서 줄을 덥석 잡았어요.": {
-  "t": "\"Roar! I am going up too!\" The tiger was thrilled and grabbed the rope.",
+  "t": "\"Roar! I am going up too!\" The tiger was excited and grabbed the rope.",
   "c": [
    "audio/el/sunmoon/en/tiger_c6dd672eec.mp3",
-   "audio/el/sunmoon/en/nar_97ad8dd07a.mp3"
+   "audio/el/sunmoon/en/nar_0bf6666c73.mp3"
   ]
  },
  "호랑이는 낡은 줄을 타고 영차영차 올라갔어요.": {
@@ -364,12 +364,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sunmoon/en/nar_c063b6d2bb.mp3"
  },
  "삐걱삐걱… 뚝! 줄이 그만 끊어지고 말았어요.": {
-  "t": "Creak, creak... Snap! The old rope broke right in two.",
-  "c": "audio/el/sunmoon/en/nar_6c9fdf6bfe.mp3"
+  "t": "Creak, creak... Snap! The old rope broke.",
+  "c": "audio/el/sunmoon/en/nar_2d896a8c98.mp3"
  },
  "호랑이는 수수밭에 쿵! 하고 떨어졌어요.": {
-  "t": "The tiger tumbled down into the sorghum field with a great big thump!",
-  "c": "audio/el/sunmoon/en/nar_da63d31c04.mp3"
+  "t": "The tiger fell into the tall grain field with a big thump!",
+  "c": "audio/el/sunmoon/en/nar_f25518c7b4.mp3"
  },
  "\"아이코 내 엉덩이! 아이코 내 머리!\" 호랑이 머리에 동그란 혹이 났어요.": {
   "t": "\"Ouch, my bottom! Ouch, my head!\" A round bump popped up on the tiger's head.",
@@ -379,20 +379,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "호랑이는 혹을 달고 산속으로 줄행랑! 다시는 오지 않았대요.": {
-  "t": "The tiger ran off into the mountains with a bump on its head! And they say it never came back again.",
-  "c": "audio/el/sunmoon/en/nar_740da4a6ba.mp3"
+  "t": "The tiger ran away to the mountains with a bump on its head. And it never came back!",
+  "c": "audio/el/sunmoon/en/nar_4327e9078f.mp3"
  },
  "그동안 오누이는 하늘 나라에서 무사히 함께 있었어요.": {
   "t": "Meanwhile, the children were safe together in the sky.",
   "c": "audio/el/sunmoon/en/nar_13da4458ee.mp3"
  },
  "하늘 나라에 간 오빠는 해님이, 동생은 달님이 되었어요.": {
-  "t": "In the land in the sky, the brother became the Sun, and the sister became the Moon.",
-  "c": "audio/el/sunmoon/en/nar_fad4759914.mp3"
+  "t": "The brother became the Sun in the sky. The sister became the Moon.",
+  "c": "audio/el/sunmoon/en/nar_3cf90b992b.mp3"
  },
  "오빠는 낮에 쨍쨍 환하게, 동생은 밤에 은은하게 세상을 비추었지요.": {
-  "t": "The brother shone bright and blazing in the day, and the sister glowed softly at night.",
-  "c": "audio/el/sunmoon/en/nar_ab2176b623.mp3"
+  "t": "The brother shone hot and bright by day. The sister glowed softly at night.",
+  "c": "audio/el/sunmoon/en/nar_a7157224d1.mp3"
  },
  "동생이 말했어요. \"오빠, 나는 밤이 무서워요.\"": {
   "t": "The sister said, \"Big brother, I am scared of the night.\"",

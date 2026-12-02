@@ -10,8 +10,8 @@ Object.assign(NARRATION_CLIPS, {
  "김이 줄었지만, 아직 뜨거워요.": "audio/el/goldilocks/nar_36bd5a8a56.mp3",
  "아빠 곰: \"죽이 식을 동안 산책 다녀오자!\"": "audio/el/goldilocks/dad_9b65ac0993.mp3",
  "숲속에는 금빛 머리 골디락스가 살았어요.": "audio/el/goldilocks/nar_e844211578.mp3",
- "화면을 톡톡 눌러서 같이 걸어요!": "audio/el/goldilocks/nar_acfb54cb10.mp3",
- "톡톡! 골디락스랑 걸어요.": "audio/el/goldilocks/nar_447025bb84.mp3",
+ "같이 걸어요!": "audio/el/goldilocks/nar_d5264df27a.mp3",
+ "골디락스랑 걸어요!": "audio/el/goldilocks/nar_cc1948820e.mp3",
  "꽃을 세 송이 땄어요. 어? 저기 통나무집이 있어요!": [
   "audio/el/goldilocks/nar_999d120896.mp3",
   "audio/el/goldilocks/goldi_d73a660911.mp3"
@@ -104,7 +104,7 @@ Object.assign(NARRATION_CLIPS, {
  "골디락스: \"허락 없이 들어와서 미안해요.\"": "audio/el/goldilocks/goldi_60783db57f.mp3",
  "아빠 곰: \"괜찮아. 다음엔 똑똑 하고 기다려 줘.\"": "audio/el/goldilocks/dad_f9a1fe6d3d.mp3",
  "골디락스: \"아기 곰 의자, 같이 고칠래?\"": "audio/el/goldilocks/goldi_36c116e142.mp3",
- "톡톡 눌러서 뚝딱뚝딱 고쳐요!": "audio/el/goldilocks/nar_2cf4c7c7be.mp3",
+ "톡 눌러서 뚝딱뚝딱 고쳐요!": "audio/el/goldilocks/nar_02b6988dbf.mp3",
  "의자를 톡톡! 뚝딱뚝딱.": "audio/el/goldilocks/nar_f942e5e2a8.mp3",
  "의자를 톡 눌러 봐요. 뚝딱뚝딱 고쳐요!": "audio/el/goldilocks/nar_39f152dc4d.mp3",
  "짠! 의자가 다 고쳐졌어요.": "audio/el/goldilocks/nar_9a921fb358.mp3",

@@ -4,10 +4,6 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The lion is taking a nap in the shade of a tree. Zzz!",
   "c": "audio/el/lion_mouse/en/nar_9021d9456c.mp3"
  },
- "사자 코를 톡 눌러 봐요!": {
-  "t": "Tap the lion's nose!",
-  "c": "audio/el/lion_mouse/en/nar_1aebb40d30.mp3"
- },
  "콧방울이 퐁! 그래도 사자는 쿨쿨 자요.": {
   "t": "The nose bubble goes pop! But the lion keeps on sleeping.",
   "c": "audio/el/lion_mouse/en/nar_1639f59557.mp3"
@@ -15,14 +11,6 @@ Object.assign(NARRATION_CLIPS_EN, {
  "작은 생쥐가 산책을 나왔어요. 풀이 숲처럼 커다래요!": {
   "t": "A little mouse comes out for a walk. The grass is as big as a forest!",
   "c": "audio/el/lion_mouse/en/nar_d7940ad414.mp3"
- },
- "화면을 톡톡 눌러서 폴짝폴짝 가 볼까요?": {
-  "t": "Let's tap the screen and hop along!",
-  "c": "audio/el/lion_mouse/en/nar_92f7c5c58f.mp3"
- },
- "화면을 톡톡 눌러서 폴짝!": {
-  "t": "Tap the screen to hop!",
-  "c": "audio/el/lion_mouse/en/nar_e45d2a68b5.mp3"
  },
  "어? 이건 뭐지? 폴짝!": {
   "t": "Huh? What's this? Hop!",
@@ -58,14 +46,6 @@ Object.assign(NARRATION_CLIPS_EN, {
    "audio/el/lion_mouse/en/mouse_a6e2e1cadf.mp3"
   ]
  },
- "생쥐를 톡 눌러서 부탁해 봐요.": {
-  "t": "Tap the mouse to ask nicely.",
-  "c": "audio/el/lion_mouse/en/nar_915be9277f.mp3"
- },
- "생쥐를 톡 눌러 봐요!": {
-  "t": "Tap the mouse!",
-  "c": "audio/el/lion_mouse/en/nar_d374838189.mp3"
- },
  "생쥐가 두 손을 모았어요. \"제발요, 사자님~\"": {
   "t": "The mouse put both hands together. \"Please, Lion, please!\"",
   "c": [
@@ -77,13 +57,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "\"You? You'll help me?\"",
   "c": "audio/el/lion_mouse/en/lion_c2168b92bd.mp3"
  },
- "사자가 웃다가 앞발이 스르르 열렸어요. 앞발을 톡 눌러 봐요!": {
-  "t": "The lion laughed, and the big paw slowly opened. Tap the paw!",
-  "c": "audio/el/lion_mouse/en/nar_056e3315b9.mp3"
- },
- "사자 앞발을 톡 눌러 봐요!": {
-  "t": "Tap the lion's paw!",
-  "c": "audio/el/lion_mouse/en/nar_0da95dfe5d.mp3"
+ "사자가 웃다가 앞발이 스르르 열렸어요.": {
+  "t": "The lion laughed, and the big paw slowly opened.",
+  "c": "audio/el/lion_mouse/en/nar_6d07133cce.mp3"
  },
  "생쥐가 쏙 빠져나왔어요. \"고맙습니다, 사자님!\"": {
   "t": "The mouse slipped right out. \"Thank you, Lion!\"",
@@ -93,8 +69,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "사자 발과 생쥐를 나란히 놓아 볼까요?": {
-  "t": "Let's put the lion's paw and the mouse side by side!",
-  "c": "audio/el/lion_mouse/en/nar_f8119385f0.mp3"
+  "t": "Let's put the lion's paw next to the mouse!",
+  "c": "audio/el/lion_mouse/en/nar_72cd855159.mp3"
  },
  "사자 발가락 하나가 생쥐 한 마리만 해요!": {
   "t": "One lion toe is as big as a whole mouse!",
@@ -141,8 +117,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/lion_mouse/en/nar_852e217d4b.mp3"
  },
  "생쥐 이빨은 작지만 아주 튼튼해요. 사각사각 뭐든 갉을 수 있지요.": {
-  "t": "The mouse's teeth are small, but very strong. Nibble, nibble! They can gnaw anything.",
-  "c": "audio/el/lion_mouse/en/nar_693f1de8ea.mp3"
+  "t": "The mouse's teeth are small, but very strong. Nibble, nibble! They can chew through anything.",
+  "c": "audio/el/lion_mouse/en/nar_c8ef7cbb34.mp3"
  },
  "좁은 구멍이 있어요. 쏙 들어갈 수 있는 건 누구일까요?": {
   "t": "There's a tiny hole. Who can squeeze right in?",
@@ -153,8 +129,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/lion_mouse/en/nar_e1c7e9d946.mp3"
  },
  "사자는 너무 커서 코가 쿵! 부딪혀요. 작은 친구는 누구지?": {
-  "t": "The lion is too big. Bonk! Its nose bumps the hole. Who is the little friend?",
-  "c": "audio/el/lion_mouse/en/nar_583670d451.mp3"
+  "t": "The lion is too big. Bonk! Its nose bumps into the hole. Who is the little friend?",
+  "c": "audio/el/lion_mouse/en/nar_cf53be14a9.mp3"
  },
  "생쥐가 들어갈 수 있어요. 반짝이는 친구를 눌러 봐요!": {
   "t": "The mouse can fit! Tap the sparkly friend!",
@@ -185,8 +161,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/lion_mouse/en/mouse_864e847dec.mp3"
  },
  "생쥐가 작은 이빨로 그물을 갉아요. 톡톡 눌러서 한 줄씩 끊어 봐요!": {
-  "t": "The mouse gnaws the net with tiny teeth. Tap, tap to cut one rope at a time!",
-  "c": "audio/el/lion_mouse/en/nar_8199a63a50.mp3"
+  "t": "The mouse chews the net with tiny teeth. Tap, tap to cut one rope at a time!",
+  "c": "audio/el/lion_mouse/en/nar_fa5bcb4031.mp3"
  },
  "하나": {
   "t": "One",
@@ -229,8 +205,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/lion_mouse/en/nar_1937c90ce9.mp3"
  },
  "톡톡 눌러서 그물을 갉아요!": {
-  "t": "Tap, tap to gnaw the net!",
-  "c": "audio/el/lion_mouse/en/nar_08b95a7803.mp3"
+  "t": "Tap, tap to chew through the net!",
+  "c": "audio/el/lion_mouse/en/nar_7d9f994661.mp3"
  },
  "하나, 둘, 셋… 열! 그물 줄 열 개를 다 끊었어요!": {
   "t": "One, two, three... ten! All ten ropes are cut!",
@@ -255,14 +231,10 @@ Object.assign(NARRATION_CLIPS_EN, {
    "audio/el/lion_mouse/en/lion_cb52485e60.mp3"
   ]
  },
- "톡톡 눌러서 달려요!": {
-  "t": "Tap, tap to run!",
-  "c": "audio/el/lion_mouse/en/nar_3a456a852d.mp3"
- },
  "바람을 가르며 초원을 달려요! 신난다!": {
-  "t": "They race across the meadow through the wind! Yippee!",
+  "t": "They zoom across the meadow, cutting through the wind! Yippee!",
   "c": [
-   "audio/el/lion_mouse/en/nar_8d152dc974.mp3",
+   "audio/el/lion_mouse/en/nar_bdabfb8643.mp3",
    "audio/el/lion_mouse/en/mouse_acba5ccdda.mp3"
   ]
  },
@@ -271,8 +243,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/lion_mouse/en/nar_ed47b9eb84.mp3"
  },
  "그날부터 사자와 생쥐는 둘도 없는 친구가 되었답니다.": {
-  "t": "From that day on, the lion and the mouse were the best of friends.",
-  "c": "audio/el/lion_mouse/en/nar_438c0b84c0.mp3"
+  "t": "From that day on, the lion and the mouse were best friends.",
+  "c": "audio/el/lion_mouse/en/nar_2ffc4a19a3.mp3"
  },
  "사자가 웃음을 멈추고 앞발을 번쩍 들어 주었어요. \"그래, 가 보렴.\"": {
   "t": "The lion stopped laughing and lifted his big paw. \"All right, off you go.\"",
@@ -282,8 +254,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "생쥐가 작은 이빨로 그물을 갉아요. 사각사각, 한 줄씩 끊어요!": {
-  "t": "The mouse gnaws the net with tiny teeth. Nibble, nibble, one rope at a time!",
-  "c": "audio/el/lion_mouse/en/nar_8cb466114d.mp3"
+  "t": "The mouse chews through the net with tiny teeth. Nibble, nibble, one rope at a time!",
+  "c": "audio/el/lion_mouse/en/nar_d616969b8e.mp3"
  }
 });
 Object.assign(VOICE_LINES_EN, {

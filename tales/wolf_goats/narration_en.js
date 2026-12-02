@@ -262,7 +262,7 @@ const TEXT_EN = {
  "그림자 극장": "Shadow Theater",
  "꺄악!": "Eek!",
  "나무 아래 늑대": "The wolf under the tree",
- "늑대와 일곱 마리 아기 염소": "The Wolf and the Seven Kids",
+ "늑대와 일곱 마리 아기 염소": "The Wolf and the Seven Little Goats",
  "똑똑똑!": "Knock, knock, knock!",
  "모두 모였어요": "All together",
  "분필 먹은 늑대": "The wolf who ate chalk",

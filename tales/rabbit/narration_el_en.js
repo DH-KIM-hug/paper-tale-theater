@@ -5,8 +5,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/nar_b093eecbb0.mp3"
  },
  "거북이가 엉금엉금 산책해요. 거북이를 톡!": {
-  "t": "The turtle is plodding along on a walk. Tap the turtle!",
-  "c": "audio/el/rabbit/en/nar_7ca599cb9c.mp3"
+  "t": "The turtle is walking slowly. Tap the turtle!",
+  "c": "audio/el/rabbit/en/nar_ad80d76ebe.mp3"
  },
  "거북이를 톡 눌러 봐요!": {
   "t": "Tap the turtle!",
@@ -163,8 +163,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/rabbit/en/nar_3f85ec7063.mp3"
  },
  "여기는 경주 지도예요. 돌멩이, 개울, 언덕을 지나 깃발까지!": {
-  "t": "This is the race map. Past the rocks, the stream, and the hill, all the way to the flag!",
-  "c": "audio/el/rabbit/en/nar_13f235188c.mp3"
+  "t": "This is the race map. Go past the rocks, the stream, and the hill to the flag!",
+  "c": "audio/el/rabbit/en/nar_3ed0faff8c.mp3"
  },
  "아래 막대를 보면 누가 앞서는지 알 수 있어요.": {
   "t": "Look at the bar below to see who is ahead.",

@@ -47,11 +47,11 @@
     {
      "text": "농부는 해님이 방긋 뜨면 괭이를 메고 밭으로 나갔어요.",
      "src": "new",
-     "en": "When the sun peeked up, the farmer picked up his hoe and went out to the field.",
+     "en": "The sun came up. The farmer took his hoe to the field.",
      "segs": [
       [
        "nar",
-       "When the sun peeked up, the farmer picked up his hoe and went out to the field.",
+       "The sun came up. The farmer took his hoe to the field.",
        null
       ]
      ]
@@ -75,11 +75,11 @@
     {
      "text": "영차, 영차! 이마에 땀방울이 송골송골 맺혔어요.",
      "src": "new",
-     "en": "Heave-ho, heave-ho! Little beads of sweat popped up on his forehead.",
+     "en": "Heave-ho, heave-ho! Sweat popped up on his forehead.",
      "segs": [
       [
        "nar",
-       "Heave-ho, heave-ho! Little beads of sweat popped up on his forehead.",
+       "Heave-ho, heave-ho! Sweat popped up on his forehead.",
        null
       ]
      ]
@@ -132,11 +132,11 @@
      "text": "농부는 밭에서 소리가 난 곳의 흙을 걷어 냈어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The farmer cleared the soil where he had heard the clink.",
+     "en": "The farmer dug away the dirt where the sound came from.",
      "segs": [
       [
        "nar",
-       "The farmer cleared the soil where he had heard the clink.",
+       "The farmer dug away the dirt where the sound came from.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -157,11 +157,11 @@
     {
      "text": "농부는 흙을 살살 파내고, 뚜껑을 꼭 붙잡았어요.",
      "src": "new",
-     "en": "The farmer gently scraped away the dirt and grabbed the lid tight.",
+     "en": "The farmer gently brushed away the dirt and grabbed the lid.",
      "segs": [
       [
        "nar",
-       "The farmer gently scraped away the dirt and grabbed the lid tight.",
+       "The farmer gently brushed away the dirt and grabbed the lid.",
        null
       ]
      ]
@@ -169,11 +169,11 @@
     {
      "text": "영차, 영차, 으랏차! 농부는 온 힘을 다해 쭉쭉 당겼어요.",
      "src": "new",
-     "en": "Heave-ho, heave-ho, hup! The farmer pulled and pulled with all his might.",
+     "en": "Heave-ho, heave-ho, hup! The farmer pulled as hard as he could.",
      "segs": [
       [
        "nar",
-       "Heave-ho, heave-ho, hup! The farmer pulled and pulled with all his might.",
+       "Heave-ho, heave-ho, hup! The farmer pulled as hard as he could.",
        null
       ]
      ],
@@ -201,11 +201,11 @@
     {
      "text": "항아리는 흙투성이였지만, 어디 하나 깨진 데가 없이 반들반들했어요.",
      "src": "new",
-     "en": "The jar was covered in dirt, but it was smooth and shiny, with not a single crack.",
+     "en": "The jar was covered in dirt, but it was smooth and shiny. No cracks!",
      "segs": [
       [
        "nar",
-       "The jar was covered in dirt, but it was smooth and shiny, with not a single crack.",
+       "The jar was covered in dirt, but it was smooth and shiny. No cracks!",
        null
       ]
      ]
@@ -238,11 +238,11 @@
     {
      "text": "아내는 항아리를 요리조리 살펴보고, 똑똑 두드려 보았어요.",
      "src": "new",
-     "en": "His wife looked the jar over this way and that, and gave it a little knock-knock.",
+     "en": "His wife looked at the jar and gave it a little knock, knock.",
      "segs": [
       [
        "nar",
-       "His wife looked the jar over this way and that, and gave it a little knock-knock.",
+       "His wife looked at the jar and gave it a little knock, knock.",
        null
       ]
      ],
@@ -479,11 +479,11 @@
     {
      "text": "농부는 쌀자루를 둘러메고 뚜벅뚜벅 이 집 저 집 찾아갔어요.",
      "src": "new",
-     "en": "The farmer slung the rice sacks over his shoulder and tramped, tromp-tromp, from house to house.",
+     "en": "The farmer carried the rice bags from house to house, tromp, tromp.",
      "segs": [
       [
        "nar",
-       "The farmer slung the rice sacks over his shoulder and tramped, tromp-tromp, from house to house.",
+       "The farmer carried the rice bags from house to house, tromp, tromp.",
        null
       ]
      ],
@@ -494,11 +494,11 @@
     {
      "text": "집집마다 \"고마워요, 농부님!\" 하는 소리가 들렸어요.",
      "src": "new",
-     "en": "From every house came the words, Thank you, farmer!",
+     "en": "From every house, people said, \"Thank you, farmer!\"",
      "segs": [
       [
        "nar",
-       "From every house came the words, Thank you, farmer!",
+       "From every house, people said, \"Thank you, farmer!\"",
        null
       ]
      ]
@@ -506,11 +506,11 @@
     {
      "text": "다섯 집 모두 쌀을 받고 활짝 웃었어요. 마을이 함께 행복해졌어요.",
      "src": "reuse",
-     "en": "All five houses got rice and smiled wide. The whole village was happy.",
+     "en": "All five houses got rice and smiled big. The whole village was happy.",
      "segs": [
       [
        "nar",
-       "All five houses got rice and smiled wide. The whole village was happy.",
+       "All five houses got rice and smiled big. The whole village was happy.",
        null
       ]
      ]
@@ -518,11 +518,11 @@
     {
      "text": "아이들은 깡충깡충 뛰고, 강아지도 멍멍 짖으며 좋아했어요.",
      "src": "new",
-     "en": "The children hopped up and down, and even the puppy barked, woof-woof, with joy.",
+     "en": "The children hopped up and down. Even the puppy barked, woof-woof!",
      "segs": [
       [
        "nar",
-       "The children hopped up and down, and even the puppy barked, woof-woof, with joy.",
+       "The children hopped up and down. Even the puppy barked, woof-woof!",
        null
       ]
      ]
@@ -544,11 +544,11 @@
     {
      "text": "그런데 마을에는 욕심이 산더미 같은 부자가 살고 있었어요.",
      "src": "new",
-     "en": "But in that village there also lived a rich man whose greed was as big as a mountain.",
+     "en": "But in that village lived a rich man. His greed was as big as a mountain!",
      "segs": [
       [
        "nar",
-       "But in that village there also lived a rich man whose greed was as big as a mountain.",
+       "But in that village lived a rich man. His greed was as big as a mountain!",
        null
       ]
      ]
@@ -589,7 +589,7 @@
      "text": "마음씨 착한 농부는 웃으며 말했어요. \"필요하시면 쓰세요. 잘 쓰고 돌려주세요!\"",
      "src": "trim",
      "from": "마음씨 착한 농부는 웃으며 말했어요. \"필요하시면 쓰세요. 잘 쓰고 돌려주세요!\"",
-     "en": "The kind farmer said with a smile. Please use it, and bring it back!",
+     "en": "The kind farmer said with a smile. \"Use it if you need it. Please bring it back!\"",
      "segs": [
       [
        "nar",
@@ -598,7 +598,7 @@
       ],
       [
        "farmer",
-       "Please use it, and bring it back!",
+       "Use it if you need it. Please bring it back!",
        null
       ]
      ],
@@ -709,11 +709,11 @@
     {
      "text": "부자는 팔다리를 버둥버둥, 낑낑대며 겨우겨우 기어 나왔어요.",
      "src": "new",
-     "en": "The rich man flailed his arms and legs, wriggle-wriggle, and just barely crawled out, huffing and puffing.",
+     "en": "The rich man waved his arms and legs, wiggle, wiggle, and finally crawled out.",
      "segs": [
       [
        "nar",
-       "The rich man flailed his arms and legs, wriggle-wriggle, and just barely crawled out, huffing and puffing.",
+       "The rich man waved his arms and legs, wiggle, wiggle, and finally crawled out.",
        null
       ]
      ],
@@ -786,11 +786,11 @@
     {
      "text": "아버지는 항아리 속을 들여다보려고 발꿈치를 들고 기우뚱기우뚱했어요.",
      "src": "new",
-     "en": "Father stood on his tiptoes to peek inside, wobbling this way and that.",
+     "en": "Father stood on his tiptoes to peek inside, wobble, wobble.",
      "segs": [
       [
        "nar",
-       "Father stood on his tiptoes to peek inside, wobbling this way and that.",
+       "Father stood on his tiptoes to peek inside, wobble, wobble.",
        null
       ]
      ]
@@ -826,11 +826,11 @@
     {
      "text": "그러자 항아리에서 아버지가 쑥, 또 쑥, 자꾸자꾸 나왔어요.",
      "src": "new",
-     "en": "Then out of the jar popped Father, pop, and another, pop, again and again.",
+     "en": "Then Father popped out of the jar. Pop! Pop! Again and again!",
      "segs": [
       [
        "nar",
-       "Then out of the jar popped Father, pop, and another, pop, again and again.",
+       "Then Father popped out of the jar. Pop! Pop! Again and again!",
        null
       ]
      ],
@@ -856,7 +856,7 @@
     {
      "text": "\"내가 진짜 아버지다!\" \"아니야, 내가 진짜야!\" 모두 서로 자기가 진짜라고 우겼어요.",
      "src": "reuse",
-     "en": "I am the real father! No, I am the real one! Each one insisted he was the real father.",
+     "en": "I am the real father! No, I am the real one! Each one said he was the real father.",
      "segs": [
       [
        "father",
@@ -868,7 +868,7 @@
       ],
       [
        "nar",
-       "Each one insisted he was the real father."
+       "Each one said he was the real father."
       ]
      ],
      "after": [
@@ -914,11 +914,11 @@
      "text": "부잣집 방 안에서 부자는 아직도 밥을 나르고 있었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "In the rich man’s room, he was still carrying food to the fathers.",
+     "en": "The rich man was still carrying food to the fathers.",
      "segs": [
       [
        "nar",
-       "In the rich man’s room, he was still carrying food to the fathers.",
+       "The rich man was still carrying food to the fathers.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -927,11 +927,11 @@
     {
      "text": "아버지 여덟 명이 우르르 몰려다니며 왁자지껄 떠들었어요.",
      "src": "new",
-     "en": "Eight fathers bustled about all together, chattering and clattering.",
+     "en": "Eight fathers ran around, chatter, chatter, chatter!",
      "segs": [
       [
        "nar",
-       "Eight fathers bustled about all together, chattering and clattering.",
+       "Eight fathers ran around, chatter, chatter, chatter!",
        null
       ]
      ],
@@ -942,11 +942,11 @@
     {
      "text": "부자는 지쳐서 외쳤어요. \"이게 다 항아리 때문이야! 이제 그만!\"",
      "src": "reuse",
-     "en": "The rich man was worn out and shouted. It is all because of this jar! Stop!",
+     "en": "The rich man was tired and shouted. It is all because of this jar! Stop!",
      "segs": [
       [
        "nar",
-       "The rich man was worn out and shouted."
+       "The rich man was tired and shouted."
       ],
       [
        "rich",
@@ -973,11 +973,11 @@
      "text": "부자는 항아리를 바닥에 내리쳤어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The rich man brought the jar down on the floor.",
+     "en": "The rich man slammed the jar on the floor.",
      "segs": [
       [
        "nar",
-       "The rich man brought the jar down on the floor.",
+       "The rich man slammed the jar on the floor.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -986,11 +986,11 @@
     {
      "text": "쨍그랑! 항아리가 깨지자 일곱 명은 사라지고, 진짜 아버지만 남았어요.",
      "src": "reuse",
-     "en": "Crash! The jar broke. Seven fathers vanished, and only the real father was left.",
+     "en": "Crash! The jar broke. Seven fathers went poof, and only the real father was left.",
      "segs": [
       [
        "nar",
-       "Crash! The jar broke. Seven fathers vanished, and only the real father was left.",
+       "Crash! The jar broke. Seven fathers went poof, and only the real father was left.",
        null
       ]
      ],
@@ -1005,11 +1005,11 @@
     {
      "text": "방 안이 갑자기 조용해졌어요. 부자는 고개를 푹 숙였어요.",
      "src": "new",
-     "en": "Suddenly the room fell silent. The rich man hung his head low.",
+     "en": "The room went quiet. The rich man hung his head.",
      "segs": [
       [
        "nar",
-       "Suddenly the room fell silent. The rich man hung his head low.",
+       "The room went quiet. The rich man hung his head.",
        null
       ]
      ]
@@ -1045,7 +1045,7 @@
   },
   {
    "key": "R10_feast",
-   "card": "The Feast",
+   "card": "The Party",
    "set": "feast",
    "enter": [
     "farmer:at:450,515:feast:right",
@@ -1059,11 +1059,11 @@
      "text": "소동이 끝난 뒤, 부자는 농부네 집으로 갔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "After all the fuss, the rich man went to the farmer’s home.",
+     "en": "After all that noise, the rich man went to the farmer's house.",
      "segs": [
       [
        "nar",
-       "After all the fuss, the rich man went to the farmer’s home.",
+       "After all that noise, the rich man went to the farmer's house.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1072,11 +1072,11 @@
     {
      "text": "부자는 농부를 찾아가 사과하고, 가진 것을 마을 사람들과 나누기로 했어요. 함께 잔치를 열어요!",
      "src": "reuse",
-     "en": "The rich man went to the farmer and said sorry. He decided to share what he had with the village. Let us have a party together!",
+     "en": "The rich man went to the farmer and said sorry. He chose to share his things with the village. Let's have a party together!",
      "segs": [
       [
        "nar",
-       "The rich man went to the farmer and said sorry. He decided to share what he had with the village. Let us have a party together!",
+       "The rich man went to the farmer and said sorry. He chose to share his things with the village. Let's have a party together!",
        null
       ]
      ]
@@ -1084,11 +1084,11 @@
     {
      "text": "마당에 상이 차려지고, 맛있는 냄새가 솔솔 풍겼어요.",
      "src": "new",
-     "en": "Tables were set in the yard, and a yummy smell drifted through the air.",
+     "en": "Tables were set in the yard. A yummy smell filled the air.",
      "segs": [
       [
        "nar",
-       "Tables were set in the yard, and a yummy smell drifted through the air.",
+       "Tables were set in the yard. A yummy smell filled the air.",
        null
       ]
      ],
@@ -1099,16 +1099,16 @@
     {
      "text": "\"항아리는 깨졌지만, 함께 나누게 되었으니 됐어요.\" 농부가 빙그레 웃었어요.",
      "src": "new",
-     "en": "The jar may be broken, but now we all share, and that is what matters, said the farmer with a gentle smile.",
+     "en": "\"The jar is broken, but now we can all share. That is all right!\" The farmer smiled.",
      "segs": [
       [
        "farmer",
-       "The jar may be broken, but now we all share, and that is what matters,",
+       "The jar is broken, but now we can all share. That is all right!",
        null
       ],
       [
        "nar",
-       "said the farmer with a gentle smile.",
+       "The farmer smiled.",
        null
       ]
      ]
@@ -1139,11 +1139,11 @@
     {
      "text": "냠냠, 쩝쩝! 웃음소리가 마을 끝까지 울려 퍼졌어요.",
      "src": "new",
-     "en": "Yum-yum, munch-munch! The laughter rang out all the way to the edge of the village.",
+     "en": "Yum, yum, munch, munch! Laughter filled the whole village.",
      "segs": [
       [
        "nar",
-       "Yum-yum, munch-munch! The laughter rang out all the way to the edge of the village.",
+       "Yum, yum, munch, munch! Laughter filled the whole village.",
        null
       ]
      ]

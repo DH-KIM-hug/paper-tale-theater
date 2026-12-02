@@ -9,8 +9,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/nar_74827cec8b.mp3"
  },
  "햇살은 따끈따끈, 바람은 살랑살랑 기분 좋은 날이에요.": {
-  "t": "The sunshine is toasty warm, the breeze is soft and gentle. What a lovely day.",
-  "c": "audio/el/kkultteok/en/nar_c7bdd1f898.mp3"
+  "t": "The sun is warm, and the breeze is soft. What a lovely day.",
+  "c": "audio/el/kkultteok/en/nar_058cc43eaa.mp3"
  },
  "\"구름은 어디서 올까?\"": {
   "t": "Where do clouds come from?",
@@ -65,8 +65,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/nar_e3257c107e.mp3"
  },
  "김이 뭉치고, 뭉치고… 퐁! 구름이 됐어요.": {
-  "t": "The steam rolls together, and together... Pong! It turns into a cloud.",
-  "c": "audio/el/kkultteok/en/nar_a6eb5f8490.mp3"
+  "t": "The steam gathers, and gathers... Pong! It turns into a cloud.",
+  "c": "audio/el/kkultteok/en/nar_31079e4917.mp3"
  },
  "\"구름이 여기서 오는구나!\"": {
   "t": "So this is where clouds come from!",
@@ -116,8 +116,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/nar_5907722165.mp3"
  },
  "안에서 쿵덕쿵덕, 신기한 소리가 들려와요.": {
-  "t": "From inside comes a strange, wonderful sound. Clunk-a-clunk, clunk-a-clunk.",
-  "c": "audio/el/kkultteok/en/nar_c60c22238d.mp3"
+  "t": "Inside, a strange sound goes clunk-a-clunk, clunk-a-clunk.",
+  "c": "audio/el/kkultteok/en/nar_f2c2ed2a8d.mp3"
  },
  "공장 안으로 들어와, 아이들과 꿀떡이는 벨트 앞에 섰어요.": {
   "t": "Inside the factory, the children and Kkulddeok stood by a long belt.",
@@ -148,8 +148,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/nar_3a99b1a995.mp3"
  },
  "하얀 구름이 둥실, 벨트 위로 떠올라요.": {
-  "t": "A white cloud floats up, bobbing gently over the belt.",
-  "c": "audio/el/kkultteok/en/nar_620ef0125e.mp3"
+  "t": "A white cloud floats up, up over the belt.",
+  "c": "audio/el/kkultteok/en/nar_e8ec918917.mp3"
  },
  "\"여기는 구름 공장이야!\"": {
   "t": "This is a cloud factory!",
@@ -172,12 +172,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/nar_6b6011ccc1.mp3"
  },
  "토끼 구름은 깡충, 고래 구름은 출렁, 강아지 구름은 멍멍!": {
-  "t": "The bunny cloud goes hop, the whale cloud goes splash, and the puppy cloud goes woof!",
-  "c": "audio/el/kkultteok/en/nar_f4ed11ae82.mp3"
+  "t": "Bunny cloud hops! Whale cloud splashes! Puppy cloud woofs!",
+  "c": "audio/el/kkultteok/en/nar_8d8c666b6b.mp3"
  },
  "구름들이 둥실둥실, 공장 안을 떠다녀요.": {
-  "t": "The clouds bob and float, drifting all around the factory.",
-  "c": "audio/el/kkultteok/en/nar_6350e0f904.mp3"
+  "t": "The clouds float and float all around the factory.",
+  "c": "audio/el/kkultteok/en/nar_e58ab6bb0d.mp3"
  },
  "꿀떡이가 강아지 구름과 코를 맞대요.": {
   "t": "Kkulddeok touches noses with the puppy cloud.",
@@ -232,8 +232,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/nar_e46709f8e1.mp3"
  },
  "물통 속 물은 출렁출렁, 먹구름 배는 볼록볼록.": {
-  "t": "The water in the tank goes slosh, slosh, and the rain clouds' tummies go bulge, bulge.",
-  "c": "audio/el/kkultteok/en/nar_98939704f7.mp3"
+  "t": "The tank water goes slosh, slosh, and the rain clouds' tummies puff out.",
+  "c": "audio/el/kkultteok/en/nar_bc49c13880.mp3"
  },
  "\"비를 만들려나 봐.\"": {
   "t": "I think they're making rain.",
@@ -256,8 +256,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/nar_4b777254f1.mp3"
  },
  "먹구름들은 뭉게뭉게, 줄줄이 굴뚝으로 올라가요.": {
-  "t": "The puffy rain clouds go up the chimney, one after another, in a long, long line.",
-  "c": "audio/el/kkultteok/en/nar_d0f6d915a5.mp3"
+  "t": "The puffy rain clouds go up the chimney in a long line.",
+  "c": "audio/el/kkultteok/en/nar_7f947bc41e.mp3"
  },
  "아이들과 꿀떡이는 먹구름들이 떠난 방에 잠깐 남아 있었어요.": {
   "t": "The children and Kkulddeok stayed in the room after the rain clouds left.",
@@ -272,8 +272,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/nar_7ba61ba36e.mp3"
  },
  "\"나는 안 나갈래. 다들 비를 싫어하잖아.\"": {
-  "t": "I don't want to go. Everybody hates rain.",
-  "c": "audio/el/kkultteok/en/dark_4598d35617.mp3"
+  "t": "I don't want to go. Nobody likes rain.",
+  "c": "audio/el/kkultteok/en/dark_29f6ed737e.mp3"
  },
  "혼자 웅크리고 있어요. 슬픈 것 같아요.": {
   "t": "It is curled up all alone. It looks sad.",
@@ -366,8 +366,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/dark_b4810dd98d.mp3"
  },
  "아이들은 휴우, 가슴을 쓸어내리고 까르르 웃었어요.": {
-  "t": "The three kids let out a big sigh, phew, and then burst out giggling.",
-  "c": "audio/el/kkultteok/en/nar_abbd955a51.mp3"
+  "t": "The three kids sighed, phew! Then they giggled and giggled.",
+  "c": "audio/el/kkultteok/en/nar_36b9924a03.mp3"
  },
  "꿀떡이는 꼬리를 살랑살랑 흔들어요.": {
   "t": "Kkulddeok wags his tail, wiggle wiggle.",
@@ -405,8 +405,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "장화 속까지 철벅철벅, 그래도 신이 나요.": {
-  "t": "Their boots go squelch, squelch, soaking wet, but they are having so much fun.",
-  "c": "audio/el/kkultteok/en/nar_df8263f541.mp3"
+  "t": "Their boots get wet inside, squelch, squelch, but it's so much fun!",
+  "c": "audio/el/kkultteok/en/nar_cedde029bc.mp3"
  },
  "비 맞은 땅에서 새싹이 쑥!": {
   "t": "From the rainy ground, a little sprout pops up!",
@@ -421,8 +421,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/nar_4dedc7d5a7.mp3"
  },
  "새싹은 쑥쑥, 꽃은 방긋, 딸기는 반질반질 윤이 나요.": {
-  "t": "The sprouts shoot up, the flowers smile, and the strawberries shine, glossy and bright.",
-  "c": "audio/el/kkultteok/en/nar_7d78905ad9.mp3"
+  "t": "The sprouts grow tall, the flowers smile, and the strawberries shine.",
+  "c": "audio/el/kkultteok/en/nar_8ee0588544.mp3"
  },
  "꿀떡이는 딸기 냄새를 킁킁.": {
   "t": "Kkulddeok sniffs the strawberry.",
@@ -447,12 +447,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "빨강, 주황, 노랑, 초록, 파랑, 남색, 보라. 일곱 색이 반짝반짝 빛나요.": {
-  "t": "Red, orange, yellow, green, blue, indigo, violet. Seven colors sparkle and shine.",
-  "c": "audio/el/kkultteok/en/nar_397a5e81bc.mp3"
+  "t": "Red, orange, yellow, green, blue, dark blue, purple. Seven colors sparkle and shine.",
+  "c": "audio/el/kkultteok/en/nar_34d0b66ae8.mp3"
  },
  "비를 다 내린 아기 먹구름은 하얗게 변했어요.": {
-  "t": "After raining all its rain, the baby rain cloud turns white.",
-  "c": "audio/el/kkultteok/en/nar_d1e785e071.mp3"
+  "t": "The baby rain cloud ran out of rain and turned white.",
+  "c": "audio/el/kkultteok/en/nar_1b9eb5039d.mp3"
  },
  "하얀 아기 구름이 방긋 웃어요. 퐁!": {
   "t": "The little white cloud smiles. Pong!",
@@ -502,8 +502,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/agi_f13d7955fa.mp3"
  },
  "창밖에서 하얀 아기 구름이 둥실 날아와 달님 앞에 폭신하게 누웠어요.": {
-  "t": "Outside the window, the little white cloud floated over and lay down softly in front of the moon.",
-  "c": "audio/el/kkultteok/en/nar_f839444dde.mp3"
+  "t": "Outside the window, the little white cloud floated over and lay softly by the moon.",
+  "c": "audio/el/kkultteok/en/nar_6b68d4f32f.mp3"
  },
  "\"잘 자, 아기 구름!\" 다현이와 이현이가 소곤소곤 말했어요.": {
   "t": "\"Good night, little cloud!\" Dahyun and Ihyun whispered.",

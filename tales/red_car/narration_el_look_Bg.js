@@ -20,8 +20,8 @@ window.NARRATION_LOOK_CLIPS = Object.assign(window.NARRATION_LOOK_CLIPS || {}, {
    "c": "audio/el/red_car/look/Bg/en/child_1cd374348b.mp3"
   },
   "경찰차랑 소방차, 구급차랑 견인차도 다 여기 있네!": {
-   "t": "And the police car, the fire truck, the ambulance and the tow truck are all here too!",
-   "c": "audio/el/red_car/look/Bg/en/child_746c57a909.mp3"
+   "t": "The police car, fire truck, ambulance, and tow truck are here too!",
+   "c": "audio/el/red_car/look/Bg/en/child_6a20bd8caf.mp3"
   }
  }
 } });

@@ -69,7 +69,7 @@
   },
   {
    "text": "항아리를 톡 눌러 봐요. 무엇이 몇 개 나오는지 함께 세어요!",
-   "en": "Tap the jar. Let's count together what comes out and how many!"
+   "en": "Tap the jar. Let's count what comes out, and how many!"
   },
   {
    "text": "괭이가 하나, 둘, 셋! 농부와 아내는 손뼉을 쳤어요.",
@@ -121,7 +121,7 @@
   },
   {
    "text": "다섯 집 모두 쌀을 받고 활짝 웃었어요. 마을이 함께 행복해졌어요.",
-   "en": "All five houses got rice and smiled wide. The whole village was happy."
+   "en": "All five houses got rice and smiled big. The whole village was happy."
   },
   {
    "text": "소문을 들은 부잣집 주인이 농부를 불렀어요. \"그 항아리를 나한테 빌려주게!\"",
@@ -139,7 +139,7 @@
   },
   {
    "text": "마음씨 착한 농부는 웃으며 말했어요. \"필요하시면 쓰세요. 잘 쓰고 돌려주세요!\"",
-   "en": "The kind farmer said with a smile. \"Please use it, and bring it back!\"",
+   "en": "The kind farmer said with a smile. \"Use it if you need it. Please bring it back!\"",
    "segs": [
     [
      "nar",
@@ -147,11 +147,7 @@
     ],
     [
      "farmer",
-     "Please use it, and bring it back!"
-    ],
-    [
-     "nar",
-     "Tap the jar!"
+     "Use it if you need it. Please bring it back!"
     ]
    ]
   },
@@ -228,8 +224,8 @@
    "en": "Splash! The father fell headfirst into the jar. He was not hurt."
   },
   {
-   "text": "\"아버지가 어디 계시지?\" 항아리를 여덟 번 톡톡 눌러서 아버지를 세어 봐요!",
-   "en": "Where is Father? Tap the jar eight times and count the fathers!",
+   "text": "\"아버지가 어디 계시지?\" 항아리를 톡 눌러 봐요. 무엇이 몇 개 나오는지 함께 세어요!",
+   "en": "\"Where is Father?\" Tap the jar. Let's count what comes out, and how many!",
    "segs": [
     [
      "rich",
@@ -237,13 +233,9 @@
     ],
     [
      "nar",
-     "Tap the jar eight times and count the fathers!"
+     "Tap the jar. Let's count what comes out, and how many!"
     ]
    ]
-  },
-  {
-   "text": "\"아버지가 어디 계시지?\" 항아리를 톡 눌러 봐요. 무엇이 몇 개 나오는지 함께 세어요!",
-   "en": "\"Where is my father?\" Tap the jar. Let's count together what comes out and how many!"
   },
   {
    "text": "아버지가 하나, 둘, 셋, 넷, 다섯, 여섯, 일곱, 여덟! 여덟 명이나 되었어요.",
@@ -251,7 +243,7 @@
   },
   {
    "text": "\"내가 진짜 아버지다!\" \"아니야, 내가 진짜야!\" 모두 서로 자기가 진짜라고 우겼어요.",
-   "en": "I am the real father! No, I am the real one! Each one insisted he was the real father.",
+   "en": "I am the real father! No, I am the real one! Each one said he was the real father.",
    "segs": [
     [
      "father",
@@ -263,7 +255,7 @@
     ],
     [
      "nar",
-     "Each one insisted he was the real father."
+     "Each one said he was the real father."
     ]
    ]
   },
@@ -283,11 +275,11 @@
   },
   {
    "text": "부자는 지쳐서 외쳤어요. \"이게 다 항아리 때문이야! 이제 그만!\"",
-   "en": "The rich man was worn out and shouted. It is all because of this jar! Stop!",
+   "en": "The rich man was tired and shouted. It is all because of this jar! Stop!",
    "segs": [
     [
      "nar",
-     "The rich man was worn out and shouted."
+     "The rich man was tired and shouted."
     ],
     [
      "rich",
@@ -297,7 +289,7 @@
   },
   {
    "text": "쨍그랑! 항아리가 깨지자 일곱 명은 사라지고, 진짜 아버지만 남았어요.",
-   "en": "Crash! The jar broke. Seven fathers vanished, and only the real father was left."
+   "en": "Crash! The jar broke. Seven fathers went poof, and only the real father was left."
   },
   {
    "text": "\"아버지, 죄송해요. 욕심을 부려서 소동이 났어요.\"",
@@ -311,7 +303,7 @@
   },
   {
    "text": "부자는 농부를 찾아가 사과하고, 가진 것을 마을 사람들과 나누기로 했어요. 함께 잔치를 열어요!",
-   "en": "The rich man went to the farmer and said sorry. He decided to share what he had with the village. Let us have a party together!"
+   "en": "The rich man went to the farmer and said sorry. He chose to share his things with the village. Let's have a party together!"
   },
   {
    "text": "\"모두 고맙네!\" 모두 둘러앉아 맛있게 먹었어요.",
@@ -356,7 +348,7 @@
   "일곱!": "Seven!",
   "여덟!": "Eight!",
   "냠냠!": "Yum yum!",
-  "맛있다!": "Delicious!",
+  "맛있다!": "Yummy!",
   "요술 항아리": "The Magic Jar",
   "나누면 기쁨이 커져요": "Sharing makes joy grow",
   "나누면 기쁨이 커져요!": "Sharing makes joy grow!"

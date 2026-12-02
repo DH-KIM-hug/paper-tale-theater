@@ -17,17 +17,6 @@
    ]
   },
   {
-   "text": "사자 코를 톡 눌러 봐요!",
-   "en": "Tap the lion's nose!",
-   "segs": [
-    [
-     "nar",
-     "Tap the lion's nose!",
-     "happy:1.1"
-    ]
-   ]
-  },
-  {
    "text": "콧방울이 퐁! 그래도 사자는 쿨쿨 자요.",
    "en": "The nose bubble goes pop! But the lion keeps on sleeping.",
    "segs": [
@@ -46,28 +35,6 @@
      "nar",
      "A little mouse comes out for a walk. The grass is as big as a forest!",
      "happy:1.2"
-    ]
-   ]
-  },
-  {
-   "text": "화면을 톡톡 눌러서 폴짝폴짝 가 볼까요?",
-   "en": "Let's tap the screen and hop along!",
-   "segs": [
-    [
-     "nar",
-     "Let's tap the screen and hop along!",
-     "happy:1.1"
-    ]
-   ]
-  },
-  {
-   "text": "화면을 톡톡 눌러서 폴짝!",
-   "en": "Tap the screen to hop!",
-   "segs": [
-    [
-     "nar",
-     "Tap the screen to hop!",
-     "happy:1.1"
     ]
    ]
   },
@@ -148,28 +115,6 @@
    ]
   },
   {
-   "text": "생쥐를 톡 눌러서 부탁해 봐요.",
-   "en": "Tap the mouse to ask nicely.",
-   "segs": [
-    [
-     "nar",
-     "Tap the mouse to ask nicely.",
-     "happy:1.1"
-    ]
-   ]
-  },
-  {
-   "text": "생쥐를 톡 눌러 봐요!",
-   "en": "Tap the mouse!",
-   "segs": [
-    [
-     "nar",
-     "Tap the mouse!",
-     "happy:1.1"
-    ]
-   ]
-  },
-  {
    "text": "생쥐가 두 손을 모았어요. \"제발요, 사자님~\"",
    "en": "The mouse put both hands together. \"Please, Lion, please!\"",
    "segs": [
@@ -196,23 +141,12 @@
    ]
   },
   {
-   "text": "사자가 웃다가 앞발이 스르르 열렸어요. 앞발을 톡 눌러 봐요!",
-   "en": "The lion laughed, and the big paw slowly opened. Tap the paw!",
+   "text": "사자가 웃다가 앞발이 스르르 열렸어요.",
+   "en": "The lion laughed, and the big paw slowly opened.",
    "segs": [
     [
      "nar",
-     "The lion laughed, and the big paw slowly opened. Tap the paw!",
-     "happy:1.1"
-    ]
-   ]
-  },
-  {
-   "text": "사자 앞발을 톡 눌러 봐요!",
-   "en": "Tap the lion's paw!",
-   "segs": [
-    [
-     "nar",
-     "Tap the lion's paw!",
+     "The lion laughed, and the big paw slowly opened.",
      "happy:1.1"
     ]
    ]
@@ -234,11 +168,11 @@
   },
   {
    "text": "사자 발과 생쥐를 나란히 놓아 볼까요?",
-   "en": "Let's put the lion's paw and the mouse side by side!",
+   "en": "Let's put the lion's paw next to the mouse!",
    "segs": [
     [
      "nar",
-     "Let's put the lion's paw and the mouse side by side!",
+     "Let's put the lion's paw next to the mouse!",
      "happy:1.1"
     ]
    ]
@@ -366,7 +300,7 @@
   },
   {
    "text": "생쥐 이빨은 작지만 아주 튼튼해요. 사각사각 뭐든 갉을 수 있지요.",
-   "en": "The mouse's teeth are small, but very strong. Nibble, nibble! They can gnaw anything."
+   "en": "The mouse's teeth are small, but very strong. Nibble, nibble! They can chew through anything."
   },
   {
    "text": "좁은 구멍이 있어요. 쏙 들어갈 수 있는 건 누구일까요?",
@@ -392,11 +326,11 @@
   },
   {
    "text": "사자는 너무 커서 코가 쿵! 부딪혀요. 작은 친구는 누구지?",
-   "en": "The lion is too big. Bonk! Its nose bumps the hole. Who is the little friend?",
+   "en": "The lion is too big. Bonk! Its nose bumps into the hole. Who is the little friend?",
    "segs": [
     [
      "nar",
-     "The lion is too big. Bonk! Its nose bumps the hole. Who is the little friend?",
+     "The lion is too big. Bonk! Its nose bumps into the hole. Who is the little friend?",
      "happy:1.1"
     ]
    ]
@@ -466,11 +400,11 @@
   },
   {
    "text": "생쥐가 작은 이빨로 그물을 갉아요. 톡톡 눌러서 한 줄씩 끊어 봐요!",
-   "en": "The mouse gnaws the net with tiny teeth. Tap, tap to cut one rope at a time!",
+   "en": "The mouse chews the net with tiny teeth. Tap, tap to cut one rope at a time!",
    "segs": [
     [
      "nar",
-     "The mouse gnaws the net with tiny teeth. Tap, tap to cut one rope at a time!",
+     "The mouse chews the net with tiny teeth. Tap, tap to cut one rope at a time!",
      "happy:1.1"
     ]
    ]
@@ -587,11 +521,11 @@
   },
   {
    "text": "톡톡 눌러서 그물을 갉아요!",
-   "en": "Tap, tap to gnaw the net!",
+   "en": "Tap, tap to chew through the net!",
    "segs": [
     [
      "nar",
-     "Tap, tap to gnaw the net!",
+     "Tap, tap to chew through the net!",
      "happy:1.1"
     ]
    ]
@@ -657,23 +591,12 @@
    ]
   },
   {
-   "text": "톡톡 눌러서 달려요!",
-   "en": "Tap, tap to run!",
-   "segs": [
-    [
-     "nar",
-     "Tap, tap to run!",
-     "happy:1.1"
-    ]
-   ]
-  },
-  {
    "text": "바람을 가르며 초원을 달려요! 신난다!",
-   "en": "They race across the meadow through the wind! Yippee!",
+   "en": "They zoom across the meadow, cutting through the wind! Yippee!",
    "segs": [
     [
      "nar",
-     "They race across the meadow through the wind!",
+     "They zoom across the meadow, cutting through the wind!",
      "happy:1.4"
     ],
     [
@@ -696,11 +619,11 @@
   },
   {
    "text": "그날부터 사자와 생쥐는 둘도 없는 친구가 되었답니다.",
-   "en": "From that day on, the lion and the mouse were the best of friends.",
+   "en": "From that day on, the lion and the mouse were best friends.",
    "segs": [
     [
      "nar",
-     "From that day on, the lion and the mouse were the best of friends.",
+     "From that day on, the lion and the mouse were best friends.",
      "happy:1.3"
     ]
    ]
@@ -723,11 +646,11 @@
   },
   {
    "text": "생쥐가 작은 이빨로 그물을 갉아요. 사각사각, 한 줄씩 끊어요!",
-   "en": "The mouse gnaws the net with tiny teeth. Nibble, nibble, one rope at a time!",
+   "en": "The mouse chews through the net with tiny teeth. Nibble, nibble, one rope at a time!",
    "segs": [
     [
      "nar",
-     "The mouse gnaws the net with tiny teeth. Nibble, nibble, one rope at a time!",
+     "The mouse chews through the net with tiny teeth. Nibble, nibble, one rope at a time!",
      "happy:1.1"
     ]
    ]

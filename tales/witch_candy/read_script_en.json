@@ -106,11 +106,11 @@
     },
     {
      "text": "거리 끝 사탕 가게 창이 환하게 켜졌어요.",
-     "en": "At the end of the street, the candy shop window lit up bright.",
+     "en": "At the end of the street, the candy shop lit up bright.",
      "segs": [
       [
        "nar",
-       "At the end of the street, the candy shop window lit up bright.",
+       "At the end of the street, the candy shop lit up bright.",
        "toneup"
       ]
      ],
@@ -144,11 +144,11 @@
     },
     {
      "text": "다현이랑 친구들은 사탕 가게로 쪼르르 들어갔어요.",
-     "en": "Dahyun and her friends scurried right into the candy shop.",
+     "en": "Dahyun and her friends ran right into the candy shop.",
      "segs": [
       [
        "nar",
-       "Dahyun and her friends scurried right into the candy shop.",
+       "Dahyun and her friends ran right into the candy shop.",
        null
       ]
      ],
@@ -165,7 +165,7 @@
   },
   {
    "key": "R02_fire",
-   "card": "Bubble, Bubble, Cauldron",
+   "card": "Bubble, Bubble, Pot",
    "set": "wc_bg_kitchen",
    "enter": [
     "witch:look:present",
@@ -180,11 +180,11 @@
    "lines": [
     {
      "text": "오늘은 핼러윈 특별 사탕을 만들 거야. 먼저 솥을 끓여야지.",
-     "en": "Today we're making special Halloween candy. First, we have to get the cauldron bubbling.",
+     "en": "Today we're making special Halloween candy. First, we have to get the pot bubbling.",
      "segs": [
       [
        "witch",
-       "Today we're making special Halloween candy. First, we have to get the cauldron bubbling.",
+       "Today we're making special Halloween candy. First, we have to get the pot bubbling.",
        "happy"
       ]
      ],
@@ -211,11 +211,11 @@
     },
     {
      "text": "화르륵! 불이 활활, 솥이 뽀글뽀글 끓기 시작했어요.",
-     "en": "Whoosh! The fire blazed, and the cauldron began to bubble, bubble, bubble.",
+     "en": "Whoosh! The fire got big, and the pot went bubble, bubble.",
      "segs": [
       [
        "nar",
-       "Whoosh! The fire blazed, and the cauldron began to bubble, bubble, bubble.",
+       "Whoosh! The fire got big, and the pot went bubble, bubble.",
        "toneup"
       ]
      ],
@@ -246,7 +246,7 @@
   },
   {
    "key": "R03_shelf",
-   "card": "Eww, These Are Ingredients?",
+   "card": "Eww, Ingredients?",
    "set": "wc_bg_kitchen",
    "enter": [
     "shelf:show",
@@ -274,11 +274,16 @@
     },
     {
      "text": "히히, 색을 섞으면 다른 색 사탕이 돼. 먹으면 어떻게 되는지는… 비밀! 같이 만들까?",
-     "en": "Hee hee, mix the colours and you get a different colour candy. What happens when you eat it is... a secret! Shall we make some together?",
+     "en": "Hee hee, mix the colours and you get a different colour candy! What happens when you eat it? It's a secret! Shall we make some together?",
      "segs": [
       [
        "witch",
-       "Hee hee, mix the colours and you get a different colour candy. What happens when you eat it is... a secret! Shall we make some together?",
+       "Hee hee, mix the colours and you get a different colour candy!",
+       "happy"
+      ],
+      [
+       "witch",
+       "What happens when you eat it? It's a secret! Shall we make some together?",
        "happy"
       ]
      ],
@@ -343,11 +348,11 @@
     },
     {
      "text": "다현이는 아기 용 콧물이랑 빨간 소방차를 솥에 넣었어요. 뚝, 삐뽀삐뽀!",
-     "en": "Dahyun dropped baby dragon snot and the red fire truck into the cauldron. Drip, nee-naw nee-naw!",
+     "en": "Dahyun dropped baby dragon snot and the red fire truck into the pot. Drip, nee-naw nee-naw!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped baby dragon snot and the red fire truck into the cauldron. Drip, nee-naw nee-naw!",
+       "Dahyun dropped baby dragon snot and the red fire truck into the pot. Drip, nee-naw nee-naw!",
        null
       ]
      ],
@@ -380,11 +385,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -413,11 +418,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -538,11 +543,11 @@
     },
     {
      "text": "길을 데굴데굴 굴러가다 호박 등에 통!",
-     "en": "She rolled and rolled down the street and bonked into a pumpkin lantern!",
+     "en": "She rolled and rolled, then bonked into a pumpkin lantern!",
      "segs": [
       [
        "nar",
-       "She rolled and rolled down the street and bonked into a pumpkin lantern!",
+       "She rolled and rolled, then bonked into a pumpkin lantern!",
        "happy"
       ]
      ],
@@ -617,11 +622,11 @@
     },
     {
      "text": "다현이는 병아리 방귀랑 고무 오리를 솥에 넣었어요. 뿡, 꽥!",
-     "en": "Dahyun dropped the chick toots and the rubber duck into the cauldron. Toot, quack!",
+     "en": "Dahyun dropped the chick toots and the rubber duck into the pot. Toot, quack!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped the chick toots and the rubber duck into the cauldron. Toot, quack!",
+       "Dahyun dropped the chick toots and the rubber duck into the pot. Toot, quack!",
        null
       ]
      ],
@@ -636,11 +641,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -669,11 +674,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -860,11 +865,11 @@
     },
     {
      "text": "다현이는 괴물 응가랑 파란 생선을 솥에 넣었어요. 퐁, 첨벙!",
-     "en": "Dahyun dropped the monster poo and the blue fish into the cauldron. Plop, splash!",
+     "en": "Dahyun dropped the monster poo and the blue fish into the pot. Plop, splash!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped the monster poo and the blue fish into the cauldron. Plop, splash!",
+       "Dahyun dropped the monster poo and the blue fish into the pot. Plop, splash!",
        null
       ]
      ],
@@ -897,11 +902,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -930,11 +935,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -1122,11 +1127,11 @@
     },
     {
      "text": "다현이는 초록 개구리랑 파란 파도를 솥에 넣었어요. 개굴, 철썩!",
-     "en": "Dahyun dropped the green frog and the blue wave into the cauldron. Ribbit, splosh!",
+     "en": "Dahyun dropped the green frog and the blue wave into the pot. Ribbit, slosh!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped the green frog and the blue wave into the cauldron. Ribbit, splosh!",
+       "Dahyun dropped the green frog and the blue wave into the pot. Ribbit, slosh!",
        null
       ]
      ],
@@ -1141,11 +1146,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -1174,11 +1179,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -1189,11 +1194,11 @@
     },
     {
      "text": "초록이랑 파랑을 섞었더니 청록색이 됐어요!",
-     "en": "Green and blue mixed together made teal!",
+     "en": "Mixing green and blue made blue-green!",
      "segs": [
       [
        "nar",
-       "Green and blue mixed together made teal!",
+       "Mixing green and blue made blue-green!",
        "toneup"
       ]
      ],
@@ -1250,11 +1255,11 @@
    "lines": [
     {
      "text": "뿅! 다현이가 청록 개구리가 됐어요!",
-     "en": "Poof! Dahyun turned into a teal frog!",
+     "en": "Poof! Dahyun turned into a blue-green frog!",
      "segs": [
       [
        "nar",
-       "Poof! Dahyun turned into a teal frog!",
+       "Poof! Dahyun turned into a blue-green frog!",
        "toneup"
       ]
      ],
@@ -1299,11 +1304,11 @@
     },
     {
      "text": "폴짝, 폴짝, 폴짝! 지붕 위에서 손을 흔들었어요.",
-     "en": "Hop, hop, hop! She waved from up on the roof.",
+     "en": "Hop, hop, hop! She waved from the roof.",
      "segs": [
       [
        "nar",
-       "Hop, hop, hop! She waved from up on the roof.",
+       "Hop, hop, hop! She waved from the roof.",
        "happy"
       ]
      ],
@@ -1366,11 +1371,11 @@
     },
     {
      "text": "다현이는 아기 용 콧물이랑 노란 호박 등을 솥에 넣었어요. 뚝, 퐁!",
-     "en": "Dahyun dropped baby dragon snot and the yellow pumpkin lantern into the cauldron. Drip, plop!",
+     "en": "Dahyun dropped baby dragon snot and the yellow pumpkin lantern into the pot. Drip, plop!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped baby dragon snot and the yellow pumpkin lantern into the cauldron. Drip, plop!",
+       "Dahyun dropped baby dragon snot and the yellow pumpkin lantern into the pot. Drip, plop!",
        null
       ]
      ],
@@ -1403,11 +1408,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -1436,11 +1441,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -1451,11 +1456,11 @@
     },
     {
      "text": "빨강이랑 노랑을 섞었더니 주황색이 됐어요!",
-     "en": "Red and yellow mixed together made orange!",
+     "en": "Mixing red and yellow made orange!",
      "segs": [
       [
        "nar",
-       "Red and yellow mixed together made orange!",
+       "Mixing red and yellow made orange!",
        "toneup"
       ]
      ],
@@ -1628,11 +1633,11 @@
     },
     {
      "text": "다현이는 무당벌레랑 파란 생선을 솥에 넣었어요. 붕, 첨벙!",
-     "en": "Dahyun dropped the ladybug and the blue fish into the cauldron. Bzzz, splash!",
+     "en": "Dahyun dropped the ladybug and the blue fish into the pot. Bzzz, splash!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped the ladybug and the blue fish into the cauldron. Bzzz, splash!",
+       "Dahyun dropped the ladybug and the blue fish into the pot. Bzzz, splash!",
        null
       ]
      ],
@@ -1647,11 +1652,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -1680,11 +1685,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -1695,11 +1700,11 @@
     },
     {
      "text": "빨강이랑 파랑을 섞었더니 보라색이 됐어요!",
-     "en": "Red and blue mixed together made purple!",
+     "en": "Mixing red and blue made purple!",
      "segs": [
       [
        "nar",
-       "Red and blue mixed together made purple!",
+       "Mixing red and blue made purple!",
        "toneup"
       ]
      ],
@@ -1756,11 +1761,11 @@
    "lines": [
     {
      "text": "뿅! 다현이 등에 박쥐 날개가 돋았어요!",
-     "en": "Poof! On Dahyun's back, bat wings sprouted!",
+     "en": "Poof! Dahyun grew bat wings!",
      "segs": [
       [
        "nar",
-       "Poof! On Dahyun's back, bat wings sprouted!",
+       "Poof! Dahyun grew bat wings!",
        "toneup"
       ]
      ],
@@ -1805,11 +1810,11 @@
     },
     {
      "text": "박쥐 친구들이랑 달 앞을 빙글 돌았어요.",
-     "en": "She circled in front of the moon with her bat friends.",
+     "en": "She flew in circles by the moon with her bat friends.",
      "segs": [
       [
        "nar",
-       "She circled in front of the moon with her bat friends.",
+       "She flew in circles by the moon with her bat friends.",
        "happy"
       ]
      ],
@@ -1872,11 +1877,11 @@
     },
     {
      "text": "다현이는 빨간 소방차랑 초록 공룡을 솥에 넣었어요. 삐뽀삐뽀, 크앙!",
-     "en": "Dahyun dropped the red fire truck and the green dinosaur into the cauldron. Nee-naw nee-naw, rawr!",
+     "en": "Dahyun dropped the red fire truck and the green dinosaur into the pot. Nee-naw nee-naw, rawr!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped the red fire truck and the green dinosaur into the cauldron. Nee-naw nee-naw, rawr!",
+       "Dahyun dropped the red fire truck and the green dinosaur into the pot. Nee-naw nee-naw, rawr!",
        null
       ]
      ],
@@ -1891,11 +1896,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -1924,11 +1929,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -1939,11 +1944,11 @@
     },
     {
      "text": "빨강이랑 초록을 섞었더니 갈색이 됐어요!",
-     "en": "Red and green mixed together made brown!",
+     "en": "Mixing red and green made brown!",
      "segs": [
       [
        "nar",
-       "Red and green mixed together made brown!",
+       "Mixing red and green made brown!",
        "toneup"
       ]
      ],
@@ -2049,11 +2054,11 @@
     },
     {
      "text": "납작해졌다가… 뿅!",
-     "en": "She went flat as a pancake... then poof!",
+     "en": "She went flat... then poof!",
      "segs": [
       [
        "nar",
-       "She went flat as a pancake... then poof!",
+       "She went flat... then poof!",
        "happy"
       ]
      ],
@@ -2129,11 +2134,11 @@
     },
     {
      "text": "다현이는 병아리 방귀랑 구운 초록 대파를 솥에 넣었어요. 뿡, 지글지글!",
-     "en": "Dahyun dropped chick toots and the grilled green onion into the cauldron. Toot, sizzle!",
+     "en": "Dahyun dropped chick toots and the grilled green onion into the pot. Toot, sizzle!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped chick toots and the grilled green onion into the cauldron. Toot, sizzle!",
+       "Dahyun dropped chick toots and the grilled green onion into the pot. Toot, sizzle!",
        "happy"
       ]
      ],
@@ -2148,11 +2153,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -2181,11 +2186,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -2196,11 +2201,11 @@
     },
     {
      "text": "초록이랑 노랑을 섞었더니 연두색이 됐어요!",
-     "en": "Green and yellow mixed together made lime green!",
+     "en": "Mixing green and yellow made yellow-green!",
      "segs": [
       [
        "nar",
-       "Green and yellow mixed together made lime green!",
+       "Mixing green and yellow made yellow-green!",
        "toneup"
       ]
      ],
@@ -2257,11 +2262,11 @@
    "lines": [
     {
      "text": "뿅! 다현이가 동그란 연두 키위가 됐어요!",
-     "en": "Poof! Dahyun turned into a round lime-green kiwi!",
+     "en": "Poof! Dahyun turned into a round yellow-green kiwi!",
      "segs": [
       [
        "nar",
-       "Poof! Dahyun turned into a round lime-green kiwi!",
+       "Poof! Dahyun turned into a round yellow-green kiwi!",
        "toneup"
       ]
      ],
@@ -2373,11 +2378,11 @@
     },
     {
      "text": "다현이는 초록 공룡이랑 구운 초록 대파를 솥에 넣었어요. 쿵, 지글지글!",
-     "en": "Dahyun dropped the green dinosaur and the grilled green onion into the cauldron. Stomp, sizzle!",
+     "en": "Dahyun dropped the green dinosaur and the grilled green onion into the pot. Stomp, sizzle!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped the green dinosaur and the grilled green onion into the cauldron. Stomp, sizzle!",
+       "Dahyun dropped the green dinosaur and the grilled green onion into the pot. Stomp, sizzle!",
        "happy"
       ]
      ],
@@ -2392,11 +2397,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -2425,11 +2430,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -2616,11 +2621,11 @@
     },
     {
      "text": "솥 물이 쏴아, 다시 맑아졌어요.",
-     "en": "Whoosh, the cauldron water turned clear again.",
+     "en": "Whoosh, the water in the pot turned clear again.",
      "segs": [
       [
        "nar",
-       "Whoosh, the cauldron water turned clear again.",
+       "Whoosh, the water in the pot turned clear again.",
        null
       ]
      ],
@@ -2631,11 +2636,11 @@
     },
     {
      "text": "다현이는 아기 용 콧물이랑 빨간 소방차를 솥에 넣었어요. 뚝, 삐뽀삐뽀!",
-     "en": "Dahyun dropped baby dragon snot and the red fire truck into the cauldron. Drip, nee-naw nee-naw!",
+     "en": "Dahyun dropped baby dragon snot and the red fire truck into the pot. Drip, nee-naw nee-naw!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped baby dragon snot and the red fire truck into the cauldron. Drip, nee-naw nee-naw!",
+       "Dahyun dropped baby dragon snot and the red fire truck into the pot. Drip, nee-naw nee-naw!",
        null
       ]
      ],
@@ -2668,11 +2673,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -2701,11 +2706,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -2844,11 +2849,11 @@
     },
     {
      "text": "솥 물이 쏴아, 다시 맑아졌어요.",
-     "en": "Whoosh, the cauldron water turned clear again.",
+     "en": "Whoosh, the water in the pot turned clear again.",
      "segs": [
       [
        "nar",
-       "Whoosh, the cauldron water turned clear again.",
+       "Whoosh, the water in the pot turned clear again.",
        null
       ]
      ],
@@ -2859,11 +2864,11 @@
     },
     {
      "text": "다현이는 병아리 방귀랑 고무 오리를 솥에 넣었어요. 뿡, 꽥!",
-     "en": "Dahyun dropped the chick toots and the rubber duck into the cauldron. Toot, quack!",
+     "en": "Dahyun dropped the chick toots and the rubber duck into the pot. Toot, quack!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped the chick toots and the rubber duck into the cauldron. Toot, quack!",
+       "Dahyun dropped the chick toots and the rubber duck into the pot. Toot, quack!",
        null
       ]
      ],
@@ -2878,11 +2883,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -2911,11 +2916,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -3054,11 +3059,11 @@
     },
     {
      "text": "솥 물이 쏴아, 다시 맑아졌어요.",
-     "en": "Whoosh, the cauldron water turned clear again.",
+     "en": "Whoosh, the water in the pot turned clear again.",
      "segs": [
       [
        "nar",
-       "Whoosh, the cauldron water turned clear again.",
+       "Whoosh, the water in the pot turned clear again.",
        null
       ]
      ],
@@ -3069,11 +3074,11 @@
     },
     {
      "text": "다현이는 괴물 응가랑 파란 생선을 솥에 넣었어요. 퐁, 첨벙!",
-     "en": "Dahyun dropped the monster poo and the blue fish into the cauldron. Plop, splash!",
+     "en": "Dahyun dropped the monster poo and the blue fish into the pot. Plop, splash!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped the monster poo and the blue fish into the cauldron. Plop, splash!",
+       "Dahyun dropped the monster poo and the blue fish into the pot. Plop, splash!",
        null
       ]
      ],
@@ -3106,11 +3111,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -3139,11 +3144,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -3282,11 +3287,11 @@
     },
     {
      "text": "솥 물이 쏴아, 다시 맑아졌어요.",
-     "en": "Whoosh, the cauldron water turned clear again.",
+     "en": "Whoosh, the water in the pot turned clear again.",
      "segs": [
       [
        "nar",
-       "Whoosh, the cauldron water turned clear again.",
+       "Whoosh, the water in the pot turned clear again.",
        null
       ]
      ],
@@ -3297,11 +3302,11 @@
     },
     {
      "text": "다현이는 초록 개구리랑 파란 파도를 솥에 넣었어요. 개굴, 철썩!",
-     "en": "Dahyun dropped the green frog and the blue wave into the cauldron. Ribbit, splosh!",
+     "en": "Dahyun dropped the green frog and the blue wave into the pot. Ribbit, slosh!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped the green frog and the blue wave into the cauldron. Ribbit, splosh!",
+       "Dahyun dropped the green frog and the blue wave into the pot. Ribbit, slosh!",
        null
       ]
      ],
@@ -3316,11 +3321,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -3349,11 +3354,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -3364,11 +3369,11 @@
     },
     {
      "text": "초록이랑 파랑을 섞었더니 청록색이 됐어요!",
-     "en": "Green and blue mixed together made teal!",
+     "en": "Mixing green and blue made blue-green!",
      "segs": [
       [
        "nar",
-       "Green and blue mixed together made teal!",
+       "Mixing green and blue made blue-green!",
        "toneup"
       ]
      ],
@@ -3410,11 +3415,11 @@
    "lines": [
     {
      "text": "뿅! 다현이가 청록 개구리가 됐어요!",
-     "en": "Poof! Dahyun turned into a teal frog!",
+     "en": "Poof! Dahyun turned into a blue-green frog!",
      "segs": [
       [
        "nar",
-       "Poof! Dahyun turned into a teal frog!",
+       "Poof! Dahyun turned into a blue-green frog!",
        "toneup"
       ]
      ],
@@ -3492,11 +3497,11 @@
     },
     {
      "text": "솥 물이 쏴아, 다시 맑아졌어요.",
-     "en": "Whoosh, the cauldron water turned clear again.",
+     "en": "Whoosh, the water in the pot turned clear again.",
      "segs": [
       [
        "nar",
-       "Whoosh, the cauldron water turned clear again.",
+       "Whoosh, the water in the pot turned clear again.",
        null
       ]
      ],
@@ -3507,11 +3512,11 @@
     },
     {
      "text": "다현이는 아기 용 콧물이랑 노란 호박 등을 솥에 넣었어요. 뚝, 퐁!",
-     "en": "Dahyun dropped baby dragon snot and the yellow pumpkin lantern into the cauldron. Drip, plop!",
+     "en": "Dahyun dropped baby dragon snot and the yellow pumpkin lantern into the pot. Drip, plop!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped baby dragon snot and the yellow pumpkin lantern into the cauldron. Drip, plop!",
+       "Dahyun dropped baby dragon snot and the yellow pumpkin lantern into the pot. Drip, plop!",
        null
       ]
      ],
@@ -3544,11 +3549,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -3577,11 +3582,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -3592,11 +3597,11 @@
     },
     {
      "text": "빨강이랑 노랑을 섞었더니 주황색이 됐어요!",
-     "en": "Red and yellow mixed together made orange!",
+     "en": "Mixing red and yellow made orange!",
      "segs": [
       [
        "nar",
-       "Red and yellow mixed together made orange!",
+       "Mixing red and yellow made orange!",
        "toneup"
       ]
      ],
@@ -3720,11 +3725,11 @@
     },
     {
      "text": "솥 물이 쏴아, 다시 맑아졌어요.",
-     "en": "Whoosh, the cauldron water turned clear again.",
+     "en": "Whoosh, the water in the pot turned clear again.",
      "segs": [
       [
        "nar",
-       "Whoosh, the cauldron water turned clear again.",
+       "Whoosh, the water in the pot turned clear again.",
        null
       ]
      ],
@@ -3735,11 +3740,11 @@
     },
     {
      "text": "다현이는 무당벌레랑 파란 생선을 솥에 넣었어요. 붕, 첨벙!",
-     "en": "Dahyun dropped the ladybug and the blue fish into the cauldron. Bzzz, splash!",
+     "en": "Dahyun dropped the ladybug and the blue fish into the pot. Bzzz, splash!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped the ladybug and the blue fish into the cauldron. Bzzz, splash!",
+       "Dahyun dropped the ladybug and the blue fish into the pot. Bzzz, splash!",
        null
       ]
      ],
@@ -3754,11 +3759,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -3787,11 +3792,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -3802,11 +3807,11 @@
     },
     {
      "text": "빨강이랑 파랑을 섞었더니 보라색이 됐어요!",
-     "en": "Red and blue mixed together made purple!",
+     "en": "Mixing red and blue made purple!",
      "segs": [
       [
        "nar",
-       "Red and blue mixed together made purple!",
+       "Mixing red and blue made purple!",
        "toneup"
       ]
      ],
@@ -3848,11 +3853,11 @@
    "lines": [
     {
      "text": "뿅! 다현이 등에 박쥐 날개가 돋았어요!",
-     "en": "Poof! On Dahyun's back, bat wings sprouted!",
+     "en": "Poof! Dahyun grew bat wings!",
      "segs": [
       [
        "nar",
-       "Poof! On Dahyun's back, bat wings sprouted!",
+       "Poof! Dahyun grew bat wings!",
        "toneup"
       ]
      ],
@@ -3930,11 +3935,11 @@
     },
     {
      "text": "솥 물이 쏴아, 다시 맑아졌어요.",
-     "en": "Whoosh, the cauldron water turned clear again.",
+     "en": "Whoosh, the water in the pot turned clear again.",
      "segs": [
       [
        "nar",
-       "Whoosh, the cauldron water turned clear again.",
+       "Whoosh, the water in the pot turned clear again.",
        null
       ]
      ],
@@ -3945,11 +3950,11 @@
     },
     {
      "text": "다현이는 빨간 소방차랑 초록 공룡을 솥에 넣었어요. 삐뽀삐뽀, 크앙!",
-     "en": "Dahyun dropped the red fire truck and the green dinosaur into the cauldron. Nee-naw nee-naw, rawr!",
+     "en": "Dahyun dropped the red fire truck and the green dinosaur into the pot. Nee-naw nee-naw, rawr!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped the red fire truck and the green dinosaur into the cauldron. Nee-naw nee-naw, rawr!",
+       "Dahyun dropped the red fire truck and the green dinosaur into the pot. Nee-naw nee-naw, rawr!",
        null
       ]
      ],
@@ -3964,11 +3969,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -3997,11 +4002,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -4012,11 +4017,11 @@
     },
     {
      "text": "빨강이랑 초록을 섞었더니 갈색이 됐어요!",
-     "en": "Red and green mixed together made brown!",
+     "en": "Mixing red and green made brown!",
      "segs": [
       [
        "nar",
-       "Red and green mixed together made brown!",
+       "Mixing red and green made brown!",
        "toneup"
       ]
      ],
@@ -4140,11 +4145,11 @@
     },
     {
      "text": "솥 물이 쏴아, 다시 맑아졌어요.",
-     "en": "Whoosh, the cauldron water turned clear again.",
+     "en": "Whoosh, the water in the pot turned clear again.",
      "segs": [
       [
        "nar",
-       "Whoosh, the cauldron water turned clear again.",
+       "Whoosh, the water in the pot turned clear again.",
        null
       ]
      ],
@@ -4155,11 +4160,11 @@
     },
     {
      "text": "다현이는 병아리 방귀랑 구운 초록 대파를 솥에 넣었어요. 뿡, 지글지글!",
-     "en": "Dahyun dropped chick toots and the grilled green onion into the cauldron. Toot, sizzle!",
+     "en": "Dahyun dropped chick toots and the grilled green onion into the pot. Toot, sizzle!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped chick toots and the grilled green onion into the cauldron. Toot, sizzle!",
+       "Dahyun dropped chick toots and the grilled green onion into the pot. Toot, sizzle!",
        "happy"
       ]
      ],
@@ -4174,11 +4179,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -4207,11 +4212,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -4222,11 +4227,11 @@
     },
     {
      "text": "초록이랑 노랑을 섞었더니 연두색이 됐어요!",
-     "en": "Green and yellow mixed together made lime green!",
+     "en": "Mixing green and yellow made yellow-green!",
      "segs": [
       [
        "nar",
-       "Green and yellow mixed together made lime green!",
+       "Mixing green and yellow made yellow-green!",
        "toneup"
       ]
      ],
@@ -4268,11 +4273,11 @@
    "lines": [
     {
      "text": "뿅! 다현이가 동그란 연두 키위가 됐어요!",
-     "en": "Poof! Dahyun turned into a round lime-green kiwi!",
+     "en": "Poof! Dahyun turned into a round yellow-green kiwi!",
      "segs": [
       [
        "nar",
-       "Poof! Dahyun turned into a round lime-green kiwi!",
+       "Poof! Dahyun turned into a round yellow-green kiwi!",
        "toneup"
       ]
      ],
@@ -4350,11 +4355,11 @@
     },
     {
      "text": "솥 물이 쏴아, 다시 맑아졌어요.",
-     "en": "Whoosh, the cauldron water turned clear again.",
+     "en": "Whoosh, the water in the pot turned clear again.",
      "segs": [
       [
        "nar",
-       "Whoosh, the cauldron water turned clear again.",
+       "Whoosh, the water in the pot turned clear again.",
        null
       ]
      ],
@@ -4365,11 +4370,11 @@
     },
     {
      "text": "다현이는 초록 공룡이랑 구운 초록 대파를 솥에 넣었어요. 쿵, 지글지글!",
-     "en": "Dahyun dropped the green dinosaur and the grilled green onion into the cauldron. Stomp, sizzle!",
+     "en": "Dahyun dropped the green dinosaur and the grilled green onion into the pot. Stomp, sizzle!",
      "segs": [
       [
        "nar",
-       "Dahyun dropped the green dinosaur and the grilled green onion into the cauldron. Stomp, sizzle!",
+       "Dahyun dropped the green dinosaur and the grilled green onion into the pot. Stomp, sizzle!",
        "happy"
       ]
      ],
@@ -4384,11 +4389,11 @@
     },
     {
      "text": "하나, 둘! 솥 물이 빙글빙글 돌며 색이 변했어요.",
-     "en": "One, two! The cauldron water swirled round and round, and its colour changed.",
+     "en": "One, two! The water swirled round and round, and changed colour.",
      "segs": [
       [
        "nar",
-       "One, two! The cauldron water swirled round and round, and its colour changed.",
+       "One, two! The water swirled round and round, and changed colour.",
        "toneup"
       ]
      ],
@@ -4417,11 +4422,11 @@
     },
     {
      "text": "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.",
-     "en": "Pop! Candies came popping out of the cauldron.",
+     "en": "Pop! Candy popped out of the pot!",
      "segs": [
       [
        "nar",
-       "Pop! Candies came popping out of the cauldron.",
+       "Pop! Candy popped out of the pot!",
        "toneup"
       ]
      ],
@@ -4557,11 +4562,11 @@
     },
     {
      "text": "전부 다요?",
-     "en": "Every single one?",
+     "en": "All of them?",
      "segs": [
       [
        "kid",
-       "Every single one?",
+       "All of them?",
        null
       ]
      ],
@@ -4809,11 +4814,11 @@
     },
     {
      "text": "솥에서 사탕이 퐁퐁퐁 쏟아졌어요. 모두 하나씩… 마녀는 두 개!",
-     "en": "Candy came pouring out of the cauldron, pop, pop, pop. One for everyone... and two for the witch!",
+     "en": "Candy poured out of the pot, pop, pop, pop. One for everyone... and two for the witch!",
      "segs": [
       [
        "nar",
-       "Candy came pouring out of the cauldron, pop, pop, pop. One for everyone... and two for the witch!",
+       "Candy poured out of the pot, pop, pop, pop. One for everyone... and two for the witch!",
        "happy"
       ]
      ],
@@ -4872,11 +4877,11 @@
     },
     {
      "text": "다현이 덕분에 사탕이 가득! 내년에도 같이 섞자.",
-     "en": "Thanks to Dahyun, we have candy galore! Let's mix again next year.",
+     "en": "Thanks to Dahyun, we have lots of candy! Let's mix again next year.",
      "segs": [
       [
        "witch",
-       "Thanks to Dahyun, we have candy galore! Let's mix again next year.",
+       "Thanks to Dahyun, we have lots of candy! Let's mix again next year.",
        "happy"
       ]
      ],

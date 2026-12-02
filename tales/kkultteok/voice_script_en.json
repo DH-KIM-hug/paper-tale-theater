@@ -79,7 +79,7 @@
   },
   {
    "text": "김이 뭉치고, 뭉치고… 퐁! 구름이 됐어요.",
-   "en": "The steam rolls together, and together... Pong! It turns into a cloud."
+   "en": "The steam gathers, and gathers... Pong! It turns into a cloud."
   },
   {
    "text": "\"구름이 여기서 오는구나!\"",
@@ -281,11 +281,11 @@
   },
   {
    "text": "\"나는 안 나갈래. 다들 비를 싫어하잖아.\"",
-   "en": "I don't want to go. Everybody hates rain.",
+   "en": "I don't want to go. Nobody likes rain.",
    "segs": [
     [
      "dark",
-     "I don't want to go. Everybody hates rain."
+     "I don't want to go. Nobody likes rain."
     ]
    ]
   },
@@ -492,7 +492,7 @@
   },
   {
    "text": "비를 다 내린 아기 먹구름은 하얗게 변했어요.",
-   "en": "After raining all its rain, the baby rain cloud turns white."
+   "en": "The baby rain cloud ran out of rain and turned white."
   },
   {
    "text": "하얀 아기 구름이 방긋 웃어요. 퐁!",
@@ -592,7 +592,7 @@
   },
   {
    "text": "남색!",
-   "en": "Indigo!"
+   "en": "Dark blue!"
   },
   {
    "text": "보라!",
@@ -614,7 +614,7 @@
   },
   {
    "text": "창밖에서 하얀 아기 구름이 둥실 날아와 달님 앞에 폭신하게 누웠어요.",
-   "en": "Outside the window, the little white cloud floated over and lay down softly in front of the moon."
+   "en": "Outside the window, the little white cloud floated over and lay softly by the moon."
   },
   {
    "text": "\"잘 자, 아기 구름!\" 다현이와 이현이가 소곤소곤 말했어요.",
@@ -642,7 +642,7 @@
   "강아지!": "Puppy!",
   "고래!": "Whale!",
   "꿀꺽!": "Gulp!",
-  "남색!": "Indigo!",
+  "남색!": "Dark blue!",
   "노랑!": "Yellow!",
   "땡!": "Ding!",
   "똑!": "Drip!",

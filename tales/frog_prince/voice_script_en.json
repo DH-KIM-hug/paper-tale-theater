@@ -1,19 +1,19 @@
 {
  "voices": {
   "nar": "gnWujHp24oqX3I03lRbU",
-  "prin": "Lb7qkOn5hF8p7qfCDH8q",
-  "frog": "bIHbv24MWmeRgasZH58o",
-  "king": "5ON5Fnz24cnOozEQfGAm",
-  "prince": "cjVigY5qzO86Huf0OWal"
+  "prin": "UiDW9qKjB9LaJDdoINsZ",
+  "frog": "1SM7GgM6IMuvQlz2BwM3",
+  "king": "qAZH0aMXY8tw1QufPN0D",
+  "prince": "c6SfcYrb2t09NHXiT80T"
  },
  "lines": [
   {
    "text": "옛날 어느 성에 금빛 공을 가장 좋아하는 공주가 살았어요.",
-   "en": "Once upon a time, in a castle, there lived a princess who loved her golden ball more than anything.",
+   "en": "Once upon a time, there was a princess in a castle. She loved her golden ball most of all.",
    "segs": [
     [
      "nar",
-     "Once upon a time, in a castle, there lived a princess who loved her golden ball more than anything.",
+     "Once upon a time, there was a princess in a castle. She loved her golden ball most of all.",
      null
     ]
    ]
@@ -75,11 +75,11 @@
   },
   {
    "text": "어느 날, 공주는 숲속 샘가에서 공놀이를 했어요.",
-   "en": "One day, the princess played with her ball beside a spring in the forest.",
+   "en": "One day, the princess played ball by a spring in the forest.",
    "segs": [
     [
      "nar",
-     "One day, the princess played with her ball beside a spring in the forest.",
+     "One day, the princess played ball by a spring in the forest.",
      null
     ]
    ]
@@ -97,11 +97,11 @@
   },
   {
    "text": "공이 샘 속으로 풍덩! 금공이 깊은 물속으로 가라앉았어요.",
-   "en": "Splash! The ball fell into the spring and sank deep down into the water.",
+   "en": "Splash! The ball fell into the spring. It sank deep into the water.",
    "segs": [
     [
      "nar",
-     "Splash! The ball fell into the spring and sank deep down into the water.",
+     "Splash! The ball fell into the spring. It sank deep into the water.",
      null
     ]
    ]
@@ -119,11 +119,11 @@
   },
   {
    "text": "그때 샘물 위로 초록 개구리가 고개를 내밀었어요.",
-   "en": "Just then, a green frog poked his head up out of the water.",
+   "en": "Just then, a green frog popped his head out of the water.",
    "segs": [
     [
      "nar",
-     "Just then, a green frog poked his head up out of the water.",
+     "Just then, a green frog popped his head out of the water.",
      null
     ]
    ]
@@ -152,11 +152,11 @@
   },
   {
    "text": "내가 공을 찾아 줄게. 대신 나랑 친구가 되고, 같이 먹고, 한 침대에서 자 줄래?",
-   "en": "I'll get your ball for you. But in return, will you be my friend, eat with me, and let me sleep in your bed?",
+   "en": "I'll find your ball! Then will you be my friend, eat with me, and let me sleep in your bed?",
    "segs": [
     [
      "frog",
-     "I'll get your ball for you. But in return, will you be my friend, eat with me, and let me sleep in your bed?",
+     "I'll find your ball! Then will you be my friend, eat with me, and let me sleep in your bed?",
      null
     ]
    ]
@@ -174,11 +174,11 @@
   },
   {
    "text": "개구리는 풍덩 물속으로 들어가 금공을 물고 올라왔어요.",
-   "en": "The frog dived into the water, splash, and came back up with the golden ball in his mouth.",
+   "en": "The frog dived in. Splash! He came up with the golden ball in his mouth.",
    "segs": [
     [
      "nar",
-     "The frog dived into the water, splash, and came back up with the golden ball in his mouth.",
+     "The frog dived in. Splash! He came up with the golden ball in his mouth.",
      null
     ]
    ]
@@ -218,11 +218,11 @@
   },
   {
    "text": "저녁 식사 때, 문 밖에서 폴짝폴짝 소리가 났어요. 똑똑!",
-   "en": "At supper time, there came a hop, hop sound outside the door. Knock, knock!",
+   "en": "At dinnertime, there was a hop, hop sound outside the door. Knock, knock!",
    "segs": [
     [
      "nar",
-     "At supper time, there came a hop, hop sound outside the door. Knock, knock!",
+     "At dinnertime, there was a hop, hop sound outside the door. Knock, knock!",
      null
     ]
    ]
@@ -273,22 +273,22 @@
   },
   {
    "text": "개구리가 금공을 찾아 주면… 친구가 되겠다고 했어요.",
-   "en": "I said that if the frog found my golden ball... I would be his friend.",
+   "en": "I said I'd be his friend if the frog found my golden ball.",
    "segs": [
     [
      "prin",
-     "I said that if the frog found my golden ball... I would be his friend.",
+     "I said I'd be his friend if the frog found my golden ball.",
      "sad"
     ]
    ]
   },
   {
    "text": "약속은 지켜야 한단다. 도와준 친구에게는 더욱 그렇지.",
-   "en": "A promise must be kept. Even more so to a friend who helped you.",
+   "en": "You must keep a promise. Especially to a friend who helped you.",
    "segs": [
     [
      "king",
-     "A promise must be kept. Even more so to a friend who helped you.",
+     "You must keep a promise. Especially to a friend who helped you.",
      null
     ]
    ]
@@ -339,11 +339,11 @@
   },
   {
    "text": "빵이 세 개! 너 하나, 나 하나, 남은 하나는 나눠 먹자.",
-   "en": "Three buns! One for you, one for me, and we'll share the last one.",
+   "en": "Three buns! One for you. One for me. And one to share!",
    "segs": [
     [
      "prin",
-     "Three buns! One for you, one for me, and we'll share the last one.",
+     "Three buns! One for you. One for me. And one to share!",
      "happy"
     ]
    ]
@@ -361,11 +361,11 @@
   },
   {
    "text": "밤이 되자 개구리가 공주의 방까지 따라왔어요.",
-   "en": "When night came, the frog followed the princess all the way to her room.",
+   "en": "When night came, the frog followed the princess to her room.",
    "segs": [
     [
      "nar",
-     "When night came, the frog followed the princess all the way to her room.",
+     "When night came, the frog followed the princess to her room.",
      null
     ]
    ]
@@ -405,22 +405,22 @@
   },
   {
    "text": "개구리는 폴짝폴짝 베개 위로 뛰어올랐어요. 푹신한 베개 위에 포옥!",
-   "en": "Hop, hop! The frog jumped up onto the pillow all by himself. Plop! He landed softly on the fluffy pillow!",
+   "en": "Hop, hop! The frog jumped onto the pillow. Plop! So soft and fluffy!",
    "segs": [
     [
      "nar",
-     "Hop, hop! The frog jumped up onto the pillow all by himself. Plop! He landed softly on the fluffy pillow!",
+     "Hop, hop! The frog jumped onto the pillow. Plop! So soft and fluffy!",
      null
     ]
    ]
   },
   {
    "text": "고마워요. 나는 마법에 걸린 왕자였어요. 약속을 지켜 줘서 마법이 풀렸어요.",
-   "en": "Thank you. I was a prince under a spell. Because you kept your promise, the spell is broken.",
+   "en": "Thank you! I was a prince under a spell. You kept your promise, so the spell is broken.",
    "segs": [
     [
      "prince",
-     "Thank you. I was a prince under a spell. Because you kept your promise, the spell is broken.",
+     "Thank you! I was a prince under a spell. You kept your promise, so the spell is broken.",
      "happy"
     ]
    ]
@@ -471,11 +471,11 @@
   },
   {
    "text": "둘은 금공을 주고받으며 오래오래 사이좋게 지냈답니다.",
-   "en": "And the two of them tossed the golden ball back and forth and were the best of friends for a long, long time.",
+   "en": "They tossed the golden ball back and forth. They were best friends for a long, long time.",
    "segs": [
     [
      "nar",
-     "And the two of them tossed the golden ball back and forth and were the best of friends for a long, long time.",
+     "They tossed the golden ball back and forth. They were best friends for a long, long time.",
      "happy"
     ]
    ]

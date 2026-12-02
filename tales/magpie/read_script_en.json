@@ -40,11 +40,11 @@
     {
      "text": "옛날 옛날, 마음씨 고운 선비가 과거를 보러 먼 길을 떠났어요.",
      "src": "reuse",
-     "en": "Once upon a time, a kind young scholar set off on a long journey to take the royal exam.",
+     "en": "Once upon a time, a kind scholar walked far to take an official test.",
      "segs": [
       [
        "nar",
-       "Once upon a time, a kind young scholar set off on a long journey to take the royal exam.",
+       "Once upon a time, a kind scholar walked far to take an official test.",
        null
       ]
      ],
@@ -56,11 +56,11 @@
     {
      "text": "봄 햇살이 따뜻하고, 길가에는 들꽃이 활짝활짝 피어 있었어요.",
      "src": "new",
-     "en": "The spring sun was warm, and wildflowers bloomed wide, wide open along the path.",
+     "en": "The spring sun was warm, and wildflowers bloomed all along the path.",
      "segs": [
       [
        "nar",
-       "The spring sun was warm, and wildflowers bloomed wide, wide open along the path.",
+       "The spring sun was warm, and wildflowers bloomed all along the path.",
        null
       ]
      ]
@@ -68,11 +68,11 @@
     {
      "text": "저벅저벅. 산 넘고 물 건너, 선비는 깊은 산속으로 들어갔어요.",
      "src": "reuse",
-     "en": "Step, step. Over hills and across streams, the scholar walked deep into the mountains.",
+     "en": "Step, step. Over hills and streams, the scholar walked deep into the mountains.",
      "segs": [
       [
        "nar",
-       "Step, step. Over hills and across streams, the scholar walked deep into the mountains.",
+       "Step, step. Over hills and streams, the scholar walked deep into the mountains.",
        null
       ]
      ],
@@ -96,11 +96,11 @@
     {
      "text": "그때 어디선가 까악까악, 다급한 까치 소리가 들렸어요.",
      "src": "new",
-     "en": "Then, from somewhere, came a frantic caw-caw, the cry of a magpie.",
+     "en": "Then, from somewhere, a magpie cried out for help, caw, caw!",
      "segs": [
       [
        "nar",
-       "Then, from somewhere, came a frantic caw-caw, the cry of a magpie.",
+       "Then, from somewhere, a magpie cried out for help, caw, caw!",
        null
       ]
      ],
@@ -175,11 +175,11 @@
     {
      "text": "큰 소나무 위 둥지에 아기 까치들이 있어요. 그런데 구렁이가 스르르 올라가고 있어요!",
      "src": "reuse",
-     "en": "High in the big pine tree was a nest of baby magpies. And a big snake was slithering up toward it!",
+     "en": "Baby magpies are in a nest high up in the pine tree. A big snake is creeping up toward them!",
      "segs": [
       [
        "nar",
-       "High in the big pine tree was a nest of baby magpies. And a big snake was slithering up toward it!",
+       "Baby magpies are in a nest high up in the pine tree. A big snake is creeping up toward them!",
        null
       ]
      ],
@@ -194,11 +194,11 @@
     {
      "text": "엄마 까치는 둥지를 지키고, 아빠 까치는 둥지 둘레를 빙빙 돌며 울었어요.",
      "src": "new",
-     "en": "Mama Magpie guarded the nest, while Papa Magpie circled round and round it, crying out.",
+     "en": "Mama Magpie guarded the nest. Papa Magpie flew round and round it, crying.",
      "segs": [
       [
        "nar",
-       "Mama Magpie guarded the nest, while Papa Magpie circled round and round it, crying out.",
+       "Mama Magpie guarded the nest. Papa Magpie flew round and round it, crying.",
        null
       ]
      ],
@@ -241,11 +241,11 @@
     {
      "text": "선비는 후우 숨을 고르고, 활시위를 팽팽 당겼어요.",
      "src": "new",
-     "en": "The scholar took a deep breath, whoo, and pulled the bowstring back, tight, tight.",
+     "en": "The scholar took a deep breath, whoo, and pulled his bow back, tight, tight.",
      "segs": [
       [
        "nar",
-       "The scholar took a deep breath, whoo, and pulled the bowstring back, tight, tight.",
+       "The scholar took a deep breath, whoo, and pulled his bow back, tight, tight.",
        null
       ]
      ],
@@ -270,11 +270,11 @@
     {
      "text": "쉬익, 탁! 화살이 구렁이 바로 옆 나무에 꽂혔어요.",
      "src": "reuse",
-     "en": "Whoosh, thunk! The arrow struck the tree right beside the snake.",
+     "en": "Whoosh, thunk! The arrow hit the tree right beside the snake.",
      "segs": [
       [
        "nar",
-       "Whoosh, thunk! The arrow struck the tree right beside the snake.",
+       "Whoosh, thunk! The arrow hit the tree right beside the snake.",
        "toneup"
       ]
      ],
@@ -286,11 +286,11 @@
     {
      "text": "깜짝 놀란 구렁이는 스르르 숲으로 달아났어요.",
      "src": "reuse",
-     "en": "The startled snake slithered away into the forest.",
+     "en": "The scared snake slid away into the forest.",
      "segs": [
       [
        "nar",
-       "The startled snake slithered away into the forest.",
+       "The scared snake slid away into the forest.",
        null
       ]
      ],
@@ -333,7 +333,7 @@
     {
      "text": "고맙습니다, 선비님! 이 은혜는 꼭 갚을게요.",
      "src": "reuse",
-     "en": "Thank you, kind scholar! We will repay your kindness, we promise.",
+     "en": "Thank you, kind scholar! We will pay you back, we promise.",
      "segs": [
       [
        "mom",
@@ -342,7 +342,7 @@
       ],
       [
        "dad",
-       "We will repay your kindness, we promise.",
+       "We will pay you back, we promise.",
        null
       ]
      ],
@@ -446,11 +446,11 @@
     {
      "text": "엄마 까치는 아기들을 날개로 폭 감싸 주었어요.",
      "src": "new",
-     "en": "Mama Magpie wrapped her babies snugly under her wings.",
+     "en": "Mama Magpie hugged her babies under her wings.",
      "segs": [
       [
        "nar",
-       "Mama Magpie wrapped her babies snugly under her wings.",
+       "Mama Magpie hugged her babies under her wings.",
        null
       ]
      ]
@@ -458,11 +458,11 @@
     {
      "text": "선비는 아기 까치들을 보며 빙그레 웃었어요.",
      "src": "new",
-     "en": "The scholar looked at the baby magpies and smiled a gentle smile.",
+     "en": "The scholar looked at the baby magpies and smiled softly.",
      "segs": [
       [
        "nar",
-       "The scholar looked at the baby magpies and smiled a gentle smile.",
+       "The scholar looked at the baby magpies and smiled softly.",
        null
       ]
      ]
@@ -470,11 +470,11 @@
     {
      "text": "선비는 빙긋 웃으며 다시 길을 떠났어요.",
      "src": "reuse",
-     "en": "The scholar smiled and went on his way.",
+     "en": "The scholar smiled and walked on.",
      "segs": [
       [
        "nar",
-       "The scholar smiled and went on his way.",
+       "The scholar smiled and walked on.",
        null
       ]
      ]
@@ -482,11 +482,11 @@
     {
      "text": "선비는 저벅저벅 걸어가고, 까치 가족은 오래오래 바라보았어요.",
      "src": "new",
-     "en": "Step, step, the scholar walked away, and the magpie family watched him for a long, long time.",
+     "en": "Step, step, the scholar walked away. The magpie family watched him for a long time.",
      "segs": [
       [
        "nar",
-       "Step, step, the scholar walked away, and the magpie family watched him for a long, long time.",
+       "Step, step, the scholar walked away. The magpie family watched him for a long time.",
        null
       ]
      ]
@@ -523,11 +523,11 @@
     {
      "text": "바람이 쏴아 불고, 나뭇잎이 바스락바스락, 선비는 조금 무서웠어요.",
      "src": "new",
-     "en": "The wind went whoosh, the leaves went rustle-rustle, and the scholar felt a little bit scared.",
+     "en": "The wind went whoosh. The leaves went rustle, rustle. The scholar was a little scared.",
      "segs": [
       [
        "nar",
-       "The wind went whoosh, the leaves went rustle-rustle, and the scholar felt a little bit scared.",
+       "The wind went whoosh. The leaves went rustle, rustle. The scholar was a little scared.",
        null
       ]
      ]
@@ -601,11 +601,11 @@
     {
      "text": "고맙습니다. 하룻밤만 신세 질게요.",
      "src": "reuse",
-     "en": "Thank you. Just for one night, if I may.",
+     "en": "Thank you. I will stay just one night.",
      "segs": [
       [
        "sch",
-       "Thank you. Just for one night, if I may.",
+       "Thank you. I will stay just one night.",
        null
       ]
      ],
@@ -656,11 +656,11 @@
     {
      "text": "한밤중, 선비는 으스스한 기운에 눈을 떴어요.",
      "src": "reuse",
-     "en": "In the middle of the night, the scholar woke with a shiver.",
+     "en": "In the middle of the night, the scholar woke up with a spooky feeling.",
      "segs": [
       [
        "nar",
-       "In the middle of the night, the scholar woke with a shiver.",
+       "In the middle of the night, the scholar woke up with a spooky feeling.",
        null
       ]
      ],
@@ -671,11 +671,11 @@
     {
      "text": "방 안은 조용하고, 창호문 너머로 달빛만 어른어른 비쳤어요.",
      "src": "new",
-     "en": "The room was silent, and only the moonlight flickered, soft and faint, through the paper door.",
+     "en": "The room was quiet. Only the moonlight came through the paper door.",
      "segs": [
       [
        "nar",
-       "The room was silent, and only the moonlight flickered, soft and faint, through the paper door.",
+       "The room was quiet. Only the moonlight came through the paper door.",
        null
       ]
      ],
@@ -718,11 +718,11 @@
     {
      "text": "내 남편을 놀라게 한 벌로, 너를 이대로 보내 줄 수는 없어.",
      "src": "reuse",
-     "en": "You frightened my husband. I cannot let you go just like that.",
+     "en": "You scared my husband. I cannot let you go like this.",
      "segs": [
       [
        "snake",
-       "You frightened my husband. I cannot let you go just like that.",
+       "You scared my husband. I cannot let you go like this.",
        null
       ]
      ],
@@ -749,11 +749,11 @@
     {
      "text": "좋아. 새벽이 오기 전에 저 산 위 절의 종이 세 번 울리면, 너를 놓아주마.",
      "src": "reuse",
-     "en": "Very well. If the temple bell on the mountain rings three times before dawn, I will let you go.",
+     "en": "Okay. If the bell of the temple on the mountain rings three times before dawn, I will let you go.",
      "segs": [
       [
        "snake",
-       "Very well. If the temple bell on the mountain rings three times before dawn, I will let you go.",
+       "Okay. If the bell of the temple on the mountain rings three times before dawn, I will let you go.",
        null
       ]
      ],
@@ -765,11 +765,11 @@
     {
      "text": "하지만 이 깊은 밤에, 누가 종을 치겠니? 후후…",
      "src": "reuse",
-     "en": "But in the deep of night, who would ring the bell? Hmm hmm...",
+     "en": "But in the middle of the night, who would ring the bell? Hmm hmm...",
      "segs": [
       [
        "snake",
-       "But in the deep of night, who would ring the bell? Hmm hmm...",
+       "But in the middle of the night, who would ring the bell? Hmm hmm...",
        null
       ]
      ],
@@ -796,11 +796,11 @@
     {
      "text": "선비는 무릎을 끌어안고 덜덜 떨며, 캄캄한 창밖만 바라보았어요.",
      "src": "new",
-     "en": "The scholar hugged his knees, shivering, brr, and stared out at the pitch-dark night.",
+     "en": "The scholar hugged his knees, shivering, brr. He stared out at the dark night.",
      "segs": [
       [
        "nar",
-       "The scholar hugged his knees, shivering, brr, and stared out at the pitch-dark night.",
+       "The scholar hugged his knees, shivering, brr. He stared out at the dark night.",
        null
       ]
      ]
@@ -834,11 +834,11 @@
     {
      "text": "그때, 큰 소나무 둥지의 까치 가족은 잠들지 못하고 있었어요.",
      "src": "reuse",
-     "en": "Meanwhile, in the nest in the big pine tree, the magpie family could not sleep.",
+     "en": "Back at the big pine tree, the magpie family could not sleep.",
      "segs": [
       [
        "nar",
-       "Meanwhile, in the nest in the big pine tree, the magpie family could not sleep.",
+       "Back at the big pine tree, the magpie family could not sleep.",
        null
       ]
      ]
@@ -914,11 +914,11 @@
     {
      "text": "아기 까치들은 둥지 안에서 몸을 꼭 붙이고 고개를 끄덕끄덕했어요.",
      "src": "new",
-     "en": "The baby magpies snuggled close together in the nest and nodded, nod-nod, their little heads.",
+     "en": "The baby magpies snuggled close and nodded their little heads, nod, nod.",
      "segs": [
       [
        "nar",
-       "The baby magpies snuggled close together in the nest and nodded, nod-nod, their little heads.",
+       "The baby magpies snuggled close and nodded their little heads, nod, nod.",
        null
       ]
      ]
@@ -1014,11 +1014,11 @@
     {
      "text": "종을 쳐야 해. 우리 머리로, 온 힘을 다해!",
      "src": "reuse",
-     "en": "We must strike the bell. With our heads, with all our might!",
+     "en": "We must hit the bell. With our heads, as hard as we can!",
      "segs": [
       [
        "dad",
-       "We must strike the bell. With our heads, with all our might!",
+       "We must hit the bell. With our heads, as hard as we can!",
        null
       ]
      ],
@@ -1029,11 +1029,11 @@
     {
      "text": "엄마 까치와 아빠 까치는 서로를 바라보고, 날개를 활짝 펴고 푸드덕 날았어요.",
      "src": "new",
-     "en": "Mama and Papa Magpie looked at each other, spread their wings wide, and flew, flap-flap!",
+     "en": "Mama and Papa Magpie looked at each other. They spread their wings and flew, flap-flap!",
      "segs": [
       [
        "nar",
-       "Mama and Papa Magpie looked at each other, spread their wings wide, and flew, flap-flap!",
+       "Mama and Papa Magpie looked at each other. They spread their wings and flew, flap-flap!",
        null
       ]
      ]
@@ -1042,11 +1042,11 @@
      "text": "까치들이 머리로 종을 힘껏 쳤어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The magpies struck the bell hard with their heads.",
+     "en": "The magpies hit the bell hard with their heads.",
      "segs": [
       [
        "nar",
-       "The magpies struck the bell hard with their heads.",
+       "The magpies hit the bell hard with their heads.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1055,11 +1055,11 @@
     {
      "text": "댕—. 깊고 큰 종소리가 산을 넘어 퍼져 갔어요.",
      "src": "reuse",
-     "en": "Dong... The deep, great sound of the bell rolled over the mountains.",
+     "en": "Dong... The deep, big sound of the bell rolled over the mountains.",
      "segs": [
       [
        "nar",
-       "Dong... The deep, great sound of the bell rolled over the mountains.",
+       "Dong... The deep, big sound of the bell rolled over the mountains.",
        null
       ]
      ],
@@ -1085,11 +1085,11 @@
     {
      "text": "댕—. 세 번째 종소리가 울렸어요.",
      "src": "reuse",
-     "en": "Dong... The third ring sounded.",
+     "en": "Dong... The bell rang a third time.",
      "segs": [
       [
        "nar",
-       "Dong... The third ring sounded.",
+       "Dong... The bell rang a third time.",
        null
       ]
      ],
@@ -1100,11 +1100,11 @@
     {
      "text": "까치들은 온 힘을 다해 종을 울렸어요.",
      "src": "reuse",
-     "en": "The magpies had rung the bell with all their might.",
+     "en": "The magpies rang the bell as hard as they could.",
      "segs": [
       [
        "nar",
-       "The magpies had rung the bell with all their might.",
+       "The magpies rang the bell as hard as they could.",
        null
       ]
      ],
@@ -1116,11 +1116,11 @@
     {
      "text": "그리고 힘이 다 빠진 까치들은, 종 아래에 스르르 쓰러져 잠이 들었어요.",
      "src": "reuse",
-     "en": "And then, with no strength left, the magpies sank down beneath the bell and fell asleep.",
+     "en": "Then the tired magpies sank down under the bell and fell asleep.",
      "segs": [
       [
        "nar",
-       "And then, with no strength left, the magpies sank down beneath the bell and fell asleep.",
+       "Then the tired magpies sank down under the bell and fell asleep.",
        "sad"
       ]
      ],
@@ -1131,11 +1131,11 @@
     {
      "text": "달빛이 새근새근 잠든 까치들을 포근히 감싸 주었어요.",
      "src": "new",
-     "en": "The moonlight wrapped the magpies, sleeping softly, in its gentle glow.",
+     "en": "The moonlight gently wrapped the sleeping magpies.",
      "segs": [
       [
        "nar",
-       "The moonlight wrapped the magpies, sleeping softly, in its gentle glow.",
+       "The moonlight gently wrapped the sleeping magpies.",
        null
       ]
      ]
@@ -1170,11 +1170,11 @@
     {
      "text": "멀리서 종소리가 들려왔어요.",
      "src": "reuse",
-     "en": "From far away came the sound of the bell.",
+     "en": "A bell rang far away.",
      "segs": [
       [
        "nar",
-       "From far away came the sound of the bell.",
+       "A bell rang far away.",
        null
       ]
      ],
@@ -1313,11 +1313,11 @@
     {
      "text": "종 아래에, 까치 엄마 아빠가 눈을 감은 채 누워 있었어요.",
      "src": "reuse",
-     "en": "Beneath the bell, Mama and Papa Magpie lay with their eyes closed.",
+     "en": "Under the bell, Mama and Papa Magpie were lying with their eyes closed.",
      "segs": [
       [
        "nar",
-       "Beneath the bell, Mama and Papa Magpie lay with their eyes closed.",
+       "Under the bell, Mama and Papa Magpie were lying with their eyes closed.",
        "sad"
       ]
      ],
@@ -1332,11 +1332,11 @@
     {
      "text": "선비는 숨이 턱 막혀, 그 자리에 우뚝 멈춰 섰어요.",
      "src": "new",
-     "en": "The scholar's breath caught in his throat, and he stopped right where he stood.",
+     "en": "The scholar gasped, and he stopped right where he stood.",
      "segs": [
       [
        "nar",
-       "The scholar's breath caught in his throat, and he stopped right where he stood.",
+       "The scholar gasped, and he stopped right where he stood.",
        null
       ]
      ]
@@ -1435,11 +1435,11 @@
     {
      "text": "은혜를 갚았으니, 이제 됐어요.",
      "src": "reuse",
-     "en": "We have repaid your kindness. That is enough.",
+     "en": "We have paid you back. That is enough.",
      "segs": [
       [
        "dad",
-       "We have repaid your kindness. That is enough.",
+       "We have paid you back. That is enough.",
        null
       ]
      ],
@@ -1492,11 +1492,11 @@
     {
      "text": "선비는 까치 가족을 보며 하하 환하게 웃었어요.",
      "src": "new",
-     "en": "The scholar looked at the magpie family and laughed, ha-ha, with a big, bright smile.",
+     "en": "The scholar looked at the magpie family and laughed, ha-ha!",
      "segs": [
       [
        "nar",
-       "The scholar looked at the magpie family and laughed, ha-ha, with a big, bright smile.",
+       "The scholar looked at the magpie family and laughed, ha-ha!",
        null
       ]
      ],

@@ -110,11 +110,11 @@
   {
    "key": "C2",
    "text": "아, 턱이 빠졌어!",
-   "en": "Oh! His jaw came loose!",
+   "en": "Oh! His chin came off!",
    "segs": [
     [
      "clara",
-     "Oh! His jaw came loose!",
+     "Oh! His chin came off!",
      "sad"
     ]
    ]
@@ -134,11 +134,11 @@
   {
    "key": "D1",
    "text": "가만있어. 내가 턱을 감싸 줄게.",
-   "en": "Hold still. I'll wrap up your jaw.",
+   "en": "Hold still. I'll wrap your chin.",
    "segs": [
     [
      "clara",
-     "Hold still. I'll wrap up your jaw.",
+     "Hold still. I'll wrap your chin.",
      "tonedown"
     ]
    ]
@@ -146,11 +146,11 @@
   {
    "key": "D_ASK",
    "text": "모자띠랑 같은 파란 손수건을 찾아봐요.",
-   "en": "Find the blue scarf that matches his hatband.",
+   "en": "Find the scarf that's the same blue as his hat band.",
    "segs": [
     [
      "nar",
-     "Find the blue scarf that matches his hatband.",
+     "Find the scarf that's the same blue as his hat band.",
      null
     ]
    ]
@@ -158,11 +158,11 @@
   {
    "key": "D_OK",
    "text": "파란색이 꼭 같네!",
-   "en": "The blues match!",
+   "en": "It's the same blue!",
    "segs": [
     [
      "nar",
-     "The blues match!",
+     "It's the same blue!",
      "happy"
     ]
    ]
@@ -170,11 +170,11 @@
   {
    "key": "D_NO",
    "text": "이건 노란색이네. 모자띠는 파란색이야.",
-   "en": "That one's yellow. His hatband is blue.",
+   "en": "That one is yellow. His hat band is blue.",
    "segs": [
     [
      "nar",
-     "That one's yellow. His hatband is blue.",
+     "That one is yellow. His hat band is blue.",
      null
     ]
    ]
@@ -194,11 +194,11 @@
   {
    "key": "D3",
    "text": "인형은 바구니에, 클라라는 그 곁 의자에 포근히 누웠어요.",
-   "en": "The doll lay snug in his basket. Clara curled up in the chair beside him.",
+   "en": "The doll rested in his basket. Clara curled up in the chair beside him.",
    "segs": [
     [
      "nar",
-     "The doll lay snug in his basket. Clara curled up in the chair beside him.",
+     "The doll rested in his basket. Clara curled up in the chair beside him.",
      "tonedown"
     ]
    ]
@@ -314,11 +314,11 @@
   {
    "key": "G3",
    "text": "작은 꼬리들이 우르르, 구멍 속으로 쏙!",
-   "en": "Off they went, little tails whisking into the hole!",
+   "en": "Whoosh! Their little tails zipped into the hole!",
    "segs": [
     [
      "nar",
-     "Off they went, little tails whisking into the hole!",
+     "Whoosh! Their little tails zipped into the hole!",
      "happy"
     ]
    ]
@@ -350,11 +350,11 @@
   {
    "key": "H3",
    "text": "응, 나야. 함께 과자 나라에 갈래?",
-   "en": "Yes, it's me. Shall we visit the Land of Sweets?",
+   "en": "Yes, it's me! Want to visit the Land of Sweets?",
    "segs": [
     [
      "prince",
-     "Yes, it's me. Shall we visit the Land of Sweets?",
+     "Yes, it's me! Want to visit the Land of Sweets?",
      "happy"
     ]
    ]
@@ -446,11 +446,11 @@
   {
    "key": "J1",
    "text": "저 문 안이 과자 나라야.",
-   "en": "Through that gate is the Land of Sweets.",
+   "en": "The Land of Sweets is through that gate.",
    "segs": [
     [
      "prince",
-     "Through that gate is the Land of Sweets.",
+     "The Land of Sweets is through that gate.",
      null
     ]
    ]

@@ -1,21 +1,21 @@
 {
  "voices": {
   "nar": "F9mMsBUFaCLedtYXXjLD",
-  "cind": "Ss1VfT7ri4lqnvTDWII0",
-  "step": "Pyj2w3lxZ0VMpAJ4CmRu",
-  "sisa": "XtDNqqtU5YUpm1etgl1C",
+  "cind": "tnSpp4vdxKPjI9w0GnoV",
+  "step": "TC0Zp7WVFzhA8zpTlRqV",
+  "sisa": "piI8Kku0DcvcL6TTSeQt",
   "sisb": "vJ170fCwESgE1tjW39So",
   "fairy": "ZjAPD4f11zlnEnZpKDgo",
-  "prince": "VpI9YrC8mqZsi3NvIQzK"
+  "prince": "c6SfcYrb2t09NHXiT80T"
  },
  "lines": [
   {
    "text": "옛날에 마음씨 고운 아가씨가 살았어요.",
-   "en": "Once upon a time, there lived a kind-hearted girl.",
+   "en": "Once upon a time, there lived a kind girl.",
    "segs": [
     [
      "nar",
-     "Once upon a time, there lived a kind-hearted girl.",
+     "Once upon a time, there lived a kind girl.",
      null
     ]
    ]
@@ -49,11 +49,11 @@
   },
   {
    "text": "그래서 아가씨는 신데렐라라고 불렸어요.",
-   "en": "So the girl was called Cinderella.",
+   "en": "So people called her Cinderella.",
    "segs": [
     [
      "nar",
-     "So the girl was called Cinderella.",
+     "So people called her Cinderella.",
      null
     ]
    ]
@@ -126,11 +126,11 @@
   },
   {
    "text": "혼자 남은 신데렐라는 훌쩍훌쩍 울었어요.",
-   "en": "Cinderella, left all alone, sobbed and sobbed.",
+   "en": "Cinderella was all alone, and she cried and cried.",
    "segs": [
     [
      "nar",
-     "Cinderella, left all alone, sobbed and sobbed.",
+     "Cinderella was all alone, and she cried and cried.",
      null
     ]
    ]
@@ -236,11 +236,11 @@
   },
   {
    "text": "큰 쥐는 마부가, 도마뱀은 시종이 되었어요.",
-   "en": "The big rat became the coachman, and the lizards became footmen.",
+   "en": "The big rat became the driver, and the lizards became helpers.",
    "segs": [
     [
      "nar",
-     "The big rat became the coachman, and the lizards became footmen.",
+     "The big rat became the driver, and the lizards became helpers.",
      null
     ]
    ]
@@ -258,11 +258,11 @@
   },
   {
    "text": "신데렐라는 은빛 드레스에 유리 구두를 신었어요.",
-   "en": "Cinderella wore a silver gown and glass slippers.",
+   "en": "Cinderella wore a silver dress and glass slippers.",
    "segs": [
     [
      "nar",
-     "Cinderella wore a silver gown and glass slippers.",
+     "Cinderella wore a silver dress and glass slippers.",
      null
     ]
    ]
@@ -302,11 +302,11 @@
   },
   {
    "text": "궁전에 가니 모두 신데렐라를 바라보았어요.",
-   "en": "When she arrived at the palace, everyone stared at Cinderella.",
+   "en": "When she came to the palace, everyone looked at Cinderella.",
    "segs": [
     [
      "nar",
-     "When she arrived at the palace, everyone stared at Cinderella.",
+     "When she came to the palace, everyone looked at Cinderella.",
      null
     ]
    ]
@@ -390,11 +390,11 @@
   },
   {
    "text": "긴 바늘과 짧은 바늘이 모두 12를 가리키면 열두 시예요. 열두 시 시계를 찾아봐요!",
-   "en": "When the long hand and the short hand both point to twelve, it is twelve o'clock. Find the clock that says twelve!",
+   "en": "The long hand and the short hand both point to twelve. That's twelve o'clock! Find the clock that says twelve!",
    "segs": [
     [
      "nar",
-     "When the long hand and the short hand both point to twelve, it is twelve o'clock. Find the clock that says twelve!",
+     "The long hand and the short hand both point to twelve. That's twelve o'clock! Find the clock that says twelve!",
      null
     ]
    ]
@@ -478,11 +478,11 @@
   },
   {
    "text": "이 구두가 꼭 맞는 사람을 찾을 거예요.",
-   "en": "I will find the person this slipper fits.",
+   "en": "I will find the girl whose foot fits this slipper.",
    "segs": [
     [
      "prince",
-     "I will find the person this slipper fits.",
+     "I will find the girl whose foot fits this slipper.",
      null
     ]
    ]
@@ -577,11 +577,11 @@
   },
   {
    "text": "구두가 꼭 맞았어요!",
-   "en": "The slipper fit perfectly!",
+   "en": "The slipper fit just right!",
    "segs": [
     [
      "nar",
-     "The slipper fit perfectly!",
+     "The slipper fit just right!",
      null
     ]
    ]
@@ -599,27 +599,27 @@
   },
   {
    "text": "요정 대모가 다시 고운 옷을 입혀 주었어요.",
-   "en": "Her fairy godmother dressed her in a beautiful gown again.",
+   "en": "Her fairy godmother put a beautiful dress on her again.",
    "segs": [
     [
      "nar",
-     "Her fairy godmother dressed her in a beautiful gown again.",
+     "Her fairy godmother put a beautiful dress on her again.",
      null
     ]
    ]
   },
   {
    "text": "신데렐라, 그동안 미안해. 정말 미안해.",
-   "en": "Cinderella, we are sorry for all that time. We are truly sorry.",
+   "en": "Cinderella, we are sorry for everything. We are so sorry.",
    "segs": [
     [
      "sisa",
-     "Cinderella, we are sorry for all that time.",
+     "Cinderella, we are sorry for everything.",
      null
     ],
     [
      "sisb",
-     "We are truly sorry.",
+     "We are so sorry.",
      null
     ]
    ]
@@ -729,7 +729,7 @@
   "반짝!": "Sparkle!",
   "부엌": "The Kitchen",
   "난롯가": "By the Fireplace",
-  "거실": "The Parlor",
+  "거실": "The Living Room",
   "밤 정원": "The Night Garden",
   "무도회": "The Ball",
   "시계탑": "The Clock Tower",
@@ -751,7 +751,7 @@
   "앗!": "Oh no!",
   "여섯!": "Six!",
   "유리 구두": "The Glass Slipper",
-  "은빛 드레스": "The Silver Gown",
+  "은빛 드레스": "The Silver Dress",
   "첫째 밤": "The First Night",
   "커다란 호박": "The Big Pumpkin",
   "퐁!": "Pop!",

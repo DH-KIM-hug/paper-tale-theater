@@ -24,16 +24,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "개미 눈으로 보면 풀잎이 나무처럼 커다래요!": {
-  "t": "Through an ant's eyes, blades of grass look as big as trees!",
-  "c": "audio/el/ant_grasshopper/en/nar_ac7df7c3ba.mp3"
+  "t": "Through an ant's eyes, grass looks as big as trees!",
+  "c": "audio/el/ant_grasshopper/en/nar_d8a30e02db.mp3"
  },
  "곡식을 톡톡 눌러서 창고로 날라 줘요!": {
   "t": "Tap the grain to carry it to the storeroom!",
   "c": "audio/el/ant_grasshopper/en/nar_b4e8b8775c.mp3"
  },
  "곡식을 톡 눌러 봐요. 개미들이 한 알씩 창고로 날라요!": {
-  "t": "Tap the grain. The ants carry it to the storeroom, one grain at a time!",
-  "c": "audio/el/ant_grasshopper/en/nar_689ef39fba.mp3"
+  "t": "Tap the grain! The ants carry it to the storeroom, one by one.",
+  "c": "audio/el/ant_grasshopper/en/nar_4e88c00ec1.mp3"
  },
  "노란 곡식을 톡톡 눌러 봐요!": {
   "t": "Tap the yellow grain!",
@@ -231,8 +231,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/ant_grasshopper/en/nar_56cebcae85.mp3"
  },
  "눈 오는 날, 베짱이가 오들오들 떨며 창고 문을 두드렸어요.": {
-  "t": "On a snowy day, the grasshopper came shivering and knocked on the storeroom door.",
-  "c": "audio/el/ant_grasshopper/en/nar_4a0963490a.mp3"
+  "t": "On a snowy day, the shivering grasshopper knocked on the storeroom door.",
+  "c": "audio/el/ant_grasshopper/en/nar_1dd65e007f.mp3"
  },
  "\"개미야, 먹을 것 좀 나눠 줄 수 있니?\"": {
   "t": "\"Ant, could you share some food with me?\"",
@@ -277,8 +277,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/ant_grasshopper/en/hop_4425be6a2b.mp3"
  },
  "창고 안이 곡식이랑 도토리로 가득해요! 여름부터 미리 모은 덕분이에요.": {
-  "t": "The storeroom is full of grain and acorns! That's thanks to gathering ahead of time since summer.",
-  "c": "audio/el/ant_grasshopper/en/nar_726f8cee53.mp3"
+  "t": "The storeroom is full of grain and acorns! The ants saved them up since summer.",
+  "c": "audio/el/ant_grasshopper/en/nar_af94bb65a1.mp3"
  },
  "베짱이에게 목도리와 털모자도 나눠 줬어요.": {
   "t": "They shared a scarf and a fur hat with the grasshopper, too.",
@@ -305,12 +305,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/ant_grasshopper/en/nar_9ccdb7d5dc.mp3"
  },
  "쥐며느리를 톡 눌러서 불러 줘요!": {
-  "t": "Tap the pill bug and invite it in!",
-  "c": "audio/el/ant_grasshopper/en/nar_fc9ceb48d9.mp3"
+  "t": "Tap the roly-poly and invite it in!",
+  "c": "audio/el/ant_grasshopper/en/nar_ffb0333253.mp3"
  },
  "셋! 쥐며느리가 왔어요.": {
-  "t": "Three! A pill bug has come.",
-  "c": "audio/el/ant_grasshopper/en/nar_0a0c73bcce.mp3"
+  "t": "Three! A roly-poly has come.",
+  "c": "audio/el/ant_grasshopper/en/nar_776f5dc7f8.mp3"
  },
  "반딧불이를 톡 눌러서 불러 줘요!": {
   "t": "Tap the firefly and invite it in!",
@@ -325,8 +325,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/ant_grasshopper/en/nar_094e9fb805.mp3"
  },
  "반딧불이가 불을 밝히고, 겨울 음악회가 시작됐어요!": {
-  "t": "The firefly lit up its light, and the winter concert began!",
-  "c": "audio/el/ant_grasshopper/en/nar_15f115901c.mp3"
+  "t": "The firefly lit up, and the winter concert began!",
+  "c": "audio/el/ant_grasshopper/en/nar_4999158619.mp3"
  },
  "베짱이가 겨울 노래를 들려줘요. 가만히 들어 봐요.": {
   "t": "The grasshopper plays a winter song. Listen quietly.",

@@ -9,7 +9,7 @@
  "lines": [
   {
    "text": "옛날 옛날에 마음씨 착한 동생 흥부와 욕심쟁이 형 놀부가 살았어요.",
-   "en": "Once upon a time, there lived a kind younger brother, Heungbu, and his greedy older brother, Nolbu."
+   "en": "Once upon a time, there was a kind younger brother named Heungbu. He had a greedy older brother named Nolbu."
   },
   {
    "text": "흥부를 톡! 눌러서 인사해요.",
@@ -25,15 +25,15 @@
   },
   {
    "text": "흥부는 배가 고파서 형 집으로 밥을 얻으러 갔어요.",
-   "en": "Heungbu was hungry, so he went to his brother's house to ask for some rice."
+   "en": "Heungbu was hungry. He went to his brother's house to ask for rice."
   },
   {
    "text": "형수는 화가 난 얼굴로 말했어요. \"밥이 어디 있어요! 저리 가요!\"",
-   "en": "His sister-in-law said with an angry face. \"There is no rice here! Go away!\"",
+   "en": "His sister-in-law said angrily, \"There is no rice here! Go away!\"",
    "segs": [
     [
      "nar",
-     "His sister-in-law said with an angry face."
+     "His sister-in-law said angrily,"
     ],
     [
      "nwife",
@@ -43,7 +43,7 @@
   },
   {
    "text": "형수가 주걱을 휘두르자 흥부 볼에 밥알이 붙었어요. 흥부는 그 밥알을 맛있게 먹었어요.",
-   "en": "She waved her rice paddle, and a few grains of rice stuck to Heungbu's cheek. Heungbu ate them happily."
+   "en": "She waved her rice paddle. A few grains of rice stuck to Heungbu's cheek. He ate them happily."
   },
   {
    "text": "흥부는 웃으며 말했어요. \"괜찮아요. 밥알도 맛있어요!\"",
@@ -61,7 +61,7 @@
   },
   {
    "text": "흥부네 초가집 처마에는 제비 가족이 살았어요.",
-   "en": "A swallow family lived under the eaves of Heungbu's little house."
+   "en": "A swallow family lived under the roof of Heungbu's little house."
   },
   {
    "text": "둥지를 톡 눌러 봐요. 아기 제비를 함께 세어요!",
@@ -155,11 +155,11 @@
   },
   {
    "text": "놀부는 서둘러 천을 칭칭 감아 주었어요. \"자, 이제 박씨를 가져와라!\" 제비는 다치지 않고 날아갔어요.",
-   "en": "Nolbu hurriedly wrapped a cloth around it. \"Now bring me a gourd seed!\" The swallow was not hurt and flew away.",
+   "en": "Nolbu quickly wrapped a cloth around it. \"Now bring me a gourd seed!\" The swallow was not hurt and flew away.",
    "segs": [
     [
      "nar",
-     "Nolbu hurriedly wrapped a cloth around it."
+     "Nolbu quickly wrapped a cloth around it."
     ],
     [
      "nol",
@@ -189,7 +189,7 @@
   },
   {
    "text": "이번에는 방망이를 든 도깨비가 쑥 나왔어요. \"이 욕심쟁이야!\" 도깨비는 놀부를 놀라게 하고 사라졌어요.",
-   "en": "This time, a Dokkaebi with a club popped out. \"You greedy man!\" The Dokkaebi gave Nolbu a fright and then disappeared.",
+   "en": "This time, a Dokkaebi with a club popped out. \"You greedy man!\" The Dokkaebi gave Nolbu a scare and then disappeared.",
    "segs": [
     [
      "nar",
@@ -201,7 +201,7 @@
     ],
     [
      "nar",
-     "The Dokkaebi gave Nolbu a fright and then disappeared."
+     "The Dokkaebi gave Nolbu a scare and then disappeared."
     ]
    ]
   },
@@ -229,7 +229,7 @@
   },
   {
    "text": "흥부가 활짝 웃으며 말했어요. \"형님, 괜찮아요. 우리 함께 살아요!\"",
-   "en": "Heungbu smiled and said. \"Brother, it's okay. Let's live together!\"",
+   "en": "Heungbu smiled and said, \"Brother, it's okay. Let's live together!\"",
    "segs": [
     [
      "nar",

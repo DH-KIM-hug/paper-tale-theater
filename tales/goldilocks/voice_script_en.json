@@ -106,32 +106,32 @@
   },
   {
    "text": "숲속에는 금빛 머리 골디락스가 살았어요.",
-   "en": "In the woods lived a girl with golden hair, named Goldilocks.",
+   "en": "A girl named Goldilocks lived in the woods. She had golden hair.",
    "segs": [
     [
      "nar",
-     "In the woods lived a girl with golden hair, named Goldilocks."
+     "A girl named Goldilocks lived in the woods. She had golden hair."
     ]
    ]
   },
   {
-   "text": "화면을 톡톡 눌러서 같이 걸어요!",
-   "en": "Tap, tap the screen and walk along with her!",
+   "text": "같이 걸어요!",
+   "en": "Walk along with her!",
    "segs": [
     [
      "nar",
-     "Tap, tap the screen and walk along with her!",
+     "Walk along with her!",
      "happy:1.1"
     ]
    ]
   },
   {
-   "text": "톡톡! 골디락스랑 걸어요.",
-   "en": "Tap, tap! Walk with Goldilocks.",
+   "text": "골디락스랑 걸어요!",
+   "en": "Walk with Goldilocks!",
    "segs": [
     [
      "nar",
-     "Tap, tap! Walk with Goldilocks.",
+     "Walk with Goldilocks!",
      "happy:1.1"
     ]
    ]
@@ -255,11 +255,11 @@
   },
   {
    "text": "김이 펄펄 나면 뜨겁고, 얼음이 있으면 차가워요.",
-   "en": "Porridge with lots of steam is hot, and porridge with ice is cold.",
+   "en": "Porridge with lots of steam is hot. Porridge with ice is cold.",
    "segs": [
     [
      "nar",
-     "Porridge with lots of steam is hot, and porridge with ice is cold."
+     "Porridge with lots of steam is hot. Porridge with ice is cold."
     ]
    ]
   },
@@ -312,7 +312,7 @@
   },
   {
    "text": "너무 높아요! 다리가 달랑달랑.",
-   "en": "It's too high! Her legs dangle, dangle.",
+   "en": "It's too high! Her legs swing, swing.",
    "segs": [
     [
      "goldi",
@@ -321,7 +321,7 @@
     ],
     [
      "nar",
-     "Her legs dangle, dangle.",
+     "Her legs swing, swing.",
      "happy:1.2"
     ]
    ]
@@ -339,11 +339,11 @@
   },
   {
    "text": "너무 크지도, 너무 푹신하지도 않은 의자예요.",
-   "en": "It's the chair that's not too big and not too squishy.",
+   "en": "This one is not too big. And it's not too squishy.",
    "segs": [
     [
      "nar",
-     "It's the chair that's not too big and not too squishy."
+     "This one is not too big. And it's not too squishy."
     ]
    ]
   },
@@ -435,11 +435,11 @@
   },
   {
    "text": "딱딱하지도, 너무 푹신하지도 않은 침대예요.",
-   "en": "It's the bed that's not too hard and not too soft.",
+   "en": "It's not too hard, and it's not too soft.",
    "segs": [
     [
      "nar",
-     "It's the bed that's not too hard and not too soft."
+     "It's not too hard, and it's not too soft."
     ]
    ]
   },
@@ -516,11 +516,11 @@
   },
   {
    "text": "그릇이 뒤죽박죽이에요. 주인을 찾아 줘요!",
-   "en": "The bowls are all mixed up. Help find each bowl's owner!",
+   "en": "The bowls are all mixed up. Help find whose bowl is whose!",
    "segs": [
     [
      "nar",
-     "The bowls are all mixed up. Help find each bowl's owner!",
+     "The bowls are all mixed up. Help find whose bowl is whose!",
      "happy:1.1"
     ]
    ]
@@ -955,12 +955,12 @@
    ]
   },
   {
-   "text": "톡톡 눌러서 뚝딱뚝딱 고쳐요!",
-   "en": "Tap, tap to hammer and fix it!",
+   "text": "톡 눌러서 뚝딱뚝딱 고쳐요!",
+   "en": "Tap once to hammer and fix it!",
    "segs": [
     [
      "nar",
-     "Tap, tap to hammer and fix it!",
+     "Tap once to hammer and fix it!",
      "happy:1.1"
     ]
    ]
@@ -1294,7 +1294,7 @@
   "삐걱~": "Creeeak~",
   "으 차가워!": "Brrr, cold!",
   "냠냠!": "Yum yum!",
-  "달랑달랑~": "Dangle, dangle~",
+  "달랑달랑~": "Swing, swing~",
   "폭신~": "Squish~",
   "쿵!": "Thud!",
   "딱딱해!": "Hard!",

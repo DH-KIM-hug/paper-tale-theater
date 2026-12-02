@@ -146,8 +146,8 @@ window.NARRATION_LOOK_CLIPS = Object.assign(window.NARRATION_LOOK_CLIPS || {}, {
    "c": "audio/el/witch_candy/look/Ab/en/kid_2fbf558904.mp3"
   },
   "전부 다요?": {
-   "t": "Every single one?",
-   "c": "audio/el/witch_candy/look/Ab/en/kid_a77672140e.mp3"
+   "t": "All of them?",
+   "c": "audio/el/witch_candy/look/Ab/en/kid_9886fa0a99.mp3"
   },
   "어? 입이 까매졌다! 유령 사탕이다~": {
    "t": "Huh? My lips turned black! It's ghost candy!",

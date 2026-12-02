@@ -281,11 +281,11 @@ const TEXT_EN = {
  "둥!": "Boom!",
  "덩!": "Dung!",
  "꽹!": "Clang!",
- "원님 댁": "The Magistrate's House",
+ "원님 댁": "The Governor's House",
  "혼례": "The Wedding",
  "냠냠!": "Yum yum!",
  "쫀득!": "Chewy!",
- "맛있다!": "Delicious!",
+ "맛있다!": "Yummy!",
  "착한 마음은 도움을 불러와요!": "A kind heart brings help!",
  "콩쥐팥쥐": "Kongjwi and Patjwi",
  "착한 마음은 도움을 불러와요": "A kind heart brings help"

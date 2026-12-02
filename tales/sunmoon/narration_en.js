@@ -641,7 +641,7 @@ const VOICE_LINES_EN = {
 };
 const TEXT_EN = {
  "해와 달이 된 오누이": "The Sun and the Moon",
- "햇님 달님": "Brother and Sister",
+ "햇님 달님": "The Sun and the Moon",
  "해님 달님이 늘 우리를 비춰 줘요!": "The Sun and the Moon always shine on us!",
  "첫째 고개": "First Hill",
  "둘째 고개": "Second Hill",
@@ -656,7 +656,7 @@ const TEXT_EN = {
  "우물 속을 보니": "Looking Into the Well",
  "나무 아래 호랑이": "The Tiger Under the Tree",
  "하늘 동아줄": "The Rope from the Sky",
- "수수밭": "The Sorghum Field",
+ "수수밭": "The Tall Grain Field",
  "해와 달": "Sun and Moon",
  "안녕!": "Bye!",
  "영차!": "Heave-ho!",

@@ -41,10 +41,10 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sun_wind/en/nar_8778e237c8.mp3"
  },
  "바람이 말했어요. \"저 외투를 먼저 벗기는 쪽이 이기기!\"": {
-  "t": "The Wind said, \"Whoever makes that coat come off first wins!\"",
+  "t": "The Wind said, \"First one to get that coat off wins!\"",
   "c": [
    "audio/el/sun_wind/en/nar_0dc7529396.mp3",
-   "audio/el/sun_wind/en/wind_981605b7ae.mp3"
+   "audio/el/sun_wind/en/wind_68212c9622.mp3"
   ]
  },
  "해님이 웃었어요. \"좋아. 바람아, 너 먼저 해 봐.\"": {
@@ -93,24 +93,24 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "단추까지 꼭꼭 채웠어요. 외투는 꼼짝도 안 해요!": {
-  "t": "Every button is buttoned up tight. The coat won't budge!",
-  "c": "audio/el/sun_wind/en/nar_935a67faf5.mp3"
+  "t": "He buttoned every button tight. The coat won't move at all!",
+  "c": "audio/el/sun_wind/en/nar_7adb6d7f17.mp3"
  },
  "바람은 더 세게 불었어요. 쓱!": {
   "t": "The Wind blew even harder. Swish!",
   "c": "audio/el/sun_wind/en/nar_43eb80ea16.mp3"
  },
  "바람은 숨이 차서 헉헉, 볼이 쭈글쭈글해졌어요.": {
-  "t": "The Wind ran out of breath, huff puff, and its cheeks went all wrinkly.",
-  "c": "audio/el/sun_wind/en/nar_0fd8a5ed5d.mp3"
+  "t": "Huff, puff! The Wind was out of breath. Its cheeks went all wrinkly.",
+  "c": "audio/el/sun_wind/en/nar_3f33ab24f3.mp3"
  },
  "\"에이, 안 되네!\"": {
   "t": "\"Aw, it's not working!\"",
   "c": "audio/el/sun_wind/en/wind_6609033d01.mp3"
  },
  "어? 날아간 모자가 나그네 머리에 쏙 떨어졌어요!": {
-  "t": "Oh? The hat that flew away dropped right onto the traveler's head!",
-  "c": "audio/el/sun_wind/en/nar_612f3a21c4.mp3"
+  "t": "Oh? The hat that blew away fell, plop, right onto the traveler's head!",
+  "c": "audio/el/sun_wind/en/nar_7f395fc152.mp3"
  },
  "이번엔 해님 차례예요.": {
   "t": "Now it's the Sun's turn.",

@@ -5,8 +5,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/goldilocks/en/nar_f004416a09.mp3"
  },
  "아빠 곰은 커다랗고 뚱뚱, 엄마 곰은 날씬, 아기 곰은 조그맣고 귀여워요.": {
-  "t": "Papa Bear is big and round, Mama Bear is slim, and Baby Bear is teeny tiny and oh so cute.",
-  "c": "audio/el/goldilocks/en/nar_85728032aa.mp3"
+  "t": "Papa Bear is big and round. Mama Bear is slim. Baby Bear is teeny tiny and so cute!",
+  "c": "audio/el/goldilocks/en/nar_099e647015.mp3"
  },
  "아빠 곰은 굵은 목소리, 아기 곰은 가느다란 목소리예요.": {
   "t": "Papa Bear has a deep voice, and Baby Bear has a tiny voice.",
@@ -33,12 +33,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/goldilocks/en/dad_2056a0ed06.mp3"
  },
  "곰 가족은 뚜벅뚜벅, 사이좋게 숲으로 나갔어요.": {
-  "t": "Off went the bear family into the woods, clomp, clomp, side by side.",
-  "c": "audio/el/goldilocks/en/nar_cbf440a2c0.mp3"
+  "t": "The bear family walked into the woods, clomp, clomp, side by side.",
+  "c": "audio/el/goldilocks/en/nar_55f5e0d3fd.mp3"
  },
  "숲속에는 금빛 머리 골디락스가 살았어요.": {
-  "t": "In the woods lived a girl with golden hair, named Goldilocks.",
-  "c": "audio/el/goldilocks/en/nar_9b9dca7072.mp3"
+  "t": "A girl named Goldilocks lived in the woods. She had golden hair.",
+  "c": "audio/el/goldilocks/en/nar_8130693f62.mp3"
  },
  "골디락스는 콧노래를 흥얼흥얼, 깡충깡충 숲길을 걸었어요.": {
   "t": "Goldilocks hummed a happy tune and skipped along the forest path, hop, skip, hop.",
@@ -127,10 +127,10 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/goldilocks/en/nar_c70b8cbbe4.mp3"
  },
  "너무 높아요! 다리가 달랑달랑.": {
-  "t": "It's too high! Her legs dangle, dangle.",
+  "t": "It's too high! Her legs swing, swing.",
   "c": [
    "audio/el/goldilocks/en/goldi_c3d124b0a3.mp3",
-   "audio/el/goldilocks/en/nar_72a4515090.mp3"
+   "audio/el/goldilocks/en/nar_969d1c44c9.mp3"
   ]
  },
  "중간 의자에는 털썩! 앉아 보았어요.": {
@@ -204,8 +204,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/goldilocks/en/dad_9a662b94a1.mp3"
  },
  "엄마 곰도 그릇을 들여다보며 고개를 갸웃갸웃 기울였어요.": {
-  "t": "Mama Bear peered into her bowl too and tilted her head, puzzled.",
-  "c": "audio/el/goldilocks/en/nar_ae8d5b4d43.mp3"
+  "t": "Mama Bear looked into her bowl too and tilted her head, puzzled.",
+  "c": "audio/el/goldilocks/en/nar_bf250ac74b.mp3"
  },
  "아기 곰: \"내 죽을 다 먹어 버렸어!\"": {
   "t": "Baby Bear: \"Someone ate up all my porridge!\"",
@@ -216,8 +216,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/goldilocks/en/nar_bc10d657ea.mp3"
  },
  "의자도 뒤죽박죽! 아빠 곰이 으음, 눈살을 찌푸렸어요.": {
-  "t": "The chairs were all topsy-turvy, too! Papa Bear frowned. Hmmm.",
-  "c": "audio/el/goldilocks/en/nar_6388313e54.mp3"
+  "t": "The chairs were all mixed up, too! Papa Bear frowned. Hmmm.",
+  "c": "audio/el/goldilocks/en/nar_56a48ef810.mp3"
  },
  "아기 곰: \"으앙, 내 의자가 부서졌어!\"": {
   "t": "Baby Bear: \"Waaah, my chair is broken!\"",
@@ -248,8 +248,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/goldilocks/en/nar_6e450f61b4.mp3"
  },
  "깜짝! 골디락스는 후다닥 창문으로 달려갔어요.": {
-  "t": "Yikes! Goldilocks leapt up and dashed for the window, pitter-patter.",
-  "c": "audio/el/goldilocks/en/nar_192f984d07.mp3"
+  "t": "Yikes! Goldilocks jumped up and ran to the window, pitter-patter.",
+  "c": "audio/el/goldilocks/en/nar_d76361f863.mp3"
  },
  "창문으로 나가려다 치마가 딱 걸렸어요!": {
   "t": "She tried to climb out the window, but her skirt got caught!",

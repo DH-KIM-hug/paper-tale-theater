@@ -300,7 +300,7 @@ const TEXT_EN = {
  "쑥!": "Pop!",
  "벌렁!": "Flop!",
  "냠냠!": "Yum yum!",
- "째릿!": "Glare!",
+ "째릿!": "Grr!",
  "하나": "One",
  "둘": "Two",
  "셋": "Three",

@@ -1,42 +1,42 @@
 {
  "voices": {
   "nar": "Lb7qkOn5hF8p7qfCDH8q",
-  "rap": "JpGoUJuLFthrFkcdBy4k",
-  "gothel": "XrExE9yKIg1WjnnlVkGX",
-  "father": "5ON5Fnz24cnOozEQfGAm",
+  "rap": "5l5f8iK3YPeGga21rQIX",
+  "gothel": "TC0Zp7WVFzhA8zpTlRqV",
+  "father": "qAZH0aMXY8tw1QufPN0D",
   "mother": "hpp4J3VqNfWAUOO0d1Us",
-  "prince": "dnZGOA54w68T7vLLPFTp"
+  "prince": "a4CnuaYbALRvW39mDitg"
  },
  "lines": [
   {
    "text": "옛날에 아기를 기다리는 부부가 살았어요. 아기가 곧 올 거예요.",
-   "en": "Once upon a time, there lived a husband and wife who were waiting for a baby. The baby was coming soon.",
+   "en": "Once upon a time, a husband and wife were waiting for a baby. The baby was coming soon.",
    "segs": [
     [
      "nar",
-     "Once upon a time, there lived a husband and wife who were waiting for a baby. The baby was coming soon.",
+     "Once upon a time, a husband and wife were waiting for a baby. The baby was coming soon.",
      null
     ]
    ]
   },
   {
    "text": "담 너머 텃밭은 마녀 고텔의 마법 텃밭이라 아무도 들어가지 못했어요.",
-   "en": "Beyond the wall was the magic garden of the witch Gothel, and no one was allowed in.",
+   "en": "The magic garden of the witch Gothel was beyond the wall. No one was allowed in.",
    "segs": [
     [
      "nar",
-     "Beyond the wall was the magic garden of the witch Gothel, and no one was allowed in.",
+     "The magic garden of the witch Gothel was beyond the wall. No one was allowed in.",
      null
     ]
    ]
   },
   {
    "text": "저 라푼젤 풀이 너무너무 먹고 싶어요.",
-   "en": "Oh, I want to eat that rampion so, so much.",
+   "en": "Oh, I want to eat that green rampion plant so, so much.",
    "segs": [
     [
      "mother",
-     "Oh, I want to eat that rampion so, so much.",
+     "Oh, I want to eat that green rampion plant so, so much.",
      "sad"
     ]
    ]
@@ -87,11 +87,11 @@
   },
   {
    "text": "내 풀을 가져가도 좋다. 대신 아기가 태어나면 내가 키우마.",
-   "en": "You may take my rampion. But when the baby is born, I shall raise it.",
+   "en": "You may take my rampion. But when the baby is born, I will raise her.",
    "segs": [
     [
      "gothel",
-     "You may take my rampion. But when the baby is born, I shall raise it.",
+     "You may take my rampion. But when the baby is born, I will raise her.",
      null
     ]
    ]
@@ -109,11 +109,11 @@
   },
   {
    "text": "아기가 태어났어요. 마녀 고텔은 아기를 데려가 라푼젤이라고 이름 짓고 정성껏 키웠어요.",
-   "en": "The baby was born. The witch Gothel took her away, named her Rapunzel, and raised her with care.",
+   "en": "The baby was born. The witch Gothel took her away and named her Rapunzel. She raised her with care.",
    "segs": [
     [
      "nar",
-     "The baby was born. The witch Gothel took her away, named her Rapunzel, and raised her with care.",
+     "The baby was born. The witch Gothel took her away and named her Rapunzel. She raised her with care.",
      null
     ]
    ]
@@ -131,11 +131,11 @@
   },
   {
    "text": "숲속에 문도 계단도 없는 높은 탑이 쑥 솟았어요. 창문은 꼭대기에 하나뿐이에요.",
-   "en": "Up rose a tall tower in the forest, with no door and no stairs. There was only one window, right at the top.",
+   "en": "A tall tower rose up in the forest, with no door and no stairs. There was only one window, right at the top.",
    "segs": [
     [
      "nar",
-     "Up rose a tall tower in the forest, with no door and no stairs. There was only one window, right at the top.",
+     "A tall tower rose up in the forest, with no door and no stairs. There was only one window, right at the top.",
      null
     ]
    ]
@@ -153,11 +153,11 @@
   },
   {
    "text": "창문 위에는 새 한 마리, 탑 아래에는 토끼 한 마리가 있어요.",
-   "en": "Above the window sits a bird, and down below the tower sits a rabbit.",
+   "en": "A bird sits above the window. A rabbit sits at the bottom of the tower.",
    "segs": [
     [
      "nar",
-     "Above the window sits a bird, and down below the tower sits a rabbit.",
+     "A bird sits above the window. A rabbit sits at the bottom of the tower.",
      null
     ]
    ]
@@ -241,22 +241,22 @@
   },
   {
    "text": "스르르~ 금빛 머리가 탑 아래까지 닿았어요.",
-   "en": "Swish... the golden hair slid all the way down to the foot of the tower.",
+   "en": "Swish... the golden hair slid all the way down to the bottom of the tower.",
    "segs": [
     [
      "nar",
-     "Swish... the golden hair slid all the way down to the foot of the tower.",
+     "Swish... the golden hair slid all the way down to the bottom of the tower.",
      null
     ]
    ]
   },
   {
    "text": "고텔은 머리를 잡고 천천히 올라가요.",
-   "en": "Gothel took hold of the hair and slowly climbed up.",
+   "en": "Gothel grabbed the hair and slowly climbed up.",
    "segs": [
     [
      "nar",
-     "Gothel took hold of the hair and slowly climbed up.",
+     "Gothel grabbed the hair and slowly climbed up.",
      null
     ]
    ]
@@ -285,11 +285,11 @@
   },
   {
    "text": "바닥에 리본 세 개가 있어요. 길이가 다 달라요.",
-   "en": "There are three ribbons on the floor. They are all different lengths.",
+   "en": "There are three ribbons on the floor. One is long, one is short, and one is in between.",
    "segs": [
     [
      "nar",
-     "There are three ribbons on the floor. They are all different lengths.",
+     "There are three ribbons on the floor. One is long, one is short, and one is in between.",
      null
     ]
    ]
@@ -373,11 +373,11 @@
   },
   {
    "text": "라푼젤은 리본을 묶은 머리를 창가에 늘어뜨리고 또 노래했어요.",
-   "en": "Rapunzel let her ribboned hair hang at the window and sang again.",
+   "en": "Rapunzel let her hair, tied with ribbons, hang at the window and sang again.",
    "segs": [
     [
      "nar",
-     "Rapunzel let her ribboned hair hang at the window and sang again.",
+     "Rapunzel let her hair, tied with ribbons, hang at the window and sang again.",
      null
     ]
    ]
@@ -439,11 +439,11 @@
   },
   {
    "text": "다음 날 저녁, 왕자는 탑 아래에서 외쳤어요.",
-   "en": "The next evening, the prince called out from the foot of the tower.",
+   "en": "The next evening, the prince called out from the bottom of the tower.",
    "segs": [
     [
      "nar",
-     "The next evening, the prince called out from the foot of the tower.",
+     "The next evening, the prince called out from the bottom of the tower.",
      null
     ]
    ]
@@ -472,22 +472,22 @@
   },
   {
    "text": "놀라게 해서 미안해요. 노래가 너무 고와서 왔어요. 저와 함께 성으로 가요.",
-   "en": "I'm sorry I startled you. Your song was so lovely that I came. Come with me to my castle.",
+   "en": "I'm sorry I surprised you. Your song was so lovely that I came. Come with me to my castle.",
    "segs": [
     [
      "prince",
-     "I'm sorry I startled you. Your song was so lovely that I came. Come with me to my castle.",
+     "I'm sorry I surprised you. Your song was so lovely that I came. Come with me to my castle.",
      null
     ]
    ]
   },
   {
    "text": "좋아요. 비단실을 가져오면 사다리를 엮을게요.",
-   "en": "All right. If you bring me silk thread, I'll weave a ladder.",
+   "en": "All right. If you bring me silk thread, I'll make a ladder.",
    "segs": [
     [
      "rap",
-     "All right. If you bring me silk thread, I'll weave a ladder.",
+     "All right. If you bring me silk thread, I'll make a ladder.",
      "happy"
     ]
    ]
@@ -516,11 +516,11 @@
   },
   {
    "text": "할머니, 할머니는 왜 왕자님보다 훨씬 무거워요?",
-   "en": "Grandmother, why are you so much heavier than the prince?",
+   "en": "Grandmother, why do you pull so much harder than the prince?",
    "segs": [
     [
      "rap",
-     "Grandmother, why are you so much heavier than the prince?",
+     "Grandmother, why do you pull so much harder than the prince?",
      null
     ]
    ]
@@ -538,55 +538,55 @@
   },
   {
    "text": "마녀는 가위 한 번으로 라푼젤의 머리를 자르고, 지팡이를 톡 두드려 먼 들판의 작은 오두막으로 데려갔어요.",
-   "en": "With one snip of her scissors the witch cut off Rapunzel's hair, then tapped her stick and took her away to a little cottage in a faraway meadow.",
+   "en": "The witch snipped off Rapunzel's hair with her scissors. Then she tapped her stick. She took Rapunzel to a little cottage in a faraway meadow.",
    "segs": [
     [
      "nar",
-     "With one snip of her scissors the witch cut off Rapunzel's hair, then tapped her stick and took her away to a little cottage in a faraway meadow.",
+     "The witch snipped off Rapunzel's hair with her scissors. Then she tapped her stick. She took Rapunzel to a little cottage in a faraway meadow.",
      null
     ]
    ]
   },
   {
    "text": "그날 저녁, 왕자는 아무것도 모르고 탑에 왔어요.",
-   "en": "That evening, the prince came to the tower, knowing nothing.",
+   "en": "That evening, the prince came to the tower. He didn't know anything.",
    "segs": [
     [
      "nar",
-     "That evening, the prince came to the tower, knowing nothing.",
+     "That evening, the prince came to the tower. He didn't know anything.",
      null
     ]
    ]
   },
   {
    "text": "마녀는 잘린 머리를 고리에 걸어 내려 주었어요.",
-   "en": "The witch hung the cut-off braid on the hook and let it down.",
+   "en": "The witch hung the cut hair on the hook and let it down.",
    "segs": [
     [
      "nar",
-     "The witch hung the cut-off braid on the hook and let it down.",
+     "The witch hung the cut hair on the hook and let it down.",
      null
     ]
    ]
   },
   {
    "text": "라푼젤은 여기 없다. 다시는 못 볼 거다. 자, 내려가라.",
-   "en": "Rapunzel is not here. You will never see her again. Now, down you go.",
+   "en": "Rapunzel is not here. You will never see her again. Now, go down.",
    "segs": [
     [
      "gothel",
-     "Rapunzel is not here. You will never see her again. Now, down you go.",
+     "Rapunzel is not here. You will never see her again. Now, go down.",
      null
     ]
    ]
   },
   {
    "text": "휘익~ 마법 바람이 왕자를 탑 아래 풀숲에 사뿐 내려놓았어요.",
-   "en": "Whoosh... a magic wind set the prince gently down in the grass below the tower.",
+   "en": "Whoosh! A magic wind gently set the prince down in the grass below the tower.",
    "segs": [
     [
      "nar",
-     "Whoosh... a magic wind set the prince gently down in the grass below the tower.",
+     "Whoosh! A magic wind gently set the prince down in the grass below the tower.",
      null
     ]
    ]
@@ -615,11 +615,11 @@
   },
   {
    "text": "그때, 바람을 타고 노랫소리가 들려왔어요.",
-   "en": "Then, carried on the wind, came the sound of singing.",
+   "en": "Then the sound of singing came floating on the wind.",
    "segs": [
     [
      "nar",
-     "Then, carried on the wind, came the sound of singing.",
+     "Then the sound of singing came floating on the wind.",
      null
     ]
    ]

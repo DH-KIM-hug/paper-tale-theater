@@ -4,10 +4,6 @@ const NARRATION_CLIPS_EN = {
   "t": "The lion is taking a nap in the shade of a tree. Zzz!",
   "c": "audio/tc/lion_mouse/en/nar_e8fa38a838.mp3"
  },
- "사자 코를 톡 눌러 봐요!": {
-  "t": "Tap the lion's nose!",
-  "c": "audio/tc/lion_mouse/en/nar_46949c64b7.mp3"
- },
  "콧방울이 퐁! 그래도 사자는 쿨쿨 자요.": {
   "t": "The nose bubble goes pop! But the lion keeps on sleeping.",
   "c": "audio/tc/lion_mouse/en/nar_c359ee38b8.mp3"
@@ -15,14 +11,6 @@ const NARRATION_CLIPS_EN = {
  "작은 생쥐가 산책을 나왔어요. 풀이 숲처럼 커다래요!": {
   "t": "A little mouse comes out for a walk. The grass is as big as a forest!",
   "c": "audio/tc/lion_mouse/en/nar_24e1780e06.mp3"
- },
- "화면을 톡톡 눌러서 폴짝폴짝 가 볼까요?": {
-  "t": "Let's tap the screen and hop along!",
-  "c": "audio/tc/lion_mouse/en/nar_5ce91618e1.mp3"
- },
- "화면을 톡톡 눌러서 폴짝!": {
-  "t": "Tap the screen to hop!",
-  "c": "audio/tc/lion_mouse/en/nar_03edc5a726.mp3"
  },
  "어? 이건 뭐지? 폴짝!": {
   "t": "Huh? What's this? Hop!",
@@ -58,14 +46,6 @@ const NARRATION_CLIPS_EN = {
    "audio/tc/lion_mouse/en/mouse_47b21c1cb6.mp3"
   ]
  },
- "생쥐를 톡 눌러서 부탁해 봐요.": {
-  "t": "Tap the mouse to ask nicely.",
-  "c": "audio/tc/lion_mouse/en/nar_4543490989.mp3"
- },
- "생쥐를 톡 눌러 봐요!": {
-  "t": "Tap the mouse!",
-  "c": "audio/tc/lion_mouse/en/nar_29780d7710.mp3"
- },
  "생쥐가 두 손을 모았어요. \"제발요, 사자님~\"": {
   "t": "The mouse put both hands together. \"Please, Lion, please!\"",
   "c": [
@@ -76,14 +56,6 @@ const NARRATION_CLIPS_EN = {
  "\"네가? 나를 도와준다고?\"": {
   "t": "\"You? You'll help me?\"",
   "c": "audio/tc/lion_mouse/en/lion_8648e17d56.mp3"
- },
- "사자가 웃다가 앞발이 스르르 열렸어요. 앞발을 톡 눌러 봐요!": {
-  "t": "The lion laughed, and the big paw slowly opened. Tap the paw!",
-  "c": "audio/tc/lion_mouse/en/nar_1befb1c40d.mp3"
- },
- "사자 앞발을 톡 눌러 봐요!": {
-  "t": "Tap the lion's paw!",
-  "c": "audio/tc/lion_mouse/en/nar_88cc0c96dd.mp3"
  },
  "생쥐가 쏙 빠져나왔어요. \"고맙습니다, 사자님!\"": {
   "t": "The mouse slipped right out. \"Thank you, Lion!\"",
@@ -254,10 +226,6 @@ const NARRATION_CLIPS_EN = {
    "audio/tc/lion_mouse/en/nar_4b4a3c89ea.mp3",
    "audio/tc/lion_mouse/en/lion_cd897e732d.mp3"
   ]
- },
- "톡톡 눌러서 달려요!": {
-  "t": "Tap, tap to run!",
-  "c": "audio/tc/lion_mouse/en/nar_c5342705c2.mp3"
  },
  "바람을 가르며 초원을 달려요! 신난다!": {
   "t": "They race across the meadow through the wind! Yippee!",

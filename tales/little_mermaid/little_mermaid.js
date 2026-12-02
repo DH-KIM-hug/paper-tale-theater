@@ -712,10 +712,12 @@
     intro.go(); // 시작 음악 (놀이)
     bubblesUp(T, X(520, 500), 420, 8);
     sisters.hop(8, 600); king.hop(6, 600);
-    await say('깊고 깊은 바다 밑에 인어 나라가 있었어요. 바다 왕님과 할머니, 여섯 공주가 살았지요.');
+    await say('깊고 깊은 바다 밑에 인어 나라가 있었어요.');
+    await say('바다 왕님과 할머니, 여섯 공주가 살았지요.');
     glow(mer, 1200);
     if (P) T.camTo(440, 280, 1, 600);
-    await say('막내 인어공주는 조용하고 생각이 많았어요. 정원에는 배에서 떨어진 물건을 모았어요.');
+    await say('막내 인어공주는 조용하고 생각이 많았어요.');
+    await say('정원에는 배에서 떨어진 물건을 모았어요.');
     /* 뜨고 가라앉기 두 문제 */
     const sinkRound = async (a, b, ax, bx, prompt, wrongLine, rightLine, land, ground) => {
       [[a, ax], [b, bx]].forEach(([o, x]) => { put(T, o, x, 300); hit(T, o, 62); fadeIn(o, 900); });
@@ -749,7 +751,8 @@
       camSnap(X(480, 500), 330, 1.3);
     }, mer.pos);
     mer.hop(12, 400);
-    await say('언니들은 열다섯 살이 되면 바다 위로 올라갔어요. 드디어 막내 차례예요!');
+    await say('언니들은 열다섯 살이 되면 바다 위로 올라갔어요.');
+    await say('드디어 막내 차례예요!');
     granny.wiggle(3, 600);
     await say('조심해서 다녀오렴.');
     await say('네, 할머니. 다녀올게요!');
@@ -867,7 +870,8 @@
     classical('aquarium'); // 바다 밑 궁전 이야기: 생상스 〈동물의 사육제〉 중 수족관 18초
     await say('할머니, 사람은 어떻게 살아요?');
     granny.look('hand'); bubblesUp(T, granny.x - 40, granny.y - 200, 3, 120);
-    await say('사람은 땅 위에서 살고, 우리는 바다에서 살지. 사람에겐 별처럼 영원히 남는 마음이 있단다.');
+    await say('사람은 땅 위에서 살고, 우리는 바다에서 살지.');
+    await say('사람에겐 별처럼 영원히 남는 마음이 있단다.');
     granny.look('talk'); mer.look('resolve', 'right');
     await say('나도 왕자님 곁에서 그런 마음을 갖고 싶어요.');
     await sleep(300);
@@ -890,7 +894,8 @@
     witch.look('hand');
     await say('다리를 갖고 싶다고? 좋아. 대신 네 고운 목소리를 다오.');
     witch.look('stand');
-    await say('다리는 조금 흔들흔들할 거야. 그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.');
+    await say('다리는 조금 흔들흔들할 거야.');
+    await say('그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.');
     mer.look('resolve', 'right'); mer.hop(8, 400);
     await say('그래도 갈래요.');
     cauldron.pos.animate([{ translate: '0 0' }, { translate: '0 -5px' }, { translate: '0 0' }], { duration: 900, iterations: 3 });
@@ -1010,7 +1015,8 @@
     await say('당신이 모래밭에서 저를 구해 준 분이군요!');
     follow(400);
     mer.wiggle(2, 900);
-    await say('왕자님은 이웃 나라 공주님과 결혼했어요. 인어공주는 말없이 웃었어요. 마음은 아팠지요.');
+    await say('왕자님은 이웃 나라 공주님과 결혼했어요.');
+    await say('인어공주는 말없이 웃었어요. 마음은 아팠지요.');
     glow(mer, 1000);
     await sleep(400);
 
@@ -1032,7 +1038,8 @@
     sisters.hop(8, 400);
     await say('마녀에게 머리카락을 주고 이 단검을 받았어.', { simultaneous: true });
     sisters.wiggle(2, 800);
-    await say('해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼. 그러지 않으면 거품이 되는 거야.', { simultaneous: true });
+    await say('해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼.', { simultaneous: true });
+    await say('그러지 않으면 거품이 되는 거야.', { simultaneous: true });
     follow(560);
     sfx(T, 'swish');
     dagger.body.style.rotate = '-90deg';   /* 칼집째 세워서(바닥 가운데를 축으로 돌면 가운데가 놓는 점) 두 손 높이에 — 머리·얼굴 위에 가로로 뜨던 것(2026-11-02 싱크 점검) */
@@ -1056,7 +1063,8 @@
     if (T._cover) { const w2 = T.el('rect', { x: -60, y: -40, width: 1120, height: 660, fill: '#F2B366', opacity: .18 }, T._cover); T.anim(w2, [{ opacity: 0 }, { opacity: .18 }], 2500).catch(() => {}); }
     sfx(T, 'sparkle');
     mer.look('sad', 'left');
-    await say('인어공주는 단검을 칼집째 바다에 던졌어요. 물결이 붉은 금빛으로 반짝였어요. 해가 떠올랐어요.');
+    await say('인어공주는 단검을 칼집째 바다에 던졌어요.');
+    await say('물결이 붉은 금빛으로 반짝였어요. 해가 떠올랐어요.');
     const bx = mer.x, by = mer.y;
     await fadeOut(T, mer, 500);
     put(T, mer, bx, by, { look: 'bubble', s: .6 }); fadeIn(mer, 600);
@@ -1079,7 +1087,8 @@
     }, mer.pos);
     mer.pos.animate([{ translate: '0 0' }, { translate: '0 6px' }], { duration: 1600, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
     hit(T, mer, 70);
-    await say('인어공주는 부드러운 바닷바람이 되었어요. 길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.');
+    await say('인어공주는 부드러운 바닷바람이 되었어요.');
+    await say('길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.');
     await T.ask('거품 빛을 톡 눌러 인사해요.', () => T.tap(mer.pos, { prompt: '거품 빛을 톡 눌러 인사해요.' }));
     sfx(T, 'blow_long', () => sfx(T, 'whoosh'));
     [[wind[0], mer.x + 70, 220, ship.x + 150, 200, 1400], [wind[1], mer.x + 50, 300, ship.x + 120, 280, 1600]].forEach(async ([w, x0, y0, x1, y1, ms]) => {

@@ -46,7 +46,7 @@ const Names = (() => {
   /* 아이 본인 대사 반대 모습 녹음이 들어온 동화와 자리·모습(tales/<동화>/narration_el_look_<자리><모습>.js) */
   const LOOK_CLIPS = { red_car: ['Bg'], unicorn: ['Ab'], witch_candy: ['Ab'], kkultteok: ['Ab', 'Bg', 'Cg'] };
   /* 영어 대명사 줄의 반대 모습 벌(tales/<동화>/narration_el_pron_<자리><모습>.js, gen_name_split.py apply) */
-  const MAPV = '20261122ns1';   // 반대 모습·대명사 맵 캐시 버전(맵을 다시 만들면 올린다)
+  const MAPV = '20261202nm';   // 반대 모습·대명사 맵 캐시 버전(맵을 다시 만들면 올린다)
   const PRON_CLIPS = { red_car: ['Bg'], unicorn: ['Ab'], witch_candy: ['Ab'], kkultteok: ['Bg'] };
   /* 설정 화면 미리보기 그림(원래 모습 id). 반대 모습은 sprite() 규칙(…_stand → …b_stand / …g_stand) */
   const PREVIEW_ART = { unicorn: { A: 'uc_kid2_stand' }, witch_candy: { A: 'wc_kid_stand' }, red_car: { B: 'rc_child_stand' }, kkultteok: { A: 'cf4_nuna_wave', B: 'cf4_oppa_walk', C: 'cf4_agi_wave', D: 'cf4_dog_wag' } };

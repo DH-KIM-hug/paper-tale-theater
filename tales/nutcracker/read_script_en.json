@@ -179,7 +179,7 @@
      "segs": [
       [
        "clara",
-       "Oh! His jaw came loose!",
+       "Oh! His chin came off!",
        "sad"
       ]
      ],
@@ -193,7 +193,7 @@
       "look:clara:worry"
      ],
      "after": [],
-     "en": "Oh! His jaw came loose!"
+     "en": "Oh! His chin came off!"
     },
     {
      "text": "내가 너무 세게 눌렀어. 미안해.",
@@ -227,7 +227,7 @@
      "segs": [
       [
        "clara",
-       "Hold still. I'll wrap up your jaw.",
+       "Hold still. I'll wrap your chin.",
        "tonedown"
       ]
      ],
@@ -238,14 +238,14 @@
       "look:clara:tie"
      ],
      "after": [],
-     "en": "Hold still. I'll wrap up your jaw."
+     "en": "Hold still. I'll wrap your chin."
     },
     {
      "text": "클라라가 파란 손수건으로 인형의 턱을 살며시 묶었어요.",
      "segs": [
       [
        "nar",
-       "Clara gently tied the blue scarf around the doll's jaw.",
+       "Clara gently tied the blue scarf around the doll's chin.",
        null
       ]
      ],
@@ -255,7 +255,7 @@
       "tie"
      ],
      "after": [],
-     "en": "Clara gently tied the blue scarf around the doll's jaw."
+     "en": "Clara gently tied the blue scarf around the doll's chin."
     },
     {
      "text": "이제 내 옆에서 쉬어.",
@@ -279,7 +279,7 @@
      "segs": [
       [
        "nar",
-       "The doll lay snug in his basket. Clara curled up in the chair beside him.",
+       "The doll rested in his basket. Clara curled up in the chair beside him.",
        "tonedown"
       ]
      ],
@@ -293,7 +293,7 @@
       "look:clara:doze",
       "wait:1200"
      ],
-     "en": "The doll lay snug in his basket. Clara curled up in the chair beside him."
+     "en": "The doll rested in his basket. Clara curled up in the chair beside him."
     }
    ]
   },
@@ -496,7 +496,7 @@
      "segs": [
       [
        "nar",
-       "Off they went, little tails whisking into the hole!",
+       "Whoosh! Their little tails zipped into the hole!",
        "happy"
       ]
      ],
@@ -510,7 +510,7 @@
       "pan:home",
       "wait:700"
      ],
-     "en": "Off they went, little tails whisking into the hole!"
+     "en": "Whoosh! Their little tails zipped into the hole!"
     }
    ]
   },
@@ -561,7 +561,7 @@
      "segs": [
       [
        "prince",
-       "Yes, it's me. Shall we visit the Land of Sweets?",
+       "Yes, it's me! Want to visit the Land of Sweets?",
        "happy"
       ]
      ],
@@ -572,7 +572,7 @@
       "&sfx:warm_chord"
      ],
      "after": [],
-     "en": "Yes, it's me. Shall we visit the Land of Sweets?"
+     "en": "Yes, it's me! Want to visit the Land of Sweets?"
     },
     {
      "text": "좋아!",
@@ -681,7 +681,7 @@
      "segs": [
       [
        "prince",
-       "Through that gate is the Land of Sweets.",
+       "The Land of Sweets is through that gate.",
        null
       ]
      ],
@@ -691,7 +691,7 @@
       "look:prince:gate"
      ],
      "after": [],
-     "en": "Through that gate is the Land of Sweets."
+     "en": "The Land of Sweets is through that gate."
     },
     {
      "text": "어서 와! 너희를 위한 춤이야.",

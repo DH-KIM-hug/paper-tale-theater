@@ -1,12 +1,12 @@
 {
  "voices": {
   "nar": "pFZP5JQG7iQjIQuC4Bku",
-  "child": "tapn1QwocNXk3viVSowa",
-  "red": "VOGEEZj2Kly5dP9LrQy8",
-  "police": "cjVigY5qzO86Huf0OWal",
+  "child": "ygoBNrnmTEdu5NtDTmAY",
+  "red": "n7Wi4g1bhpw4Bs8HK5ph",
+  "police": "c6SfcYrb2t09NHXiT80T",
   "fire": "hpp4J3VqNfWAUOO0d1Us",
-  "amb": "5ON5Fnz24cnOozEQfGAm",
-  "tow": "CwhRBWXzGAHq8TQ4Fs17"
+  "amb": "qAZH0aMXY8tw1QufPN0D",
+  "tow": "EkK5I93UQWFDigLMpZcX"
  },
  "lines": [
   {
@@ -67,11 +67,11 @@
   },
   {
    "text": "밥 먹을 때도 냠냠, 잠잘 때도 쌔근, 언제나 손에 꼭 쥐고 있었지요.",
-   "en": "Munch munch at mealtime, snore snore at bedtime, Ihyun always held the red car tight.",
+   "en": "Munch, munch at mealtime. Snore, snore at bedtime. Ihyun always held the red car tight.",
    "segs": [
     [
      "nar",
-     "Munch munch at mealtime, snore snore at bedtime, Ihyun always held the red car tight.",
+     "Munch, munch at mealtime. Snore, snore at bedtime. Ihyun always held the red car tight.",
      null
     ]
    ],
@@ -102,11 +102,11 @@
   },
   {
    "text": "노느라 그만 빨간 자동차를 톡, 놓고 말았어요.",
-   "en": "Ihyun was so busy playing that the red car slipped out, plop, onto the grass.",
+   "en": "Ihyun was busy playing. Plop! The red car slipped onto the grass.",
    "segs": [
     [
      "nar",
-     "Ihyun was so busy playing that the red car slipped out, plop, onto the grass.",
+     "Ihyun was busy playing. Plop! The red car slipped onto the grass.",
      null
     ]
    ],
@@ -114,11 +114,11 @@
   },
   {
    "text": "정신을 차려 보니… 어라? 빨간 자동차가 보이지 않아요!",
-   "en": "And then... huh? The red car was nowhere to be seen!",
+   "en": "And then... huh? The red car was gone!",
    "segs": [
     [
      "nar",
-     "And then... huh? The red car was nowhere to be seen!",
+     "And then... huh? The red car was gone!",
      null
     ]
    ]
@@ -136,11 +136,11 @@
   },
   {
    "text": "빨간 자동차는 홀로 남았어요. 이현이를 찾기로 했어요. 용기 있게 출발!",
-   "en": "The little red car, all alone, decided to go and find Ihyun. Off it went, brave and bold!",
+   "en": "The little red car was all alone. It decided to find Ihyun. It drove off bravely!",
    "segs": [
     [
      "nar",
-     "The little red car, all alone, decided to go and find Ihyun. Off it went, brave and bold!",
+     "The little red car was all alone. It decided to find Ihyun. It drove off bravely!",
      null
     ]
    ],
@@ -160,11 +160,11 @@
   },
   {
    "text": "조금 가다 보니, 삐뽀삐뽀 우렁찬 소리가 들렸어요.",
-   "en": "A little way down the road, there came a loud wee-woo, wee-woo!",
+   "en": "A little way down the road, the red car heard a loud wee-woo, wee-woo!",
    "segs": [
     [
      "nar",
-     "A little way down the road, there came a loud wee-woo, wee-woo!",
+     "A little way down the road, the red car heard a loud wee-woo, wee-woo!",
      null
     ]
    ]
@@ -217,11 +217,11 @@
   },
   {
    "text": "좋아! 도둑을 다 잡았으니 같이 가자!",
-   "en": "Sure! I've caught all the robbers, so let's go together!",
+   "en": "Sure! I caught all the robbers, so let's go together!",
    "segs": [
     [
      "police",
-     "Sure! I've caught all the robbers, so let's go together!",
+     "Sure! I caught all the robbers, so let's go together!",
      "happy"
     ]
    ]
@@ -239,11 +239,11 @@
   },
   {
    "text": "가다 보니 이번엔 위이잉, 소리가 났어요.",
-   "en": "A little farther on, there came a wee-ooo sound.",
+   "en": "A little farther on, the red car heard a wee-ooo sound.",
    "segs": [
     [
      "nar",
-     "A little farther on, there came a wee-ooo sound.",
+     "A little farther on, the red car heard a wee-ooo sound.",
      null
     ]
    ]
@@ -261,11 +261,11 @@
   },
   {
    "text": "소방차가 블록으로 만든 장난감 집에 난 불을 쉭쉭 끄고 있었어요.",
-   "en": "A fire truck was spraying water, whoosh whoosh, on a fire at a little block house.",
+   "en": "A fire truck sprayed water, whoosh, whoosh, on a fire in a little block house.",
    "segs": [
     [
      "nar",
-     "A fire truck was spraying water, whoosh whoosh, on a fire at a little block house.",
+     "A fire truck sprayed water, whoosh, whoosh, on a fire in a little block house.",
      null
     ]
    ]
@@ -317,11 +317,11 @@
   },
   {
    "text": "셋이서 길을 가다 보니 삐용삐용, 바쁜 소리가 들렸어요.",
-   "en": "As the three drove on, there came a busy nee-naw, nee-naw!",
+   "en": "As the three drove on, they heard a busy nee-naw, nee-naw!",
    "segs": [
     [
      "nar",
-     "As the three drove on, there came a busy nee-naw, nee-naw!",
+     "As the three drove on, they heard a busy nee-naw, nee-naw!",
      null
     ]
    ]
@@ -351,11 +351,11 @@
   },
   {
    "text": "오냐오냐, 아픈 친구들을 다 데려다주었으니, 이제 이현이에게 가자!",
-   "en": "All right, all right! I've brought the sick friends to the hospital, so now let's go to Ihyun!",
+   "en": "All right! I took the sick friends to the hospital. Now let's go to Ihyun!",
    "segs": [
     [
      "amb",
-     "All right, all right! I've brought the sick friends to the hospital, so now let's go to Ihyun!",
+     "All right! I took the sick friends to the hospital. Now let's go to Ihyun!",
      "happy"
     ]
    ],
@@ -397,11 +397,11 @@
   },
   {
    "text": "하지만 너무 오래 달린 빨간 자동차는 그만 툭, 멈춰 서고 말았어요.",
-   "en": "But the little red car had driven for so long that it stopped with a clunk.",
+   "en": "But the little red car drove for too long. Then it stopped with a clunk.",
    "segs": [
     [
      "nar",
-     "But the little red car had driven for so long that it stopped with a clunk.",
+     "But the little red car drove for too long. Then it stopped with a clunk.",
      null
     ]
    ]
@@ -419,22 +419,22 @@
   },
   {
    "text": "바퀴가 무거워 꼼짝할 수가 없었지요.",
-   "en": "Its wheels felt so heavy it couldn't move at all.",
+   "en": "Its wheels were too heavy. It could not move at all.",
    "segs": [
     [
      "nar",
-     "Its wheels felt so heavy it couldn't move at all.",
+     "Its wheels were too heavy. It could not move at all.",
      null
     ]
    ]
   },
   {
    "text": "그때, 저 멀리서 덜컹덜컹 든든한 소리가 들렸어요.",
-   "en": "Just then, from far away, came a sturdy clatter, clatter sound.",
+   "en": "Just then, the red car heard a sturdy clatter, clatter from far away!",
    "segs": [
     [
      "nar",
-     "Just then, from far away, came a sturdy clatter, clatter sound.",
+     "Just then, the red car heard a sturdy clatter, clatter from far away!",
      null
     ]
    ]
@@ -464,11 +464,11 @@
   },
   {
    "text": "견인차가 튼튼한 고리로 빨간 자동차를 찰칵! 걸어 주었어요.",
-   "en": "The tow truck hooked its strong hook onto the red car. Click!",
+   "en": "The tow truck hooked the red car with its strong hook. Click!",
    "segs": [
     [
      "nar",
-     "The tow truck hooked its strong hook onto the red car. Click!",
+     "The tow truck hooked the red car with its strong hook. Click!",
      null
     ]
    ]
@@ -486,11 +486,11 @@
   },
   {
    "text": "견인차가 빨간 자동차를 앞에서 끌고, 그 뒤로 다른 차들이 든든하게 따랐어요.",
-   "en": "The tow truck pulled the red car from the front, and the other cars followed close behind.",
+   "en": "The tow truck pulled the red car from the front. The other cars followed close behind.",
    "segs": [
     [
      "nar",
-     "The tow truck pulled the red car from the front, and the other cars followed close behind.",
+     "The tow truck pulled the red car from the front. The other cars followed close behind.",
      null
     ]
    ]
@@ -740,11 +740,11 @@
   },
   {
    "text": "경찰차랑 소방차, 구급차랑 견인차도 다 여기 있네!",
-   "en": "And the police car, the fire truck, the ambulance and the tow truck are all here too!",
+   "en": "The police car, fire truck, ambulance, and tow truck are here too!",
    "segs": [
     [
      "child",
-     "And the police car, the fire truck, the ambulance and the tow truck are all here too!",
+     "The police car, fire truck, ambulance, and tow truck are here too!",
      "happy"
     ]
    ]
@@ -773,8 +773,12 @@
    ]
   },
   {
-   "text": "친구 자동차 네 대는 침대 옆 차고에 쏙. 빨간 자동차는 오늘도 손에 꼭.",
-   "en": "Four friend cars, tucked into the garage by the bed. The red car, held tight in a hand, just like every night."
+   "text": "친구 자동차 네 대는 침대 옆 차고에 쏙.",
+   "en": "Four friend cars are tucked into the garage by the bed."
+  },
+  {
+   "text": "빨간 자동차는 오늘도 손에 꼭.",
+   "en": "The red car is held tight in a little hand, just like every night."
   },
   {
    "text": "\"잘 자, 친구들.\"",

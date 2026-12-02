@@ -10,8 +10,6 @@ const NARRATION_CLIPS = {
  "김이 줄었지만, 아직 뜨거워요.": "audio/tc/goldilocks/nar_3a8d5a2b52.mp3",
  "아빠 곰: \"죽이 식을 동안 산책 다녀오자!\"": "audio/tc/goldilocks/dad_8a98065740.mp3",
  "숲속에는 금빛 머리 골디락스가 살았어요.": "audio/tc/goldilocks/nar_ed5d2cd448.mp3",
- "화면을 톡톡 눌러서 같이 걸어요!": "audio/tc/goldilocks/nar_75cec7b999.mp3",
- "톡톡! 골디락스랑 걸어요.": "audio/tc/goldilocks/nar_d206407d50.mp3",
  "꽃을 세 송이 땄어요. 어? 저기 통나무집이 있어요!": [
   "audio/tc/goldilocks/nar_23098938c1.mp3",
   "audio/tc/goldilocks/goldi_103bafcaf8.mp3"
@@ -104,7 +102,6 @@ const NARRATION_CLIPS = {
  "골디락스: \"허락 없이 들어와서 미안해요.\"": "audio/tc/goldilocks/goldi_b0dbd33577.mp3",
  "아빠 곰: \"괜찮아. 다음엔 똑똑 하고 기다려 줘.\"": "audio/tc/goldilocks/dad_c89c236f5e.mp3",
  "골디락스: \"아기 곰 의자, 같이 고칠래?\"": "audio/tc/goldilocks/goldi_d6065b8177.mp3",
- "톡톡 눌러서 뚝딱뚝딱 고쳐요!": "audio/tc/goldilocks/nar_9711438b28.mp3",
  "의자를 톡톡! 뚝딱뚝딱.": "audio/tc/goldilocks/nar_ab0d9df71d.mp3",
  "짠! 의자가 다 고쳐졌어요.": "audio/tc/goldilocks/nar_82adb1fa98.mp3",
  "아기 곰: \"고마워! 우리 친구 하자!\"": "audio/tc/goldilocks/baby_3e9a5bf895.mp3",

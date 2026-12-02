@@ -1,20 +1,20 @@
 {
  "voices": {
   "nar": "gnWujHp24oqX3I03lRbU",
-  "kid": "Lb7qkOn5hF8p7qfCDH8q",
-  "sheep": "Cm89zxZzEGaMu7ajYw2K",
-  "deer": "5ON5Fnz24cnOozEQfGAm",
-  "horse": "dnZGOA54w68T7vLLPFTp",
-  "uni": "JpGoUJuLFthrFkcdBy4k"
+  "kid": "UiDW9qKjB9LaJDdoINsZ",
+  "sheep": "piI8Kku0DcvcL6TTSeQt",
+  "deer": "qAZH0aMXY8tw1QufPN0D",
+  "horse": "a4CnuaYbALRvW39mDitg",
+  "uni": "BpjGufoPiobT79j2vtj4"
  },
  "lines": [
   {
    "text": "언덕 위에 다현이가 서 있어요. 하늘을 올려다보고 있어요.",
-   "en": "On a hill stands Dahyun, looking up at the sky.",
+   "en": "Dahyun stands on a hill, looking up at the sky.",
    "segs": [
     [
      "nar",
-     "On a hill stands Dahyun, looking up at the sky.",
+     "Dahyun stands on a hill, looking up at the sky.",
      null
     ]
    ],
@@ -187,11 +187,11 @@
   },
   {
    "text": "다현이는 바람에 떨어진 꽃 한 송이를 살며시 주워 바구니에 쏙 넣었어요.",
-   "en": "Dahyun gently picked up a flower the wind had dropped and popped it into her basket.",
+   "en": "Dahyun gently picked up a flower the wind dropped. She popped it into her basket.",
    "segs": [
     [
      "nar",
-     "Dahyun gently picked up a flower the wind had dropped and popped it into her basket.",
+     "Dahyun gently picked up a flower the wind dropped. She popped it into her basket.",
      null
     ]
    ],
@@ -439,11 +439,11 @@
   },
   {
    "text": "고마워! 정말 맛있었어.",
-   "en": "Thank you! That was delicious.",
+   "en": "Thank you! That was yummy.",
    "segs": [
     [
      "horse",
-     "Thank you! That was delicious.",
+     "Thank you! That was yummy.",
      "happy"
     ]
    ]
@@ -483,11 +483,11 @@
   },
   {
    "text": "다현이는 땅만 보며 터벅터벅 걸었어요.",
-   "en": "Dahyun trudged along, looking only at the ground.",
+   "en": "Dahyun walked slowly, looking only at the ground.",
    "segs": [
     [
      "nar",
-     "Dahyun trudged along, looking only at the ground.",
+     "Dahyun walked slowly, looking only at the ground.",
      null
     ]
    ],
@@ -518,33 +518,33 @@
   },
   {
    "text": "달빛 아래, 하얀 유니콘이 서 있었어요.",
-   "en": "There in the moonlight stood a white unicorn.",
+   "en": "A white unicorn stood in the moonlight.",
    "segs": [
     [
      "nar",
-     "There in the moonlight stood a white unicorn.",
+     "A white unicorn stood in the moonlight.",
      "toneup"
     ]
    ]
   },
   {
    "text": "나는 계속 여기 있었어.",
-   "en": "I was here all along.",
+   "en": "I was here the whole time.",
    "segs": [
     [
      "uni",
-     "I was here all along.",
+     "I was here the whole time.",
      null
     ]
    ]
   },
   {
    "text": "네가 친절한 걸 다 보고 있었어.",
-   "en": "I saw how kind you were, every time.",
+   "en": "I saw all the kind things you did.",
    "segs": [
     [
      "uni",
-     "I saw how kind you were, every time.",
+     "I saw all the kind things you did.",
      "happy"
     ]
    ]
@@ -585,11 +585,11 @@
   },
   {
    "text": "다음 날 아침, 다현이는 유니콘과 함께 집 앞 언덕으로 돌아왔어요.",
-   "en": "The next morning, Dahyun came back to the hill by her home with the unicorn.",
+   "en": "The next morning, Dahyun came back to the hill by her home. The unicorn came with her.",
    "segs": [
     [
      "nar",
-     "The next morning, Dahyun came back to the hill by her home with the unicorn.",
+     "The next morning, Dahyun came back to the hill by her home. The unicorn came with her.",
      null
     ]
    ],
@@ -597,11 +597,11 @@
   },
   {
    "text": "다현이는 바구니 속 빨간 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
-   "en": "Dahyun gently tucked the red flower from her basket into the unicorn's mane.",
+   "en": "Dahyun gently put the red flower in the unicorn's mane.",
    "segs": [
     [
      "nar",
-     "Dahyun gently tucked the red flower from her basket into the unicorn's mane.",
+     "Dahyun gently put the red flower in the unicorn's mane.",
      "happy"
     ]
    ],
@@ -609,11 +609,11 @@
   },
   {
    "text": "다현이는 바구니 속 주황 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
-   "en": "Dahyun gently tucked the orange flower from her basket into the unicorn's mane.",
+   "en": "Dahyun gently put the orange flower in the unicorn's mane.",
    "segs": [
     [
      "nar",
-     "Dahyun gently tucked the orange flower from her basket into the unicorn's mane.",
+     "Dahyun gently put the orange flower in the unicorn's mane.",
      "happy"
     ]
    ],
@@ -621,11 +621,11 @@
   },
   {
    "text": "다현이는 바구니 속 노란 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
-   "en": "Dahyun gently tucked the yellow flower from her basket into the unicorn's mane.",
+   "en": "Dahyun gently put the yellow flower in the unicorn's mane.",
    "segs": [
     [
      "nar",
-     "Dahyun gently tucked the yellow flower from her basket into the unicorn's mane.",
+     "Dahyun gently put the yellow flower in the unicorn's mane.",
      "happy"
     ]
    ],
@@ -633,11 +633,11 @@
   },
   {
    "text": "다현이는 바구니 속 분홍 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
-   "en": "Dahyun gently tucked the pink flower from her basket into the unicorn's mane.",
+   "en": "Dahyun gently put the pink flower in the unicorn's mane.",
    "segs": [
     [
      "nar",
-     "Dahyun gently tucked the pink flower from her basket into the unicorn's mane.",
+     "Dahyun gently put the pink flower in the unicorn's mane.",
      "happy"
     ]
    ],
@@ -645,11 +645,11 @@
   },
   {
    "text": "다현이는 바구니 속 보라 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
-   "en": "Dahyun gently tucked the purple flower from her basket into the unicorn's mane.",
+   "en": "Dahyun gently put the purple flower in the unicorn's mane.",
    "segs": [
     [
      "nar",
-     "Dahyun gently tucked the purple flower from her basket into the unicorn's mane.",
+     "Dahyun gently put the purple flower in the unicorn's mane.",
      "happy"
     ]
    ],
@@ -657,11 +657,11 @@
   },
   {
    "text": "다현이는 바구니 속 파란 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
-   "en": "Dahyun gently tucked the blue flower from her basket into the unicorn's mane.",
+   "en": "Dahyun gently put the blue flower in the unicorn's mane.",
    "segs": [
     [
      "nar",
-     "Dahyun gently tucked the blue flower from her basket into the unicorn's mane.",
+     "Dahyun gently put the blue flower in the unicorn's mane.",
      "happy"
     ]
    ],
@@ -669,11 +669,11 @@
   },
   {
    "text": "다현이는 바구니 속 하얀 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.",
-   "en": "Dahyun gently tucked the white flower from her basket into the unicorn's mane.",
+   "en": "Dahyun gently put the white flower in the unicorn's mane.",
    "segs": [
     [
      "nar",
-     "Dahyun gently tucked the white flower from her basket into the unicorn's mane.",
+     "Dahyun gently put the white flower in the unicorn's mane.",
      "happy"
     ]
    ],
@@ -717,11 +717,11 @@
   },
   {
    "text": "창밖 언덕 위에서 유니콘 뿔이 반짝, 하늘에 별 하나가 켜졌어요.",
-   "en": "On the hill outside the window, the unicorn's horn twinkled, and a star lit up in the sky."
+   "en": "On the hill outside the window, the unicorn's horn twinkled. A star lit up in the sky."
   },
   {
    "text": "다현이는 친절한 마음을 꼭 안고 스르르 잠이 들었어요.",
-   "en": "Holding her kind heart close, Dahyun drifted off to sleep.",
+   "en": "Dahyun held her kind heart close and slowly fell asleep.",
    "name_split": true
   }
  ],

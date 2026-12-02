@@ -33,7 +33,7 @@ const TEXT_EN = {
  "성문을 톡 눌러 봐요.": "Tap the gate.",
  "셋 중에서 제일 작은 것은 뭘까요? 눌러 봐요.": "Which of the three is the smallest? Tap it.",
  "그럼 제일 큰 것은 뭘까요? 눌러 봐요.": "Then which one is the biggest? Tap it.",
- "완두콩 위에 매트리스를 쌓아 볼까? 몇 장일까요? 톡 눌러 봐요.": "Shall we pile mattresses on top of the pea? How many will there be? Tap!",
+ "완두콩 위에 매트리스를 쌓아 볼까? 몇 장일까요? 톡 눌러 봐요.": "Let's pile mattresses on top of the pea. How many? Tap!",
  "열! 아직 더 있어요. 한 번 더 톡!": "Ten! And there are still more. Tap once more!",
  "침대에 숨긴 완두콩은 매트리스 위에 있을까요, 아래에 있을까요?": "Is the pea hidden on top of the mattresses, or underneath them?",
  "공주님은 어디서 잘까요? 위? 아래?": "Where will the princess sleep? At the top, or at the bottom?",

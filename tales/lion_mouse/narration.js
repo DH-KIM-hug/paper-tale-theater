@@ -1,11 +1,8 @@
 /* lion_mouse — Typecast 배역 내레이션 (tools/typecast/gen_tale.py가 voice_script.json에서 생성, 손으로 고치지 말 것) */
 const NARRATION_CLIPS = {
  "나무 그늘에서 사자가 쿨쿨 낮잠을 자요.": "audio/tc/lion_mouse/nar_7b35a34611.mp3",
- "사자 코를 톡 눌러 봐요!": "audio/tc/lion_mouse/nar_05a9f654fb.mp3",
  "콧방울이 퐁! 그래도 사자는 쿨쿨 자요.": "audio/tc/lion_mouse/nar_4e512e5c54.mp3",
  "작은 생쥐가 산책을 나왔어요. 풀이 숲처럼 커다래요!": "audio/tc/lion_mouse/nar_a34d2160cb.mp3",
- "화면을 톡톡 눌러서 폴짝폴짝 가 볼까요?": "audio/tc/lion_mouse/nar_b9a230a8e6.mp3",
- "화면을 톡톡 눌러서 폴짝!": "audio/tc/lion_mouse/nar_a8d2eb59fd.mp3",
  "어? 이건 뭐지? 폴짝!": "audio/tc/lion_mouse/mouse_c1f66aacac.mp3",
  "와아! 사자 갈기는 커다란 미끄럼틀이었어요. 쭈르륵~ 히히!": [
   "audio/tc/lion_mouse/mouse_340c211826.mp3",
@@ -22,15 +19,11 @@ const NARRATION_CLIPS = {
   "audio/tc/lion_mouse/nar_735485042d.mp3",
   "audio/tc/lion_mouse/mouse_a53b6c5a6f.mp3"
  ],
- "생쥐를 톡 눌러서 부탁해 봐요.": "audio/tc/lion_mouse/nar_91572f9dc3.mp3",
- "생쥐를 톡 눌러 봐요!": "audio/tc/lion_mouse/nar_15eabadfac.mp3",
  "생쥐가 두 손을 모았어요. \"제발요, 사자님~\"": [
   "audio/tc/lion_mouse/nar_fe382d2888.mp3",
   "audio/tc/lion_mouse/mouse_90b769af4e.mp3"
  ],
  "\"네가? 나를 도와준다고?\"": "audio/tc/lion_mouse/lion_144cd61d3c.mp3",
- "사자가 웃다가 앞발이 스르르 열렸어요. 앞발을 톡 눌러 봐요!": "audio/tc/lion_mouse/nar_7b30fb3d44.mp3",
- "사자 앞발을 톡 눌러 봐요!": "audio/tc/lion_mouse/nar_625b69040c.mp3",
  "생쥐가 쏙 빠져나왔어요. \"고맙습니다, 사자님!\"": [
   "audio/tc/lion_mouse/nar_e73ce6d615.mp3",
   "audio/tc/lion_mouse/mouse_2de333e511.mp3"
@@ -78,7 +71,6 @@ const NARRATION_CLIPS = {
   "audio/tc/lion_mouse/nar_5177bac3cc.mp3",
   "audio/tc/lion_mouse/lion_9eadbbabf9.mp3"
  ],
- "톡톡 눌러서 달려요!": "audio/tc/lion_mouse/nar_3bd549788f.mp3",
  "바람을 가르며 초원을 달려요! 신난다!": [
   "audio/tc/lion_mouse/nar_d2590fe9b5.mp3",
   "audio/tc/lion_mouse/mouse_1f77f0984b.mp3"

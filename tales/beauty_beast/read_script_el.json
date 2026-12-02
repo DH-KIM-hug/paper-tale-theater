@@ -36,12 +36,24 @@
    ],
    "lines": [
     {
-     "text": "옛날에 상인에게 딸이 셋 있었어요. 막내 벨은 마음이 고와서 모두 '미녀'라고 불렀어요.",
+     "text": "옛날에 상인에게 딸이 셋 있었어요.",
      "src": "reuse",
      "segs": [
       [
        "nar",
-       "옛날에 상인에게 딸이 셋 있었어요. 막내 벨은 마음이 고와서 모두 '미녀'라고 불렀어요.",
+       "옛날에 상인에게 딸이 셋 있었어요.",
+       null,
+       "[calm, warm storytelling, once upon a time]"
+      ]
+     ]
+    },
+    {
+     "text": "막내 벨은 마음이 고와서 모두 '미녀'라고 불렀어요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "nar",
+       "막내 벨은 마음이 고와서 모두 '미녀'라고 불렀어요.",
        null,
        "[calm, warm storytelling, once upon a time]"
       ]
@@ -314,18 +326,30 @@
    ],
    "lines": [
     {
-     "text": "그런데 배의 짐은 남의 것이 되어, 아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.",
+     "text": "그런데 배의 짐은 남의 것이 되었어요.",
      "src": "reuse",
      "segs": [
       [
        "nar",
-       "그런데 배의 짐은 남의 것이 되어, 아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.",
+       "그런데 배의 짐은 남의 것이 되었어요.",
        "sad",
        "[gentle, worried, storytelling, slow]"
       ]
      ],
      "before": [
       "fx:blow_long"
+     ]
+    },
+    {
+     "text": "아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "nar",
+       "아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.",
+       "sad",
+       "[gentle, worried, storytelling, slow]"
+      ]
      ],
      "after": [
       "father:move:480,505,3200"
@@ -357,18 +381,30 @@
      ]
     },
     {
-     "text": "멀리 불빛! 커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.",
+     "text": "멀리 불빛!",
      "src": "reuse",
      "segs": [
       [
        "nar",
-       "멀리 불빛! 커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.",
+       "멀리 불빛!",
        "toneup",
        "[hushed wonder, relieved, storytelling]"
       ]
      ],
      "before": [
       "father:hop"
+     ]
+    },
+    {
+     "text": "커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "nar",
+       "커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.",
+       "toneup",
+       "[hushed wonder, relieved, storytelling]"
+      ]
      ]
     },
     {
@@ -619,18 +655,30 @@
      ]
     },
     {
-     "text": "나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해. 네가 돌아오든지, 딸 하나가 스스로 오든지.",
+     "text": "나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해.",
      "src": "reuse",
      "segs": [
       [
        "beast",
-       "나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해. 네가 돌아오든지, 딸 하나가 스스로 오든지.",
+       "나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해.",
        null,
-       "=[deep, firm, loud but not growling] 나리가 아니라 야수라고 불러라. [slow, serious, heavy] 장미를 꺾었으니 벌을 받아야 해. 네가 돌아오든지, 딸 하나가 스스로 오든지."
+       "[deep, firm, loud but not growling]"
       ]
      ],
      "before": [
       "beast:hop"
+     ]
+    },
+    {
+     "text": "네가 돌아오든지, 딸 하나가 스스로 오든지.",
+     "src": "reuse",
+     "segs": [
+      [
+       "beast",
+       "네가 돌아오든지, 딸 하나가 스스로 오든지.",
+       null,
+       "[deep, firm, loud but not growling]"
+      ]
      ]
     },
     {
@@ -1170,12 +1218,12 @@
      ]
     },
     {
-     "text": "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요. 안 오면 나는 너무 슬플 거예요.",
+     "text": "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요.",
      "src": "reuse",
      "segs": [
       [
        "beast",
-       "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요. 안 오면 나는 너무 슬플 거예요.",
+       "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요.",
        "sad",
        "[deep, gentle, caring, a little sad, slow]"
       ]
@@ -1185,18 +1233,42 @@
      ]
     },
     {
-     "text": "자기 전에 이 반지를 탁자에 놓으면, 아침에 여기로 돌아와요.",
+     "text": "안 오면 나는 너무 슬플 거예요.",
      "src": "reuse",
      "segs": [
       [
        "beast",
-       "자기 전에 이 반지를 탁자에 놓으면, 아침에 여기로 돌아와요.",
+       "안 오면 나는 너무 슬플 거예요.",
+       "sad",
+       "[deep, gentle, caring, a little sad, slow]"
+      ]
+     ]
+    },
+    {
+     "text": "자기 전에 이 반지를 탁자에 놓아요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "beast",
+       "자기 전에 이 반지를 탁자에 놓아요.",
        null,
        "[deep, calm, explaining kindly]"
       ]
      ],
      "before": [
       "ring:show"
+     ]
+    },
+    {
+     "text": "그러면 아침에 여기로 돌아와요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "beast",
+       "그러면 아침에 여기로 돌아와요.",
+       null,
+       "[deep, calm, explaining kindly]"
+      ]
      ],
      "after": [
       "ring:give",

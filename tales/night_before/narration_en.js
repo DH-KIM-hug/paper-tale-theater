@@ -280,10 +280,10 @@ const TEXT_EN = {
  "이름 부르기": "Calling the Names",
  "지붕 위로": "Up to the Roof",
  "굴뚝에서 쿵": "Down the Chimney",
- "산타 할아버지의 모습": "What St. Nick Looked Like",
+ "산타 할아버지의 모습": "What Santa Looked Like",
  "양말 속에 쏙": "Into the Stockings",
  "굴뚝 위로 쑤욱": "Up the Chimney",
- "메리 크리스마스": "Happy Christmas to All",
+ "메리 크리스마스": "Merry Christmas to All",
  "크리스마스 전날 밤": "The Night Before Christmas",
  "모두에게 즐거운 크리스마스, 그리고 모두 포근히 잘 자요.": "Happy Christmas to all, and to all a good-night!"
 };

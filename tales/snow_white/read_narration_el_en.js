@@ -1,56 +1,56 @@
 /* snow_white — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "옛날 어느 나라에 눈처럼 하얀 얼굴의 공주가 살았어요. 이름은 백설공주였어요.": {
-  "t": "Once upon a time, in a faraway land, there lived a princess with a face as white as snow. Her name was Snow White.",
-  "c": "audio/el/snow_white/en/nar_1a9949b070.mp3"
+  "t": "Once upon a time, a princess lived in a faraway land. Her face was as white as snow. Her name was Snow White.",
+  "c": "audio/el/snow_white/en/nar_d5c06c6b96.mp3"
  },
  "백설공주는 마음씨가 곱고, 웃음소리가 방울처럼 또랑또랑했어요.": {
-  "t": "Snow White had a kind heart, and her laugh rang out clear as a little bell.",
-  "c": "audio/el/snow_white/en/nar_71493c64d9.mp3"
+  "t": "Snow White had a kind heart. Her laugh was as clear as a little bell.",
+  "c": "audio/el/snow_white/en/nar_448274432c.mp3"
  },
  "궁 안의 방에서 왕비가 신기한 거울 앞에 섰어요.": {
-  "t": "In a room in the castle, the queen stood before her magic mirror.",
-  "c": "audio/el/snow_white/en/nar_bf18cc2b16.mp3"
+  "t": "In a room in the palace, the queen stood before her magic mirror.",
+  "c": "audio/el/snow_white/en/nar_72aee9a798.mp3"
  },
  "왕비에게는 무엇이든 대답하는 신기한 거울이 있었어요.": {
   "t": "The queen had a magic mirror that could answer any question.",
   "c": "audio/el/snow_white/en/nar_71205d7443.mp3"
  },
  "거울아, 거울아, 이 나라에서 누가 제일 예쁘니?": {
-  "t": "Mirror, mirror, who is the fairest in the land?",
-  "c": "audio/el/snow_white/en/queen_d10c572c20.mp3"
+  "t": "Mirror, mirror, who is the prettiest in the land?",
+  "c": "audio/el/snow_white/en/queen_ba41e9a278.mp3"
  },
  "왕비님도 예쁘지만, 백설공주가 더 예뻐요.": {
-  "t": "The queen is lovely, but Snow White is even lovelier.",
-  "c": "audio/el/snow_white/en/mirror_d2ada5948f.mp3"
+  "t": "The queen is pretty, but Snow White is even prettier.",
+  "c": "audio/el/snow_white/en/mirror_e2a50ccae0.mp3"
  },
  "왕비는 샘이 나서 얼굴이 빨개졌어요.": {
   "t": "The queen was so jealous that her face turned red.",
   "c": "audio/el/snow_white/en/nar_8783e901c0.mp3"
  },
  "왕비는 발을 쿵쿵 구르며 거울을 노려보았어요.": {
-  "t": "The queen stamped her feet, stomp, stomp, and glared at the mirror.",
-  "c": "audio/el/snow_white/en/nar_6433314854.mp3"
+  "t": "The queen stamped her feet, stomp, stomp, and frowned at the mirror.",
+  "c": "audio/el/snow_white/en/nar_692714248a.mp3"
  },
  "내가 제일이어야 해! 사냥꾼을 불러라!": {
-  "t": "I must be the fairest! Call the hunter!",
-  "c": "audio/el/snow_white/en/queen_3f0e4178fd.mp3"
+  "t": "I must be the prettiest! Call the hunter!",
+  "c": "audio/el/snow_white/en/queen_2f18399577.mp3"
  },
  "공주를 멀리 데려가거라. 다시는 성에 돌아오지 못하게 해.": {
   "t": "Take the princess far away. Make sure she never comes back to the castle.",
   "c": "audio/el/snow_white/en/queen_e01d88db85.mp3"
  },
  "사냥꾼은 백설공주의 손을 잡고 숲으로 떠났어요.": {
-  "t": "The hunter took Snow White by the hand, and off they went to the forest.",
-  "c": "audio/el/snow_white/en/nar_434c7f9e57.mp3"
+  "t": "The hunter took Snow White by the hand and walked into the forest.",
+  "c": "audio/el/snow_white/en/nar_b3c01b6989.mp3"
  },
  "사냥꾼은 백설공주를 깊은 숲으로 데려갔어요.": {
   "t": "The hunter led Snow White deep into the forest.",
   "c": "audio/el/snow_white/en/nar_f03a02a772.mp3"
  },
  "숲은 깜깜하고, 나뭇가지가 삐죽삐죽 뻗어 있었어요.": {
-  "t": "The forest was dark, and the branches stuck out this way and that, all jagged and spiky.",
-  "c": "audio/el/snow_white/en/nar_ee6029b0ad.mp3"
+  "t": "The forest was dark, and the spiky branches poked out everywhere.",
+  "c": "audio/el/snow_white/en/nar_54c0cfddd5.mp3"
  },
  "사냥꾼의 손이 부들부들 떨렸어요.": {
   "t": "The hunter's hands trembled and shook.",
@@ -73,8 +73,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/snow_white/en/nar_76ffcf6cf4.mp3"
  },
  "날이 저물 무렵, 백설공주는 숲속에서 아주 작은 집을 찾았어요.": {
-  "t": "As evening fell, Snow White found a tiny house in the woods.",
-  "c": "audio/el/snow_white/en/nar_02cd7fa15b.mp3"
+  "t": "When evening came, Snow White found a tiny house in the woods.",
+  "c": "audio/el/snow_white/en/nar_b538077192.mp3"
  },
  "굴뚝도 작고, 창문도 작고, 문도 아주 작았어요.": {
   "t": "The chimney was small, the windows were small, and the door was very small too.",
@@ -105,24 +105,24 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/snow_white/en/nar_e09217c2f5.mp3"
  },
  "작은 식탁 위에 작은 접시와 작은 컵이 나란히 놓여 있었어요.": {
-  "t": "On a tiny table sat tiny plates and tiny cups, all in a row.",
-  "c": "audio/el/snow_white/en/nar_40a1e3bffd.mp3"
+  "t": "Tiny plates and cups were lined up on a tiny table.",
+  "c": "audio/el/snow_white/en/nar_6e76c7273b.mp3"
  },
  "접시도 일곱 개, 컵도 일곱 개, 작은 의자도 일곱 개였어요.": {
   "t": "Seven little plates, seven little cups, and seven little chairs.",
   "c": "audio/el/snow_white/en/nar_8061cef742.mp3"
  },
  "배가 너무 고파요. 한 접시에서 다 먹으면 미안하니까, 조금씩만 먹을게요.": {
-  "t": "I am so hungry. It would be rude to eat everything from one plate, so I will only eat a little.",
-  "c": "audio/el/snow_white/en/snow_1a84596af4.mp3"
+  "t": "I am so hungry. Eating everything from one plate is not nice. I'll eat just a little.",
+  "c": "audio/el/snow_white/en/snow_0630a4640d.mp3"
  },
  "백설공주는 접시마다 한 입씩, 컵마다 한 모금씩 먹었어요.": {
   "t": "Snow White took one bite from each plate and one sip from each cup.",
   "c": "audio/el/snow_white/en/nar_aa798913a4.mp3"
  },
  "의자가 정말 작네. 조금 작지만… 영차, 앉았다!": {
-  "t": "Oh, the chair is so small. A little tight, but... heave-ho, I sat down!",
-  "c": "audio/el/snow_white/en/snow_891eca4b9b.mp3"
+  "t": "Oh, this chair is so small! But... heave-ho, I sat down!",
+  "c": "audio/el/snow_white/en/snow_b9a20fa7fe.mp3"
  },
  "하아암, 너무 졸려요.": {
   "t": "Haaaam, I am so sleepy.",
@@ -145,36 +145,36 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/snow_white/en/snow_7eccac9d5e.mp3"
  },
  "이 침대는 불편해요. 발끝이 쿵 닿아요.": {
-  "t": "This bed is uncomfortable. My toes bump the end.",
-  "c": "audio/el/snow_white/en/snow_e0050ae843.mp3"
+  "t": "This bed is not comfy. My toes bump the end.",
+  "c": "audio/el/snow_white/en/snow_75b529d7d6.mp3"
  },
  "백설공주는 이 침대 저 침대 데굴데굴 굴러 보았어요.": {
   "t": "Snow White rolled, roly-poly, from this bed to that bed.",
   "c": "audio/el/snow_white/en/nar_3af1a4aa7d.mp3"
  },
  "몸을 동그랗게 웅크리면… 조금 작지만 포근해요. 잘 자요…": {
-  "t": "If I curl up round... it is a little small, but so cozy. Good night...",
-  "c": "audio/el/snow_white/en/snow_35d672fee0.mp3"
+  "t": "If I curl up... it is a little small, but so cozy. Good night...",
+  "c": "audio/el/snow_white/en/snow_2a2946e0f5.mp3"
  },
  "이불은 포근포근, 베개는 말랑말랑했어요.": {
   "t": "The blanket was snug and cozy, and the pillow was soft and squishy.",
   "c": "audio/el/snow_white/en/nar_b567ea5431.mp3"
  },
  "백설공주는 스르르 잠이 들었어요.": {
-  "t": "Snow White drifted off to sleep.",
-  "c": "audio/el/snow_white/en/nar_640fc05403.mp3"
+  "t": "Snow White fell fast asleep.",
+  "c": "audio/el/snow_white/en/nar_3d1b8013a3.mp3"
  },
  "창밖에는 별이 반짝반짝, 집 안은 쌔근쌔근 조용했어요.": {
-  "t": "Outside the window the stars went twinkle, twinkle, and inside the house all was quiet, with soft little breaths.",
-  "c": "audio/el/snow_white/en/nar_e6f43ff64a.mp3"
+  "t": "Outside, the stars went twinkle, twinkle. Inside, everything was quiet and still.",
+  "c": "audio/el/snow_white/en/nar_e433c9fa59.mp3"
  },
  "밤이 되자, 산에서 일하던 일곱 난쟁이가 집으로 돌아왔어요.": {
   "t": "At night, the seven dwarfs came home from working in the mountains.",
   "c": "audio/el/snow_white/en/nar_33b6d32cac.mp3"
  },
  "난쟁이들은 등불을 흔들흔들 들고, 뚜벅뚜벅 들어왔어요.": {
-  "t": "The dwarfs came in, tromp, tromp, their lanterns swinging to and fro.",
-  "c": "audio/el/snow_white/en/nar_953b1471b8.mp3"
+  "t": "The dwarfs came in, tromp, tromp, with their lanterns swinging back and forth.",
+  "c": "audio/el/snow_white/en/nar_f19ec8b1c3.mp3"
  },
  "난쟁이들은 집 안을 둘러보며 한 명씩 말했어요.": {
   "t": "The dwarfs looked all around the house, and one by one, they spoke.",
@@ -229,8 +229,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/snow_white/en/nar_cd5a326d6e.mp3"
  },
  "침대 곁에는 일곱 난쟁이가 모여 있었어요. 백설공주가 난쟁이들에게 말했어요.": {
-  "t": "The seven dwarfs were gathered by the bed. Snow White said to the dwarfs,",
-  "c": "audio/el/snow_white/en/nar_1db32e91bc.mp3"
+  "t": "The seven dwarfs stood by the bed. Snow White said to them,",
+  "c": "audio/el/snow_white/en/nar_d194346443.mp3"
  },
  "깜짝이야! 저는 백설공주예요. 갈 곳이 없어요. 여기서 지내도 될까요?": {
   "t": "Oh my! I am Snow White. I have nowhere to go. May I stay here?",
@@ -253,8 +253,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/snow_white/en/snow_39a8081462.mp3"
  },
  "난쟁이들은 곡괭이를 메고 뚜벅뚜벅 산으로 일하러 갔어요.": {
-  "t": "The dwarfs shouldered their pickaxes and tramped off, tromp, tromp, to work in the mountains.",
-  "c": "audio/el/snow_white/en/nar_8e8aba8ac5.mp3"
+  "t": "The dwarfs carried their pickaxes and marched off to work in the mountains, tromp, tromp.",
+  "c": "audio/el/snow_white/en/nar_e01b1c1aa0.mp3"
  },
  "백설공주는 집안일을 하고, 난쟁이들은 산에서 일했어요. 모두 사이좋게 지냈어요.": {
   "t": "Snow White did the housework, and the dwarfs worked in the mountains. They all got along happily.",
@@ -285,8 +285,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/snow_white/en/nar_b81c5860db.mp3"
  },
  "작은 침대 일곱 개 옆에, 커다란 침대가 짠! 하고 놓였어요.": {
-  "t": "Next to the seven little beds, ta-da! There stood a great big bed.",
-  "c": "audio/el/snow_white/en/nar_d71b58b045.mp3"
+  "t": "Ta-da! A great big bed stood next to the seven little beds.",
+  "c": "audio/el/snow_white/en/nar_0bd6c2a480.mp3"
  },
  "와아, 고맙습니다!": {
   "t": "Wow, thank you!",
@@ -301,28 +301,28 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/snow_white/en/nar_287f233695.mp3"
  },
  "한편, 궁 안의 왕비는 다시 거울 앞에 섰어요.": {
-  "t": "Meanwhile, back at the castle, the queen stood before her mirror again.",
-  "c": "audio/el/snow_white/en/nar_5ec88d1f67.mp3"
+  "t": "Meanwhile, back at the palace, the queen stood before her mirror again.",
+  "c": "audio/el/snow_white/en/nar_ed6312457a.mp3"
  },
  "숲속 일곱 난쟁이 집의 백설공주가 제일 예뻐요.": {
-  "t": "Snow White, in the seven dwarfs' house in the forest, is the fairest.",
-  "c": "audio/el/snow_white/en/mirror_ed9d397fbb.mp3"
+  "t": "Snow White, in the seven dwarfs' house in the forest, is the prettiest.",
+  "c": "audio/el/snow_white/en/mirror_36a116a30f.mp3"
  },
  "왕비는 부들부들 떨며 나쁜 꾀를 생각해 냈어요.": {
-  "t": "The queen shook with anger, and she thought up a wicked plan.",
-  "c": "audio/el/snow_white/en/nar_9d7f854c1b.mp3"
+  "t": "The queen shook with anger, and she thought of a mean plan.",
+  "c": "audio/el/snow_white/en/nar_92f7b6071a.mp3"
  },
  "왕비는 할머니로 변장하고 빨간 사과를 들고 숲으로 갔어요.": {
-  "t": "The queen disguised herself as an old woman and went into the forest with a red apple.",
-  "c": "audio/el/snow_white/en/nar_e3c8e8a202.mp3"
+  "t": "The queen dressed up as an old lady and went into the forest with a red apple.",
+  "c": "audio/el/snow_white/en/nar_5effac1b10.mp3"
  },
  "숲속 작은 집 창가에서 할머니가 백설공주를 불렀어요.": {
-  "t": "At the window of the little house in the forest, an old woman called to Snow White. Knock, knock!",
-  "c": "audio/el/snow_white/en/nar_e25855683f.mp3"
+  "t": "An old woman called to Snow White from the window of the little house. Knock, knock!",
+  "c": "audio/el/snow_white/en/nar_5582cc6249.mp3"
  },
  "사과 사세요~ 아주 맛있는 사과란다.": {
-  "t": "Apples for sale! Such delicious apples, dear.",
-  "c": "audio/el/snow_white/en/granny_9bee8980da.mp3"
+  "t": "Apples! Buy my yummy apples, dear!",
+  "c": "audio/el/snow_white/en/granny_645bd6e4d8.mp3"
  },
  "문은 열면 안 돼요. 난쟁이들과 약속했거든요.": {
   "t": "I must not open the door. I promised the dwarfs.",
@@ -345,16 +345,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/snow_white/en/nar_1c3f8b8546.mp3"
  },
  "백설공주는 사과를 한 입 베어 물고, 그만 스르르 잠이 들었어요.": {
-  "t": "Snow White took one bite of the apple, and drifted off to sleep.",
-  "c": "audio/el/snow_white/en/nar_87055639dd.mp3"
+  "t": "Snow White took one bite of the apple, and fell fast asleep.",
+  "c": "audio/el/snow_white/en/nar_73df9d338b.mp3"
  },
  "백설공주가 창문 아래로 쓰러졌어요. 할머니로 변장한 왕비는 떠나 버렸어요.": {
   "t": "Thump! Snow White fell down under the window. And the queen, dressed as an old woman, ran away.",
   "c": "audio/el/snow_white/en/nar_9643736021.mp3"
  },
  "저녁에 돌아온 난쟁이들은 깜짝 놀랐어요.": {
-  "t": "The dwarfs came home in the evening and were startled.",
-  "c": "audio/el/snow_white/en/nar_1ace980dc4.mp3"
+  "t": "The dwarfs came home in the evening and were surprised.",
+  "c": "audio/el/snow_white/en/nar_343c8e760f.mp3"
  },
  "집 안에는 백설공주가 쓰러져 있었어요. 불러도 눈을 뜨지 않았어요.": {
   "t": "Snow White was lying on the floor. They called her name, but she did not open her eyes.",
@@ -377,48 +377,48 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/snow_white/en/nar_642e3b95f4.mp3"
  },
  "난쟁이들은 백설공주를 맑은 유리관에 눕히고, 날마다 곁을 지켰어요.": {
-  "t": "They laid Snow White in a clear glass coffin and kept watch beside her every day.",
-  "c": "audio/el/snow_white/en/nar_26bfb53e02.mp3"
+  "t": "They laid Snow White in a clear glass box and watched over her every day.",
+  "c": "audio/el/snow_white/en/nar_4163aa9050.mp3"
  },
  "숲속 언덕에 유리관이 놓였어요. 난쟁이들은 잠든 백설공주 곁에 머물렀어요.": {
-  "t": "The glass coffin was set on a hill in the forest. The dwarfs stayed close beside sleeping Snow White.",
-  "c": "audio/el/snow_white/en/nar_092c773c75.mp3"
+  "t": "The dwarfs set the glass box on a hill in the forest. They stayed close beside sleeping Snow White.",
+  "c": "audio/el/snow_white/en/nar_3da45998f3.mp3"
  },
  "유리관은 햇빛을 받아 반짝반짝 빛나고, 새들도 포르르 날아와 곁에 앉았어요.": {
-  "t": "The glass coffin sparkled in the sunlight, and little birds fluttered down to sit beside it.",
-  "c": "audio/el/snow_white/en/nar_8fb446c150.mp3"
+  "t": "The glass box sparkled in the sunlight, and little birds fluttered down to sit beside it.",
+  "c": "audio/el/snow_white/en/nar_4d4c70f7bc.mp3"
  },
  "어느 날, 이웃 나라 왕자님이 숲을 지나가다 백설공주를 보았어요.": {
-  "t": "One day, a prince from a neighboring kingdom rode through the forest and saw Snow White.",
-  "c": "audio/el/snow_white/en/nar_f80babbd26.mp3"
+  "t": "One day, a prince from the next kingdom rode through the forest and saw Snow White.",
+  "c": "audio/el/snow_white/en/nar_b6f97d336c.mp3"
  },
  "이 공주님을 제 성으로 모셔 가 정성껏 돌보고 싶어요.": {
-  "t": "I would like to take this princess to my castle and take good care of her.",
-  "c": "audio/el/snow_white/en/prince_e941729806.mp3"
+  "t": "I want to take this princess to my castle and take care of her.",
+  "c": "audio/el/snow_white/en/prince_ccbefc918b.mp3"
  },
  "그런데 관을 옮기다가 덜컹! 목에 걸렸던 사과 조각이 툭 빠졌어요.": {
-  "t": "But as they carried the coffin, bump! The piece of apple stuck in her throat popped out.",
-  "c": "audio/el/snow_white/en/nar_bc13e636f7.mp3"
+  "t": "But as they carried the glass box, bump! The bit of apple in her throat popped out.",
+  "c": "audio/el/snow_white/en/nar_3f884e7146.mp3"
  },
  "숲속 언덕에서 유리관 뚜껑이 열렸어요. 난쟁이들과 왕자가 곁에서 지켜보았어요.": {
-  "t": "On the forest hill, the lid of the glass coffin opened. Creak! The dwarfs and the prince watched closely.",
-  "c": "audio/el/snow_white/en/nar_a055194dd8.mp3"
+  "t": "On the forest hill, the lid of the glass box opened. Creak! The dwarfs and the prince watched closely.",
+  "c": "audio/el/snow_white/en/nar_ded23de92c.mp3"
  },
  "백설공주의 손가락이 꼼지락꼼지락 움직였어요.": {
   "t": "Snow White's fingers began to wiggle, wiggle.",
   "c": "audio/el/snow_white/en/nar_1f9607c5de.mp3"
  },
  "어머, 제가 오래 잤나 봐요.": {
-  "t": "Oh my, I must have slept for a long time.",
-  "c": "audio/el/snow_white/en/snow_fd89e6115f.mp3"
+  "t": "Oh my, I think I slept for a long time.",
+  "c": "audio/el/snow_white/en/snow_8d97a94131.mp3"
  },
  "백설공주가 눈을 뜨자, 왕자가 다정하게 말했어요.": {
   "t": "When Snow White opened her eyes, the prince spoke to her gently.",
   "c": "audio/el/snow_white/en/nar_b905466bcf.mp3"
  },
  "이제 괜찮아요. 함께 성으로 가요.": {
-  "t": "You are all right now. Let us go to the castle together.",
-  "c": "audio/el/snow_white/en/prince_9160f5e186.mp3"
+  "t": "You are all right now. Let's go to the castle together!",
+  "c": "audio/el/snow_white/en/prince_17480fcd1d.mp3"
  },
  "만세! 백설공주가 깨어났다!": {
   "t": "Hooray! Snow White is awake!",

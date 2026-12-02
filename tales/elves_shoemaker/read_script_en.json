@@ -19,11 +19,11 @@
      "segs": [
       [
        "nar",
-       "In a little snowy town lived a shoemaker. He made very fine shoes.",
+       "A shoemaker lived in a little snowy town. He made very fine shoes.",
        null
       ]
      ],
-     "en": "In a little snowy town lived a shoemaker. He made very fine shoes."
+     "en": "A shoemaker lived in a little snowy town. He made very fine shoes."
     },
     {
      "text": "하지만 구두장이는 점점 가난해졌어요. 남은 가죽은 딱 구두 한 켤레 몫이었어요.",
@@ -79,11 +79,11 @@
      "segs": [
       [
        "nar",
-       "The shoemaker went to bed with a peaceful heart.",
+       "The shoemaker went to bed feeling calm.",
        "tonedown"
       ]
      ],
-     "en": "The shoemaker went to bed with a peaceful heart."
+     "en": "The shoemaker went to bed feeling calm."
     }
    ]
   },
@@ -135,11 +135,11 @@
      "segs": [
       [
        "nar",
-       "The shoemaker picked up the shoes and looked them over, this way and that.",
+       "The shoemaker picked up the shoes and looked them all over.",
        null
       ]
      ],
-     "en": "The shoemaker picked up the shoes and looked them over, this way and that."
+     "en": "The shoemaker picked up the shoes and looked them all over."
     },
     {
      "text": "바늘땀 하나 틀린 데가 없어. 정말 멋진 구두야!",
@@ -159,11 +159,11 @@
      "segs": [
       [
        "wife",
-       "My goodness, who made them in the night?",
+       "Oh my! Who made them in the night?",
        "toneup"
       ]
      ],
-     "en": "My goodness, who made them in the night?"
+     "en": "Oh my! Who made them in the night?"
     }
    ]
   },
@@ -191,11 +191,11 @@
      "segs": [
       [
        "custa",
-       "Oh, look at these shoes! I have never seen such fine ones.",
+       "Oh, look at these shoes! I have never seen such pretty ones.",
        "happy"
       ]
      ],
-     "en": "Oh, look at these shoes! I have never seen such fine ones."
+     "en": "Oh, look at these shoes! I have never seen such pretty ones."
     },
     {
      "text": "값을 더 드릴게요. 이 구두는 제가 살게요!",
@@ -283,11 +283,11 @@
      "segs": [
       [
        "custb",
-       "Oh my, how lovely. I will take a pair too.",
+       "Oh my, how lovely! I will buy a pair too.",
        "happy"
       ]
      ],
-     "en": "Oh my, how lovely. I will take a pair too."
+     "en": "Oh my, how lovely! I will buy a pair too."
     },
     {
      "text": "허허, 내 발에 꼭 맞겠구먼.",
@@ -307,11 +307,11 @@
      "segs": [
       [
        "nar",
-       "The shoemaker bought leather for four pairs. What he cut in the evening was finished in the morning. Day after day after day.",
+       "The shoemaker bought leather for four pairs. He cut it in the evening. By morning, the shoes were done. Day after day!",
        null
       ]
      ],
-     "en": "The shoemaker bought leather for four pairs. What he cut in the evening was finished in the morning. Day after day after day."
+     "en": "The shoemaker bought leather for four pairs. He cut it in the evening. By morning, the shoes were done. Day after day!"
     },
     {
      "text": "선반에 구두가 가득 찼어요. 그런데 짝이 섞여 버렸네요.",
@@ -331,11 +331,11 @@
      "segs": [
       [
        "nar",
-       "The shoemaker matched the mixed-up shoes one by one and put them on the shelf.",
+       "The shoemaker matched the mixed-up shoes and put them on the shelf.",
        null
       ]
      ],
-     "en": "The shoemaker matched the mixed-up shoes one by one and put them on the shelf."
+     "en": "The shoemaker matched the mixed-up shoes and put them on the shelf."
     },
     {
      "text": "짝을 다 맞췄어. 이제 팔 수 있겠네.",
@@ -355,11 +355,11 @@
      "segs": [
       [
        "nar",
-       "The shoemaker was not poor anymore. He lived comfortably.",
+       "The shoemaker was not poor anymore. He had plenty of money.",
        null
       ]
      ],
-     "en": "The shoemaker was not poor anymore. He lived comfortably."
+     "en": "The shoemaker was not poor anymore. He had plenty of money."
     }
    ]
   },
@@ -375,11 +375,11 @@
      "segs": [
       [
        "nar",
-       "It was an evening close to Christmas. Snow was falling softly outside.",
+       "It was an evening just before Christmas. Snow was falling softly outside.",
        "tonedown"
       ]
      ],
-     "en": "It was an evening close to Christmas. Snow was falling softly outside."
+     "en": "It was an evening just before Christmas. Snow was falling softly outside."
     },
     {
      "text": "구두장이는 오늘도 가죽을 잘라 두었어요. 그러다 아내에게 말했어요.",
@@ -435,11 +435,11 @@
      "segs": [
       [
        "nar",
-       "The candle glowed. The two of them hid behind the clothes hanging on the wall and waited.",
+       "The candle glowed. They hid behind the clothes on the wall and waited.",
        null
       ]
      ],
-     "en": "The candle glowed. The two of them hid behind the clothes hanging on the wall and waited."
+     "en": "The candle glowed. They hid behind the clothes on the wall and waited."
     },
     {
      "text": "쉿, 조용히요.",
@@ -479,11 +479,11 @@
      "segs": [
       [
        "nar",
-       "Then two tiny elves scurried in. They wore nothing but a ragged old cloth.",
+       "Then two tiny elves ran in. They wore only old, torn rags.",
        null
       ]
      ],
-     "en": "Then two tiny elves scurried in. They wore nothing but a ragged old cloth."
+     "en": "Then two tiny elves ran in. They wore only old, torn rags."
     },
     {
      "text": "요정들은 탁자에 폴짝 올라앉아, 잘라 둔 가죽을 집었어요.",
@@ -491,11 +491,11 @@
      "segs": [
       [
        "nar",
-       "The elves hopped up onto the table and picked up the cut leather.",
+       "The elves hopped onto the table. They picked up the cut leather.",
        null
       ]
      ],
-     "en": "The elves hopped up onto the table and picked up the cut leather."
+     "en": "The elves hopped onto the table. They picked up the cut leather."
     },
     {
      "text": "작은 손가락으로 바느질을 하고, 망치로 땅땅 두드렸어요. 어찌나 빠른지!",
@@ -503,11 +503,11 @@
      "segs": [
       [
        "nar",
-       "With their tiny fingers they stitched and sewed, and tap, tap, tapped with a hammer. So fast!",
+       "With their tiny fingers, they sewed. They hammered, tap, tap, tap. So fast!",
        "toneup"
       ]
      ],
-     "en": "With their tiny fingers they stitched and sewed, and tap, tap, tapped with a hammer. So fast!"
+     "en": "With their tiny fingers, they sewed. They hammered, tap, tap, tap. So fast!"
     },
     {
      "text": "저렇게 작은 손으로!",
@@ -539,11 +539,11 @@
      "segs": [
       [
        "nar",
-       "The elves finished all the shoes, set them on the table, and dashed away.",
+       "The elves finished all the shoes, set them on the table, and ran away.",
        null
       ]
      ],
-     "en": "The elves finished all the shoes, set them on the table, and dashed away."
+     "en": "The elves finished all the shoes, set them on the table, and ran away."
     }
    ]
   },
@@ -595,11 +595,11 @@
      "segs": [
       [
        "wife",
-       "I will sew them little shirts, coats, vests, trousers, and a skirt. And I will knit them socks.",
+       "I will sew them little shirts, coats, vests, pants, and a skirt. And I will knit them socks.",
        "happy"
       ]
      ],
-     "en": "I will sew them little shirts, coats, vests, trousers, and a skirt. And I will knit them socks."
+     "en": "I will sew them little shirts, coats, vests, pants, and a skirt. And I will knit them socks."
     },
     {
      "text": "당신은 작은 구두를 한 켤레씩 만들어 주세요.",
@@ -619,11 +619,11 @@
      "segs": [
       [
        "shoe",
-       "Gladly! We must give thanks for their kindness.",
+       "Yes! We must thank them for their kindness.",
        "happy"
       ]
      ],
-     "en": "Gladly! We must give thanks for their kindness."
+     "en": "Yes! We must thank them for their kindness."
     }
    ]
   },
@@ -651,11 +651,11 @@
      "segs": [
       [
        "nar",
-       "The wife picked the smallest shirt and the smallest sock for the elves.",
+       "The wife picked the smallest shirt and sock for the elves.",
        null
       ]
      ],
-     "en": "The wife picked the smallest shirt and the smallest sock for the elves."
+     "en": "The wife picked the smallest shirt and sock for the elves."
     },
     {
      "text": "좋아요. 작은 발에 꼭 맞겠어요.",
@@ -687,11 +687,11 @@
      "segs": [
       [
        "nar",
-       "The shoemaker tapped with his little hammer, tap, tap, tap, and made tiny shoes.",
+       "The shoemaker made tiny shoes with his little hammer. Tap, tap, tap!",
        null
       ]
      ],
-     "en": "The shoemaker tapped with his little hammer, tap, tap, tap, and made tiny shoes."
+     "en": "The shoemaker made tiny shoes with his little hammer. Tap, tap, tap!"
     },
     {
      "text": "땅, 땅, 땅! 세상에서 가장 작은 구두 완성!",
@@ -699,11 +699,11 @@
      "segs": [
       [
        "shoe",
-       "Tap, tap, tap! The tiniest shoes in the whole world, done!",
+       "Tap, tap, tap! The tiniest shoes in the whole world are done!",
        "happy"
       ]
      ],
-     "en": "Tap, tap, tap! The tiniest shoes in the whole world, done!"
+     "en": "Tap, tap, tap! The tiniest shoes in the whole world are done!"
     }
    ]
   },
@@ -731,11 +731,11 @@
      "segs": [
       [
        "nar",
-       "Instead of leather, the two of them laid the little clothes and shoes neatly on the table.",
+       "Instead of leather, they put the little clothes and shoes neatly on the table.",
        null
       ]
      ],
-     "en": "Instead of leather, the two of them laid the little clothes and shoes neatly on the table."
+     "en": "Instead of leather, they put the little clothes and shoes neatly on the table."
     },
     {
      "text": "요정들이 좋아하면 좋겠다.",
@@ -799,11 +799,11 @@
      "segs": [
       [
        "nar",
-       "They looked at the table to start work, but there was no leather. Instead, there were pretty little clothes.",
+       "They looked at the table, but there was no leather. Instead, there were pretty little clothes.",
        null
       ]
      ],
-     "en": "They looked at the table to start work, but there was no leather. Instead, there were pretty little clothes."
+     "en": "They looked at the table, but there was no leather. Instead, there were pretty little clothes."
     },
     {
      "text": "어? 가죽이 없네?",
@@ -859,11 +859,11 @@
      "segs": [
       [
        "nar",
-       "They quickly put on the clothes and smoothed them down.",
+       "They quickly put on the clothes and made them neat and tidy.",
        null
       ]
      ],
-     "en": "They quickly put on the clothes and smoothed them down."
+     "en": "They quickly put on the clothes and made them neat and tidy."
     },
     {
      "text": "그러고는 신이 나서 노래했어요.",

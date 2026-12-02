@@ -40,11 +40,11 @@
     {
      "text": "아빠 곰은 커다랗고 뚱뚱, 엄마 곰은 날씬, 아기 곰은 조그맣고 귀여워요.",
      "src": "new",
-     "en": "Papa Bear is big and round, Mama Bear is slim, and Baby Bear is teeny tiny and oh so cute.",
+     "en": "Papa Bear is big and round. Mama Bear is slim. Baby Bear is teeny tiny and so cute!",
      "segs": [
       [
        "nar",
-       "Papa Bear is big and round, Mama Bear is slim, and Baby Bear is teeny tiny and oh so cute."
+       "Papa Bear is big and round. Mama Bear is slim. Baby Bear is teeny tiny and so cute!"
       ]
      ],
      "before": [
@@ -153,11 +153,11 @@
     {
      "text": "곰 가족은 뚜벅뚜벅, 사이좋게 숲으로 나갔어요.",
      "src": "new",
-     "en": "Off went the bear family into the woods, clomp, clomp, side by side.",
+     "en": "The bear family walked into the woods, clomp, clomp, side by side.",
      "segs": [
       [
        "nar",
-       "Off went the bear family into the woods, clomp, clomp, side by side."
+       "The bear family walked into the woods, clomp, clomp, side by side."
       ]
      ],
      "before": [
@@ -179,11 +179,11 @@
     {
      "text": "숲속에는 금빛 머리 골디락스가 살았어요.",
      "src": "reuse",
-     "en": "In the woods lived a girl with golden hair, named Goldilocks.",
+     "en": "A girl named Goldilocks lived in the woods. She had golden hair.",
      "segs": [
       [
        "nar",
-       "In the woods lived a girl with golden hair, named Goldilocks."
+       "A girl named Goldilocks lived in the woods. She had golden hair."
       ]
      ]
     },
@@ -530,7 +530,7 @@
     {
      "text": "너무 높아요! 다리가 달랑달랑.",
      "src": "reuse",
-     "en": "It's too high! Her legs dangle, dangle.",
+     "en": "It's too high! Her legs swing, swing.",
      "segs": [
       [
        "goldi",
@@ -539,7 +539,7 @@
       ],
       [
        "nar",
-       "Her legs dangle, dangle.",
+       "Her legs swing, swing.",
        "happy:1.2"
       ]
      ],
@@ -827,11 +827,11 @@
     {
      "text": "엄마 곰도 그릇을 들여다보며 고개를 갸웃갸웃 기울였어요.",
      "src": "new",
-     "en": "Mama Bear peered into her bowl too and tilted her head, puzzled.",
+     "en": "Mama Bear looked into her bowl too and tilted her head, puzzled.",
      "segs": [
       [
        "nar",
-       "Mama Bear peered into her bowl too and tilted her head, puzzled."
+       "Mama Bear looked into her bowl too and tilted her head, puzzled."
       ]
      ]
     },
@@ -867,11 +867,11 @@
     {
      "text": "의자도 뒤죽박죽! 아빠 곰이 으음, 눈살을 찌푸렸어요.",
      "src": "new",
-     "en": "The chairs were all topsy-turvy, too! Papa Bear frowned. Hmmm.",
+     "en": "The chairs were all mixed up, too! Papa Bear frowned. Hmmm.",
      "segs": [
       [
        "nar",
-       "The chairs were all topsy-turvy, too! Papa Bear frowned. Hmmm."
+       "The chairs were all mixed up, too! Papa Bear frowned. Hmmm."
       ]
      ],
      "before": [
@@ -1008,11 +1008,11 @@
     {
      "text": "깜짝! 골디락스는 후다닥 창문으로 달려갔어요.",
      "src": "new",
-     "en": "Yikes! Goldilocks leapt up and dashed for the window, pitter-patter.",
+     "en": "Yikes! Goldilocks jumped up and ran to the window, pitter-patter.",
      "segs": [
       [
        "nar",
-       "Yikes! Goldilocks leapt up and dashed for the window, pitter-patter.",
+       "Yikes! Goldilocks jumped up and ran to the window, pitter-patter.",
        "toneup:1.3"
       ]
      ],

@@ -322,7 +322,7 @@ const TEXT_EN = {
  "모두 꾸벅": "Everybody Bows",
  "꾹 눌러 건너뛰기": "Hold to skip",
  "팥죽할멈과 호랑이": "The Tiger and the Red Bean Porridge",
- "친구들을 순서대로 불러서 호랑이를 물리쳐요!": "Call your friends in order and send the tiger packing!",
+ "친구들을 순서대로 불러서 호랑이를 물리쳐요!": "Call your friends one by one and chase the tiger away!",
  "만세!": "Hooray!",
- "친구들이 힘을 모아 호랑이를 물리쳤어요!": "The friends joined forces and beat the tiger!"
+ "친구들이 힘을 모아 호랑이를 물리쳤어요!": "The friends worked together and chased the tiger away!"
 };

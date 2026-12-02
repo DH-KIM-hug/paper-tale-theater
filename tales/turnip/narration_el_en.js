@@ -40,8 +40,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/turnip/en/nar_aa578d83c0.mp3"
  },
  "순무는 꿈쩍도 안 해요.": {
-  "t": "The turnip won't budge.",
-  "c": "audio/el/turnip/en/nar_399ceae166.mp3"
+  "t": "The turnip won't move at all.",
+  "c": "audio/el/turnip/en/nar_bfa37a66cb.mp3"
  },
  "혼자서는 안 되겠어요. 할아버지가 할머니를 불러요!": {
   "t": "Grandpa can't do it alone. Grandpa calls Grandma!",
@@ -78,8 +78,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/turnip/en/nar_ac2d00b769.mp3"
  },
  "음매~ 소는 풀을 먹고 있대요. 사람 친구를 먼저 불러요!": {
-  "t": "Moo~ The cow is busy eating grass. Let's call a people friend first!",
-  "c": "audio/el/turnip/en/nar_98f1cad08c.mp3"
+  "t": "Moo~ The cow is busy eating grass. Let's call a human friend first!",
+  "c": "audio/el/turnip/en/nar_669efc5bea.mp3"
  },
  "손녀예요! 반짝이는 친구를 눌러 봐요!": {
   "t": "It's the granddaughter! Tap the sparkling friend!",
@@ -136,8 +136,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/turnip/en/nar_53f9665c43.mp3"
  },
  "어? 강아지랑 고양이가 서로 째려봐요.": {
-  "t": "Huh? The puppy and the cat are glaring at each other.",
-  "c": "audio/el/turnip/en/nar_94f3ecf8a5.mp3"
+  "t": "Huh? The puppy and the cat are looking mad at each other.",
+  "c": "audio/el/turnip/en/nar_408d0d26b8.mp3"
  },
  "\"흥, 알았어!\" 그래도 고양이가 강아지 꼬리를 꼭 잡았어요.": {
   "t": "\"Hmph!\" But the cat held the puppy's tail tight anyway.",
@@ -159,8 +159,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/turnip/en/nar_b4a05ca70b.mp3"
  },
  "아주 작은 생쥐가 쪼르르 나왔어요.": {
-  "t": "A teeny tiny mouse scurried out.",
-  "c": "audio/el/turnip/en/nar_291580f0bb.mp3"
+  "t": "A teeny tiny mouse ran out.",
+  "c": "audio/el/turnip/en/nar_ea875ef17d.mp3"
  },
  "\"너무 작아서 안 될 거야~\"": {
   "t": "\"You're too small. It won't work~\"",

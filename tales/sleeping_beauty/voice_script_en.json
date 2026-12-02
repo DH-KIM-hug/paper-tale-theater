@@ -1,20 +1,20 @@
 {
  "voices": {
   "nar": "gnWujHp24oqX3I03lRbU",
-  "king": "5ON5Fnz24cnOozEQfGAm",
+  "king": "qAZH0aMXY8tw1QufPN0D",
   "queen": "hpp4J3VqNfWAUOO0d1Us",
   "princess": "Lb7qkOn5hF8p7qfCDH8q",
   "fred": "pFZP5JQG7iQjIQuC4Bku",
-  "forange": "EXAVITQu4vr4xnSDxMaL",
+  "forange": "vJ170fCwESgE1tjW39So",
   "fyellow": "FGY2WhTYpPnrIDTdsKH5",
   "fgreen": "cgSgspJ2msm6clMCkdW9",
-  "fblue": "DGDjWy2CQ8Ishu0meQte",
-  "fpurple": "j3SYRikKBpDmPJsvd1rf",
-  "young": "lFG74KW6EG0aRXg1kKfh",
+  "fblue": "piI8Kku0DcvcL6TTSeQt",
+  "fpurple": "cBOtnpVZNlQ5VJygXGB8",
+  "young": "tnSpp4vdxKPjI9w0GnoV",
   "old": "ZjAPD4f11zlnEnZpKDgo",
-  "granny": "SrkN8J8D7m8bAtmS0uiq",
-  "prince": "cjVigY5qzO86Huf0OWal",
-  "grandpa": "PLfpgtLkFW07fDYbUiRJ"
+  "granny": "lxYfHSkYm1EzQzGhdbfc",
+  "prince": "c6SfcYrb2t09NHXiT80T",
+  "grandpa": "NOpBlnGInO9m6vDvFkFC"
  },
  "lines": [
   {
@@ -30,11 +30,11 @@
   },
   {
    "text": "온 나라 사람들을 불러 잔치를 열자!",
-   "en": "Let's invite the whole kingdom and hold a feast!",
+   "en": "Let's invite everyone in the kingdom to a big party!",
    "segs": [
     [
      "king",
-     "Let's invite the whole kingdom and hold a feast!",
+     "Let's invite everyone in the kingdom to a big party!",
      "happy"
     ]
    ]
@@ -52,11 +52,11 @@
   },
   {
    "text": "요정 일곱 명을 아기의 대모로 모셨어요. 금 접시도 일곱 개 놓았지요.",
-   "en": "Seven fairies were invited to be the baby's godmothers. Seven golden plates were set out for them.",
+   "en": "The king and queen invited seven fairies to be the baby's godmothers. They set out seven golden plates, too.",
    "segs": [
     [
      "nar",
-     "Seven fairies were invited to be the baby's godmothers. Seven golden plates were set out for them.",
+     "The king and queen invited seven fairies to be the baby's godmothers. They set out seven golden plates, too.",
      null
     ]
    ]
@@ -74,11 +74,11 @@
   },
   {
    "text": "요정과 금 접시, 어느 쪽이 더 많아요? 더 많은 쪽을 톡 눌러요.",
-   "en": "Fairies or golden plates, which are there more of? Tap the side that has more.",
+   "en": "Which has more, the fairies or the plates? Tap the side with more.",
    "segs": [
     [
      "nar",
-     "Fairies or golden plates, which are there more of? Tap the side that has more.",
+     "Which has more, the fairies or the plates? Tap the side with more.",
      null
     ]
    ]
@@ -151,11 +151,11 @@
   },
   {
    "text": "탑에 너무 오래 살아서 모두가 잊어버린 요정이었어요.",
-   "en": "It was the fairy who had lived in a tower so long that everyone had forgotten her.",
+   "en": "It was a fairy who lived in a tower. She lived there so long that everyone forgot her.",
    "segs": [
     [
      "nar",
-     "It was the fairy who had lived in a tower so long that everyone had forgotten her.",
+     "It was a fairy who lived in a tower. She lived there so long that everyone forgot her.",
      null
     ]
    ]
@@ -228,11 +228,11 @@
   },
   {
    "text": "사뿐사뿐 춤을 줄게.",
-   "en": "I give you light, graceful dancing.",
+   "en": "I give you light, pretty dancing.",
    "segs": [
     [
      "fgreen",
-     "I give you light, graceful dancing.",
+     "I give you light, pretty dancing.",
      "happy"
     ]
    ]
@@ -272,66 +272,66 @@
   },
   {
    "text": "열여섯 살이 되면 물레 바늘에 찔려 영영 깨어나지 않는 깊은 잠에 빠질 거야.",
-   "en": "When she turns sixteen, she will prick her finger on a spindle and fall into a deep sleep from which she will never wake.",
+   "en": "When she turns sixteen, she will prick her finger on a spinning wheel. She will fall into a deep sleep and never wake up.",
    "segs": [
     [
      "old",
-     "When she turns sixteen, she will prick her finger on a spindle and fall into a deep sleep from which she will never wake.",
+     "When she turns sixteen, she will prick her finger on a spinning wheel. She will fall into a deep sleep and never wake up.",
      "sad"
     ]
    ]
   },
   {
    "text": "영영이 아니에요. 백 년이 지나면 깨어날 거예요. 그리고 왕자님이 올 거예요.",
-   "en": "Not never. After a hundred years she will wake up. And a prince will come.",
+   "en": "Not forever. After a hundred years, she will wake up. And a prince will come.",
    "segs": [
     [
      "young",
-     "Not never. After a hundred years she will wake up. And a prince will come.",
+     "Not forever. After a hundred years, she will wake up. And a prince will come.",
      null
     ]
    ]
   },
   {
    "text": "온 나라의 물레를 모두 치워라!",
-   "en": "Take away every spindle in the whole kingdom!",
+   "en": "Take away every spinning wheel in the whole kingdom!",
    "segs": [
     [
      "king",
-     "Take away every spindle in the whole kingdom!",
+     "Take away every spinning wheel in the whole kingdom!",
      "toneup"
     ]
    ]
   },
   {
    "text": "사람들은 마을의 물레를 모두 거두었어요. 탑 꼭대기까지는 소식이 닿지 않았지요.",
-   "en": "People gathered up every spindle in the villages. But the news never reached the top of the tower.",
+   "en": "People took all the spinning wheels from the villages. But the news did not reach the top of the tower.",
    "segs": [
     [
      "nar",
-     "People gathered up every spindle in the villages. But the news never reached the top of the tower.",
+     "People took all the spinning wheels from the villages. But the news did not reach the top of the tower.",
      null
     ]
    ]
   },
   {
    "text": "공주님이 열여섯 살이 되던 날, 왕과 왕비는 멀리 나들이를 갔어요.",
-   "en": "On the day the princess turned sixteen, the king and queen went away on a journey.",
+   "en": "On the princess's sixteenth birthday, the king and queen went on a trip.",
    "segs": [
     [
      "nar",
-     "On the day the princess turned sixteen, the king and queen went away on a journey.",
+     "On the princess's sixteenth birthday, the king and queen went on a trip.",
      null
     ]
    ]
   },
   {
    "text": "공주님은 성 구석구석을 돌아다니다 탑 꼭대기까지 올라갔어요.",
-   "en": "The princess wandered all around the castle, and climbed up to the very top of the tower.",
+   "en": "The princess went all around the castle. Then she climbed to the top of the tower.",
    "segs": [
     [
      "nar",
-     "The princess wandered all around the castle, and climbed up to the very top of the tower.",
+     "The princess went all around the castle. Then she climbed to the top of the tower.",
      null
     ]
    ]
@@ -349,11 +349,11 @@
   },
   {
    "text": "실을 잣고 있단다. 물레를 치우라는 말은 못 들었거든.",
-   "en": "I'm spinning thread, dear. Nobody told me the spindles had to go.",
+   "en": "I'm spinning thread, dear. No one told me to put my spinning wheel away.",
    "segs": [
     [
      "granny",
-     "I'm spinning thread, dear. Nobody told me the spindles had to go.",
+     "I'm spinning thread, dear. No one told me to put my spinning wheel away.",
      null
     ]
    ]
@@ -481,11 +481,11 @@
   },
   {
    "text": "우리 아가, 막내 요정 말대로 백 년을 자는구나.",
-   "en": "My darling, just as the youngest fairy said, you will sleep a hundred years.",
+   "en": "My darling, the youngest fairy was right. You will sleep for a hundred years.",
    "segs": [
     [
      "queen",
-     "My darling, just as the youngest fairy said, you will sleep a hundred years.",
+     "My darling, the youngest fairy was right. You will sleep for a hundred years.",
      "sad"
     ]
    ]
@@ -503,11 +503,11 @@
   },
   {
    "text": "촛불도 잠들고, 성 둘레에는 가시덤불이 높이높이 자랐어요.",
-   "en": "The candles went to sleep too, and all around the castle, a thorn hedge grew higher and higher.",
+   "en": "The candles went to sleep too. All around the castle, thorns grew higher and higher.",
    "segs": [
     [
      "nar",
-     "The candles went to sleep too, and all around the castle, a thorn hedge grew higher and higher.",
+     "The candles went to sleep too. All around the castle, thorns grew higher and higher.",
      null
     ]
    ]
@@ -679,11 +679,11 @@
   },
   {
    "text": "바로 그때, 백 년이 꽉 찼어요. 공주님이 스스로 눈을 떴어요.",
-   "en": "Just then, the hundred years were up. The princess opened her eyes all by herself.",
+   "en": "Just then, the hundred years were over. The princess opened her eyes by herself.",
    "segs": [
     [
      "nar",
-     "Just then, the hundred years were up. The princess opened her eyes all by herself.",
+     "Just then, the hundred years were over. The princess opened her eyes by herself.",
      "toneup"
     ]
    ]
@@ -723,11 +723,11 @@
   },
   {
    "text": "그날 저녁 예배당에서 결혼식을 올렸지요. 이번에는 요정 여덟 명을 모두 불렀어요. 접시도 여덟 개!",
-   "en": "That evening they were married in the chapel. This time, all eight fairies were invited. And eight plates, too!",
+   "en": "That evening they had a wedding in the chapel. This time, they invited all eight fairies. And eight plates, too!",
    "segs": [
     [
      "nar",
-     "That evening they were married in the chapel. This time, all eight fairies were invited. And eight plates, too!",
+     "That evening they had a wedding in the chapel. This time, they invited all eight fairies. And eight plates, too!",
      "happy"
     ]
    ]
@@ -815,11 +815,11 @@
   "잊힌 요정": "The Forgotten Fairy",
   "여섯 가지 선물": "Six Gifts",
   "백 년 잠": "A Hundred-Year Sleep",
-  "탑 꼭대기 물레": "The Spindle at the Top of the Tower",
+  "탑 꼭대기 물레": "The Spinning Wheel at the Top of the Tower",
   "콕, 스르르": "Prick, and So Sleepy",
   "모두 잠들어요": "Everyone Falls Asleep",
   "백 년 뒤": "A Hundred Years Later",
-  "잠든 궁전": "The Sleeping Castle",
+  "잠든 궁전": "The Sleeping Palace",
   "깨어나요": "She Wakes Up",
   "까르르": "Tee-hee",
   "딸랑": "Ding-a-ling",
@@ -831,7 +831,7 @@
   "스르륵": "Rustle",
   "쉿": "Shh",
   "짝짝": "Clap clap",
-  "요정과 금 접시, 어느 쪽이 더 많아요? 더 많은 쪽을 톡 눌러요.": "Fairies or golden plates, which are there more of? Tap the side that has more.",
+  "요정과 금 접시, 어느 쪽이 더 많아요? 더 많은 쪽을 톡 눌러요.": "Which has more, the fairies or the plates? Tap the side with more.",
   "그럼 더 적은 쪽은 어느 쪽일까요? 더 적은 쪽을 톡 눌러요.": "Then which side has fewer? Tap the side that has fewer.",
   "할머니가 실을 잣고 있어요. 제일 긴 실은 어느 것일까요? 톡 눌러요.": "Grandma is spinning thread. Which thread is the longest? Tap it.",
   "그럼 제일 짧은 실은 어느 것일까요? 톡 눌러요.": "Then which thread is the shortest? Tap it.",

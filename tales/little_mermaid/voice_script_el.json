@@ -88,11 +88,11 @@
  "mute_scenes": "7-10: mer 는 말하지 않는다. 7번 왕자의 물음에는 화면에 \"…\" pop 만 뜬다. 인어공주의 마음은 nar 줄이 대신 말한다.",
  "lines": [
   {
-   "text": "깊고 깊은 바다 밑에 인어 나라가 있었어요. 바다 왕님과 할머니, 여섯 공주가 살았지요.",
+   "text": "깊고 깊은 바다 밑에 인어 나라가 있었어요.",
    "segs": [
     [
      "nar",
-     "깊고 깊은 바다 밑에 인어 나라가 있었어요. 바다 왕님과 할머니, 여섯 공주가 살았지요.",
+     "깊고 깊은 바다 밑에 인어 나라가 있었어요.",
      null,
      "[calm, warm storytelling, once upon a time, underwater wonder]"
     ]
@@ -100,11 +100,35 @@
    "scene": 1
   },
   {
-   "text": "막내 인어공주는 조용하고 생각이 많았어요. 정원에는 배에서 떨어진 물건을 모았어요.",
+   "text": "바다 왕님과 할머니, 여섯 공주가 살았지요.",
    "segs": [
     [
      "nar",
-     "막내 인어공주는 조용하고 생각이 많았어요. 정원에는 배에서 떨어진 물건을 모았어요.",
+     "바다 왕님과 할머니, 여섯 공주가 살았지요.",
+     null,
+     "[calm, warm storytelling, once upon a time, underwater wonder]"
+    ]
+   ],
+   "scene": 1
+  },
+  {
+   "text": "막내 인어공주는 조용하고 생각이 많았어요.",
+   "segs": [
+    [
+     "nar",
+     "막내 인어공주는 조용하고 생각이 많았어요.",
+     null,
+     "[gentle, soft, fond]"
+    ]
+   ],
+   "scene": 1
+  },
+  {
+   "text": "정원에는 배에서 떨어진 물건을 모았어요.",
+   "segs": [
+    [
+     "nar",
+     "정원에는 배에서 떨어진 물건을 모았어요.",
      null,
      "[gentle, soft, fond]"
     ]
@@ -184,11 +208,23 @@
    "scene": 1
   },
   {
-   "text": "언니들은 열다섯 살이 되면 바다 위로 올라갔어요. 드디어 막내 차례예요!",
+   "text": "언니들은 열다섯 살이 되면 바다 위로 올라갔어요.",
    "segs": [
     [
      "nar",
-     "언니들은 열다섯 살이 되면 바다 위로 올라갔어요. 드디어 막내 차례예요!",
+     "언니들은 열다섯 살이 되면 바다 위로 올라갔어요.",
+     "toneup",
+     "[warm, building excitement, storytelling]"
+    ]
+   ],
+   "scene": 2
+  },
+  {
+   "text": "드디어 막내 차례예요!",
+   "segs": [
+    [
+     "nar",
+     "드디어 막내 차례예요!",
      "toneup",
      "[warm, building excitement, storytelling]"
     ]
@@ -376,11 +412,23 @@
    "scene": 5
   },
   {
-   "text": "사람은 땅 위에서 살고, 우리는 바다에서 살지. 사람에겐 별처럼 영원히 남는 마음이 있단다.",
+   "text": "사람은 땅 위에서 살고, 우리는 바다에서 살지.",
    "segs": [
     [
      "granny",
-     "사람은 땅 위에서 살고, 우리는 바다에서 살지. 사람에겐 별처럼 영원히 남는 마음이 있단다.",
+     "사람은 땅 위에서 살고, 우리는 바다에서 살지.",
+     null,
+     "[warm, slow, wise, tender, grandmotherly]"
+    ]
+   ],
+   "scene": 5
+  },
+  {
+   "text": "사람에겐 별처럼 영원히 남는 마음이 있단다.",
+   "segs": [
+    [
+     "granny",
+     "사람에겐 별처럼 영원히 남는 마음이 있단다.",
      null,
      "[warm, slow, wise, tender, grandmotherly]"
     ]
@@ -424,11 +472,23 @@
    "scene": 6
   },
   {
-   "text": "다리는 조금 흔들흔들할 거야. 그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.",
+   "text": "다리는 조금 흔들흔들할 거야.",
    "segs": [
     [
      "witch",
-     "다리는 조금 흔들흔들할 거야. 그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.",
+     "다리는 조금 흔들흔들할 거야.",
+     null,
+     "[calm, matter-of-fact, soft warning, kind, not threatening]"
+    ]
+   ],
+   "scene": 6
+  },
+  {
+   "text": "그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.",
+   "segs": [
+    [
+     "witch",
+     "그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.",
      null,
      "[calm, matter-of-fact, soft warning, kind, not threatening]"
     ]
@@ -700,11 +760,23 @@
    "scene": 9
   },
   {
-   "text": "왕자님은 이웃 나라 공주님과 결혼했어요. 인어공주는 말없이 웃었어요. 마음은 아팠지요.",
+   "text": "왕자님은 이웃 나라 공주님과 결혼했어요.",
    "segs": [
     [
      "nar",
-     "왕자님은 이웃 나라 공주님과 결혼했어요. 인어공주는 말없이 웃었어요. 마음은 아팠지요.",
+     "왕자님은 이웃 나라 공주님과 결혼했어요.",
+     null,
+     "[gentle, tender, a little sad, slow]"
+    ]
+   ],
+   "scene": 9
+  },
+  {
+   "text": "인어공주는 말없이 웃었어요. 마음은 아팠지요.",
+   "segs": [
+    [
+     "nar",
+     "인어공주는 말없이 웃었어요. 마음은 아팠지요.",
      null,
      "[gentle, tender, a little sad, slow]"
     ]
@@ -736,11 +808,23 @@
    "scene": 10
   },
   {
-   "text": "인어공주는 단검을 칼집째 바다에 던졌어요. 물결이 붉은 금빛으로 반짝였어요. 해가 떠올랐어요.",
+   "text": "인어공주는 단검을 칼집째 바다에 던졌어요.",
    "segs": [
     [
      "nar",
-     "인어공주는 단검을 칼집째 바다에 던졌어요. 물결이 붉은 금빛으로 반짝였어요. 해가 떠올랐어요.",
+     "인어공주는 단검을 칼집째 바다에 던졌어요.",
+     null,
+     "[calm, clear, gently rising hope]"
+    ]
+   ],
+   "scene": 10
+  },
+  {
+   "text": "물결이 붉은 금빛으로 반짝였어요. 해가 떠올랐어요.",
+   "segs": [
+    [
+     "nar",
+     "물결이 붉은 금빛으로 반짝였어요. 해가 떠올랐어요.",
      null,
      "[calm, clear, gently rising hope]"
     ]
@@ -760,11 +844,23 @@
    "scene": 10
   },
   {
-   "text": "인어공주는 부드러운 바닷바람이 되었어요. 길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.",
+   "text": "인어공주는 부드러운 바닷바람이 되었어요.",
    "segs": [
     [
      "nar",
-     "인어공주는 부드러운 바닷바람이 되었어요. 길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.",
+     "인어공주는 부드러운 바닷바람이 되었어요.",
+     null,
+     "[warm, bright, gentle, hopeful]"
+    ]
+   ],
+   "scene": 11
+  },
+  {
+   "text": "길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.",
+   "segs": [
+    [
+     "nar",
+     "길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.",
      null,
      "[warm, bright, gentle, hopeful]"
     ]
@@ -810,7 +906,8 @@
  ],
  "chorus": {
   "ch1": "마녀에게 머리카락을 주고 이 단검을 받았어.",
-  "ch2": "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼. 그러지 않으면 거품이 되는 거야."
+  "ch2a": "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼.",
+  "ch2b": "그러지 않으면 거품이 되는 거야."
  },
  "extra": {
   "ch1": [
@@ -845,34 +942,66 @@
     "[urgent, loving, hushed, together, worried big sisters]"
    ]
   ],
-  "ch2": [
+  "ch2a": [
    [
     "sisa",
-    "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼. 그러지 않으면 거품이 되는 거야.",
+    "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼.",
     null,
     "[urgent, pleading, hushed, together, loving]"
    ],
    [
     "sisb",
-    "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼. 그러지 않으면 거품이 되는 거야.",
+    "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼.",
     null,
     "[urgent, pleading, hushed, together, loving]"
    ],
    [
     "sisc",
-    "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼. 그러지 않으면 거품이 되는 거야.",
+    "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼.",
     null,
     "[urgent, pleading, hushed, together, loving]"
    ],
    [
     "sisd",
-    "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼. 그러지 않으면 거품이 되는 거야.",
+    "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼.",
     null,
     "[urgent, pleading, hushed, together, loving]"
    ],
    [
     "sise",
-    "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼. 그러지 않으면 거품이 되는 거야.",
+    "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼.",
+    null,
+    "[urgent, pleading, hushed, together, loving]"
+   ]
+  ],
+  "ch2b": [
+   [
+    "sisa",
+    "그러지 않으면 거품이 되는 거야.",
+    null,
+    "[urgent, pleading, hushed, together, loving]"
+   ],
+   [
+    "sisb",
+    "그러지 않으면 거품이 되는 거야.",
+    null,
+    "[urgent, pleading, hushed, together, loving]"
+   ],
+   [
+    "sisc",
+    "그러지 않으면 거품이 되는 거야.",
+    null,
+    "[urgent, pleading, hushed, together, loving]"
+   ],
+   [
+    "sisd",
+    "그러지 않으면 거품이 되는 거야.",
+    null,
+    "[urgent, pleading, hushed, together, loving]"
+   ],
+   [
+    "sise",
+    "그러지 않으면 거품이 되는 거야.",
     null,
     "[urgent, pleading, hushed, together, loving]"
    ]

@@ -27,11 +27,11 @@
     {
      "text": "옛날 옛날에 마음씨 착한 동생 흥부와 욕심쟁이 형 놀부가 살았어요.",
      "src": "reuse",
-     "en": "Once upon a time, there lived a kind younger brother, Heungbu, and his greedy older brother, Nolbu.",
+     "en": "Once upon a time, there was a kind younger brother named Heungbu. He had a greedy older brother named Nolbu.",
      "segs": [
       [
        "nar",
-       "Once upon a time, there lived a kind younger brother, Heungbu, and his greedy older brother, Nolbu."
+       "Once upon a time, there was a kind younger brother named Heungbu. He had a greedy older brother named Nolbu."
       ]
      ]
     },
@@ -53,22 +53,22 @@
     {
      "text": "흥부네 집은 작고 낡았지만, 아이들 웃음소리가 까르르 넘쳤지요.",
      "src": "new",
-     "en": "Heungbu's house was small and shabby, but it was always full of children's giggles, tee-hee.",
+     "en": "Heungbu's house was small and old. But it was always full of children's giggles, tee-hee.",
      "segs": [
       [
        "nar",
-       "Heungbu's house was small and shabby, but it was always full of children's giggles, tee-hee."
+       "Heungbu's house was small and old. But it was always full of children's giggles, tee-hee."
       ]
      ]
     },
     {
      "text": "놀부네 집은 크고 으리으리했지만, 놀부는 늘 흥, 하고 콧방귀만 뀌었어요.",
      "src": "new",
-     "en": "Nolbu's house was big and grand, but Nolbu only ever snorted, hmph, hmph.",
+     "en": "Nolbu's house was big and fancy. But Nolbu only said, hmph, hmph!",
      "segs": [
       [
        "nar",
-       "Nolbu's house was big and grand, but Nolbu only ever snorted, hmph, hmph."
+       "Nolbu's house was big and fancy. But Nolbu only said, hmph, hmph!"
       ]
      ]
     }
@@ -87,11 +87,11 @@
     {
      "text": "흥부는 배가 고파서 형 집으로 밥을 얻으러 갔어요.",
      "src": "reuse",
-     "en": "Heungbu was hungry, so he went to his brother's house to ask for some rice.",
+     "en": "Heungbu was hungry. He went to his brother's house to ask for rice.",
      "segs": [
       [
        "nar",
-       "Heungbu was hungry, so he went to his brother's house to ask for some rice."
+       "Heungbu was hungry. He went to his brother's house to ask for rice."
       ]
      ]
     },
@@ -116,11 +116,11 @@
     {
      "text": "형수는 화가 난 얼굴로 말했어요. \"밥이 어디 있어요! 저리 가요!\"",
      "src": "reuse",
-     "en": "His sister-in-law said with an angry face. \"There is no rice here! Go away!\"",
+     "en": "His sister-in-law said angrily, \"There is no rice here! Go away!\"",
      "segs": [
       [
        "nar",
-       "His sister-in-law said with an angry face."
+       "His sister-in-law said angrily,"
       ],
       [
        "nwife",
@@ -134,11 +134,11 @@
     {
      "text": "형수가 주걱을 휘두르자 흥부 볼에 밥알이 붙었어요. 흥부는 그 밥알을 맛있게 먹었어요.",
      "src": "reuse",
-     "en": "She waved her rice paddle, and a few grains of rice stuck to Heungbu's cheek. Heungbu ate them happily.",
+     "en": "She waved her rice paddle. A few grains of rice stuck to Heungbu's cheek. He ate them happily.",
      "segs": [
       [
        "nar",
-       "She waved her rice paddle, and a few grains of rice stuck to Heungbu's cheek. Heungbu ate them happily."
+       "She waved her rice paddle. A few grains of rice stuck to Heungbu's cheek. He ate them happily."
       ]
      ],
      "before": [
@@ -165,14 +165,14 @@
     {
      "text": "흥부는 터벅터벅, 빈손으로 집에 돌아갔어요.",
      "src": "new",
-     "en": "Heungbu trudged home, plod, plod, with empty hands.",
+     "en": "Heungbu walked home, plod, plod, with empty hands.",
      "before": [
       "daeg"
      ],
      "segs": [
       [
        "nar",
-       "Heungbu trudged home, plod, plod, with empty hands."
+       "Heungbu walked home, plod, plod, with empty hands."
       ]
      ],
      "after": [
@@ -209,22 +209,22 @@
     {
      "text": "흥부네 초가집 처마에는 제비 가족이 살았어요.",
      "src": "reuse",
-     "en": "A swallow family lived under the eaves of Heungbu's little house.",
+     "en": "A swallow family lived under the roof of Heungbu's little house.",
      "segs": [
       [
        "nar",
-       "A swallow family lived under the eaves of Heungbu's little house."
+       "A swallow family lived under the roof of Heungbu's little house."
       ]
      ]
     },
     {
      "text": "아기 제비 세 마리가 짹짹짹, 입을 쩍쩍 벌리며 먹이를 기다렸지요.",
      "src": "new",
-     "en": "Three baby swallows chirped, tweet, tweet, tweet, opening their beaks wide for food.",
+     "en": "Three baby swallows went tweet, tweet, tweet. They opened their beaks wide for food.",
      "segs": [
       [
        "nar",
-       "Three baby swallows chirped, tweet, tweet, tweet, opening their beaks wide for food."
+       "Three baby swallows went tweet, tweet, tweet. They opened their beaks wide for food."
       ]
      ],
      "before": [
@@ -266,7 +266,7 @@
     {
      "text": "\"아이고, 아프겠다!\" 흥부는 아기 제비를 두 손으로 살포시 감쌌어요.",
      "src": "new",
-     "en": "\"Oh dear, that must hurt!\" Heungbu cupped the baby swallow softly in both hands.",
+     "en": "\"Oh dear, that must hurt!\" Heungbu held the baby swallow softly in both hands.",
      "segs": [
       [
        "heung",
@@ -274,7 +274,7 @@
       ],
       [
        "nar",
-       "Heungbu cupped the baby swallow softly in both hands."
+       "Heungbu held the baby swallow softly in both hands."
       ]
      ],
      "before": [
@@ -369,11 +369,11 @@
      "text": "추운 겨울이 지나고 흥부네 마당에도 봄볕이 들었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The cold winter passed, and spring sunshine warmed Heungbu’s yard.",
+     "en": "The cold winter passed. Spring sunshine warmed Heungbu's yard.",
      "segs": [
       [
        "nar",
-       "The cold winter passed, and spring sunshine warmed Heungbu’s yard.",
+       "The cold winter passed. Spring sunshine warmed Heungbu's yard.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -450,7 +450,7 @@
      "text": "시간이 흘러 흥부네 마당의 박 덩굴이 자랐어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "As time passed, the gourd vine grew in Heungbu’s yard.",
+     "en": "As time passed, the gourd vine grew in Heungbu's yard.",
      "segs": [
       [
        "nar",
@@ -605,7 +605,7 @@
     {
      "text": "\"여보, 제비부터 찾아요!\" 형수도 눈을 반짝반짝 빛냈어요.",
      "src": "new",
-     "en": "\"Dear, go find a swallow first!\" Nolbu's wife's eyes sparkled with greed too.",
+     "en": "\"Dear, go find a swallow first!\" Nolbu's wife's eyes sparkled, too.",
      "segs": [
       [
        "nwife",
@@ -613,7 +613,7 @@
       ],
       [
        "nar",
-       "Nolbu's wife's eyes sparkled with greed too."
+       "Nolbu's wife's eyes sparkled, too."
       ]
      ]
     },
@@ -635,11 +635,11 @@
     {
      "text": "놀부는 서둘러 천을 칭칭 감아 주었어요. \"자, 이제 박씨를 가져와라!\" 제비는 다치지 않고 날아갔어요.",
      "src": "reuse",
-     "en": "Nolbu hurriedly wrapped a cloth around it. \"Now bring me a gourd seed!\" The swallow was not hurt and flew away.",
+     "en": "Nolbu quickly wrapped a cloth around it. \"Now bring me a gourd seed!\" The swallow was not hurt and flew away.",
      "segs": [
       [
        "nar",
-       "Nolbu hurriedly wrapped a cloth around it."
+       "Nolbu quickly wrapped a cloth around it."
       ],
       [
        "nol",
@@ -731,7 +731,7 @@
     {
      "text": "이번에는 방망이를 든 도깨비가 쑥 나왔어요. \"이 욕심쟁이야!\" 도깨비는 놀부를 놀라게 하고 사라졌어요.",
      "src": "reuse",
-     "en": "This time, a Dokkaebi with a club popped out. \"You greedy man!\" The Dokkaebi gave Nolbu a fright and then disappeared.",
+     "en": "This time, a Dokkaebi with a club popped out. \"You greedy man!\" The Dokkaebi gave Nolbu a scare and then disappeared.",
      "segs": [
       [
        "nar",
@@ -743,7 +743,7 @@
       ],
       [
        "nar",
-       "The Dokkaebi gave Nolbu a fright and then disappeared."
+       "The Dokkaebi gave Nolbu a scare and then disappeared."
       ]
      ],
      "before": [
@@ -838,7 +838,7 @@
     {
      "text": "흥부가 활짝 웃으며 말했어요. \"형님, 괜찮아요. 우리 함께 살아요!\"",
      "src": "reuse",
-     "en": "Heungbu smiled and said. \"Brother, it's okay. Let's live together!\"",
+     "en": "Heungbu smiled and said, \"Brother, it's okay. Let's live together!\"",
      "segs": [
       [
        "nar",
@@ -871,11 +871,11 @@
     {
      "text": "놀부는 눈물이 핑 돌아 소매로 슥슥 닦았어요.",
      "src": "new",
-     "en": "Tears welled up in Nolbu's eyes, and he wiped them away with his sleeve, swipe, swipe.",
+     "en": "Tears filled Nolbu's eyes. He wiped them away with his sleeve, swipe, swipe.",
      "segs": [
       [
        "nar",
-       "Tears welled up in Nolbu's eyes, and he wiped them away with his sleeve, swipe, swipe."
+       "Tears filled Nolbu's eyes. He wiped them away with his sleeve, swipe, swipe."
       ]
      ]
     }
@@ -896,7 +896,7 @@
      "text": "흥부네 집에 모인 두 집안은 다시 한 가족이 되었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Together at Heungbu’s home, the two families became one again.",
+     "en": "Together at Heungbu's home, the two families became one again.",
      "segs": [
       [
        "nar",
@@ -924,11 +924,11 @@
     {
      "text": "그날 저녁, 모두 둘러앉아 따끈따끈한 밥을 냠냠 나눠 먹었지요.",
      "src": "new",
-     "en": "That evening, everyone sat around together and shared piping hot rice, yum, yum.",
+     "en": "That evening, everyone sat together and shared hot rice, yum, yum.",
      "segs": [
       [
        "nar",
-       "That evening, everyone sat around together and shared piping hot rice, yum, yum."
+       "That evening, everyone sat together and shared hot rice, yum, yum."
       ]
      ]
     },

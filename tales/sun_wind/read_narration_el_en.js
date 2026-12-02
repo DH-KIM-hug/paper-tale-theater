@@ -9,8 +9,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sun_wind/en/nar_5a64c49cfc.mp3"
  },
  "해님은 방긋방긋 웃고, 바람은 볼을 빵빵하게 부풀렸어요.": {
-  "t": "The Sun beamed a big, bright smile, and the Wind puffed out its cheeks, round and full.",
-  "c": "audio/el/sun_wind/en/nar_66471b27f2.mp3"
+  "t": "The Sun smiled a big, bright smile. The Wind puffed out its round, full cheeks.",
+  "c": "audio/el/sun_wind/en/nar_0012e1cd39.mp3"
  },
  "해님이 바람에게 말했어요.": {
   "t": "The Sun spoke to the Wind.",
@@ -41,23 +41,23 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sun_wind/en/nar_16cfb7ab01.mp3"
  },
  "나그네는 터벅터벅, 느릿느릿 길을 걸었어요.": {
-  "t": "The traveler trudged along, plod, plod, slow and steady.",
-  "c": "audio/el/sun_wind/en/nar_08f1b9fa37.mp3"
+  "t": "The traveler walked along, plod, plod, slow and steady.",
+  "c": "audio/el/sun_wind/en/nar_f5ac8e3e7d.mp3"
  },
  "나그네는 두툼한 외투를 입었어요.": {
   "t": "The traveler is wearing a thick coat.",
   "c": "audio/el/sun_wind/en/nar_8778e237c8.mp3"
  },
  "바람이 말했어요. \"저 외투를 먼저 벗기는 쪽이 이기기!\"": {
-  "t": "The Wind said, \"Whoever makes that coat come off first wins!\"",
+  "t": "The Wind said, \"First one to get that coat off wins!\"",
   "c": [
    "audio/el/sun_wind/en/nar_0dc7529396.mp3",
-   "audio/el/sun_wind/en/wind_981605b7ae.mp3"
+   "audio/el/sun_wind/en/wind_68212c9622.mp3"
   ]
  },
  "\"저 외투쯤은 내가 휙 한 방에 날려 버릴걸!\"": {
-  "t": "I will blow that coat clean off in one big puff!",
-  "c": "audio/el/sun_wind/en/wind_39001ae074.mp3"
+  "t": "I'll blow that coat away with one big puff!",
+  "c": "audio/el/sun_wind/en/wind_e83f59c549.mp3"
  },
  "해님이 웃었어요. \"좋아. 바람아, 너 먼저 해 봐.\"": {
   "t": "The Sun smiled. \"Okay. Wind, you go first.\"",
@@ -75,8 +75,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sun_wind/en/nar_dbeb6386c4.mp3"
  },
  "후우! 바람이 힘껏 불자 풀잎이 휘청휘청 흔들렸어요.": {
-  "t": "Whoosh! The Wind blew with all its might, and the grass swayed and swished.",
-  "c": "audio/el/sun_wind/en/nar_bd84b30074.mp3"
+  "t": "Whoosh! The Wind blew hard, and the grass swayed and swished.",
+  "c": "audio/el/sun_wind/en/nar_1e4560799e.mp3"
  },
  "휘잉~ 나뭇잎이 날아가요!": {
   "t": "Whoosh~ The leaves are flying away!",
@@ -101,12 +101,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "단추까지 꼭꼭 채웠어요. 외투는 꼼짝도 안 해요!": {
-  "t": "Every button is buttoned up tight. The coat won't budge!",
-  "c": "audio/el/sun_wind/en/nar_935a67faf5.mp3"
+  "t": "He buttoned every button tight. The coat won't move at all!",
+  "c": "audio/el/sun_wind/en/nar_7adb6d7f17.mp3"
  },
  "나그네는 몸을 웅크리고 비틀비틀 걸어갔어요.": {
-  "t": "The traveler hunched over and wobbled along, this way and that.",
-  "c": "audio/el/sun_wind/en/nar_d9064055db.mp3"
+  "t": "The traveler hunched over and wobbled along, wobble, wobble.",
+  "c": "audio/el/sun_wind/en/nar_cc8148197e.mp3"
  },
  "나그네는 아직 그 들판 길을 걷고 있었어요.": {
   "t": "The traveler was still walking along the field path.",
@@ -117,20 +117,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sun_wind/en/nar_43eb80ea16.mp3"
  },
  "하지만 나그네는 외투를 꼭 붙잡고 끄떡도 하지 않았어요.": {
-  "t": "But the traveler held his coat tight and did not budge one bit.",
-  "c": "audio/el/sun_wind/en/nar_31bdb73b22.mp3"
+  "t": "But the traveler held his coat tight. He did not move at all.",
+  "c": "audio/el/sun_wind/en/nar_9498db8946.mp3"
  },
  "바람은 숨이 차서 헉헉, 볼이 쭈글쭈글해졌어요.": {
-  "t": "The Wind ran out of breath, huff puff, and its cheeks went all wrinkly.",
-  "c": "audio/el/sun_wind/en/nar_0fd8a5ed5d.mp3"
+  "t": "Huff, puff! The Wind was out of breath. Its cheeks went all wrinkly.",
+  "c": "audio/el/sun_wind/en/nar_3f33ab24f3.mp3"
  },
  "\"에이, 안 되네!\"": {
   "t": "\"Aw, it's not working!\"",
   "c": "audio/el/sun_wind/en/wind_6609033d01.mp3"
  },
  "어? 날아간 모자가 나그네 머리에 쏙 떨어졌어요!": {
-  "t": "Oh? The hat that flew away dropped right onto the traveler's head!",
-  "c": "audio/el/sun_wind/en/nar_612f3a21c4.mp3"
+  "t": "Oh? The hat that blew away fell, plop, right onto the traveler's head!",
+  "c": "audio/el/sun_wind/en/nar_7f395fc152.mp3"
  },
  "나그네는 모자를 다시 쓰고 뚜벅뚜벅 걸어갔어요.": {
   "t": "The traveler put his hat back on and walked on, clomp, clomp.",
@@ -141,8 +141,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sun_wind/en/nar_8d4a15fd1e.mp3"
  },
  "바람이 멈춘 들판에 나그네가 있었어요.": {
-  "t": "The traveler was in the field, where the Wind had stopped blowing.",
-  "c": "audio/el/sun_wind/en/nar_3b5a80ea62.mp3"
+  "t": "The Wind stopped blowing. The traveler was in the field.",
+  "c": "audio/el/sun_wind/en/nar_eb364a732d.mp3"
  },
  "해님이 방긋 웃으며 따스한 햇살을 반짝반짝 쏟아 주었어요.": {
   "t": "The Sun smiled brightly and poured down warm sunshine, twinkle, twinkle.",
@@ -156,8 +156,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "햇살이 점점 쨍쨍, 나그네 이마에 땀이 송골송골 맺혔어요.": {
-  "t": "The sunshine grew hotter and hotter, blazing bright, and little beads of sweat popped up on the traveler's forehead.",
-  "c": "audio/el/sun_wind/en/nar_d6fa91eda3.mp3"
+  "t": "The sunshine got hotter and hotter. Sweat popped out on the traveler's forehead.",
+  "c": "audio/el/sun_wind/en/nar_294c7926d0.mp3"
  },
  "\"아이, 더워!\" 모자로 부채질을 해요.": {
   "t": "\"Phew, it's hot!\" The traveler fans with the hat.",
@@ -167,8 +167,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "\"휴우, 햇볕이 쨍쨍하니 외투는 필요 없겠네.\"": {
-  "t": "Phew! With the sun blazing like this, I do not need this coat.",
-  "c": "audio/el/sun_wind/en/man_da220a0aa5.mp3"
+  "t": "Phew! With this hot sunshine, I don't need this coat.",
+  "c": "audio/el/sun_wind/en/man_84d005a943.mp3"
  },
  "훌러덩! 나그네가 외투를 벗었어요!": {
   "t": "Off it goes! The traveler took off the coat!",
@@ -194,16 +194,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sun_wind/en/nar_b688b361f5.mp3"
  },
  "바람은 머리를 긁적긁적, 해님은 싱글벙글 웃었어요.": {
-  "t": "The Wind scratched its head, scritch, scratch, and the Sun grinned from ear to ear.",
-  "c": "audio/el/sun_wind/en/nar_f50e08747a.mp3"
+  "t": "The Wind scratched its head, scritch, scratch, and the Sun grinned.",
+  "c": "audio/el/sun_wind/en/nar_e0cb95fd44.mp3"
  },
  "세게 미는 것보다 다정한 게 더 힘이 세요.": {
   "t": "Being gentle is stronger than pushing hard.",
   "c": "audio/el/sun_wind/en/nar_41a29b6d58.mp3"
  },
  "나그네는 해님을 올려다보며 방긋 웃었어요.": {
-  "t": "The traveler looked up at the Sun and gave a big, happy smile.",
-  "c": "audio/el/sun_wind/en/nar_eab14e77df.mp3"
+  "t": "The traveler looked up at the Sun and smiled happily.",
+  "c": "audio/el/sun_wind/en/nar_1b92f5b782.mp3"
  },
  "길을 걷던 나그네가 개울가에 다다랐어요.": {
   "t": "The traveler followed the path to a stream.",
@@ -218,8 +218,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sun_wind/en/nar_8da4bf0759.mp3"
  },
  "졸졸졸 흐르는 물소리에 나그네는 콧노래를 흥얼흥얼.": {
-  "t": "The stream babbled and burbled, and the traveler hummed a happy little tune.",
-  "c": "audio/el/sun_wind/en/nar_a6f6f05f2f.mp3"
+  "t": "The stream went babble, babble, and the traveler hummed a happy little tune.",
+  "c": "audio/el/sun_wind/en/nar_95b1889f74.mp3"
  },
  "바람아, 이번엔 살살 불어 줄래?": {
   "t": "Wind, could you blow gently this time?",
@@ -234,8 +234,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sun_wind/en/man_1145476949.mp3"
  },
  "나그네는 외투를 돌돌 말아 베고 벌렁 드러누웠어요.": {
-  "t": "The traveler rolled up his coat for a pillow and flopped down with a happy sigh.",
-  "c": "audio/el/sun_wind/en/nar_b2311a4625.mp3"
+  "t": "The traveler rolled up his coat for a pillow and flopped down.",
+  "c": "audio/el/sun_wind/en/nar_f4941382e7.mp3"
  },
  "나그네가 쉬는 동안, 하늘에서는 해님과 바람이 만났어요.": {
   "t": "While the traveler rested, the Sun and the Wind met in the sky.",

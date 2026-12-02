@@ -3,14 +3,14 @@
 window.NARRATION_PRON_CLIPS = Object.assign(window.NARRATION_PRON_CLIPS || {}, { Ab: {
  "play": {
   "다현이랑 친구들은 사탕 가게로 쪼르르 들어갔어요.": {
-   "t": "Dahyun and his friends scurried right into the candy shop.",
-   "c": "audio/el/witch_candy/look/Ab/en/name/0e0ab17794.mp3",
-   "o": "audio/el/witch_candy/en/name/3ee9c8eab8.mp3"
+   "t": "Dahyun and his friends ran right into the candy shop.",
+   "c": "audio/el/witch_candy/look/Ab/en/name/8bbcd59d9a.mp3",
+   "o": "audio/el/witch_candy/en/name/ad9e4e1be1.mp3"
   },
   "길을 데굴데굴 굴러가다 호박 등에 통!": {
-   "t": "He rolled and rolled down the street and bonked into a pumpkin lantern!",
-   "c": "audio/el/witch_candy/look/Ab/en/name/7ecd0469a7.mp3",
-   "o": "audio/el/witch_candy/en/nar_8e35e93283.mp3"
+   "t": "He rolled and rolled, then bonked into a pumpkin lantern!",
+   "c": "audio/el/witch_candy/look/Ab/en/name/7fdc86ea59.mp3",
+   "o": "audio/el/witch_candy/en/nar_ba226143da.mp3"
   },
   "보름달 둘레를 보글보글 헤엄쳤어요.": {
    "t": "He swam, bubble bubble, all around the full moon.",
@@ -18,19 +18,19 @@ window.NARRATION_PRON_CLIPS = Object.assign(window.NARRATION_PRON_CLIPS || {}, {
    "o": "audio/el/witch_candy/en/nar_ca882dc844.mp3"
   },
   "폴짝, 폴짝, 폴짝! 지붕 위에서 손을 흔들었어요.": {
-   "t": "Hop, hop, hop! He waved from up on the roof.",
-   "c": "audio/el/witch_candy/look/Ab/en/name/9aed6d969c.mp3",
-   "o": "audio/el/witch_candy/en/nar_5e596d6d47.mp3"
+   "t": "Hop, hop, hop! He waved from the roof.",
+   "c": "audio/el/witch_candy/look/Ab/en/name/8a3eb27206.mp3",
+   "o": "audio/el/witch_candy/en/nar_cacd41b33d.mp3"
   },
   "박쥐 친구들이랑 달 앞을 빙글 돌았어요.": {
-   "t": "He circled in front of the moon with his bat friends.",
-   "c": "audio/el/witch_candy/look/Ab/en/name/8dcc0221d5.mp3",
-   "o": "audio/el/witch_candy/en/nar_b72a57c69c.mp3"
+   "t": "He flew in circles by the moon with his bat friends.",
+   "c": "audio/el/witch_candy/look/Ab/en/name/1e9a5d2aa6.mp3",
+   "o": "audio/el/witch_candy/en/nar_33661393cc.mp3"
   },
   "납작해졌다가… 뿅!": {
-   "t": "He went flat as a pancake... then poof!",
-   "c": "audio/el/witch_candy/look/Ab/en/name/5acc8fe963.mp3",
-   "o": "audio/el/witch_candy/en/nar_e80f5d8fe5.mp3"
+   "t": "He went flat... then poof!",
+   "c": "audio/el/witch_candy/look/Ab/en/name/354f735246.mp3",
+   "o": "audio/el/witch_candy/en/nar_a004766ccf.mp3"
   },
   "녹았다!": {
    "t": "He melted!",
@@ -50,14 +50,14 @@ window.NARRATION_PRON_CLIPS = Object.assign(window.NARRATION_PRON_CLIPS || {}, {
  },
  "read": {
   "다현이랑 친구들은 사탕 가게로 쪼르르 들어갔어요.": {
-   "t": "Dahyun and his friends scurried right into the candy shop.",
-   "c": "audio/el/witch_candy/look/Ab/en/name/0e0ab17794.mp3",
-   "o": "audio/el/witch_candy/en/name/3ee9c8eab8.mp3"
+   "t": "Dahyun and his friends ran right into the candy shop.",
+   "c": "audio/el/witch_candy/look/Ab/en/name/8bbcd59d9a.mp3",
+   "o": "audio/el/witch_candy/en/name/ad9e4e1be1.mp3"
   },
   "길을 데굴데굴 굴러가다 호박 등에 통!": {
-   "t": "He rolled and rolled down the street and bonked into a pumpkin lantern!",
-   "c": "audio/el/witch_candy/look/Ab/en/name/7ecd0469a7.mp3",
-   "o": "audio/el/witch_candy/en/nar_8e35e93283.mp3"
+   "t": "He rolled and rolled, then bonked into a pumpkin lantern!",
+   "c": "audio/el/witch_candy/look/Ab/en/name/7fdc86ea59.mp3",
+   "o": "audio/el/witch_candy/en/nar_ba226143da.mp3"
   },
   "보름달 둘레를 보글보글 헤엄쳤어요.": {
    "t": "He swam, bubble bubble, all around the full moon.",
@@ -65,19 +65,19 @@ window.NARRATION_PRON_CLIPS = Object.assign(window.NARRATION_PRON_CLIPS || {}, {
    "o": "audio/el/witch_candy/en/nar_ca882dc844.mp3"
   },
   "폴짝, 폴짝, 폴짝! 지붕 위에서 손을 흔들었어요.": {
-   "t": "Hop, hop, hop! He waved from up on the roof.",
-   "c": "audio/el/witch_candy/look/Ab/en/name/9aed6d969c.mp3",
-   "o": "audio/el/witch_candy/en/nar_5e596d6d47.mp3"
+   "t": "Hop, hop, hop! He waved from the roof.",
+   "c": "audio/el/witch_candy/look/Ab/en/name/8a3eb27206.mp3",
+   "o": "audio/el/witch_candy/en/nar_cacd41b33d.mp3"
   },
   "박쥐 친구들이랑 달 앞을 빙글 돌았어요.": {
-   "t": "He circled in front of the moon with his bat friends.",
-   "c": "audio/el/witch_candy/look/Ab/en/name/8dcc0221d5.mp3",
-   "o": "audio/el/witch_candy/en/nar_b72a57c69c.mp3"
+   "t": "He flew in circles by the moon with his bat friends.",
+   "c": "audio/el/witch_candy/look/Ab/en/name/1e9a5d2aa6.mp3",
+   "o": "audio/el/witch_candy/en/nar_33661393cc.mp3"
   },
   "납작해졌다가… 뿅!": {
-   "t": "He went flat as a pancake... then poof!",
-   "c": "audio/el/witch_candy/look/Ab/en/name/5acc8fe963.mp3",
-   "o": "audio/el/witch_candy/en/nar_e80f5d8fe5.mp3"
+   "t": "He went flat... then poof!",
+   "c": "audio/el/witch_candy/look/Ab/en/name/354f735246.mp3",
+   "o": "audio/el/witch_candy/en/nar_a004766ccf.mp3"
   },
   "녹았다!": {
    "t": "He melted!",

@@ -1,8 +1,8 @@
 /* fox_crane — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "숲속에 여우랑 두루미가 살았어요.": {
-  "t": "In the forest lived a fox and a crane.",
-  "c": "audio/el/fox_crane/en/nar_0930d4669f.mp3"
+  "t": "A fox and a crane lived in the forest.",
+  "c": "audio/el/fox_crane/en/nar_add1646977.mp3"
  },
  "여우는 꼬리가 복슬복슬, 두루미는 다리가 길쭉길쭉했어요.": {
   "t": "Fox had a big, fluffy tail, and Crane had long, long legs.",
@@ -36,22 +36,22 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/fox_crane/en/nar_2e83c97563.mp3"
  },
  "여우는 꼬리를 살랑살랑 흔들며 콧노래를 흥얼흥얼 불렀어요.": {
-  "t": "Fox wagged that fluffy tail, swish, swish, and hummed a happy little tune.",
-  "c": "audio/el/fox_crane/en/nar_f0dcbaf493.mp3"
+  "t": "Fox wagged his fluffy tail, swish, swish, and hummed a little tune.",
+  "c": "audio/el/fox_crane/en/nar_9dbb0879a0.mp3"
  },
  "보글보글, 구수한 냄새가 솔솔 퍼졌어요.": {
-  "t": "Bubble, bubble! A warm, tasty smell drifted all through the kitchen.",
-  "c": "audio/el/fox_crane/en/nar_f43d4d87bf.mp3"
+  "t": "Bubble, bubble! A warm, tasty smell floated all through the kitchen.",
+  "c": "audio/el/fox_crane/en/nar_75ba418408.mp3"
  },
  "여우는 커다란 국자로 수프를 휘휘 저었어요.": {
-  "t": "Fox stirred the soup round and round with a great big ladle.",
-  "c": "audio/el/fox_crane/en/nar_e5dd642b3e.mp3"
+  "t": "Fox stirred the soup round and round with a great big spoon.",
+  "c": "audio/el/fox_crane/en/nar_17a6abd5f1.mp3"
  },
  "여우가 킥킥 웃어요. \"납작 접시에 담아야지~\"": {
-  "t": "Fox giggles. \"I'll serve it on a flat plate~\"",
+  "t": "Fox giggles. \"I'll put it on a flat plate~\"",
   "c": [
    "audio/el/fox_crane/en/nar_44f504a60c.mp3",
-   "audio/el/fox_crane/en/fox_6b20447fde.mp3"
+   "audio/el/fox_crane/en/fox_fc978e75cf.mp3"
   ]
  },
  "밥때가 되자 두루미가 여우네 부엌으로 들어왔어요.": {
@@ -79,8 +79,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/fox_crane/en/nar_3555b49f6d.mp3"
  },
  "두루미는 고개를 푹 숙이고 터덜터덜 집으로 돌아갔어요.": {
-  "t": "Crane hung that long neck down low and trudged slowly home, plod, plod.",
-  "c": "audio/el/fox_crane/en/nar_8782909968.mp3"
+  "t": "Crane hung that long neck low and walked slowly home, plod, plod.",
+  "c": "audio/el/fox_crane/en/nar_d39c630d91.mp3"
  },
  "며칠 뒤, 이번엔 두루미가 여우를 불렀어요.": {
   "t": "A few days later, Crane invited Fox over.",
@@ -102,8 +102,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "여우는 꼬리를 살랑살랑 흔들며 총총 달려갔어요.": {
-  "t": "Fox wagged that fluffy tail, swish, swish, and trotted off, trot, trot.",
-  "c": "audio/el/fox_crane/en/nar_9906a89d79.mp3"
+  "t": "Fox wagged his tail, swish, swish, and trotted off, trot, trot.",
+  "c": "audio/el/fox_crane/en/nar_1cd63cffbe.mp3"
  },
  "여우는 두루미를 따라 집 안으로 들어왔어요.": {
   "t": "Fox followed Crane into the house.",
@@ -141,16 +141,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/fox_crane/en/nar_b7a107eb0e.mp3"
  },
  "여우도 두루미도 친구 집에 간 날은 배가 고팠어요. 왜 그랬을까요?": {
-  "t": "Fox and Crane were both still hungry after visiting a friend's house. Why was that?",
-  "c": "audio/el/fox_crane/en/nar_30d0c07dc9.mp3"
+  "t": "Fox and Crane were still hungry after visiting a friend. Why was that?",
+  "c": "audio/el/fox_crane/en/nar_26e17638b0.mp3"
  },
  "두루미 부리는 길쭉길쭉, 납작한 접시에는 콕콕 닿지 않아요.": {
-  "t": "Crane's beak is long and thin. On a flat plate it just goes peck, peck, and reaches nothing.",
-  "c": "audio/el/fox_crane/en/nar_c019ed7e34.mp3"
+  "t": "Crane's beak is long and thin. On a flat plate, it can't reach the soup.",
+  "c": "audio/el/fox_crane/en/nar_fb509d5f01.mp3"
  },
  "여우 입은 짧고 혀로 핥핥, 목이 긴 병에는 쏙 들어가지 않지요.": {
-  "t": "Fox's mouth is short and licks, lick, lick. It can't fit down a long bottle neck.",
-  "c": "audio/el/fox_crane/en/nar_46e578065c.mp3"
+  "t": "Fox has a short mouth and licks, lick, lick. His mouth can't fit into a tall, thin bottle.",
+  "c": "audio/el/fox_crane/en/nar_be01e0a170.mp3"
  },
  "둘은 서로의 입 모양을 가만가만 들여다보았어요.": {
   "t": "Quietly, the two of them looked closely at each other's mouths.",
@@ -161,28 +161,28 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/fox_crane/en/nar_33764df94d.mp3"
  },
  "여우랑 두루미가 함께 잔치를 열었어요. 손님들도 와요!": {
-  "t": "Fox and Crane are having a feast together. The guests are coming too!",
-  "c": "audio/el/fox_crane/en/nar_0e7bd66392.mp3"
+  "t": "Fox and Crane are having a party together. Their friends are coming too!",
+  "c": "audio/el/fox_crane/en/nar_fc41b3a7bb.mp3"
  },
  "꽥꽥! 오리가 뒤뚱뒤뚱, 팔랑팔랑! 나비가 사뿐사뿐 날아왔어요.": {
   "t": "Quack, quack! Duck came waddling in, and flutter, flutter! Butterfly came floating down.",
   "c": "audio/el/fox_crane/en/nar_8b17eac64e.mp3"
  },
  "두루미에게는 긴 병, 여우에게는 납작 접시, 오리에게는 넓은 그릇, 나비에게는 꽃!": {
-  "t": "A tall bottle for Crane, a flat plate for Fox, a wide bowl for Duck, and a flower for Butterfly!",
-  "c": "audio/el/fox_crane/en/nar_9a4e1edb12.mp3"
+  "t": "Crane gets a tall bottle. Fox gets a flat plate. Duck gets a wide bowl. Butterfly gets a flower!",
+  "c": "audio/el/fox_crane/en/nar_67e670f657.mp3"
  },
  "모두 자기한테 딱 맞는 그릇을 받고 싱글벙글 웃었어요.": {
-  "t": "Everyone got a dish that was just right for them, and they all beamed with joy.",
-  "c": "audio/el/fox_crane/en/nar_7c6af42ca1.mp3"
+  "t": "Everyone got a dish that was just right, and they all smiled and smiled.",
+  "c": "audio/el/fox_crane/en/nar_a438bec433.mp3"
  },
  "어느새 밤이 되었지만, 손님들은 잔치 자리에 함께 있었어요.": {
-  "t": "Soon it was night, and the guests were still at the feast.",
-  "c": "audio/el/fox_crane/en/nar_df379f38ca.mp3"
+  "t": "Soon it was night, but the friends were still at the party.",
+  "c": "audio/el/fox_crane/en/nar_6b8eb8395a.mp3"
  },
  "등불이 반짝, 모두 모여 잔치를 해요.": {
-  "t": "The lanterns twinkle, and everyone gathers for the feast.",
-  "c": "audio/el/fox_crane/en/nar_33de048ffd.mp3"
+  "t": "The lanterns twinkle, and everyone gathers for the party.",
+  "c": "audio/el/fox_crane/en/nar_4e4f0414c0.mp3"
  },
  "여우가 말했어요. \"두루미야, 미안해.\"": {
   "t": "Fox said, \"I'm sorry, Crane.\"",
@@ -215,8 +215,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/fox_crane/en/nar_eaeacb9fe5.mp3"
  },
  "오리는 꽥꽥, 나비는 팔랑팔랑, 잔치는 밤늦도록 이어졌어요.": {
-  "t": "Duck went quack, quack, Butterfly went flutter, flutter, and the feast went on late into the night.",
-  "c": "audio/el/fox_crane/en/nar_a7b63d8640.mp3"
+  "t": "Duck went quack, quack. Butterfly went flutter, flutter. The party went on late into the night.",
+  "c": "audio/el/fox_crane/en/nar_d25f88dc7c.mp3"
  },
  "친구 입장이 되어 보면 모두 즐겁답니다.": {
   "t": "When you think about how your friend feels, everyone has a good time.",

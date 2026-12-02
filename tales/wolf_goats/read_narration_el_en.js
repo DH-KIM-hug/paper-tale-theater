@@ -1,12 +1,12 @@
 /* wolf_goats — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "아주 먼 옛날, 엄마 염소와 일곱 마리 아기 염소가 살았어요.": {
-  "t": "Long, long ago, a mother goat and seven little kids lived together.",
-  "c": "audio/el/wolf_goats/en/nar_2dded44a64.mp3"
+  "t": "Long, long ago, a mother goat and seven little goats lived together.",
+  "c": "audio/el/wolf_goats/en/nar_a84af4b7cd.mp3"
  },
  "아기 염소들은 날마다 깡충깡충, 집 안을 뛰어다녔지요.": {
-  "t": "Every day the little kids hopped and skipped, boing, boing, all around the house.",
-  "c": "audio/el/wolf_goats/en/nar_71502acd2d.mp3"
+  "t": "Every day the little goats hopped around the house, boing, boing.",
+  "c": "audio/el/wolf_goats/en/nar_6487e29907.mp3"
  },
  "어느 날, 엄마 염소가 바구니를 들고 말했어요.": {
   "t": "One day, Mother Goat picked up a basket and said,",
@@ -21,15 +21,15 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/wolf_goats/en/mom_dd54cf6da6.mp3"
  },
  "\"네, 엄마!\" 아기 염소들이 큰 소리로 대답했어요.": {
-  "t": "Yes, Mother! The little goats answered in loud voices.",
+  "t": "Yes, Mother! The little goats answered loudly.",
   "c": [
    "audio/el/wolf_goats/en/kid_171c199190.mp3",
-   "audio/el/wolf_goats/en/nar_e707c682c2.mp3"
+   "audio/el/wolf_goats/en/nar_f605a1eade.mp3"
   ]
  },
  "엄마는 문을 꼭 닫고, 터벅터벅 들판으로 나갔어요.": {
-  "t": "Mother shut the door tight and plodded off, trudge, trudge, to the meadow.",
-  "c": "audio/el/wolf_goats/en/nar_c8a40d31ce.mp3"
+  "t": "Mother shut the door tight and walked to the meadow, trudge, trudge.",
+  "c": "audio/el/wolf_goats/en/nar_cd55a81072.mp3"
  },
  "엄마가 가고 얼마 뒤, 문밖에서 소리가 났어요.": {
   "t": "Soon after Mother left, there was a sound outside the door.",
@@ -55,10 +55,10 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/wolf_goats/en/nar_c4b8aad391.mp3"
  },
  "\"목소리가 굵고 거칠어. 우리 엄마가 아니야!\" 첫째가 말했어요.": {
-  "t": "That voice is rough. You're not our mother! said the oldest kid.",
+  "t": "That voice is rough. You're not our mother! said the oldest goat.",
   "c": [
    "audio/el/wolf_goats/en/kid_527beca655.mp3",
-   "audio/el/wolf_goats/en/nar_c73d2a39bd.mp3"
+   "audio/el/wolf_goats/en/nar_a3ebc074de.mp3"
   ]
  },
  "\"저리 가요, 늑대!\" 아기 염소들이 소리쳤어요.": {
@@ -69,16 +69,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "문은 꽁꽁 잠긴 채 꼼짝도 하지 않았어요.": {
-  "t": "The door stayed locked up tight and did not budge one bit.",
-  "c": "audio/el/wolf_goats/en/nar_9d828b209a.mp3"
+  "t": "The door stayed locked tight and did not move.",
+  "c": "audio/el/wolf_goats/en/nar_d0a1ebdb06.mp3"
  },
  "늑대는 투덜투덜, 문 앞에서 발길을 돌렸어요.": {
   "t": "Grumble, grumble, the wolf turned away from the door.",
   "c": "audio/el/wolf_goats/en/nar_18274e9374.mp3"
  },
  "집 밖에서 늑대는 아기 염소들을 속일 궁리를 했어요.": {
-  "t": "Outside the house, the wolf thought of a way to trick the little goats.",
-  "c": "audio/el/wolf_goats/en/nar_f3cd5cd1f6.mp3"
+  "t": "Outside, the wolf thought of a way to trick the little goats.",
+  "c": "audio/el/wolf_goats/en/nar_3668ff7099.mp3"
  },
  "늑대는 곰곰이 생각했어요.": {
   "t": "The wolf thought hard.",
@@ -93,8 +93,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/wolf_goats/en/nar_8f80155a64.mp3"
  },
  "늑대의 목소리가 가늘고 고와졌어요.": {
-  "t": "The wolf's voice became thin and sweet.",
-  "c": "audio/el/wolf_goats/en/nar_a74a327800.mp3"
+  "t": "The wolf's voice became high and sweet.",
+  "c": "audio/el/wolf_goats/en/nar_81c4451e92.mp3"
  },
  "늑대가 다시 염소네 문 앞으로 왔어요.": {
   "t": "The wolf came back to the goats’ door.",
@@ -116,16 +116,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/wolf_goats/en/nar_c167ebe845.mp3"
  },
  "늑대는 방앗간으로 쪼르르 달려가 밀가루 자루를 찾았어요.": {
-  "t": "The wolf scurried off to the mill and found a sack of flour.",
-  "c": "audio/el/wolf_goats/en/nar_858979c97b.mp3"
+  "t": "The wolf ran off to the mill and found a sack of flour.",
+  "c": "audio/el/wolf_goats/en/nar_cb1ea013d0.mp3"
  },
  "늑대는 다시 염소네 집 문 앞으로 돌아왔어요.": {
   "t": "The wolf came back to the goats’ door again.",
   "c": "audio/el/wolf_goats/en/nar_274622ad05.mp3"
  },
  "늑대는 밀가루를 발에 묻혀서, 하얀 발을 쑥 내밀었어요.": {
-  "t": "The wolf dipped his paw in flour and stuck out a white paw.",
-  "c": "audio/el/wolf_goats/en/nar_560f9c1a8e.mp3"
+  "t": "The wolf dipped his paw in flour. He stuck out a white paw.",
+  "c": "audio/el/wolf_goats/en/nar_7decabdcbd.mp3"
  },
  "\"에취!\" 늑대가 밀가루 재채기를 했어요.": {
   "t": "Achoo! The wolf sneezed flour.",
@@ -146,54 +146,54 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "그런데 들어온 건 엄마가 아니라 늑대였어요!": {
-  "t": "But it was not Mother who came in. It was the wolf!",
-  "c": "audio/el/wolf_goats/en/nar_71cc051809.mp3"
+  "t": "But it was not Mother. It was the wolf!",
+  "c": "audio/el/wolf_goats/en/nar_df7ae45271.mp3"
  },
  "\"숨자, 숨자!\" 아기 염소들이 이불 속, 빨래 바구니 속으로 쏙쏙 숨었어요.": {
-  "t": "Hide, hide! The little goats hid in the blankets and in the laundry basket, pop, pop.",
+  "t": "Hide, hide! The little goats hid in the blankets and the laundry basket, pop, pop.",
   "c": [
    "audio/el/wolf_goats/en/kid_63343cc618.mp3",
-   "audio/el/wolf_goats/en/nar_9a3ae3a65e.mp3"
+   "audio/el/wolf_goats/en/nar_42ea58bda0.mp3"
   ]
  },
  "막내는 두리번두리번하다가 키 큰 시계를 보았어요.": {
-  "t": "The youngest looked this way and that, and then spotted the tall clock.",
-  "c": "audio/el/wolf_goats/en/nar_76a5bd643b.mp3"
+  "t": "The youngest looked this way and that. Then he saw the tall clock.",
+  "c": "audio/el/wolf_goats/en/nar_8ef2f2b391.mp3"
  },
  "막내는 키 큰 시계 속에 쏙 숨었어요. 아무도 몰랐어요.": {
   "t": "The youngest hid inside the tall clock. Nobody knew.",
   "c": "audio/el/wolf_goats/en/nar_01779c6df3.mp3"
  },
  "\"어디 숨었나? 다 찾아낼 테다!\" 늑대가 집 안을 뒤졌어요.": {
-  "t": "Where did you hide? I'll find every one of you! The wolf searched the house.",
+  "t": "Where did you hide? I'll find you all! The wolf searched the house.",
   "c": [
-   "audio/el/wolf_goats/en/wolf_840d066013.mp3",
+   "audio/el/wolf_goats/en/wolf_861fece0f1.mp3",
    "audio/el/wolf_goats/en/nar_03554d139c.mp3"
   ]
  },
  "이불을 휙, 바구니를 뒤적뒤적. 늑대는 킁킁 냄새를 맡았어요.": {
-  "t": "Whoosh went the blanket, rummage, rummage went the basket. The wolf sniffed, sniff, sniff.",
-  "c": "audio/el/wolf_goats/en/nar_7280d950a3.mp3"
+  "t": "Whoosh went the blanket. Dig, dig through the basket. The wolf sniffed, sniff, sniff.",
+  "c": "audio/el/wolf_goats/en/nar_033acd809b.mp3"
  },
  "늑대는 시계 속만 빼고, 아기 염소들을 모두 찾아내서 꿀꺽 삼켜 버렸어요.": {
-  "t": "The wolf found all the little goats except the one in the clock, and gulped them down.",
-  "c": "audio/el/wolf_goats/en/nar_0df2d59955.mp3"
+  "t": "The wolf found all the little goats except the one in the clock. Gulp! He swallowed them.",
+  "c": "audio/el/wolf_goats/en/nar_751190443e.mp3"
  },
  "하지만 아기 염소들은 다치지 않았어요. 아주 따뜻하고 포근한 뱃속이었거든요.": {
   "t": "But the little goats were not hurt. It was warm and cozy inside his tummy.",
   "c": "audio/el/wolf_goats/en/nar_4792b95b60.mp3"
  },
  "늑대가 떠난 집 안에는 막내만 숨어 있었어요.": {
-  "t": "After the wolf left, only the youngest goat was hiding in the house.",
-  "c": "audio/el/wolf_goats/en/nar_e8fea4681b.mp3"
+  "t": "After the wolf left, only the youngest goat was still hiding.",
+  "c": "audio/el/wolf_goats/en/nar_4171691a86.mp3"
  },
  "집에 돌아온 엄마 염소는 깜짝 놀랐어요.": {
   "t": "Mother Goat came home and was very surprised.",
   "c": "audio/el/wolf_goats/en/nar_0ea5787779.mp3"
  },
  "이불은 엉망진창, 의자는 와르르 넘어져 있었어요.": {
-  "t": "The blankets were a jumbled mess, and the chairs were tipped over, crash, bang.",
-  "c": "audio/el/wolf_goats/en/nar_5d20ee2bff.mp3"
+  "t": "The blankets were a mess. The chairs fell over, crash, bang.",
+  "c": "audio/el/wolf_goats/en/nar_49045c4040.mp3"
  },
  "\"얘들아, 어디 있니? 엄마 왔어!\"": {
   "t": "Children, where are you? Mother is home!",
@@ -211,8 +211,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/wolf_goats/en/kid_a6e95ff9da.mp3"
  },
  "막내는 엄마 품에 안겨 훌쩍훌쩍 울었어요.": {
-  "t": "The youngest buried his face in Mother and cried, sniff, sniff, sob.",
-  "c": "audio/el/wolf_goats/en/nar_5cf29002f6.mp3"
+  "t": "The youngest hugged Mother and cried, sniff, sniff.",
+  "c": "audio/el/wolf_goats/en/nar_57298834fc.mp3"
  },
  "\"걱정 마. 엄마가 꼭 구해 줄게!\" 엄마는 가위와 바늘을 챙겼어요.": {
   "t": "Don't worry. Mother will save them! Mother took her scissors and needle.",
@@ -222,8 +222,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "엄마와 막내는 집을 나와 늑대가 있는 나무를 찾았어요.": {
-  "t": "Mom and the youngest left the house and found the tree where the wolf was.",
-  "c": "audio/el/wolf_goats/en/nar_22e5e73f75.mp3"
+  "t": "Mom and the youngest left the house. They found the wolf under a tree.",
+  "c": "audio/el/wolf_goats/en/nar_e4bcfa0820.mp3"
  },
  "늑대는 배가 불러서, 나무 아래에서 쿨쿨 자고 있었어요.": {
   "t": "The wolf was full, and he was fast asleep under a tree.",
@@ -238,8 +238,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/wolf_goats/en/nar_fb5dac5a07.mp3"
  },
  "\"쉿! 늑대가 깨지 않게, 살살 배에서 아기들을 꺼내 줄게.\"": {
-  "t": "Shh! So the wolf won't wake up, I'll gently take the little ones out of his tummy.",
-  "c": "audio/el/wolf_goats/en/mom_96e1fd4ee6.mp3"
+  "t": "Shh! Don't wake the wolf. I'll gently take my little ones out of his tummy.",
+  "c": "audio/el/wolf_goats/en/mom_561221083a.mp3"
  },
  "\"엄마, 조심조심이요.\" 막내가 소곤소곤 속삭였어요.": {
   "t": "\"Mother, be careful, careful.\" the youngest whispered, psst, psst.",
@@ -257,8 +257,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/wolf_goats/en/nar_28905e9af3.mp3"
  },
  "하나, 둘, 셋… 아기 염소들이 폴짝폴짝 뛰어나왔어요.": {
-  "t": "One, two, three... out hopped the little goats, boing, boing, boing.",
-  "c": "audio/el/wolf_goats/en/nar_122e9739c6.mp3"
+  "t": "One, two, three... The little goats hopped out, boing, boing, boing.",
+  "c": "audio/el/wolf_goats/en/nar_cabc9ebdc3.mp3"
  },
  "\"엄마!\" 아기 염소 여섯 마리가 모두 무사히 나왔어요.": {
   "t": "Mother! All six little goats came out safe and sound.",
@@ -276,32 +276,32 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/wolf_goats/en/nar_bb46154044.mp3"
  },
  "엄마는 늑대 배에 돌멩이를 넣었어요.": {
-  "t": "Mom put the stones into the wolf’s belly.",
-  "c": "audio/el/wolf_goats/en/nar_7c802afe8f.mp3"
+  "t": "Mom put the stones into the wolf's tummy.",
+  "c": "audio/el/wolf_goats/en/nar_6387cc3b57.mp3"
  },
  "엄마가 바늘로 콕콕콕 꿰맸어요. 늑대는 아무것도 몰랐어요.": {
-  "t": "Mother stitched with her needle, poke, poke, poke. The wolf did not notice a thing.",
-  "c": "audio/el/wolf_goats/en/nar_6849a2bcaa.mp3"
+  "t": "Mother sewed up his tummy, poke, poke, poke. The wolf did not notice.",
+  "c": "audio/el/wolf_goats/en/nar_7dec783d64.mp3"
  },
  "염소 가족이 물러난 뒤에도 늑대는 나무 아래에서 잤어요.": {
-  "t": "After the goat family moved away, the wolf kept sleeping under the tree.",
-  "c": "audio/el/wolf_goats/en/nar_25912668bc.mp3"
+  "t": "The goat family went away. The wolf kept sleeping under the tree.",
+  "c": "audio/el/wolf_goats/en/nar_749b63c459.mp3"
  },
  "잠에서 깬 늑대가 비틀비틀 일어났어요.": {
-  "t": "The wolf woke up and stumbled to his feet.",
-  "c": "audio/el/wolf_goats/en/nar_66322d84f3.mp3"
+  "t": "The wolf woke up and wobbled to his feet.",
+  "c": "audio/el/wolf_goats/en/nar_1559644791.mp3"
  },
  "\"아이고, 배가 무거워. 목이 말라!\"": {
-  "t": "Oh dear, my tummy is so heavy. I'm thirsty!",
-  "c": "audio/el/wolf_goats/en/wolf_0a39d5f6bd.mp3"
+  "t": "Oh no, my tummy is so heavy. I'm thirsty!",
+  "c": "audio/el/wolf_goats/en/wolf_30b327fcee.mp3"
  },
  "뒤뚱뒤뚱, 늑대는 무거운 배를 안고 우물로 갔어요.": {
-  "t": "Waddle, waddle, the wolf lugged his heavy tummy over to the well.",
-  "c": "audio/el/wolf_goats/en/nar_8bf2167901.mp3"
+  "t": "Waddle, waddle, the wolf carried his heavy tummy to the well.",
+  "c": "audio/el/wolf_goats/en/nar_e99cc53cda.mp3"
  },
  "\"우물에서 물을 마셔야지.\"": {
-  "t": "I must drink water from the well.",
-  "c": "audio/el/wolf_goats/en/wolf_1f9544f1ab.mp3"
+  "t": "I need to drink water from the well.",
+  "c": "audio/el/wolf_goats/en/wolf_4f5df29d85.mp3"
  },
  "\"으으, 돌멩이가 왜 이리 무겁지?\" 늑대는 우물 안을 기웃기웃 들여다봤어요.": {
   "t": "\"Ugh, why are these stones so heavy?\" The wolf leaned over and peeked into the well.",
@@ -323,8 +323,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/wolf_goats/en/nar_fe3a26abaf.mp3"
  },
  "늑대가 달아난 우물가에 염소 가족이 모였어요.": {
-  "t": "The goat family gathered by the well after the wolf ran away.",
-  "c": "audio/el/wolf_goats/en/nar_527ca20111.mp3"
+  "t": "After the wolf ran away, the goat family came together by the well.",
+  "c": "audio/el/wolf_goats/en/nar_868325497d.mp3"
  },
  "엄마와 일곱 아기 염소는 손을 잡고 신나게 춤을 추었어요.": {
   "t": "Mother and the seven little goats held hands and danced happily.",
@@ -342,8 +342,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "엄마 목소리를 잘 아는 아기 염소들은 오래오래 행복하게 살았답니다.": {
-  "t": "The little goats who knew Mother's voice well lived happily for a long, long time.",
-  "c": "audio/el/wolf_goats/en/nar_0ad90bd5f4.mp3"
+  "t": "The little goats who knew Mother's voice well lived happily ever after.",
+  "c": "audio/el/wolf_goats/en/nar_fc15657fbd.mp3"
  },
  "엄마 말을 잘 기억하고, 낯선 이에게는 문을 열어 주지 않는답니다.": {
   "t": "Remember what Mother says, and never open the door to a stranger.",

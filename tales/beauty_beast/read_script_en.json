@@ -36,13 +36,25 @@
    ],
    "lines": [
     {
-     "text": "옛날에 상인에게 딸이 셋 있었어요. 막내 벨은 마음이 고와서 모두 '미녀'라고 불렀어요.",
+     "text": "옛날에 상인에게 딸이 셋 있었어요.",
      "src": "reuse",
-     "en": "Once upon a time, a merchant had three daughters. The youngest, Belle, was so kind-hearted that everyone called her Beauty.",
+     "en": "Once upon a time, a trader had three daughters.",
      "segs": [
       [
        "nar",
-       "Once upon a time, a merchant had three daughters. The youngest, Belle, was so kind-hearted that everyone called her Beauty.",
+       "Once upon a time, a trader had three daughters.",
+       null
+      ]
+     ]
+    },
+    {
+     "text": "막내 벨은 마음이 고와서 모두 '미녀'라고 불렀어요.",
+     "src": "reuse",
+     "en": "The youngest, Belle, was so kind that everyone called her Beauty.",
+     "segs": [
+      [
+       "nar",
+       "The youngest, Belle, was so kind that everyone called her Beauty.",
        null
       ]
      ]
@@ -50,11 +62,11 @@
     {
      "text": "언니들은 예쁜 옷과 반짝반짝 보석을 좋아했어요.",
      "src": "new",
-     "en": "The older sisters loved pretty dresses and sparkly, twinkly jewels.",
+     "en": "The older sisters loved pretty dresses and shiny jewels.",
      "segs": [
       [
        "nar",
-       "The older sisters loved pretty dresses and sparkly, twinkly jewels.",
+       "The older sisters loved pretty dresses and shiny jewels.",
        null
       ]
      ],
@@ -65,11 +77,11 @@
     {
      "text": "어느 날 배들이 가라앉아, 가족은 시골 작은 집으로 갔어요.",
      "src": "reuse",
-     "en": "One day his ships sank, and the family moved to a small cottage in the countryside.",
+     "en": "One day his ships sank, and the family moved to a little house in the country.",
      "segs": [
       [
        "nar",
-       "One day his ships sank, and the family moved to a small cottage in the countryside.",
+       "One day his ships sank, and the family moved to a little house in the country.",
        "sad"
       ]
      ],
@@ -80,11 +92,11 @@
     {
      "text": "집은 작고, 바람이 휘휘 새어 들어왔어요.",
      "src": "new",
-     "en": "The cottage was small, and the wind whistled, whoo, whoo, through the cracks.",
+     "en": "The house was small, and the wind went whoo, whoo, through the cracks.",
      "segs": [
       [
        "nar",
-       "The cottage was small, and the wind whistled, whoo, whoo, through the cracks.",
+       "The house was small, and the wind went whoo, whoo, through the cracks.",
        null
       ]
      ]
@@ -155,11 +167,11 @@
      "text": "작은 집 앞에 아버지와 세 딸이 모였어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Father and his three daughters gathered outside their little cottage.",
+     "en": "Father and his three daughters stood together outside their little house.",
      "segs": [
       [
        "nar",
-       "Father and his three daughters gathered outside their little cottage.",
+       "Father and his three daughters stood together outside their little house.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -317,18 +329,30 @@
    ],
    "lines": [
     {
-     "text": "그런데 배의 짐은 남의 것이 되어, 아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.",
+     "text": "그런데 배의 짐은 남의 것이 되었어요.",
      "src": "reuse",
-     "en": "But the ship's goods now belonged to someone else. Father came home empty-handed and lost his way in a snowstorm.",
+     "en": "But the ship's goods now belonged to someone else.",
      "segs": [
       [
        "nar",
-       "But the ship's goods now belonged to someone else. Father came home empty-handed and lost his way in a snowstorm.",
+       "But the ship's goods now belonged to someone else.",
        "sad"
       ]
      ],
      "before": [
       "fx:blow_long"
+     ]
+    },
+    {
+     "text": "아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.",
+     "src": "reuse",
+     "en": "Father came home with nothing and lost his way in a snowstorm.",
+     "segs": [
+      [
+       "nar",
+       "Father came home with nothing and lost his way in a snowstorm.",
+       "sad"
+      ]
      ],
      "after": [
       "father:move:480,505,3200"
@@ -361,18 +385,30 @@
      ]
     },
     {
-     "text": "멀리 불빛! 커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.",
+     "text": "멀리 불빛!",
      "src": "reuse",
-     "en": "A light far away! In a huge palace there was no one at all, only a warm supper laid out on the table.",
+     "en": "A light far away!",
      "segs": [
       [
        "nar",
-       "A light far away! In a huge palace there was no one at all, only a warm supper laid out on the table.",
+       "A light far away!",
        "toneup"
       ]
      ],
      "before": [
       "father:hop"
+     ]
+    },
+    {
+     "text": "커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.",
+     "src": "reuse",
+     "en": "In a big palace, no one was there. Only a warm supper was on the table.",
+     "segs": [
+      [
+       "nar",
+       "In a big palace, no one was there. Only a warm supper was on the table.",
+       "toneup"
+      ]
      ]
     },
     {
@@ -441,11 +477,11 @@
     {
      "text": "아버지는 배불리 먹고, 푹신한 의자에서 잠이 들었어요.",
      "src": "reuse",
-     "en": "Father ate his fill and fell asleep in a soft armchair.",
+     "en": "Father ate until he was full and fell asleep in a soft chair.",
      "segs": [
       [
        "nar",
-       "Father ate his fill and fell asleep in a soft armchair.",
+       "Father ate until he was full and fell asleep in a soft chair.",
        "tonedown"
       ]
      ],
@@ -502,11 +538,11 @@
     {
      "text": "덤불 하나엔 장미 다섯 송이, 다른 덤불엔 두 송이가 반짝반짝 빛났어요.",
      "src": "new",
-     "en": "One bush had five roses and the other had two, all sparkling, twinkle, twinkle, in the snow.",
+     "en": "One bush had five roses, and the other had two, all sparkling in the snow.",
      "segs": [
       [
        "nar",
-       "One bush had five roses and the other had two, all sparkling, twinkle, twinkle, in the snow.",
+       "One bush had five roses, and the other had two, all sparkling in the snow.",
        null
       ]
      ]
@@ -615,29 +651,41 @@
      "text": "놀란 아버지의 모자가 바닥에 툭 떨어졌어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Father was so startled that his hat fell to the ground. Plop!",
+     "en": "Father was so surprised that his hat fell off. Plop!",
      "segs": [
       [
        "nar",
-       "Father was so startled that his hat fell to the ground. Plop!",
+       "Father was so surprised that his hat fell off. Plop!",
        null,
        "[calm, warm storytelling]"
       ]
      ]
     },
     {
-     "text": "나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해. 네가 돌아오든지, 딸 하나가 스스로 오든지.",
+     "text": "나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해.",
      "src": "reuse",
-     "en": "Do not call me lord. Call me Beast. You picked my rose, so you must be punished. Either you come back, or one of your daughters comes here of her own free will.",
+     "en": "Do not call me lord. Call me Beast. You picked my rose, so you must be punished.",
      "segs": [
       [
        "beast",
-       "Do not call me lord. Call me Beast. You picked my rose, so you must be punished. Either you come back, or one of your daughters comes here of her own free will.",
+       "Do not call me lord. Call me Beast. You picked my rose, so you must be punished.",
        null
       ]
      ],
      "before": [
       "beast:hop"
+     ]
+    },
+    {
+     "text": "네가 돌아오든지, 딸 하나가 스스로 오든지.",
+     "src": "reuse",
+     "en": "Either you come back, or one of your daughters chooses to come here.",
+     "segs": [
+      [
+       "beast",
+       "Either you come back, or one of your daughters chooses to come here.",
+       null
+      ]
      ]
     },
     {
@@ -686,11 +734,11 @@
      "text": "작은 집에서 세 딸이 아버지의 이야기를 들었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Back in the cottage, the three daughters listened to Father.",
+     "en": "Back at the house, the three daughters listened to Father.",
      "segs": [
       [
        "nar",
-       "Back in the cottage, the three daughters listened to Father.",
+       "Back at the house, the three daughters listened to Father.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -699,7 +747,7 @@
     {
      "text": "아버지는 짐을 챙기며 말했어요. \"내가 궁전으로 돌아가야 한단다.\"",
      "src": "new",
-     "en": "Father packed his bag and said. \"I must go back to the palace.\"",
+     "en": "Father packed his bag and said, \"I must go back to the palace.\"",
      "segs": [
       [
        "nar",
@@ -849,11 +897,11 @@
     {
      "text": "스스로 온 거니?",
      "src": "reuse",
-     "en": "Did you come here of your own free will?",
+     "en": "Did you choose to come here?",
      "segs": [
       [
        "beast",
-       "Did you come here of your own free will?",
+       "Did you choose to come here?",
        null
       ]
      ],
@@ -879,11 +927,11 @@
     {
      "text": "착하구나. 아버지는 내일 아침 집으로 가거라.",
      "src": "reuse",
-     "en": "You are a good girl. Your father shall go home tomorrow morning.",
+     "en": "You are a good girl. Your father will go home tomorrow morning.",
      "segs": [
       [
        "beast",
-       "You are a good girl. Your father shall go home tomorrow morning.",
+       "You are a good girl. Your father will go home tomorrow morning.",
        null
       ]
      ]
@@ -924,11 +972,11 @@
     {
      "text": "탁자 위에도, 아래에도, 옆에도 장미가 활짝활짝 피어 있었어요.",
      "src": "new",
-     "en": "There were roses on the table, under the table and beside it, all blooming wide, wide open.",
+     "en": "Roses were blooming on the table, under it, and beside it.",
      "segs": [
       [
        "nar",
-       "There were roses on the table, under the table and beside it, all blooming wide, wide open.",
+       "Roses were blooming on the table, under it, and beside it.",
        null
       ]
      ],
@@ -1007,11 +1055,11 @@
     {
      "text": "야수는 조심조심, 벨의 맞은편에 살며시 앉았어요.",
      "src": "new",
-     "en": "The Beast sat down gently across from Belle, ever so carefully.",
+     "en": "The Beast sat down across from Belle, very carefully.",
      "segs": [
       [
        "nar",
-       "The Beast sat down gently across from Belle, ever so carefully.",
+       "The Beast sat down across from Belle, very carefully.",
        null
       ]
      ],
@@ -1076,11 +1124,11 @@
     {
      "text": "창밖은 아침, 낮, 밤으로 바뀌고, 날들이 술술 흘러갔어요.",
      "src": "new",
-     "en": "Outside the window it turned morning, day and night, and the days slipped by, one after another.",
+     "en": "Outside the window, it turned morning, day, and night, and the days went by.",
      "segs": [
       [
        "nar",
-       "Outside the window it turned morning, day and night, and the days slipped by, one after another.",
+       "Outside the window, it turned morning, day, and night, and the days went by.",
        null
       ]
      ]
@@ -1159,11 +1207,11 @@
     {
      "text": "아버지가 아파요…",
      "src": "reuse",
-     "en": "Father is ill...",
+     "en": "Father is sick...",
      "segs": [
       [
        "belle",
-       "Father is ill...",
+       "Father is sick...",
        "sad"
       ]
      ],
@@ -1186,13 +1234,13 @@
      ]
     },
     {
-     "text": "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요. 안 오면 나는 너무 슬플 거예요.",
+     "text": "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요.",
      "src": "reuse",
-     "en": "Go to him. But come back in one week, without fail. If you do not, I will be so very sad.",
+     "en": "Go to him. But please come back in one week.",
      "segs": [
       [
        "beast",
-       "Go to him. But come back in one week, without fail. If you do not, I will be so very sad.",
+       "Go to him. But please come back in one week.",
        "sad"
       ]
      ],
@@ -1201,18 +1249,42 @@
      ]
     },
     {
-     "text": "자기 전에 이 반지를 탁자에 놓으면, 아침에 여기로 돌아와요.",
+     "text": "안 오면 나는 너무 슬플 거예요.",
      "src": "reuse",
-     "en": "Put this ring on the table before you sleep, and in the morning you will be back here.",
+     "en": "If you do not, I will be so sad.",
      "segs": [
       [
        "beast",
-       "Put this ring on the table before you sleep, and in the morning you will be back here.",
+       "If you do not, I will be so sad.",
+       "sad"
+      ]
+     ]
+    },
+    {
+     "text": "자기 전에 이 반지를 탁자에 놓아요.",
+     "src": "reuse",
+     "en": "Put this ring on the table before you sleep.",
+     "segs": [
+      [
+       "beast",
+       "Put this ring on the table before you sleep.",
        null
       ]
      ],
      "before": [
       "ring:show"
+     ]
+    },
+    {
+     "text": "그러면 아침에 여기로 돌아와요.",
+     "src": "reuse",
+     "en": "Then in the morning, you will be back here.",
+     "segs": [
+      [
+       "beast",
+       "Then in the morning, you will be back here.",
+       null
+      ]
      ],
      "after": [
       "ring:give",
@@ -1376,11 +1448,11 @@
     {
      "text": "꿈속에서 야수가 샘가에 축 늘어져 있었어요.",
      "src": "new",
-     "en": "In her dream, the Beast lay slumped by the spring, all limp and still.",
+     "en": "In her dream, the Beast lay by the spring, weak and still.",
      "segs": [
       [
        "nar",
-       "In her dream, the Beast lay slumped by the spring, all limp and still.",
+       "In her dream, the Beast lay by the spring, weak and still.",
        null
       ]
      ]
@@ -1479,11 +1551,11 @@
     {
      "text": "벨은 샘물을 두 손으로 떠서 야수에게 똑똑 떨어뜨려 주었어요.",
      "src": "new",
-     "en": "Belle scooped up spring water in her hands and let it drip, drip, drip onto the Beast.",
+     "en": "Belle scooped up water with both hands and let it drip, drip on the Beast.",
      "segs": [
       [
        "nar",
-       "Belle scooped up spring water in her hands and let it drip, drip, drip onto the Beast.",
+       "Belle scooped up water with both hands and let it drip, drip on the Beast.",
        null
       ]
      ],
@@ -1578,11 +1650,11 @@
     {
      "text": "벨은 눈을 비비고 또 비볐어요. 야수가 정말 왕자님이 된 거예요!",
      "src": "new",
-     "en": "Belle rubbed her eyes and rubbed them again. The Beast really had become a prince!",
+     "en": "Belle rubbed her eyes again and again. The Beast was really a prince now!",
      "segs": [
       [
        "nar",
-       "Belle rubbed her eyes and rubbed them again. The Beast really had become a prince!",
+       "Belle rubbed her eyes again and again. The Beast was really a prince now!",
        null
       ]
      ]

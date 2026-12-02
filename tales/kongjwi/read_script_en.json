@@ -57,11 +57,11 @@
     {
      "text": "팥쥐는 날마다 뒹굴뒹굴 놀고, 떡을 냠냠 먹기만 했지요.",
      "src": "new",
-     "en": "Patjwi just lolled about all day, lounging and munching on rice cakes, yum, yum.",
+     "en": "Patjwi just rolled around all day, eating rice cakes. Yum, yum!",
      "segs": [
       [
        "nar",
-       "Patjwi just lolled about all day, lounging and munching on rice cakes, yum, yum."
+       "Patjwi just rolled around all day, eating rice cakes. Yum, yum!"
       ]
      ]
     },
@@ -127,11 +127,11 @@
      "text": "마당 일을 마치자 새엄마가 콩쥐를 밭으로 데려갔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "After the sweeping, the stepmother took Kongjwi to the field.",
+     "en": "After Kongjwi swept the yard, her stepmother took her to the field.",
      "segs": [
       [
        "nar",
-       "After the sweeping, the stepmother took Kongjwi to the field.",
+       "After Kongjwi swept the yard, her stepmother took her to the field.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -166,11 +166,11 @@
     {
      "text": "콩쥐는 호미로 땅을 콕콕 파기 시작했어요. 땀이 뚝뚝 떨어졌지요.",
      "src": "new",
-     "en": "Kongjwi began to dig at the earth with her little hoe, poke, poke. Sweat dripped down, drip, drop.",
+     "en": "Kongjwi began to dig with her little hoe, poke, poke. Sweat dripped down, drip, drop.",
      "segs": [
       [
        "nar",
-       "Kongjwi began to dig at the earth with her little hoe, poke, poke. Sweat dripped down, drip, drop."
+       "Kongjwi began to dig with her little hoe, poke, poke. Sweat dripped down, drip, drop."
       ]
      ]
     },
@@ -262,11 +262,11 @@
     {
      "text": "콩쥐는 물동이를 들고 우물을 오르락내리락, 물을 콸콸 부었어요.",
      "src": "new",
-     "en": "Kongjwi carried the bucket back and forth to the well and poured the water in, glug, glug, glug.",
+     "en": "Kongjwi carried the bucket back and forth and poured the water, glug, glug.",
      "segs": [
       [
        "nar",
-       "Kongjwi carried the bucket back and forth to the well and poured the water in, glug, glug, glug."
+       "Kongjwi carried the bucket back and forth and poured the water, glug, glug."
       ]
      ],
      "before": [
@@ -295,11 +295,11 @@
     {
      "text": "부어도 부어도 독은 텅텅 비었어요. 콩쥐는 울상이 되었지요.",
      "src": "new",
-     "en": "No matter how much she poured, the jar stayed empty. Kongjwi was about to cry.",
+     "en": "She poured and poured, but the jar stayed empty. Kongjwi was about to cry.",
      "segs": [
       [
        "nar",
-       "No matter how much she poured, the jar stayed empty. Kongjwi was about to cry.",
+       "She poured and poured, but the jar stayed empty. Kongjwi was about to cry.",
        "sad:1.1"
       ]
      ]
@@ -367,11 +367,11 @@
     {
      "text": "콩쥐는 다시 물을 콸콸 부었어요. 독이 찰랑찰랑 차올랐지요.",
      "src": "new",
-     "en": "Kongjwi poured the water again, glug, glug. The jar filled up, slosh, slosh, to the brim.",
+     "en": "Kongjwi poured the water again, glug, glug. The jar filled up, slosh, slosh, to the top!",
      "segs": [
       [
        "nar",
-       "Kongjwi poured the water again, glug, glug. The jar filled up, slosh, slosh, to the brim."
+       "Kongjwi poured the water again, glug, glug. The jar filled up, slosh, slosh, to the top!"
       ]
      ],
      "before": [
@@ -434,11 +434,11 @@
     {
      "text": "\"겉겨를 벗겨서 쌀을 가져오너라!\" 새엄마가 말했어요.",
      "src": "reuse",
-     "en": "Peel the husks and bring me the rice! said her stepmother.",
+     "en": "Take the shells off and bring me the rice! said her stepmother.",
      "segs": [
       [
        "step",
-       "Peel the husks and bring me the rice!"
+       "Take the shells off and bring me the rice!"
       ],
       [
        "nar",
@@ -483,11 +483,11 @@
      "text": "참새들이 콕콕 쪼아서 껍질을 벗겨 주었어요.",
      "src": "trim",
      "from": "참새들이 콕콕 쪼아서 껍질을 벗겨 주었어요. 참새를 하나씩 세어 봐요!",
-     "en": "The sparrows pecked and peeled the husks.",
+     "en": "The sparrows pecked and peeled off the shells.",
      "segs": [
       [
        "nar",
-       "The sparrows pecked and peeled the husks."
+       "The sparrows pecked and peeled off the shells."
       ]
      ],
      "before": [
@@ -538,11 +538,11 @@
      "text": "곡식 일을 마친 콩쥐는 방 안 베틀 앞에 앉았어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "After the grain was ready, Kongjwi sat at the loom indoors.",
+     "en": "After the grain was ready, Kongjwi sat at the loom in her room.",
      "segs": [
       [
        "nar",
-       "After the grain was ready, Kongjwi sat at the loom indoors.",
+       "After the grain was ready, Kongjwi sat at the loom in her room.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -551,14 +551,14 @@
     {
      "text": "이제 콩쥐는 베를 짜야 했어요. 콩쥐는 열심히 베를 짰어요.",
      "src": "reuse",
-     "en": "Now Kongjwi had to weave cloth. She wove very hard.",
+     "en": "Now Kongjwi had to weave cloth. She worked very hard.",
      "before": [
       "daeg"
      ],
      "segs": [
       [
        "nar",
-       "Now Kongjwi had to weave cloth. She wove very hard."
+       "Now Kongjwi had to weave cloth. She worked very hard."
       ]
      ]
     },
@@ -620,11 +620,11 @@
     {
      "text": "꽃신은 반짝반짝, 나비가 팔랑팔랑 날아갈 것만 같았어요.",
      "src": "new",
-     "en": "The shoes sparkled and shone, and the butterflies on them looked ready to flutter away.",
+     "en": "The shoes sparkled, and the butterflies looked ready to fly away.",
      "segs": [
       [
        "nar",
-       "The shoes sparkled and shone, and the butterflies on them looked ready to flutter away."
+       "The shoes sparkled, and the butterflies looked ready to fly away."
       ]
      ]
     }
@@ -670,11 +670,11 @@
     {
      "text": "징검다리를 폴짝, 폴짝, 폴짝! 개울물은 졸졸 흘렀어요.",
      "src": "new",
-     "en": "Hop, hop, hop across the stepping stones! The stream trickled and babbled along.",
+     "en": "Hop, hop, hop across the stepping stones! The stream went trickle, trickle.",
      "segs": [
       [
        "nar",
-       "Hop, hop, hop across the stepping stones! The stream trickled and babbled along."
+       "Hop, hop, hop across the stepping stones! The stream went trickle, trickle."
       ]
      ],
      "before": [
@@ -773,11 +773,11 @@
     {
      "text": "둥둥! 덩덩! 꽹꽹! 어깨가 절로 들썩들썩했지요.",
      "src": "new",
-     "en": "Boom, boom! Dung, dung! Clang, clang! Everyone's shoulders bounced along to the beat.",
+     "en": "Boom, boom! Dung, dung! Clang, clang! Everyone's shoulders bounced to the music.",
      "segs": [
       [
        "nar",
-       "Boom, boom! Dung, dung! Clang, clang! Everyone's shoulders bounced along to the beat."
+       "Boom, boom! Dung, dung! Clang, clang! Everyone's shoulders bounced to the music."
       ]
      ]
     },
@@ -798,11 +798,11 @@
     {
      "text": "콩쥐를 본 새엄마와 팥쥐는 부끄러워서 부채로 얼굴을 가렸어요.",
      "src": "reuse",
-     "en": "When they saw Kongjwi, her stepmother and Patjwi felt shy and hid their faces behind fans.",
+     "en": "When they saw Kongjwi, her stepmother and Patjwi felt shy and hid behind their fans.",
      "segs": [
       [
        "nar",
-       "When they saw Kongjwi, her stepmother and Patjwi felt shy and hid their faces behind fans."
+       "When they saw Kongjwi, her stepmother and Patjwi felt shy and hid behind their fans."
       ]
      ],
      "before": [
@@ -829,7 +829,7 @@
   },
   {
    "key": "R09_office",
-   "card": "The Magistrate's House",
+   "card": "The Governor's House",
    "set": "office",
    "enter": [
     "won:at:480,505",
@@ -844,11 +844,11 @@
     {
      "text": "개울에 빠진 꽃신은 원님에게 닿았어요. \"이 꽃신의 주인을 찾아요!\"",
      "src": "reuse",
-     "en": "The lost shoe reached the magistrate. Let's find who owns this shoe!",
+     "en": "The lost shoe reached the governor. Let's find who owns this shoe!",
      "segs": [
       [
        "nar",
-       "The lost shoe reached the magistrate."
+       "The lost shoe reached the governor."
       ],
       [
        "won",
@@ -884,7 +884,7 @@
     {
      "text": "\"꼭 맞는 사람이 있을 거요.\" 원님은 콩쥐에게 꽃신을 내밀었어요.",
      "src": "new",
-     "en": "\"Someone must fit this shoe.\" The magistrate held the shoe out to Kongjwi.",
+     "en": "\"Someone must fit this shoe.\" The governor held the shoe out to Kongjwi.",
      "segs": [
       [
        "won",
@@ -892,7 +892,7 @@
       ],
       [
        "nar",
-       "The magistrate held the shoe out to Kongjwi."
+       "The governor held the shoe out to Kongjwi."
       ]
      ],
      "before": [
@@ -906,11 +906,11 @@
     {
      "text": "원님이 콩쥐에게 꽃신을 신겨 주었어요. 꼭 맞았어요!",
      "src": "reuse",
-     "en": "The magistrate put the shoe on Kongjwi. It fit perfectly!",
+     "en": "The governor put the shoe on Kongjwi. It fit just right!",
      "segs": [
       [
        "nar",
-       "The magistrate put the shoe on Kongjwi. It fit perfectly!"
+       "The governor put the shoe on Kongjwi. It fit just right!"
       ]
      ],
      "before": [
@@ -957,11 +957,11 @@
     {
      "text": "콩쥐와 원님은 혼례를 올렸어요. 콩쥐는 곱게 차린 신부가 되었어요.",
      "src": "reuse",
-     "en": "Kongjwi and the magistrate got married. Kongjwi became a lovely bride.",
+     "en": "Kongjwi and the governor got married. Kongjwi became a lovely bride.",
      "segs": [
       [
        "nar",
-       "Kongjwi and the magistrate got married. Kongjwi became a lovely bride."
+       "Kongjwi and the governor got married. Kongjwi became a lovely bride."
       ]
      ]
     },

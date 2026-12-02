@@ -88,10 +88,6 @@ const NARRATION_CLIPS_EN = {
   "t": "Tap Fox's nose!",
   "c": "audio/tc/fox_crane/en/nar_b4ae5c1ba6.mp3"
  },
- "여우 코를 한 번 더 톡!": {
-  "t": "Tap Fox's nose one more time!",
-  "c": "audio/tc/fox_crane/en/nar_323c28c445.mp3"
- },
  "여우 코를 톡! 폴짝 뛰어 봐요!": {
   "t": "Tap Fox's nose! Let's hop!",
   "c": "audio/tc/fox_crane/en/nar_3485e772a9.mp3"

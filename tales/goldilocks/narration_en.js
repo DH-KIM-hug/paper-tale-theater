@@ -40,14 +40,6 @@ const NARRATION_CLIPS_EN = {
   "t": "In the woods lived a girl with golden hair, named Goldilocks.",
   "c": "audio/tc/goldilocks/en/nar_69c4494dd2.mp3"
  },
- "화면을 톡톡 눌러서 같이 걸어요!": {
-  "t": "Tap, tap the screen and walk along with her!",
-  "c": "audio/tc/goldilocks/en/nar_d6415b9950.mp3"
- },
- "톡톡! 골디락스랑 걸어요.": {
-  "t": "Tap, tap! Walk with Goldilocks.",
-  "c": "audio/tc/goldilocks/en/nar_0965c5bc8b.mp3"
- },
  "꽃을 세 송이 땄어요. 어? 저기 통나무집이 있어요!": {
   "t": "She picked three flowers. Oh? Look, a log cabin!",
   "c": [
@@ -344,10 +336,6 @@ const NARRATION_CLIPS_EN = {
   "t": "Goldilocks: \"Shall we fix Baby Bear's chair together?\"",
   "c": "audio/tc/goldilocks/en/goldi_20a560f9b7.mp3"
  },
- "톡톡 눌러서 뚝딱뚝딱 고쳐요!": {
-  "t": "Tap, tap to hammer and fix it!",
-  "c": "audio/tc/goldilocks/en/nar_2864967931.mp3"
- },
  "의자를 톡톡! 뚝딱뚝딱.": {
   "t": "Tap the chair! Bang, bang.",
   "c": "audio/tc/goldilocks/en/nar_3683a2fe50.mp3"
@@ -461,7 +449,7 @@ const TEXT_EN = {
  "삐걱~": "Creeeak~",
  "으 차가워!": "Brrr, cold!",
  "냠냠!": "Yum yum!",
- "달랑달랑~": "Dangle, dangle~",
+ "달랑달랑~": "Swing, swing~",
  "폭신~": "Squish~",
  "쿵!": "Thud!",
  "딱딱해!": "Hard!",

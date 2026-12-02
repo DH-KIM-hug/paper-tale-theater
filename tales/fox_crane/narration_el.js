@@ -31,7 +31,6 @@ Object.assign(NARRATION_CLIPS, {
  ],
  "여우 코를 톡 눌러서 먹게 해 줘요!": "audio/el/fox_crane/nar_f9b1393ae0.mp3",
  "여우 코를 톡 눌러 봐요!": "audio/el/fox_crane/nar_d232f59296.mp3",
- "여우 코를 한 번 더 톡!": "audio/el/fox_crane/nar_208d5bbcb9.mp3",
  "여우 코를 톡! 폴짝 뛰어 봐요!": "audio/el/fox_crane/nar_26bd4a668c.mp3",
  "어머나! 여우 코가 병에 쏙 끼었어요!": "audio/el/fox_crane/nar_099f711af4.mp3",
  "뿅! 코가 빠졌어요. 엉덩방아 쿵!": "audio/el/fox_crane/nar_bc39066950.mp3",

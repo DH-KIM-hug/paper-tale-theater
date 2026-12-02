@@ -13,8 +13,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/bremen/en/nar_519c8bfadb.mp3"
  },
  "당나귀는 오랫동안 무거운 곡식 자루를 날랐어요. 이제는 힘이 없어요.": {
-  "t": "The donkey had carried heavy sacks of grain for a very long time. Now the donkey was too tired.",
-  "c": "audio/el/bremen/en/nar_875701e1cc.mp3"
+  "t": "The donkey carried heavy sacks of grain for a long time. Now the donkey is too tired.",
+  "c": "audio/el/bremen/en/nar_332b04fbdc.mp3"
  },
  "주인: \"이제 일을 못 하겠구나. 너를 내보내야겠다.\"": {
   "t": "Miller: \"You can't work anymore. I have to send you away.\"",
@@ -103,9 +103,13 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Donkey, dog, cat, and rooster. Four friends together at last!",
   "c": "audio/el/bremen/en/nar_2facfb056d.mp3"
  },
- "길가 풀밭에서 노래 연습을 해요. 당나귀가 먼저 들려줄게요. 잘 듣고 똑같이 톡톡!": {
-  "t": "Let's practice singing on the grassy roadside. The donkey will go first. Listen well, then tap just the same!",
-  "c": "audio/el/bremen/en/nar_3d2cc4e79f.mp3"
+ "길가 풀밭에서 노래 연습을 해요. 당나귀가 먼저 들려줄게요.": {
+  "t": "Let's practice singing on the grass by the road. The donkey goes first.",
+  "c": "audio/el/bremen/en/nar_6b021ce450.mp3"
+ },
+ "잘 듣고 똑같이 톡톡!": {
+  "t": "Listen well, then tap the same way!",
+  "c": "audio/el/bremen/en/nar_f6ee350d38.mp3"
  },
  "이번엔 세 개! 잘 들어 봐요.": {
   "t": "This time there are three! Listen carefully.",
@@ -116,12 +120,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/bremen/en/nar_78e56692b1.mp3"
  },
  "이제 똑같이 톡톡!": {
-  "t": "Now tap just the same!",
-  "c": "audio/el/bremen/en/nar_8e602098ed.mp3"
+  "t": "Now tap the same way!",
+  "c": "audio/el/bremen/en/nar_e91b9b00e9.mp3"
  },
  "하하, 새 노래가 됐네! 한 번 더!": {
-  "t": "Ha ha, that made a brand-new song! Try once more!",
-  "c": "audio/el/bremen/en/nar_8e29aaa7ae.mp3"
+  "t": "Ha ha, that made a new song! Try once more!",
+  "c": "audio/el/bremen/en/nar_af2b79355f.mp3"
  },
  "처음은 누구 소리였지?": {
   "t": "Whose sound came first?",
@@ -167,9 +171,13 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Light is shining out of a window. But it's so high that no one can reach it.",
   "c": "audio/el/bremen/en/nar_1d51fdf92c.mp3"
  },
- "서로 등에 올라서 탑을 쌓아요! 크고 무거운 친구가 맨 아래예요.": {
-  "t": "Let's climb onto each other's backs and build a tower! The biggest, heaviest friend goes at the bottom.",
-  "c": "audio/el/bremen/en/nar_9889960883.mp3"
+ "서로 등에 올라서 탑을 쌓아요!": {
+  "t": "Let's climb onto each other's backs and build a tower!",
+  "c": "audio/el/bremen/en/nar_9d178237bd.mp3"
+ },
+ "크고 무거운 친구가 맨 아래예요.": {
+  "t": "The biggest, heaviest friend goes at the bottom.",
+  "c": "audio/el/bremen/en/nar_88b0d14b62.mp3"
  },
  "누가 맨 아래에 설까요?": {
   "t": "Who will stand at the bottom?",
@@ -260,8 +268,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/bremen/en/nar_52c80f7c94.mp3"
  },
  "도둑: \"앗, 따가워! 불씨인 줄 알았는데!\"": {
-  "t": "Robber: \"Ouch, that stings! I thought it was a glowing ember!\"",
-  "c": "audio/el/bremen/en/robber_1058bf45ef.mp3"
+  "t": "Robber: \"Ouch, that stings! I thought it was a hot coal!\"",
+  "c": "audio/el/bremen/en/robber_8ae6a04694.mp3"
  },
  "문 앞에 또 반짝! 톡 눌러 봐요.": {
   "t": "Another sparkle by the door! Give it a tap.",
@@ -287,9 +295,13 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Robber: \"Help me~!\"",
   "c": "audio/el/bremen/en/robber_a769eadda2.mp3"
  },
- "도둑: \"그 집엔 귀신이 할퀴고, 누가 다리를 콕 찌르고, 거인이 쿵 차고, 지붕에선 재판관이 도둑 잡아라! 소리쳤어!\"": {
-  "t": "Robber: \"In that house, a ghost scratched me, someone poked my leg, a giant kicked me, and up on the roof a judge shouted, 'Catch the thief!'\"",
-  "c": "audio/el/bremen/en/robber_b3dcfbb011.mp3"
+ "도둑: \"그 집엔 귀신이 할퀴고, 누가 다리를 콕 찌르고, 거인이 쿵 찼어!\"": {
+  "t": "Robber: \"In that house, a ghost scratched me, someone poked my leg, and a giant kicked me!\"",
+  "c": "audio/el/bremen/en/robber_4aad0a4c99.mp3"
+ },
+ "도둑: \"지붕에선 재판관이 도둑 잡아라! 소리쳤어!\"": {
+  "t": "Robber: \"Up on the roof, a judge shouted, 'Catch the thief!'\"",
+  "c": "audio/el/bremen/en/robber_200a049fa1.mp3"
  },
  "사실은 고양이, 강아지, 당나귀, 닭이었는데 말이에요! 도둑들은 다시는 오지 않았어요.": {
   "t": "It was really a cat, a dog, a donkey, and a rooster! The robbers never came back.",

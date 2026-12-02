@@ -1,19 +1,19 @@
 {
  "voices": {
   "nar": "pFZP5JQG7iQjIQuC4Bku",
-  "pea": "Cm89zxZzEGaMu7ajYw2K",
-  "prince": "dnZGOA54w68T7vLLPFTp",
+  "pea": "piI8Kku0DcvcL6TTSeQt",
+  "prince": "a4CnuaYbALRvW39mDitg",
   "queen": "gnWujHp24oqX3I03lRbU",
-  "king": "5ON5Fnz24cnOozEQfGAm"
+  "king": "qAZH0aMXY8tw1QufPN0D"
  },
  "lines": [
   {
    "text": "옛날에 진짜 공주와 결혼하고 싶은 왕자가 있었어요.",
-   "en": "Once upon a time, there was a prince who wanted to marry a true princess.",
+   "en": "Once upon a time, a prince wanted to marry a true princess.",
    "segs": [
     [
      "nar",
-     "Once upon a time, there was a prince who wanted to marry a true princess.",
+     "Once upon a time, a prince wanted to marry a true princess.",
      null
     ]
    ]
@@ -42,11 +42,11 @@
   },
   {
    "text": "온 세상을 다 가 봤지만, 진짜 공주인지 알 수 없었어요.",
-   "en": "I went all around the world, but I could never tell if a princess was a true princess.",
+   "en": "I went all around the world. But I couldn't tell who was a true princess.",
    "segs": [
     [
      "prince",
-     "I went all around the world, but I could never tell if a princess was a true princess.",
+     "I went all around the world. But I couldn't tell who was a true princess.",
      "sad"
     ]
    ]
@@ -229,22 +229,22 @@
   },
   {
    "text": "요 조그만 완두콩 한 알을 침대 판자에 톡. 아무도 못 본 척!",
-   "en": "This tiny little pea goes on the bed board, tap. Nobody saw a thing!",
+   "en": "This tiny pea goes on the bed board. Plink! Nobody saw a thing!",
    "segs": [
     [
      "queen",
-     "This tiny little pea goes on the bed board, tap. Nobody saw a thing!",
+     "This tiny pea goes on the bed board. Plink! Nobody saw a thing!",
      "whisper"
     ]
    ]
   },
   {
    "text": "완두콩 위에 매트리스를 쌓아 볼까? 몇 장일까요? 톡 눌러 봐요.",
-   "en": "Shall we pile mattresses on top of the pea? How many will there be? Tap!",
+   "en": "Let's pile mattresses on top of the pea. How many? Tap!",
    "segs": [
     [
      "queen",
-     "Shall we pile mattresses on top of the pea? How many will there be? Tap!",
+     "Let's pile mattresses on top of the pea. How many? Tap!",
      null
     ]
    ]
@@ -416,11 +416,11 @@
   },
   {
    "text": "아니요, 솔직히 한숨도 못 잤어요. 뭔가 딱딱한 게 있어서 몸이 뻐근하고 졸려요.",
-   "en": "No. To be honest, I didn't sleep a wink. Something hard was in the bed, and now I'm stiff and sleepy.",
+   "en": "No. To be honest, I didn't sleep at all. Something hard was in the bed. Now I'm stiff and sleepy.",
    "segs": [
     [
      "pea",
-     "No. To be honest, I didn't sleep a wink. Something hard was in the bed, and now I'm stiff and sleepy.",
+     "No. To be honest, I didn't sleep at all. Something hard was in the bed. Now I'm stiff and sleepy.",
      null
     ]
    ]
@@ -460,11 +460,11 @@
   },
   {
    "text": "완두콩은 박물관에 갔대요.",
-   "en": "And the pea was sent to a museum.",
+   "en": "The pea went to a museum.",
    "segs": [
     [
      "nar",
-     "And the pea was sent to a museum.",
+     "The pea went to a museum.",
      null
     ]
    ]
@@ -666,7 +666,7 @@
   "성문을 톡 눌러 봐요.": "Tap the gate.",
   "셋 중에서 제일 작은 것은 뭘까요? 눌러 봐요.": "Which of the three is the smallest? Tap it.",
   "그럼 제일 큰 것은 뭘까요? 눌러 봐요.": "Then which one is the biggest? Tap it.",
-  "완두콩 위에 매트리스를 쌓아 볼까? 몇 장일까요? 톡 눌러 봐요.": "Shall we pile mattresses on top of the pea? How many will there be? Tap!",
+  "완두콩 위에 매트리스를 쌓아 볼까? 몇 장일까요? 톡 눌러 봐요.": "Let's pile mattresses on top of the pea. How many? Tap!",
   "열! 아직 더 있어요. 한 번 더 톡!": "Ten! And there are still more. Tap once more!",
   "침대에 숨긴 완두콩은 매트리스 위에 있을까요, 아래에 있을까요?": "Is the pea hidden on top of the mattresses, or underneath them?",
   "공주님은 어디서 잘까요? 위? 아래?": "Where will the princess sleep? At the top, or at the bottom?",

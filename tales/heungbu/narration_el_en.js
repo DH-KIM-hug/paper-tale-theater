@@ -1,8 +1,8 @@
 /* heungbu — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "옛날 옛날에 마음씨 착한 동생 흥부와 욕심쟁이 형 놀부가 살았어요.": {
-  "t": "Once upon a time, there lived a kind younger brother, Heungbu, and his greedy older brother, Nolbu.",
-  "c": "audio/el/heungbu/en/nar_58997916c8.mp3"
+  "t": "Once upon a time, there was a kind younger brother named Heungbu. He had a greedy older brother named Nolbu.",
+  "c": "audio/el/heungbu/en/nar_dd7008fa38.mp3"
  },
  "흥부를 톡! 눌러서 인사해요.": {
   "t": "Tap Heungbu to say hello!",
@@ -17,19 +17,19 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/heungbu/en/nar_d23bdcedfa.mp3"
  },
  "흥부는 배가 고파서 형 집으로 밥을 얻으러 갔어요.": {
-  "t": "Heungbu was hungry, so he went to his brother's house to ask for some rice.",
-  "c": "audio/el/heungbu/en/nar_be63436d49.mp3"
+  "t": "Heungbu was hungry. He went to his brother's house to ask for rice.",
+  "c": "audio/el/heungbu/en/nar_4224744a71.mp3"
  },
  "형수는 화가 난 얼굴로 말했어요. \"밥이 어디 있어요! 저리 가요!\"": {
-  "t": "His sister-in-law said with an angry face. \"There is no rice here! Go away!\"",
+  "t": "His sister-in-law said angrily, \"There is no rice here! Go away!\"",
   "c": [
-   "audio/el/heungbu/en/nar_3c56931782.mp3",
+   "audio/el/heungbu/en/nar_326ca5252b.mp3",
    "audio/el/heungbu/en/nwife_3ebde40ac6.mp3"
   ]
  },
  "형수가 주걱을 휘두르자 흥부 볼에 밥알이 붙었어요. 흥부는 그 밥알을 맛있게 먹었어요.": {
-  "t": "She waved her rice paddle, and a few grains of rice stuck to Heungbu's cheek. Heungbu ate them happily.",
-  "c": "audio/el/heungbu/en/nar_e579a58e23.mp3"
+  "t": "She waved her rice paddle. A few grains of rice stuck to Heungbu's cheek. He ate them happily.",
+  "c": "audio/el/heungbu/en/nar_bf10e518e1.mp3"
  },
  "흥부는 웃으며 말했어요. \"괜찮아요. 밥알도 맛있어요!\"": {
   "t": "Heungbu said with a smile. \"It's okay. Even these grains are yummy!\"",
@@ -39,8 +39,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "흥부네 초가집 처마에는 제비 가족이 살았어요.": {
-  "t": "A swallow family lived under the eaves of Heungbu's little house.",
-  "c": "audio/el/heungbu/en/nar_8ab8a7ee79.mp3"
+  "t": "A swallow family lived under the roof of Heungbu's little house.",
+  "c": "audio/el/heungbu/en/nar_9cbf2dcf61.mp3"
  },
  "둥지를 톡 눌러 봐요. 아기 제비를 함께 세어요!": {
   "t": "Tap the nest. Let's count the baby swallows together!",
@@ -126,9 +126,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/heungbu/en/nar_ab5efdeaef.mp3"
  },
  "놀부는 서둘러 천을 칭칭 감아 주었어요. \"자, 이제 박씨를 가져와라!\" 제비는 다치지 않고 날아갔어요.": {
-  "t": "Nolbu hurriedly wrapped a cloth around it. \"Now bring me a gourd seed!\" The swallow was not hurt and flew away.",
+  "t": "Nolbu quickly wrapped a cloth around it. \"Now bring me a gourd seed!\" The swallow was not hurt and flew away.",
   "c": [
-   "audio/el/heungbu/en/nar_eb00a23935.mp3",
+   "audio/el/heungbu/en/nar_396c0b32da.mp3",
    "audio/el/heungbu/en/nol_0cdf9a6fe3.mp3",
    "audio/el/heungbu/en/nar_4277d1ef58.mp3"
   ]
@@ -150,11 +150,11 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/heungbu/en/nar_6c588287e6.mp3"
  },
  "이번에는 방망이를 든 도깨비가 쑥 나왔어요. \"이 욕심쟁이야!\" 도깨비는 놀부를 놀라게 하고 사라졌어요.": {
-  "t": "This time, a Dokkaebi with a club popped out. \"You greedy man!\" The Dokkaebi gave Nolbu a fright and then disappeared.",
+  "t": "This time, a Dokkaebi with a club popped out. \"You greedy man!\" The Dokkaebi gave Nolbu a scare and then disappeared.",
   "c": [
    "audio/el/heungbu/en/nar_77473095b3.mp3",
    "audio/el/heungbu/en/dok_a6fc255981.mp3",
-   "audio/el/heungbu/en/nar_625df00695.mp3"
+   "audio/el/heungbu/en/nar_5947dabf4b.mp3"
   ]
  },
  "와르르! 놀부의 집이 무너졌어요. 다행히 아무도 다치지 않았어요.": {
@@ -173,7 +173,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "흥부가 활짝 웃으며 말했어요. \"형님, 괜찮아요. 우리 함께 살아요!\"": {
-  "t": "Heungbu smiled and said. \"Brother, it's okay. Let's live together!\"",
+  "t": "Heungbu smiled and said, \"Brother, it's okay. Let's live together!\"",
   "c": [
    "audio/el/heungbu/en/nar_4c6b21b167.mp3",
    "audio/el/heungbu/en/heung_37f4557d6f.mp3"

@@ -21,16 +21,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/turnip/en/nar_b4e3c04c43.mp3"
  },
  "며칠 뒤, 할아버지가 씨앗을 심은 텃밭에 나왔어요.": {
-  "t": "A few days later, Grandpa came to the garden where he had planted the seed.",
-  "c": "audio/el/turnip/en/nar_c10602bcc8.mp3"
+  "t": "A few days later, Grandpa came out to the garden where he planted the seed.",
+  "c": "audio/el/turnip/en/nar_c3e1fa59eb.mp3"
  },
  "파란 싹이 났어요! 물도 주고 햇볕도 줘요.": {
   "t": "A green sprout popped up! It gets water and sunshine too.",
   "c": "audio/el/turnip/en/nar_f3f0dc72f0.mp3"
  },
  "할아버지는 날마다 텃밭에 나와 싹을 요리조리 들여다보았어요.": {
-  "t": "Every day Grandpa came out to the garden and peered at the little sprout, this way and that.",
-  "c": "audio/el/turnip/en/nar_2a80160dd1.mp3"
+  "t": "Every day, Grandpa came to the garden and looked closely at the sprout.",
+  "c": "audio/el/turnip/en/nar_ab8423e695.mp3"
  },
  "싹은 쑥쑥, 잎은 넓적넓적 자라났지요.": {
   "t": "The sprout shot up, and the leaves grew wide and broad.",
@@ -49,8 +49,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/turnip/en/nar_e3ff75a071.mp3"
  },
  "\"이제 뽑을 때가 되었구나.\" 할아버지가 손바닥을 탁탁 쳤어요.": {
-  "t": "\"It is time to pull it up,\" said Grandpa, and he clapped his hands, clap, clap.",
-  "c": "audio/el/turnip/en/nar_599d6006e7.mp3"
+  "t": "\"It is time to pull it up,\" said Grandpa. He clapped his hands, clap, clap.",
+  "c": "audio/el/turnip/en/nar_965d0d7d34.mp3"
  },
  "할아버지가 순무 잎을 꽉 잡았어요.": {
   "t": "Grandpa grabbed the turnip leaves tight.",
@@ -61,8 +61,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/turnip/en/nar_b13b5cc8cb.mp3"
  },
  "순무는 꿈쩍도 안 해요.": {
-  "t": "The turnip won't budge.",
-  "c": "audio/el/turnip/en/nar_399ceae166.mp3"
+  "t": "The turnip won't move at all.",
+  "c": "audio/el/turnip/en/nar_bfa37a66cb.mp3"
  },
  "아이코! 할아버지가 엉덩방아를 찧었어요.": {
   "t": "Oof! Grandpa plopped down on the ground.",
@@ -122,8 +122,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/turnip/en/nar_35a8ee296b.mp3"
  },
  "세 사람이 영차영차 당겨도 순무는 땅속에 꼭 박혀 있었어요.": {
-  "t": "Even with three of them pulling, heave-ho, heave-ho, the turnip was still stuck fast in the ground.",
-  "c": "audio/el/turnip/en/nar_c02b835cc6.mp3"
+  "t": "The three of them pulled, heave-ho, heave-ho, but the turnip was still stuck.",
+  "c": "audio/el/turnip/en/nar_50844ef700.mp3"
  },
  "세 사람이 당기는 텃밭 옆에서 소리가 났어요.": {
   "t": "A sound came from beside the garden where the three were pulling.",
@@ -153,8 +153,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/turnip/en/nar_cb1c5431a2.mp3"
  },
  "텃밭에서는 강아지까지 넷이 힘을 쓰고 있었어요.": {
-  "t": "In the garden, all four, including Dog, were pulling hard.",
-  "c": "audio/el/turnip/en/nar_f2465b931e.mp3"
+  "t": "In the garden, all four, including the puppy, were pulling hard.",
+  "c": "audio/el/turnip/en/nar_c81a11cd20.mp3"
  },
  "헛간 지붕에서 야옹!": {
   "t": "Meow from the barn roof!",
@@ -165,8 +165,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/turnip/en/nar_53f9665c43.mp3"
  },
  "어? 강아지랑 고양이가 서로 째려봐요.": {
-  "t": "Huh? The puppy and the cat are glaring at each other.",
-  "c": "audio/el/turnip/en/nar_94f3ecf8a5.mp3"
+  "t": "Huh? The puppy and the cat are looking mad at each other.",
+  "c": "audio/el/turnip/en/nar_408d0d26b8.mp3"
  },
  "\"흥, 알았어!\" 그래도 고양이가 강아지 꼬리를 꼭 잡았어요.": {
   "t": "\"Hmph!\" But the cat held the puppy's tail tight anyway.",
@@ -176,8 +176,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "다섯이 영차영차 당겨도 순무는 꼼짝하지 않았어요.": {
-  "t": "Even with five of them pulling, heave-ho, heave-ho, the turnip did not budge.",
-  "c": "audio/el/turnip/en/nar_3d492f22b3.mp3"
+  "t": "Even with five pulling, heave-ho, heave-ho, the turnip still did not move.",
+  "c": "audio/el/turnip/en/nar_2064be907d.mp3"
  },
  "휴우, 모두 지쳐서 털썩 주저앉았어요.": {
   "t": "Phew, everyone got tired and plopped down.",
@@ -192,8 +192,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/turnip/en/nar_84ce44c7d9.mp3"
  },
  "아주 작은 생쥐가 쪼르르 나왔어요.": {
-  "t": "A teeny tiny mouse scurried out.",
-  "c": "audio/el/turnip/en/nar_291580f0bb.mp3"
+  "t": "A teeny tiny mouse ran out.",
+  "c": "audio/el/turnip/en/nar_ea875ef17d.mp3"
  },
  "\"너무 작아서 안 될 거야~\"": {
   "t": "\"You're too small. It won't work~\"",

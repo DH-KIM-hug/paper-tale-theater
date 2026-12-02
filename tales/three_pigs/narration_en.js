@@ -163,10 +163,6 @@ const NARRATION_CLIPS_EN = {
   "t": "All three brothers were together. Shall we count them: one, two, three?",
   "c": "audio/tc/three_pigs/en/nar_dfac274eef.mp3"
  },
- "아기 돼지를 톡 눌러요.": {
-  "t": "Tap a little pig.",
-  "c": "audio/tc/three_pigs/en/nar_8791dd4335.mp3"
- },
  "\"셋이서 함께라서 무섭지 않아!\"": {
   "t": "We're together, all three. I'm not scared!",
   "c": "audio/tc/three_pigs/en/pigc_56f0c2a438.mp3"
@@ -232,7 +228,7 @@ const NARRATION_CLIPS_EN = {
 };
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
- "끄떡없어!": "Not a budge!",
+ "끄떡없어!": "Not even a wobble!",
  "하나": "One",
  "둘": "Two",
  "셋": "Three",

@@ -36,13 +36,13 @@
    ],
    "lines": [
     {
-     "text": "깊고 깊은 바다 밑에 인어 나라가 있었어요. 바다 왕님과 할머니, 여섯 공주가 살았지요.",
+     "text": "깊고 깊은 바다 밑에 인어 나라가 있었어요.",
      "src": "reuse",
-     "en": "Deep, deep under the sea there was a kingdom of merfolk. The Sea King, the grandmother and six princesses lived there.",
+     "en": "Deep, deep under the sea, there was a mermaid kingdom.",
      "segs": [
       [
        "nar",
-       "Deep, deep under the sea there was a kingdom of merfolk. The Sea King, the grandmother and six princesses lived there.",
+       "Deep, deep under the sea, there was a mermaid kingdom.",
        null
       ]
      ],
@@ -52,25 +52,37 @@
      ]
     },
     {
-     "text": "물고기들이 살랑살랑 헤엄치고, 보글보글 물방울이 올라갔어요.",
-     "src": "new",
-     "en": "Fish swished and swayed through the water, and bubbles went up, bloop, bloop.",
+     "text": "바다 왕님과 할머니, 여섯 공주가 살았지요.",
+     "src": "reuse",
+     "en": "The Sea King, Grandmother, and six princesses lived there.",
      "segs": [
       [
        "nar",
-       "Fish swished and swayed through the water, and bubbles went up, bloop, bloop.",
+       "The Sea King, Grandmother, and six princesses lived there.",
        null
       ]
      ]
     },
     {
-     "text": "막내 인어공주는 조용하고 생각이 많았어요. 정원에는 배에서 떨어진 물건을 모았어요.",
-     "src": "reuse",
-     "en": "The youngest, the little mermaid, was quiet and thoughtful. In her garden she collected things that had fallen from ships.",
+     "text": "물고기들이 살랑살랑 헤엄치고, 보글보글 물방울이 올라갔어요.",
+     "src": "new",
+     "en": "Fish swam gently, and bubbles went up, bloop, bloop.",
      "segs": [
       [
        "nar",
-       "The youngest, the little mermaid, was quiet and thoughtful. In her garden she collected things that had fallen from ships.",
+       "Fish swam gently, and bubbles went up, bloop, bloop.",
+       null
+      ]
+     ]
+    },
+    {
+     "text": "막내 인어공주는 조용하고 생각이 많았어요.",
+     "src": "reuse",
+     "en": "The youngest, the little mermaid, was quiet and thought a lot.",
+     "segs": [
+      [
+       "nar",
+       "The youngest, the little mermaid, was quiet and thought a lot.",
        null
       ]
      ],
@@ -79,25 +91,37 @@
      ]
     },
     {
-     "text": "유리병과 동그란 돌이 반짝반짝, 차곡차곡 놓여 있었지요.",
-     "src": "new",
-     "en": "Glass bottles and round stones sat there in neat little rows, all twinkly and bright.",
+     "text": "정원에는 배에서 떨어진 물건을 모았어요.",
+     "src": "reuse",
+     "en": "In her garden, she gathered things that fell off ships.",
      "segs": [
       [
        "nar",
-       "Glass bottles and round stones sat there in neat little rows, all twinkly and bright.",
+       "In her garden, she gathered things that fell off ships.",
        null
       ]
      ]
     },
     {
-     "text": "언니들은 열다섯 살이 되면 바다 위로 올라갔어요. 드디어 막내 차례예요!",
-     "src": "reuse",
-     "en": "When each sister turned fifteen, she was allowed to swim up above the sea. At last it was the youngest one's turn!",
+     "text": "유리병과 동그란 돌이 반짝반짝, 차곡차곡 놓여 있었지요.",
+     "src": "new",
+     "en": "Glass bottles and round stones sat in neat rows, all shiny and bright.",
      "segs": [
       [
        "nar",
-       "When each sister turned fifteen, she was allowed to swim up above the sea. At last it was the youngest one's turn!",
+       "Glass bottles and round stones sat in neat rows, all shiny and bright.",
+       null
+      ]
+     ]
+    },
+    {
+     "text": "언니들은 열다섯 살이 되면 바다 위로 올라갔어요.",
+     "src": "reuse",
+     "en": "When the sisters turned fifteen, they swam up above the sea.",
+     "segs": [
+      [
+       "nar",
+       "When the sisters turned fifteen, they swam up above the sea.",
        "toneup"
       ]
      ],
@@ -109,14 +133,26 @@
      ]
     },
     {
-     "text": "할머니가 막내 인어공주에게 당부했어요.",
-     "src": "new",
-     "needs_audio": true,
-     "en": "Grandmother had a gentle word for the youngest mermaid.",
+     "text": "드디어 막내 차례예요!",
+     "src": "reuse",
+     "en": "At last, it's the youngest one's turn!",
      "segs": [
       [
        "nar",
-       "Grandmother had a gentle word for the youngest mermaid.",
+       "At last, it's the youngest one's turn!",
+       "toneup"
+      ]
+     ]
+    },
+    {
+     "text": "할머니가 막내 인어공주에게 당부했어요.",
+     "src": "new",
+     "needs_audio": true,
+     "en": "Grandmother gave the youngest mermaid some advice.",
+     "segs": [
+      [
+       "nar",
+       "Grandmother gave the youngest mermaid some advice.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -152,11 +188,11 @@
     {
      "text": "인어공주는 꼬리를 살랑살랑 흔들며 위로, 위로 헤엄쳐 올라갔어요.",
      "src": "new",
-     "en": "The little mermaid swished her tail, swish, swish, and swam up, up, up.",
+     "en": "The little mermaid waved her tail, swish, swish, and swam up, up, up.",
      "segs": [
       [
        "nar",
-       "The little mermaid swished her tail, swish, swish, and swam up, up, up.",
+       "The little mermaid waved her tail, swish, swish, and swam up, up, up.",
        null
       ]
      ],
@@ -181,11 +217,11 @@
     {
      "text": "물 밖으로 고개를 쏙 내밀자, 별이 반짝반짝 빛났어요.",
      "src": "new",
-     "en": "She poked her head up out of the water, and the stars went twinkle, twinkle.",
+     "en": "She poked her head out of the water, and the stars went twinkle, twinkle.",
      "segs": [
       [
        "nar",
-       "She poked her head up out of the water, and the stars went twinkle, twinkle.",
+       "She poked her head out of the water, and the stars went twinkle, twinkle.",
        null
       ]
      ]
@@ -208,11 +244,11 @@
     {
      "text": "배에서는 둥둥 북소리와 하하 웃음소리가 흘러나왔어요.",
      "src": "new",
-     "en": "From the ship came the boom, boom of drums and the sound of laughter, ha, ha.",
+     "en": "On the ship, drums went boom, boom, and people laughed, ha, ha.",
      "segs": [
       [
        "nar",
-       "From the ship came the boom, boom of drums and the sound of laughter, ha, ha.",
+       "On the ship, drums went boom, boom, and people laughed, ha, ha.",
        null
       ]
      ]
@@ -220,11 +256,11 @@
     {
      "text": "펑! 펑! 불꽃이 하늘에 피었어요.",
      "src": "reuse",
-     "en": "Pop! Pop! Fireworks bloomed in the sky.",
+     "en": "Pop! Pop! Fireworks lit up the sky.",
      "segs": [
       [
        "nar",
-       "Pop! Pop! Fireworks bloomed in the sky.",
+       "Pop! Pop! Fireworks lit up the sky.",
        "toneup"
       ]
      ],
@@ -280,11 +316,11 @@
     {
      "text": "인어공주는 눈을 동그랗게 뜨고 한참을 가만가만 바라보았어요.",
      "src": "new",
-     "en": "The little mermaid opened her eyes wide and gazed, ever so quietly, for a long, long time.",
+     "en": "The little mermaid opened her eyes wide and watched quietly for a long, long time.",
      "segs": [
       [
        "nar",
-       "The little mermaid opened her eyes wide and gazed, ever so quietly, for a long, long time.",
+       "The little mermaid opened her eyes wide and watched quietly for a long, long time.",
        null
       ]
      ]
@@ -428,11 +464,11 @@
      "text": "밤새 헤엄친 인어공주는 마침내 바닷가에 닿았어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "After swimming all night, the little mermaid reached the shore.",
+     "en": "After swimming all night, the little mermaid reached the beach.",
      "segs": [
       [
        "nar",
-       "After swimming all night, the little mermaid reached the shore.",
+       "After swimming all night, the little mermaid reached the beach.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -444,11 +480,11 @@
     {
      "text": "인어공주는 왕자님을 모래밭에 눕히고, 바위 뒤에 숨었어요.",
      "src": "reuse",
-     "en": "The little mermaid laid the prince on the sand and hid behind a rock.",
+     "en": "The little mermaid put the prince on the sand and hid behind a rock.",
      "segs": [
       [
        "nar",
-       "The little mermaid laid the prince on the sand and hid behind a rock.",
+       "The little mermaid put the prince on the sand and hid behind a rock.",
        null
       ]
      ]
@@ -468,11 +504,11 @@
     {
      "text": "그때 하얀 옷을 입은 아가씨가 사뿐사뿐 걸어왔어요.",
      "src": "new",
-     "en": "Just then a young lady in a white dress came walking along, light as a feather.",
+     "en": "Just then, a young lady in a white dress came walking softly.",
      "segs": [
       [
        "nar",
-       "Just then a young lady in a white dress came walking along, light as a feather.",
+       "Just then, a young lady in a white dress came walking softly.",
        null
       ]
      ],
@@ -534,11 +570,11 @@
     {
      "text": "인어공주는 바위 뒤에서 살금살금 바다로 돌아갔어요.",
      "src": "new",
-     "en": "From behind the rock, the little mermaid slipped back into the sea, quiet as can be.",
+     "en": "From behind the rock, the little mermaid quietly slipped back into the sea.",
      "segs": [
       [
        "nar",
-       "From behind the rock, the little mermaid slipped back into the sea, quiet as can be.",
+       "From behind the rock, the little mermaid quietly slipped back into the sea.",
        null
       ]
      ],
@@ -604,19 +640,31 @@
      ]
     },
     {
-     "text": "사람은 땅 위에서 살고, 우리는 바다에서 살지. 사람에겐 별처럼 영원히 남는 마음이 있단다.",
+     "text": "사람은 땅 위에서 살고, 우리는 바다에서 살지.",
      "src": "reuse",
-     "en": "People live on the land, and we live in the sea. But people have a heart that lasts forever, like a star.",
+     "en": "People live on land, and we live in the sea.",
      "segs": [
       [
        "granny",
-       "People live on the land, and we live in the sea. But people have a heart that lasts forever, like a star.",
+       "People live on land, and we live in the sea.",
        null
       ]
      ],
      "before": [
       "granny:look:hand",
       "bubbles:550,316,3"
+     ]
+    },
+    {
+     "text": "사람에겐 별처럼 영원히 남는 마음이 있단다.",
+     "src": "reuse",
+     "en": "But people have a heart that lasts forever, like a star.",
+     "segs": [
+      [
+       "granny",
+       "But people have a heart that lasts forever, like a star.",
+       null
+      ]
      ]
     },
     {
@@ -685,11 +733,11 @@
     {
      "text": "소용돌이가 빙글빙글 돌고, 가마솥이 보글보글 끓고 있었어요.",
      "src": "new",
-     "en": "The whirlpool spun round and round, and the cauldron went bubble, bubble.",
+     "en": "The whirlpool spun round and round, and the big pot went bubble, bubble.",
      "segs": [
       [
        "nar",
-       "The whirlpool spun round and round, and the cauldron went bubble, bubble.",
+       "The whirlpool spun round and round, and the big pot went bubble, bubble.",
        null
       ]
      ]
@@ -698,11 +746,11 @@
      "text": "마녀가 찾아온 인어공주에게 말했어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The witch spoke to the little mermaid who had come to see her.",
+     "en": "The witch spoke to the little mermaid.",
      "segs": [
       [
        "nar",
-       "The witch spoke to the little mermaid who had come to see her.",
+       "The witch spoke to the little mermaid.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -711,11 +759,11 @@
     {
      "text": "다리를 갖고 싶다고? 좋아. 대신 네 고운 목소리를 다오.",
      "src": "reuse",
-     "en": "You want legs? Very well. But in return, give me your lovely voice.",
+     "en": "You want legs? Okay. But you must give me your lovely voice.",
      "segs": [
       [
        "witch",
-       "You want legs? Very well. But in return, give me your lovely voice.",
+       "You want legs? Okay. But you must give me your lovely voice.",
        null
       ]
      ],
@@ -724,18 +772,30 @@
      ]
     },
     {
-     "text": "다리는 조금 흔들흔들할 거야. 그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.",
+     "text": "다리는 조금 흔들흔들할 거야.",
      "src": "reuse",
-     "en": "Your legs will wobble a little. And if the prince marries someone else, you will turn into sea foam.",
+     "en": "Your legs will wobble a little.",
      "segs": [
       [
        "witch",
-       "Your legs will wobble a little. And if the prince marries someone else, you will turn into sea foam.",
+       "Your legs will wobble a little.",
        null
       ]
      ],
      "before": [
       "witch:look:stand"
+     ]
+    },
+    {
+     "text": "그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.",
+     "src": "reuse",
+     "en": "And if the prince marries someone else, you will turn into sea foam.",
+     "segs": [
+      [
+       "witch",
+       "And if the prince marries someone else, you will turn into sea foam.",
+       null
+      ]
      ]
     },
     {
@@ -757,11 +817,11 @@
     {
      "text": "마녀가 가마솥을 휘휘 젓자, 반짝반짝 약이 생겼어요.",
      "src": "new",
-     "en": "The witch stirred the cauldron, swirl, swirl, and a sparkling potion appeared.",
+     "en": "The witch stirred the big pot, swirl, swirl, and a sparkly magic drink appeared.",
      "segs": [
       [
        "nar",
-       "The witch stirred the cauldron, swirl, swirl, and a sparkling potion appeared.",
+       "The witch stirred the big pot, swirl, swirl, and a sparkly magic drink appeared.",
        null
       ]
      ],
@@ -801,11 +861,11 @@
      "text": "인어공주는 약을 가지고 사람들의 궁전으로 헤엄쳐 갔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "With the potion, the little mermaid swam to the human palace.",
+     "en": "The little mermaid took the magic drink and swam to the palace where people lived.",
      "segs": [
       [
        "nar",
-       "With the potion, the little mermaid swam to the human palace.",
+       "The little mermaid took the magic drink and swam to the palace where people lived.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -814,11 +874,11 @@
     {
      "text": "새벽, 궁전 계단에서 인어공주는 약을 마셨어요.",
      "src": "reuse",
-     "en": "At dawn, on the palace steps, the little mermaid drank the potion.",
+     "en": "At dawn, on the palace steps, the little mermaid drank the magic drink.",
      "segs": [
       [
        "nar",
-       "At dawn, on the palace steps, the little mermaid drank the potion.",
+       "At dawn, on the palace steps, the little mermaid drank the magic drink.",
        null
       ]
      ],
@@ -872,11 +932,11 @@
      "text": "계단에서 인어공주를 발견한 왕자님이 물었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The prince saw the little mermaid on the steps and asked a question.",
+     "en": "The prince found the little mermaid on the steps and asked her.",
      "segs": [
       [
        "nar",
-       "The prince saw the little mermaid on the steps and asked a question.",
+       "The prince found the little mermaid on the steps and asked her.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -957,11 +1017,11 @@
     {
      "text": "궁전 정원에는 꽃이 활짝활짝 피고, 나비가 팔랑팔랑 날았어요.",
      "src": "new",
-     "en": "In the palace garden the flowers bloomed wide open, and butterflies fluttered, flit, flit.",
+     "en": "In the palace garden, flowers bloomed, and butterflies flew around, flit, flit.",
      "segs": [
       [
        "nar",
-       "In the palace garden the flowers bloomed wide open, and butterflies fluttered, flit, flit.",
+       "In the palace garden, flowers bloomed, and butterflies flew around, flit, flit.",
        null
       ]
      ]
@@ -969,11 +1029,11 @@
     {
      "text": "인어공주는 날마다 왕자님과 정원을 사붓사붓 거닐었어요.",
      "src": "new",
-     "en": "Every day the little mermaid strolled softly through the garden with the prince.",
+     "en": "Every day, the little mermaid walked softly through the garden with the prince.",
      "segs": [
       [
        "nar",
-       "Every day the little mermaid strolled softly through the garden with the prince.",
+       "Every day, the little mermaid walked softly through the garden with the prince.",
        null
       ]
      ],
@@ -999,11 +1059,11 @@
     {
      "text": "바다에서 온 아이 같아요. 내 귀여운 동생처럼 지내요.",
      "src": "reuse",
-     "en": "You seem like a child from the sea. Stay with me like my sweet little sister.",
+     "en": "You look like a child from the sea. Stay with me, like a little sister.",
      "segs": [
       [
        "prince",
-       "You seem like a child from the sea. Stay with me like my sweet little sister.",
+       "You look like a child from the sea. Stay with me, like a little sister.",
        "happy"
       ]
      ]
@@ -1031,11 +1091,11 @@
     {
      "text": "빙글빙글 돌 때마다 발이 아팠지만, 인어공주는 방긋 웃었어요.",
      "src": "new",
-     "en": "Every time she twirled round and round, her feet hurt, but the little mermaid smiled sweetly.",
+     "en": "Each time she spun around, her feet hurt, but the little mermaid smiled.",
      "segs": [
       [
        "nar",
-       "Every time she twirled round and round, her feet hurt, but the little mermaid smiled sweetly.",
+       "Each time she spun around, her feet hurt, but the little mermaid smiled.",
        null
       ]
      ]
@@ -1056,11 +1116,11 @@
     {
      "text": "어느 날, 커다란 배에 꽃이 주렁주렁 걸렸어요.",
      "src": "new",
-     "en": "One day, the great ship was hung with flowers, bunches and bunches of them.",
+     "en": "One day, lots of flowers hung all over the big ship.",
      "segs": [
       [
        "nar",
-       "One day, the great ship was hung with flowers, bunches and bunches of them.",
+       "One day, lots of flowers hung all over the big ship.",
        null
       ]
      ]
@@ -1069,11 +1129,11 @@
      "text": "그 배에 왕자님과 인어공주, 이웃 나라 공주님이 모였어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The prince, the little mermaid, and a princess from a nearby kingdom were on the ship.",
+     "en": "The prince, the little mermaid, and a princess from the next kingdom were on the ship.",
      "segs": [
       [
        "nar",
-       "The prince, the little mermaid, and a princess from a nearby kingdom were on the ship.",
+       "The prince, the little mermaid, and a princess from the next kingdom were on the ship.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1083,11 +1143,11 @@
      "text": "왕자님이 이웃 나라 공주님에게 말했어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The prince spoke to the princess from the nearby kingdom.",
+     "en": "The prince spoke to the princess from the next kingdom.",
      "segs": [
       [
        "nar",
-       "The prince spoke to the princess from the nearby kingdom.",
+       "The prince spoke to the princess from the next kingdom.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1113,29 +1173,41 @@
     {
      "text": "왕자님은 하얀 집 아가씨를 보고 활짝 웃었어요.",
      "src": "new",
-     "en": "The prince looked at the young lady from the white house and smiled a big, wide smile.",
+     "en": "The prince smiled wide at the young lady from the white house.",
      "segs": [
       [
        "nar",
-       "The prince looked at the young lady from the white house and smiled a big, wide smile.",
+       "The prince smiled wide at the young lady from the white house.",
        null
       ]
      ]
     },
     {
-     "text": "왕자님은 이웃 나라 공주님과 결혼했어요. 인어공주는 말없이 웃었어요. 마음은 아팠지요.",
+     "text": "왕자님은 이웃 나라 공주님과 결혼했어요.",
      "src": "reuse",
-     "en": "The prince married the princess of the neighbouring kingdom. The little mermaid smiled without a word. But her heart ached.",
+     "en": "The prince married a princess from the next kingdom.",
      "segs": [
       [
        "nar",
-       "The prince married the princess of the neighbouring kingdom. The little mermaid smiled without a word. But her heart ached.",
+       "The prince married a princess from the next kingdom.",
        null
       ]
      ],
      "before": [
       "follow:400",
       "mer:wiggle"
+     ]
+    },
+    {
+     "text": "인어공주는 말없이 웃었어요. 마음은 아팠지요.",
+     "src": "reuse",
+     "en": "The little mermaid smiled quietly, but her heart hurt.",
+     "segs": [
+      [
+       "nar",
+       "The little mermaid smiled quietly, but her heart hurt.",
+       null
+      ]
      ],
      "after": [
       "glow:mer"
@@ -1144,11 +1216,11 @@
     {
      "text": "종소리가 댕댕 울리고, 인어공주는 혼자 뱃머리에 서 있었어요.",
      "src": "new",
-     "en": "The bells rang, ding, dong, and the little mermaid stood all alone at the front of the ship.",
+     "en": "Ding, dong, the bells rang. The little mermaid stood alone at the front of the ship.",
      "segs": [
       [
        "nar",
-       "The bells rang, ding, dong, and the little mermaid stood all alone at the front of the ship.",
+       "Ding, dong, the bells rang. The little mermaid stood alone at the front of the ship.",
        null
       ]
      ]
@@ -1173,11 +1245,11 @@
     {
      "text": "새벽, 배 옆에 언니들이 올라왔어요. 긴 머리가 짧아졌어요.",
      "src": "reuse",
-     "en": "At dawn, the sisters came up beside the ship. Their long hair had been cut short.",
+     "en": "At dawn, the sisters came up by the ship. Their long hair was cut short.",
      "segs": [
       [
        "nar",
-       "At dawn, the sisters came up beside the ship. Their long hair had been cut short.",
+       "At dawn, the sisters came up by the ship. Their long hair was cut short.",
        null
       ]
      ],
@@ -1237,34 +1309,67 @@
      ]
     },
     {
-     "text": "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼. 그러지 않으면 거품이 되는 거야.",
+     "text": "해가 뜨기 전에 이걸 왕자에게 쓰면 너는 다시 인어가 돼.",
      "simultaneous": true,
      "src": "reuse",
-     "en": "If you use this on the prince before the sun rises, you will be a mermaid again. If you do not, you will turn into foam.",
+     "en": "Use this on the prince before sunrise, and you will be a mermaid again.",
      "segs": [
       [
        "sisa",
-       "If you use this on the prince before the sun rises, you will be a mermaid again. If you do not, you will turn into foam.",
+       "Use this on the prince before sunrise, and you will be a mermaid again.",
        null
       ],
       [
        "sisb",
-       "If you use this on the prince before the sun rises, you will be a mermaid again. If you do not, you will turn into foam.",
+       "Use this on the prince before sunrise, and you will be a mermaid again.",
        null
       ],
       [
        "sisc",
-       "If you use this on the prince before the sun rises, you will be a mermaid again. If you do not, you will turn into foam.",
+       "Use this on the prince before sunrise, and you will be a mermaid again.",
        null
       ],
       [
        "sisd",
-       "If you use this on the prince before the sun rises, you will be a mermaid again. If you do not, you will turn into foam.",
+       "Use this on the prince before sunrise, and you will be a mermaid again.",
        null
       ],
       [
        "sise",
-       "If you use this on the prince before the sun rises, you will be a mermaid again. If you do not, you will turn into foam.",
+       "Use this on the prince before sunrise, and you will be a mermaid again.",
+       null
+      ]
+     ]
+    },
+    {
+     "text": "그러지 않으면 거품이 되는 거야.",
+     "simultaneous": true,
+     "src": "reuse",
+     "en": "If you do not, you will turn into foam.",
+     "segs": [
+      [
+       "sisa",
+       "If you do not, you will turn into foam.",
+       null
+      ],
+      [
+       "sisb",
+       "If you do not, you will turn into foam.",
+       null
+      ],
+      [
+       "sisc",
+       "If you do not, you will turn into foam.",
+       null
+      ],
+      [
+       "sisd",
+       "If you do not, you will turn into foam.",
+       null
+      ],
+      [
+       "sise",
+       "If you do not, you will turn into foam.",
        null
       ]
      ],
@@ -1311,23 +1416,23 @@
     {
      "text": "인어공주는 왕자님이 행복하기를 마음속으로 조용조용 빌었어요.",
      "src": "new",
-     "en": "In her heart, ever so quietly, the little mermaid wished for the prince to be happy.",
+     "en": "Quietly, in her heart, the little mermaid wished the prince would be happy.",
      "segs": [
       [
        "nar",
-       "In her heart, ever so quietly, the little mermaid wished for the prince to be happy.",
+       "Quietly, in her heart, the little mermaid wished the prince would be happy.",
        null
       ]
      ]
     },
     {
-     "text": "인어공주는 단검을 칼집째 바다에 던졌어요. 물결이 붉은 금빛으로 반짝였어요. 해가 떠올랐어요.",
+     "text": "인어공주는 단검을 칼집째 바다에 던졌어요.",
      "src": "reuse",
-     "en": "The little mermaid threw the dagger, still in its sheath, into the sea. The waves sparkled red and gold. The sun rose.",
+     "en": "The little mermaid threw the dagger, still in its case, into the sea.",
      "segs": [
       [
        "nar",
-       "The little mermaid threw the dagger, still in its sheath, into the sea. The waves sparkled red and gold. The sun rose.",
+       "The little mermaid threw the dagger, still in its case, into the sea.",
        null
       ]
      ],
@@ -1336,6 +1441,18 @@
       "fx:whoosh",
       "dagger:throw",
       "pop:430,410,풍덩!"
+     ]
+    },
+    {
+     "text": "물결이 붉은 금빛으로 반짝였어요. 해가 떠올랐어요.",
+     "src": "reuse",
+     "en": "The waves sparkled red and gold. The sun rose.",
+     "segs": [
+      [
+       "nar",
+       "The waves sparkled red and gold. The sun rose.",
+       null
+      ]
      ],
      "after": [
       "mer:look:sad:left"
@@ -1363,11 +1480,11 @@
     {
      "text": "거품은 햇살을 받아 알록달록 무지개빛으로 빛났어요.",
      "src": "new",
-     "en": "The bubbles caught the sunlight and shimmered in all the colors of the rainbow.",
+     "en": "The bubbles shone in the sunlight, in all the colors of the rainbow.",
      "segs": [
       [
        "nar",
-       "The bubbles caught the sunlight and shimmered in all the colors of the rainbow.",
+       "The bubbles shone in the sunlight, in all the colors of the rainbow.",
        null
       ]
      ]
@@ -1402,13 +1519,25 @@
      ]
     },
     {
-     "text": "인어공주는 부드러운 바닷바람이 되었어요. 길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.",
+     "text": "인어공주는 부드러운 바닷바람이 되었어요.",
      "src": "reuse",
-     "en": "The little mermaid became a soft sea breeze. She pushes the sails of lost ships, and sends a cool wind on hot days.",
+     "en": "The little mermaid became a soft sea breeze.",
      "segs": [
       [
        "nar",
-       "The little mermaid became a soft sea breeze. She pushes the sails of lost ships, and sends a cool wind on hot days.",
+       "The little mermaid became a soft sea breeze.",
+       null
+      ]
+     ]
+    },
+    {
+     "text": "길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.",
+     "src": "reuse",
+     "en": "She pushes the sails of lost ships, and sends a cool wind on hot days.",
+     "segs": [
+      [
+       "nar",
+       "She pushes the sails of lost ships, and sends a cool wind on hot days.",
        null
       ]
      ]
@@ -1416,11 +1545,11 @@
     {
      "text": "휘잉~ 바람이 불자 돛이 펄럭펄럭, 배가 쑥쑥 나아갔어요.",
      "src": "new",
-     "en": "Whoosh! The wind blew, the sails flapped, flap, flap, and the ship sailed on and on.",
+     "en": "Whoosh! The wind blew, the sails went flap, flap, and the ship sailed on.",
      "segs": [
       [
        "nar",
-       "Whoosh! The wind blew, the sails flapped, flap, flap, and the ship sailed on and on.",
+       "Whoosh! The wind blew, the sails went flap, flap, and the ship sailed on.",
        null
       ]
      ],

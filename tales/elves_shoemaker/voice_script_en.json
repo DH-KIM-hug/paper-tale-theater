@@ -14,11 +14,11 @@
   {
    "key": "N1",
    "text": "눈 내리는 작은 마을에 구두장이가 살았어요. 구두를 아주 잘 만들었지요.",
-   "en": "In a little snowy town lived a shoemaker. He made very fine shoes.",
+   "en": "A shoemaker lived in a little snowy town. He made very fine shoes.",
    "segs": [
     [
      "nar",
-     "In a little snowy town lived a shoemaker. He made very fine shoes.",
+     "A shoemaker lived in a little snowy town. He made very fine shoes.",
      null
     ]
    ]
@@ -74,11 +74,11 @@
   {
    "key": "N4",
    "text": "구두장이는 마음 편히 잠이 들었어요.",
-   "en": "The shoemaker went to bed with a peaceful heart.",
+   "en": "The shoemaker went to bed feeling calm.",
    "segs": [
     [
      "nar",
-     "The shoemaker went to bed with a peaceful heart.",
+     "The shoemaker went to bed feeling calm.",
      "tonedown"
     ]
    ]
@@ -122,11 +122,11 @@
   {
    "key": "N7",
    "text": "구두장이는 구두를 들고 요리조리 살펴보았어요.",
-   "en": "The shoemaker picked up the shoes and looked them over, this way and that.",
+   "en": "The shoemaker picked up the shoes and looked them all over.",
    "segs": [
     [
      "nar",
-     "The shoemaker picked up the shoes and looked them over, this way and that.",
+     "The shoemaker picked up the shoes and looked them all over.",
      null
     ]
    ]
@@ -146,11 +146,11 @@
   {
    "key": "W1",
    "text": "세상에, 밤새 누가 만들었을까요?",
-   "en": "My goodness, who made them in the night?",
+   "en": "Oh my! Who made them in the night?",
    "segs": [
     [
      "wife",
-     "My goodness, who made them in the night?",
+     "Oh my! Who made them in the night?",
      "toneup"
     ]
    ]
@@ -170,11 +170,11 @@
   {
    "key": "C1",
    "text": "와, 이 구두 좀 봐! 이렇게 고운 구두는 처음이에요.",
-   "en": "Oh, look at these shoes! I have never seen such fine ones.",
+   "en": "Oh, look at these shoes! I have never seen such pretty ones.",
    "segs": [
     [
      "custa",
-     "Oh, look at these shoes! I have never seen such fine ones.",
+     "Oh, look at these shoes! I have never seen such pretty ones.",
      "happy"
     ]
    ]
@@ -254,11 +254,11 @@
   {
    "key": "C3",
    "text": "어머, 참 곱네요. 저도 한 켤레 살게요.",
-   "en": "Oh my, how lovely. I will take a pair too.",
+   "en": "Oh my, how lovely! I will buy a pair too.",
    "segs": [
     [
      "custb",
-     "Oh my, how lovely. I will take a pair too.",
+     "Oh my, how lovely! I will buy a pair too.",
      "happy"
     ]
    ]
@@ -278,11 +278,11 @@
   {
    "key": "N13",
    "text": "구두장이는 가죽을 네 켤레 몫 샀어요. 저녁에 자르면, 아침에 다 되어 있었어요. 날마다 날마다요.",
-   "en": "The shoemaker bought leather for four pairs. What he cut in the evening was finished in the morning. Day after day after day.",
+   "en": "The shoemaker bought leather for four pairs. He cut it in the evening. By morning, the shoes were done. Day after day!",
    "segs": [
     [
      "nar",
-     "The shoemaker bought leather for four pairs. What he cut in the evening was finished in the morning. Day after day after day.",
+     "The shoemaker bought leather for four pairs. He cut it in the evening. By morning, the shoes were done. Day after day!",
      null
     ]
    ]
@@ -350,11 +350,11 @@
   {
    "key": "N15",
    "text": "구두장이는 이제 가난하지 않았어요. 넉넉하게 살게 되었지요.",
-   "en": "The shoemaker was not poor anymore. He lived comfortably.",
+   "en": "The shoemaker was not poor anymore. He had plenty of money.",
    "segs": [
     [
      "nar",
-     "The shoemaker was not poor anymore. He lived comfortably.",
+     "The shoemaker was not poor anymore. He had plenty of money.",
      null
     ]
    ]
@@ -362,11 +362,11 @@
   {
    "key": "N16",
    "text": "크리스마스가 가까운 어느 저녁이었어요. 창밖에 눈이 펄펄 내렸어요.",
-   "en": "It was an evening close to Christmas. Snow was falling softly outside.",
+   "en": "It was an evening just before Christmas. Snow was falling softly outside.",
    "segs": [
     [
      "nar",
-     "It was an evening close to Christmas. Snow was falling softly outside.",
+     "It was an evening just before Christmas. Snow was falling softly outside.",
      "tonedown"
     ]
    ]
@@ -422,11 +422,11 @@
   {
    "key": "N18",
    "text": "촛불이 켜졌어요. 두 사람은 벽에 걸린 옷 뒤에 숨어서 기다렸어요.",
-   "en": "The candle glowed. The two of them hid behind the clothes hanging on the wall and waited.",
+   "en": "The candle glowed. They hid behind the clothes on the wall and waited.",
    "segs": [
     [
      "nar",
-     "The candle glowed. The two of them hid behind the clothes hanging on the wall and waited.",
+     "The candle glowed. They hid behind the clothes on the wall and waited.",
      null
     ]
    ]
@@ -458,11 +458,11 @@
   {
    "key": "N20",
    "text": "그때, 작은 요정 둘이 쪼르르 들어왔어요. 다 해진 누더기 한 장만 걸치고 있었어요.",
-   "en": "Then two tiny elves scurried in. They wore nothing but a ragged old cloth.",
+   "en": "Then two tiny elves ran in. They wore only old, torn rags.",
    "segs": [
     [
      "nar",
-     "Then two tiny elves scurried in. They wore nothing but a ragged old cloth.",
+     "Then two tiny elves ran in. They wore only old, torn rags.",
      null
     ]
    ]
@@ -470,11 +470,11 @@
   {
    "key": "N21",
    "text": "요정들은 탁자에 폴짝 올라앉아, 잘라 둔 가죽을 집었어요.",
-   "en": "The elves hopped up onto the table and picked up the cut leather.",
+   "en": "The elves hopped onto the table. They picked up the cut leather.",
    "segs": [
     [
      "nar",
-     "The elves hopped up onto the table and picked up the cut leather.",
+     "The elves hopped onto the table. They picked up the cut leather.",
      null
     ]
    ]
@@ -482,11 +482,11 @@
   {
    "key": "N22",
    "text": "작은 손가락으로 바느질을 하고, 망치로 땅땅 두드렸어요. 어찌나 빠른지!",
-   "en": "With their tiny fingers they stitched and sewed, and tap, tap, tapped with a hammer. So fast!",
+   "en": "With their tiny fingers, they sewed. They hammered, tap, tap, tap. So fast!",
    "segs": [
     [
      "nar",
-     "With their tiny fingers they stitched and sewed, and tap, tap, tapped with a hammer. So fast!",
+     "With their tiny fingers, they sewed. They hammered, tap, tap, tap. So fast!",
      "toneup"
     ]
    ]
@@ -518,11 +518,11 @@
   {
    "key": "N23",
    "text": "요정들은 구두를 다 만들어 탁자에 세워 두고는, 후다닥 달려 나갔어요.",
-   "en": "The elves finished all the shoes, set them on the table, and dashed away.",
+   "en": "The elves finished all the shoes, set them on the table, and ran away.",
    "segs": [
     [
      "nar",
-     "The elves finished all the shoes, set them on the table, and dashed away.",
+     "The elves finished all the shoes, set them on the table, and ran away.",
      null
     ]
    ]
@@ -566,11 +566,11 @@
   {
    "key": "W7",
    "text": "내가 작은 셔츠와 웃옷, 조끼, 바지와 치마를 지을게요. 양말도 짤게요.",
-   "en": "I will sew them little shirts, coats, vests, trousers, and a skirt. And I will knit them socks.",
+   "en": "I will sew them little shirts, coats, vests, pants, and a skirt. And I will knit them socks.",
    "segs": [
     [
      "wife",
-     "I will sew them little shirts, coats, vests, trousers, and a skirt. And I will knit them socks.",
+     "I will sew them little shirts, coats, vests, pants, and a skirt. And I will knit them socks.",
      "happy"
     ]
    ]
@@ -590,11 +590,11 @@
   {
    "key": "S10",
    "text": "좋지! 고마운 마음을 꼭 갚아야지.",
-   "en": "Gladly! We must give thanks for their kindness.",
+   "en": "Yes! We must thank them for their kindness.",
    "segs": [
     [
      "shoe",
-     "Gladly! We must give thanks for their kindness.",
+     "Yes! We must thank them for their kindness.",
      "happy"
     ]
    ]
@@ -686,11 +686,11 @@
   {
    "key": "S11",
    "text": "땅, 땅, 땅! 세상에서 가장 작은 구두 완성!",
-   "en": "Tap, tap, tap! The tiniest shoes in the whole world, done!",
+   "en": "Tap, tap, tap! The tiniest shoes in the whole world are done!",
    "segs": [
     [
      "shoe",
-     "Tap, tap, tap! The tiniest shoes in the whole world, done!",
+     "Tap, tap, tap! The tiniest shoes in the whole world are done!",
      "happy"
     ]
    ]
@@ -710,11 +710,11 @@
   {
    "key": "N28",
    "text": "두 사람은 가죽 대신 작은 옷과 구두를 탁자에 가지런히 놓았어요.",
-   "en": "Instead of leather, the two of them laid the little clothes and shoes neatly on the table.",
+   "en": "Instead of leather, they put the little clothes and shoes neatly on the table.",
    "segs": [
     [
      "nar",
-     "Instead of leather, the two of them laid the little clothes and shoes neatly on the table.",
+     "Instead of leather, they put the little clothes and shoes neatly on the table.",
      null
     ]
    ]
@@ -770,11 +770,11 @@
   {
    "key": "N31",
    "text": "일을 하려고 탁자를 보았는데, 가죽이 없었어요. 대신 예쁜 작은 옷이 놓여 있었지요.",
-   "en": "They looked at the table to start work, but there was no leather. Instead, there were pretty little clothes.",
+   "en": "They looked at the table, but there was no leather. Instead, there were pretty little clothes.",
    "segs": [
     [
      "nar",
-     "They looked at the table to start work, but there was no leather. Instead, there were pretty little clothes.",
+     "They looked at the table, but there was no leather. Instead, there were pretty little clothes.",
      null
     ]
    ]
@@ -830,11 +830,11 @@
   {
    "key": "N33",
    "text": "요정들은 후다닥 옷을 입고, 옷매무새를 매만졌어요.",
-   "en": "They quickly put on the clothes and smoothed them down.",
+   "en": "They quickly put on the clothes and made them neat and tidy.",
    "segs": [
     [
      "nar",
-     "They quickly put on the clothes and smoothed them down.",
+     "They quickly put on the clothes and made them neat and tidy.",
      null
     ]
    ]
@@ -1046,11 +1046,11 @@
   {
    "key": "R1",
    "text": "구두장이는 섞인 구두를 하나하나 짝 맞춰 선반에 놓았어요.",
-   "en": "The shoemaker matched the mixed-up shoes one by one and put them on the shelf.",
+   "en": "The shoemaker matched the mixed-up shoes and put them on the shelf.",
    "segs": [
     [
      "nar",
-     "The shoemaker matched the mixed-up shoes one by one and put them on the shelf.",
+     "The shoemaker matched the mixed-up shoes and put them on the shelf.",
      null
     ]
    ]
@@ -1070,11 +1070,11 @@
   {
    "key": "R3",
    "text": "아내는 가장 작은 셔츠와 가장 작은 양말을 골라 요정 몫으로 두었어요.",
-   "en": "The wife picked the smallest shirt and the smallest sock for the elves.",
+   "en": "The wife picked the smallest shirt and sock for the elves.",
    "segs": [
     [
      "nar",
-     "The wife picked the smallest shirt and the smallest sock for the elves.",
+     "The wife picked the smallest shirt and sock for the elves.",
      null
     ]
    ]
@@ -1082,11 +1082,11 @@
   {
    "key": "R4",
    "text": "구두장이는 작은 망치로 땅, 땅, 땅 두드려 작은 구두를 만들었어요.",
-   "en": "The shoemaker tapped with his little hammer, tap, tap, tap, and made tiny shoes.",
+   "en": "The shoemaker made tiny shoes with his little hammer. Tap, tap, tap!",
    "segs": [
     [
      "nar",
-     "The shoemaker tapped with his little hammer, tap, tap, tap, and made tiny shoes.",
+     "The shoemaker made tiny shoes with his little hammer. Tap, tap, tap!",
      null
     ]
    ]

@@ -9,36 +9,39 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/kid_42b76048a9.mp3"
  },
  "거리 끝 사탕 가게 창이 환하게 켜졌어요.": {
-  "t": "At the end of the street, the candy shop window lit up bright.",
-  "c": "audio/el/witch_candy/en/nar_82227981ea.mp3"
+  "t": "At the end of the street, the candy shop lit up bright.",
+  "c": "audio/el/witch_candy/en/nar_dfdfc45c4e.mp3"
  },
  "어서 와, 친구들! 나는 사탕 마녀야.": {
   "t": "Come in, come in, friends! I'm the Candy Witch.",
   "c": "audio/el/witch_candy/en/witch_d5a0917b4e.mp3"
  },
  "다현이랑 친구들은 사탕 가게로 쪼르르 들어갔어요.": {
-  "t": "Dahyun and her friends scurried right into the candy shop.",
-  "c": "audio/el/witch_candy/en/name/3ee9c8eab8.mp3"
+  "t": "Dahyun and her friends ran right into the candy shop.",
+  "c": "audio/el/witch_candy/en/name/ad9e4e1be1.mp3"
  },
  "오늘은 핼러윈 특별 사탕을 만들 거야. 먼저 솥을 끓여야지.": {
-  "t": "Today we're making special Halloween candy. First, we have to get the cauldron bubbling.",
-  "c": "audio/el/witch_candy/en/witch_3c1385b401.mp3"
+  "t": "Today we're making special Halloween candy. First, we have to get the pot bubbling.",
+  "c": "audio/el/witch_candy/en/witch_2dd84d0e74.mp3"
  },
  "장작을 톡 눌러 불을 지펴요.": {
   "t": "Tap the firewood to light the fire.",
   "c": "audio/el/witch_candy/en/nar_d1adbfede9.mp3"
  },
  "화르륵! 불이 활활, 솥이 뽀글뽀글 끓기 시작했어요.": {
-  "t": "Whoosh! The fire blazed, and the cauldron began to bubble, bubble, bubble.",
-  "c": "audio/el/witch_candy/en/nar_a4ec03722b.mp3"
+  "t": "Whoosh! The fire got big, and the pot went bubble, bubble.",
+  "c": "audio/el/witch_candy/en/nar_88820ceff2.mp3"
  },
  "냐옹!": {
   "t": "Meow!",
   "c": "audio/el/witch_candy/en/cat_0fcc80278a.mp3"
  },
  "핼러윈 사탕 재료야! 빨간 건 아기 용 콧물이랑 소방차, 노란 건 호박 등이랑 병아리 방귀!": {
-  "t": "These are the Halloween candy ingredients! For red, baby dragon snot and a fire truck. For yellow, a pumpkin lantern and chick toots!",
-  "c": "audio/el/witch_candy/en/witch_badd6d3a91.mp3"
+  "t": "Here are the Halloween candy ingredients! For red, baby dragon snot and a fire truck. For yellow, a pumpkin lantern and chick toots!",
+  "c": [
+   "audio/el/witch_candy/en/witch_b18a171b3f.mp3",
+   "audio/el/witch_candy/en/witch_7692940fe0.mp3"
+  ]
  },
  "파란 건 괴물 응가랑 파란 생선, 초록은 개구리랑 공룡!": {
   "t": "For blue, monster poo and a blue fish. And for green, a frog and a dinosaur!",
@@ -65,8 +68,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/nar_757816cf32.mp3"
  },
  "병아리 방귀랑": {
-  "t": "chick fart and",
-  "c": "audio/el/witch_candy/en/nar_f0b60c511f.mp3"
+  "t": "chick toots and",
+  "c": "audio/el/witch_candy/en/nar_3e5bfeb245.mp3"
  },
  "고무 오리랑": {
   "t": "the rubber duck and",
@@ -113,8 +116,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/nar_f89d5dbad0.mp3"
  },
  "병아리 방귀를 넣었어요!": {
-  "t": "chick fart went in!",
-  "c": "audio/el/witch_candy/en/nar_a1dd9fffc1.mp3"
+  "t": "chick toots went in!",
+  "c": "audio/el/witch_candy/en/nar_f3a7d50c8f.mp3"
  },
  "고무 오리를 넣었어요!": {
   "t": "the rubber duck went in!",
@@ -157,24 +160,27 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/cat_02ebcdc440.mp3"
  },
  "히히, 색을 섞으면 다른 색 사탕이 돼. 먹으면 어떻게 되는지는… 비밀! 같이 만들까?": {
-  "t": "Hee hee, mix the colours and you get a different colour candy. What happens when you eat it is... a secret! Shall we make some together?",
-  "c": "audio/el/witch_candy/en/witch_8e3bee087f.mp3"
+  "t": "Hee hee, mix the colours and you get a different colour candy! What happens when you eat it? It's a secret! Shall we make some together?",
+  "c": [
+   "audio/el/witch_candy/en/witch_c406628589.mp3",
+   "audio/el/witch_candy/en/witch_2740a94cb1.mp3"
+  ]
  },
  "네, 제가 할게요!": {
   "t": "Yes! I want to do it!",
   "c": "audio/el/witch_candy/en/kid_9da68a1257.mp3"
  },
  "넣고 싶은 재료를 톡 눌러 솥에 넣어요.": {
-  "t": "Tap the ingredients you want to drop into the cauldron.",
-  "c": "audio/el/witch_candy/en/nar_7161fe9cba.mp3"
+  "t": "Tap the ingredients you want to drop into the pot.",
+  "c": "audio/el/witch_candy/en/nar_0b14356cfe.mp3"
  },
  "다현아, 마음에 드는 재료를 하나나 두 개 골라 넣어 줘.": {
   "t": "Dahyun, pick one or two ingredients you like and put them in.",
   "c": "audio/el/witch_candy/en/name/c8b147c540.mp3"
  },
  "세 가지는 맨 마지막에!": {
-  "t": "Three colours? That's for the very end!",
-  "c": "audio/el/witch_candy/en/witch_3d325db192.mp3"
+  "t": "Three colours go in at the very end!",
+  "c": "audio/el/witch_candy/en/witch_3112fa92d1.mp3"
  },
  "하나는 넣어야지!": {
   "t": "You have to put in at least one!",
@@ -285,24 +291,24 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/witch_8f38c89d81.mp3"
  },
  "빨강이랑 노랑을 섞었더니 주황색이 됐어요!": {
-  "t": "Red and yellow mixed together made orange!",
-  "c": "audio/el/witch_candy/en/nar_dc6c04aea5.mp3"
+  "t": "Mixing red and yellow made orange!",
+  "c": "audio/el/witch_candy/en/nar_147f0f124c.mp3"
  },
  "노랑이랑 파랑을 섞었더니 초록색이 됐어요!": {
-  "t": "Yellow and blue mixed together made green!",
-  "c": "audio/el/witch_candy/en/nar_c522eae492.mp3"
+  "t": "Mixing yellow and blue made green!",
+  "c": "audio/el/witch_candy/en/nar_d23949f1bc.mp3"
  },
  "빨강이랑 파랑을 섞었더니 보라색이 됐어요!": {
-  "t": "Red and blue mixed together made purple!",
-  "c": "audio/el/witch_candy/en/nar_dfaa090a21.mp3"
+  "t": "Mixing red and blue made purple!",
+  "c": "audio/el/witch_candy/en/nar_e74150e622.mp3"
  },
  "빨강이랑 초록을 섞었더니 갈색이 됐어요!": {
-  "t": "Red and green mixed together made brown!",
-  "c": "audio/el/witch_candy/en/nar_3100f126b7.mp3"
+  "t": "Mixing red and green made brown!",
+  "c": "audio/el/witch_candy/en/nar_6efbd46327.mp3"
  },
  "초록이랑 파랑을 섞었더니 청록색이 됐어요!": {
-  "t": "Green and blue mixed together made teal!",
-  "c": "audio/el/witch_candy/en/nar_7eb39bdd78.mp3"
+  "t": "Mixing green and blue made blue-green!",
+  "c": "audio/el/witch_candy/en/nar_bdfea72813.mp3"
  },
  "빨강만 넣었더니 빨간 딸기 사탕이 됐어요!": {
   "t": "Only red went in, so it became a red strawberry candy!",
@@ -317,8 +323,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/nar_a905601b0e.mp3"
  },
  "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.": {
-  "t": "Pop! Candies came popping out of the cauldron.",
-  "c": "audio/el/witch_candy/en/nar_7c3efea58b.mp3"
+  "t": "Pop! Candy popped out of the pot!",
+  "c": "audio/el/witch_candy/en/nar_01c4e936e1.mp3"
  },
  "먼저 먹어 봐.": {
   "t": "You try one first.",
@@ -401,8 +407,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/name/04c89d7b41.mp3"
  },
  "뿅! 다현이 등에 박쥐 날개가 돋았어요!": {
-  "t": "Poof! On Dahyun's back, bat wings sprouted!",
-  "c": "audio/el/witch_candy/en/name/55880cd3bd.mp3"
+  "t": "Poof! Dahyun grew bat wings!",
+  "c": "audio/el/witch_candy/en/name/5c639bd91d.mp3"
  },
  "뿅! 다현이 입에 초콜릿 수염이 났어요!": {
   "t": "Poof! Dahyun grew a chocolate moustache!",
@@ -441,8 +447,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/witch_3432a96314.mp3"
  },
  "길을 데굴데굴 굴러가다 호박 등에 통!": {
-  "t": "She rolled and rolled down the street and bonked into a pumpkin lantern!",
-  "c": "audio/el/witch_candy/en/nar_8e35e93283.mp3"
+  "t": "She rolled and rolled, then bonked into a pumpkin lantern!",
+  "c": "audio/el/witch_candy/en/nar_ba226143da.mp3"
  },
  "뒤뚱뒤뚱, 호박이도 뒤뚱뒤뚱.": {
   "t": "Waddle, waddle, and Pumpkin the cat waddled too.",
@@ -453,20 +459,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/nar_ca882dc844.mp3"
  },
  "폴짝, 폴짝, 폴짝! 지붕 위에서 손을 흔들었어요.": {
-  "t": "Hop, hop, hop! She waved from up on the roof.",
-  "c": "audio/el/witch_candy/en/nar_5e596d6d47.mp3"
+  "t": "Hop, hop, hop! She waved from the roof.",
+  "c": "audio/el/witch_candy/en/nar_cacd41b33d.mp3"
  },
  "다현이 덕분에 깜깜한 길이 환해졌어요.": {
   "t": "Thanks to Dahyun, the dark street grew bright.",
   "c": "audio/el/witch_candy/en/name/cc5ebf70a4.mp3"
  },
  "박쥐 친구들이랑 달 앞을 빙글 돌았어요.": {
-  "t": "She circled in front of the moon with her bat friends.",
-  "c": "audio/el/witch_candy/en/nar_b72a57c69c.mp3"
+  "t": "She flew in circles by the moon with her bat friends.",
+  "c": "audio/el/witch_candy/en/nar_33661393cc.mp3"
  },
  "납작해졌다가… 뿅!": {
-  "t": "She went flat as a pancake... then poof!",
-  "c": "audio/el/witch_candy/en/nar_e80f5d8fe5.mp3"
+  "t": "She went flat... then poof!",
+  "c": "audio/el/witch_candy/en/nar_a004766ccf.mp3"
  },
  "어디 가!": {
   "t": "Where are you going!",
@@ -497,20 +503,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/witch_16c10a98e4.mp3"
  },
  "한 번 더 하려면 솥을 톡 눌러요.": {
-  "t": "To go one more time, tap the cauldron.",
-  "c": "audio/el/witch_candy/en/nar_856b3a2919.mp3"
+  "t": "To do it again, tap the pot.",
+  "c": "audio/el/witch_candy/en/nar_bcfb21066e.mp3"
  },
  "솥 물이 쏴아, 다시 맑아졌어요.": {
-  "t": "Whoosh, the cauldron water turned clear again.",
-  "c": "audio/el/witch_candy/en/nar_6cefab45ac.mp3"
+  "t": "Whoosh, the water in the pot turned clear again.",
+  "c": "audio/el/witch_candy/en/nar_12b162b2e5.mp3"
  },
  "마지막 주문은 빨강, 노랑, 파랑! 세 가지를 넣어 보자.": {
   "t": "The last spell is red, yellow and blue! Let's put in all three.",
   "c": "audio/el/witch_candy/en/witch_0705fc18db.mp3"
  },
  "전부 다요?": {
-  "t": "Every single one?",
-  "c": "audio/el/witch_candy/en/kid_bf7f008abc.mp3"
+  "t": "All of them?",
+  "c": "audio/el/witch_candy/en/kid_444f6d5b59.mp3"
  },
  "이번엔 빨강, 노랑, 파랑 다 넣어요! 톡 눌러요.": {
   "t": "This time, put in red, yellow and blue, all of them! Tap!",
@@ -549,8 +555,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/witch_6a9c6f6214.mp3"
  },
  "솥에서 사탕이 퐁퐁퐁 쏟아졌어요. 모두 하나씩… 마녀는 두 개!": {
-  "t": "Candy came pouring out of the cauldron, pop, pop, pop. One for everyone... and two for the witch!",
-  "c": "audio/el/witch_candy/en/nar_406b76e9da.mp3"
+  "t": "Candy poured out of the pot, pop, pop, pop. One for everyone... and two for the witch!",
+  "c": "audio/el/witch_candy/en/nar_a47fa55173.mp3"
  },
  "히히, 나는 두 개!": {
   "t": "Hee hee, two for me!",
@@ -565,8 +571,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/nar_1049d08818.mp3"
  },
  "다현이 덕분에 사탕이 가득! 내년에도 같이 섞자.": {
-  "t": "Thanks to Dahyun, we have candy galore! Let's mix again next year.",
-  "c": "audio/el/witch_candy/en/name/1ab3257558.mp3"
+  "t": "Thanks to Dahyun, we have lots of candy! Let's mix again next year.",
+  "c": "audio/el/witch_candy/en/name/694f69c2b7.mp3"
  },
  "네! 다음엔 다른 색으로요!": {
   "t": "Yes! Next time, with different colours!",
@@ -577,8 +583,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/nar_bb6d20c5cb.mp3"
  },
  "초록이랑 노랑을 섞었더니 연두색이 됐어요!": {
-  "t": "Green and yellow mixed together made lime green!",
-  "c": "audio/el/witch_candy/en/nar_dd483740b3.mp3"
+  "t": "Mixing green and yellow made yellow-green!",
+  "c": "audio/el/witch_candy/en/nar_4a11ee6376.mp3"
  },
  "초록만 넣었더니 초록 악어 사탕이 됐어요!": {
   "t": "Only green went in, so it became a green crocodile candy!",
@@ -593,8 +599,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/kid_c6a24ee8b5.mp3"
  },
  "뿅! 다현이가 동그란 연두 키위가 됐어요!": {
-  "t": "Poof! Dahyun turned into a round lime-green kiwi!",
-  "c": "audio/el/witch_candy/en/name/1572ea43f7.mp3"
+  "t": "Poof! Dahyun turned into a round yellow-green kiwi!",
+  "c": "audio/el/witch_candy/en/name/592619041e.mp3"
  },
  "보송보송… 간지러워! 히히!": {
   "t": "So fuzzy... it tickles! Hee hee!",
@@ -617,8 +623,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/witch_candy/en/nar_5318e8a8c6.mp3"
  },
  "뿅! 다현이가 청록 개구리가 됐어요!": {
-  "t": "Poof! Dahyun turned into a teal frog!",
-  "c": "audio/el/witch_candy/en/name/ca428aa5f3.mp3"
+  "t": "Poof! Dahyun turned into a blue-green frog!",
+  "c": "audio/el/witch_candy/en/name/7adcbc56e8.mp3"
  }
 });
 Object.assign(VOICE_LINES_EN, {

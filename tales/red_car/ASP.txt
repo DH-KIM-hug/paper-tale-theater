@@ -59,3 +59,14 @@ layer_meadow: 1.0467
 layer_ladybug: 1.105
 layer_snail: 1.345
 layer_sand_tools: 1.0617
+child_bed: 0.6667
+layer_lights_sil: 4.3062
+layer_blocks_sil: 0.98
+prop_house_crayon: 0.84
+layer_bricks: 1.2367
+layer_yarn: 1.22
+layer_doll_teddy_giant: 0.7317
+layer_doll_rabbit: 0.5417
+layer_doll_duck: 0.69
+layer_doll_elephant: 0.975
+layer_tyres: 0.9433

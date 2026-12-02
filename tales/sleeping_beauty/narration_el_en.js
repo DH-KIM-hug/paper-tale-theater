@@ -5,24 +5,24 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sleeping_beauty/en/nar_7f48b57765.mp3"
  },
  "온 나라 사람들을 불러 잔치를 열자!": {
-  "t": "Let's invite the whole kingdom and hold a feast!",
-  "c": "audio/el/sleeping_beauty/en/king_505df9b620.mp3"
+  "t": "Let's invite everyone in the kingdom to a big party!",
+  "c": "audio/el/sleeping_beauty/en/king_21e3f7df17.mp3"
  },
  "아기는 까르르 웃었어요.": {
   "t": "The baby giggled, tee-hee!",
   "c": "audio/el/sleeping_beauty/en/nar_19b910deb5.mp3"
  },
  "요정 일곱 명을 아기의 대모로 모셨어요. 금 접시도 일곱 개 놓았지요.": {
-  "t": "Seven fairies were invited to be the baby's godmothers. Seven golden plates were set out for them.",
-  "c": "audio/el/sleeping_beauty/en/nar_f1d5fbb217.mp3"
+  "t": "The king and queen invited seven fairies to be the baby's godmothers. They set out seven golden plates, too.",
+  "c": "audio/el/sleeping_beauty/en/nar_591edbdef5.mp3"
  },
  "그런데 저기, 요정이 한 명 더 왔어요!": {
   "t": "But look, over there! One more fairy has come!",
   "c": "audio/el/sleeping_beauty/en/nar_89f3923df1.mp3"
  },
  "요정과 금 접시, 어느 쪽이 더 많아요? 더 많은 쪽을 톡 눌러요.": {
-  "t": "Fairies or golden plates, which are there more of? Tap the side that has more.",
-  "c": "audio/el/sleeping_beauty/en/nar_0f341d833d.mp3"
+  "t": "Which has more, the fairies or the plates? Tap the side with more.",
+  "c": "audio/el/sleeping_beauty/en/nar_ca4533f121.mp3"
  },
  "접시 하나에 요정 한 명… 어, 요정이 남았어요. 요정이 더 많아요. 다시 골라 봐요.": {
   "t": "One plate for one fairy... oh, a fairy is left over. There are more fairies. Try again.",
@@ -49,8 +49,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sleeping_beauty/en/nar_41e993ef15.mp3"
  },
  "탑에 너무 오래 살아서 모두가 잊어버린 요정이었어요.": {
-  "t": "It was the fairy who had lived in a tower so long that everyone had forgotten her.",
-  "c": "audio/el/sleeping_beauty/en/nar_1abe786313.mp3"
+  "t": "It was a fairy who lived in a tower. She lived there so long that everyone forgot her.",
+  "c": "audio/el/sleeping_beauty/en/nar_02f4c5b43d.mp3"
  },
  "내 접시는 없구나… 나만 빼놓다니.": {
   "t": "There is no plate for me... They left me out.",
@@ -77,8 +77,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sleeping_beauty/en/fyellow_9670c809ee.mp3"
  },
  "사뿐사뿐 춤을 줄게.": {
-  "t": "I give you light, graceful dancing.",
-  "c": "audio/el/sleeping_beauty/en/fgreen_7148b12073.mp3"
+  "t": "I give you light, pretty dancing.",
+  "c": "audio/el/sleeping_beauty/en/fgreen_f635806fc4.mp3"
  },
  "꾀꼬리 같은 노래를 줄게.": {
   "t": "I give you a song like a songbird.",
@@ -93,36 +93,36 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sleeping_beauty/en/nar_d9ff0c3e74.mp3"
  },
  "열여섯 살이 되면 물레 바늘에 찔려 영영 깨어나지 않는 깊은 잠에 빠질 거야.": {
-  "t": "When she turns sixteen, she will prick her finger on a spindle and fall into a deep sleep from which she will never wake.",
-  "c": "audio/el/sleeping_beauty/en/old_69b15743be.mp3"
+  "t": "When she turns sixteen, she will prick her finger on a spinning wheel. She will fall into a deep sleep and never wake up.",
+  "c": "audio/el/sleeping_beauty/en/old_6edfea1c3f.mp3"
  },
  "영영이 아니에요. 백 년이 지나면 깨어날 거예요. 그리고 왕자님이 올 거예요.": {
-  "t": "Not never. After a hundred years she will wake up. And a prince will come.",
-  "c": "audio/el/sleeping_beauty/en/young_3dda96a578.mp3"
+  "t": "Not forever. After a hundred years, she will wake up. And a prince will come.",
+  "c": "audio/el/sleeping_beauty/en/young_dbfad57a56.mp3"
  },
  "온 나라의 물레를 모두 치워라!": {
-  "t": "Take away every spindle in the whole kingdom!",
-  "c": "audio/el/sleeping_beauty/en/king_4c3faa2241.mp3"
+  "t": "Take away every spinning wheel in the whole kingdom!",
+  "c": "audio/el/sleeping_beauty/en/king_a50306f956.mp3"
  },
  "사람들은 마을의 물레를 모두 거두었어요. 탑 꼭대기까지는 소식이 닿지 않았지요.": {
-  "t": "People gathered up every spindle in the villages. But the news never reached the top of the tower.",
-  "c": "audio/el/sleeping_beauty/en/nar_a823716577.mp3"
+  "t": "People took all the spinning wheels from the villages. But the news did not reach the top of the tower.",
+  "c": "audio/el/sleeping_beauty/en/nar_a2412e0b2f.mp3"
  },
  "공주님이 열여섯 살이 되던 날, 왕과 왕비는 멀리 나들이를 갔어요.": {
-  "t": "On the day the princess turned sixteen, the king and queen went away on a journey.",
-  "c": "audio/el/sleeping_beauty/en/nar_9de8e03d31.mp3"
+  "t": "On the princess's sixteenth birthday, the king and queen went on a trip.",
+  "c": "audio/el/sleeping_beauty/en/nar_7e1ce5f94d.mp3"
  },
  "공주님은 성 구석구석을 돌아다니다 탑 꼭대기까지 올라갔어요.": {
-  "t": "The princess wandered all around the castle, and climbed up to the very top of the tower.",
-  "c": "audio/el/sleeping_beauty/en/nar_25184264a8.mp3"
+  "t": "The princess went all around the castle. Then she climbed to the top of the tower.",
+  "c": "audio/el/sleeping_beauty/en/nar_b4c4b8c626.mp3"
  },
  "할머니, 뭐 하세요?": {
   "t": "Grandma, what are you doing?",
   "c": "audio/el/sleeping_beauty/en/princess_82af47cf25.mp3"
  },
  "실을 잣고 있단다. 물레를 치우라는 말은 못 들었거든.": {
-  "t": "I'm spinning thread, dear. Nobody told me the spindles had to go.",
-  "c": "audio/el/sleeping_beauty/en/granny_3840994126.mp3"
+  "t": "I'm spinning thread, dear. No one told me to put my spinning wheel away.",
+  "c": "audio/el/sleeping_beauty/en/granny_127072bbc6.mp3"
  },
  "할머니가 실을 잣고 있어요. 제일 긴 실은 어느 것일까요? 톡 눌러요.": {
   "t": "Grandma is spinning thread. Which thread is the longest? Tap it.",
@@ -169,16 +169,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sleeping_beauty/en/granny_6d4ded7073.mp3"
  },
  "우리 아가, 막내 요정 말대로 백 년을 자는구나.": {
-  "t": "My darling, just as the youngest fairy said, you will sleep a hundred years.",
-  "c": "audio/el/sleeping_beauty/en/queen_7e4740704f.mp3"
+  "t": "My darling, the youngest fairy was right. You will sleep for a hundred years.",
+  "c": "audio/el/sleeping_beauty/en/queen_942d13d7a1.mp3"
  },
  "공주님이 혼자 깨면 외로울 거야. 모두 함께 자요.": {
   "t": "The princess would be lonely waking up alone. Let's all sleep together.",
   "c": "audio/el/sleeping_beauty/en/young_24ea82c180.mp3"
  },
  "촛불도 잠들고, 성 둘레에는 가시덤불이 높이높이 자랐어요.": {
-  "t": "The candles went to sleep too, and all around the castle, a thorn hedge grew higher and higher.",
-  "c": "audio/el/sleeping_beauty/en/nar_c6ee03ca31.mp3"
+  "t": "The candles went to sleep too. All around the castle, thorns grew higher and higher.",
+  "c": "audio/el/sleeping_beauty/en/nar_d42091a65e.mp3"
  },
  "백 년이 흘렀어요. 낮과 밤이 몇 번이나 지났을까요.": {
   "t": "A hundred years went by. How many days and nights passed?",
@@ -241,8 +241,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sleeping_beauty/en/nar_21625c18ea.mp3"
  },
  "바로 그때, 백 년이 꽉 찼어요. 공주님이 스스로 눈을 떴어요.": {
-  "t": "Just then, the hundred years were up. The princess opened her eyes all by herself.",
-  "c": "audio/el/sleeping_beauty/en/nar_d3ce40f137.mp3"
+  "t": "Just then, the hundred years were over. The princess opened her eyes by herself.",
+  "c": "audio/el/sleeping_beauty/en/nar_e8d2274bcf.mp3"
  },
  "왕자님이세요? 오래 기다렸어요.": {
   "t": "Is that you, Prince? I've waited so long.",
@@ -257,8 +257,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sleeping_beauty/en/nar_b3b42daa6e.mp3"
  },
  "그날 저녁 예배당에서 결혼식을 올렸지요. 이번에는 요정 여덟 명을 모두 불렀어요. 접시도 여덟 개!": {
-  "t": "That evening they were married in the chapel. This time, all eight fairies were invited. And eight plates, too!",
-  "c": "audio/el/sleeping_beauty/en/nar_e8be84de7c.mp3"
+  "t": "That evening they had a wedding in the chapel. This time, they invited all eight fairies. And eight plates, too!",
+  "c": "audio/el/sleeping_beauty/en/nar_c24f2314d8.mp3"
  },
  "나도 불러 줘서 고마워.": {
   "t": "Thank you for inviting me too.",

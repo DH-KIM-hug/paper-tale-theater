@@ -1,20 +1,20 @@
 /* magpie — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "옛날 옛날, 마음씨 고운 선비가 과거를 보러 먼 길을 떠났어요.": {
-  "t": "Once upon a time, a kind young scholar set off on a long journey to take the royal exam.",
-  "c": "audio/el/magpie/en/nar_f446effa7c.mp3"
+  "t": "Once upon a time, a kind scholar walked far to take an official test.",
+  "c": "audio/el/magpie/en/nar_6d4e990a6f.mp3"
  },
  "저벅저벅. 산 넘고 물 건너, 선비는 깊은 산속으로 들어갔어요.": {
-  "t": "Step, step. Over hills and across streams, the scholar walked deep into the mountains.",
-  "c": "audio/el/magpie/en/nar_be5975fed8.mp3"
+  "t": "Step, step. Over hills and streams, the scholar walked deep into the mountains.",
+  "c": "audio/el/magpie/en/nar_30b2301b3f.mp3"
  },
  "까악, 까악! 도와주세요!": {
   "t": "Caw, caw! Please help us!",
   "c": "audio/el/magpie/en/mom_e6ad9b3b9b.mp3"
  },
  "큰 소나무 위 둥지에 아기 까치들이 있어요. 그런데 구렁이가 스르르 올라가고 있어요!": {
-  "t": "High in the big pine tree was a nest of baby magpies. And a big snake was slithering up toward it!",
-  "c": "audio/el/magpie/en/nar_214af5c6e4.mp3"
+  "t": "Baby magpies are in a nest high up in the pine tree. A big snake is creeping up toward them!",
+  "c": "audio/el/magpie/en/nar_a5215d9e93.mp3"
  },
  "안 돼! 내가 아기 까치들을 지켜 줄게.": {
   "t": "Oh no! I will keep the baby magpies safe.",
@@ -25,18 +25,18 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/magpie/en/nar_c8c5f5eff0.mp3"
  },
  "쉬익, 탁! 화살이 구렁이 바로 옆 나무에 꽂혔어요.": {
-  "t": "Whoosh, thunk! The arrow struck the tree right beside the snake.",
-  "c": "audio/el/magpie/en/nar_5f6501d16a.mp3"
+  "t": "Whoosh, thunk! The arrow hit the tree right beside the snake.",
+  "c": "audio/el/magpie/en/nar_53fcdde21e.mp3"
  },
  "깜짝 놀란 구렁이는 스르르 숲으로 달아났어요.": {
-  "t": "The startled snake slithered away into the forest.",
-  "c": "audio/el/magpie/en/nar_6764cf796a.mp3"
+  "t": "The scared snake slid away into the forest.",
+  "c": "audio/el/magpie/en/nar_8783c278ae.mp3"
  },
  "고맙습니다, 선비님! 이 은혜는 꼭 갚을게요.": {
-  "t": "Thank you, kind scholar! We will repay your kindness, we promise.",
+  "t": "Thank you, kind scholar! We will pay you back, we promise.",
   "c": [
    "audio/el/magpie/en/mom_1c5c268d72.mp3",
-   "audio/el/magpie/en/dad_e25364c591.mp3"
+   "audio/el/magpie/en/dad_565ca0c88e.mp3"
   ]
  },
  "둥지 안에서 아기 까치들이 고개를 쏙 내밀었어요.": {
@@ -92,8 +92,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/magpie/en/chick_8a389ecce8.mp3"
  },
  "선비는 빙긋 웃으며 다시 길을 떠났어요.": {
-  "t": "The scholar smiled and went on his way.",
-  "c": "audio/el/magpie/en/nar_19d552c6b5.mp3"
+  "t": "The scholar smiled and walked on.",
+  "c": "audio/el/magpie/en/nar_2076854546.mp3"
  },
  "어느새 해가 지고, 산길은 캄캄해졌어요.": {
   "t": "Soon the sun went down, and the mountain path grew dark.",
@@ -112,16 +112,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/magpie/en/snake_01dac19357.mp3"
  },
  "고맙습니다. 하룻밤만 신세 질게요.": {
-  "t": "Thank you. Just for one night, if I may.",
-  "c": "audio/el/magpie/en/sch_e02e04c5cd.mp3"
+  "t": "Thank you. I will stay just one night.",
+  "c": "audio/el/magpie/en/sch_81d9c48841.mp3"
  },
  "선비는 따뜻한 방에서 금세 잠이 들었어요.": {
   "t": "In the warm room, the scholar soon fell asleep.",
   "c": "audio/el/magpie/en/nar_b96279f9dd.mp3"
  },
  "한밤중, 선비는 으스스한 기운에 눈을 떴어요.": {
-  "t": "In the middle of the night, the scholar woke with a shiver.",
-  "c": "audio/el/magpie/en/nar_2a023aba61.mp3"
+  "t": "In the middle of the night, the scholar woke up with a spooky feeling.",
+  "c": "audio/el/magpie/en/nar_322f3224f1.mp3"
  },
  "문 앞에 그 여인이 서 있었어요. 그런데… 치마 밑으로 꼬리가 삐죽!": {
   "t": "The woman was standing by the door. But... a tail was peeking out from under her skirt!",
@@ -132,28 +132,28 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/magpie/en/snake_f8536a44e3.mp3"
  },
  "내 남편을 놀라게 한 벌로, 너를 이대로 보내 줄 수는 없어.": {
-  "t": "You frightened my husband. I cannot let you go just like that.",
-  "c": "audio/el/magpie/en/snake_31a8b002cd.mp3"
+  "t": "You scared my husband. I cannot let you go like this.",
+  "c": "audio/el/magpie/en/snake_3a331b1b00.mp3"
  },
  "저는 그저 아기 까치들을 지키려 했을 뿐이에요. 제발 보내 주세요.": {
   "t": "I only wanted to protect the baby magpies. Please, let me go.",
   "c": "audio/el/magpie/en/sch_fbf42e7536.mp3"
  },
  "좋아. 새벽이 오기 전에 저 산 위 절의 종이 세 번 울리면, 너를 놓아주마.": {
-  "t": "Very well. If the temple bell on the mountain rings three times before dawn, I will let you go.",
-  "c": "audio/el/magpie/en/snake_bbdcb39704.mp3"
+  "t": "Okay. If the bell of the temple on the mountain rings three times before dawn, I will let you go.",
+  "c": "audio/el/magpie/en/snake_a8411a126a.mp3"
  },
  "하지만 이 깊은 밤에, 누가 종을 치겠니? 후후…": {
-  "t": "But in the deep of night, who would ring the bell? Hmm hmm...",
-  "c": "audio/el/magpie/en/snake_fa415a08bc.mp3"
+  "t": "But in the middle of the night, who would ring the bell? Hmm hmm...",
+  "c": "audio/el/magpie/en/snake_6059b62907.mp3"
  },
  "종소리… 종이 울려야 해. 어떡하지…": {
   "t": "The bell... the bell has to ring. What can I do...",
   "c": "audio/el/magpie/en/sch_4fc37a8dd7.mp3"
  },
  "그때, 큰 소나무 둥지의 까치 가족은 잠들지 못하고 있었어요.": {
-  "t": "Meanwhile, in the nest in the big pine tree, the magpie family could not sleep.",
-  "c": "audio/el/magpie/en/nar_c5aef9ac14.mp3"
+  "t": "Back at the big pine tree, the magpie family could not sleep.",
+  "c": "audio/el/magpie/en/nar_3b9e18610c.mp3"
  },
  "여보, 선비님이 큰일 났어요! 외딴집의 구렁이 아내가…": {
   "t": "Dear, the scholar is in danger! The snake's wife at the lonely house...",
@@ -184,36 +184,36 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/magpie/en/nar_65e39856ef.mp3"
  },
  "종을 쳐야 해. 우리 머리로, 온 힘을 다해!": {
-  "t": "We must strike the bell. With our heads, with all our might!",
-  "c": "audio/el/magpie/en/dad_c58b6f4689.mp3"
+  "t": "We must hit the bell. With our heads, as hard as we can!",
+  "c": "audio/el/magpie/en/dad_e19cf35a78.mp3"
  },
  "종을 톡 눌러 봐요.": {
   "t": "Tap the bell.",
   "c": "audio/el/magpie/en/nar_423ecdae16.mp3"
  },
  "댕—. 깊고 큰 종소리가 산을 넘어 퍼져 갔어요.": {
-  "t": "Dong... The deep, great sound of the bell rolled over the mountains.",
-  "c": "audio/el/magpie/en/nar_143e0170b6.mp3"
+  "t": "Dong... The deep, big sound of the bell rolled over the mountains.",
+  "c": "audio/el/magpie/en/nar_d62b50981c.mp3"
  },
  "댕—. 두 번째 종소리.": {
   "t": "Dong... The second ring.",
   "c": "audio/el/magpie/en/nar_2c9de7f1e9.mp3"
  },
  "댕—. 세 번째 종소리가 울렸어요.": {
-  "t": "Dong... The third ring sounded.",
-  "c": "audio/el/magpie/en/nar_347ffbef56.mp3"
+  "t": "Dong... The bell rang a third time.",
+  "c": "audio/el/magpie/en/nar_37ad6fe88f.mp3"
  },
  "까치들은 온 힘을 다해 종을 울렸어요.": {
-  "t": "The magpies had rung the bell with all their might.",
-  "c": "audio/el/magpie/en/nar_1eb740fcef.mp3"
+  "t": "The magpies rang the bell as hard as they could.",
+  "c": "audio/el/magpie/en/nar_cd07764e7c.mp3"
  },
  "그리고 힘이 다 빠진 까치들은, 종 아래에 스르르 쓰러져 잠이 들었어요.": {
-  "t": "And then, with no strength left, the magpies sank down beneath the bell and fell asleep.",
-  "c": "audio/el/magpie/en/nar_28ebffb0f9.mp3"
+  "t": "Then the tired magpies sank down under the bell and fell asleep.",
+  "c": "audio/el/magpie/en/nar_ae83a2427c.mp3"
  },
  "멀리서 종소리가 들려왔어요.": {
-  "t": "From far away came the sound of the bell.",
-  "c": "audio/el/magpie/en/nar_d21ae82621.mp3"
+  "t": "A bell rang far away.",
+  "c": "audio/el/magpie/en/nar_b1d1c5234c.mp3"
  },
  "종이… 울렸어. 하나, 둘, 셋.": {
   "t": "The bell... it rang. One, two, three.",
@@ -236,8 +236,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/magpie/en/nar_66e75ac118.mp3"
  },
  "종 아래에, 까치 엄마 아빠가 눈을 감은 채 누워 있었어요.": {
-  "t": "Beneath the bell, Mama and Papa Magpie lay with their eyes closed.",
-  "c": "audio/el/magpie/en/nar_b5f4d50b9b.mp3"
+  "t": "Under the bell, Mama and Papa Magpie were lying with their eyes closed.",
+  "c": "audio/el/magpie/en/nar_88b875b7db.mp3"
  },
  "까치야… 너희였구나. 나를 구하려고…": {
   "t": "Magpies... it was you. You did this to save me...",
@@ -252,8 +252,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/magpie/en/mom_fcc7380aec.mp3"
  },
  "은혜를 갚았으니, 이제 됐어요.": {
-  "t": "We have repaid your kindness. That is enough.",
-  "c": "audio/el/magpie/en/dad_eb816722a7.mp3"
+  "t": "We have paid you back. That is enough.",
+  "c": "audio/el/magpie/en/dad_bb987f4a42.mp3"
  },
  "그때 아기 까치들이 짹짹 울며 날아왔어요.": {
   "t": "Just then, the baby magpies came flying, chirping all the way.",

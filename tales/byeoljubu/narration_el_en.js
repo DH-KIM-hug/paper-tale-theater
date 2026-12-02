@@ -13,8 +13,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/tc/byeoljubu/en/king_e96aca5500.mp3"
  },
  "뭍에 사는 토끼의 간을 드시면 나아요.": {
-  "t": "If you eat the liver of a rabbit that lives on land, you will get better.",
-  "c": "audio/el/byeoljubu/en/doctor_d14a700fff.mp3"
+  "t": "If you eat a land rabbit's liver, you will get better.",
+  "c": "audio/el/byeoljubu/en/doctor_51e6e970d2.mp3"
  },
  "누가 토끼 간을 가져오겠느냐?": {
   "t": "Who will bring me a rabbit's liver?",
@@ -29,8 +29,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/jara_8620bc933b.mp3"
  },
  "걸을 수 있다니까!": {
-  "t": "I can too walk!",
-  "c": "audio/el/byeoljubu/en/octo_a9491836c3.mp3"
+  "t": "But I can walk!",
+  "c": "audio/el/byeoljubu/en/octo_517fd5f6da.mp3"
  },
  "문어는 먹물 속에서 뻐끔뻐끔. 물고기들은 뭍에 가면 숨을 못 쉬어요.": {
   "t": "The octopus puffs and puffs inside his ink cloud. And fish cannot breathe on land.",
@@ -65,8 +65,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/jara_279cc46a43.mp3"
  },
  "자라는 바다 위로 올라왔어요. 햇빛이 눈부셔요.": {
-  "t": "The terrapin came up out of the sea. The sunlight is dazzling.",
-  "c": "audio/el/byeoljubu/en/nar_bbadbe0a08.mp3"
+  "t": "The terrapin came up out of the sea. The sunlight is so bright.",
+  "c": "audio/el/byeoljubu/en/nar_5537782b31.mp3"
  },
  "뭍은 이렇게 환하구나!": {
   "t": "The land is so bright!",
@@ -113,8 +113,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/jara_3c94c12d83.mp3"
  },
  "토끼는 저 바위 뒤에. 가운데로 가시오.": {
-  "t": "The rabbit is behind that rock. Go straight up the middle.",
-  "c": "audio/el/byeoljubu/en/boar_f20500ad7b.mp3"
+  "t": "The rabbit is behind that rock. Take the middle path.",
+  "c": "audio/el/byeoljubu/en/boar_b8772e036d.mp3"
  },
  "가운데 길을 톡 눌러 봐요.": {
   "t": "Tap the path in the middle.",
@@ -129,16 +129,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/jara_7305903b3a.mp3"
  },
  "토끼님, 용궁에 가면 높은 벼슬을 드려요.": {
-  "t": "Mr. Rabbit, come to the sea palace and you will get a high post.",
-  "c": "audio/el/byeoljubu/en/jara_027cc83ecc.mp3"
+  "t": "Mr. Rabbit, come to the sea palace and you will get a big job.",
+  "c": "audio/el/byeoljubu/en/jara_ae2997a97f.mp3"
  },
  "맛있는 것도 잔뜩 있어요.": {
   "t": "And there are lots of tasty treats.",
   "c": "audio/el/byeoljubu/en/jara_a90ce3922f.mp3"
  },
  "벼슬? 맛있는 것? 좋아, 갈래!": {
-  "t": "A high post? Tasty treats? Yes, I will go!",
-  "c": "audio/el/byeoljubu/en/rabbit_c47c2800e6.mp3"
+  "t": "A big job? Tasty treats? Yes, I will go!",
+  "c": "audio/el/byeoljubu/en/rabbit_292b5fcfac.mp3"
  },
  "토끼는 덥석 따라나섰어요. 좋은 것만 생각했거든요.": {
   "t": "The rabbit followed right away. He only thought about the good things.",
@@ -209,8 +209,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/rabbit_e1d54476bd.mp3"
  },
  "자, 용왕님께 가요.": {
-  "t": "Now, let us go to the Dragon King.",
-  "c": "audio/el/byeoljubu/en/jara_34cc254127.mp3"
+  "t": "Now, let's go to the Dragon King.",
+  "c": "audio/el/byeoljubu/en/jara_5e390bc520.mp3"
  },
  "토끼야, 잘 왔다. 너의 간을 다오.": {
   "t": "Rabbit, welcome. Give me your liver.",
@@ -229,16 +229,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/rabbit_9fdc8f8566.mp3"
  },
  "토끼는 그제야 알았어요. 자라가 거짓말을 한 거예요.": {
-  "t": "Only then did the rabbit understand. The terrapin had told a lie.",
-  "c": "audio/el/byeoljubu/en/nar_96ca46f8de.mp3"
+  "t": "At last, the rabbit understood. The terrapin had told a lie.",
+  "c": "audio/el/byeoljubu/en/nar_895f8b45cd.mp3"
  },
  "어떡하지… 겁먹지 말고 생각하자.": {
   "t": "What do I do... Do not be scared. Think.",
   "c": "audio/el/byeoljubu/en/rabbit_aaa7488001.mp3"
  },
  "용왕님, 저는 간을 꺼내서 산속 바위에 널어 두고 왔어요.": {
-  "t": "Your Majesty, I took my liver out and left it drying on a rock in the mountains.",
-  "c": "audio/el/byeoljubu/en/rabbit_f7e0105ad0.mp3"
+  "t": "Your Majesty, I took my liver out. I left it to dry on a rock in the mountains.",
+  "c": "audio/el/byeoljubu/en/rabbit_851215c952.mp3"
  },
  "자라님이 미리 말을 안 해 줬어요. 가서 가져올게요!": {
   "t": "The terrapin did not tell me before. I will go and get it!",
@@ -253,16 +253,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/nar_1cd6818dc8.mp3"
  },
  "제가 모시고 다녀오겠습니다.": {
-  "t": "I will take him there and back.",
-  "c": "audio/el/byeoljubu/en/jara_2bbd8c010a.mp3"
+  "t": "I will go with him and come back.",
+  "c": "audio/el/byeoljubu/en/jara_27740e245e.mp3"
  },
  "자라는 토끼를 업고 다시 뭍으로 갔어요.": {
   "t": "The terrapin carried the rabbit back to land.",
   "c": "audio/el/byeoljubu/en/nar_6be61843ae.mp3"
  },
  "자라님, 간을 꺼내 놓고 다니는 동물이 어디 있어요? 하하!": {
-  "t": "Mr. Terrapin, what animal takes its liver out and leaves it behind? Ha ha!",
-  "c": "audio/el/byeoljubu/en/rabbit_370e0fe70f.mp3"
+  "t": "Mr. Terrapin, what animal takes its liver out? Ha ha!",
+  "c": "audio/el/byeoljubu/en/rabbit_510ebe3b3a.mp3"
  },
  "이제 달콤한 말엔 안 속을 거야!": {
   "t": "I will never be fooled by sweet words again!",

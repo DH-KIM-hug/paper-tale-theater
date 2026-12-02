@@ -9,8 +9,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/frog/en/nar_8f091ce088.mp3"
  },
  "아기 개구리들이 기지개를 쭉, 눈을 깜빡깜빡 떴어요.": {
-  "t": "The baby frogs stretched, s-t-r-e-t-c-h, and blinked their eyes open, blink, blink.",
-  "c": "audio/el/frog/en/nar_fe1ae80a17.mp3"
+  "t": "The baby frogs stretched way up high and blinked their eyes open, blink, blink.",
+  "c": "audio/el/frog/en/nar_9a953db5bc.mp3"
  },
  "엄마개구리가 말했어요. \"얘들아, 멀리 가면 안 된다~\"": {
   "t": "Mama Frog said. \"Children, don't go far away~\"",
@@ -28,8 +28,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/frog/en/nar_514286b27a.mp3"
  },
  "풀잎이 살랑살랑, 아기 개구리들은 신이 나서 폴짝폴짝 뛰었어요.": {
-  "t": "The grass swayed gently, swish, swish, and the baby frogs hopped about happily, hop, hop.",
-  "c": "audio/el/frog/en/nar_8483b1bdb7.mp3"
+  "t": "The grass swayed, swish, swish. The baby frogs hopped about happily, hop, hop.",
+  "c": "audio/el/frog/en/nar_2b63af74a4.mp3"
  },
  "어? 눈앞에 커다란 무언가가 있어요!": {
   "t": "Oh? Something huge is right in front of us!",
@@ -40,8 +40,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/frog/en/nar_2c95c772e0.mp3"
  },
  "풀밭에 멈춰 선 아기 개구리들은 커다란 몸을 올려다보았어요.": {
-  "t": "The baby frogs stood in the meadow and looked up at the huge animal.",
-  "c": "audio/el/frog/en/nar_ecfa87f457.mp3"
+  "t": "The baby frogs looked up at the huge animal in the meadow.",
+  "c": "audio/el/frog/en/nar_2c1ff87764.mp3"
  },
  "이건 뭘까요? 꼬리일까요, 나무일까요?": {
   "t": "What could this be? A tail or a tree?",
@@ -68,8 +68,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/frog/en/nar_6e2697f6ac.mp3"
  },
  "커다란 황소였어요! 아기 개구리들은 깜짝 놀라 도망쳤어요.": {
-  "t": "It was a big, big ox! The baby frogs were so startled, they ran away.",
-  "c": "audio/el/frog/en/nar_a04914e2cb.mp3"
+  "t": "It was a big, big ox! The baby frogs were so scared, they ran away.",
+  "c": "audio/el/frog/en/nar_e533abcee1.mp3"
  },
  "아기 개구리들은 헐레벌떡 연못으로 돌아왔어요.": {
   "t": "The baby frogs came rushing back to the pond, huffing and puffing.",
@@ -91,8 +91,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "개구리보다 오리가, 오리보다 양이, 양보다 황소가 훨씬 커요.": {
-  "t": "A duck is bigger than a frog, a sheep is bigger than a duck, and an ox is much, much bigger than a sheep.",
-  "c": "audio/el/frog/en/nar_aac011bc6c.mp3"
+  "t": "A duck is bigger than a frog. A sheep is bigger than a duck. An ox is much, much bigger than a sheep!",
+  "c": "audio/el/frog/en/nar_c633733903.mp3"
  },
  "연못가에서 엄마개구리는 아기들 앞에 나섰어요.": {
   "t": "By the pond, Mama Frog stepped in front of her babies.",
@@ -106,8 +106,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "후우, 후우! 엄마개구리 배가 볼록볼록, 점점 커졌어요.": {
-  "t": "Puff, puff! Mama Frog's tummy bulged and swelled, bigger and bigger.",
-  "c": "audio/el/frog/en/nar_1c315bb418.mp3"
+  "t": "Puff, puff! Mama Frog's tummy grew and grew, bigger and bigger.",
+  "c": "audio/el/frog/en/nar_251a01bcfc.mp3"
  },
  "\"아직 황소가 더 커요!\"": {
   "t": "\"The ox is still bigger!\"",
@@ -126,8 +126,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/frog/en/nar_0062b09189.mp3"
  },
  "펑! 바람이 푸슈슈 빠지면서 엄마개구리가 하늘로 붕 떠올랐어요.": {
-  "t": "Pop! The air came rushing out, fsss, and Mama Frog shot up into the sky, whoosh!",
-  "c": "audio/el/frog/en/nar_cfa1895e6d.mp3"
+  "t": "Pop! The air rushed out, fsss, and Mama Frog shot up into the sky, whoosh!",
+  "c": "audio/el/frog/en/nar_e6e95e9c49.mp3"
  },
  "푸슈슈슉~ 엄마개구리가 풍선처럼 날아다녀요!": {
   "t": "Fshhhhh~ Mama Frog is flying around like a balloon!",
@@ -138,12 +138,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/frog/en/nar_02366130b8.mp3"
  },
  "엄마개구리는 원래 크기로 돌아왔어요. 어지러워도 깔깔깔 웃었답니다.": {
-  "t": "Mama Frog was back to her normal size. Dizzy as she was, she laughed ha ha ha.",
-  "c": "audio/el/frog/en/nar_3a59fb7bd9.mp3"
+  "t": "Mama Frog was back to her normal size. She was dizzy, but she laughed, ha ha ha!",
+  "c": "audio/el/frog/en/nar_3e4235caef.mp3"
  },
  "그 뒤, 엄마개구리는 아기들과 황소가 있는 풀밭으로 갔어요.": {
-  "t": "Later, Mama Frog went with her babies to the meadow where the ox was.",
-  "c": "audio/el/frog/en/nar_23c71d97ec.mp3"
+  "t": "Later, Mama Frog and her babies went to the meadow. The ox was there.",
+  "c": "audio/el/frog/en/nar_ba3ec2d309.mp3"
  },
  "황소가 몸을 낮추고 다정하게 말했어요. \"크지 않아도 괜찮아. 너는 폴짝 뛰기 선수잖아!\"": {
   "t": "The ox bent down low and said kindly. \"It's okay not to be big. You're a hopping champion!\"",
@@ -157,8 +157,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/frog/en/nar_f1f8ccbbb6.mp3"
  },
  "황소도 따라 뛰어 볼까요? 하나, 둘…": {
-  "t": "Shall the ox try hopping too? One, two...",
-  "c": "audio/el/frog/en/nar_856e9c9fca.mp3"
+  "t": "Will the ox try hopping too? One, two...",
+  "c": "audio/el/frog/en/nar_eb910cb80f.mp3"
  },
  "쿵! 황소는 폴짝 뛰지 못했어요.": {
   "t": "Thud! The ox couldn't hop.",
@@ -177,8 +177,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/frog/en/nar_c4f730fa40.mp3"
  },
  "개굴개굴, 개굴개굴! 반짝이는 별 아래 노랫소리가 울려 퍼졌어요.": {
-  "t": "Ribbit, ribbit! Ribbit, ribbit! Under the twinkling stars, their song rang out across the pond.",
-  "c": "audio/el/frog/en/nar_8faba9f8fd.mp3"
+  "t": "Ribbit, ribbit! Under the twinkling stars, their song rang out across the pond.",
+  "c": "audio/el/frog/en/nar_e5459dc3bc.mp3"
  },
  "개굴개굴~ 노래가 잦아들고, 개구리 가족은 쿨쿨 잠이 들었답니다.": {
   "t": "Ribbit, ribbit~ The song faded away, and the frog family fell fast asleep.",

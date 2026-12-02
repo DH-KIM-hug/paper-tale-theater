@@ -56,8 +56,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "물동이를 톡 눌러 봐요. 콩쥐가 물을 세 번 부어요!": {
-  "t": "Tap the water jar. Kongjwi pours the water three times!",
-  "c": "audio/el/kongjwi/en/nar_5e44451725.mp3"
+  "t": "Tap the bucket. Kongjwi pours the water three times!",
+  "c": "audio/el/kongjwi/en/nar_56a6fb72a9.mp3"
  },
  "물동이를 톡톡톡! 물을 부어요.": {
   "t": "Tap the bucket, tap tap tap! Pour the water.",
@@ -90,9 +90,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "\"겉겨를 벗겨서 쌀을 가져오너라!\" 새엄마가 말했어요.": {
-  "t": "Peel the husks and bring me the rice! said her stepmother.",
+  "t": "Take the shells off and bring me the rice! said her stepmother.",
   "c": [
-   "audio/el/kongjwi/en/step_4b4f44c965.mp3",
+   "audio/el/kongjwi/en/step_83fc878da8.mp3",
    "audio/el/kongjwi/en/nar_8e73cd0ced.mp3"
   ]
  },
@@ -108,8 +108,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "참새들이 콕콕 쪼아서 껍질을 벗겨 주었어요.": {
-  "t": "The sparrows pecked and peeled the husks.",
-  "c": "audio/el/kongjwi/en/nar_eb5767248f.mp3"
+  "t": "The sparrows pecked and peeled off the shells.",
+  "c": "audio/el/kongjwi/en/nar_39d9f9e3fc.mp3"
  },
  "참새를 톡 눌러 봐요. 한 마리씩 세어요!": {
   "t": "Tap the sparrows. Let's count them one by one!",
@@ -124,8 +124,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kongjwi/en/nar_e461309f2d.mp3"
  },
  "이제 콩쥐는 베를 짜야 했어요. 콩쥐는 열심히 베를 짰어요.": {
-  "t": "Now Kongjwi had to weave cloth. She wove very hard.",
-  "c": "audio/el/kongjwi/en/nar_ac5cdd1ad0.mp3"
+  "t": "Now Kongjwi had to weave cloth. She worked very hard.",
+  "c": "audio/el/kongjwi/en/nar_0b17df6a0f.mp3"
  },
  "그때 하늘에서 선녀가 내려왔어요. \"착한 콩쥐야, 선물을 줄게!\"": {
   "t": "Then a fairy came down from the sky. Kind Kongjwi, I have a gift for you!",
@@ -170,13 +170,13 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kongjwi/en/nar_c98572ebaf.mp3"
  },
  "콩쥐를 본 새엄마와 팥쥐는 부끄러워서 부채로 얼굴을 가렸어요.": {
-  "t": "When they saw Kongjwi, her stepmother and Patjwi felt shy and hid their faces behind fans.",
-  "c": "audio/el/kongjwi/en/nar_34fb872062.mp3"
+  "t": "When they saw Kongjwi, her stepmother and Patjwi felt shy and hid behind their fans.",
+  "c": "audio/el/kongjwi/en/nar_6a6172940b.mp3"
  },
  "개울에 빠진 꽃신은 원님에게 닿았어요. \"이 꽃신의 주인을 찾아요!\"": {
-  "t": "The lost shoe reached the magistrate. Let's find who owns this shoe!",
+  "t": "The lost shoe reached the governor. Let's find who owns this shoe!",
   "c": [
-   "audio/el/kongjwi/en/nar_86702d55c9.mp3",
+   "audio/el/kongjwi/en/nar_cd3819fcf3.mp3",
    "audio/el/kongjwi/en/won_7997f018b0.mp3"
   ]
  },
@@ -197,12 +197,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kongjwi/en/nar_7c77963794.mp3"
  },
  "원님이 콩쥐에게 꽃신을 신겨 주었어요. 꼭 맞았어요!": {
-  "t": "The magistrate put the shoe on Kongjwi. It fit perfectly!",
-  "c": "audio/el/kongjwi/en/nar_e579417f41.mp3"
+  "t": "The governor put the shoe on Kongjwi. It fit just right!",
+  "c": "audio/el/kongjwi/en/nar_094fd3bfac.mp3"
  },
  "콩쥐와 원님은 혼례를 올렸어요. 콩쥐는 곱게 차린 신부가 되었어요.": {
-  "t": "Kongjwi and the magistrate got married. Kongjwi became a lovely bride.",
-  "c": "audio/el/kongjwi/en/nar_e6df2564ac.mp3"
+  "t": "Kongjwi and the governor got married. Kongjwi became a lovely bride.",
+  "c": "audio/el/kongjwi/en/nar_50404e5258.mp3"
  },
  "\"콩쥐야, 그동안 미안했어.\" 새엄마와 팥쥐가 고개를 숙였어요.": {
   "t": "Kongjwi, I am sorry for everything. Her stepmother and Patjwi bowed their heads.",

@@ -5,20 +5,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/lion_mouse/en/nar_9021d9456c.mp3"
  },
  "쿨쿨, 드르렁! 사자 코 고는 소리가 풀밭에 울렸어요.": {
-  "t": "Zzz, snore! The sound of the lion snoring rolled across the meadow.",
-  "c": "audio/el/lion_mouse/en/nar_5bd8de8e36.mp3"
+  "t": "Zzz, snore! The lion's snoring filled the meadow.",
+  "c": "audio/el/lion_mouse/en/nar_481ea97c79.mp3"
  },
  "코에서 콧방울이 푸우, 푸우, 커졌다 작아졌다 해요.": {
-  "t": "A bubble on his nose went puff, puff, growing big and then small again.",
-  "c": "audio/el/lion_mouse/en/nar_766372c5a7.mp3"
+  "t": "A bubble on his nose went puff, puff, big, then small.",
+  "c": "audio/el/lion_mouse/en/nar_4098447e1a.mp3"
  },
  "콧방울이 퐁! 그래도 사자는 쿨쿨 자요.": {
   "t": "The nose bubble goes pop! But the lion keeps on sleeping.",
   "c": "audio/el/lion_mouse/en/nar_1639f59557.mp3"
  },
  "사자 갈기가 바람에 살랑살랑 흔들렸어요.": {
-  "t": "The lion's mane swayed softly in the breeze, swish, swish.",
-  "c": "audio/el/lion_mouse/en/nar_baba7cee25.mp3"
+  "t": "The lion's mane moved in the wind, swish, swish.",
+  "c": "audio/el/lion_mouse/en/nar_ba2e8450cf.mp3"
  },
  "사자가 자는 나무 옆 풀밭으로 가 볼까요?": {
   "t": "Shall we visit the grass beside the sleeping lion?",
@@ -71,8 +71,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "생쥐는 덜덜 떨면서도 또박또박 말했어요.": {
-  "t": "The mouse was shaking like a leaf, but he spoke up loud and clear.",
-  "c": "audio/el/lion_mouse/en/nar_1e80a853bd.mp3"
+  "t": "The mouse was shaking, but he spoke clearly.",
+  "c": "audio/el/lion_mouse/en/nar_bd7b54766d.mp3"
  },
  "생쥐가 두 손을 모았어요. \"제발요, 사자님~\"": {
   "t": "The mouse put both hands together. \"Please, Lion, please!\"",
@@ -86,16 +86,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/lion_mouse/en/mouse_d961e07b60.mp3"
  },
  "생쥐를 내려다보던 사자가 물었어요.": {
-  "t": "Looking down at the mouse, the lion asked a question.",
-  "c": "audio/el/lion_mouse/en/nar_8e7311ec09.mp3"
+  "t": "The lion looked down at the mouse and asked.",
+  "c": "audio/el/lion_mouse/en/nar_e8796b7fcb.mp3"
  },
  "\"네가? 나를 도와준다고?\"": {
   "t": "\"You? You'll help me?\"",
   "c": "audio/el/lion_mouse/en/lion_c2168b92bd.mp3"
  },
  "사자는 배를 잡고 껄껄, 땅이 쿵쿵 울리도록 웃었어요.": {
-  "t": "The lion held his belly and roared with laughter, ho, ho, ho, until the ground shook.",
-  "c": "audio/el/lion_mouse/en/nar_84672f1baf.mp3"
+  "t": "The lion held his belly and laughed, ho, ho, ho! The ground shook!",
+  "c": "audio/el/lion_mouse/en/nar_280f336850.mp3"
  },
  "사자가 웃음을 멈추고 앞발을 번쩍 들어 주었어요. \"그래, 가 보렴.\"": {
   "t": "The lion stopped laughing and lifted his big paw. \"All right, off you go.\"",
@@ -112,24 +112,24 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "생쥐는 꼬리를 흔들며 다다다, 풀숲으로 달려갔어요.": {
-  "t": "The mouse waved his tail and scurried off into the grass, pitter-patter, pitter-patter.",
-  "c": "audio/el/lion_mouse/en/nar_05ff1cf977.mp3"
+  "t": "The mouse waved his tail and ran off into the grass, pitter-patter, pitter-patter.",
+  "c": "audio/el/lion_mouse/en/nar_4f012221c7.mp3"
  },
  "생쥐가 떠난 뒤, 두 친구의 크기를 떠올려 볼까요?": {
-  "t": "Now that the mouse has left, shall we think about their sizes?",
-  "c": "audio/el/lion_mouse/en/nar_cd2a4cb989.mp3"
+  "t": "The mouse has gone. Let's think about how big they are!",
+  "c": "audio/el/lion_mouse/en/nar_df5069cbec.mp3"
  },
  "사자 발가락 하나가 생쥐 한 마리만 해요!": {
   "t": "One lion toe is as big as a whole mouse!",
   "c": "audio/el/lion_mouse/en/nar_aab131a4d3.mp3"
  },
  "사자 발자국은 쿵쿵 커다랗고, 생쥐 발자국은 콩콩 조그마해요.": {
-  "t": "The lion's footprints are great big thumps, and the mouse's footprints are teeny tiny taps.",
-  "c": "audio/el/lion_mouse/en/nar_9f66c40625.mp3"
+  "t": "The lion's footprints are big, thump, thump! The mouse's footprints are tiny, tap, tap!",
+  "c": "audio/el/lion_mouse/en/nar_ed3f6a3fa5.mp3"
  },
  "생쥐 이빨은 작지만 아주 튼튼해요. 사각사각 뭐든 갉을 수 있지요.": {
-  "t": "The mouse's teeth are small, but very strong. Nibble, nibble! They can gnaw anything.",
-  "c": "audio/el/lion_mouse/en/nar_693f1de8ea.mp3"
+  "t": "The mouse's teeth are small, but very strong. Nibble, nibble! They can chew through anything.",
+  "c": "audio/el/lion_mouse/en/nar_c8ef7cbb34.mp3"
  },
  "크면 큰 대로, 작으면 작은 대로 다 쓸모가 있어요.": {
   "t": "Big or small, everyone is useful.",
@@ -140,20 +140,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/lion_mouse/en/nar_8795dbd820.mp3"
  },
  "풀밭에 놓인 덫의 그물이 사자를 꽁꽁 감쌌어요.": {
-  "t": "A trap’s net had wrapped tightly around the lion in the grass.",
-  "c": "audio/el/lion_mouse/en/nar_e62318d894.mp3"
+  "t": "The trap's net wrapped tightly around the lion.",
+  "c": "audio/el/lion_mouse/en/nar_44e0e9120e.mp3"
  },
  "사자가 버둥버둥, 그래도 그물이 풀리지 않아요.": {
   "t": "The lion wiggles and wriggles, but the net won't come loose.",
   "c": "audio/el/lion_mouse/en/nar_903371d5b0.mp3"
  },
  "그물은 꽁꽁, 사자는 꼼짝달싹할 수 없었어요.": {
-  "t": "The net was tied up tight, and the lion could not move an inch.",
-  "c": "audio/el/lion_mouse/en/nar_c3af443773.mp3"
+  "t": "The net was tied up tight, and the lion could not move.",
+  "c": "audio/el/lion_mouse/en/nar_538cab97af.mp3"
  },
  "어흥, 어흥! 사자가 슬픈 목소리로 크게 울었어요.": {
-  "t": "Roar, roar! The lion cried out in a sad, loud voice.",
-  "c": "audio/el/lion_mouse/en/nar_3934200967.mp3"
+  "t": "Roar, roar! The lion cried out, sad and loud.",
+  "c": "audio/el/lion_mouse/en/nar_c0d0b353cc.mp3"
  },
  "쫑긋! 생쥐가 사자 목소리를 들었어요.": {
   "t": "Ears up! The mouse heard the lion's voice.",
@@ -168,12 +168,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/lion_mouse/en/mouse_864e847dec.mp3"
  },
  "달빛 아래, 생쥐가 사자를 감싼 그물에 매달렸어요.": {
-  "t": "In the moonlight, the mouse clung to the net around the lion.",
-  "c": "audio/el/lion_mouse/en/nar_91d07d4e0c.mp3"
+  "t": "In the moonlight, the mouse hung on to the net around the lion.",
+  "c": "audio/el/lion_mouse/en/nar_9099cfc1dc.mp3"
  },
  "생쥐가 작은 이빨로 그물을 갉아요. 사각사각, 한 줄씩 끊어요!": {
-  "t": "The mouse gnaws the net with tiny teeth. Nibble, nibble, one rope at a time!",
-  "c": "audio/el/lion_mouse/en/nar_8cb466114d.mp3"
+  "t": "The mouse chews through the net with tiny teeth. Nibble, nibble, one rope at a time!",
+  "c": "audio/el/lion_mouse/en/nar_d616969b8e.mp3"
  },
  "사각사각, 사각사각. 그물 줄이 하나씩 툭, 툭 끊어졌어요.": {
   "t": "Nibble, nibble, nibble, nibble. One by one, the ropes went snap, snap.",
@@ -184,8 +184,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/lion_mouse/en/nar_cc9345d5ac.mp3"
  },
  "마지막 줄이 툭! 끊어지자 그물이 스르르 풀렸어요.": {
-  "t": "Snap! went the last rope, and the net slid loose, sliiide.",
-  "c": "audio/el/lion_mouse/en/nar_3a0a0418c6.mp3"
+  "t": "Snap! The last rope broke, and the net slid loose.",
+  "c": "audio/el/lion_mouse/en/nar_1868a21173.mp3"
  },
  "와아! 사자가 풀려났어요!": {
   "t": "Hooray! The lion is free!",
@@ -204,8 +204,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/lion_mouse/en/mouse_e95cbb928e.mp3"
  },
  "밤이 지나고, 두 친구가 있는 초원에 해가 떴어요.": {
-  "t": "The night passed, and the sun rose over the two friends on the plain.",
-  "c": "audio/el/lion_mouse/en/nar_d4a7503c8b.mp3"
+  "t": "The night passed, and the sun rose over the two friends in the meadow.",
+  "c": "audio/el/lion_mouse/en/nar_1522cafe43.mp3"
  },
  "다음 날 아침, 사자가 생쥐를 등에 태웠어요. \"꽉 잡아!\"": {
   "t": "The next morning, the lion put the mouse on its back. \"Hold tight!\"",
@@ -215,23 +215,23 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "다다다! 사자가 바람처럼 달리고, 생쥐는 갈기를 꼭 붙잡았어요.": {
-  "t": "Thump, thump, thump! The lion ran like the wind, and the mouse held on tight to his mane.",
-  "c": "audio/el/lion_mouse/en/nar_47ad247ed2.mp3"
+  "t": "Thump, thump, thump! The lion ran like the wind. The mouse held his mane tight.",
+  "c": "audio/el/lion_mouse/en/nar_c7157fbfa4.mp3"
  },
  "바람을 가르며 초원을 달려요! 신난다!": {
-  "t": "They race across the meadow through the wind! Yippee!",
+  "t": "They zoom across the meadow, cutting through the wind! Yippee!",
   "c": [
-   "audio/el/lion_mouse/en/nar_8d152dc974.mp3",
+   "audio/el/lion_mouse/en/nar_bdabfb8643.mp3",
    "audio/el/lion_mouse/en/mouse_acba5ccdda.mp3"
   ]
  },
  "둘은 깔깔, 하하 웃으며 초원을 한 바퀴 빙 돌았어요.": {
-  "t": "They giggled and laughed, tee-hee, ha-ha, as they ran one big loop around the meadow.",
-  "c": "audio/el/lion_mouse/en/nar_a2e6ae58f5.mp3"
+  "t": "They giggled, tee-hee, ha-ha, and ran one big loop around the meadow.",
+  "c": "audio/el/lion_mouse/en/nar_45a4b2828d.mp3"
  },
  "그날부터 사자와 생쥐는 둘도 없는 친구가 되었답니다.": {
-  "t": "From that day on, the lion and the mouse were the best of friends.",
-  "c": "audio/el/lion_mouse/en/nar_438c0b84c0.mp3"
+  "t": "From that day on, the lion and the mouse were best friends.",
+  "c": "audio/el/lion_mouse/en/nar_2ffc4a19a3.mp3"
  },
  "작아도 큰 친구를 도울 수 있답니다.": {
   "t": "Even someone small can help a big friend.",

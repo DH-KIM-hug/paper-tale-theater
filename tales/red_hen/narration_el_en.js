@@ -1,8 +1,8 @@
 /* red_hen — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "농장에 빨간 암탉이 살았어요. 병아리 셋이랑요.": {
-  "t": "On a farm lived a little red hen, with her three chicks.",
-  "c": "audio/el/red_hen/en/nar_c2d6a8e829.mp3"
+  "t": "A little red hen lived on a farm with her three chicks.",
+  "c": "audio/el/red_hen/en/nar_11836742dd.mp3"
  },
  "어느 날, 암탉이 밀 씨앗을 찾았어요.": {
   "t": "One day, the hen found some wheat seeds.",
@@ -13,16 +13,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_hen/en/hen_a44575f462.mp3"
  },
  "하암… 난 싫어.": {
-  "t": "Yawn… Not I.",
-  "c": "audio/el/red_hen/en/cat_1b3801786f.mp3"
+  "t": "Yawn… I won't.",
+  "c": "audio/el/red_hen/en/cat_4a45dc8374.mp3"
  },
  "난 싫어, 낮잠 잘래!": {
-  "t": "Not I! I want a nap!",
-  "c": "audio/el/red_hen/en/dog_23571ee79b.mp3"
+  "t": "I won't! I want a nap!",
+  "c": "audio/el/red_hen/en/dog_a4da555f07.mp3"
  },
  "난 싫어… 쩝.": {
-  "t": "Not I… smack, smack.",
-  "c": "audio/el/red_hen/en/pig_260cfec601.mp3"
+  "t": "I won't… smack, smack.",
+  "c": "audio/el/red_hen/en/pig_c07f2efdb8.mp3"
  },
  "암탉은 어떤 마음일까요? 시무룩한 얼굴을 톡 눌러 봐요.": {
   "t": "How does the hen feel? Tap the sad face.",
@@ -57,8 +57,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_hen/en/nar_3aee76d198.mp3"
  },
  "해가 뜨고 지고, 또 뜨고… 밀이 쑥쑥 자랐어요!": {
-  "t": "The sun rose and set, and rose again… and the wheat grew tall!",
-  "c": "audio/el/red_hen/en/nar_d8ea33b537.mp3"
+  "t": "The sun came up and went down, again and again… and the wheat grew tall!",
+  "c": "audio/el/red_hen/en/nar_f6a6698943.mp3"
  },
  "삐약! 키가 커졌다!": {
   "t": "Peep! It got so tall!",
@@ -93,8 +93,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_hen/en/hen_c9dc5376cb.mp3"
  },
  "풍차가 빙글빙글, 밀을 곱게 빻았어요.": {
-  "t": "Round and round went the windmill, grinding the wheat fine.",
-  "c": "audio/el/red_hen/en/nar_7fbe9479e5.mp3"
+  "t": "The windmill went round and round, grinding the wheat into fine flour.",
+  "c": "audio/el/red_hen/en/nar_7aa4abe1c3.mp3"
  },
  "하얀 밀가루다!": {
   "t": "White flour!",
@@ -141,8 +141,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_hen/en/nar_adc4bfc477.mp3"
  },
  "냄새가 마당까지 퍼졌어요. 고양이도, 개도, 돼지도 코를 킁킁.": {
-  "t": "The smell drifted out to the yard. The cat, the dog and the pig went sniff, sniff.",
-  "c": "audio/el/red_hen/en/nar_aa658cfd95.mp3"
+  "t": "The smell went out to the yard. The cat, the dog, and the pig went sniff, sniff.",
+  "c": "audio/el/red_hen/en/nar_5d0de3fab2.mp3"
  },
  "누가 이 빵을 먹어 줄래?": {
   "t": "Who will help me eat this bread?",
@@ -161,8 +161,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_hen/en/pig_be176c7cd4.mp3"
  },
  "아니. 심을 때도, 벨 때도, 만들 때도 너희는 싫다고 했지.": {
-  "t": "No. When I planted, when I cut, and when I baked, you all said, \"Not I.\"",
-  "c": "audio/el/red_hen/en/hen_47d1d64542.mp3"
+  "t": "No. When I planted, cut, and baked, you all said, \"I won't.\"",
+  "c": "audio/el/red_hen/en/hen_5a3cecea17.mp3"
  },
  "그러니 이 빵은 나랑 병아리들이 먹을게.": {
   "t": "So my chicks and I will eat this bread.",
@@ -229,8 +229,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_hen/en/dog_1a6bdf04ed.mp3"
  },
  "씨앗부터 차례대로 보여 줄게.": {
-  "t": "I'll show you, one step at a time, starting with the seeds.",
-  "c": "audio/el/red_hen/en/hen_bf1c1dd55d.mp3"
+  "t": "I'll show you step by step, starting with the seeds.",
+  "c": "audio/el/red_hen/en/hen_9838abb0be.mp3"
  },
  "맨 먼저 심는 건 뭘까요? 톡 눌러 봐요.": {
   "t": "What do we plant first? Tap it.",
@@ -289,8 +289,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_hen/en/nar_e852bcccd8.mp3"
  },
  "반죽을 동글납작하게 펴고…": {
-  "t": "I roll the dough out round and flat…",
-  "c": "audio/el/red_hen/en/hen_7059e29a48.mp3"
+  "t": "I flatten the dough into a round shape…",
+  "c": "audio/el/red_hen/en/hen_4d192d3d67.mp3"
  },
  "달걀은 내가! 내가 낳은 거야.": {
   "t": "The egg is from me! I laid it myself.",
@@ -305,16 +305,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_hen/en/cat_12b200614f.mp3"
  },
  "딸기는 다음 요리에 쓰자!": {
-  "t": "Let's save the strawberries for the next dish!",
-  "c": "audio/el/red_hen/en/cat_5fa7cbd64a.mp3"
+  "t": "Let's save the strawberries for next time!",
+  "c": "audio/el/red_hen/en/cat_a99d0859c7.mp3"
  },
  "토마토는 팬케이크에 안 넣어!": {
   "t": "Tomatoes don't go on pancakes!",
   "c": "audio/el/red_hen/en/dog_0886febeca.mp3"
  },
  "토마토는 다음 요리에 쓰자!": {
-  "t": "Let's save the tomatoes for the next dish!",
-  "c": "audio/el/red_hen/en/dog_cd38f5a48b.mp3"
+  "t": "Let's save the tomatoes for next time!",
+  "c": "audio/el/red_hen/en/dog_0939a8c59d.mp3"
  },
  "꿀이 주르르.": {
   "t": "Drip, drip goes the honey.",
@@ -513,8 +513,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/red_hen/en/hen_541edf3869.mp3"
  },
  "옥수수는 노란 알갱이가 많아요.": {
-  "t": "Corn has lots of yellow kernels.",
-  "c": "audio/el/red_hen/en/hen_455aabd346.mp3"
+  "t": "Corn has lots of little yellow grains.",
+  "c": "audio/el/red_hen/en/hen_511a82fbcd.mp3"
  },
  "딸기는 빨갛고 씨가 콕콕 있어요.": {
   "t": "A strawberry is red, with tiny seeds.",
@@ -531,9 +531,9 @@ Object.assign(NARRATION_CLIPS_EN, {
 });
 Object.assign(VOICE_LINES_EN, {
  "ch_C2": [
-  "audio/el/red_hen/en/cat_5f3264bc85.mp3",
-  "audio/el/red_hen/en/dog_c05cc56f02.mp3",
-  "audio/el/red_hen/en/pig_d974fca270.mp3"
+  "audio/el/red_hen/en/cat_aeb8ac7443.mp3",
+  "audio/el/red_hen/en/dog_49a971dfdb.mp3",
+  "audio/el/red_hen/en/pig_a9892a88d2.mp3"
  ],
  "ch_I_done_sandwich": [
   "audio/el/red_hen/en/hen_ea18b23687.mp3",

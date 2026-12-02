@@ -57,7 +57,7 @@
   },
   {
    "text": "엄마와 빨간 모자는 새끼손가락을 걸었어요.",
-   "en": "Mother and Red Hood hooked their little fingers together."
+   "en": "Mother and Red Hood made a pinky promise."
   },
   {
    "text": "빨간 모자는 콧노래를 부르며 숲길을 걸어요.",
@@ -69,7 +69,7 @@
   },
   {
    "text": "나무 옆에서 늑대가 슬그머니 나왔어요. \"빨간 모자 아가씨, 어디 가니?\"",
-   "en": "The wolf slipped out from beside a tree. Little Red Riding Hood, where are you going?",
+   "en": "The wolf slipped out from beside a tree. Red Hood, where are you going?",
    "segs": [
     [
      "nar",
@@ -77,7 +77,7 @@
     ],
     [
      "wolf",
-     "Little Red Riding Hood, where are you going?",
+     "Red Hood, where are you going?",
      "normal"
     ]
    ]
@@ -99,11 +99,11 @@
   },
   {
    "text": "\"꽃을 따 가면 할머니가 참 좋아하실 텐데~\"",
-   "en": "Grandmother would love it if you picked some flowers~",
+   "en": "Grandmother would love some flowers. Pick some for her~",
    "segs": [
     [
      "wolf",
-     "Grandmother would love it if you picked some flowers~",
+     "Grandmother would love some flowers. Pick some for her~",
      "normal"
     ]
    ]
@@ -125,11 +125,11 @@
   },
   {
    "text": "꽃밭에 알록달록 꽃이 가득해요. 꽃을 같은 색 꽃병에 쏙쏙 담아요!",
-   "en": "The flower field is full of colorful flowers. Put each flower in the vase of the same color!"
+   "en": "Lots of colorful flowers! Put each flower in the vase of the same color!"
   },
   {
    "text": "꽃병마다 꽃다발이 활짝! 빨간 모자는 꽃을 따느라 시간 가는 줄 몰랐어요.",
-   "en": "Bouquets in every vase! Red Hood was so busy picking flowers, she lost track of time."
+   "en": "Bouquets in every vase! Red Hood was busy picking flowers. She forgot all about the time."
   },
   {
    "text": "위에서는 빨간 모자가 꽃을 따요. 아래에서는 늑대가 지름길로 달려가요!",
@@ -141,15 +141,15 @@
   },
   {
    "text": "늑대는 할머니의 잠옷을 입고 침대에 누웠어요.",
-   "en": "The wolf put on Grandmother's nightgown and lay down in her bed."
+   "en": "The wolf put on Grandmother's pajamas and lay down in her bed."
   },
   {
    "text": "빨간 모자는 숲속 할머니 집에 도착했어요. 문을 톡 두드려요!",
-   "en": "Red Hood arrived at Grandmother's house in the forest. Tap to knock on the door!"
+   "en": "Red Hood reached Grandmother's house in the forest. Tap the door to knock!"
   },
   {
    "text": "\"들어오렴~\" 안에서 쉰 목소리가 들렸어요.",
-   "en": "Come in~ A hoarse voice came from inside.",
+   "en": "Come in~ A scratchy voice came from inside.",
    "segs": [
     [
      "wolf",
@@ -158,17 +158,29 @@
     ],
     [
      "nar",
-     "A hoarse voice came from inside."
+     "A scratchy voice came from inside."
     ]
    ]
   },
   {
    "text": "\"할머니, 저 왔어요!\" 그런데 침대에 누운 할머니가 어딘가 이상해요.",
-   "en": "\"Grandma, I'm here!\" But the grandma lying in bed looks a little strange."
+   "en": "Grandma, I'm here! But Grandma in bed looks a little strange.",
+   "segs": [
+    [
+     "hood",
+     "Grandma, I'm here!",
+     "happy"
+    ],
+    [
+     "nar",
+     "But Grandma in bed looks a little strange.",
+     null
+    ]
+   ]
   },
   {
    "text": "벽에 걸린 진짜 할머니 사진과 비교해서 다른 곳을 찾아봐요!",
-   "en": "Compare with the real Grandmother's picture on the wall and find what is different!"
+   "en": "Look at the picture of the real Grandmother on the wall. Find what is different!"
   },
   {
    "text": "빨간 모자는 고개를 갸웃했어요. 또 이상한 곳이 있나 봐요.",
@@ -176,7 +188,7 @@
   },
   {
    "text": "빨간 모자는 깜짝 놀랐어요. 이 사람은 할머니가 아니에요!",
-   "en": "Red Hood was startled. This is not Grandmother!"
+   "en": "Red Hood was surprised. This is not Grandmother!"
   },
   {
    "text": "늑대가 벌떡 일어났어요! 빨간 모자야, 어서 숨어요! 옷장을 톡!",
@@ -210,11 +222,11 @@
   },
   {
    "text": "\"늑대잖아! 이럴 땐 간질간질 간지럼이 최고지!\"",
-   "en": "It's a wolf! At a time like this, a tickle is the best!",
+   "en": "It's a wolf! Tickling is the best!",
    "segs": [
     [
      "hunter",
-     "It's a wolf! At a time like this, a tickle is the best!"
+     "It's a wolf! Tickling is the best!"
     ]
    ]
   },
@@ -224,20 +236,20 @@
   },
   {
    "text": "늑대는 깜짝 놀라서 \"걸음아 날 살려라~\" 하고 창밖으로 달아났어요.",
-   "en": "The wolf was so startled that Run for your life! and he ran away out the window.",
+   "en": "The wolf was so scared! \"Run, run, run!\" he yelled, and he ran out the window.",
    "segs": [
     [
      "nar",
-     "The wolf was so startled that"
+     "The wolf was so scared!"
     ],
     [
      "wolf",
-     "Run for your life!",
+     "Run, run, run!",
      "normal"
     ],
     [
      "nar",
-     "and he ran away out the window."
+     "he yelled, and he ran out the window."
     ]
    ]
   },
@@ -287,7 +299,7 @@
   },
   {
    "text": "빨간 모자는 새끼손가락을 걸고, 오늘 일을 오래오래 기억했어요.",
-   "en": "Red Hood hooked her little finger again, and remembered today for a long, long time."
+   "en": "Red Hood made a pinky promise again. She remembered today for a long, long time."
   },
   {
    "text": "톡! 바구니에 담아요.",
@@ -295,7 +307,7 @@
   },
   {
    "text": "빨간 모자를 톡! 새끼손가락을 걸어요.",
-   "en": "Tap Red Hood! Hook your little finger."
+   "en": "Tap Red Hood! Make a pinky promise!"
   },
   {
    "text": "빨간 모자를 톡톡톡! 한 걸음씩 걸어가요.",
@@ -322,11 +334,11 @@
   },
   {
    "text": "\"네 말을 잘 들으려고 그렇지~\"",
-   "en": "All the better to hear you with~",
+   "en": "So I can hear you better, dear~",
    "segs": [
     [
      "wolf",
-     "All the better to hear you with~",
+     "So I can hear you better, dear~",
      "normal"
     ]
    ]
@@ -344,11 +356,11 @@
   },
   {
    "text": "\"너를 잘 보려고 그렇지~\"",
-   "en": "All the better to see you with~",
+   "en": "So I can see you better, dear~",
    "segs": [
     [
      "wolf",
-     "All the better to see you with~",
+     "So I can see you better, dear~",
      "normal"
     ]
    ]
@@ -366,11 +378,25 @@
   },
   {
    "text": "\"너와 이야기를 나누려고 그렇지~\"",
-   "en": "\"So that I can talk with you, my dear.\""
+   "en": "So I can talk with you, my dear~",
+   "segs": [
+    [
+     "wolf",
+     "So I can talk with you, my dear~",
+     null
+    ]
+   ]
   },
   {
    "text": "\"어흥! 내가 누군지 알겠니?\"",
-   "en": "\"Roar! Do you know who I am?\""
+   "en": "\"Roar! Do you know who I am?\"",
+   "segs": [
+    [
+     "wolf",
+     "Roar! Do you know who I am?",
+     null
+    ]
+   ]
   },
   {
    "text": "사진 속 할머니와 달라 보이는 곳을 톡!",

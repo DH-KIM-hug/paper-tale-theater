@@ -3,7 +3,7 @@ const NARRATION_CLIPS_EN = {};
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
  "백설공주": "Snow White",
- "질투는 마음을 해쳐요": "Jealousy hurts the heart",
+ "질투는 마음을 해쳐요": "Being jealous hurts the heart",
  "깊은 숲": "Deep Forest",
  "작은 집": "Tiny House",
  "작은 식탁": "Tiny Table",
@@ -13,7 +13,7 @@ const TEXT_EN = {
  "침대 여덟 개": "Eight Beds",
  "다시 거울": "The Mirror Again",
  "사과 할머니": "The Apple Granny",
- "유리관": "Glass Coffin",
+ "유리관": "Glass Box",
  "깨어나요": "Waking Up",
  "쑥!": "Poke!",
  "삐걱!": "Creak!",

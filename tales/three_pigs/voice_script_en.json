@@ -14,7 +14,7 @@
   },
   {
    "text": "엄마 돼지가 말했어요. \"이제 너희도 다 컸구나. 세상에 나가서 각자 집을 지어 보렴.\"",
-   "en": "Mother Pig said. You are all grown up now. Go out into the world and build a house of your own.",
+   "en": "Mother Pig said, \"You are all grown up now. Go out into the world and build a house of your own.\"",
    "segs": [
     [
      "nar",
@@ -73,7 +73,7 @@
   },
   {
    "text": "가게에서 바람을 불어 보기로 했어요.",
-   "en": "At the shop, they decided to try blowing wind."
+   "en": "At the shop, they decided to test them with a puff of wind."
   },
   {
    "text": "짚은 훨훨 날아가요. 아주 가벼워요.",
@@ -85,11 +85,11 @@
   },
   {
    "text": "벽돌은 끄떡없어요! 아주 아주 튼튼해요.",
-   "en": "Bricks don't budge! They are very, very strong."
+   "en": "Bricks don't move! They are very, very strong."
   },
   {
    "text": "손가락으로 톡 눌러서 바람을 불어 봐요.",
-   "en": "Tap with your finger to blow the wind."
+   "en": "Tap with your finger to blow some wind!"
   },
   {
    "text": "쌓을 것을 톡톡 눌러요.",
@@ -159,7 +159,7 @@
   },
   {
    "text": "첫째가 말했어요. \"싫어요, 싫어요!\" 늑대가 말했어요. \"그럼 후~ 불어서 날려 버릴 테야!\"",
-   "en": "The first pig said. No, no, no! The wolf said. Then I'll huff and puff and blow it away!",
+   "en": "The first pig said, \"No, no, no!\" The wolf said, \"Then I'll huff and puff and blow it away!\"",
    "segs": [
     [
      "nar",
@@ -206,7 +206,7 @@
   },
   {
    "text": "첫째와 둘째가 말했어요. \"싫어요, 싫어요!\" 늑대가 말했어요. \"그럼 후~ 후~ 불어 주지!\"",
-   "en": "The first and second pigs said. No, no, no! The wolf said. Then I'll huff and puff and blow it down!",
+   "en": "The first and second pigs said, \"No, no, no!\" The wolf said, \"Then I'll huff and puff and blow it down!\"",
    "segs": [
     [
      "nar",
@@ -265,16 +265,12 @@
    "en": "All three brothers were together."
   },
   {
-   "text": "아기 돼지를 톡 눌러요.",
-   "en": "Tap a little pig."
-  },
-  {
    "text": "\"셋이서 함께라서 무섭지 않아!\"",
-   "en": "We're together, all three. I'm not scared!",
+   "en": "We're all together, so I'm not scared!",
    "segs": [
     [
      "pigc",
-     "We're together, all three. I'm not scared!",
+     "We're all together, so I'm not scared!",
      "happy"
     ]
    ]
@@ -316,7 +312,7 @@
   },
   {
    "text": "후~ 후~ 여덟 번이나 불었지만 벽돌 집은 끄떡없어요!",
-   "en": "Huff, puff! He blew eight times, but the brick house did not budge!"
+   "en": "Huff, puff! He blew eight times, but the brick house stayed strong!"
   },
   {
    "text": "늑대는 숨이 차서 털썩 주저앉았어요.",
@@ -371,7 +367,7 @@
   }
  ],
  "ui": {
-  "끄떡없어!": "Not a budge!",
+  "끄떡없어!": "Not even a wobble!",
   "하나": "One",
   "둘": "Two",
   "셋": "Three",

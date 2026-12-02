@@ -1371,7 +1371,8 @@
       band.forEach(a => put(a, SPOT[a.key][0], 500, SPOT[a.key][1]));
       camSnap(500, 280, 1);
     }, cast.dog.pos);
-    await say('길가 풀밭에서 노래 연습을 해요. 당나귀가 먼저 들려줄게요. 잘 듣고 똑같이 톡톡!');
+    await say('길가 풀밭에서 노래 연습을 해요. 당나귀가 먼저 들려줄게요.');
+    await say('잘 듣고 똑같이 톡톡!');
     const PATTERNS = [['dog', 'cat'], ['donkey', 'dog', 'rooster'], ['cat', 'rooster', 'donkey']];
     const ui = el('g', {}, document.getElementById('stage'));
     let laughed = false;
@@ -1480,7 +1481,8 @@
     await say('불빛이 새어 나오는 창문이에요. 그런데 너무 높아서 아무도 안 닿아요.');
     cast.donkey.hop(24); await sleep(250); cast.dog.hop(30); await sleep(250); cast.cat.hop(30); await sleep(250); cast.rooster.hop(34);
     T.pop(TX, 300, '영차!', C.cream);
-    await say('서로 등에 올라서 탑을 쌓아요! 크고 무거운 친구가 맨 아래예요.');
+    await say('서로 등에 올라서 탑을 쌓아요!');
+    await say('크고 무거운 친구가 맨 아래예요.');
     const stacked = [];
     let top = { x: TX, y: TG };
     const tower = () => stacked.forEach((a, i) => setTimeout(() => a.lean.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-5deg)' }, { transform: 'rotate(5deg)' }, { transform: 'rotate(0deg)' }], { duration: 500, iterations: 2 }), i * 60));
@@ -1732,7 +1734,8 @@
     });
     await walk(thief, L(700, 610), 470, 900, false);
     thief.parts.mouth.setAttribute('ry', 8);
-    await say('도둑: "그 집엔 귀신이 할퀴고, 누가 다리를 콕 찌르고, 거인이 쿵 차고, 지붕에선 재판관이 도둑 잡아라! 소리쳤어!"');
+    await say('도둑: "그 집엔 귀신이 할퀴고, 누가 다리를 콕 찌르고, 거인이 쿵 찼어!"');
+    await say('도둑: "지붕에선 재판관이 도둑 잡아라! 소리쳤어!"');
     rb.forEach(r => { r.parts.mouth.setAttribute('ry', 9); r.hop(40, 380); });
     T.pop(500, 200, '으악!', C.bean);
     await sleep(400);

@@ -47,8 +47,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "항아리를 톡 눌러 봐요. 무엇이 몇 개 나오는지 함께 세어요!": {
-  "t": "Tap the jar. Let's count together what comes out and how many!",
-  "c": "audio/el/magic_jar/en/nar_7b44d6c80b.mp3"
+  "t": "Tap the jar. Let's count what comes out, and how many!",
+  "c": "audio/el/magic_jar/en/nar_a2a4ed682a.mp3"
  },
  "괭이가 하나, 둘, 셋! 농부와 아내는 손뼉을 쳤어요.": {
   "t": "One, two, three hoes! The farmer and his wife clapped their hands.",
@@ -99,8 +99,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/magic_jar/en/nar_69b74704ad.mp3"
  },
  "다섯 집 모두 쌀을 받고 활짝 웃었어요. 마을이 함께 행복해졌어요.": {
-  "t": "All five houses got rice and smiled wide. The whole village was happy.",
-  "c": "audio/el/magic_jar/en/nar_a9bb26e1a6.mp3"
+  "t": "All five houses got rice and smiled big. The whole village was happy.",
+  "c": "audio/el/magic_jar/en/nar_178560f362.mp3"
  },
  "소문을 들은 부잣집 주인이 농부를 불렀어요. \"그 항아리를 나한테 빌려주게!\"": {
   "t": "A rich man heard the news and called the farmer. Lend me that jar!",
@@ -110,11 +110,10 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "마음씨 착한 농부는 웃으며 말했어요. \"필요하시면 쓰세요. 잘 쓰고 돌려주세요!\"": {
-  "t": "The kind farmer said with a smile. \"Please use it, and bring it back!\"",
+  "t": "The kind farmer said with a smile. \"Use it if you need it. Please bring it back!\"",
   "c": [
    "audio/el/magic_jar/en/nar_bc2508de20.mp3",
-   "audio/el/magic_jar/en/farmer_e2ff6a88ba.mp3",
-   "audio/el/magic_jar/en/nar_fcbaeb60ba.mp3"
+   "audio/el/magic_jar/en/farmer_1b0ef2061f.mp3"
   ]
  },
  "\"고맙네! 얼른 가져가야지, 헤헤.\" 부자는 항아리를 꼭 안고 달려갔어요.": {
@@ -161,27 +160,23 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Splash! The father fell headfirst into the jar. He was not hurt.",
   "c": "audio/el/magic_jar/en/nar_f2d28abf6b.mp3"
  },
- "\"아버지가 어디 계시지?\" 항아리를 여덟 번 톡톡 눌러서 아버지를 세어 봐요!": {
-  "t": "Where is Father? Tap the jar eight times and count the fathers!",
+ "\"아버지가 어디 계시지?\" 항아리를 톡 눌러 봐요. 무엇이 몇 개 나오는지 함께 세어요!": {
+  "t": "\"Where is Father?\" Tap the jar. Let's count what comes out, and how many!",
   "c": [
    "audio/el/magic_jar/en/rich_92281f0098.mp3",
-   "audio/el/magic_jar/en/nar_b5ca6354b4.mp3"
+   "audio/el/magic_jar/en/nar_9d2d5957be.mp3"
   ]
- },
- "\"아버지가 어디 계시지?\" 항아리를 톡 눌러 봐요. 무엇이 몇 개 나오는지 함께 세어요!": {
-  "t": "\"Where is my father?\" Tap the jar. Let's count together what comes out and how many!",
-  "c": "audio/el/magic_jar/en/nar_9509cc8d00.mp3"
  },
  "아버지가 하나, 둘, 셋, 넷, 다섯, 여섯, 일곱, 여덟! 여덟 명이나 되었어요.": {
   "t": "One, two, three, four, five, six, seven, eight fathers! There were eight of them.",
   "c": "audio/el/magic_jar/en/nar_bf3840933b.mp3"
  },
  "\"내가 진짜 아버지다!\" \"아니야, 내가 진짜야!\" 모두 서로 자기가 진짜라고 우겼어요.": {
-  "t": "I am the real father! No, I am the real one! Each one insisted he was the real father.",
+  "t": "I am the real father! No, I am the real one! Each one said he was the real father.",
   "c": [
    "audio/el/magic_jar/en/father_cc37b31d46.mp3",
    "audio/el/magic_jar/en/father_29977fa96d.mp3",
-   "audio/el/magic_jar/en/nar_6a8dc1c953.mp3"
+   "audio/el/magic_jar/en/nar_529d71fdcd.mp3"
   ]
  },
  "\"배고프다! 밥 줘라!\" 부자는 쟁반을 들고 이리저리 뛰어다녔어요.": {
@@ -192,23 +187,23 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "부자는 지쳐서 외쳤어요. \"이게 다 항아리 때문이야! 이제 그만!\"": {
-  "t": "The rich man was worn out and shouted. It is all because of this jar! Stop!",
+  "t": "The rich man was tired and shouted. It is all because of this jar! Stop!",
   "c": [
-   "audio/el/magic_jar/en/nar_10afc9d418.mp3",
+   "audio/el/magic_jar/en/nar_64bc21f2a6.mp3",
    "audio/el/magic_jar/en/rich_06bf61ffd7.mp3"
   ]
  },
  "쨍그랑! 항아리가 깨지자 일곱 명은 사라지고, 진짜 아버지만 남았어요.": {
-  "t": "Crash! The jar broke. Seven fathers vanished, and only the real father was left.",
-  "c": "audio/el/magic_jar/en/nar_8977dceb1c.mp3"
+  "t": "Crash! The jar broke. Seven fathers went poof, and only the real father was left.",
+  "c": "audio/el/magic_jar/en/nar_351e87ab25.mp3"
  },
  "\"아버지, 죄송해요. 욕심을 부려서 소동이 났어요.\"": {
   "t": "Father, I am sorry. I was greedy, and it made a big mess.",
   "c": "audio/el/magic_jar/en/rich_06d44c41dd.mp3"
  },
  "부자는 농부를 찾아가 사과하고, 가진 것을 마을 사람들과 나누기로 했어요. 함께 잔치를 열어요!": {
-  "t": "The rich man went to the farmer and said sorry. He decided to share what he had with the village. Let us have a party together!",
-  "c": "audio/el/magic_jar/en/nar_91f4a75149.mp3"
+  "t": "The rich man went to the farmer and said sorry. He chose to share his things with the village. Let's have a party together!",
+  "c": "audio/el/magic_jar/en/nar_1abb37ac95.mp3"
  },
  "\"모두 고맙네!\" 모두 둘러앉아 맛있게 먹었어요.": {
   "t": "Thank you, everyone! They all sat together and ate happily.",

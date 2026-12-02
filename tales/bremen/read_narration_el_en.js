@@ -5,8 +5,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/bremen/en/nar_39ffbd0843.mp3"
  },
  "당나귀는 오랫동안 무거운 곡식 자루를 날랐어요. 이제는 힘이 없어요.": {
-  "t": "The donkey had carried heavy sacks of grain for a very long time. Now the donkey was too tired.",
-  "c": "audio/el/bremen/en/nar_875701e1cc.mp3"
+  "t": "The donkey carried heavy sacks of grain for a long time. Now the donkey is too tired.",
+  "c": "audio/el/bremen/en/nar_332b04fbdc.mp3"
  },
  "다리는 후들후들, 귀는 축 늘어졌지요.": {
   "t": "Its legs wobbled, and its long ears drooped down low.",
@@ -17,8 +17,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/bremen/en/miller_a35d92c6eb.mp3"
  },
  "당나귀는 잠깐 슬펐지만, 곧 귀를 쫑긋 세웠어요.": {
-  "t": "The donkey felt sad for a moment, but soon its ears perked right up.",
-  "c": "audio/el/bremen/en/nar_4a2b8d6766.mp3"
+  "t": "The donkey felt sad for a moment, but soon its ears perked up.",
+  "c": "audio/el/bremen/en/nar_9fe5f2bf02.mp3"
  },
  "당나귀: \"괜찮아! 브레멘에 가서 음악가가 될 거야!\"": {
   "t": "Donkey: \"That's okay! I'll go to Bremen and become a musician!\"",
@@ -33,8 +33,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/bremen/en/nar_d6620274c9.mp3"
  },
  "덤불 뒤에서 늙은 강아지가 엉금엉금 나왔어요.": {
-  "t": "Out from behind the bush crawled an old dog, slow and creaky.",
-  "c": "audio/el/bremen/en/nar_56196c30fc.mp3"
+  "t": "An old dog came slowly out from behind the bush.",
+  "c": "audio/el/bremen/en/nar_757088aca5.mp3"
  },
  "강아지가 헉헉, 혀를 쭉 내밀었어요.": {
   "t": "The dog went huff, huff, with a long tongue sticking out.",
@@ -49,8 +49,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/bremen/en/donkey_14072ebea5.mp3"
  },
  "두 친구가 마을 길을 터벅터벅 걷는데, 담장 위에서 소리가 났어요.": {
-  "t": "As the two friends plodded along the village road, a sound came from up on the wall.",
-  "c": "audio/el/bremen/en/nar_60d7d96dbc.mp3"
+  "t": "The two friends walked slowly along the village road. Then a sound came from up on the wall.",
+  "c": "audio/el/bremen/en/nar_5a161b9b8c.mp3"
  },
  "담장 위에서 야옹~": {
   "t": "A meow from up on the wall!",
@@ -72,8 +72,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/bremen/en/cat_beb50c7625.mp3"
  },
  "고양이는 담장에서 사뿐사뿐 뛰어내려 친구들 곁에 섰어요.": {
-  "t": "The cat hopped lightly, pit-pat, down from the wall and stood beside its new friends.",
-  "c": "audio/el/bremen/en/nar_c40b4f15d5.mp3"
+  "t": "The cat hopped down lightly, pit-pat, and stood beside its new friends.",
+  "c": "audio/el/bremen/en/nar_30b4cd70bd.mp3"
  },
  "세 친구가 마을 집 앞을 지나가고 있었어요.": {
   "t": "The three friends were passing a house in the village.",
@@ -96,16 +96,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/bremen/en/donkey_3f76c183e9.mp3"
  },
  "닭은 푸드덕 날아 내려와 친구들 앞에 폴짝 섰어요.": {
-  "t": "The rooster flapped down, flutter, flutter, and hopped right in front of the friends.",
-  "c": "audio/el/bremen/en/nar_22f4f452b2.mp3"
+  "t": "The rooster flew down, flutter, flutter, and hopped in front of the friends.",
+  "c": "audio/el/bremen/en/nar_8dac714986.mp3"
  },
  "당나귀, 강아지, 고양이, 닭. 친구 넷이 모였어요!": {
   "t": "Donkey, dog, cat, and rooster. Four friends together at last!",
   "c": "audio/el/bremen/en/nar_2facfb056d.mp3"
  },
  "친구 넷은 길가 풀밭에서 신나게 노래 연습을 했어요.": {
-  "t": "The four friends practiced their songs on the grassy roadside, full of cheer.",
-  "c": "audio/el/bremen/en/nar_068802a0fd.mp3"
+  "t": "The four friends happily practiced their songs on the grass by the road.",
+  "c": "audio/el/bremen/en/nar_752b4d008a.mp3"
  },
  "히힝! 멍멍! 야옹! 꼬끼오! 한 명씩 차례로, 그다음엔 다 같이!": {
   "t": "Hee-haw! Woof! Meow! Cock-a-doodle-doo! One at a time, and then all together!",
@@ -116,8 +116,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/bremen/en/nar_b73762e53f.mp3"
  },
  "노래 연습을 마친 친구 넷은 숲길로 들어섰어요.": {
-  "t": "After singing practice, the four friends set off along a forest path.",
-  "c": "audio/el/bremen/en/nar_6549d378a5.mp3"
+  "t": "After practice, the four friends walked down a forest path.",
+  "c": "audio/el/bremen/en/nar_0110f7be12.mp3"
  },
  "해가 지고 캄캄한 숲이 되었어요. 부엉이가 부엉부엉.": {
   "t": "The sun went down, and the forest grew dark. The owl went hoo, hoo.",
@@ -160,8 +160,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/bremen/en/nar_4eacde3944.mp3"
  },
  "그 위에 강아지가 폴짝, 또 그 위에 고양이가 사뿐 올라갔어요.": {
-  "t": "Hop! The dog climbed on top, and then, pit-pat, the cat climbed up on the dog.",
-  "c": "audio/el/bremen/en/nar_dc7da2700a.mp3"
+  "t": "Hop! The dog climbed on top. Then, pit-pat, the cat climbed up.",
+  "c": "audio/el/bremen/en/nar_b026906667.mp3"
  },
  "흔들흔들! 더 크고 무거운 친구가 먼저예요.": {
   "t": "Wobble, wobble! The bigger, heavier friend goes first.",
@@ -204,8 +204,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/bremen/en/nar_122154cc9e.mp3"
  },
  "히힝! 멍멍! 야옹! 꼬끼오! 그리고 와장창, 창문으로 뛰어들었어요!": {
-  "t": "Hee-haw! Woof! Meow! Cock-a-doodle-doo! And then, crash, they tumbled in through the window!",
-  "c": "audio/el/bremen/en/nar_1972ec0228.mp3"
+  "t": "Hee-haw! Woof! Meow! Cock-a-doodle-doo! And then, crash! They jumped in through the window!",
+  "c": "audio/el/bremen/en/nar_141c5fc5fd.mp3"
  },
  "도둑들은 \"괴물이다!\" 하고 숲으로 후다닥 달아났어요.": {
   "t": "The robbers yelled, \"A monster!\" and scampered off into the forest.",
@@ -224,32 +224,32 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/bremen/en/nar_8b2cc5c46a.mp3"
  },
  "고양이는 아궁이에, 강아지는 문 앞에 누웠어요.": {
-  "t": "Cat lay by the fireplace, and Dog lay by the door.",
-  "c": "audio/el/bremen/en/nar_255b4bd69d.mp3"
+  "t": "The cat lay by the fireplace, and the dog lay by the door.",
+  "c": "audio/el/bremen/en/nar_c245533e47.mp3"
  },
  "당나귀는 짚더미에, 닭은 천장 아래 나무 위에 있었어요.": {
-  "t": "Donkey rested in the straw, and Rooster perched on a beam overhead.",
-  "c": "audio/el/bremen/en/nar_a294c468f3.mp3"
+  "t": "The donkey rested in the straw, and the rooster sat on a beam up high.",
+  "c": "audio/el/bremen/en/nar_96e663f1fd.mp3"
  },
  "한밤중, 도둑 하나가 살금살금 돌아왔어요. 쉿!": {
   "t": "In the middle of the night, one robber tiptoed back. Shh!",
   "c": "audio/el/bremen/en/nar_1821468d84.mp3"
  },
  "아궁이에서 뭔가 반짝반짝! 도둑은 불씨인 줄 알고 손을 살며시 내밀었지요.": {
-  "t": "Something twinkled in the fireplace! The robber thought it was an ember and slowly reached out his hand.",
-  "c": "audio/el/bremen/en/nar_0adf682a11.mp3"
+  "t": "Something twinkled in the fireplace! The robber thought it was a hot coal and reached out.",
+  "c": "audio/el/bremen/en/nar_d7ca367246.mp3"
  },
  "반짝이던 것은 고양이의 두 눈이었어요.": {
-  "t": "Those two little lights were Cat’s eyes.",
-  "c": "audio/el/bremen/en/nar_e08641df73.mp3"
+  "t": "Those two little lights were the cat's eyes.",
+  "c": "audio/el/bremen/en/nar_475d3baced.mp3"
  },
  "잠에서 깬 고양이가 도둑의 손을 할퀴었어요.": {
-  "t": "Cat woke up and scratched the robber’s hand.",
-  "c": "audio/el/bremen/en/nar_e9f3f01194.mp3"
+  "t": "The cat woke up and scratched the robber's hand.",
+  "c": "audio/el/bremen/en/nar_ca8917fc5a.mp3"
  },
  "도둑: \"앗, 따가워! 불씨인 줄 알았는데!\"": {
-  "t": "Robber: \"Ouch, that stings! I thought it was a glowing ember!\"",
-  "c": "audio/el/bremen/en/robber_1058bf45ef.mp3"
+  "t": "Robber: \"Ouch, that stings! I thought it was a hot coal!\"",
+  "c": "audio/el/bremen/en/robber_8ae6a04694.mp3"
  },
  "문 앞에서는 강아지가 다리를 덥석 물었어요.": {
   "t": "By the door, the dog nipped at his leg.",
@@ -279,9 +279,13 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The robber ran into the woods and told the other robbers.",
   "c": "audio/el/bremen/en/nar_e584b2e676.mp3"
  },
- "도둑: \"그 집엔 귀신이 할퀴고, 누가 다리를 콕 찌르고, 거인이 쿵 차고, 지붕에선 재판관이 도둑 잡아라! 소리쳤어!\"": {
-  "t": "Robber: \"In that house, a ghost scratched me, someone poked my leg, a giant kicked me, and up on the roof a judge shouted, 'Catch the thief!'\"",
-  "c": "audio/el/bremen/en/robber_b3dcfbb011.mp3"
+ "도둑: \"그 집엔 귀신이 할퀴고, 누가 다리를 콕 찌르고, 거인이 쿵 찼어!\"": {
+  "t": "Robber: \"In that house, a ghost scratched me, someone poked my leg, and a giant kicked me!\"",
+  "c": "audio/el/bremen/en/robber_4aad0a4c99.mp3"
+ },
+ "도둑: \"지붕에선 재판관이 도둑 잡아라! 소리쳤어!\"": {
+  "t": "Robber: \"Up on the roof, a judge shouted, 'Catch the thief!'\"",
+  "c": "audio/el/bremen/en/robber_200a049fa1.mp3"
  },
  "사실은 고양이, 강아지, 당나귀, 닭이었는데 말이에요! 도둑들은 다시는 오지 않았어요.": {
   "t": "It was really a cat, a dog, a donkey, and a rooster! The robbers never came back.",

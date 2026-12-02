@@ -1862,11 +1862,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.5,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.35
+     "style": 0.7
     },
-    "send": "[warm, playful rhythm, slow, a small pause before 잠잘 때도] Munch munch at mealtime, snore snore at bedtime, the red car was always in {B_en}'s hand.",
+    "send": "Munch munch at mealtime, snore snore at bedtime, the red car was always in {B_en}'s hand.",
     "orig": {
      "B_en": "Ee-hyun"
     },
@@ -1918,11 +1918,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.5,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.35
+     "style": 0.7
     },
-    "send": "[gentle, a tiny pause before 톡] {B_en} was so busy playing that the red car slipped out, plop, onto the grass.",
+    "send": "{B_en} was so busy playing that the red car slipped out, plop, onto the grass.",
     "orig": {
      "B_en": "Ee-hyun"
     },
@@ -1960,11 +1960,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.5,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.35
+     "style": 0.7
     },
-    "send": "[warm, building courage, slow then bright at 출발] The little red car, all alone, decided to go and find {B_en}. Off it went, brave and bold!",
+    "send": "The little red car, all alone, decided to go and find {B_en}. Off it went, brave and bold!",
     "orig": {
      "B_en": "Ee-hyun"
     },
@@ -2212,11 +2212,11 @@
     "voice": "qAZH0aMXY8tw1QufPN0D",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[kind uncle voice, deep, reassuring, unhurried] All right, all right! I've brought the sick friends to the hospital, so now let's go to {B_en}!",
+    "send": "[warmly] All right, all right! I've brought the sick friends to the hospital, so now let's go to {B_en}!",
     "orig": {
      "B_en": "Ee-hyun"
     },
@@ -2492,13 +2492,13 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.5,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.35
+     "style": 0.7
     },
-    "send": "[calm, warm storytelling, slow, unhurried] In {B_g:his/her} room were a blue block, a yellow duck, and a shiny, sparkly little red car.",
+    "send": "In {B_g:his/her} room were a blue block, a yellow duck, and a shiny, sparkly little red car.",
     "orig": {},
-    "url": "audio/el/red_car/en/nar_332916f959.mp3",
+    "url": "audio/el/red_car/en/nar_6b70cf97c3.mp3",
     "chars": 125
    }
   },
@@ -2696,11 +2696,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.5,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.35
+     "style": 0.7
     },
-    "send": "[calm, warm, gentle storytelling] {B_en} went away, and the red car was left all alone on the grass.",
+    "send": "{B_en} went away, and the red car was left all alone on the grass.",
     "orig": {},
     "url": "audio/el/red_car/en/nar_32ed6782b8.mp3",
     "chars": 99
@@ -2738,11 +2738,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[calm, warm storytelling, slow, unhurried] On a hill stands {A_en}, looking up at the sky.",
+    "send": "On a hill stands {A_en}, looking up at the sky.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_4cf8bbc119.mp3",
     "chars": 90
@@ -2780,11 +2780,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[warm, playful, light, storybook tone] {A_en} gently picked up a flower the wind had dropped and popped it into {A_g:his/her} basket.",
+    "send": "{A_en} gently picked up a flower the wind had dropped and popped it into {A_g:his/her} basket.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_460bb92e32.mp3",
     "chars": 123
@@ -3020,11 +3020,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[slow, soft, trudging rhythm] {A_en} trudged along, looking only at the ground.",
+    "send": "{A_en} trudged along, looking only at the ground.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_812765a19f.mp3",
     "chars": 79
@@ -3142,11 +3142,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[warm, calm, gentle storybook ending tone, slow] The next morning, {A_en} came back to the hill by {A_g:his/her} home with the unicorn.",
+    "send": "The next morning, {A_en} came back to the hill by {A_g:his/her} home with the unicorn.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_ff0d8ed59c.mp3",
     "chars": 125
@@ -3184,11 +3184,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[warm, tender, joyful, slow] {A_en} gently tucked the red flower from {A_g:his/her} basket into the unicorn's mane.",
+    "send": "{A_en} gently tucked the red flower from {A_g:his/her} basket into the unicorn's mane.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_0a5fc08422.mp3",
     "chars": 105
@@ -3226,11 +3226,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[warm, tender, joyful, slow] {A_en} gently tucked the orange flower from {A_g:his/her} basket into the unicorn's mane.",
+    "send": "{A_en} gently tucked the orange flower from {A_g:his/her} basket into the unicorn's mane.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_f6ceda9f5b.mp3",
     "chars": 108
@@ -3268,11 +3268,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[warm, tender, joyful, slow] {A_en} gently tucked the yellow flower from {A_g:his/her} basket into the unicorn's mane.",
+    "send": "{A_en} gently tucked the yellow flower from {A_g:his/her} basket into the unicorn's mane.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_a7d8d01aaa.mp3",
     "chars": 108
@@ -3310,11 +3310,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[warm, tender, joyful, slow] {A_en} gently tucked the pink flower from {A_g:his/her} basket into the unicorn's mane.",
+    "send": "{A_en} gently tucked the pink flower from {A_g:his/her} basket into the unicorn's mane.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_f89b66680d.mp3",
     "chars": 106
@@ -3352,11 +3352,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[warm, tender, joyful, slow] {A_en} gently tucked the purple flower from {A_g:his/her} basket into the unicorn's mane.",
+    "send": "{A_en} gently tucked the purple flower from {A_g:his/her} basket into the unicorn's mane.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_846df812bb.mp3",
     "chars": 108
@@ -3394,11 +3394,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[warm, tender, joyful, slow] {A_en} gently tucked the blue flower from {A_g:his/her} basket into the unicorn's mane.",
+    "send": "{A_en} gently tucked the blue flower from {A_g:his/her} basket into the unicorn's mane.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_117739689a.mp3",
     "chars": 106
@@ -3436,11 +3436,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[warm, tender, joyful, slow] {A_en} gently tucked the white flower from {A_g:his/her} basket into the unicorn's mane.",
+    "send": "{A_en} gently tucked the white flower from {A_g:his/her} basket into the unicorn's mane.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_2e441e8afe.mp3",
     "chars": 107
@@ -3520,11 +3520,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[calm, warm storytelling, slow, unhurried, sleepy, soft] Holding {A_g:his/her} kind heart close, {A_en} drifted off to sleep.",
+    "send": "Holding {A_g:his/her} kind heart close, {A_en} drifted off to sleep.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_213896438f.mp3",
     "chars": 115
@@ -3604,11 +3604,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[calm, warm storytelling, slow, unhurried] {A_en} picked up {A_g:his/her} snack basket and tiptoed lightly, step, step, up the hill.",
+    "send": "{A_en} picked up {A_g:his/her} snack basket and tiptoed lightly, step, step, up the hill.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_c62876a0ec.mp3",
     "chars": 122
@@ -3644,11 +3644,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[calm, warm storytelling] {A_en} climbed the hill and reached cloudland.",
+    "send": "{A_en} climbed the hill and reached cloudland.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_70e0172e35.mp3",
     "chars": 72
@@ -3806,11 +3806,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[calm, warm storytelling, slow, unhurried] Gently, ever so carefully, {A_en} pulled out the thorns one by one. Pop, pop, pop!",
+    "send": "Gently, ever so carefully, {A_en} pulled out the thorns one by one. Pop, pop, pop!",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_a35bf3912c.mp3",
     "chars": 125
@@ -3846,11 +3846,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[calm, warm storytelling] After pulling out the thorns, {A_en} stayed beside the deer in the forest.",
+    "send": "After pulling out the thorns, {A_en} stayed beside the deer in the forest.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_38bfb02831.mp3",
     "chars": 100
@@ -4032,11 +4032,11 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[calm, warm storytelling] After saying goodbye to the horse, {A_en} came out onto the road alone.",
+    "send": "After saying goodbye to the horse, {A_en} came out onto the road alone.",
     "orig": {},
     "url": "audio/el/unicorn/en/nar_9054f6d563.mp3",
     "chars": 97
@@ -4060,13 +4060,13 @@
     "voice": "gnWujHp24oqX3I03lRbU",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[calm, warm storytelling, slow, unhurried] {A_g:His/Her} legs felt heavy, and {A_g:his/her} eyes kept drooping, blink, blink.",
+    "send": "{A_g:His/Her} legs felt heavy, and {A_g:his/her} eyes kept drooping, blink, blink.",
     "orig": {},
-    "url": "audio/el/unicorn/en/nar_31b937762d.mp3",
+    "url": "audio/el/unicorn/en/nar_3d51191b5a.mp3",
     "chars": 105
    }
   },
@@ -4266,11 +4266,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[warm, playful storytelling, slow, clear, cosy Halloween night, never scary] {A_en} and {A_g:his/her} friends scurried right into the candy shop.",
+    "send": "{A_en} and {A_g:his/her} friends scurried right into the candy shop.",
     "orig": {},
     "url": "audio/el/witch_candy/en/nar_550c001a02.mp3",
     "chars": 135
@@ -4506,11 +4506,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[bright, magical, excited storytelling, a pop on 뿅] Poof! Bat wings sprouted on {A_en}'s back!",
+    "send": "[excited] Poof! Bat wings sprouted on {A_en}'s back!",
     "orig": {},
     "url": "audio/el/witch_candy/en/nar_f5a3f9bd29.mp3",
     "chars": 94
@@ -4574,13 +4574,13 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[playful storytelling, rhythmic on the sound words, smiling] {A_g:He/She} rolled and rolled down the street and bonked into a pumpkin lantern!",
+    "send": "{A_g:He/She} rolled and rolled down the street and bonked into a pumpkin lantern!",
     "orig": {},
-    "url": "audio/el/witch_candy/en/nar_8e35e93283.mp3",
+    "url": "audio/el/witch_candy/en/nar_ba226143da.mp3",
     "chars": 133
    }
   },
@@ -4630,13 +4630,13 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[playful storytelling, rhythmic on the sound words, smiling] Hop, hop, hop! {A_g:He/She} waved from up on the roof.",
+    "send": "Hop, hop, hop! {A_g:He/She} waved from up on the roof.",
     "orig": {},
-    "url": "audio/el/witch_candy/en/nar_5e596d6d47.mp3",
+    "url": "audio/el/witch_candy/en/nar_cacd41b33d.mp3",
     "chars": 106
    }
   },
@@ -4698,13 +4698,13 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[playful storytelling, rhythmic on the sound words, smiling] {A_g:He/She} circled in front of the moon with {A_g:his/her} bat friends.",
+    "send": "{A_g:He/She} circled in front of the moon with {A_g:his/her} bat friends.",
     "orig": {},
-    "url": "audio/el/witch_candy/en/nar_b72a57c69c.mp3",
+    "url": "audio/el/witch_candy/en/nar_33661393cc.mp3",
     "chars": 115
    }
   },
@@ -4726,13 +4726,13 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[playful storytelling, rhythmic on the sound words, smiling] {A_g:He/She} went flat as a pancake... then poof!",
+    "send": "[excited] {A_g:He/She} went flat as a pancake... then poof!",
     "orig": {},
-    "url": "audio/el/witch_candy/en/nar_e80f5d8fe5.mp3",
+    "url": "audio/el/witch_candy/en/nar_a004766ccf.mp3",
     "chars": 101
    }
   },
@@ -4834,11 +4834,11 @@
     "voice": "TC0Zp7WVFzhA8zpTlRqV",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.35,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.55
+     "style": 0.7
     },
-    "send": "[kind quirky witch, grateful, warm, smiling] Thanks to {A_en}, we have candy galore! Let's mix again next year.",
+    "send": "[cheerful] Thanks to {A_en}, we have candy galore! Let's mix again next year.",
     "orig": {},
     "url": "audio/el/witch_candy/en/witch_0aadf8cec7.mp3",
     "chars": 111
@@ -4874,11 +4874,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[bright, magical, excited storytelling, a pop on 뿅] Poof! {A_en} turned into a round lime-green kiwi!",
+    "send": "[excited] Poof! {A_en} turned into a round lime-green kiwi!",
     "orig": {},
     "url": "audio/el/witch_candy/en/nar_009fa039bc.mp3",
     "chars": 101
@@ -5010,11 +5010,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[bright, magical, excited storytelling, a pop on 뿅] Poof! {A_en} turned into a teal frog!",
+    "send": "[excited] Poof! {A_en} turned into a teal frog!",
     "orig": {},
     "url": "audio/el/witch_candy/en/nar_3b5f99df21.mp3",
     "chars": 89
@@ -5090,11 +5090,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[playful storytelling, comic on the sound words, clear] {A_en} dropped baby dragon snot and the red fire truck into the cauldron. Drip, nee-naw nee-naw!",
+    "send": "{A_en} dropped baby dragon snot and the red fire truck into the cauldron. Drip, nee-naw nee-naw!",
     "orig": {},
     "url": "audio/el/witch_candy/en/nar_a2022d59bf.mp3",
     "chars": 152
@@ -5130,11 +5130,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[playful storytelling, comic on the sound words, clear] {A_en} dropped the chick toots and the rubber duck into the cauldron. Toot, quack!",
+    "send": "{A_en} dropped the chick toots and the rubber duck into the cauldron. Toot, quack!",
     "orig": {},
     "url": "audio/el/witch_candy/en/nar_3dd6044755.mp3",
     "chars": 138
@@ -5170,11 +5170,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[playful storytelling, comic on the sound words, clear] {A_en} dropped the monster poo and the blue fish into the cauldron. Plop, splash!",
+    "send": "{A_en} dropped the monster poo and the blue fish into the cauldron. Plop, splash!",
     "orig": {},
     "url": "audio/el/witch_candy/en/nar_a60dd53a13.mp3",
     "chars": 137
@@ -5210,11 +5210,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[playful storytelling, comic on the sound words, clear] {A_en} dropped the green frog and the blue wave into the cauldron. Ribbit, splosh!",
+    "send": "{A_en} dropped the green frog and the blue wave into the cauldron. Ribbit, splosh!",
     "orig": {},
     "url": "audio/el/witch_candy/en/nar_88cce59910.mp3",
     "chars": 138
@@ -5250,11 +5250,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[playful storytelling, comic on the sound words, clear] {A_en} dropped baby dragon snot and the yellow pumpkin lantern into the cauldron. Drip, plop!",
+    "send": "{A_en} dropped baby dragon snot and the yellow pumpkin lantern into the cauldron. Drip, plop!",
     "orig": {},
     "url": "audio/el/witch_candy/en/nar_ebf7bf02cb.mp3",
     "chars": 149
@@ -5290,11 +5290,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[playful storytelling, comic on the sound words, clear] {A_en} dropped the ladybug and the blue fish into the cauldron. Bzzz, splash!",
+    "send": "{A_en} dropped the ladybug and the blue fish into the cauldron. Bzzz, splash!",
     "orig": {},
     "url": "audio/el/witch_candy/en/nar_b12bc81ced.mp3",
     "chars": 133
@@ -5330,11 +5330,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[playful storytelling, comic on the sound words, clear] {A_en} dropped the red fire truck and the green dinosaur into the cauldron. Nee-naw nee-naw, rawr!",
+    "send": "{A_en} dropped the red fire truck and the green dinosaur into the cauldron. Nee-naw nee-naw, rawr!",
     "orig": {},
     "url": "audio/el/witch_candy/en/nar_a473bbf350.mp3",
     "chars": 154
@@ -5370,11 +5370,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[playful storytelling, two funny sound words] {A_en} dropped chick toots and the grilled green onion into the cauldron. Toot, sizzle!",
+    "send": "{A_en} dropped chick toots and the grilled green onion into the cauldron. Toot, sizzle!",
     "orig": {},
     "url": "audio/el/witch_candy/en/nar_19552dab08.mp3",
     "chars": 133
@@ -5410,11 +5410,11 @@
     "voice": "pFZP5JQG7iQjIQuC4Bku",
     "model": "eleven_v4",
     "settings": {
-     "stability": 0.45,
+     "stability": 0.25,
      "similarity_boost": 0.75,
-     "style": 0.4
+     "style": 0.7
     },
-    "send": "[playful storytelling, two funny sound words] {A_en} dropped the green dinosaur and the grilled green onion into the cauldron. Stomp, sizzle!",
+    "send": "{A_en} dropped the green dinosaur and the grilled green onion into the cauldron. Stomp, sizzle!",
     "orig": {},
     "url": "audio/el/witch_candy/en/nar_ae127ea82d.mp3",
     "chars": 141

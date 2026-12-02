@@ -10,8 +10,8 @@ if (typeof NARRATION_CLIPS !== "undefined") Object.assign(NARRATION_CLIPS, {
 if (typeof VOICE_LINES !== "undefined") ["ch_C2", "ch_I_done_sandwich", "ch_I_done_pizza", "ch_I_done_pancake", "ch_J8"].forEach(k => { delete VOICE_LINES[k]; });
 if (typeof NARRATION_CLIPS_EN !== "undefined") Object.assign(NARRATION_CLIPS_EN, {
  "난 싫어!": {
-  "t": "Not I!",
-  "c": "audio/el/red_hen/chorus/en/ch_5c538e5c33.mp3"
+  "t": "I won't!",
+  "c": "audio/el/red_hen/chorus/en/ch_b19d844e83.mp3"
  },
  "샌드위치 완성!": {
   "t": "Our sandwich is ready!",

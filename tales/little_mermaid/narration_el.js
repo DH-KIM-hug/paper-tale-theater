@@ -1,14 +1,17 @@
 /* little_mermaid — ElevenLabs 배역 내레이션 (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS, {
- "깊고 깊은 바다 밑에 인어 나라가 있었어요. 바다 왕님과 할머니, 여섯 공주가 살았지요.": "audio/el/little_mermaid/nar_58eb0df771.mp3",
- "막내 인어공주는 조용하고 생각이 많았어요. 정원에는 배에서 떨어진 물건을 모았어요.": "audio/el/little_mermaid/nar_8332c1497e.mp3",
+ "깊고 깊은 바다 밑에 인어 나라가 있었어요.": "audio/el/little_mermaid/nar_3ce4eeec81.mp3",
+ "바다 왕님과 할머니, 여섯 공주가 살았지요.": "audio/el/little_mermaid/nar_435685fdc0.mp3",
+ "막내 인어공주는 조용하고 생각이 많았어요.": "audio/el/little_mermaid/nar_c56c0ecddb.mp3",
+ "정원에는 배에서 떨어진 물건을 모았어요.": "audio/el/little_mermaid/nar_7a37a3b799.mp3",
  "나무토막과 돌을 물에 넣으면 어떻게 될까요? 바닥에 닿을 것을 골라 봐요.": "audio/el/little_mermaid/nar_4f0475aee4.mp3",
  "나무토막은 물 위에 둥둥 떠요.": "audio/el/little_mermaid/nar_9bd0750498.mp3",
  "돌은 바닥으로 가라앉았어요!": "audio/el/little_mermaid/nar_ad47ea5bb0.mp3",
  "이번에는 어느 것이 가라앉을까요?": "audio/el/little_mermaid/nar_4e60a151b8.mp3",
  "병은 물 위에 떠요.": "audio/el/little_mermaid/nar_dfb7f840c7.mp3",
  "닻은 바닥으로 가라앉았어요!": "audio/el/little_mermaid/nar_1ef775837a.mp3",
- "언니들은 열다섯 살이 되면 바다 위로 올라갔어요. 드디어 막내 차례예요!": "audio/el/little_mermaid/nar_fd1ce70074.mp3",
+ "언니들은 열다섯 살이 되면 바다 위로 올라갔어요.": "audio/el/little_mermaid/nar_a689e15b9f.mp3",
+ "드디어 막내 차례예요!": "audio/el/little_mermaid/nar_f473965f25.mp3",
  "조심해서 다녀오렴.": "audio/el/little_mermaid/granny_e0c18ea691.mp3",
  "네, 할머니. 다녀올게요!": "audio/el/little_mermaid/mer_7ae2a402ba.mp3",
  "커다란 배가 있었어요. 오늘은 왕자님 생일이래요.": "audio/el/little_mermaid/nar_406052fd00.mp3",
@@ -24,11 +27,13 @@ Object.assign(NARRATION_CLIPS, {
  "왕자님은 아가씨에게 웃어 주었어요. 인어공주는 보지 못했지요.": "audio/el/little_mermaid/nar_622a3265bf.mp3",
  "왕자님이 깨어났어요. 다행이에요.": "audio/el/little_mermaid/mer_6e56216984.mp3",
  "할머니, 사람은 어떻게 살아요?": "audio/el/little_mermaid/mer_9939daba46.mp3",
- "사람은 땅 위에서 살고, 우리는 바다에서 살지. 사람에겐 별처럼 영원히 남는 마음이 있단다.": "audio/el/little_mermaid/granny_46305e2c4d.mp3",
+ "사람은 땅 위에서 살고, 우리는 바다에서 살지.": "audio/el/little_mermaid/granny_f92cf3bb84.mp3",
+ "사람에겐 별처럼 영원히 남는 마음이 있단다.": "audio/el/little_mermaid/granny_32e8ad7cd5.mp3",
  "나도 왕자님 곁에서 그런 마음을 갖고 싶어요.": "audio/el/little_mermaid/mer_ce6a6dfcbe.mp3",
  "인어공주는 소용돌이 너머 바다 마녀를 찾아갔어요.": "audio/el/little_mermaid/nar_5bcd598902.mp3",
  "다리를 갖고 싶다고? 좋아. 대신 네 고운 목소리를 다오.": "audio/el/little_mermaid/witch_06a95d0c10.mp3",
- "다리는 조금 흔들흔들할 거야. 그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.": "audio/el/little_mermaid/witch_b1a125ed41.mp3",
+ "다리는 조금 흔들흔들할 거야.": "audio/el/little_mermaid/witch_b644866b88.mp3",
+ "그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.": "audio/el/little_mermaid/witch_2f5824c55d.mp3",
  "그래도 갈래요.": "audio/el/little_mermaid/mer_3d15523601.mp3",
  "가마솥을 톡 눌러 봐요.": "audio/el/little_mermaid/nar_7850434b3c.mp3",
  "마녀가 목소리를 진주처럼 가져갔어요. 이제 인어공주는 말을 할 수 없어요.": "audio/el/little_mermaid/nar_55ab54312d.mp3",
@@ -51,12 +56,15 @@ Object.assign(NARRATION_CLIPS, {
  "바다에서 온 아이 같아요. 내 귀여운 동생처럼 지내요.": "audio/el/little_mermaid/prince_a8596e6559.mp3",
  "인어공주는 흔들흔들해도 왕자님과 함께 춤추었어요.": "audio/el/little_mermaid/nar_0168bfe9dd.mp3",
  "당신이 모래밭에서 저를 구해 준 분이군요!": "audio/el/little_mermaid/prince_14bd6c23ed.mp3",
- "왕자님은 이웃 나라 공주님과 결혼했어요. 인어공주는 말없이 웃었어요. 마음은 아팠지요.": "audio/el/little_mermaid/nar_9ad64f39da.mp3",
+ "왕자님은 이웃 나라 공주님과 결혼했어요.": "audio/el/little_mermaid/nar_e0adf93b3d.mp3",
+ "인어공주는 말없이 웃었어요. 마음은 아팠지요.": "audio/el/little_mermaid/nar_9c1621b3fa.mp3",
  "새벽, 배 옆에 언니들이 올라왔어요. 긴 머리가 짧아졌어요.": "audio/el/little_mermaid/nar_f2a692ac05.mp3",
  "인어공주는 잠든 왕자님과 공주님을 보았어요. 그리고 고개를 저었지요.": "audio/el/little_mermaid/nar_eeb5c83338.mp3",
- "인어공주는 단검을 칼집째 바다에 던졌어요. 물결이 붉은 금빛으로 반짝였어요. 해가 떠올랐어요.": "audio/el/little_mermaid/nar_23b918f0c3.mp3",
+ "인어공주는 단검을 칼집째 바다에 던졌어요.": "audio/el/little_mermaid/nar_cb311b5148.mp3",
+ "물결이 붉은 금빛으로 반짝였어요. 해가 떠올랐어요.": "audio/el/little_mermaid/nar_147754c538.mp3",
  "인어공주는 반짝이는 거품이 되어 하늘로 둥실 올라갔어요.": "audio/el/little_mermaid/nar_f2d1fb9797.mp3",
- "인어공주는 부드러운 바닷바람이 되었어요. 길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.": "audio/el/little_mermaid/nar_ae18f7e918.mp3",
+ "인어공주는 부드러운 바닷바람이 되었어요.": "audio/el/little_mermaid/nar_45122ea364.mp3",
+ "길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.": "audio/el/little_mermaid/nar_52ab68790c.mp3",
  "거품 빛을 톡 눌러 인사해요.": "audio/el/little_mermaid/nar_7332bfa155.mp3",
  "사랑하는 마음은 사라지지 않아요. 안녕, 또 만나요!": "audio/el/little_mermaid/mer_04c8a553c9.mp3",
  "사랑하는 마음으로 양보하면, 그 마음은 좋은 일이 되어 남아요.": "audio/el/little_mermaid/nar_3c10ac2e9c.mp3"
@@ -69,11 +77,18 @@ Object.assign(VOICE_LINES, {
   "audio/el/little_mermaid/sisd_653b610886.mp3",
   "audio/el/little_mermaid/sise_a56dbba224.mp3"
  ],
- "ch2": [
-  "audio/el/little_mermaid/sisa_c196311410.mp3",
-  "audio/el/little_mermaid/sisb_f5b8ca312c.mp3",
-  "audio/el/little_mermaid/sisc_0a90a0b8c9.mp3",
-  "audio/el/little_mermaid/sisd_e73e20ab22.mp3",
-  "audio/el/little_mermaid/sise_5a99a6579b.mp3"
+ "ch2a": [
+  "audio/el/little_mermaid/sisa_2b649c0174.mp3",
+  "audio/el/little_mermaid/sisb_c83cd7af59.mp3",
+  "audio/el/little_mermaid/sisc_37b3bb086b.mp3",
+  "audio/el/little_mermaid/sisd_017267979c.mp3",
+  "audio/el/little_mermaid/sise_f0a2655229.mp3"
+ ],
+ "ch2b": [
+  "audio/el/little_mermaid/sisa_239ee24148.mp3",
+  "audio/el/little_mermaid/sisb_5f2a83f21f.mp3",
+  "audio/el/little_mermaid/sisc_6a80e4292f.mp3",
+  "audio/el/little_mermaid/sisd_ad9b50905c.mp3",
+  "audio/el/little_mermaid/sise_61c30f598e.mp3"
  ]
 });

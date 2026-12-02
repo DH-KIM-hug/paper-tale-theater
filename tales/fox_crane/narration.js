@@ -31,7 +31,6 @@ const NARRATION_CLIPS = {
  ],
  "여우 코를 톡 눌러서 먹게 해 줘요!": "audio/tc/fox_crane/nar_c7552f8a0e.mp3",
  "여우 코를 톡 눌러 봐요!": "audio/tc/fox_crane/nar_0826ddb07a.mp3",
- "여우 코를 한 번 더 톡!": "audio/tc/fox_crane/nar_c813c363aa.mp3",
  "여우 코를 톡! 폴짝 뛰어 봐요!": "audio/tc/fox_crane/nar_e0519a5be7.mp3",
  "어머나! 여우 코가 병에 쏙 끼었어요!": "audio/tc/fox_crane/nar_1d8aab5e0e.mp3",
  "뿅! 코가 빠졌어요. 엉덩방아 쿵!": "audio/tc/fox_crane/nar_ec9ea9a5ab.mp3",

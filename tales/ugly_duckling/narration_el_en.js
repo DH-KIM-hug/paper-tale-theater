@@ -1,8 +1,8 @@
 /* ugly_duckling — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "따뜻한 여름날, 엄마 오리가 둥지에서 알을 품고 있었어요.": {
-  "t": "On a warm summer day, Mama Duck sat on her nest, keeping her eggs warm.",
-  "c": "audio/el/ugly_duckling/en/nar_221924af19.mp3"
+  "t": "On a warm summer day, Mama Duck sat on her eggs.",
+  "c": "audio/el/ugly_duckling/en/nar_c231db41a6.mp3"
  },
  "노란 아기 오리 넷이 나왔어요. 삐약삐약!": {
   "t": "Four little yellow ducklings hatched. Peep peep!",
@@ -52,8 +52,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/ugly_duckling/en/nar_e55c85fa2f.mp3"
  },
  "농장 마당에 닭이랑 오리들이 모여 있어요.": {
-  "t": "Chickens and ducks are gathered in the farmyard.",
-  "c": "audio/el/ugly_duckling/en/nar_d0315c71df.mp3"
+  "t": "Chickens and ducks are all together in the farmyard.",
+  "c": "audio/el/ugly_duckling/en/nar_5811b2b4a3.mp3"
  },
  "수탉이 말했어요. \"꼬꼬댁! 너는 못생겼어!\"": {
   "t": "The rooster said. \"Cock-a-doodle-doo! You're ugly!\"",
@@ -129,15 +129,15 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "수탉과 오리들이 머쓱해서 말했어요. \"놀려서 미안해.\"": {
-  "t": "The rooster and the ducks felt shy and said. \"Sorry for teasing you.\"",
+  "t": "The rooster and the ducks felt shy. \"Sorry for teasing you.\"",
   "c": [
-   "audio/el/ugly_duckling/en/nar_049c966fd6.mp3",
+   "audio/el/ugly_duckling/en/nar_c25e5b404f.mp3",
    "audio/el/ugly_duckling/en/rooster_35561ac522.mp3"
   ]
  },
  "그래도 아기 오리는 마음이 쓸쓸했어요. 넓은 세상을 보러 길을 떠났어요.": {
-  "t": "Still, the duckling felt lonely. So it set off to see the wide world.",
-  "c": "audio/el/ugly_duckling/en/nar_1a272416df.mp3"
+  "t": "Still, the duckling felt lonely. So it went out to see the wide world.",
+  "c": "audio/el/ugly_duckling/en/nar_7e0231cf2b.mp3"
  },
  "갈대가 아기 오리 머리보다 훨씬 높아요.": {
   "t": "The reeds are much taller than the duckling's head.",
@@ -152,12 +152,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/ugly_duckling/en/nar_a8d2642023.mp3"
  },
  "뒤뚱뒤뚱, 갈대숲을 지나 넓은 늪에 닿았어요.": {
-  "t": "Waddle, waddle, past the reeds, and on to a wide marsh.",
-  "c": "audio/el/ugly_duckling/en/nar_117fbe59ed.mp3"
+  "t": "Waddle, waddle, past the reeds, to a wide muddy pond.",
+  "c": "audio/el/ugly_duckling/en/nar_0f165e4930.mp3"
  },
  "늪에는 기러기들이 살고 있었어요.": {
-  "t": "Geese lived in the marsh.",
-  "c": "audio/el/ugly_duckling/en/nar_464d02e501.mp3"
+  "t": "Geese lived in the muddy pond.",
+  "c": "audio/el/ugly_duckling/en/nar_bf1283eaaa.mp3"
  },
  "기러기들이 말했어요. \"안녕! 우리랑 같이 놀자!\"": {
   "t": "The geese said. \"Hello! Let's play together!\"",
@@ -167,16 +167,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   ]
  },
  "맞아요! 친구가 생겨서 기뻐요.": {
-  "t": "That's right! The duckling is happy to have made friends.",
-  "c": "audio/el/ugly_duckling/en/nar_c4b20651c1.mp3"
+  "t": "That's right! The duckling is happy. It has new friends.",
+  "c": "audio/el/ugly_duckling/en/nar_4bbde3768a.mp3"
  },
  "기러기들과 아기 오리는 신나게 놀았어요.": {
   "t": "The geese and the duckling played and played.",
   "c": "audio/el/ugly_duckling/en/nar_bbb25b461f.mp3"
  },
  "저 멀리서 큰 소리가 났어요. 깜짝 놀란 기러기들이 모두 날아가 버렸어요.": {
-  "t": "A loud noise came from far away. The startled geese all flew off.",
-  "c": "audio/el/ugly_duckling/en/nar_57d15b8d9f.mp3"
+  "t": "A loud noise came from far away. The geese all got scared and flew off!",
+  "c": "audio/el/ugly_duckling/en/nar_fccdc50334.mp3"
  },
  "맞아요. 아기 오리는 무서워요. 갈대 속에 웅크렸어요.": {
   "t": "That's right. The duckling is scared. It curled up in the reeds.",
@@ -195,8 +195,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/ugly_duckling/en/nar_6e2389a292.mp3"
  },
  "어느덧 가을이 되었어요. 아기 오리는 조금 더 자라 어린 새가 되었어요.": {
-  "t": "Before long, it was autumn. The duckling had grown a little and become a young bird.",
-  "c": "audio/el/ugly_duckling/en/nar_998a390999.mp3"
+  "t": "Soon it was autumn. The duckling grew a little and became a young bird.",
+  "c": "audio/el/ugly_duckling/en/nar_0d434f5a0b.mp3"
  },
  "하늘 높이 하얀 새들이 줄지어 날아가요.": {
   "t": "White birds are flying high in the sky, in a line.",
@@ -207,15 +207,15 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/ugly_duckling/en/nar_0c95ab90ce.mp3"
  },
  "아기 오리는 오래오래 하늘을 올려다보았어요. \"나도 저렇게 날고 싶다.\"": {
-  "t": "The duckling gazed up at the sky for a long, long time. \"I want to fly like that, too.\"",
+  "t": "The duckling looked up at the sky for a long, long time. \"I want to fly like that, too.\"",
   "c": [
-   "audio/el/ugly_duckling/en/nar_3fe4f640c7.mp3",
+   "audio/el/ugly_duckling/en/nar_fb070890ab.mp3",
    "audio/el/ugly_duckling/en/hero_8832f23cae.mp3"
   ]
  },
  "추운 겨울이 왔어요. 호수가 꽁꽁 얼어서 발이 얼음에 붙어 버렸어요.": {
-  "t": "Cold winter came. The lake froze solid, and the duckling's feet got stuck in the ice.",
-  "c": "audio/el/ugly_duckling/en/nar_ba17b57d56.mp3"
+  "t": "Cold winter came. The lake froze solid. The duckling's feet got stuck in the ice.",
+  "c": "audio/el/ugly_duckling/en/nar_685c0ca172.mp3"
  },
  "아기 오리가 날개로 몸을 감싸서 따뜻하게!": {
   "t": "The duckling wraps its wings around itself to keep warm!",
@@ -226,10 +226,10 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/ugly_duckling/en/nar_37264781fe.mp3"
  },
  "그때 농부 할아버지가 지나가다 아기 오리를 보았어요. \"저런, 얼음에 발이 붙었구나!\"": {
-  "t": "Then an old farmer passed by and saw the duckling. \"Oh dear, your feet are stuck in the ice!\"",
+  "t": "Then an old farmer passed by and saw the duckling. \"Oh no, your feet are stuck in the ice!\"",
   "c": [
    "audio/el/ugly_duckling/en/nar_7a9f92403b.mp3",
-   "audio/el/ugly_duckling/en/farmer_6628d6ccfa.mp3"
+   "audio/el/ugly_duckling/en/farmer_cd72e487a9.mp3"
   ]
  },
  "쩍! 얼음이 깨졌어요. 발이 쏙 빠졌어요!": {
@@ -256,8 +256,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/ugly_duckling/en/nar_a5dec9e3bd.mp3"
  },
  "가르릉이 아니라 꽥! 모두 깔깔 웃었어요. 아기 오리도 웃었어요.": {
-  "t": "Not a purr, but a quack! Everyone burst out laughing. The duckling laughed too.",
-  "c": "audio/el/ugly_duckling/en/nar_2720523eff.mp3"
+  "t": "Not a purr, but a quack! Everyone giggled. The duckling giggled too.",
+  "c": "audio/el/ugly_duckling/en/nar_0d6f38e655.mp3"
  },
  "암탉이 말했어요. \"꼬꼬. 그럼 알은 낳을 줄 아니?\" 아기 오리는 고개를 저었어요.": {
   "t": "The hen said. \"Cluck cluck. Then can you lay an egg?\" The duckling shook its head.",
@@ -396,8 +396,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/ugly_duckling/en/nar_1272abf806.mp3"
  },
  "다르게 생겼던 아기 오리는 이렇게 멋진 백조로 자랐답니다.": {
-  "t": "The duckling who looked different grew into a wonderful swan, just like this.",
-  "c": "audio/el/ugly_duckling/en/nar_ddc1a94eb5.mp3"
+  "t": "The duckling that looked different grew into a wonderful swan.",
+  "c": "audio/el/ugly_duckling/en/nar_661086d254.mp3"
  },
  "백조 얼굴을 잘 봐요. 눈썹이랑 입이 어떻게 생겼지?": {
   "t": "Look closely at the swan's face. What do the eyebrows and mouth look like?",

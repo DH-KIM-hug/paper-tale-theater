@@ -1,12 +1,12 @@
 /* unicorn — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "언덕 위에 다현이가 서 있어요. 하늘을 올려다보고 있어요.": {
-  "t": "On a hill stands Dahyun, looking up at the sky.",
-  "c": "audio/el/unicorn/en/name/33e24938b1.mp3"
+  "t": "Dahyun stands on a hill, looking up at the sky.",
+  "c": "audio/el/unicorn/en/name/6c0ab07782.mp3"
  },
  "파란 하늘에 하얀 구름이 두둥실 떠가고, 풀잎은 살랑살랑 흔들렸어요.": {
-  "t": "White clouds drifted, drifted across the blue sky, and the grass swayed softly, swish, swish.",
-  "c": "audio/el/unicorn/en/nar_446daf05e7.mp3"
+  "t": "White clouds floated across the blue sky. The grass swayed, swish, swish.",
+  "c": "audio/el/unicorn/en/nar_75c6d38ede.mp3"
  },
  "다현이가 혼잣말을 했어요.": {
   "t": "Dahyun said to herself.",
@@ -17,20 +17,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/kid_7e35fbf7c5.mp3"
  },
  "다현이는 바람에 떨어진 꽃 한 송이를 살며시 주워 바구니에 쏙 넣었어요.": {
-  "t": "Dahyun gently picked up a flower the wind had dropped and popped it into her basket.",
-  "c": "audio/el/unicorn/en/name/ad5b45976b.mp3"
+  "t": "Dahyun gently picked up a flower the wind dropped. She popped it into her basket.",
+  "c": "audio/el/unicorn/en/name/e3c6829693.mp3"
  },
  "다현이는 구름 나라로 올라가 보기로 했어요.": {
   "t": "Dahyun decided to climb up to the cloud country.",
   "c": "audio/el/unicorn/en/name/4cb15c0d31.mp3"
  },
  "다현이는 간식 바구니를 들고 사뿐사뿐 언덕을 올라갔어요.": {
-  "t": "Dahyun picked up her snack basket and tiptoed lightly, step, step, up the hill.",
-  "c": "audio/el/unicorn/en/name/cfc078a520.mp3"
+  "t": "Dahyun picked up her snack basket. She tiptoed up the hill, step, step.",
+  "c": "audio/el/unicorn/en/name/8bb30ee90c.mp3"
  },
  "다현이가 언덕을 올라 구름 나라에 다다랐어요.": {
-  "t": "Dahyun climbed the hill and reached cloudland.",
-  "c": "audio/el/unicorn/en/name/b299c1a284.mp3"
+  "t": "Dahyun climbed the hill and reached the cloud country.",
+  "c": "audio/el/unicorn/en/name/364eab0b9b.mp3"
  },
  "구름 섬에 양 한 마리가 혼자 앉아 있어요.": {
   "t": "On a cloud island, a little sheep sat all alone.",
@@ -69,12 +69,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/name/58329dff9c.mp3"
  },
  "구름 길은 폭신폭신, 걸을 때마다 발밑이 통통 튀었어요.": {
-  "t": "The cloud path was soft and fluffy, and it bounced, boing, boing, under their feet with every step.",
-  "c": "audio/el/unicorn/en/nar_933e73c6e9.mp3"
+  "t": "The cloud path was soft and fluffy. It bounced under their feet, boing, boing!",
+  "c": "audio/el/unicorn/en/nar_25149fccbf.mp3"
  },
  "저 멀리 작은 지붕이 보였어요. 양이 귀를 쫑긋 세웠지요.": {
-  "t": "Far away, a little roof came into view. The sheep's ears perked right up.",
-  "c": "audio/el/unicorn/en/nar_75c5992098.mp3"
+  "t": "Far away, a little roof appeared. The sheep's ears stood up tall.",
+  "c": "audio/el/unicorn/en/nar_3ff2492189.mp3"
  },
  "고마워! 이제 집이 보여!": {
   "t": "Thank you! I can see my home now!",
@@ -105,8 +105,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/nar_d777bf3679.mp3"
  },
  "다현이는 살살, 조심조심 가시를 하나씩 뽑았어요. 쏙, 쏙, 쏙!": {
-  "t": "Gently, ever so carefully, Dahyun pulled out the thorns one by one. Pop, pop, pop!",
-  "c": "audio/el/unicorn/en/name/b5bdd14204.mp3"
+  "t": "Dahyun gently and carefully pulled out the thorns, one by one. Pop, pop, pop!",
+  "c": "audio/el/unicorn/en/name/250e020eb9.mp3"
  },
  "가시 세 개를 모두 뺐어요!": {
   "t": "All three thorns are out!",
@@ -117,8 +117,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/deer_88fb6b83ee.mp3"
  },
  "가시를 뺀 뒤에도, 다현이는 숲에서 사슴 곁에 있었어요.": {
-  "t": "After pulling out the thorns, Dahyun stayed beside the deer in the forest.",
-  "c": "audio/el/unicorn/en/name/f3eb515e0f.mp3"
+  "t": "Even after the thorns were out, Dahyun stayed with the deer in the forest.",
+  "c": "audio/el/unicorn/en/name/96518f196c.mp3"
  },
  "다현이는 사슴의 작은 뿔을 가만히 보았어요.": {
   "t": "Dahyun looked quietly at the deer's little antlers.",
@@ -129,8 +129,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/kid_8b32b115e6.mp3"
  },
  "사슴은 고개를 끄덕끄덕 인사하고, 사뿐사뿐 숲속으로 돌아갔어요.": {
-  "t": "The deer nodded, nod, nod, to say goodbye, and stepped softly, step, step, back into the forest.",
-  "c": "audio/el/unicorn/en/nar_71093a0335.mp3"
+  "t": "The deer nodded goodbye, nod, nod. Step, step, it went back into the forest.",
+  "c": "audio/el/unicorn/en/nar_f8d3299205.mp3"
  },
  "숲을 지나는 사이 어느새 아침이 밝았어요.": {
   "t": "As she made her way through the forest, morning came.",
@@ -181,20 +181,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/nar_772f8c3d3e.mp3"
  },
  "고마워! 정말 맛있었어.": {
-  "t": "Thank you! That was delicious.",
-  "c": "audio/el/unicorn/en/horse_d31522e814.mp3"
+  "t": "Thank you! That was yummy.",
+  "c": "audio/el/unicorn/en/horse_80bdc98ea3.mp3"
  },
  "너도… 유니콘은 아니구나.": {
   "t": "You're not... a unicorn either.",
   "c": "audio/el/unicorn/en/kid_02f29d3ea6.mp3"
  },
  "말은 히힝 인사하고, 다그닥다그닥 무지개 너머로 달려갔어요.": {
-  "t": "The horse neighed goodbye, neigh, and galloped away, clip-clop, clip-clop, over the rainbow.",
-  "c": "audio/el/unicorn/en/nar_3f9a4ce939.mp3"
+  "t": "The horse neighed goodbye, neigh. Clip-clop, clip-clop, it galloped over the rainbow.",
+  "c": "audio/el/unicorn/en/nar_3c6f592de1.mp3"
  },
  "다현이는 말과 헤어져 혼자 길로 나왔어요.": {
-  "t": "After saying goodbye to the horse, Dahyun came out onto the road alone.",
-  "c": "audio/el/unicorn/en/name/f79cb45649.mp3"
+  "t": "Dahyun said goodbye to the horse and came out onto the road alone.",
+  "c": "audio/el/unicorn/en/name/88d64428fc.mp3"
  },
  "해가 지고, 길은 텅 비었어요.": {
   "t": "The sun went down, and the road was empty.",
@@ -209,16 +209,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/kid_837955384f.mp3"
  },
  "다현이는 땅만 보며 터벅터벅 걸었어요.": {
-  "t": "Dahyun trudged along, looking only at the ground.",
-  "c": "audio/el/unicorn/en/name/6fbf3c4399.mp3"
+  "t": "Dahyun walked slowly, looking only at the ground.",
+  "c": "audio/el/unicorn/en/name/77e8e2db67.mp3"
  },
  "다리는 무겁고, 눈은 자꾸 깜빡깜빡 감겼어요.": {
-  "t": "Her legs felt heavy, and her eyes kept drooping, blink, blink.",
-  "c": "audio/el/unicorn/en/nar_31b937762d.mp3"
+  "t": "Her legs felt heavy, and her eyes kept closing, blink, blink.",
+  "c": "audio/el/unicorn/en/nar_3d51191b5a.mp3"
  },
  "둥근 달이 두둥실 떠올라 길을 환하게 비추었어요.": {
-  "t": "A round moon floated up, up into the sky and lit the road bright.",
-  "c": "audio/el/unicorn/en/nar_2502fec92f.mp3"
+  "t": "A round moon floated up into the sky. It lit the road bright.",
+  "c": "audio/el/unicorn/en/nar_aef9e55548.mp3"
  },
  "다현이는 그 길을 계속 걷고 있었어요.": {
   "t": "Dahyun was still walking along the road.",
@@ -237,20 +237,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/nar_8aea402ab6.mp3"
  },
  "달빛 아래, 하얀 유니콘이 서 있었어요.": {
-  "t": "There in the moonlight stood a white unicorn.",
-  "c": "audio/el/unicorn/en/nar_8442343573.mp3"
+  "t": "A white unicorn stood in the moonlight.",
+  "c": "audio/el/unicorn/en/nar_129d6aa409.mp3"
  },
  "유니콘이 다현이에게 다정하게 말했어요.": {
   "t": "The unicorn spoke gently to Dahyun.",
   "c": "audio/el/unicorn/en/nar_06374ad635.mp3"
  },
  "나는 계속 여기 있었어.": {
-  "t": "I was here all along.",
-  "c": "audio/el/unicorn/en/uni_13b8589e81.mp3"
+  "t": "I was here the whole time.",
+  "c": "audio/el/unicorn/en/uni_e370e17d5b.mp3"
  },
  "네가 친절한 걸 다 보고 있었어.": {
-  "t": "I saw how kind you were, every time.",
-  "c": "audio/el/unicorn/en/uni_da909726a0.mp3"
+  "t": "I saw all the kind things you did.",
+  "c": "audio/el/unicorn/en/uni_2a14cb35a0.mp3"
  },
  "양에게도, 사슴에게도, 말에게도 말이야.": {
   "t": "To the sheep, to the deer, and to the horse, too.",
@@ -269,12 +269,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/name/25f0f32410.mp3"
  },
  "다음 날 아침, 다현이는 유니콘과 함께 집 앞 언덕으로 돌아왔어요.": {
-  "t": "The next morning, Dahyun came back to the hill by her home with the unicorn.",
-  "c": "audio/el/unicorn/en/name/c70fb4ccb2.mp3"
+  "t": "The next morning, Dahyun came back to the hill by her home. The unicorn came with her.",
+  "c": "audio/el/unicorn/en/name/89c078c337.mp3"
  },
  "다현이는 바구니 속 빨간 꽃을 유니콘 갈기에 살며시 꽂아 주었어요.": {
-  "t": "Dahyun gently tucked the red flower from her basket into the unicorn's mane.",
-  "c": "audio/el/unicorn/en/name/8a390743da.mp3"
+  "t": "Dahyun gently put the red flower in the unicorn's mane.",
+  "c": "audio/el/unicorn/en/name/0cca562518.mp3"
  },
  "유니콘이 다현이에게 고맙다고 말했어요.": {
   "t": "The unicorn thanked Dahyun.",
@@ -301,12 +301,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/unicorn/en/uni_2762e51555.mp3"
  },
  "창밖 언덕 위에서 유니콘 뿔이 반짝, 하늘에 별 하나가 켜졌어요.": {
-  "t": "On the hill outside the window, the unicorn's horn twinkled, and a star lit up in the sky.",
-  "c": "audio/el/unicorn/en/nar_b6411e3de4.mp3"
+  "t": "On the hill outside the window, the unicorn's horn twinkled. A star lit up in the sky.",
+  "c": "audio/el/unicorn/en/nar_c2a45a295c.mp3"
  },
  "다현이는 친절한 마음을 꼭 안고 스르르 잠이 들었어요.": {
-  "t": "Holding her kind heart close, Dahyun drifted off to sleep.",
-  "c": "audio/el/unicorn/en/name/e45ca3cf75.mp3"
+  "t": "Dahyun held her kind heart close and slowly fell asleep.",
+  "c": "audio/el/unicorn/en/name/580d15e224.mp3"
  }
 });
 Object.assign(VOICE_LINES_EN, {});

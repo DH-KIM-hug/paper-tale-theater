@@ -38,11 +38,11 @@
     {
      "text": "옛날 어느 나라에 눈처럼 하얀 얼굴의 공주가 살았어요. 이름은 백설공주였어요.",
      "src": "reuse",
-     "en": "Once upon a time, in a faraway land, there lived a princess with a face as white as snow. Her name was Snow White.",
+     "en": "Once upon a time, a princess lived in a faraway land. Her face was as white as snow. Her name was Snow White.",
      "segs": [
       [
        "nar",
-       "Once upon a time, in a faraway land, there lived a princess with a face as white as snow. Her name was Snow White.",
+       "Once upon a time, a princess lived in a faraway land. Her face was as white as snow. Her name was Snow White.",
        null
       ]
      ]
@@ -50,11 +50,11 @@
     {
      "text": "백설공주는 마음씨가 곱고, 웃음소리가 방울처럼 또랑또랑했어요.",
      "src": "new",
-     "en": "Snow White had a kind heart, and her laugh rang out clear as a little bell.",
+     "en": "Snow White had a kind heart. Her laugh was as clear as a little bell.",
      "segs": [
       [
        "nar",
-       "Snow White had a kind heart, and her laugh rang out clear as a little bell.",
+       "Snow White had a kind heart. Her laugh was as clear as a little bell.",
        null
       ]
      ]
@@ -63,11 +63,11 @@
      "text": "궁 안의 방에서 왕비가 신기한 거울 앞에 섰어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "In a room in the castle, the queen stood before her magic mirror.",
+     "en": "In a room in the palace, the queen stood before her magic mirror.",
      "segs": [
       [
        "nar",
-       "In a room in the castle, the queen stood before her magic mirror.",
+       "In a room in the palace, the queen stood before her magic mirror.",
        null,
        "[calm, warm, gentle storytelling]"
       ]
@@ -88,11 +88,11 @@
     {
      "text": "거울아, 거울아, 이 나라에서 누가 제일 예쁘니?",
      "src": "reuse",
-     "en": "Mirror, mirror, who is the fairest in the land?",
+     "en": "Mirror, mirror, who is the prettiest in the land?",
      "segs": [
       [
        "queen",
-       "Mirror, mirror, who is the fairest in the land?",
+       "Mirror, mirror, who is the prettiest in the land?",
        null
       ]
      ]
@@ -100,11 +100,11 @@
     {
      "text": "왕비님도 예쁘지만, 백설공주가 더 예뻐요.",
      "src": "reuse",
-     "en": "The queen is lovely, but Snow White is even lovelier.",
+     "en": "The queen is pretty, but Snow White is even prettier.",
      "segs": [
       [
        "mirror",
-       "The queen is lovely, but Snow White is even lovelier.",
+       "The queen is pretty, but Snow White is even prettier.",
        null
       ]
      ],
@@ -134,11 +134,11 @@
     {
      "text": "왕비는 발을 쿵쿵 구르며 거울을 노려보았어요.",
      "src": "new",
-     "en": "The queen stamped her feet, stomp, stomp, and glared at the mirror.",
+     "en": "The queen stamped her feet, stomp, stomp, and frowned at the mirror.",
      "segs": [
       [
        "nar",
-       "The queen stamped her feet, stomp, stomp, and glared at the mirror.",
+       "The queen stamped her feet, stomp, stomp, and frowned at the mirror.",
        null
       ]
      ],
@@ -149,11 +149,11 @@
     {
      "text": "내가 제일이어야 해! 사냥꾼을 불러라!",
      "src": "reuse",
-     "en": "I must be the fairest! Call the hunter!",
+     "en": "I must be the prettiest! Call the hunter!",
      "segs": [
       [
        "queen",
-       "I must be the fairest! Call the hunter!",
+       "I must be the prettiest! Call the hunter!",
        "angry"
       ]
      ],
@@ -186,11 +186,11 @@
      "text": "사냥꾼은 백설공주의 손을 잡고 숲으로 떠났어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The hunter took Snow White by the hand, and off they went to the forest.",
+     "en": "The hunter took Snow White by the hand and walked into the forest.",
      "segs": [
       [
        "nar",
-       "The hunter took Snow White by the hand, and off they went to the forest.",
+       "The hunter took Snow White by the hand and walked into the forest.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -223,11 +223,11 @@
     {
      "text": "숲은 깜깜하고, 나뭇가지가 삐죽삐죽 뻗어 있었어요.",
      "src": "new",
-     "en": "The forest was dark, and the branches stuck out this way and that, all jagged and spiky.",
+     "en": "The forest was dark, and the spiky branches poked out everywhere.",
      "segs": [
       [
        "nar",
-       "The forest was dark, and the branches stuck out this way and that, all jagged and spiky.",
+       "The forest was dark, and the spiky branches poked out everywhere.",
        null
       ]
      ]
@@ -319,11 +319,11 @@
     {
      "text": "날이 저물 무렵, 백설공주는 숲속에서 아주 작은 집을 찾았어요.",
      "src": "reuse",
-     "en": "As evening fell, Snow White found a tiny house in the woods.",
+     "en": "When evening came, Snow White found a tiny house in the woods.",
      "segs": [
       [
        "nar",
-       "As evening fell, Snow White found a tiny house in the woods.",
+       "When evening came, Snow White found a tiny house in the woods.",
        null
       ]
      ],
@@ -444,11 +444,11 @@
     {
      "text": "작은 식탁 위에 작은 접시와 작은 컵이 나란히 놓여 있었어요.",
      "src": "reuse",
-     "en": "On a tiny table sat tiny plates and tiny cups, all in a row.",
+     "en": "Tiny plates and cups were lined up on a tiny table.",
      "segs": [
       [
        "nar",
-       "On a tiny table sat tiny plates and tiny cups, all in a row.",
+       "Tiny plates and cups were lined up on a tiny table.",
        null
       ]
      ],
@@ -471,11 +471,11 @@
     {
      "text": "배가 너무 고파요. 한 접시에서 다 먹으면 미안하니까, 조금씩만 먹을게요.",
      "src": "reuse",
-     "en": "I am so hungry. It would be rude to eat everything from one plate, so I will only eat a little.",
+     "en": "I am so hungry. Eating everything from one plate is not nice. I'll eat just a little.",
      "segs": [
       [
        "snow",
-       "I am so hungry. It would be rude to eat everything from one plate, so I will only eat a little.",
+       "I am so hungry. Eating everything from one plate is not nice. I'll eat just a little.",
        null
       ]
      ]
@@ -501,11 +501,11 @@
     {
      "text": "의자가 정말 작네. 조금 작지만… 영차, 앉았다!",
      "src": "reuse",
-     "en": "Oh, the chair is so small. A little tight, but... heave-ho, I sat down!",
+     "en": "Oh, this chair is so small! But... heave-ho, I sat down!",
      "segs": [
       [
        "snow",
-       "Oh, the chair is so small. A little tight, but... heave-ho, I sat down!",
+       "Oh, this chair is so small! But... heave-ho, I sat down!",
        "happy"
       ]
      ],
@@ -604,11 +604,11 @@
     {
      "text": "이 침대는 불편해요. 발끝이 쿵 닿아요.",
      "src": "reuse",
-     "en": "This bed is uncomfortable. My toes bump the end.",
+     "en": "This bed is not comfy. My toes bump the end.",
      "segs": [
       [
        "snow",
-       "This bed is uncomfortable. My toes bump the end.",
+       "This bed is not comfy. My toes bump the end.",
        "toneup"
       ]
      ],
@@ -632,11 +632,11 @@
     {
      "text": "몸을 동그랗게 웅크리면… 조금 작지만 포근해요. 잘 자요…",
      "src": "reuse",
-     "en": "If I curl up round... it is a little small, but so cozy. Good night...",
+     "en": "If I curl up... it is a little small, but so cozy. Good night...",
      "segs": [
       [
        "snow",
-       "If I curl up round... it is a little small, but so cozy. Good night...",
+       "If I curl up... it is a little small, but so cozy. Good night...",
        null
       ]
      ],
@@ -661,11 +661,11 @@
     {
      "text": "백설공주는 스르르 잠이 들었어요.",
      "src": "reuse",
-     "en": "Snow White drifted off to sleep.",
+     "en": "Snow White fell fast asleep.",
      "segs": [
       [
        "nar",
-       "Snow White drifted off to sleep.",
+       "Snow White fell fast asleep.",
        null
       ]
      ],
@@ -676,11 +676,11 @@
     {
      "text": "창밖에는 별이 반짝반짝, 집 안은 쌔근쌔근 조용했어요.",
      "src": "new",
-     "en": "Outside the window the stars went twinkle, twinkle, and inside the house all was quiet, with soft little breaths.",
+     "en": "Outside, the stars went twinkle, twinkle. Inside, everything was quiet and still.",
      "segs": [
       [
        "nar",
-       "Outside the window the stars went twinkle, twinkle, and inside the house all was quiet, with soft little breaths.",
+       "Outside, the stars went twinkle, twinkle. Inside, everything was quiet and still.",
        null
       ]
      ]
@@ -718,11 +718,11 @@
     {
      "text": "난쟁이들은 등불을 흔들흔들 들고, 뚜벅뚜벅 들어왔어요.",
      "src": "new",
-     "en": "The dwarfs came in, tromp, tromp, their lanterns swinging to and fro.",
+     "en": "The dwarfs came in, tromp, tromp, with their lanterns swinging back and forth.",
      "segs": [
       [
        "nar",
-       "The dwarfs came in, tromp, tromp, their lanterns swinging to and fro.",
+       "The dwarfs came in, tromp, tromp, with their lanterns swinging back and forth.",
        null
       ]
      ]
@@ -945,11 +945,11 @@
      "text": "침대 곁에는 일곱 난쟁이가 모여 있었어요. 백설공주가 난쟁이들에게 말했어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The seven dwarfs were gathered by the bed. Snow White said to the dwarfs,",
+     "en": "The seven dwarfs stood by the bed. Snow White said to them,",
      "segs": [
       [
        "nar",
-       "The seven dwarfs were gathered by the bed. Snow White said to the dwarfs,",
+       "The seven dwarfs stood by the bed. Snow White said to them,",
        null,
        "[calm, warm, gentle storytelling]"
       ]
@@ -1031,11 +1031,11 @@
     {
      "text": "난쟁이들은 곡괭이를 메고 뚜벅뚜벅 산으로 일하러 갔어요.",
      "src": "new",
-     "en": "The dwarfs shouldered their pickaxes and tramped off, tromp, tromp, to work in the mountains.",
+     "en": "The dwarfs carried their pickaxes and marched off to work in the mountains, tromp, tromp.",
      "segs": [
       [
        "nar",
-       "The dwarfs shouldered their pickaxes and tramped off, tromp, tromp, to work in the mountains.",
+       "The dwarfs carried their pickaxes and marched off to work in the mountains, tromp, tromp.",
        null
       ]
      ],
@@ -1153,11 +1153,11 @@
     {
      "text": "작은 침대 일곱 개 옆에, 커다란 침대가 짠! 하고 놓였어요.",
      "src": "new",
-     "en": "Next to the seven little beds, ta-da! There stood a great big bed.",
+     "en": "Ta-da! A great big bed stood next to the seven little beds.",
      "segs": [
       [
        "nar",
-       "Next to the seven little beds, ta-da! There stood a great big bed.",
+       "Ta-da! A great big bed stood next to the seven little beds.",
        null
       ]
      ],
@@ -1232,11 +1232,11 @@
      "text": "한편, 궁 안의 왕비는 다시 거울 앞에 섰어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Meanwhile, back at the castle, the queen stood before her mirror again.",
+     "en": "Meanwhile, back at the palace, the queen stood before her mirror again.",
      "segs": [
       [
        "nar",
-       "Meanwhile, back at the castle, the queen stood before her mirror again.",
+       "Meanwhile, back at the palace, the queen stood before her mirror again.",
        null,
        "[calm, warm, gentle storytelling]"
       ]
@@ -1245,11 +1245,11 @@
     {
      "text": "거울아, 거울아, 이 나라에서 누가 제일 예쁘니?",
      "src": "reuse",
-     "en": "Mirror, mirror, who is the fairest in the land?",
+     "en": "Mirror, mirror, who is the prettiest in the land?",
      "segs": [
       [
        "queen",
-       "Mirror, mirror, who is the fairest in the land?",
+       "Mirror, mirror, who is the prettiest in the land?",
        null
       ]
      ]
@@ -1257,11 +1257,11 @@
     {
      "text": "숲속 일곱 난쟁이 집의 백설공주가 제일 예뻐요.",
      "src": "reuse",
-     "en": "Snow White, in the seven dwarfs' house in the forest, is the fairest.",
+     "en": "Snow White, in the seven dwarfs' house in the forest, is the prettiest.",
      "segs": [
       [
        "mirror",
-       "Snow White, in the seven dwarfs' house in the forest, is the fairest.",
+       "Snow White, in the seven dwarfs' house in the forest, is the prettiest.",
        null
       ]
      ],
@@ -1273,11 +1273,11 @@
     {
      "text": "왕비는 부들부들 떨며 나쁜 꾀를 생각해 냈어요.",
      "src": "new",
-     "en": "The queen shook with anger, and she thought up a wicked plan.",
+     "en": "The queen shook with anger, and she thought of a mean plan.",
      "segs": [
       [
        "nar",
-       "The queen shook with anger, and she thought up a wicked plan.",
+       "The queen shook with anger, and she thought of a mean plan.",
        null
       ]
      ],
@@ -1291,11 +1291,11 @@
     {
      "text": "왕비는 할머니로 변장하고 빨간 사과를 들고 숲으로 갔어요.",
      "src": "reuse",
-     "en": "The queen disguised herself as an old woman and went into the forest with a red apple.",
+     "en": "The queen dressed up as an old lady and went into the forest with a red apple.",
      "segs": [
       [
        "nar",
-       "The queen disguised herself as an old woman and went into the forest with a red apple.",
+       "The queen dressed up as an old lady and went into the forest with a red apple.",
        null
       ]
      ],
@@ -1314,11 +1314,11 @@
      "text": "숲속 작은 집 창가에서 할머니가 백설공주를 불렀어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "At the window of the little house in the forest, an old woman called to Snow White. Knock, knock!",
+     "en": "An old woman called to Snow White from the window of the little house. Knock, knock!",
      "segs": [
       [
        "nar",
-       "At the window of the little house in the forest, an old woman called to Snow White. Knock, knock!",
+       "An old woman called to Snow White from the window of the little house. Knock, knock!",
        null,
        "[calm, warm, gentle storytelling]"
       ]
@@ -1327,11 +1327,11 @@
     {
      "text": "사과 사세요~ 아주 맛있는 사과란다.",
      "src": "reuse",
-     "en": "Apples for sale! Such delicious apples, dear.",
+     "en": "Apples! Buy my yummy apples, dear!",
      "segs": [
       [
        "granny",
-       "Apples for sale! Such delicious apples, dear.",
+       "Apples! Buy my yummy apples, dear!",
        null
       ]
      ],
@@ -1412,11 +1412,11 @@
     {
      "text": "백설공주는 사과를 한 입 베어 물고, 그만 스르르 잠이 들었어요.",
      "src": "reuse",
-     "en": "Snow White took one bite of the apple, and drifted off to sleep.",
+     "en": "Snow White took one bite of the apple, and fell fast asleep.",
      "segs": [
       [
        "nar",
-       "Snow White took one bite of the apple, and drifted off to sleep.",
+       "Snow White took one bite of the apple, and fell fast asleep.",
        null
       ]
      ],
@@ -1447,7 +1447,7 @@
   },
   {
    "key": "R10_coffin",
-   "card": "The Glass Coffin",
+   "card": "The Glass Box",
    "set": "house_front",
    "enter": [
     "tint:#E8703A,.16",
@@ -1459,11 +1459,11 @@
     {
      "text": "저녁에 돌아온 난쟁이들은 깜짝 놀랐어요.",
      "src": "reuse",
-     "en": "The dwarfs came home in the evening and were startled.",
+     "en": "The dwarfs came home in the evening and were surprised.",
      "segs": [
       [
        "nar",
-       "The dwarfs came home in the evening and were startled.",
+       "The dwarfs came home in the evening and were surprised.",
        null
       ]
      ],
@@ -1543,11 +1543,11 @@
     {
      "text": "난쟁이들은 백설공주를 맑은 유리관에 눕히고, 날마다 곁을 지켰어요.",
      "src": "reuse",
-     "en": "They laid Snow White in a clear glass coffin and kept watch beside her every day.",
+     "en": "They laid Snow White in a clear glass box and watched over her every day.",
      "segs": [
       [
        "nar",
-       "They laid Snow White in a clear glass coffin and kept watch beside her every day.",
+       "They laid Snow White in a clear glass box and watched over her every day.",
        null
       ]
      ],
@@ -1562,11 +1562,11 @@
      "text": "숲속 언덕에 유리관이 놓였어요. 난쟁이들은 잠든 백설공주 곁에 머물렀어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The glass coffin was set on a hill in the forest. The dwarfs stayed close beside sleeping Snow White.",
+     "en": "The dwarfs set the glass box on a hill in the forest. They stayed close beside sleeping Snow White.",
      "segs": [
       [
        "nar",
-       "The glass coffin was set on a hill in the forest. The dwarfs stayed close beside sleeping Snow White.",
+       "The dwarfs set the glass box on a hill in the forest. They stayed close beside sleeping Snow White.",
        null,
        "[calm, warm, gentle storytelling]"
       ]
@@ -1575,11 +1575,11 @@
     {
      "text": "유리관은 햇빛을 받아 반짝반짝 빛나고, 새들도 포르르 날아와 곁에 앉았어요.",
      "src": "new",
-     "en": "The glass coffin sparkled in the sunlight, and little birds fluttered down to sit beside it.",
+     "en": "The glass box sparkled in the sunlight, and little birds fluttered down to sit beside it.",
      "segs": [
       [
        "nar",
-       "The glass coffin sparkled in the sunlight, and little birds fluttered down to sit beside it.",
+       "The glass box sparkled in the sunlight, and little birds fluttered down to sit beside it.",
        null
       ]
      ]
@@ -1587,11 +1587,11 @@
     {
      "text": "어느 날, 이웃 나라 왕자님이 숲을 지나가다 백설공주를 보았어요.",
      "src": "reuse",
-     "en": "One day, a prince from a neighboring kingdom rode through the forest and saw Snow White.",
+     "en": "One day, a prince from the next kingdom rode through the forest and saw Snow White.",
      "segs": [
       [
        "nar",
-       "One day, a prince from a neighboring kingdom rode through the forest and saw Snow White.",
+       "One day, a prince from the next kingdom rode through the forest and saw Snow White.",
        null
       ]
      ],
@@ -1602,11 +1602,11 @@
     {
      "text": "이 공주님을 제 성으로 모셔 가 정성껏 돌보고 싶어요.",
      "src": "reuse",
-     "en": "I would like to take this princess to my castle and take good care of her.",
+     "en": "I want to take this princess to my castle and take care of her.",
      "segs": [
       [
        "prince",
-       "I would like to take this princess to my castle and take good care of her.",
+       "I want to take this princess to my castle and take care of her.",
        null
       ]
      ]
@@ -1614,11 +1614,11 @@
     {
      "text": "그런데 관을 옮기다가 덜컹! 목에 걸렸던 사과 조각이 툭 빠졌어요.",
      "src": "reuse",
-     "en": "But as they carried the coffin, bump! The piece of apple stuck in her throat popped out.",
+     "en": "But as they carried the glass box, bump! The bit of apple in her throat popped out.",
      "segs": [
       [
        "nar",
-       "But as they carried the coffin, bump! The piece of apple stuck in her throat popped out.",
+       "But as they carried the glass box, bump! The bit of apple in her throat popped out.",
        null
       ]
      ],
@@ -1643,11 +1643,11 @@
      "text": "숲속 언덕에서 유리관 뚜껑이 열렸어요. 난쟁이들과 왕자가 곁에서 지켜보았어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "On the forest hill, the lid of the glass coffin opened. Creak! The dwarfs and the prince watched closely.",
+     "en": "On the forest hill, the lid of the glass box opened. Creak! The dwarfs and the prince watched closely.",
      "segs": [
       [
        "nar",
-       "On the forest hill, the lid of the glass coffin opened. Creak! The dwarfs and the prince watched closely.",
+       "On the forest hill, the lid of the glass box opened. Creak! The dwarfs and the prince watched closely.",
        null,
        "[calm, warm, gentle storytelling]"
       ]
@@ -1673,11 +1673,11 @@
     {
      "text": "어머, 제가 오래 잤나 봐요.",
      "src": "reuse",
-     "en": "Oh my, I must have slept for a long time.",
+     "en": "Oh my, I think I slept for a long time.",
      "segs": [
       [
        "snow",
-       "Oh my, I must have slept for a long time.",
+       "Oh my, I think I slept for a long time.",
        "happy"
       ]
      ],
@@ -1704,11 +1704,11 @@
     {
      "text": "이제 괜찮아요. 함께 성으로 가요.",
      "src": "reuse",
-     "en": "You are all right now. Let us go to the castle together.",
+     "en": "You are all right now. Let's go to the castle together!",
      "segs": [
       [
        "prince",
-       "You are all right now. Let us go to the castle together.",
+       "You are all right now. Let's go to the castle together!",
        null
       ]
      ],

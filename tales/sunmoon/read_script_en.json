@@ -35,11 +35,11 @@
     {
      "text": "옛날 옛날 산골 오막살이에 엄마와 오누이가 살았어요.",
      "src": "reuse",
-     "en": "Once upon a time, a mom and her two children, a brother and a sister, lived in a little hut in the mountains.",
+     "en": "Once upon a time, a mom lived with her son and daughter. Their little hut was in the mountains.",
      "segs": [
       [
        "nar",
-       "Once upon a time, a mom and her two children, a brother and a sister, lived in a little hut in the mountains."
+       "Once upon a time, a mom lived with her son and daughter. Their little hut was in the mountains."
       ]
      ]
     },
@@ -57,11 +57,11 @@
     {
      "text": "아침 해가 반짝 뜨자, 엄마는 부지런히 일하러 나갈 채비를 했어요.",
      "src": "new",
-     "en": "When the morning sun came up bright and shiny, Mom got ready to go to work.",
+     "en": "The bright morning sun came up. Mom got ready to go to work.",
      "segs": [
       [
        "nar",
-       "When the morning sun came up bright and shiny, Mom got ready to go to work."
+       "The bright morning sun came up. Mom got ready to go to work."
       ]
      ],
      "after": [
@@ -71,11 +71,11 @@
     {
      "text": "\"다녀오세요!\" 오누이는 손을 흔들흔들 인사했어요.",
      "src": "new",
-     "en": "\"Take care, Mom!\" The brother and sister waved and waved goodbye.",
+     "en": "\"Have a good day, Mom!\" The brother and sister waved and waved goodbye.",
      "segs": [
       [
        "boy",
-       "Take care, Mom!",
+       "Have a good day, Mom!",
        "happy:1.2"
       ],
       [
@@ -92,7 +92,7 @@
     {
      "text": "엄마가 말했어요. \"문 꼭 잠그고 엄마 기다려라~\"",
      "src": "reuse",
-     "en": "Mom said, \"Lock the door tight and wait for Mom~\"",
+     "en": "Mom said, \"Lock the door tight and wait for me~\"",
      "segs": [
       [
        "nar",
@@ -100,7 +100,7 @@
       ],
       [
        "mom",
-       "Lock the door tight and wait for Mom~",
+       "Lock the door tight and wait for me~",
        "happy:0.9"
       ]
      ],
@@ -174,11 +174,11 @@
     {
      "text": "저녁이 되자 부잣집 주인이 말랑말랑한 떡을 한 아름 내주었어요.",
      "src": "new",
-     "en": "When evening came, the lady of the house gave her a big armful of soft, squishy rice cakes.",
+     "en": "That evening, the rich lady gave Mom an armful of soft, squishy rice cakes.",
      "segs": [
       [
        "nar",
-       "When evening came, the lady of the house gave her a big armful of soft, squishy rice cakes."
+       "That evening, the rich lady gave Mom an armful of soft, squishy rice cakes."
       ]
      ]
     },
@@ -285,11 +285,11 @@
     {
      "text": "엄마는 덜덜 떨리는 손으로 떡 한 개를 꺼내 주었어요.",
      "src": "new",
-     "en": "With a hand shaking and trembling, Mom took out one rice cake and gave it to the tiger.",
+     "en": "Mom's hand shook as she gave one rice cake to the tiger.",
      "segs": [
       [
        "nar",
-       "With a hand shaking and trembling, Mom took out one rice cake and gave it to the tiger."
+       "Mom's hand shook as she gave one rice cake to the tiger."
       ]
      ],
      "after": [
@@ -379,11 +379,11 @@
     {
      "text": "엄마는 바구니에서 떡 두 개를 주섬주섬 꺼내 주었어요.",
      "src": "new",
-     "en": "Mom fumbled in the basket and took out two rice cakes for the tiger.",
+     "en": "Mom searched the basket and gave two rice cakes to the tiger.",
      "segs": [
       [
        "nar",
-       "Mom fumbled in the basket and took out two rice cakes for the tiger."
+       "Mom searched the basket and gave two rice cakes to the tiger."
       ]
      ],
      "after": [
@@ -441,11 +441,11 @@
     {
      "text": "바위 뒤에서 또다시 불쑥! 호랑이 눈이 어둠 속에서 번쩍번쩍 빛났어요.",
      "src": "new",
-     "en": "From behind the rock, pop, there it was again! The tiger's eyes flashed and glowed in the dark.",
+     "en": "From behind the rock, pop! There it was again. The tiger's eyes flashed in the dark.",
      "segs": [
       [
        "nar",
-       "From behind the rock, pop, there it was again! The tiger's eyes flashed and glowed in the dark."
+       "From behind the rock, pop! There it was again. The tiger's eyes flashed in the dark."
       ]
      ],
      "before": [
@@ -499,11 +499,11 @@
     {
      "text": "떡이 다 떨어지자 호랑이가 말했어요. \"떡이 없으면 너를 잡아먹어야지!\"",
      "src": "reuse",
-     "en": "When the rice cakes were all gone, the tiger said, \"No more rice cakes? Then I'll have to eat you!\"",
+     "en": "The rice cakes were all gone. The tiger said, \"No more rice cakes? Then I'll have to eat you!\"",
      "segs": [
       [
        "nar",
-       "When the rice cakes were all gone, the tiger said,",
+       "The rice cakes were all gone. The tiger said,",
        "tonedown:1.2"
       ],
       [
@@ -536,11 +536,11 @@
     {
      "text": "호랑이는 엄마 옷을 입고, 오누이가 기다리는 집으로 갔어요.",
      "src": "reuse",
-     "en": "The tiger put on Mom's clothes and went to the house where the brother and sister were waiting.",
+     "en": "The tiger put on Mom's clothes. Then it went to the house where the kids waited.",
      "segs": [
       [
        "nar",
-       "The tiger put on Mom's clothes and went to the house where the brother and sister were waiting.",
+       "The tiger put on Mom's clothes. Then it went to the house where the kids waited.",
        "tonedown:1.2"
       ]
      ],
@@ -580,11 +580,11 @@
      "text": "문밖에는 엄마 옷을 입은 호랑이가 서 있었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Outside stood the tiger, wearing Mom’s clothes.",
+     "en": "The tiger in Mom's clothes was standing outside the door.",
      "segs": [
       [
        "nar",
-       "Outside stood the tiger, wearing Mom’s clothes.",
+       "The tiger in Mom's clothes was standing outside the door.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -593,7 +593,7 @@
     {
      "text": "똑똑똑. \"얘들아~ 엄마 왔다. 문 열어라~\" 걸걸한 목소리예요.",
      "src": "reuse",
-     "en": "Knock, knock, knock. \"Kids~ Mom's home. Open the door~\" The voice is rough and raspy.",
+     "en": "Knock, knock, knock. \"Kids~ Mom's home. Open the door~\" The voice is rough and scratchy.",
      "segs": [
       [
        "nar",
@@ -607,7 +607,7 @@
       ],
       [
        "nar",
-       "The voice is rough and raspy.",
+       "The voice is rough and scratchy.",
        "whisper"
       ]
      ],
@@ -618,11 +618,11 @@
     {
      "text": "오누이는 고개를 갸웃갸웃했어요. 엄마 목소리는 다정하고 부드러운데 말이에요.",
      "src": "new",
-     "en": "The children tilted their heads this way and that. Mom's voice was always warm and soft.",
+     "en": "The children tilted their heads. Mom's voice was always warm and soft.",
      "segs": [
       [
        "nar",
-       "The children tilted their heads this way and that. Mom's voice was always warm and soft."
+       "The children tilted their heads. Mom's voice was always warm and soft."
       ]
      ]
     },
@@ -659,11 +659,11 @@
     {
      "text": "그런데 문틈으로 들어온 손은… 하얀 밀가루 사이로 발톱이 쏙! 엄마 손이 아니에요!",
      "src": "reuse",
-     "en": "But the hand through the crack in the door... Sharp claws poke out from the white flour! That is not Mom's hand!",
+     "en": "But the hand that came through the crack... Sharp claws poked out of the white flour! That's not Mom's hand!",
      "segs": [
       [
        "nar",
-       "But the hand through the crack in the door... Sharp claws poke out from the white flour! That is not Mom's hand!",
+       "But the hand that came through the crack... Sharp claws poked out of the white flour! That's not Mom's hand!",
        "tonedown:1.3"
       ]
      ]
@@ -684,11 +684,11 @@
     {
      "text": "오빠가 창호지에 손가락으로 살며시 콕, 구멍을 냈어요.",
      "src": "new",
-     "en": "The brother quietly poked, poke, a little hole in the paper door with his finger.",
+     "en": "The brother gently poked a little hole in the paper door with his finger.",
      "segs": [
       [
        "nar",
-       "The brother quietly poked, poke, a little hole in the paper door with his finger."
+       "The brother gently poked a little hole in the paper door with his finger."
       ]
      ],
      "after": [
@@ -889,11 +889,11 @@
     {
      "text": "오누이는 영차영차, 나무를 타고 쑥쑥 올라갔어요.",
      "src": "new",
-     "en": "Heave-ho, heave-ho, up and up the tree the brother and sister climbed.",
+     "en": "Heave-ho, heave-ho! The brother and sister climbed up and up the tree.",
      "segs": [
       [
        "nar",
-       "Heave-ho, heave-ho, up and up the tree the brother and sister climbed."
+       "Heave-ho, heave-ho! The brother and sister climbed up and up the tree."
       ]
      ],
      "before": [
@@ -938,11 +938,11 @@
     {
      "text": "호랑이가 우물 속을 들여다봤어요. 우물 물에 오누이 얼굴이 비쳤거든요!",
      "src": "reuse",
-     "en": "The tiger peeked into the well. The brother's and sister's faces were shining in the water!",
+     "en": "The tiger peeked into the well. The kids' faces showed in the water!",
      "segs": [
       [
        "nar",
-       "The tiger peeked into the well. The brother's and sister's faces were shining in the water!"
+       "The tiger peeked into the well. The kids' faces showed in the water!"
       ]
      ],
      "before": [
@@ -995,7 +995,7 @@
     {
      "text": "\"어? 위에서 웃음소리가?\" 호랑이가 고개를 번쩍 들었어요.",
      "src": "reuse",
-     "en": "\"Huh? A laugh from up above?\" The tiger looked up with a jerk.",
+     "en": "\"Huh? A laugh from up above?\" The tiger looked up quickly.",
      "segs": [
       [
        "tiger",
@@ -1004,7 +1004,7 @@
       ],
       [
        "nar",
-       "The tiger looked up with a jerk."
+       "The tiger looked up quickly."
       ]
      ],
      "before": [
@@ -1030,11 +1030,11 @@
     {
      "text": "오빠가 꾀를 냈어요. \"참기름 바르고 올라왔지!\"",
      "src": "reuse",
-     "en": "The brother thought up a trick. \"We rubbed on sesame oil and climbed up!\"",
+     "en": "The brother had a clever idea. \"We rubbed on sesame oil and climbed up!\"",
      "segs": [
       [
        "nar",
-       "The brother thought up a trick."
+       "The brother had a clever idea."
       ],
       [
        "boy",
@@ -1046,11 +1046,11 @@
     {
      "text": "호랑이는 참기름을 나무에 척척 바르고 영차, 올라가려 했어요.",
      "src": "new",
-     "en": "The tiger slapped sesame oil all over the tree and, heave-ho, tried to climb.",
+     "en": "The tiger rubbed sesame oil all over the tree and, heave-ho, tried to climb.",
      "segs": [
       [
        "nar",
-       "The tiger slapped sesame oil all over the tree and, heave-ho, tried to climb."
+       "The tiger rubbed sesame oil all over the tree and, heave-ho, tried to climb."
       ]
      ],
      "before": [
@@ -1144,11 +1144,11 @@
      "text": "나무 꼭대기에서 오누이는 서로 꼭 붙어 있었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "At the top of the tree, the children huddled close.",
+     "en": "At the top of the tree, the children snuggled close.",
      "segs": [
       [
        "nar",
-       "At the top of the tree, the children huddled close.",
+       "At the top of the tree, the children snuggled close.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1209,11 +1209,11 @@
     {
      "text": "오누이는 줄을 꼭 붙잡고 대롱대롱 매달렸어요.",
      "src": "new",
-     "en": "The brother and sister grabbed the rope tight and dangled, swinging to and fro.",
+     "en": "The brother and sister grabbed the rope tight and dangled.",
      "segs": [
       [
        "nar",
-       "The brother and sister grabbed the rope tight and dangled, swinging to and fro."
+       "The brother and sister grabbed the rope tight and dangled."
       ]
      ]
     },
@@ -1267,7 +1267,7 @@
   },
   {
    "key": "R10_sorghum",
-   "card": "The Sorghum Field",
+   "card": "The Tall Grain Field",
    "set": "sorghum",
    "enter": [
     "tiger:at:500,560",
@@ -1278,11 +1278,11 @@
      "text": "오누이가 떠난 나무에 호랑이만 남았어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The children were gone, and the tiger was left in the tree.",
+     "en": "The children were gone. Only the tiger stayed in the tree.",
      "segs": [
       [
        "nar",
-       "The children were gone, and the tiger was left in the tree.",
+       "The children were gone. Only the tiger stayed in the tree.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1305,7 +1305,7 @@
     {
      "text": "\"어흥, 나도 올라가야지!\" 호랑이는 신이 나서 줄을 덥석 잡았어요.",
      "src": "new",
-     "en": "\"Roar! I am going up too!\" The tiger was thrilled and grabbed the rope.",
+     "en": "\"Roar! I am going up too!\" The tiger was excited and grabbed the rope.",
      "segs": [
       [
        "tiger",
@@ -1314,7 +1314,7 @@
       ],
       [
        "nar",
-       "The tiger was thrilled and grabbed the rope."
+       "The tiger was excited and grabbed the rope."
       ]
      ]
     },
@@ -1336,11 +1336,11 @@
     {
      "text": "삐걱삐걱… 뚝! 줄이 그만 끊어지고 말았어요.",
      "src": "new",
-     "en": "Creak, creak... Snap! The old rope broke right in two.",
+     "en": "Creak, creak... Snap! The old rope broke.",
      "segs": [
       [
        "nar",
-       "Creak, creak... Snap! The old rope broke right in two."
+       "Creak, creak... Snap! The old rope broke."
       ]
      ],
      "after": [
@@ -1352,11 +1352,11 @@
     {
      "text": "호랑이는 수수밭에 쿵! 하고 떨어졌어요.",
      "src": "new",
-     "en": "The tiger tumbled down into the sorghum field with a great big thump!",
+     "en": "The tiger fell into the tall grain field with a big thump!",
      "segs": [
       [
        "nar",
-       "The tiger tumbled down into the sorghum field with a great big thump!"
+       "The tiger fell into the tall grain field with a big thump!"
       ]
      ],
      "before": [
@@ -1385,11 +1385,11 @@
     {
      "text": "호랑이는 혹을 달고 산속으로 줄행랑! 다시는 오지 않았대요.",
      "src": "reuse",
-     "en": "The tiger ran off into the mountains with a bump on its head! And they say it never came back again.",
+     "en": "The tiger ran away to the mountains with a bump on its head. And it never came back!",
      "segs": [
       [
        "nar",
-       "The tiger ran off into the mountains with a bump on its head! And they say it never came back again.",
+       "The tiger ran away to the mountains with a bump on its head. And it never came back!",
        "happy:1.3"
       ]
      ],
@@ -1425,22 +1425,22 @@
     {
      "text": "하늘 나라에 간 오빠는 해님이, 동생은 달님이 되었어요.",
      "src": "reuse",
-     "en": "In the land in the sky, the brother became the Sun, and the sister became the Moon.",
+     "en": "The brother became the Sun in the sky. The sister became the Moon.",
      "segs": [
       [
        "nar",
-       "In the land in the sky, the brother became the Sun, and the sister became the Moon."
+       "The brother became the Sun in the sky. The sister became the Moon."
       ]
      ]
     },
     {
      "text": "오빠는 낮에 쨍쨍 환하게, 동생은 밤에 은은하게 세상을 비추었지요.",
      "src": "new",
-     "en": "The brother shone bright and blazing in the day, and the sister glowed softly at night.",
+     "en": "The brother shone hot and bright by day. The sister glowed softly at night.",
      "segs": [
       [
        "nar",
-       "The brother shone bright and blazing in the day, and the sister glowed softly at night."
+       "The brother shone hot and bright by day. The sister glowed softly at night."
       ]
      ]
     },

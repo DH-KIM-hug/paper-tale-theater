@@ -1,8 +1,8 @@
 /* elves_shoemaker — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "눈 내리는 작은 마을에 구두장이가 살았어요. 구두를 아주 잘 만들었지요.": {
-  "t": "In a little snowy town lived a shoemaker. He made very fine shoes.",
-  "c": "audio/el/elves_shoemaker/en/nar_b767fa14df.mp3"
+  "t": "A shoemaker lived in a little snowy town. He made very fine shoes.",
+  "c": "audio/el/elves_shoemaker/en/nar_72facbe755.mp3"
  },
  "하지만 구두장이는 점점 가난해졌어요. 남은 가죽은 딱 구두 한 켤레 몫이었어요.": {
   "t": "But the shoemaker grew poorer and poorer. He had leather left for just one pair of shoes.",
@@ -21,8 +21,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/elves_shoemaker/en/shoe_6764846d83.mp3"
  },
  "구두장이는 마음 편히 잠이 들었어요.": {
-  "t": "The shoemaker went to bed with a peaceful heart.",
-  "c": "audio/el/elves_shoemaker/en/nar_318579f4e4.mp3"
+  "t": "The shoemaker went to bed feeling calm.",
+  "c": "audio/el/elves_shoemaker/en/nar_460cf74e41.mp3"
  },
  "다음 날 아침, 구두장이가 일을 하려고 탁자에 앉았어요.": {
   "t": "The next morning, the shoemaker sat down at his table to work.",
@@ -37,24 +37,24 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/elves_shoemaker/en/shoe_eeea6fc994.mp3"
  },
  "구두장이는 구두를 들고 요리조리 살펴보았어요.": {
-  "t": "The shoemaker picked up the shoes and looked them over, this way and that.",
-  "c": "audio/el/elves_shoemaker/en/nar_7ae99dbf59.mp3"
+  "t": "The shoemaker picked up the shoes and looked them all over.",
+  "c": "audio/el/elves_shoemaker/en/nar_28e22092e2.mp3"
  },
  "바늘땀 하나 틀린 데가 없어. 정말 멋진 구두야!": {
   "t": "Not one stitch is wrong. What wonderful shoes!",
   "c": "audio/el/elves_shoemaker/en/shoe_44465f644f.mp3"
  },
  "세상에, 밤새 누가 만들었을까요?": {
-  "t": "My goodness, who made them in the night?",
-  "c": "audio/el/elves_shoemaker/en/wife_cdb8285610.mp3"
+  "t": "Oh my! Who made them in the night?",
+  "c": "audio/el/elves_shoemaker/en/wife_bca9e3617f.mp3"
  },
  "곧 손님이 가게에 들어왔어요.": {
   "t": "Soon a customer came into the shop.",
   "c": "audio/el/elves_shoemaker/en/nar_82f9f9d7c1.mp3"
  },
  "와, 이 구두 좀 봐! 이렇게 고운 구두는 처음이에요.": {
-  "t": "Oh, look at these shoes! I have never seen such fine ones.",
-  "c": "audio/el/elves_shoemaker/en/custa_4df38c009f.mp3"
+  "t": "Oh, look at these shoes! I have never seen such pretty ones.",
+  "c": "audio/el/elves_shoemaker/en/custa_13e87c97ca.mp3"
  },
  "값을 더 드릴게요. 이 구두는 제가 살게요!": {
   "t": "I will pay you extra. These shoes are mine!",
@@ -81,16 +81,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/elves_shoemaker/en/nar_02e3d977d1.mp3"
  },
  "어머, 참 곱네요. 저도 한 켤레 살게요.": {
-  "t": "Oh my, how lovely. I will take a pair too.",
-  "c": "audio/el/elves_shoemaker/en/custb_ab69b43d5c.mp3"
+  "t": "Oh my, how lovely! I will buy a pair too.",
+  "c": "audio/el/elves_shoemaker/en/custb_2dc1733471.mp3"
  },
  "허허, 내 발에 꼭 맞겠구먼.": {
   "t": "Ho ho, these will fit my feet just right.",
   "c": "audio/el/elves_shoemaker/en/custc_4a4aa26682.mp3"
  },
  "구두장이는 가죽을 네 켤레 몫 샀어요. 저녁에 자르면, 아침에 다 되어 있었어요. 날마다 날마다요.": {
-  "t": "The shoemaker bought leather for four pairs. What he cut in the evening was finished in the morning. Day after day after day.",
-  "c": "audio/el/elves_shoemaker/en/nar_498ee6863e.mp3"
+  "t": "The shoemaker bought leather for four pairs. He cut it in the evening. By morning, the shoes were done. Day after day!",
+  "c": "audio/el/elves_shoemaker/en/nar_5867dddc18.mp3"
  },
  "선반에 구두가 가득 찼어요. 그런데 짝이 섞여 버렸네요.": {
   "t": "The shelf was full of shoes. But the pairs got all mixed up!",
@@ -113,12 +113,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/elves_shoemaker/en/shoe_eca081fbb7.mp3"
  },
  "구두장이는 이제 가난하지 않았어요. 넉넉하게 살게 되었지요.": {
-  "t": "The shoemaker was not poor anymore. He lived comfortably.",
-  "c": "audio/el/elves_shoemaker/en/nar_48f9c1f0ee.mp3"
+  "t": "The shoemaker was not poor anymore. He had plenty of money.",
+  "c": "audio/el/elves_shoemaker/en/nar_99e3b3c95b.mp3"
  },
  "크리스마스가 가까운 어느 저녁이었어요. 창밖에 눈이 펄펄 내렸어요.": {
-  "t": "It was an evening close to Christmas. Snow was falling softly outside.",
-  "c": "audio/el/elves_shoemaker/en/nar_26e276d115.mp3"
+  "t": "It was an evening just before Christmas. Snow was falling softly outside.",
+  "c": "audio/el/elves_shoemaker/en/nar_4708282f24.mp3"
  },
  "구두장이는 오늘도 가죽을 잘라 두었어요. 그러다 아내에게 말했어요.": {
   "t": "The shoemaker cut his leather as always. Then he said to his wife,",
@@ -137,8 +137,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/elves_shoemaker/en/nar_eaa8ea5abb.mp3"
  },
  "촛불이 켜졌어요. 두 사람은 벽에 걸린 옷 뒤에 숨어서 기다렸어요.": {
-  "t": "The candle glowed. The two of them hid behind the clothes hanging on the wall and waited.",
-  "c": "audio/el/elves_shoemaker/en/nar_00dde0d417.mp3"
+  "t": "The candle glowed. They hid behind the clothes on the wall and waited.",
+  "c": "audio/el/elves_shoemaker/en/nar_0dc10d7a22.mp3"
  },
  "쉿, 조용히요.": {
   "t": "Shh, be quiet.",
@@ -149,16 +149,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/elves_shoemaker/en/nar_fa6f97ec93.mp3"
  },
  "그때, 작은 요정 둘이 쪼르르 들어왔어요. 다 해진 누더기 한 장만 걸치고 있었어요.": {
-  "t": "Then two tiny elves scurried in. They wore nothing but a ragged old cloth.",
-  "c": "audio/el/elves_shoemaker/en/nar_25949d30a5.mp3"
+  "t": "Then two tiny elves ran in. They wore only old, torn rags.",
+  "c": "audio/el/elves_shoemaker/en/nar_70e8cf0bf3.mp3"
  },
  "요정들은 탁자에 폴짝 올라앉아, 잘라 둔 가죽을 집었어요.": {
-  "t": "The elves hopped up onto the table and picked up the cut leather.",
-  "c": "audio/el/elves_shoemaker/en/nar_e80084ff03.mp3"
+  "t": "The elves hopped onto the table. They picked up the cut leather.",
+  "c": "audio/el/elves_shoemaker/en/nar_56eb64fba9.mp3"
  },
  "작은 손가락으로 바느질을 하고, 망치로 땅땅 두드렸어요. 어찌나 빠른지!": {
-  "t": "With their tiny fingers they stitched and sewed, and tap, tap, tapped with a hammer. So fast!",
-  "c": "audio/el/elves_shoemaker/en/nar_8e50ccb387.mp3"
+  "t": "With their tiny fingers, they sewed. They hammered, tap, tap, tap. So fast!",
+  "c": "audio/el/elves_shoemaker/en/nar_7a39aa13f9.mp3"
  },
  "저렇게 작은 손으로!": {
   "t": "Such tiny hands!",
@@ -169,8 +169,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/elves_shoemaker/en/wife_35fef5b468.mp3"
  },
  "요정들은 구두를 다 만들어 탁자에 세워 두고는, 후다닥 달려 나갔어요.": {
-  "t": "The elves finished all the shoes, set them on the table, and dashed away.",
-  "c": "audio/el/elves_shoemaker/en/nar_05d7fdc4d3.mp3"
+  "t": "The elves finished all the shoes, set them on the table, and ran away.",
+  "c": "audio/el/elves_shoemaker/en/nar_7b339c80b5.mp3"
  },
  "다음 날 아침, 아내가 말했어요.": {
   "t": "The next morning, the wife said,",
@@ -185,16 +185,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/elves_shoemaker/en/wife_e973a16401.mp3"
  },
  "내가 작은 셔츠와 웃옷, 조끼, 바지와 치마를 지을게요. 양말도 짤게요.": {
-  "t": "I will sew them little shirts, coats, vests, trousers, and a skirt. And I will knit them socks.",
-  "c": "audio/el/elves_shoemaker/en/wife_8f8f0de84b.mp3"
+  "t": "I will sew them little shirts, coats, vests, pants, and a skirt. And I will knit them socks.",
+  "c": "audio/el/elves_shoemaker/en/wife_97b95d7d77.mp3"
  },
  "당신은 작은 구두를 한 켤레씩 만들어 주세요.": {
   "t": "And you make each of them a pair of little shoes.",
   "c": "audio/el/elves_shoemaker/en/wife_960c076273.mp3"
  },
  "좋지! 고마운 마음을 꼭 갚아야지.": {
-  "t": "Gladly! We must give thanks for their kindness.",
-  "c": "audio/el/elves_shoemaker/en/shoe_97f759f0d4.mp3"
+  "t": "Yes! We must thank them for their kindness.",
+  "c": "audio/el/elves_shoemaker/en/shoe_7abaec3577.mp3"
  },
  "아내는 바느질을 시작했어요. 똑딱똑딱, 뜨개바늘도 바빴어요.": {
   "t": "The wife began to sew. Tick, tock, her knitting needles were busy too.",
@@ -225,16 +225,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/elves_shoemaker/en/nar_b36a2425c7.mp3"
  },
  "땅, 땅, 땅! 세상에서 가장 작은 구두 완성!": {
-  "t": "Tap, tap, tap! The tiniest shoes in the whole world, done!",
-  "c": "audio/el/elves_shoemaker/en/shoe_d55c66177a.mp3"
+  "t": "Tap, tap, tap! The tiniest shoes in the whole world are done!",
+  "c": "audio/el/elves_shoemaker/en/shoe_89816e601d.mp3"
  },
  "저녁이 되자 선물이 모두 준비되었어요.": {
   "t": "By evening, all the presents were ready.",
   "c": "audio/el/elves_shoemaker/en/nar_95aa554d2c.mp3"
  },
  "두 사람은 가죽 대신 작은 옷과 구두를 탁자에 가지런히 놓았어요.": {
-  "t": "Instead of leather, the two of them laid the little clothes and shoes neatly on the table.",
-  "c": "audio/el/elves_shoemaker/en/nar_47d8be7684.mp3"
+  "t": "Instead of leather, they put the little clothes and shoes neatly on the table.",
+  "c": "audio/el/elves_shoemaker/en/nar_95906dfb7b.mp3"
  },
  "요정들이 좋아하면 좋겠다.": {
   "t": "I hope the elves like them.",
@@ -253,8 +253,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/elves_shoemaker/en/nar_d8812a1756.mp3"
  },
  "일을 하려고 탁자를 보았는데, 가죽이 없었어요. 대신 예쁜 작은 옷이 놓여 있었지요.": {
-  "t": "They looked at the table to start work, but there was no leather. Instead, there were pretty little clothes.",
-  "c": "audio/el/elves_shoemaker/en/nar_141cdc5ea3.mp3"
+  "t": "They looked at the table, but there was no leather. Instead, there were pretty little clothes.",
+  "c": "audio/el/elves_shoemaker/en/nar_8b2c8d2ccb.mp3"
  },
  "어? 가죽이 없네?": {
   "t": "Huh? Where is the leather?",
@@ -273,8 +273,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/elves_shoemaker/en/nar_177b3731f9.mp3"
  },
  "요정들은 후다닥 옷을 입고, 옷매무새를 매만졌어요.": {
-  "t": "They quickly put on the clothes and smoothed them down.",
-  "c": "audio/el/elves_shoemaker/en/nar_e254c3d49d.mp3"
+  "t": "They quickly put on the clothes and made them neat and tidy.",
+  "c": "audio/el/elves_shoemaker/en/nar_26a4ae9b7c.mp3"
  },
  "그러고는 신이 나서 노래했어요.": {
   "t": "Then they sang with joy.",
@@ -345,20 +345,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/elves_shoemaker/en/nar_1c8d1d87ef.mp3"
  },
  "구두장이는 섞인 구두를 하나하나 짝 맞춰 선반에 놓았어요.": {
-  "t": "The shoemaker matched the mixed-up shoes one by one and put them on the shelf.",
-  "c": "audio/el/elves_shoemaker/en/nar_75d0a3a98d.mp3"
+  "t": "The shoemaker matched the mixed-up shoes and put them on the shelf.",
+  "c": "audio/el/elves_shoemaker/en/nar_e69f431c87.mp3"
  },
  "아내는 초에 불을 붙였어요.": {
   "t": "The wife lit the candle.",
   "c": "audio/el/elves_shoemaker/en/nar_33997e8c2c.mp3"
  },
  "아내는 가장 작은 셔츠와 가장 작은 양말을 골라 요정 몫으로 두었어요.": {
-  "t": "The wife picked the smallest shirt and the smallest sock for the elves.",
-  "c": "audio/el/elves_shoemaker/en/nar_8bf01a423d.mp3"
+  "t": "The wife picked the smallest shirt and sock for the elves.",
+  "c": "audio/el/elves_shoemaker/en/nar_9259106f74.mp3"
  },
  "구두장이는 작은 망치로 땅, 땅, 땅 두드려 작은 구두를 만들었어요.": {
-  "t": "The shoemaker tapped with his little hammer, tap, tap, tap, and made tiny shoes.",
-  "c": "audio/el/elves_shoemaker/en/nar_6d5094ad88.mp3"
+  "t": "The shoemaker made tiny shoes with his little hammer. Tap, tap, tap!",
+  "c": "audio/el/elves_shoemaker/en/nar_b229862135.mp3"
  },
  "요정들은 처음엔 깜짝 놀랐어요. 그다음엔 활짝 웃었지요.": {
   "t": "At first the elves were surprised. Then they smiled wide.",

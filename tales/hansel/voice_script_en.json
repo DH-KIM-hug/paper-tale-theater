@@ -11,15 +11,15 @@
  "lines": [
   {
    "text": "옛날 옛날에 숲 옆 작은 집에 헨젤과 그레텔이 살았어요.",
-   "en": "Once upon a time, Hansel and Gretel lived in a little house beside the forest."
+   "en": "Once upon a time, Hansel and Gretel lived in a little house by the forest."
   },
   {
    "text": "그런데 집에는 먹을 것이 점점 떨어져, 찬장이 텅텅 비었지요.",
-   "en": "But the food at home was running out, and the cupboard was bare, empty as could be.",
+   "en": "But the food was running out. The cupboard was bare and empty.",
    "segs": [
     [
      "nar",
-     "But the food at home was running out, and the cupboard was bare, empty as could be."
+     "But the food was running out. The cupboard was bare and empty."
     ]
    ]
   },
@@ -59,7 +59,7 @@
   },
   {
    "text": "\"음… 아이들이 가엾은데…\" 아빠는 망설였어요.",
-   "en": "\"Hmm... the poor children...\" Father hesitated.",
+   "en": "\"Hmm... the poor children...\" Father was not sure.",
    "segs": [
     [
      "father",
@@ -67,7 +67,7 @@
     ],
     [
      "nar",
-     "Father hesitated."
+     "Father was not sure."
     ]
    ]
   },
@@ -127,11 +127,11 @@
   },
   {
    "text": "헨젤은 하얀 조약돌을 하나, 또 하나, 주머니에 쏙쏙 넣었어요.",
-   "en": "Hansel picked up the white pebbles, one, and another, and tucked them into his pockets, plop, plop.",
+   "en": "Hansel picked up white pebbles, one, then another. He tucked them into his pockets, plop, plop.",
    "segs": [
     [
      "nar",
-     "Hansel picked up the white pebbles, one, and another, and tucked them into his pockets, plop, plop."
+     "Hansel picked up white pebbles, one, then another. He tucked them into his pockets, plop, plop."
     ]
    ]
   },
@@ -151,11 +151,11 @@
   },
   {
    "text": "다음 날, 아빠는 둘을 데리고 숲 깊은 곳으로 갔어요.",
-   "en": "The next day, Father took the two of them deep into the forest.",
+   "en": "The next day, Father took them deep into the forest.",
    "segs": [
     [
      "nar",
-     "The next day, Father took the two of them deep into the forest."
+     "The next day, Father took them deep into the forest."
     ]
    ]
   },
@@ -181,11 +181,11 @@
   },
   {
    "text": "아빠는 둘을 숲에 남겨 두고 돌아갔어요.",
-   "en": "Father left the two of them in the forest and went back.",
+   "en": "Father left them in the forest and went back home.",
    "segs": [
     [
      "nar",
-     "Father left the two of them in the forest and went back."
+     "Father left them in the forest and went back home."
     ]
    ]
   },
@@ -229,21 +229,21 @@
   },
   {
    "text": "하지만 얼마 뒤, 새엄마가 또 아이들을 숲에 두고 오자고 했어요.",
-   "en": "But not long after, the stepmother said again to leave the children in the forest.",
+   "en": "Soon after, the stepmother said again, \"Let's leave the children in the forest.\"",
    "segs": [
     [
      "nar",
-     "But not long after, the stepmother said again to leave the children in the forest."
+     "Soon after, the stepmother said again, \"Let's leave the children in the forest.\""
     ]
    ]
   },
   {
    "text": "이번엔 밤에 문이 잠겨서, 조약돌을 주울 수 없었어요.",
-   "en": "This time the door was locked at night, so Hansel could not gather pebbles.",
+   "en": "This time the door was locked at night, so Hansel could not pick up pebbles.",
    "segs": [
     [
      "nar",
-     "This time the door was locked at night, so Hansel could not gather pebbles."
+     "This time the door was locked at night, so Hansel could not pick up pebbles."
     ]
    ]
   },
@@ -289,7 +289,7 @@
   },
   {
    "text": "빈터에는 빨간 산딸기가 가득했어요. 둘은 냠냠 따 먹었어요.",
-   "en": "The clearing was full of red berries. The two of them munched away."
+   "en": "The open space was full of red berries. The two of them munched away."
   },
   {
    "text": "아삭아삭, 새콤달콤! 손가락이 빨갛게 물들었어요.",
@@ -317,11 +317,11 @@
   },
   {
    "text": "배가 부르니 졸려서 둘은 나무 밑에서 깜빡 잠이 들었어요.",
-   "en": "With full tummies, they got sleepy and dozed off under a tree."
+   "en": "With full tummies, they got sleepy and fell asleep under a tree."
   },
   {
    "text": "눈을 떠 보니 아빠가 보이지 않았어요. 둘은 길을 잃었어요.",
-   "en": "When they woke up, Papa was nowhere to be seen. They were lost."
+   "en": "When they woke up, Papa was gone. They were lost."
   },
   {
    "text": "그레텔은 마음이 조금 무서웠어요.",
@@ -361,11 +361,11 @@
   },
   {
    "text": "둘은 두리번두리번, 땅바닥을 샅샅이 살폈어요.",
-   "en": "They looked all around, this way and that, searching every inch of the ground.",
+   "en": "They looked here and there. They searched the whole ground.",
    "segs": [
     [
      "nar",
-     "They looked all around, this way and that, searching every inch of the ground."
+     "They looked here and there. They searched the whole ground."
     ]
    ]
   },
@@ -389,7 +389,7 @@
   },
   {
    "text": "\"아이고, 우리 길이 없어졌네!\" 그레텔이 울상을 지었어요.",
-   "en": "\"Oh no, our trail is gone!\" Gretel's face crumpled.",
+   "en": "\"Oh no, our trail is gone!\" Gretel made a sad face.",
    "segs": [
     [
      "gret",
@@ -397,7 +397,7 @@
     ],
     [
      "nar",
-     "Gretel's face crumpled."
+     "Gretel made a sad face."
     ]
    ]
   },
@@ -413,7 +413,7 @@
   },
   {
    "text": "헨젤은 눈물이 글썽했지만 그레텔의 손을 꼭 잡고 걸었어요.",
-   "en": "Hansel's eyes got teary, but he held Gretel's hand tight and kept walking."
+   "en": "Hansel felt like crying, but he held Gretel's hand tight and kept walking."
   },
   {
    "text": "그때 달콤한 냄새가 솔솔 났어요. 앗, 과자 집이에요!",
@@ -455,7 +455,7 @@
   },
   {
    "text": "\"내 과자 집을 누가 먹었니!\" 마녀가 투덜거렸어요.",
-   "en": "Who ate my candy house? grumbled the witch.",
+   "en": "\"Who ate my candy house?\" the witch grumbled.",
    "segs": [
     [
      "witch",
@@ -463,13 +463,13 @@
     ],
     [
      "nar",
-     "grumbled the witch."
+     "the witch grumbled."
     ]
    ]
   },
   {
    "text": "마녀는 과자를 아끼는 심술쟁이 할머니였어요.",
-   "en": "The witch was a grumpy granny who kept all her sweets to herself."
+   "en": "The witch was a grumpy granny. She kept all her sweets to herself."
   },
   {
    "text": "\"내 사탕! 내 쿠키! 으으, 아까워라!\" 마녀는 발을 쿵쿵 굴렀어요.",
@@ -529,15 +529,15 @@
   },
   {
    "text": "그레텔은 마녀가 낮잠을 자는 사이에 열쇠 세 개를 가져왔어요.",
-   "en": "While the witch napped, Gretel fetched three keys."
+   "en": "While the witch took a nap, Gretel got three keys."
   },
   {
    "text": "동그라미, 세모, 별 모양. 그레텔은 자물쇠 구멍을 요리조리 살펴보았어요.",
-   "en": "A circle, a triangle, and a star. Gretel peered at the keyhole this way and that.",
+   "en": "A circle, a triangle, and a star. Gretel looked closely at the keyhole.",
    "segs": [
     [
      "nar",
-     "A circle, a triangle, and a star. Gretel peered at the keyhole this way and that."
+     "A circle, a triangle, and a star. Gretel looked closely at the keyhole."
     ]
    ]
   },
@@ -595,7 +595,7 @@
   },
   {
    "text": "\"반짝이는 거? 어디, 어디?\" 마녀는 화덕 쪽으로 성큼성큼 갔어요.",
-   "en": "\"Something shiny? Where, where?\" The witch strode over to the oven, stomp, stomp.",
+   "en": "\"Something shiny? Where, where?\" The witch walked over to the oven, stomp, stomp.",
    "segs": [
     [
      "witch",
@@ -603,21 +603,21 @@
     ],
     [
      "nar",
-     "The witch strode over to the oven, stomp, stomp."
+     "The witch walked over to the oven, stomp, stomp."
     ]
    ]
   },
   {
    "text": "마녀가 화덕 안을 들여다봐요. 그레텔을 톡! 화덕 문을 쾅 밀어요.",
-   "en": "The witch peeks into the oven. Tap Gretel and give the oven door a big push!"
+   "en": "The witch peeks into the oven. Tap Gretel! Push the oven door, bang!"
   },
   {
    "text": "그레텔을 톡! 쾅 밀어요.",
-   "en": "Tap Gretel! Push with a bang."
+   "en": "Tap Gretel! Push, bang!"
   },
   {
    "text": "쾅! 마녀는 깜짝 놀라 모자가 휙 날아갔어요.",
-   "en": "Bang! The witch jumped in fright, and her hat flew off."
+   "en": "Bang! The witch jumped, and her hat flew off!"
   },
   {
    "text": "마녀는 빗자루를 타고 굴뚝으로 휘리릭 날아갔어요. \"다시는 안 올게~!\"",
@@ -635,11 +635,11 @@
   },
   {
    "text": "\"휴, 이제 집으로 가자!\" 헨젤이 그레텔의 손을 잡았어요.",
-   "en": "\"Phew! Now let us go home!\" Hansel took Gretel's hand.",
+   "en": "\"Phew! Let's go home now!\" Hansel took Gretel's hand.",
    "segs": [
     [
      "hans",
-     "Phew! Now let us go home!"
+     "Phew! Let's go home now!"
     ],
     [
      "nar",
@@ -653,21 +653,21 @@
   },
   {
    "text": "강물이 콸콸, 세차게 흘렀어요.",
-   "en": "The river rushed and roared, splash, splash, swift and strong.",
+   "en": "The river rushed and roared, splash, splash, fast and strong.",
    "segs": [
     [
      "nar",
-     "The river rushed and roared, splash, splash, swift and strong."
+     "The river rushed and roared, splash, splash, fast and strong."
     ]
    ]
   },
   {
    "text": "\"어떡하지? 우리는 헤엄을 못 치는데.\" 그레텔이 발을 동동 굴렀어요.",
-   "en": "\"What do we do? We cannot swim.\" Gretel stamped her feet, worried.",
+   "en": "\"What do we do? We can't swim.\" Gretel stamped her feet, worried.",
    "segs": [
     [
      "gret",
-     "What do we do? We cannot swim."
+     "What do we do? We can't swim."
     ],
     [
      "nar",
@@ -719,7 +719,7 @@
   },
   {
    "text": "저 멀리 집이 보여요. 아빠가 숲에서 둘을 애타게 찾고 있었어요.",
-   "en": "They could see their house far away. Papa had been searching the forest for them, so worried."
+   "en": "They could see their house far away. Papa was looking for them in the forest. He was so worried."
   },
   {
    "text": "\"아빠다! 아빠!\" 그레텔이 먼저 달려갔어요.",
@@ -765,11 +765,11 @@
   },
   {
    "text": "\"얘들아, 너희를 숲에 두고 와서 미안하다. 얼마나 무서웠니?\" 아빠가 미안해하며 말했어요.",
-   "en": "Children, I am sorry I left you in the forest. How scared you must have been! Papa said, feeling sorry.",
+   "en": "\"Children, I'm sorry I left you in the forest. You must have been so scared!\" Papa said, feeling sorry.",
    "segs": [
     [
      "father",
-     "I thought you two had gone home ahead of me. I should have stayed beside you until you woke up."
+     "Children, I'm sorry I left you in the forest. You must have been so scared!"
     ],
     [
      "nar",

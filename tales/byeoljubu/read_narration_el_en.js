@@ -21,12 +21,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/nar_a6656b30e4.mp3"
  },
  "뭍에 사는 토끼의 간을 드시면 나아요.": {
-  "t": "If you eat the liver of a rabbit that lives on land, you will get better.",
-  "c": "audio/el/byeoljubu/en/doctor_d14a700fff.mp3"
+  "t": "If you eat a land rabbit's liver, you will get better.",
+  "c": "audio/el/byeoljubu/en/doctor_51e6e970d2.mp3"
  },
  "용왕님은 신하들을 모두 큰 방으로 불렀어요.": {
-  "t": "The Dragon King called all his courtiers into the great hall.",
-  "c": "audio/el/byeoljubu/en/nar_b0bc9a2559.mp3"
+  "t": "The Dragon King called all his helpers into the big hall.",
+  "c": "audio/el/byeoljubu/en/nar_3d15e16fe3.mp3"
  },
  "누가 토끼 간을 가져오겠느냐?": {
   "t": "Who will bring me a rabbit's liver?",
@@ -41,16 +41,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/jara_8620bc933b.mp3"
  },
  "걸을 수 있다니까!": {
-  "t": "I can too walk!",
-  "c": "audio/el/byeoljubu/en/octo_a9491836c3.mp3"
+  "t": "But I can walk!",
+  "c": "audio/el/byeoljubu/en/octo_517fd5f6da.mp3"
  },
  "문어는 먹물 속에서 뻐끔뻐끔. 물고기들은 뭍에 가면 숨을 못 쉬어요.": {
   "t": "The octopus puffs and puffs inside his ink cloud. And fish cannot breathe on land.",
   "c": "audio/el/byeoljubu/en/nar_3eb1520e68.mp3"
  },
  "신하들 가운데 물에서도 뭍에서도 걸을 수 있는 건 자라뿐이었어요.": {
-  "t": "Of all the courtiers, only the terrapin could walk both in the water and on land.",
-  "c": "audio/el/byeoljubu/en/nar_c55ca190ba.mp3"
+  "t": "Of all the helpers, only the terrapin could walk in the water and on land.",
+  "c": "audio/el/byeoljubu/en/nar_64090538ed.mp3"
  },
  "저는 물에서도 뭍에서도 걸을 수 있어요.": {
   "t": "I can walk in the water and on land.",
@@ -69,16 +69,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/jara_279cc46a43.mp3"
  },
  "자라는 바다 위로 올라왔어요. 햇빛이 눈부셔요.": {
-  "t": "The terrapin came up out of the sea. The sunlight is dazzling.",
-  "c": "audio/el/byeoljubu/en/nar_bbadbe0a08.mp3"
+  "t": "The terrapin came up out of the sea. The sunlight is so bright.",
+  "c": "audio/el/byeoljubu/en/nar_5537782b31.mp3"
  },
  "뭍은 이렇게 환하구나!": {
   "t": "The land is so bright!",
   "c": "audio/el/byeoljubu/en/jara_601f9fb876.mp3"
  },
  "처음 보는 뭍에서 자라는 두리번두리번 길을 찾았어요.": {
-  "t": "On this new land, the terrapin looked this way and that for the path.",
-  "c": "audio/el/byeoljubu/en/nar_cf82a63ac7.mp3"
+  "t": "On this new land, the terrapin looked all around for the path.",
+  "c": "audio/el/byeoljubu/en/nar_09bc5bee9d.mp3"
  },
  "갈매기님, 이 동물 어디 있소?": {
   "t": "Mr. Seagull, where is this animal?",
@@ -113,12 +113,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/jara_3c94c12d83.mp3"
  },
  "토끼는 저 바위 뒤에. 가운데로 가시오.": {
-  "t": "The rabbit is behind that rock. Go straight up the middle.",
-  "c": "audio/el/byeoljubu/en/boar_f20500ad7b.mp3"
+  "t": "The rabbit is behind that rock. Take the middle path.",
+  "c": "audio/el/byeoljubu/en/boar_b8772e036d.mp3"
  },
  "가운데 길 끝, 커다란 바위 뒤에서 무언가 바스락거렸어요.": {
-  "t": "At the end of the middle path, something rustled behind a big rock.",
-  "c": "audio/el/byeoljubu/en/nar_1c66067e61.mp3"
+  "t": "At the end of the middle path, something went rustle, rustle behind a big rock.",
+  "c": "audio/el/byeoljubu/en/nar_d9a541e394.mp3"
  },
  "누가 나를 찾아?": {
   "t": "Who is looking for me?",
@@ -133,28 +133,28 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/nar_1df5049d2b.mp3"
  },
  "토끼님, 용궁에 가면 높은 벼슬을 드려요.": {
-  "t": "Mr. Rabbit, come to the sea palace and you will get a high post.",
-  "c": "audio/el/byeoljubu/en/jara_027cc83ecc.mp3"
+  "t": "Mr. Rabbit, come to the sea palace and you will get a big job.",
+  "c": "audio/el/byeoljubu/en/jara_ae2997a97f.mp3"
  },
  "맛있는 것도 잔뜩 있어요.": {
   "t": "And there are lots of tasty treats.",
   "c": "audio/el/byeoljubu/en/jara_a90ce3922f.mp3"
  },
  "토끼는 벼슬 모자와 떡을 떠올리며 싱글벙글 웃었어요.": {
-  "t": "The rabbit pictured a fine official's hat and rice cakes, and grinned and grinned.",
-  "c": "audio/el/byeoljubu/en/nar_f569c188be.mp3"
+  "t": "The rabbit pictured a fancy hat and rice cakes, and grinned and grinned.",
+  "c": "audio/el/byeoljubu/en/nar_097c75bbb8.mp3"
  },
  "벼슬? 맛있는 것? 좋아, 갈래!": {
-  "t": "A high post? Tasty treats? Yes, I will go!",
-  "c": "audio/el/byeoljubu/en/rabbit_c47c2800e6.mp3"
+  "t": "A big job? Tasty treats? Yes, I will go!",
+  "c": "audio/el/byeoljubu/en/rabbit_292b5fcfac.mp3"
  },
  "토끼는 덥석 따라나섰어요. 좋은 것만 생각했거든요.": {
   "t": "The rabbit followed right away. He only thought about the good things.",
   "c": "audio/el/byeoljubu/en/nar_87cada239c.mp3"
  },
  "해가 뉘엿뉘엿 질 무렵, 둘은 바닷가에 닿았어요.": {
-  "t": "As the sun was setting, the two of them reached the seashore.",
-  "c": "audio/el/byeoljubu/en/nar_8e37b5864c.mp3"
+  "t": "As the sun went down, they reached the beach.",
+  "c": "audio/el/byeoljubu/en/nar_91c801e2b0.mp3"
  },
  "제 등에 타세요. 꼭 잡으세요!": {
   "t": "Climb on my back. Hold on tight!",
@@ -197,8 +197,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/rabbit_e1d54476bd.mp3"
  },
  "자, 용왕님께 가요.": {
-  "t": "Now, let us go to the Dragon King.",
-  "c": "audio/el/byeoljubu/en/jara_34cc254127.mp3"
+  "t": "Now, let's go to the Dragon King.",
+  "c": "audio/el/byeoljubu/en/jara_5e390bc520.mp3"
  },
  "가운데 문으로 들어오시오.": {
   "t": "Come in through the middle door.",
@@ -233,16 +233,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/rabbit_9fdc8f8566.mp3"
  },
  "토끼는 그제야 알았어요. 자라가 거짓말을 한 거예요.": {
-  "t": "Only then did the rabbit understand. The terrapin had told a lie.",
-  "c": "audio/el/byeoljubu/en/nar_96ca46f8de.mp3"
+  "t": "At last, the rabbit understood. The terrapin had told a lie.",
+  "c": "audio/el/byeoljubu/en/nar_895f8b45cd.mp3"
  },
  "어떡하지… 겁먹지 말고 생각하자.": {
   "t": "What do I do... Do not be scared. Think.",
   "c": "audio/el/byeoljubu/en/rabbit_aaa7488001.mp3"
  },
  "용왕님, 저는 간을 꺼내서 산속 바위에 널어 두고 왔어요.": {
-  "t": "Your Majesty, I took my liver out and left it drying on a rock in the mountains.",
-  "c": "audio/el/byeoljubu/en/rabbit_f7e0105ad0.mp3"
+  "t": "Your Majesty, I took my liver out. I left it to dry on a rock in the mountains.",
+  "c": "audio/el/byeoljubu/en/rabbit_851215c952.mp3"
  },
  "자라님이 미리 말을 안 해 줬어요. 가서 가져올게요!": {
   "t": "The terrapin did not tell me before. I will go and get it!",
@@ -257,24 +257,24 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/nar_1cd6818dc8.mp3"
  },
  "토끼는 속으로 휴, 하고 숨을 내쉬었어요.": {
-  "t": "Inside, the rabbit let out a quiet sigh of relief.",
-  "c": "audio/el/byeoljubu/en/nar_d545345f73.mp3"
+  "t": "The rabbit sighed quietly to himself. Whew!",
+  "c": "audio/el/byeoljubu/en/nar_5bfcf779b4.mp3"
  },
  "제가 모시고 다녀오겠습니다.": {
-  "t": "I will take him there and back.",
-  "c": "audio/el/byeoljubu/en/jara_2bbd8c010a.mp3"
+  "t": "I will go with him and come back.",
+  "c": "audio/el/byeoljubu/en/jara_27740e245e.mp3"
  },
  "자라는 토끼를 업고 다시 뭍으로 갔어요.": {
   "t": "The terrapin carried the rabbit back to land.",
   "c": "audio/el/byeoljubu/en/nar_6be61843ae.mp3"
  },
  "바위 위에 올라선 토끼가 자라를 내려다보며 웃었어요.": {
-  "t": "Standing on top of a rock, the rabbit looked down at the terrapin and laughed.",
-  "c": "audio/el/byeoljubu/en/nar_9cac1d8b25.mp3"
+  "t": "The rabbit stood on a rock and laughed down at the terrapin.",
+  "c": "audio/el/byeoljubu/en/nar_c0fd0921d9.mp3"
  },
  "자라님, 간을 꺼내 놓고 다니는 동물이 어디 있어요? 하하!": {
-  "t": "Mr. Terrapin, what animal takes its liver out and leaves it behind? Ha ha!",
-  "c": "audio/el/byeoljubu/en/rabbit_370e0fe70f.mp3"
+  "t": "Mr. Terrapin, what animal takes its liver out? Ha ha!",
+  "c": "audio/el/byeoljubu/en/rabbit_510ebe3b3a.mp3"
  },
  "이제 달콤한 말엔 안 속을 거야!": {
   "t": "I will never be fooled by sweet words again!",
@@ -317,8 +317,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/byeoljubu/en/nar_47451da937.mp3"
  },
  "자라는 용궁으로 돌아와 용왕님께 약을 드렸어요.": {
-  "t": "The terrapin came back to the sea palace and gave the medicine to the Dragon King.",
-  "c": "audio/el/byeoljubu/en/nar_b5af90c306.mp3"
+  "t": "Back at the sea palace, the terrapin gave the medicine to the Dragon King.",
+  "c": "audio/el/byeoljubu/en/nar_fdfb9cb8fc.mp3"
  },
  "아, 이제 다 나았다!": {
   "t": "Ah, now I am all better!",

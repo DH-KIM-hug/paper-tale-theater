@@ -72,8 +72,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/frog/en/nar_5997aad9f7.mp3"
  },
  "커다란 황소였어요! 아기 개구리들은 깜짝 놀라 도망쳤어요.": {
-  "t": "It was a big, big ox! The baby frogs were so startled, they ran away.",
-  "c": "audio/el/frog/en/nar_a04914e2cb.mp3"
+  "t": "It was a big, big ox! The baby frogs were so scared, they ran away.",
+  "c": "audio/el/frog/en/nar_e533abcee1.mp3"
  },
  "\"엄마! 산처럼 커다란 괴물을 봤어요!\"": {
   "t": "\"Mama! I saw a monster as big as a mountain!\"",
@@ -198,8 +198,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/frog/en/nar_fc1666bb21.mp3"
  },
  "엄마개구리는 원래 크기로 돌아왔어요. 어지러워도 깔깔깔 웃었답니다.": {
-  "t": "Mama Frog was back to her normal size. Dizzy as she was, she laughed ha ha ha.",
-  "c": "audio/el/frog/en/nar_3a59fb7bd9.mp3"
+  "t": "Mama Frog was back to her normal size. She was dizzy, but she laughed, ha ha ha!",
+  "c": "audio/el/frog/en/nar_3e4235caef.mp3"
  },
  "황소가 몸을 낮추고 다정하게 말했어요. \"크지 않아도 괜찮아. 너는 폴짝 뛰기 선수잖아!\"": {
   "t": "The ox bent down low and said kindly. \"It's okay not to be big. You're a hopping champion!\"",
@@ -213,8 +213,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/frog/en/nar_f9ee046bc1.mp3"
  },
  "황소도 따라 뛰어 볼까요? 하나, 둘…": {
-  "t": "Shall the ox try hopping too? One, two...",
-  "c": "audio/el/frog/en/nar_856e9c9fca.mp3"
+  "t": "Will the ox try hopping too? One, two...",
+  "c": "audio/el/frog/en/nar_eb910cb80f.mp3"
  },
  "쿵! 황소는 폴짝 뛰지 못했어요. 누가 더 멀리 뛸까요? 개구리!": {
   "t": "Thud! The ox couldn't hop. Who can jump farther? The frog!",

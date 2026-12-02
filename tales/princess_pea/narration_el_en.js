@@ -1,8 +1,8 @@
 /* princess_pea — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "옛날에 진짜 공주와 결혼하고 싶은 왕자가 있었어요.": {
-  "t": "Once upon a time, there was a prince who wanted to marry a true princess.",
-  "c": "audio/el/princess_pea/en/nar_e8ab0c9dca.mp3"
+  "t": "Once upon a time, a prince wanted to marry a true princess.",
+  "c": "audio/el/princess_pea/en/nar_f1db555215.mp3"
  },
  "배를 톡 눌러 봐요.": {
   "t": "Tap the boat.",
@@ -13,8 +13,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/princess_pea/en/nar_cf9ed70d46.mp3"
  },
  "온 세상을 다 가 봤지만, 진짜 공주인지 알 수 없었어요.": {
-  "t": "I went all around the world, but I could never tell if a princess was a true princess.",
-  "c": "audio/el/princess_pea/en/prince_b4f27a54f1.mp3"
+  "t": "I went all around the world. But I couldn't tell who was a true princess.",
+  "c": "audio/el/princess_pea/en/prince_9cfd4edf21.mp3"
  },
  "그날 밤, 비가 쏟아지고 천둥이 우르릉!": {
   "t": "That night, the rain poured down and the thunder went rumble, rumble!",
@@ -81,12 +81,12 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/princess_pea/en/nar_72f7a6f343.mp3"
  },
  "요 조그만 완두콩 한 알을 침대 판자에 톡. 아무도 못 본 척!": {
-  "t": "This tiny little pea goes on the bed board, tap. Nobody saw a thing!",
-  "c": "audio/el/princess_pea/en/queen_63369c1ca8.mp3"
+  "t": "This tiny pea goes on the bed board. Plink! Nobody saw a thing!",
+  "c": "audio/el/princess_pea/en/queen_ddbc24c3d8.mp3"
  },
  "완두콩 위에 매트리스를 쌓아 볼까? 몇 장일까요? 톡 눌러 봐요.": {
-  "t": "Shall we pile mattresses on top of the pea? How many will there be? Tap!",
-  "c": "audio/el/princess_pea/en/queen_0638452c32.mp3"
+  "t": "Let's pile mattresses on top of the pea. How many? Tap!",
+  "c": "audio/el/princess_pea/en/queen_e5bce74ea5.mp3"
  },
  "열! 아직 더 있어요. 한 번 더 톡!": {
   "t": "Ten! And there are still more. Tap once more!",
@@ -149,8 +149,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/princess_pea/en/queen_83f2f27ca9.mp3"
  },
  "아니요, 솔직히 한숨도 못 잤어요. 뭔가 딱딱한 게 있어서 몸이 뻐근하고 졸려요.": {
-  "t": "No. To be honest, I didn't sleep a wink. Something hard was in the bed, and now I'm stiff and sleepy.",
-  "c": "audio/el/princess_pea/en/pea_97b9d08b6f.mp3"
+  "t": "No. To be honest, I didn't sleep at all. Something hard was in the bed. Now I'm stiff and sleepy.",
+  "c": "audio/el/princess_pea/en/pea_232909c35b.mp3"
  },
  "매트리스 스무 장 아래 완두콩을 느끼다니! 진짜 공주로구나!": {
   "t": "She felt the pea through twenty mattresses! She is a true princess!",
@@ -165,8 +165,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/princess_pea/en/prince_80032d9cd8.mp3"
  },
  "완두콩은 박물관에 갔대요.": {
-  "t": "And the pea was sent to a museum.",
-  "c": "audio/el/princess_pea/en/nar_a63ef23ffc.mp3"
+  "t": "The pea went to a museum.",
+  "c": "audio/el/princess_pea/en/nar_85bfcf3a0f.mp3"
  },
  "유리 상자를 톡 눌러 봐요.": {
   "t": "Tap the glass case.",

@@ -8,11 +8,11 @@
   {
    "key": "A1",
    "text": "크리스마스 전날 밤, 집 안은 고요해요.",
-   "en": "'Twas the night before Christmas, when all through the house",
+   "en": "It was the night before Christmas, when all through the house",
    "segs": [
     [
      "nar",
-     "'Twas the night before Christmas, when all through the house",
+     "It was the night before Christmas, when all through the house",
      null
     ]
    ]
@@ -20,11 +20,11 @@
   {
    "key": "A2",
    "text": "쥐 한 마리도 꼼짝 안 해요. 새근새근, 쿨쿨.",
-   "en": "Not a creature was stirring, not even a mouse;",
+   "en": "Not a creature was moving, not even a mouse;",
    "segs": [
     [
      "nar",
-     "Not a creature was stirring, not even a mouse;",
+     "Not a creature was moving, not even a mouse;",
      "whisper"
     ]
    ]
@@ -32,11 +32,11 @@
   {
    "key": "A3",
    "text": "벽난로 옆엔 양말을 걸었어요. 조심조심, 나란히.",
-   "en": "The stockings were hung by the chimney with care,",
+   "en": "The stockings were hung by the fireplace with care,",
    "segs": [
     [
      "nar",
-     "The stockings were hung by the chimney with care,",
+     "The stockings were hung by the fireplace with care,",
      null
     ]
    ]
@@ -44,11 +44,11 @@
   {
    "key": "A4",
    "text": "산타 할아버지가 오시길 바라면서요.",
-   "en": "In hopes that St. Nicholas soon would be there;",
+   "en": "In hopes that Santa would soon be there;",
    "segs": [
     [
      "nar",
-     "In hopes that St. Nicholas soon would be there;",
+     "In hopes that Santa would soon be there;",
      null
     ]
    ]
@@ -68,11 +68,11 @@
   {
    "key": "B1",
    "text": "아이들은 이불 속에 포옥, 새근새근 잠들었어요.",
-   "en": "The children were nestled all snug in their beds,",
+   "en": "The children were tucked in, all cozy in their beds,",
    "segs": [
     [
      "nar",
-     "The children were nestled all snug in their beds,",
+     "The children were tucked in, all cozy in their beds,",
      "tonedown"
     ]
    ]
@@ -80,11 +80,11 @@
   {
    "key": "B2",
    "text": "머릿속엔 달콤한 사탕들이 빙글빙글 춤을 춰요.",
-   "en": "While visions of sugar-plums danced in their heads;",
+   "en": "While dreams of sweet candy danced in their heads;",
    "segs": [
     [
      "nar",
-     "While visions of sugar-plums danced in their heads;",
+     "While dreams of sweet candy danced in their heads;",
      "happy"
     ]
    ]
@@ -92,11 +92,11 @@
   {
    "key": "C1",
    "text": "엄마는 머릿수건, 나는 잠 모자.",
-   "en": "And mamma in her 'kerchief, and I in my cap,",
+   "en": "And mamma in her scarf, and I in my cap,",
    "segs": [
     [
      "nar",
-     "And mamma in her 'kerchief, and I in my cap,",
+     "And mamma in her scarf, and I in my cap,",
      null
     ]
    ]
@@ -104,11 +104,11 @@
   {
    "key": "C2",
    "text": "긴 겨울밤 잠에 폭 빠지려는데,",
-   "en": "Had just settled our brains for a long winter's nap,",
+   "en": "Had just settled in for a long winter's nap,",
    "segs": [
     [
      "nar",
-     "Had just settled our brains for a long winter's nap,",
+     "Had just settled in for a long winter's nap,",
      "tonedown"
     ]
    ]
@@ -116,11 +116,11 @@
   {
    "key": "C3",
    "text": "마당에서 쿵쾅! 와글와글! 무슨 소리지?",
-   "en": "When out on the lawn there arose such a clatter,",
+   "en": "When out on the lawn, there was such a clatter,",
    "segs": [
     [
      "nar",
-     "When out on the lawn there arose such a clatter,",
+     "When out on the lawn, there was such a clatter,",
      "toneup"
     ]
    ]
@@ -128,11 +128,11 @@
   {
    "key": "C4",
    "text": "나는 침대에서 벌떡 일어났어요.",
-   "en": "I sprang from the bed to see what was the matter.",
+   "en": "I jumped out of bed to see what was the matter.",
    "segs": [
     [
      "nar",
-     "I sprang from the bed to see what was the matter.",
+     "I jumped out of bed to see what was the matter.",
      "toneup"
     ]
    ]
@@ -140,11 +140,11 @@
   {
    "key": "D1",
    "text": "번개처럼 쌩! 창가로 달려갔어요.",
-   "en": "Away to the window I flew like a flash,",
+   "en": "I zoomed to the window, quick as a flash,",
    "segs": [
     [
      "nar",
-     "Away to the window I flew like a flash,",
+     "I zoomed to the window, quick as a flash,",
      "toneup"
     ]
    ]
@@ -164,11 +164,11 @@
   {
    "key": "D2",
    "text": "덧문을 열고, 창을 쓱 올렸어요.",
-   "en": "Tore open the shutters and threw up the sash.",
+   "en": "I opened the shutters and pushed up the sash.",
    "segs": [
     [
      "nar",
-     "Tore open the shutters and threw up the sash.",
+     "I opened the shutters and pushed up the sash.",
      null
     ]
    ]
@@ -176,11 +176,11 @@
   {
    "key": "D3",
    "text": "새하얀 눈 위에 달빛이 비쳐, 낮처럼 환해요.",
-   "en": "The moon on the breast of the new-fallen snow Gave the lustre of mid-day to objects below,",
+   "en": "The moon shone on the white snow, bright as day down below,",
    "segs": [
     [
      "nar",
-     "The moon on the breast of the new-fallen snow Gave the lustre of mid-day to objects below,",
+     "The moon shone on the white snow, bright as day down below,",
      "tonedown"
     ]
    ]
@@ -188,11 +188,11 @@
   {
    "key": "E1",
    "text": "그런데 저게 뭐지? 눈이 동그래졌어요.",
-   "en": "When, what to my wondering eyes should appear,",
+   "en": "Then, right before my eyes, what should appear,",
    "segs": [
     [
      "nar",
-     "When, what to my wondering eyes should appear,",
+     "Then, right before my eyes, what should appear,",
      "toneup"
     ]
    ]
@@ -200,11 +200,11 @@
   {
    "key": "E2",
    "text": "조그만 썰매 하나, 조그만 순록 여덟 마리!",
-   "en": "But a miniature sleigh, and eight tiny reindeer,",
+   "en": "But a little sleigh, and eight tiny reindeer,",
    "segs": [
     [
      "nar",
-     "But a miniature sleigh, and eight tiny reindeer,",
+     "But a little sleigh, and eight tiny reindeer,",
      "happy"
     ]
    ]
@@ -212,11 +212,11 @@
   {
    "key": "E3",
    "text": "썰매를 몰고 온 작은 할아버지, 날쌔고 재빨라요.",
-   "en": "With a little old driver, so lively and quick,",
+   "en": "With a little old driver, so quick, with no pause,",
    "segs": [
     [
      "nar",
-     "With a little old driver, so lively and quick,",
+     "With a little old driver, so quick, with no pause,",
      "happy"
     ]
    ]
@@ -224,11 +224,11 @@
   {
    "key": "E4",
    "text": "아, 알겠다! 산타 할아버지야!",
-   "en": "I knew in a moment it must be St. Nick.",
+   "en": "I knew in a moment it must be Santa Claus.",
    "segs": [
     [
      "nar",
-     "I knew in a moment it must be St. Nick.",
+     "I knew in a moment it must be Santa Claus.",
      "toneup"
     ]
    ]
@@ -236,11 +236,11 @@
   {
    "key": "F1",
    "text": "순록들은 독수리보다 빨리 달려왔어요.",
-   "en": "More rapid than eagles his coursers they came,",
+   "en": "Faster than eagles, the reindeer came,",
    "segs": [
     [
      "nar",
-     "More rapid than eagles his coursers they came,",
+     "Faster than eagles, the reindeer came,",
      null
     ]
    ]
@@ -272,11 +272,11 @@
   {
    "key": "F4",
    "text": "가자, 코밋! 가자, 큐피드! 가자, 돈더, 블리첸!",
-   "en": "On, Comet! on, Cupid! on, Donder and Blitzen!",
+   "en": "Go, Comet! Go, Cupid! Go, Donder and Blitzen!",
    "segs": [
     [
      "santa",
-     "On, Comet! on, Cupid! on, Donder and Blitzen!",
+     "Go, Comet! Go, Cupid! Go, Donder and Blitzen!",
      "toneup"
     ]
    ]
@@ -296,11 +296,11 @@
   {
    "key": "F6",
    "text": "달려, 달려, 모두 달려!",
-   "en": "Now dash away! dash away! dash away all!\"",
+   "en": "Now run, run, run! Now run, one and all!\"",
    "segs": [
     [
      "santa",
-     "Now dash away! dash away! dash away all!\"",
+     "Now run, run, run! Now run, one and all!\"",
      "toneup"
     ]
    ]
@@ -308,11 +308,11 @@
   {
    "key": "G1",
    "text": "마른 잎이 바람에 휘익 날아오르듯,",
-   "en": "As dry leaves that before the wild hurricane fly, When they meet with an obstacle, mount to the sky,",
+   "en": "Like dry leaves that the wild wind blows up to the sky,",
    "segs": [
     [
      "nar",
-     "As dry leaves that before the wild hurricane fly, When they meet with an obstacle, mount to the sky,",
+     "Like dry leaves that the wild wind blows up to the sky,",
      null
     ]
    ]
@@ -320,11 +320,11 @@
   {
    "key": "G2",
    "text": "순록들은 지붕 위로 훨훨 날아올랐어요.",
-   "en": "So up to the house-top the coursers they flew,",
+   "en": "So up to the roof the reindeer flew,",
    "segs": [
     [
      "nar",
-     "So up to the house-top the coursers they flew,",
+     "So up to the roof the reindeer flew,",
      "happy"
     ]
    ]
@@ -332,11 +332,11 @@
   {
    "key": "G3",
    "text": "장난감 가득한 썰매도, 산타 할아버지도!",
-   "en": "With the sleigh full of toys, and St. Nicholas too.",
+   "en": "With the sleigh full of toys, and Santa too.",
    "segs": [
     [
      "nar",
-     "With the sleigh full of toys, and St. Nicholas too.",
+     "With the sleigh full of toys, and Santa too.",
      "happy"
     ]
    ]
@@ -344,11 +344,11 @@
   {
    "key": "G4",
    "text": "눈 깜짝할 사이에 소리가 들려요. 또각또각, 작은 발굽 소리.",
-   "en": "And then, in a twinkling, I heard on the roof The prancing and pawing of each little hoof.",
+   "en": "Then, in a blink, I heard on the roof, the clip-clop of each little hoof.",
    "segs": [
     [
      "nar",
-     "And then, in a twinkling, I heard on the roof The prancing and pawing of each little hoof.",
+     "Then, in a blink, I heard on the roof, the clip-clop of each little hoof.",
      "whisper"
     ]
    ]
@@ -392,11 +392,11 @@
   {
    "key": "H1",
    "text": "나는 얼른 고개를 넣고 몸을 돌렸어요.",
-   "en": "As I drew in my head, and was turning around,",
+   "en": "I pulled my head in and turned around,",
    "segs": [
     [
      "nar",
-     "As I drew in my head, and was turning around,",
+     "I pulled my head in and turned around,",
      null
     ]
    ]
@@ -416,11 +416,11 @@
   {
    "key": "H3",
    "text": "굴뚝에서 산타 할아버지가 쿵 하고 내려왔어요!",
-   "en": "Down the chimney St. Nicholas came with a bound.",
+   "en": "Santa came down the chimney, thump, to the ground!",
    "segs": [
     [
      "nar",
-     "Down the chimney St. Nicholas came with a bound.",
+     "Santa came down the chimney, thump, to the ground!",
      "toneup"
     ]
    ]
@@ -428,11 +428,11 @@
   {
    "key": "I1",
    "text": "머리부터 발끝까지 털옷을 입었어요. 옷엔 재와 그을음이 잔뜩.",
-   "en": "He was dressed all in fur, from his head to his foot, And his clothes were all tarnished with ashes and soot;",
+   "en": "He was dressed all in fur, from his head to his foot. His clothes were covered in ashes and soot.",
    "segs": [
     [
      "nar",
-     "He was dressed all in fur, from his head to his foot, And his clothes were all tarnished with ashes and soot;",
+     "He was dressed all in fur, from his head to his foot. His clothes were covered in ashes and soot.",
      null
     ]
    ]
@@ -440,11 +440,11 @@
   {
    "key": "I2",
    "text": "등에는 장난감 꾸러미를 짊어졌어요. 보따리를 막 푸는 장난감 장수 같아요.",
-   "en": "A bundle of toys he had flung on his back, And he looked like a peddler just opening his pack.",
+   "en": "He had a bag of toys on his back. He looked like a toy seller opening his pack.",
    "segs": [
     [
      "nar",
-     "A bundle of toys he had flung on his back, And he looked like a peddler just opening his pack.",
+     "He had a bag of toys on his back. He looked like a toy seller opening his pack.",
      null
     ]
    ]
@@ -452,11 +452,11 @@
   {
    "key": "I3",
    "text": "눈은 반짝반짝! 보조개는 생글생글!",
-   "en": "His eyes, how they twinkled! his dimples, how merry!",
+   "en": "His eyes, how they twinkled! His dimples, so merry!",
    "segs": [
     [
      "nar",
-     "His eyes, how they twinkled! his dimples, how merry!",
+     "His eyes, how they twinkled! His dimples, so merry!",
      "happy"
     ]
    ]
@@ -512,11 +512,11 @@
   {
    "key": "I5",
    "text": "코는 체리처럼 빨개요!",
-   "en": "his nose like a cherry!",
+   "en": "His nose was as red as a cherry!",
    "segs": [
     [
      "nar",
-     "his nose like a cherry!",
+     "His nose was as red as a cherry!",
      "happy"
     ]
    ]
@@ -524,11 +524,11 @@
   {
    "key": "I6",
    "text": "작은 입은 활처럼 살짝 올라갔어요.",
-   "en": "His droll little mouth was drawn up like a bow,",
+   "en": "His little mouth curled up like a bow,",
    "segs": [
     [
      "nar",
-     "His droll little mouth was drawn up like a bow,",
+     "His little mouth curled up like a bow,",
      null
     ]
    ]
@@ -572,11 +572,11 @@
   {
    "key": "I7",
    "text": "턱수염은 눈처럼 하얘요!",
-   "en": "And the beard of his chin was as white as the snow;",
+   "en": "And his beard was as white as the snow;",
    "segs": [
     [
      "nar",
-     "And the beard of his chin was as white as the snow;",
+     "And his beard was as white as the snow;",
      "happy"
     ]
    ]
@@ -584,11 +584,11 @@
   {
    "key": "I8",
    "text": "넓적한 얼굴에 조그만 똥똥 배.",
-   "en": "He had a broad face and a little round belly,",
+   "en": "He had a wide face and a little round belly,",
    "segs": [
     [
      "nar",
-     "He had a broad face and a little round belly,",
+     "He had a wide face and a little round belly,",
      null
     ]
    ]
@@ -596,11 +596,11 @@
   {
    "key": "I9",
    "text": "웃을 때마다 젤리 그릇처럼 출렁출렁!",
-   "en": "That shook, when he laughed, like a bowlful of jelly.",
+   "en": "It shook when he laughed, like a bowl of jelly!",
    "segs": [
     [
      "nar",
-     "That shook, when he laughed, like a bowlful of jelly.",
+     "It shook when he laughed, like a bowl of jelly!",
      "happy"
     ]
    ]
@@ -608,11 +608,11 @@
   {
    "key": "I10",
    "text": "통통하고 똥똥한, 유쾌한 꼬마 요정 할아버지.",
-   "en": "He was chubby and plump, a right jolly old elf,",
+   "en": "He was chubby and plump, a jolly old elf,",
    "segs": [
     [
      "nar",
-     "He was chubby and plump, a right jolly old elf,",
+     "He was chubby and plump, a jolly old elf,",
      "happy"
     ]
    ]
@@ -620,11 +620,11 @@
   {
    "key": "I11",
    "text": "나도 모르게 웃음이 났어요. 하하!",
-   "en": "And I laughed when I saw him, in spite of myself;",
+   "en": "And I laughed when I saw him; I couldn't help myself!",
    "segs": [
     [
      "nar",
-     "And I laughed when I saw him, in spite of myself;",
+     "And I laughed when I saw him; I couldn't help myself!",
      "happy"
     ]
    ]
@@ -632,11 +632,11 @@
   {
    "key": "J1",
    "text": "할아버지가 눈을 찡긋, 고개를 까딱.",
-   "en": "A wink of his eye and a twist of his head,",
+   "en": "He winked his eye and nodded his head,",
    "segs": [
     [
      "nar",
-     "A wink of his eye and a twist of his head,",
+     "He winked his eye and nodded his head,",
      null
     ]
    ]
@@ -644,11 +644,11 @@
   {
    "key": "J2",
    "text": "아, 무서워할 게 하나도 없구나.",
-   "en": "Soon gave me to know I had nothing to dread;",
+   "en": "And soon I knew I had nothing to dread;",
    "segs": [
     [
      "nar",
-     "Soon gave me to know I had nothing to dread;",
+     "And soon I knew I had nothing to dread;",
      "tonedown"
     ]
    ]
@@ -656,11 +656,11 @@
   {
    "key": "J3",
    "text": "할아버지는 한마디도 없이 곧장 일을 시작했어요.",
-   "en": "He spoke not a word, but went straight to his work,",
+   "en": "He did not say a word, but went right to work,",
    "segs": [
     [
      "nar",
-     "He spoke not a word, but went straight to his work,",
+     "He did not say a word, but went right to work,",
      null
     ]
    ]
@@ -716,11 +716,11 @@
   {
    "key": "K2",
    "text": "코 옆에 손가락을 대고 고개를 끄덕.",
-   "en": "And laying his finger aside of his nose, And giving a nod,",
+   "en": "He put a finger beside his nose, and gave a nod,",
    "segs": [
     [
      "nar",
-     "And laying his finger aside of his nose, And giving a nod,",
+     "He put a finger beside his nose, and gave a nod,",
      null
     ]
    ]
@@ -740,11 +740,11 @@
   {
    "key": "L1",
    "text": "썰매에 폴짝 올라 휘익 휘파람을 불자,",
-   "en": "He sprang to his sleigh, to his team gave a whistle,",
+   "en": "He jumped on his sleigh and gave a whistle,",
    "segs": [
     [
      "nar",
-     "He sprang to his sleigh, to his team gave a whistle,",
+     "He jumped on his sleigh and gave a whistle,",
      null
     ]
    ]
@@ -752,11 +752,11 @@
   {
    "key": "L2",
    "text": "모두 엉겅퀴 솜털처럼 가볍게 날아갔어요.",
-   "en": "And away they all flew like the down of a thistle.",
+   "en": "And away they all flew like the fluff of a thistle.",
    "segs": [
     [
      "nar",
-     "And away they all flew like the down of a thistle.",
+     "And away they all flew like the fluff of a thistle.",
      "happy"
     ]
    ]
@@ -764,11 +764,11 @@
   {
    "key": "L3",
    "text": "저 멀리 사라지기 전에, 할아버지 목소리가 들렸어요.",
-   "en": "But I heard him exclaim, ere he drove out of sight,",
+   "en": "But I heard him shout as he drove out of sight,",
    "segs": [
     [
      "nar",
-     "But I heard him exclaim, ere he drove out of sight,",
+     "But I heard him shout as he drove out of sight,",
      null
     ]
    ]
@@ -788,11 +788,11 @@
   {
    "key": "L4",
    "text": "모두 모두 메리 크리스마스! 모두 모두 잘 자요!",
-   "en": "\"Happy Christmas to all, and to all a good-night!\"",
+   "en": "\"Merry Christmas to all, and to all a good night!\"",
    "segs": [
     [
      "santa",
-     "\"Happy Christmas to all, and to all a good-night!\"",
+     "\"Merry Christmas to all, and to all a good night!\"",
      "happy"
     ]
    ]

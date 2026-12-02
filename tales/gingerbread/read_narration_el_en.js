@@ -1,24 +1,24 @@
 /* gingerbread — ElevenLabs 배역 내레이션 (영어) (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS_EN, {
  "눈이 펄펄 내리는 크리스마스 전날이에요. 숲가 작은 집에 할머니와 할아버지가 살았어요.": {
-  "t": "It is the day before Christmas, and snow is falling softly. In a little house at the edge of the woods lived a little old woman and a little old man.",
-  "c": "audio/el/gingerbread/en/nar_ef3aec3da4.mp3"
+  "t": "It is the day before Christmas. Snow is falling softly. A little old woman and a little old man lived in a little house at the edge of the woods.",
+  "c": "audio/el/gingerbread/en/nar_5814522c88.mp3"
  },
  "두 사람은 사이좋게 지냈지만, 집에 아이가 없어 늘 조금 쓸쓸했어요.": {
-  "t": "They were happy together, but they had no little child, and that made them a little lonely.",
-  "c": "audio/el/gingerbread/en/nar_418f474d5b.mp3"
+  "t": "They were happy together. But they had no little child. That made them a little lonely.",
+  "c": "audio/el/gingerbread/en/nar_77cbe7ca94.mp3"
  },
  "오늘은 진저브레드 아이를 하나 만들어 볼까?": {
-  "t": "Shall I make a little gingerbread boy today?",
-  "c": "audio/el/gingerbread/en/granny_4be504a9f2.mp3"
+  "t": "Shall we make a little gingerbread boy today?",
+  "c": "audio/el/gingerbread/en/granny_223d98e846.mp3"
  },
  "좋지! 달콤한 생강 냄새가 집 안에 가득하겠구나.": {
   "t": "Oh yes! The whole house will smell of sweet ginger.",
   "c": "audio/el/gingerbread/en/grandpa_b82caaf34f.mp3"
  },
  "할머니는 반죽을 밀고, 아이 모양 틀로 꾹 찍었어요.": {
-  "t": "The little old woman rolled out the dough and pressed down the boy-shaped cutter.",
-  "c": "audio/el/gingerbread/en/nar_203a349a4f.mp3"
+  "t": "The little old woman rolled out the dough. She pressed a boy-shaped cookie cutter into it.",
+  "c": "audio/el/gingerbread/en/nar_0f3d6b4327.mp3"
  },
  "눈은 건포도, 단추는 사탕, 신발은 설탕으로 해야지.": {
   "t": "Raisins for the eyes, candies for the buttons, and sugar for the shoes.",
@@ -29,8 +29,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/gingerbread/en/granny_3c7978b481.mp3"
  },
  "할머니는 건포도 눈을 위에, 사탕 단추를 가운데, 설탕 신발을 아래에 붙였어요.": {
-  "t": "She put the raisin eyes on top, the candy buttons in the middle, and the sugar shoes at the bottom.",
-  "c": "audio/el/gingerbread/en/nar_8283063d20.mp3"
+  "t": "She put the raisin eyes on top. The candy buttons went in the middle. The sugar shoes went at the bottom.",
+  "c": "audio/el/gingerbread/en/nar_8b77495645.mp3"
  },
  "허허, 꼭 살아 있는 아이 같구나.": {
   "t": "Ho ho, he looks just like a real little boy.",
@@ -49,8 +49,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/gingerbread/en/nar_90899eea03.mp3"
  },
  "덜컥! 문이 열리자마자, 진저브레드맨이 폴짝 뛰어나왔어요!": {
-  "t": "Clunk! The moment the door opened, out jumped the Gingerbread Man!",
-  "c": "audio/el/gingerbread/en/nar_e2435f8145.mp3"
+  "t": "Clunk! The door opened, and the Gingerbread Man jumped out!",
+  "c": "audio/el/gingerbread/en/nar_74faf568fe.mp3"
  },
  "안녕! 나는 진저브레드맨!": {
   "t": "Hello! I'm the Gingerbread Man!",
@@ -81,32 +81,32 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/gingerbread/en/man_2b45d22f35.mp3"
  },
  "할머니와 할아버지가 헐떡헐떡 뒤를 쫓았어요. 하지만 진저브레드맨이 훨씬 빨랐어요.": {
-  "t": "The little old woman and the little old man ran after him, huffing and puffing. But the Gingerbread Man was much faster.",
-  "c": "audio/el/gingerbread/en/nar_128d0c8bb9.mp3"
+  "t": "The little old woman and the little old man ran after him, huffing and puffing. But he was much faster!",
+  "c": "audio/el/gingerbread/en/nar_692d3d4774.mp3"
  },
  "진저브레드맨은 헛간 앞을 지났어요. 사람들이 도리깨로 탁탁 곡식을 털고 있었어요.": {
-  "t": "He ran past a barn, where threshers were beating the grain, thump, thump.",
-  "c": "audio/el/gingerbread/en/nar_f847e9e882.mp3"
+  "t": "He ran past a barn. Farmers called threshers were beating the grain with flails, thump, thump!",
+  "c": "audio/el/gingerbread/en/nar_c19159cce1.mp3"
  },
  "할머니한테서도, 할아버지한테서도 도망쳤는데, 너희한테서도 도망칠 수 있지!": {
-  "t": "I've run away from a little old woman, and a little old man, and I can run away from you, I can!",
-  "c": "audio/el/gingerbread/en/man_1ca91b0562.mp3"
+  "t": "I ran away from a little old woman and a little old man. I can run away from you too!",
+  "c": "audio/el/gingerbread/en/man_ed40a3f21d.mp3"
  },
  "탈곡하는 사람들도 도리깨를 던지고 뒤를 쫓았어요. 하지만 따라잡을 수 없었어요.": {
-  "t": "The threshers dropped their flails and ran after him. But they could not catch him.",
-  "c": "audio/el/gingerbread/en/nar_cd04bfb262.mp3"
+  "t": "The threshers dropped their flails, their beating sticks, and ran after him. But they could not catch him.",
+  "c": "audio/el/gingerbread/en/nar_d01d094be7.mp3"
  },
  "눈 덮인 들판에서는 사람들이 마른 풀을 베고 있었어요.": {
   "t": "In a snowy field, mowers were cutting the dry grass.",
   "c": "audio/el/gingerbread/en/nar_2a43d200c0.mp3"
  },
  "할머니, 할아버지, 탈곡하는 사람들한테서도 도망쳤는데, 너희한테서도 도망칠 수 있지!": {
-  "t": "I've run away from a little old woman, a little old man, and a barn full of threshers, and I can run away from you, I can!",
-  "c": "audio/el/gingerbread/en/man_76d72eb5fb.mp3"
+  "t": "I ran away from a little old woman, a little old man, and the threshers. I can run away from you too!",
+  "c": "audio/el/gingerbread/en/man_a8c77b28ac.mp3"
  },
  "풀 베는 사람들도 낫을 내려놓고 뒤를 쫓았어요. 줄이 점점 길어졌어요.": {
-  "t": "The mowers put down their scythes and ran after him too. The line grew longer and longer.",
-  "c": "audio/el/gingerbread/en/nar_cb28f5dc28.mp3"
+  "t": "The mowers put down their scythes, their big grass knives, and ran after him too. The line grew longer and longer.",
+  "c": "audio/el/gingerbread/en/nar_fb674c0d97.mp3"
  },
  "길가 울타리 안에서 소가 건초를 우물우물 먹고 있었어요.": {
   "t": "By the road, a cow was munching hay behind a fence.",
@@ -117,44 +117,44 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/gingerbread/en/cow_ec01204158.mp3"
  },
  "할머니, 할아버지, 탈곡하는 사람들, 풀 베는 사람들한테서도 도망쳤는데, 너한테서도 도망칠 수 있지!": {
-  "t": "I've run away from a little old woman, a little old man, a barn full of threshers, and a field full of mowers, and I can run away from you, I can!",
-  "c": "audio/el/gingerbread/en/man_ead562faec.mp3"
+  "t": "I ran away from a little old woman, a little old man, the threshers, and the mowers. I can run away from you too!",
+  "c": "audio/el/gingerbread/en/man_8e8a7826f0.mp3"
  },
  "소는 느릿느릿 쫓아왔어요. 진저브레드맨은 쌩쌩 달렸어요.": {
-  "t": "The cow plodded along slowly. The Gingerbread Man zipped ahead.",
-  "c": "audio/el/gingerbread/en/nar_a8b6b0eea9.mp3"
+  "t": "The cow followed slowly. The Gingerbread Man zipped ahead.",
+  "c": "audio/el/gingerbread/en/nar_3cbe79dcea.mp3"
  },
  "돼지 우리 옆을 지날 때, 돼지가 꿀꿀 고개를 내밀었어요.": {
-  "t": "As he passed the pigpen, a pig poked its head over the fence. Oink!",
-  "c": "audio/el/gingerbread/en/nar_1eca7a4629.mp3"
+  "t": "As he passed the pigpen, a pig popped its head over the fence. Oink!",
+  "c": "audio/el/gingerbread/en/nar_f3f83f146b.mp3"
  },
  "꿀꿀! 진저브레드맨, 나도 잡을 거야!": {
   "t": "Oink, oink! Gingerbread Man, I'll catch you too!",
   "c": "audio/el/gingerbread/en/pig_06bbcf65d8.mp3"
  },
  "할머니, 할아버지, 탈곡하는 사람들, 풀 베는 사람들, 소한테서도 도망쳤는데, 너한테서도 도망칠 수 있지!": {
-  "t": "I've run away from a little old woman, a little old man, a barn full of threshers, a field full of mowers, and a cow, and I can run away from you, I can!",
-  "c": "audio/el/gingerbread/en/man_8117da7a42.mp3"
+  "t": "I ran away from a little old woman, a little old man, the threshers, the mowers, and a cow. I can run away from you too!",
+  "c": "audio/el/gingerbread/en/man_b4f582858c.mp3"
  },
  "돼지도 뒤따라 달렸어요. 이제 줄이 아주 길어졌어요.": {
   "t": "The pig ran after him too. Now the line was very, very long.",
   "c": "audio/el/gingerbread/en/nar_a4d4501b6e.mp3"
  },
  "맨 앞은 진저브레드맨, 맨 뒤는 할머니였어요.": {
-  "t": "The Gingerbread Man was at the front, and the little old woman was at the very back.",
-  "c": "audio/el/gingerbread/en/nar_2909c119ba.mp3"
+  "t": "The Gingerbread Man was at the front. The little old woman was at the very back.",
+  "c": "audio/el/gingerbread/en/nar_8eb75d980c.mp3"
  },
  "진저브레드맨은 숲가까지 달려왔어요. 나무 아래 여우가 느긋하게 누워 있었어요.": {
-  "t": "The Gingerbread Man ran all the way to the edge of the woods. Under a tree, a fox was lying lazily.",
-  "c": "audio/el/gingerbread/en/nar_aba5523832.mp3"
+  "t": "The Gingerbread Man ran to the edge of the woods. Under a tree, a fox was lying lazily.",
+  "c": "audio/el/gingerbread/en/nar_81f3af8354.mp3"
  },
  "어, 여우다!": {
   "t": "Oh, a fox!",
   "c": "audio/el/gingerbread/en/man_3dcb5a4e24.mp3"
  },
  "할머니, 할아버지, 탈곡하는 사람들, 풀 베는 사람들, 소, 돼지한테서도 도망쳤는데, 너한테서도 도망칠 수 있지!": {
-  "t": "I've run away from a little old woman, a little old man, a barn full of threshers, a field full of mowers, a cow, and a pig, and I can run away from you, I can!",
-  "c": "audio/el/gingerbread/en/man_bbef2ac640.mp3"
+  "t": "I ran away from a little old woman, a little old man, the threshers, the mowers, a cow, and a pig. I can run away from you too!",
+  "c": "audio/el/gingerbread/en/man_1af9358a75.mp3"
  },
  "흐음, 세상에서 네가 가장 빠르다고?": {
   "t": "Hmm. So you're the fastest in the whole world?",
@@ -165,8 +165,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/gingerbread/en/man_8927dbbcb7.mp3"
  },
  "그래? 한번 보자.": {
-  "t": "Is that so? Let's see.",
-  "c": "audio/el/gingerbread/en/fox_ccc855e239.mp3"
+  "t": "Oh, really? Let's see!",
+  "c": "audio/el/gingerbread/en/fox_9425a37060.mp3"
  },
  "여우는 천천히 일어나 기지개를 쭉 폈어요.": {
   "t": "The fox got up slowly and stretched, long and lazy.",
@@ -189,8 +189,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/gingerbread/en/fox_8be338b564.mp3"
  },
  "어? 조금 없어졌네.": {
-  "t": "Oh dear! I'm quarter gone!",
-  "c": "audio/el/gingerbread/en/man_fcd91efa81.mp3"
+  "t": "Oh dear! A little bit of me is gone!",
+  "c": "audio/el/gingerbread/en/man_32bf0ea213.mp3"
  },
  "반이 없어졌네.": {
   "t": "I'm half gone!",
@@ -201,20 +201,20 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/gingerbread/en/man_be133e25de.mp3"
  },
  "그 뒤로 진저브레드맨은 아무 말도 하지 않았어요.": {
-  "t": "And after that, the Gingerbread Man never said another word.",
-  "c": "audio/el/gingerbread/en/nar_3216cc0930.mp3"
+  "t": "And after that, the Gingerbread Man did not say a word.",
+  "c": "audio/el/gingerbread/en/nar_fd490db254.mp3"
  },
  "음, 달콤한 생강 맛이구나.": {
-  "t": "Mmm. Sweet and gingery.",
-  "c": "audio/el/gingerbread/en/fox_08cfb6288e.mp3"
+  "t": "Mmm. It tastes like sweet ginger.",
+  "c": "audio/el/gingerbread/en/fox_0cedf05534.mp3"
  },
  "여우는 배를 두드리며 숲으로 느릿느릿 사라졌어요.": {
-  "t": "The fox patted his tummy and strolled away into the woods.",
-  "c": "audio/el/gingerbread/en/nar_21b3731654.mp3"
+  "t": "The fox patted his tummy and walked slowly into the woods.",
+  "c": "audio/el/gingerbread/en/nar_8edb248a2e.mp3"
  },
  "뒤쫓아 온 사람들과 소, 돼지가 숲가에 멈춰 서서 헐떡였어요.": {
-  "t": "The people, the cow, and the pig all stopped at the edge of the woods, huffing and puffing.",
-  "c": "audio/el/gingerbread/en/nar_8aced3e2b0.mp3"
+  "t": "The people, the cow, and the pig stopped at the edge of the woods. They were huffing and puffing.",
+  "c": "audio/el/gingerbread/en/nar_8b9346e87c.mp3"
  },
  "하아, 하아. 참 빨랐구나.": {
   "t": "Huff, puff. He sure was fast.",

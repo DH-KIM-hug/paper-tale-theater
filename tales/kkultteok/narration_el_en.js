@@ -53,8 +53,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/nar_d292591bca.mp3"
  },
  "김이 뭉치고, 뭉치고… 퐁! 구름이 됐어요.": {
-  "t": "The steam rolls together, and together... Pong! It turns into a cloud.",
-  "c": "audio/el/kkultteok/en/nar_a6eb5f8490.mp3"
+  "t": "The steam gathers, and gathers... Pong! It turns into a cloud.",
+  "c": "audio/el/kkultteok/en/nar_31079e4917.mp3"
  },
  "\"구름이 여기서 오는구나!\"": {
   "t": "So this is where clouds come from!",
@@ -216,8 +216,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/nar_ddf51cfb05.mp3"
  },
  "\"나는 안 나갈래. 다들 비를 싫어하잖아.\"": {
-  "t": "I don't want to go. Everybody hates rain.",
-  "c": "audio/el/kkultteok/en/dark_4598d35617.mp3"
+  "t": "I don't want to go. Nobody likes rain.",
+  "c": "audio/el/kkultteok/en/dark_29f6ed737e.mp3"
  },
  "아기 먹구름은 지금 어떤 마음일까요?": {
   "t": "How does the baby rain cloud feel right now?",
@@ -359,8 +359,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/nar_de1747869d.mp3"
  },
  "비를 다 내린 아기 먹구름은 하얗게 변했어요.": {
-  "t": "After raining all its rain, the baby rain cloud turns white.",
-  "c": "audio/el/kkultteok/en/nar_d1e785e071.mp3"
+  "t": "The baby rain cloud ran out of rain and turned white.",
+  "c": "audio/el/kkultteok/en/nar_1b9eb5039d.mp3"
  },
  "하얀 아기 구름이 방긋 웃어요. 퐁!": {
   "t": "The little white cloud smiles. Pong!",
@@ -442,8 +442,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/nar_a755bb2c4f.mp3"
  },
  "남색!": {
-  "t": "Indigo!",
-  "c": "audio/el/kkultteok/en/nar_49dabff411.mp3"
+  "t": "Dark blue!",
+  "c": "audio/el/kkultteok/en/nar_ca5988e80b.mp3"
  },
  "보라!": {
   "t": "Purple!",
@@ -458,8 +458,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/kkultteok/en/agi_f13d7955fa.mp3"
  },
  "창밖에서 하얀 아기 구름이 둥실 날아와 달님 앞에 폭신하게 누웠어요.": {
-  "t": "Outside the window, the little white cloud floated over and lay down softly in front of the moon.",
-  "c": "audio/el/kkultteok/en/nar_f839444dde.mp3"
+  "t": "Outside the window, the little white cloud floated over and lay softly by the moon.",
+  "c": "audio/el/kkultteok/en/nar_6b68d4f32f.mp3"
  },
  "\"잘 자, 아기 구름!\" 다현이와 이현이가 소곤소곤 말했어요.": {
   "t": "\"Good night, little cloud!\" Dahyun and Ihyun whispered.",

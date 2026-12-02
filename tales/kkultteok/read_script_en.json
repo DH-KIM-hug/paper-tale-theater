@@ -60,11 +60,11 @@
     {
      "text": "햇살은 따끈따끈, 바람은 살랑살랑 기분 좋은 날이에요.",
      "src": "new",
-     "en": "The sunshine is toasty warm, the breeze is soft and gentle. What a lovely day.",
+     "en": "The sun is warm, and the breeze is soft. What a lovely day.",
      "segs": [
       [
        "nar",
-       "The sunshine is toasty warm, the breeze is soft and gentle. What a lovely day."
+       "The sun is warm, and the breeze is soft. What a lovely day."
       ]
      ]
     },
@@ -265,11 +265,11 @@
     {
      "text": "김이 뭉치고, 뭉치고… 퐁! 구름이 됐어요.",
      "src": "reuse",
-     "en": "The steam rolls together, and together... Pong! It turns into a cloud.",
+     "en": "The steam gathers, and gathers... Pong! It turns into a cloud.",
      "segs": [
       [
        "nar",
-       "The steam rolls together, and together... Pong! It turns into a cloud."
+       "The steam gathers, and gathers... Pong! It turns into a cloud."
       ]
      ],
      "before": [
@@ -453,11 +453,11 @@
     {
      "text": "안에서 쿵덕쿵덕, 신기한 소리가 들려와요.",
      "src": "new",
-     "en": "From inside comes a strange, wonderful sound. Clunk-a-clunk, clunk-a-clunk.",
+     "en": "Inside, a strange sound goes clunk-a-clunk, clunk-a-clunk.",
      "segs": [
       [
        "nar",
-       "From inside comes a strange, wonderful sound. Clunk-a-clunk, clunk-a-clunk."
+       "Inside, a strange sound goes clunk-a-clunk, clunk-a-clunk."
       ]
      ]
     }
@@ -578,11 +578,11 @@
     {
      "text": "하얀 구름이 둥실, 벨트 위로 떠올라요.",
      "src": "new",
-     "en": "A white cloud floats up, bobbing gently over the belt.",
+     "en": "A white cloud floats up, up over the belt.",
      "segs": [
       [
        "nar",
-       "A white cloud floats up, bobbing gently over the belt."
+       "A white cloud floats up, up over the belt."
       ]
      ]
     },
@@ -678,22 +678,22 @@
     {
      "text": "토끼 구름은 깡충, 고래 구름은 출렁, 강아지 구름은 멍멍!",
      "src": "new",
-     "en": "The bunny cloud goes hop, the whale cloud goes splash, and the puppy cloud goes woof!",
+     "en": "Bunny cloud hops! Whale cloud splashes! Puppy cloud woofs!",
      "segs": [
       [
        "nar",
-       "The bunny cloud goes hop, the whale cloud goes splash, and the puppy cloud goes woof!"
+       "Bunny cloud hops! Whale cloud splashes! Puppy cloud woofs!"
       ]
      ]
     },
     {
      "text": "구름들이 둥실둥실, 공장 안을 떠다녀요.",
      "src": "new",
-     "en": "The clouds bob and float, drifting all around the factory.",
+     "en": "The clouds float and float all around the factory.",
      "segs": [
       [
        "nar",
-       "The clouds bob and float, drifting all around the factory."
+       "The clouds float and float all around the factory."
       ]
      ]
     },
@@ -909,11 +909,11 @@
     {
      "text": "물통 속 물은 출렁출렁, 먹구름 배는 볼록볼록.",
      "src": "new",
-     "en": "The water in the tank goes slosh, slosh, and the rain clouds' tummies go bulge, bulge.",
+     "en": "The tank water goes slosh, slosh, and the rain clouds' tummies puff out.",
      "segs": [
       [
        "nar",
-       "The water in the tank goes slosh, slosh, and the rain clouds' tummies go bulge, bulge."
+       "The tank water goes slosh, slosh, and the rain clouds' tummies puff out."
       ]
      ]
     },
@@ -996,11 +996,11 @@
     {
      "text": "먹구름들은 뭉게뭉게, 줄줄이 굴뚝으로 올라가요.",
      "src": "new",
-     "en": "The puffy rain clouds go up the chimney, one after another, in a long, long line.",
+     "en": "The puffy rain clouds go up the chimney in a long line.",
      "segs": [
       [
        "nar",
-       "The puffy rain clouds go up the chimney, one after another, in a long, long line."
+       "The puffy rain clouds go up the chimney in a long line."
       ]
      ]
     }
@@ -1060,11 +1060,11 @@
     {
      "text": "\"나는 안 나갈래. 다들 비를 싫어하잖아.\"",
      "src": "reuse",
-     "en": "I don't want to go. Everybody hates rain.",
+     "en": "I don't want to go. Nobody likes rain.",
      "segs": [
       [
        "dark",
-       "I don't want to go. Everybody hates rain."
+       "I don't want to go. Nobody likes rain."
       ]
      ]
     },
@@ -1395,11 +1395,11 @@
     {
      "text": "아이들은 휴우, 가슴을 쓸어내리고 까르르 웃었어요.",
      "src": "new",
-     "en": "The three kids let out a big sigh, phew, and then burst out giggling.",
+     "en": "The three kids sighed, phew! Then they giggled and giggled.",
      "segs": [
       [
        "nar",
-       "The three kids let out a big sigh, phew, and then burst out giggling."
+       "The three kids sighed, phew! Then they giggled and giggled."
       ]
      ],
      "before": [
@@ -1543,11 +1543,11 @@
     {
      "text": "장화 속까지 철벅철벅, 그래도 신이 나요.",
      "src": "new",
-     "en": "Their boots go squelch, squelch, soaking wet, but they are having so much fun.",
+     "en": "Their boots get wet inside, squelch, squelch, but it's so much fun!",
      "segs": [
       [
        "nar",
-       "Their boots go squelch, squelch, soaking wet, but they are having so much fun."
+       "Their boots get wet inside, squelch, squelch, but it's so much fun!"
       ]
      ]
     },
@@ -1603,11 +1603,11 @@
     {
      "text": "새싹은 쑥쑥, 꽃은 방긋, 딸기는 반질반질 윤이 나요.",
      "src": "new",
-     "en": "The sprouts shoot up, the flowers smile, and the strawberries shine, glossy and bright.",
+     "en": "The sprouts grow tall, the flowers smile, and the strawberries shine.",
      "segs": [
       [
        "nar",
-       "The sprouts shoot up, the flowers smile, and the strawberries shine, glossy and bright."
+       "The sprouts grow tall, the flowers smile, and the strawberries shine."
       ]
      ]
     },
@@ -1692,11 +1692,11 @@
     {
      "text": "빨강, 주황, 노랑, 초록, 파랑, 남색, 보라. 일곱 색이 반짝반짝 빛나요.",
      "src": "new",
-     "en": "Red, orange, yellow, green, blue, indigo, violet. Seven colors sparkle and shine.",
+     "en": "Red, orange, yellow, green, blue, dark blue, purple. Seven colors sparkle and shine.",
      "segs": [
       [
        "nar",
-       "Red, orange, yellow, green, blue, indigo, violet. Seven colors sparkle and shine."
+       "Red, orange, yellow, green, blue, dark blue, purple. Seven colors sparkle and shine."
       ]
      ],
      "before": [
@@ -1707,11 +1707,11 @@
     {
      "text": "비를 다 내린 아기 먹구름은 하얗게 변했어요.",
      "src": "reuse",
-     "en": "After raining all its rain, the baby rain cloud turns white.",
+     "en": "The baby rain cloud ran out of rain and turned white.",
      "segs": [
       [
        "nar",
-       "After raining all its rain, the baby rain cloud turns white."
+       "The baby rain cloud ran out of rain and turned white."
       ]
      ],
      "before": [
@@ -1860,7 +1860,7 @@
   },
   {
    "key": "R_bed",
-   "card": "잘 자요",
+   "card": "Good Night",
    "enter": [
     "bed:open"
    ],
@@ -1892,11 +1892,11 @@
     {
      "text": "창밖에서 하얀 아기 구름이 둥실 날아와 달님 앞에 폭신하게 누웠어요.",
      "src": "new",
-     "en": "Outside the window, the little white cloud floated over and lay down softly in front of the moon.",
+     "en": "Outside the window, the little white cloud floated over and lay softly by the moon.",
      "segs": [
       [
        "nar",
-       "Outside the window, the little white cloud floated over and lay down softly in front of the moon.",
+       "Outside the window, the little white cloud floated over and lay softly by the moon.",
        null
       ]
      ],

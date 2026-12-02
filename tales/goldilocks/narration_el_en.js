@@ -37,16 +37,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/goldilocks/en/dad_2056a0ed06.mp3"
  },
  "숲속에는 금빛 머리 골디락스가 살았어요.": {
-  "t": "In the woods lived a girl with golden hair, named Goldilocks.",
-  "c": "audio/el/goldilocks/en/nar_9b9dca7072.mp3"
+  "t": "A girl named Goldilocks lived in the woods. She had golden hair.",
+  "c": "audio/el/goldilocks/en/nar_8130693f62.mp3"
  },
- "화면을 톡톡 눌러서 같이 걸어요!": {
-  "t": "Tap, tap the screen and walk along with her!",
-  "c": "audio/el/goldilocks/en/nar_d6f54eb8b6.mp3"
+ "같이 걸어요!": {
+  "t": "Walk along with her!",
+  "c": "audio/el/goldilocks/en/nar_66a75e1908.mp3"
  },
- "톡톡! 골디락스랑 걸어요.": {
-  "t": "Tap, tap! Walk with Goldilocks.",
-  "c": "audio/el/goldilocks/en/nar_286d6f843e.mp3"
+ "골디락스랑 걸어요!": {
+  "t": "Walk with Goldilocks!",
+  "c": "audio/el/goldilocks/en/nar_e697d56ac9.mp3"
  },
  "꽃을 세 송이 땄어요. 어? 저기 통나무집이 있어요!": {
   "t": "She picked three flowers. Oh? Look, a log cabin!",
@@ -95,8 +95,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/goldilocks/en/goldi_dcaa00ebc1.mp3"
  },
  "김이 펄펄 나면 뜨겁고, 얼음이 있으면 차가워요.": {
-  "t": "Porridge with lots of steam is hot, and porridge with ice is cold.",
-  "c": "audio/el/goldilocks/en/nar_811d40c19d.mp3"
+  "t": "Porridge with lots of steam is hot. Porridge with ice is cold.",
+  "c": "audio/el/goldilocks/en/nar_f2ba7cd78b.mp3"
  },
  "김이 살짝 나는 작은 그릇이에요!": {
   "t": "It's the small bowl with just a little steam!",
@@ -118,10 +118,10 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/goldilocks/en/nar_b2d09e676b.mp3"
  },
  "너무 높아요! 다리가 달랑달랑.": {
-  "t": "It's too high! Her legs dangle, dangle.",
+  "t": "It's too high! Her legs swing, swing.",
   "c": [
    "audio/el/goldilocks/en/goldi_c3d124b0a3.mp3",
-   "audio/el/goldilocks/en/nar_72a4515090.mp3"
+   "audio/el/goldilocks/en/nar_969d1c44c9.mp3"
   ]
  },
  "너무 푹신해서 쏙 파묻혔어요!": {
@@ -129,8 +129,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/goldilocks/en/nar_58eaf38ff5.mp3"
  },
  "너무 크지도, 너무 푹신하지도 않은 의자예요.": {
-  "t": "It's the chair that's not too big and not too squishy.",
-  "c": "audio/el/goldilocks/en/nar_56dd1e1e1b.mp3"
+  "t": "This one is not too big. And it's not too squishy.",
+  "c": "audio/el/goldilocks/en/nar_6572e0a2c6.mp3"
  },
  "작은 의자예요! 반짝이는 의자를 눌러요.": {
   "t": "It's the small chair! Tap the sparkling chair.",
@@ -167,8 +167,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/goldilocks/en/goldi_76151e92b6.mp3"
  },
  "딱딱하지도, 너무 푹신하지도 않은 침대예요.": {
-  "t": "It's the bed that's not too hard and not too soft.",
-  "c": "audio/el/goldilocks/en/nar_35fc20bd52.mp3"
+  "t": "It's not too hard, and it's not too soft.",
+  "c": "audio/el/goldilocks/en/nar_6b23c0109d.mp3"
  },
  "작은 침대예요! 반짝이는 침대를 눌러요.": {
   "t": "It's the small bed! Tap the sparkling bed.",
@@ -198,8 +198,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/goldilocks/en/dad_9a662b94a1.mp3"
  },
  "그릇이 뒤죽박죽이에요. 주인을 찾아 줘요!": {
-  "t": "The bowls are all mixed up. Help find each bowl's owner!",
-  "c": "audio/el/goldilocks/en/nar_60cf4281ea.mp3"
+  "t": "The bowls are all mixed up. Help find whose bowl is whose!",
+  "c": "audio/el/goldilocks/en/nar_99e98a33de.mp3"
  },
  "이 큰 그릇은 누구 거예요?": {
   "t": "Whose is this big bowl?",
@@ -344,9 +344,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Goldilocks: \"Shall we fix Baby Bear's chair together?\"",
   "c": "audio/el/goldilocks/en/goldi_ba98b31877.mp3"
  },
- "톡톡 눌러서 뚝딱뚝딱 고쳐요!": {
-  "t": "Tap, tap to hammer and fix it!",
-  "c": "audio/el/goldilocks/en/nar_ab739a6d92.mp3"
+ "톡 눌러서 뚝딱뚝딱 고쳐요!": {
+  "t": "Tap once to hammer and fix it!",
+  "c": "audio/el/goldilocks/en/nar_8a30e03059.mp3"
  },
  "의자를 톡톡! 뚝딱뚝딱.": {
   "t": "Tap the chair! Bang, bang.",

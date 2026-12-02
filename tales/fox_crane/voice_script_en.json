@@ -9,11 +9,11 @@
  "lines": [
   {
    "text": "숲속에 여우랑 두루미가 살았어요.",
-   "en": "In the forest lived a fox and a crane.",
+   "en": "A fox and a crane lived in the forest.",
    "segs": [
     [
      "nar",
-     "In the forest lived a fox and a crane."
+     "A fox and a crane lived in the forest."
     ]
    ]
   },
@@ -88,7 +88,7 @@
   },
   {
    "text": "여우가 킥킥 웃어요. \"납작 접시에 담아야지~\"",
-   "en": "Fox giggles. \"I'll serve it on a flat plate~\"",
+   "en": "Fox giggles. \"I'll put it on a flat plate~\"",
    "segs": [
     [
      "nar",
@@ -96,7 +96,7 @@
     ],
     [
      "fox",
-     "I'll serve it on a flat plate~",
+     "I'll put it on a flat plate~",
      "happy:1.3"
     ]
    ]
@@ -230,17 +230,6 @@
    ]
   },
   {
-   "text": "여우 코를 한 번 더 톡!",
-   "en": "Tap Fox's nose one more time!",
-   "segs": [
-    [
-     "nar",
-     "Tap Fox's nose one more time!",
-     "happy:1.1"
-    ]
-   ]
-  },
-  {
    "text": "여우 코를 톡! 폴짝 뛰어 봐요!",
    "en": "Tap Fox's nose! Let's hop!",
    "segs": [
@@ -286,11 +275,11 @@
   },
   {
    "text": "여우도 두루미도 친구 집에 간 날은 배가 고팠어요. 왜 그랬을까요?",
-   "en": "Fox and Crane were both still hungry after visiting a friend's house. Why was that?",
+   "en": "Fox and Crane were still hungry after visiting a friend. Why was that?",
    "segs": [
     [
      "nar",
-     "Fox and Crane were both still hungry after visiting a friend's house. Why was that?",
+     "Fox and Crane were still hungry after visiting a friend. Why was that?",
      "tonedown:1.1"
     ]
    ]
@@ -341,11 +330,11 @@
   },
   {
    "text": "여우랑 두루미가 함께 잔치를 열었어요. 손님들도 와요!",
-   "en": "Fox and Crane are having a feast together. The guests are coming too!",
+   "en": "Fox and Crane are having a party together. Their friends are coming too!",
    "segs": [
     [
      "nar",
-     "Fox and Crane are having a feast together. The guests are coming too!",
+     "Fox and Crane are having a party together. Their friends are coming too!",
      "happy:1.3"
     ]
    ]
@@ -572,11 +561,11 @@
   },
   {
    "text": "등불이 반짝, 모두 모여 잔치를 해요.",
-   "en": "The lanterns twinkle, and everyone gathers for the feast.",
+   "en": "The lanterns twinkle, and everyone gathers for the party.",
    "segs": [
     [
      "nar",
-     "The lanterns twinkle, and everyone gathers for the feast.",
+     "The lanterns twinkle, and everyone gathers for the party.",
      "happy:1.2"
     ]
    ]
@@ -674,7 +663,7 @@
   "cut_stuck": [
    [
     "fox",
-    "Yikes, my nose is stuck!",
+    "Oh no, my nose is stuck!",
     "toneup:1.6",
     "Fox's nose got stuck in the mouth of the tall bottle."
    ]

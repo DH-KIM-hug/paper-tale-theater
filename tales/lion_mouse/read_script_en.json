@@ -41,11 +41,11 @@
     {
      "text": "쿨쿨, 드르렁! 사자 코 고는 소리가 풀밭에 울렸어요.",
      "src": "new",
-     "en": "Zzz, snore! The sound of the lion snoring rolled across the meadow.",
+     "en": "Zzz, snore! The lion's snoring filled the meadow.",
      "segs": [
       [
        "nar",
-       "Zzz, snore! The sound of the lion snoring rolled across the meadow.",
+       "Zzz, snore! The lion's snoring filled the meadow.",
        "tonedown:1.1"
       ]
      ]
@@ -53,11 +53,11 @@
     {
      "text": "코에서 콧방울이 푸우, 푸우, 커졌다 작아졌다 해요.",
      "src": "new",
-     "en": "A bubble on his nose went puff, puff, growing big and then small again.",
+     "en": "A bubble on his nose went puff, puff, big, then small.",
      "segs": [
       [
        "nar",
-       "A bubble on his nose went puff, puff, growing big and then small again.",
+       "A bubble on his nose went puff, puff, big, then small.",
        "tonedown:1.1"
       ]
      ]
@@ -81,11 +81,11 @@
     {
      "text": "사자 갈기가 바람에 살랑살랑 흔들렸어요.",
      "src": "new",
-     "en": "The lion's mane swayed softly in the breeze, swish, swish.",
+     "en": "The lion's mane moved in the wind, swish, swish.",
      "segs": [
       [
        "nar",
-       "The lion's mane swayed softly in the breeze, swish, swish."
+       "The lion's mane moved in the wind, swish, swish."
       ]
      ]
     }
@@ -287,11 +287,11 @@
     {
      "text": "생쥐는 덜덜 떨면서도 또박또박 말했어요.",
      "src": "new",
-     "en": "The mouse was shaking like a leaf, but he spoke up loud and clear.",
+     "en": "The mouse was shaking, but he spoke clearly.",
      "segs": [
       [
        "nar",
-       "The mouse was shaking like a leaf, but he spoke up loud and clear."
+       "The mouse was shaking, but he spoke clearly."
       ]
      ]
     },
@@ -344,11 +344,11 @@
      "text": "생쥐를 내려다보던 사자가 물었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Looking down at the mouse, the lion asked a question.",
+     "en": "The lion looked down at the mouse and asked.",
      "segs": [
       [
        "nar",
-       "Looking down at the mouse, the lion asked a question.",
+       "The lion looked down at the mouse and asked.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -373,11 +373,11 @@
     {
      "text": "사자는 배를 잡고 껄껄, 땅이 쿵쿵 울리도록 웃었어요.",
      "src": "new",
-     "en": "The lion held his belly and roared with laughter, ho, ho, ho, until the ground shook.",
+     "en": "The lion held his belly and laughed, ho, ho, ho! The ground shook!",
      "segs": [
       [
        "nar",
-       "The lion held his belly and roared with laughter, ho, ho, ho, until the ground shook.",
+       "The lion held his belly and laughed, ho, ho, ho! The ground shook!",
        "happy:1.3"
       ]
      ],
@@ -432,11 +432,11 @@
     {
      "text": "생쥐는 꼬리를 흔들며 다다다, 풀숲으로 달려갔어요.",
      "src": "new",
-     "en": "The mouse waved his tail and scurried off into the grass, pitter-patter, pitter-patter.",
+     "en": "The mouse waved his tail and ran off into the grass, pitter-patter, pitter-patter.",
      "segs": [
       [
        "nar",
-       "The mouse waved his tail and scurried off into the grass, pitter-patter, pitter-patter."
+       "The mouse waved his tail and ran off into the grass, pitter-patter, pitter-patter."
       ]
      ],
      "before": [
@@ -459,11 +459,11 @@
      "text": "생쥐가 떠난 뒤, 두 친구의 크기를 떠올려 볼까요?",
      "src": "new",
      "needs_audio": true,
-     "en": "Now that the mouse has left, shall we think about their sizes?",
+     "en": "The mouse has gone. Let's think about how big they are!",
      "segs": [
       [
        "nar",
-       "Now that the mouse has left, shall we think about their sizes?",
+       "The mouse has gone. Let's think about how big they are!",
        null,
        "[calm, warm storytelling]"
       ]
@@ -484,11 +484,11 @@
     {
      "text": "사자 발자국은 쿵쿵 커다랗고, 생쥐 발자국은 콩콩 조그마해요.",
      "src": "new",
-     "en": "The lion's footprints are great big thumps, and the mouse's footprints are teeny tiny taps.",
+     "en": "The lion's footprints are big, thump, thump! The mouse's footprints are tiny, tap, tap!",
      "segs": [
       [
        "nar",
-       "The lion's footprints are great big thumps, and the mouse's footprints are teeny tiny taps."
+       "The lion's footprints are big, thump, thump! The mouse's footprints are tiny, tap, tap!"
       ]
      ],
      "before": [
@@ -498,11 +498,11 @@
     {
      "text": "생쥐 이빨은 작지만 아주 튼튼해요. 사각사각 뭐든 갉을 수 있지요.",
      "src": "reuse",
-     "en": "The mouse's teeth are small, but very strong. Nibble, nibble! They can gnaw anything.",
+     "en": "The mouse's teeth are small, but very strong. Nibble, nibble! They can chew through anything.",
      "segs": [
       [
        "nar",
-       "The mouse's teeth are small, but very strong. Nibble, nibble! They can gnaw anything."
+       "The mouse's teeth are small, but very strong. Nibble, nibble! They can chew through anything."
       ]
      ],
      "before": [
@@ -553,11 +553,11 @@
      "text": "풀밭에 놓인 덫의 그물이 사자를 꽁꽁 감쌌어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "A trap’s net had wrapped tightly around the lion in the grass.",
+     "en": "The trap's net wrapped tightly around the lion.",
      "segs": [
       [
        "nar",
-       "A trap’s net had wrapped tightly around the lion in the grass.",
+       "The trap's net wrapped tightly around the lion.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -581,11 +581,11 @@
     {
      "text": "그물은 꽁꽁, 사자는 꼼짝달싹할 수 없었어요.",
      "src": "new",
-     "en": "The net was tied up tight, and the lion could not move an inch.",
+     "en": "The net was tied up tight, and the lion could not move.",
      "segs": [
       [
        "nar",
-       "The net was tied up tight, and the lion could not move an inch.",
+       "The net was tied up tight, and the lion could not move.",
        "sad:1.2"
       ]
      ]
@@ -593,11 +593,11 @@
     {
      "text": "어흥, 어흥! 사자가 슬픈 목소리로 크게 울었어요.",
      "src": "new",
-     "en": "Roar, roar! The lion cried out in a sad, loud voice.",
+     "en": "Roar, roar! The lion cried out, sad and loud.",
      "segs": [
       [
        "nar",
-       "Roar, roar! The lion cried out in a sad, loud voice.",
+       "Roar, roar! The lion cried out, sad and loud.",
        "sad:1.2"
       ]
      ],
@@ -665,11 +665,11 @@
      "text": "달빛 아래, 생쥐가 사자를 감싼 그물에 매달렸어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "In the moonlight, the mouse clung to the net around the lion.",
+     "en": "In the moonlight, the mouse hung on to the net around the lion.",
      "segs": [
       [
        "nar",
-       "In the moonlight, the mouse clung to the net around the lion.",
+       "In the moonlight, the mouse hung on to the net around the lion.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -678,11 +678,11 @@
     {
      "text": "생쥐가 작은 이빨로 그물을 갉아요. 사각사각, 한 줄씩 끊어요!",
      "src": "reuse",
-     "en": "The mouse gnaws the net with tiny teeth. Nibble, nibble, one rope at a time!",
+     "en": "The mouse chews through the net with tiny teeth. Nibble, nibble, one rope at a time!",
      "segs": [
       [
        "nar",
-       "The mouse gnaws the net with tiny teeth. Nibble, nibble, one rope at a time!",
+       "The mouse chews through the net with tiny teeth. Nibble, nibble, one rope at a time!",
        "happy:1.1"
       ]
      ],
@@ -727,11 +727,11 @@
     {
      "text": "마지막 줄이 툭! 끊어지자 그물이 스르르 풀렸어요.",
      "src": "new",
-     "en": "Snap! went the last rope, and the net slid loose, sliiide.",
+     "en": "Snap! The last rope broke, and the net slid loose.",
      "segs": [
       [
        "nar",
-       "Snap! went the last rope, and the net slid loose, sliiide.",
+       "Snap! The last rope broke, and the net slid loose.",
        "happy:1.2"
       ]
      ]
@@ -809,11 +809,11 @@
      "text": "밤이 지나고, 두 친구가 있는 초원에 해가 떴어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The night passed, and the sun rose over the two friends on the plain.",
+     "en": "The night passed, and the sun rose over the two friends in the meadow.",
      "segs": [
       [
        "nar",
-       "The night passed, and the sun rose over the two friends on the plain.",
+       "The night passed, and the sun rose over the two friends in the meadow.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -839,11 +839,11 @@
     {
      "text": "다다다! 사자가 바람처럼 달리고, 생쥐는 갈기를 꼭 붙잡았어요.",
      "src": "new",
-     "en": "Thump, thump, thump! The lion ran like the wind, and the mouse held on tight to his mane.",
+     "en": "Thump, thump, thump! The lion ran like the wind. The mouse held his mane tight.",
      "segs": [
       [
        "nar",
-       "Thump, thump, thump! The lion ran like the wind, and the mouse held on tight to his mane.",
+       "Thump, thump, thump! The lion ran like the wind. The mouse held his mane tight.",
        "happy:1.3"
       ]
      ],
@@ -856,11 +856,11 @@
     {
      "text": "바람을 가르며 초원을 달려요! 신난다!",
      "src": "reuse",
-     "en": "They race across the meadow through the wind! Yippee!",
+     "en": "They zoom across the meadow, cutting through the wind! Yippee!",
      "segs": [
       [
        "nar",
-       "They race across the meadow through the wind!",
+       "They zoom across the meadow, cutting through the wind!",
        "happy:1.4"
       ],
       [
@@ -876,11 +876,11 @@
     {
      "text": "둘은 깔깔, 하하 웃으며 초원을 한 바퀴 빙 돌았어요.",
      "src": "new",
-     "en": "They giggled and laughed, tee-hee, ha-ha, as they ran one big loop around the meadow.",
+     "en": "They giggled, tee-hee, ha-ha, and ran one big loop around the meadow.",
      "segs": [
       [
        "nar",
-       "They giggled and laughed, tee-hee, ha-ha, as they ran one big loop around the meadow.",
+       "They giggled, tee-hee, ha-ha, and ran one big loop around the meadow.",
        "happy:1.2"
       ]
      ]
@@ -888,11 +888,11 @@
     {
      "text": "그날부터 사자와 생쥐는 둘도 없는 친구가 되었답니다.",
      "src": "reuse",
-     "en": "From that day on, the lion and the mouse were the best of friends.",
+     "en": "From that day on, the lion and the mouse were best friends.",
      "segs": [
       [
        "nar",
-       "From that day on, the lion and the mouse were the best of friends.",
+       "From that day on, the lion and the mouse were best friends.",
        "happy:1.3"
       ]
      ]

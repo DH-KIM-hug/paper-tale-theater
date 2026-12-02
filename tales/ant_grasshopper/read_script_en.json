@@ -46,11 +46,11 @@
     {
      "text": "영차영차! 개미들은 땀을 뻘뻘 흘리며 곡식을 날랐어요.",
      "src": "new",
-     "en": "Heave-ho, heave-ho! The ants carried grain, dripping with sweat.",
+     "en": "Heave-ho, heave-ho! The ants carried grain, all sweaty.",
      "segs": [
       [
        "nar",
-       "Heave-ho, heave-ho! The ants carried grain, dripping with sweat.",
+       "Heave-ho, heave-ho! The ants carried grain, all sweaty.",
        "happy:1.1"
       ]
      ],
@@ -61,11 +61,11 @@
     {
      "text": "그 옆에서 베짱이는 풀잎 그늘에 벌렁 누워 있었지요.",
      "src": "new",
-     "en": "Right next to them, the grasshopper lay flopped in the shade of a leaf.",
+     "en": "Right next to them, the grasshopper lay on his back in the shade of a leaf.",
      "segs": [
       [
        "nar",
-       "Right next to them, the grasshopper lay flopped in the shade of a leaf."
+       "Right next to them, the grasshopper lay on his back in the shade of a leaf."
       ]
      ],
      "before": [
@@ -106,11 +106,11 @@
      "text": "풀밭에서 일하던 개미들을 가까이 들여다볼까요?",
      "src": "new",
      "needs_audio": true,
-     "en": "Shall we take a closer look at the ants working in the grass?",
+     "en": "Let's take a closer look at the ants working in the grass!",
      "segs": [
       [
        "nar",
-       "Shall we take a closer look at the ants working in the grass?",
+       "Let's take a closer look at the ants working in the grass!",
        null,
        "[calm, warm storytelling]"
       ]
@@ -119,11 +119,11 @@
     {
      "text": "개미 눈으로 보면 풀잎이 나무처럼 커다래요!",
      "src": "reuse",
-     "en": "Through an ant's eyes, blades of grass look as big as trees!",
+     "en": "Through an ant's eyes, grass looks as big as trees!",
      "segs": [
       [
        "nar",
-       "Through an ant's eyes, blades of grass look as big as trees!",
+       "Through an ant's eyes, grass looks as big as trees!",
        "toneup:1.2"
       ]
      ]
@@ -131,11 +131,11 @@
     {
      "text": "노란 곡식 알갱이도 개미한테는 커다란 바위 같았지요.",
      "src": "new",
-     "en": "Even a yellow grain was like a big boulder to an ant.",
+     "en": "Even a yellow grain looked like a big rock to an ant.",
      "segs": [
       [
        "nar",
-       "Even a yellow grain was like a big boulder to an ant."
+       "Even a yellow grain looked like a big rock to an ant."
       ]
      ]
     },
@@ -193,11 +193,11 @@
      "text": "그동안 베짱이는 풀잎 위에서 노래하고 있었어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Meanwhile, Grasshopper was singing on a leaf.",
+     "en": "Meanwhile, the grasshopper was singing on a leaf.",
      "segs": [
       [
        "nar",
-       "Meanwhile, Grasshopper was singing on a leaf.",
+       "Meanwhile, the grasshopper was singing on a leaf.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -225,11 +225,11 @@
     {
      "text": "꽃들이 살랑살랑, 나비가 팔랑팔랑 춤을 췄어요.",
      "src": "new",
-     "en": "The flowers swayed, sway, sway, and the butterflies fluttered, flit, flit, in a dance.",
+     "en": "The flowers swayed, sway, sway, and the butterflies danced, flit, flit.",
      "segs": [
       [
        "nar",
-       "The flowers swayed, sway, sway, and the butterflies fluttered, flit, flit, in a dance.",
+       "The flowers swayed, sway, sway, and the butterflies danced, flit, flit.",
        "happy:1.1"
       ]
      ]
@@ -271,11 +271,11 @@
     {
      "text": "개미들은 고개를 절레절레 흔들며 지나갔어요.",
      "src": "new",
-     "en": "The ants shook their heads, no, no, and marched on by.",
+     "en": "The ants shook their heads, no, no, and walked on by.",
      "segs": [
       [
        "nar",
-       "The ants shook their heads, no, no, and marched on by."
+       "The ants shook their heads, no, no, and walked on by."
       ]
      ]
     }
@@ -296,11 +296,11 @@
      "text": "개미들이 먹이를 나르는 풀밭에 먹구름이 몰려왔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Dark clouds gathered over the grass where the ants were carrying food.",
+     "en": "Dark clouds came over the grass where the ants were carrying food.",
      "segs": [
       [
        "nar",
-       "Dark clouds gathered over the grass where the ants were carrying food.",
+       "Dark clouds came over the grass where the ants were carrying food.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -324,11 +324,11 @@
     {
      "text": "개미들은 커다란 잎을 번쩍 들어 우산처럼 펼쳤어요.",
      "src": "new",
-     "en": "The ants lifted a great big leaf and opened it up like an umbrella.",
+     "en": "The ants lifted a big leaf and opened it like an umbrella.",
      "segs": [
       [
        "nar",
-       "The ants lifted a great big leaf and opened it up like an umbrella.",
+       "The ants lifted a big leaf and opened it like an umbrella.",
        "happy:1.1"
       ]
      ],
@@ -355,11 +355,11 @@
     {
      "text": "빗방울이 베짱이 머리 위로 주룩주룩 쏟아졌어요.",
      "src": "new",
-     "en": "Raindrops came pouring, drip, drop, splash, right on the grasshopper's head.",
+     "en": "Raindrops poured down, drip, drop, splash, on the grasshopper's head.",
      "segs": [
       [
        "nar",
-       "Raindrops came pouring, drip, drop, splash, right on the grasshopper's head.",
+       "Raindrops poured down, drip, drop, splash, on the grasshopper's head.",
        "sad:1.1"
       ]
      ],
@@ -446,11 +446,11 @@
     {
      "text": "개미들은 도토리를 데굴데굴 굴려 창고로 날랐어요.",
      "src": "new",
-     "en": "The ants rolled acorns, roll, roll, roll, all the way to the storeroom.",
+     "en": "The ants rolled acorns, roll, roll, to the storeroom.",
      "segs": [
       [
        "nar",
-       "The ants rolled acorns, roll, roll, roll, all the way to the storeroom.",
+       "The ants rolled acorns, roll, roll, to the storeroom.",
        "happy:1.1"
       ]
      ],
@@ -491,11 +491,11 @@
     {
      "text": "개미들은 으슬으슬 추울까 봐 가벼운 재킷을 걸쳤어요.",
      "src": "new",
-     "en": "Brr, it was getting chilly, so the ants put on light jackets.",
+     "en": "Brr, it got chilly, so the ants put on light jackets.",
      "segs": [
       [
        "nar",
-       "Brr, it was getting chilly, so the ants put on light jackets."
+       "Brr, it got chilly, so the ants put on light jackets."
       ]
      ],
      "before": [
@@ -538,11 +538,11 @@
      "text": "창고 밖에 있던 개미들 위로 눈이 소복소복 쌓였어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Soft snow piled up over the ants outside the storehouse.",
+     "en": "Soft snow piled up on the ants outside the storeroom.",
      "segs": [
       [
        "nar",
-       "Soft snow piled up over the ants outside the storehouse.",
+       "Soft snow piled up on the ants outside the storeroom.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -551,11 +551,11 @@
     {
      "text": "개미들은 오들오들 떨며 서로 꼭 붙었어요.",
      "src": "new",
-     "en": "The ants shivered, brrr, brrr, and huddled close together.",
+     "en": "The ants shivered, brrr, brrr, and snuggled close together.",
      "segs": [
       [
        "nar",
-       "The ants shivered, brrr, brrr, and huddled close together."
+       "The ants shivered, brrr, brrr, and snuggled close together."
       ]
      ]
     },
@@ -619,11 +619,11 @@
      "text": "먹이를 모아 두지 않은 베짱이는 배가 꼬르륵 고팠어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Grasshopper had saved no food, and his tummy went rumble, rumble.",
+     "en": "The grasshopper had no food, and his tummy went rumble, rumble.",
      "segs": [
       [
        "nar",
-       "Grasshopper had saved no food, and his tummy went rumble, rumble.",
+       "The grasshopper had no food, and his tummy went rumble, rumble.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -635,11 +635,11 @@
     {
      "text": "눈 오는 날, 베짱이가 오들오들 떨며 창고 문을 두드렸어요.",
      "src": "reuse",
-     "en": "On a snowy day, the grasshopper came shivering and knocked on the storeroom door.",
+     "en": "On a snowy day, the shivering grasshopper knocked on the storeroom door.",
      "segs": [
       [
        "nar",
-       "On a snowy day, the grasshopper came shivering and knocked on the storeroom door.",
+       "On a snowy day, the shivering grasshopper knocked on the storeroom door.",
        "sad:1.3"
       ]
      ],
@@ -668,11 +668,11 @@
      "text": "끼익, 문을 연 개미가 베짱이를 바라보았어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Creak! An ant opened the door and looked at Grasshopper.",
+     "en": "Creak! An ant opened the door and looked at the grasshopper.",
      "segs": [
       [
        "nar",
-       "Creak! An ant opened the door and looked at Grasshopper.",
+       "Creak! An ant opened the door and looked at the grasshopper.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -709,11 +709,11 @@
      "text": "개미가 베짱이에게 대답했어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The ant answered Grasshopper.",
+     "en": "The ant answered the grasshopper.",
      "segs": [
       [
        "nar",
-       "The ant answered Grasshopper.",
+       "The ant answered the grasshopper.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -734,11 +734,11 @@
     {
      "text": "베짱이는 고개를 푹 숙이고 훌쩍훌쩍 울었어요.",
      "src": "new",
-     "en": "The grasshopper hung its head low and sniffled, sniff, sniff.",
+     "en": "The grasshopper hung his head low and sniffled, sniff, sniff.",
      "segs": [
       [
        "nar",
-       "The grasshopper hung its head low and sniffled, sniff, sniff.",
+       "The grasshopper hung his head low and sniffled, sniff, sniff.",
        "sad:1.3"
       ]
      ]
@@ -765,7 +765,7 @@
     {
      "text": "\"우리 창고엔 먹을 게 아주 많잖아요.\" 개미는 잠깐 생각하다가 빙긋 웃었어요.",
      "src": "new",
-     "en": "\"And our storeroom has lots and lots of food.\" The ant thought for a moment, and then smiled.",
+     "en": "\"And our storeroom has lots and lots of food.\" The ant thought a moment, then smiled.",
      "segs": [
       [
        "baby",
@@ -773,7 +773,7 @@
       ],
       [
        "nar",
-       "The ant thought for a moment, and then smiled."
+       "The ant thought a moment, then smiled."
       ]
      ]
     },
@@ -781,11 +781,11 @@
      "text": "개미가 베짱이에게 다정하게 말했어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The ant spoke kindly to Grasshopper.",
+     "en": "The ant spoke kindly to the grasshopper.",
      "segs": [
       [
        "nar",
-       "The ant spoke kindly to Grasshopper.",
+       "The ant spoke kindly to the grasshopper.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -839,11 +839,11 @@
      "text": "베짱이는 개미들을 따라 따뜻한 창고 안으로 들어갔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "Grasshopper followed the ants into the warm storehouse.",
+     "en": "The grasshopper followed the ants into the warm storeroom.",
      "segs": [
       [
        "nar",
-       "Grasshopper followed the ants into the warm storehouse.",
+       "The grasshopper followed the ants into the warm storeroom.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -852,11 +852,11 @@
     {
      "text": "창고 안이 곡식이랑 도토리로 가득해요! 여름부터 미리 모은 덕분이에요.",
      "src": "reuse",
-     "en": "The storeroom is full of grain and acorns! That's thanks to gathering ahead of time since summer.",
+     "en": "The storeroom is full of grain and acorns! The ants saved them up since summer.",
      "segs": [
       [
        "nar",
-       "The storeroom is full of grain and acorns! That's thanks to gathering ahead of time since summer.",
+       "The storeroom is full of grain and acorns! The ants saved them up since summer.",
        "happy:1.2"
       ]
      ]
@@ -879,11 +879,11 @@
     {
      "text": "베짱이는 따뜻한 수프를 후루룩 마시고 배를 통통 두드렸어요.",
      "src": "new",
-     "en": "The grasshopper slurped up warm soup and patted its full tummy, pat, pat.",
+     "en": "The grasshopper slurped warm soup and patted his full tummy, pat, pat.",
      "segs": [
       [
        "nar",
-       "The grasshopper slurped up warm soup and patted its full tummy, pat, pat.",
+       "The grasshopper slurped warm soup and patted his full tummy, pat, pat.",
        "happy:1.2"
       ]
      ]
@@ -903,11 +903,11 @@
     {
      "text": "무당벌레, 달팽이, 쥐며느리, 반딧불이가 줄줄이 찾아왔어요.",
      "src": "new",
-     "en": "A ladybug, a snail, a pill bug, and a firefly came in, one after another.",
+     "en": "A ladybug, a snail, a roly-poly, and a firefly came in, one by one.",
      "segs": [
       [
        "nar",
-       "A ladybug, a snail, a pill bug, and a firefly came in, one after another.",
+       "A ladybug, a snail, a roly-poly, and a firefly came in, one by one.",
        "happy:1.2"
       ]
      ],
@@ -960,11 +960,11 @@
     {
      "text": "반딧불이가 불을 밝히고, 겨울 음악회가 시작됐어요!",
      "src": "reuse",
-     "en": "The firefly lit up its light, and the winter concert began!",
+     "en": "The firefly lit up, and the winter concert began!",
      "segs": [
       [
        "nar",
-       "The firefly lit up its light, and the winter concert began!",
+       "The firefly lit up, and the winter concert began!",
        "happy:1.3"
       ]
      ],
@@ -1003,11 +1003,11 @@
     {
      "text": "창고 밖엔 눈이 펑펑 내렸지만, 안은 포근포근했지요.",
      "src": "new",
-     "en": "Outside the storeroom, the snow fell thick and heavy, but inside it was warm and snug.",
+     "en": "Outside the storeroom, the snow fell and fell, but inside it was warm and cozy.",
      "segs": [
       [
        "nar",
-       "Outside the storeroom, the snow fell thick and heavy, but inside it was warm and snug.",
+       "Outside the storeroom, the snow fell and fell, but inside it was warm and cozy.",
        "happy:1.1"
       ]
      ]
@@ -1060,11 +1060,11 @@
      "text": "눈이 녹은 풀밭으로 개미들과 베짱이가 나왔어요.",
      "src": "new",
      "needs_audio": true,
-     "en": "The ants and Grasshopper came out into the grass as the snow melted.",
+     "en": "The ants and the grasshopper came out into the grass as the snow melted.",
      "segs": [
       [
        "nar",
-       "The ants and Grasshopper came out into the grass as the snow melted.",
+       "The ants and the grasshopper came out into the grass as the snow melted.",
        null,
        "[calm, warm storytelling]"
       ]
@@ -1119,11 +1119,11 @@
     {
      "text": "개미들은 베짱이를 보고 방긋방긋 웃었어요.",
      "src": "new",
-     "en": "The ants looked at the grasshopper and grinned from ear to ear.",
+     "en": "The ants looked at the grasshopper and smiled.",
      "segs": [
       [
        "nar",
-       "The ants looked at the grasshopper and grinned from ear to ear.",
+       "The ants looked at the grasshopper and smiled.",
        "happy:1.1"
       ]
      ]
