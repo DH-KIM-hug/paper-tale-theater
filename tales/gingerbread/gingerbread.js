@@ -135,10 +135,48 @@
     try { await a.move(x, o.y == null ? a.y : o.y, dur, o.ease || 'ease-in-out'); } finally { if (!o.keep) stopRun(a); }
   }
 
+  /* 세로 화면 고르기 카드 자리(2026-12-05): 엔진 고르기 카드 줄(#choiceTray, 화면 아래 3svh, 카드 높이 최대 132px)이 대사 상자 아래를 덮었다
+     (412×700: 두 줄 13px, 2장 할머니 얼굴이 붙은 세 줄 42px, 8장은 맞닿음). 카드가 뜨거나 대사 글이 바뀔 때마다 대사 상자 아래끝과 카드 줄 아래끝 사이를 재서
+     카드 높이를 그 안에 맞춘다(사이 10px, 보통 최소 88px). 88px 로도 모자라면 차례로 ① 카드 줄을 화면 아래 6px 까지 내리고 ② 대사 상자를 무대 아래 틈만큼 올리고
+     ③ 카드를 80px(누르는 영역 최소, CLAUDE.md §2)까지 줄이고 ④ 그래도 모자라면 대사 상자를 무대 아래쪽 위로 조금 더 올린다. 한 카드 줄 안에서 카드는 줄기만 한다. 무대 속 누르는 대상·엔진은 그대로 */
+  function trayFit() {
+    const tray = document.getElementById('choiceTray'), bub = document.getElementById('bubble'), stage = document.getElementById('stageWrap');
+    if (!tray || !bub || tray.dataset.fit) return;
+    tray.dataset.fit = '1';
+    const SP = 10, MIN = 88, FLOOR = 80, LOW = 'calc(env(safe-area-inset-bottom, 0px) + 6px)';
+    let st = null;   // 지금 카드 줄의 정한 값. 한 카드 줄 안에서는 카드가 줄기만 하고 다시 커지지 않는다(대사가 사라질 때 카드 크기가 널뛰지 않게)
+    const fit = () => {
+      const bs = [...tray.querySelectorAll('.ct-b')];
+      bs.forEach(b => { b.style.height = ''; b.style.minHeight = ''; });
+      tray.style.bottom = ''; bub.style.marginTop = '';
+      if (tray.hidden || !bs.length || !matchMedia('(orientation: portrait)').matches) { st = null; return; }
+      if (!st || st.b !== bs[0]) st = { b: bs[0], h: bs[0].offsetHeight, h0: bs[0].offsetHeight, low: false };
+      const on = !bub.hidden && !!bub.offsetParent;
+      const bubTop = () => bub.offsetParent.getBoundingClientRect().top + bub.offsetTop;   // 말풍선은 뜰 때 크기 애니메이션이 있어 offset 으로 잰다
+      const room = () => tray.getBoundingClientRect().bottom - (bubTop() + bub.offsetHeight) - SP;
+      if (on) {
+        if (st.low) tray.style.bottom = LOW;
+        let r = room();
+        if (r < st.h) {
+          if (r < MIN && !st.low) { st.low = true; tray.style.bottom = LOW; r = room(); }
+          const slack = Math.max(0, bubTop() - (stage ? stage.getBoundingClientRect().bottom : bubTop()) - 4);   // 무대 아래 틈
+          st.h = Math.min(st.h, r >= MIN ? r : r + slack >= MIN ? MIN : Math.max(FLOOR, r + slack));
+        }
+      }
+      if (st.low) tray.style.bottom = LOW;
+      if (st.h < st.h0) bs.forEach(b => { b.style.height = Math.round(st.h) + 'px'; b.style.minHeight = '0'; });
+      if (on) { const over = Math.ceil(st.h - room()); if (over > 0) bub.style.marginTop = -over + 'px'; }   // 남는 겹침만큼 대사 상자를 올린다
+    };
+    new MutationObserver(fit).observe(tray, { childList: true, attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(fit).observe(bub, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+    addEventListener('resize', fit);
+  }
+
   async function run(T) {
     const { sleep, tr } = T;
     T.cardSpeed(.6);
     const RD = T.reading();
+    if (!RD) trayFit();
     const GAP = 450;
     const line = k => L[k] || k;
     const say = async k => { await T.say(line(k)); await sleep(GAP); };

@@ -11,7 +11,9 @@
   const BG_YARD = 'nb_bg_yard';      // ← 앞마당 빛 상자가 합성 검수를 통과하면 'nb_bg_yard_lb' 로 바꾼다(5~7장)
   const BG_SKY = 'nb_bg_sky_lb';     // ← 12장 빛 상자판(검수 탈락이면 'nb_bg_sky')
   const AS = '../../assets/v3w/';
-  const IMGV = { nb_dad_look_out: 'lo2' };   // 같은 이름으로 다시 그린 그림: 옛 그림이 캐시에 남지 않게(2026-11-28)
+  /* 같은 이름으로 다시 그린 그림: 옛 그림이 캐시에 남지 않게(2026-11-28).
+     2026-12-05: 거실 벽에 잘못 그려진 크림 원판(달처럼 보임)을 같은 벽지로 덮음(nb_bg_living), 누운·일어난 엄마·아빠 이불 왼쪽 끝의 흰 얼룩 테두리를 지움(크로마 찌꺼기) */
+  const IMGV = { nb_dad_look_out: 'lo2', nb_bg_living: 'nd1', nb_mom_sleep: 'nd1', nb_dad_sleep: 'nd1', nb_dad_wake: 'nd1', nb_quilt_cover: 'q1', nb_quilt_back: 'q1', nb_cut_window_moon: 'h2' };
   const src = k => AS + k + '.webp' + (IMGV[k] ? '?v=' + IMGV[k] : '');
   const QS = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
   const L = typeof NB_LINES !== 'undefined' ? NB_LINES : {};
@@ -46,8 +48,9 @@
   ['red', 'green', 'blue', 'yellow'].forEach(c => { HT['nb_prop_stocking_' + c] = Math.round(DAD * .3); HT['nb_prop_stocking_' + c + '_full'] = Math.round(DAD * .31); });
   /* 보는 쪽(그림을 보고 정함). 정면은 방향을 못 바꾼다 */
   const NAT = {
-    nb_dad_stand: 'left', nb_dad_sleep: 'front', nb_dad_wake: 'right', nb_dad_dash: 'right', nb_dad_open_window: 'front', nb_dad_look_out: 'right', nb_dad_window_face: 'right', nb_dad_window_up: 'right',
-    nb_dad_turn: 'front', nb_dad_startled: 'right', nb_dad_peek: 'right', nb_dad_giggle: 'right', nb_dad_relieved: 'right', nb_dad_watch_up: 'right', nb_dad_wave: 'right',
+    /* 2026-12-05 사진으로 다시 봄: window_face 는 얼굴이 왼쪽을 보고, turn 은 왼쪽으로 걷는 옆모습이라 'left'(뒤집어 오른쪽을 보게 할 수 있다) */
+    nb_dad_stand: 'left', nb_dad_sleep: 'front', nb_dad_wake: 'right', nb_dad_dash: 'right', nb_dad_open_window: 'front', nb_dad_look_out: 'right', nb_dad_window_face: 'left', nb_dad_window_up: 'right',
+    nb_dad_turn: 'left', nb_dad_startled: 'right', nb_dad_peek: 'right', nb_dad_giggle: 'right', nb_dad_relieved: 'right', nb_dad_watch_up: 'right', nb_dad_wave: 'right',
     nb_santa_stand_pack: 'left', nb_santa_drive: 'left', nb_santa_whistle: 'left', nb_santa_bound_down: 'front', nb_santa_land: 'left', nb_santa_show_pack: 'left', nb_santa_laugh: 'left',
     nb_santa_wink: 'left', nb_santa_fill: 'right', nb_santa_done: 'right', nb_santa_finger_nose: 'left', nb_santa_rise: 'front', nb_santa_jump_sleigh: 'right', nb_santa_sleigh_wave: 'left',
     nb_deer_stand: 'left', nb_deer_prance: 'left', nb_deer_run: 'left', nb_deer_fly: 'left', nb_deer_roof: 'left',
@@ -55,6 +58,11 @@
   /* 순록 고삐(목걸이와 방울) 자리: 그림 폭·높이 비율(왼쪽 위 0,0, 왼쪽 보는 그림 기준) + 폭 비율 */
   const HARN = { nb_deer_stand: [.29, .5, .3], nb_deer_prance: [.36, .4, .42], nb_deer_run: [.2, .43, .2], nb_deer_fly: [.22, .42, .24], nb_deer_roof: [.29, .5, .34] };
   const REIN = ['red', 'green', 'blue', 'marigold', 'plum', 'persimmon', 'lagoon', 'pink'];
+  /* 산타 그림 속 고삐가 잘린 가장자리(그림 px, 2026-12-05 알파 열 측정): W·H 그림 크기, ue 가장자리 열, uh 띠 안쪽 열, v0~v1 고삐 두 줄을 감싸는 높이, vm 가운데 */
+  const REINP = {
+    nb_santa_drive: { W: 583, H: 600, ue: 0, uh: 6, v0: 352, v1: 424, vm: 388.5 },
+    nb_santa_sleigh_wave: { W: 695, H: 600, ue: 695, uh: 689, v0: 424, v1: 513, vm: 468.5 },
+  };
   /* 산타 서기(stand_pack) 그림 속 부위(9장 묘사 반짝) */
   const PART = { fur: [.55, .62], pack: [.86, .4], eye: [.32, .22], cheek: [.2, .3], nose: [.32, .28], mouth: [.32, .34], beard: [.33, .42], belly: [.42, .7] };
 
@@ -69,6 +77,14 @@
     const ww = w || h * (ASP[f] || 1); sprite(T, g, f, cx - ww / 2, top ? by : by - h, ww, h); return g;
   };
   const BGBOX = { x: -40, y: -24, w: 1080, h: 1080 * 902 / 1600 };
+  const BED_POST = [[699, 262], [730, 262], [730, 470], [699, 470]];   // 부모 방 배경의 머리맡 오른쪽 기둥(그림 px 1095~1140 → 무대 699~730). 바로 오른쪽은 협탁
+  /* 침대 전체를 덮는 큰 이불(2026-12-05 사용자 지적 "침대가 이불보다 너무 큼", A안). 누운 그림을 키우면 머리가 서 있는 아빠보다 커지므로(§4-1)
+     인물 그림은 그대로 두고, 매트리스 전체(발치 끝 ~ 베개 아래)를 덮는 이불 그림을 따로 얹는다. 상자 = 무대 좌표 [x0, y0, x1, y1](그림을 이 상자에 맞춰 늘인다).
+     cover: 둘이 누운 때(3장 앞부분) — 인물 앞에 얹어 몸을 덮고, 머리 쪽 금색 띠가 가슴께에 온다.
+     back: 아빠가 이불을 젖힌 때(3장 일어남, 4장 엄마 혼자) — 엄마 쪽은 가슴까지 덮고 아빠 쪽은 낮게 젖혀져 있다. 일어난 아빠는 이 이불 앞에 앉고, 아래 띠(QSTRIP 아래)를 다시 얹어 다리를 덮는다 */
+  const QBOX = { nb_quilt_cover: [206.5, 291.8, 657.1, 423], nb_quilt_back: [206.2, 292.2, 711.1, 423] };   // 그림 px → 배경 px(367~1033 / 366~1113, 468~658) → 무대. 아래는 3 늘려 발치 쪽 시트 끝(배경)이 이불 밑으로 비치지 않게
+  const QSTRIP = 386;   // back 이불의 젖힌 금색 띠 아래선(배경 px 600)보다 조금 아래(띠 그림자 줄이 아빠 무릎 위에 금처럼 남지 않게). 일어난 아빠 그림의 곧게 잘린 아래 끝을 이 선 아래 이불 앞띠로 덮는다
+  const WAKE_DY = 17;   // 일어난 아빠를 17 내려 그림 아래 끝(무대 390)이 앞띠(386~) 안에 들어가게. 크기는 그대로
   function glow(T, parent, cx, cy, r, color = '#F2B366', a = .5) {
     const svg = T.world.ownerSVGElement, id = 'nbGlow' + color.replace('#', '') + String(a).replace('.', '');
     if (!svg.querySelector('#' + id)) {
@@ -143,12 +159,41 @@
     const big = n => Math.max(n, MINW());
     let FLV = 470;
     /* 세로 화면: 보는 가운데(lx)로 배경과 무대를 함께 옮긴다(red_hen setView 방식) */
+    /* 2026-12-05: 보는 가운데를 배경 그림(BGBOX) 안으로 묶는다. 화면 폭이 넓은 휴대폰에서 4장(오른쪽)·7장(왼쪽)이 배경 밖 빈 띠를 비췄다 */
+    let VIEWX = 500;
+    const halfView = () => (P ? T.viewWidth() / PS / 2 : 500);
     const setView = (lx = 500) => {
+      if (P) { const hv = halfView(); lx = Math.max(BGBOX.x + hv, Math.min(BGBOX.x + BGBOX.w - hv, lx)); }
+      VIEWX = lx;
       const t = P ? `translate(500 ${FLV}) scale(${PS}) translate(${-lx} ${-FLV})` : '';
       [T.bg, T.world, T.fx].forEach(g => (t ? g.setAttribute('transform', t) : g.removeAttribute('transform')));
       T.camSnap(500, 280, 1);
     };
+    /* 세로 화면에서 폭 w 인 것이 화면 안에 다 들어오게 가운데 x 를 좁힌다(가로는 그대로) */
+    const fitX = (x, w, pad = 8) => { if (!P) return x; const hv = halfView(); return Math.max(VIEWX - hv + w / 2 + pad, Math.min(VIEWX + hv - w / 2 - pad, x)); };
+    /* 배경 한 조각을 오려 인물 앞에 다시 얹는다(침대 기둥 등): poly = [[x,y]...] */
+    const bgFront = (key, poly, parent = T.world) => {
+      const id = 'nbFront' + Math.random().toString(36).slice(2, 7), cp = T.el('clipPath', { id }, parent);
+      T.el('polygon', { points: poly.map(p => p.join(',')).join(' ') }, cp);
+      const g = T.el('g', { 'clip-path': `url(#${id})`, 'pointer-events': 'none' }, parent);
+      T.el('image', { href: src(key), x: BGBOX.x, y: BGBOX.y, width: BGBOX.w, height: BGBOX.h, preserveAspectRatio: 'none' }, g);
+      return g;
+    };
     const bgImage = (key, parent = T.bg) => T.el('image', { href: src(key), x: BGBOX.x, y: BGBOX.y, width: BGBOX.w, height: BGBOX.h, preserveAspectRatio: 'none' }, parent);
+    /* 큰 이불(QBOX 상자에 늘여 얹음, 종이 그림자 pp). y0 을 주면 그 선 아래만 오린 앞띠(그림자 없음: 같은 그림 위에 겹쳐 이음매가 보이지 않게).
+       xMax 를 주면 그 선 오른쪽을 오린다(4장: 기둥 조각을 다시 얹지 않고 이불 끝을 기둥 왼쪽 선에서 끊는다. 4장은 달빛이 배경에 비쳐 기둥 조각만 색이 달라 보인다) */
+    const quilt = (k, { y0, xMax } = {}) => {
+      const [x0, qy0, x1, qy1] = QBOX[k];
+      const g = T.el('g', y0 == null ? { filter: 'url(#pp)', 'pointer-events': 'none' } : { 'pointer-events': 'none' }, T.world);
+      if (y0 != null || xMax != null) {
+        const id = 'nbQ' + Math.random().toString(36).slice(2, 7), cp = T.el('clipPath', { id }, T.world);
+        const cy = y0 == null ? qy0 - 8 : y0, cx1 = xMax == null ? x1 + 4 : xMax;
+        T.el('rect', { x: x0 - 4, y: cy, width: cx1 - x0 + 4, height: qy1 - cy + 12 }, cp);
+        g.setAttribute('clip-path', `url(#${id})`);
+      }
+      sprite(T, g, k, x0, qy0, x1 - x0, qy1 - qy0);
+      return g;
+    };
     const inst = () => T.reading() && T.readInstant();
     const hidden = () => document.hidden;
 
@@ -178,7 +223,7 @@
     const mOff = (f = 3) => { mDone = true; mTok++; try { AudioFX.stopBgm(f); } catch (e) { /* 무시 */ } };
 
     /* ---- 그림 불러오기 ---- */
-    const BGS = ['nb_bg_living', 'nb_bg_living_tall', 'nb_bg_kids', 'nb_bg_parents', 'nb_bg_parents_open', BG_YARD, BG_SKY];
+    const BGS = ['nb_bg_living', 'nb_bg_living_tall', 'nb_bg_kids', 'nb_bg_parents', 'nb_bg_parents_open', BG_YARD, BG_SKY, ...Object.keys(QBOX)];
     const loads = [];
     [...BGS, ...Object.keys(ASP)].forEach(k => { const pr = T.preload(src(k)); loads.push(pr.then(ok => { artOK[k] = ok; if (ok && pr.img && pr.img.naturalHeight && ASP[k]) ASP[k] = pr.img.naturalWidth / pr.img.naturalHeight; })); });
     await Promise.race([Promise.all(loads), sleep(5000)]);
@@ -202,9 +247,15 @@
       T.el('rect', { x: rect[0], y: rect[1], width: rect[2] - rect[0], height: rect[3] - rect[1] }, cp);
       const holder = T.el('g', { 'clip-path': `url(#${id})`, 'pointer-events': 'none' }, T.world);
       const d = mk(T, holder, pz('dad', ['window_face', 'window_up']));
-      d.setScale(k); d.look(look, 'right');
-      const f = 'nb_dad_' + look, h = HT[f] * k, w = h * ASP[f];
-      d.place(cx - (.433 - .5) * w, cy + (1 - .367) * h);   // 얼굴 가운데(그림 .433, .367)가 (cx, cy)
+      d.setScale(k);
+      /* 얼굴 가운데(그림 비율, 뒤집기 전)가 늘 창 가운데 (cx, cy)에 오게 자세를 바꿀 때마다 다시 놓는다(2026-12-05: window_face 를 뒤집어 오른쪽을 보게 하면서) */
+      const FC = { window_face: [.433, .367], window_up: [.58, .37] }, lk = d.look;
+      d.look = (n, dir) => {
+        lk(n, dir);
+        const f = 'nb_dad_' + n, h = HT[f] * k, w = h * ASP[f], c = FC[n] || [.5, .37], fx = d.flip === -1 ? 1 - c[0] : c[0];
+        d.place(cx - (fx - .5) * w, cy + (1 - c[1]) * h);
+      };
+      d.look(look, 'right');
       return d;
     };
     /* 양말 넷(1, 8~11장): 선반 아래에 고리로 건다 */
@@ -271,6 +322,27 @@
         pose(p, d) { deer.forEach(x => x.look(p, d || x.want)); },
         bob() { if (inst()) return; deer.forEach((x, i) => setTimeout(() => x.hop(8, 300), i * 60)); },
       };
+      /* 고삐 잇기(2026-12-05 사용자 사진: 산타 손의 고삐가 그림 가장자리에서 끊겨 순록에 닿지 않음).
+         새 그림 대신 산타 그림 속 고삐 끝의 좁은 띠(가장자리 6px)를 잘라 길게 늘여, 그림 가장자리의 고삐 끝에서 맨 뒤 순록 둘의 고삐 띠까지 잇는다.
+         두께는 그대로(산타 그림 배율), 길이 방향으로만 늘인다. 고삐를 쥔 자세(drive, sleigh_wave)에서만 보인다 */
+      const reinG = T.el('g', { 'pointer-events': 'none', filter: 'url(#pp)' }, g); g.insertBefore(reinG, santa.pos);
+      t.rein = () => {
+        reinG.innerHTML = '';
+        const f = 'nb_santa_' + santa.cur, R = REINP[f]; if (!R || artOK[f] === false) return;
+        const ts = [deer[6], deer[7]].map(d => { const hf = 'nb_deer_' + d.cur, p = HARN[hf] || [.29, .5]; return d.at(p[0], p[1]); });
+        const P0 = santa.at(R.ue / R.W, R.vm / R.H), P1 = [(ts[0][0] + ts[1][0]) / 2, (ts[0][1] + ts[1][1]) / 2];
+        const vx = P1[0] - P0[0], vy = P1[1] - P0[1], L = Math.hypot(vx, vy); if (L < 4) return;
+        /* 길이 방향(u)은 순록 쪽으로 늘이고, 높이 방향(v)은 세로 그대로 둔다(기울여 밀기). 이음매에서 고삐 두 줄의 높이·간격이 그림 속 고삐 끝과 꼭 맞는다 */
+        const dx = vx / L, dy = vy / L, s = HT[f] * santa.scale / R.H, au = L / (R.ue - R.uh);
+        const m = [dx * au, dy * au, 0, s, P0[0] - dx * au * R.uh, P0[1] - dy * au * R.uh - s * R.vm].map(v => +v.toFixed(4));
+        const id = 'nbRein' + Math.random().toString(36).slice(2, 7), cp = T.el('clipPath', { id }, reinG);
+        T.el('rect', { x: Math.min(R.uh, R.ue), y: R.v0, width: Math.abs(R.ue - R.uh), height: R.v1 - R.v0 }, cp);
+        const mg = T.el('g', { transform: `matrix(${m.join(' ')})`, 'clip-path': `url(#${id})` }, reinG);
+        T.el('image', { href: src(f), x: 0, y: 0, width: R.W, height: R.H, preserveAspectRatio: 'none' }, mg);
+      };
+      const sLook = santa.look; santa.look = (k, d) => { sLook(k, d); t.rein(); };
+      deer.forEach(x => { const dl = x.look; x.look = (k, d) => { dl(k, d); t.rein(); }; });
+      t.rein();
       return t;
     };
 
@@ -290,16 +362,24 @@
         clear('nb_bg_parents', 470, 500, 720);
         stand(T, T.world, 'nb_prop_candle', 778, 344, HT.nb_prop_candle);
         shutters();
-        S.mom = mk(T, T.world, pz('mom', ['sleep'])); S.dad = mk(T, T.world, pz('dad', ['sleep', 'wake']));
+        /* 2026-12-05 큰 이불: 쌓는 순서 = 엄마 → 젖힌 이불(back, 처음엔 숨김) → 아빠 → 덮은 이불(cover) → 젖힌 이불 앞띠(숨김) → 머리맡 기둥.
+           누운 때는 cover 가 두 사람의 몸(그림 속 짧은 이불까지)을 덮고 머리·어깨만 베개 위로 보인다. 일어나면(B.wake) cover 를 숨기고 back 과 앞띠를 켠다 */
+        S.mom = mk(T, T.world, pz('mom', ['sleep']));
+        S.qBack = quilt('nb_quilt_back'); S.qBack.style.display = 'none';
+        S.dad = mk(T, T.world, pz('dad', ['sleep', 'wake']));
         const lay = (a, k, f, fx, fy, hx, hy) => { const h = HT[f], w = h * ASP[f]; a.look(k, 'left'); a.place(hx - (fx - .5) * w, hy + (1 - fy) * h); };
         lay(S.mom, 'sleep', 'nb_mom_sleep', .708, .322, 590, 288); lay(S.dad, 'sleep', 'nb_dad_sleep', .742, .317, 648, 308);
         breathe(S.mom.body); breathe(S.dad.body);
+        S.qCover = quilt('nb_quilt_cover');
+        S.qStrip = quilt('nb_quilt_back', { y0: QSTRIP }); S.qStrip.style.display = 'none';
+        S.post = bgFront('nb_bg_parents', BED_POST);   // 머리맡 기둥을 이불 앞에 다시 얹는다(젖힌 이불 오른쪽 끝·일어난 아빠 이불 끝이 기둥 뒤로 들어가게)
       },
       4() {
         clear('nb_bg_parents', 470, 500, 790);
         stand(T, T.world, 'nb_prop_candle', 778, 344, HT.nb_prop_candle);
         S.mom = mk(T, T.world, pz('mom', ['sleep']));
         const h = HT.nb_mom_sleep, w = h * ASP.nb_mom_sleep; S.mom.look('sleep', 'left'); S.mom.place(590 - .208 * w, 288 + .678 * h); breathe(S.mom.body);
+        S.qBack = quilt('nb_quilt_back', { xMax: BED_POST[0][0] });   // 아빠가 젖히고 나간 이불(엄마 쪽은 가슴까지 덮음). 엄마 그림 속 짧은 이불은 이 아래에 가린다. 오른쪽 끝은 기둥 왼쪽 선(699)에서 끊는다
         shutters();
         S.dad = put(mk(T, T.world, pz('dad', DADP)), X(470, 620), 474, { look: 'dash', to: 'right' });
       },
@@ -313,12 +393,13 @@
       },
       9() {
         clear('nb_bg_living', 470, 500, 600); living(); socks([645, 720, 795, 870], 140, 1);
-        S.dad = put(mk(T, T.world, pz('dad', DADP)), X(70, 440), 474, { look: 'peek', to: 'right' });
+        /* 문틀 뒤에서 반만 내다보는 peek 는 가로(문틀 x 70)에서만. 세로는 문틀이 화면 밖이라 몸이 허공에서 반 잘려 보여(2026-12-05 사용자 사진) 온몸 서기로 산타 쪽을 본다 */
+        S.dad = put(mk(T, T.world, pz('dad', DADP)), P ? fitX(440, HT.nb_dad_stand * ASP.nb_dad_stand) : 70, 474, { look: P ? 'stand' : 'peek', to: 'right' });
         S.santa = put(mk(T, T.world, pz('santa', SANP)), 720, 470, { look: 'stand_pack', to: 'left' });
       },
       10() {
-        clear('nb_bg_living', 470, 500, 690); living(); socks([645, 720, 795, 870], 140, 1);
-        S.dad = put(mk(T, T.world, pz('dad', DADP)), X(70, 440), 474, { look: 'giggle', to: 'right' });
+        clear('nb_bg_living', 470, 500, 650); living(); socks([645, 720, 795, 870], 140, 1);   // 세로 보는 가운데 690 → 650: 키 큰 휴대폰(보이는 폭 약 506)에서 아빠가 왼쪽 끝에 반 잘렸다(2026-12-05)
+        S.dad = put(mk(T, T.world, pz('dad', DADP)), P ? fitX(440, HT.nb_dad_giggle * ASP.nb_dad_giggle) : 70, 474, { look: 'giggle', to: 'right' });
         S.santa = put(mk(T, T.world, pz('santa', SANP)), X(560, 600), 470, { look: 'wink', to: 'left' });
       },
       11() {
@@ -379,7 +460,11 @@
         mDip(3, .3); sfx('el_nb_thump_clatter', T.reading() ? .35 : .5); setTimeout(() => sfx('xm_sleigh_bells', .3), 300);
         if (S.shL && !inst()) [S.shL, S.shR].forEach(g => g.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(0)' }], { duration: 300, iterations: 3 }));
       },
-      wake() { S.dad.look('wake', 'right'); const h = HT.nb_dad_wake, w = h * ASP.nb_dad_wake; S.dad.place(640 - (.407 - .5) * w, 255 + (1 - .292) * h); sfx('el_nb_bed_spring', .4); sfx('xm_boing_cartoon', .35); if (!inst()) S.dad.hop(16, 360); },
+      /* 2026-12-05: 이불 오른쪽 끝(그림 오른쪽 끝)이 머리맡 기둥(699~730) 뒤에서 끝나게 왼쪽으로 옮김. 옛 자리는 이불이 기둥을 넘어 협탁까지 덮었다 */
+      /* 2026-12-05 큰 이불: 덮은 이불을 젖힌 이불로 바꾸고, 앉은 아빠 그림의 아래 끝(곧은 이불 끝)은 젖힌 이불 앞띠가 덮는다(WAKE_DY 만큼 내려 앞띠 안으로) */
+      wake() {
+        if (S.qCover) { S.qCover.style.display = 'none'; S.qBack.style.display = ''; S.qStrip.style.display = ''; }
+        S.dad.look('wake', 'right'); const h = HT.nb_dad_wake, w = h * ASP.nb_dad_wake; S.dad.place(722 - w / 2, 255 + WAKE_DY + (1 - .292) * h); sfx('el_nb_bed_spring', .4); sfx('xm_boing_cartoon', .35); if (!inst()) S.dad.hop(4, 360); },   // 튀는 높이 16 → 4: 더 높이 튀면 그림 아래 끝이 앞띠 위로 드러난다
       /* 4 */
       async dash() {
         sfx('el_nb_dash_whistle', .4);
@@ -401,7 +486,7 @@
           await gl.animate(fade, { duration: 600, fill: 'forwards' }).finished.catch(() => {});
           await sleep(700);
         }
-        S.dad.look('look_out', 'right'); S.dad.place(862, 474);   // 2026-11-28: 까치발 자세로 다시 그려 두 손이 창턱에 얹히게(옛 자세는 손이 창턱보다 약 80 낮았다)
+        S.dad.look('look_out', 'right'); S.dad.place(862, 458);   // 2026-12-05: 발끝 474 → 458. 두 손 아래끝(그림 .33)이 창턱 아래 모서리(313)에 매달려 보이던 것을 창턱 윗면(297)에 얹음. 2026-11-28: 까치발 자세로 다시 그려 두 손이 창턱에 얹히게(옛 자세는 손이 창턱보다 약 80 낮았다)
       },
       /* 5 */
       async arrive() {
@@ -552,12 +637,39 @@
     }
 
     /* ================= 조작 ================= */
-    const choose = async (ask, opts, wrong) => {
+    /* 세로 휴대폰 고르기 카드(2026-12-05): 엔진은 카드 그림을 누름판(o.el) 복제로 그리는데, 7장·10장 누르는 자리는 투명 판이라 카드가 흰 빈칸이었다.
+       scene=true 면 카드가 생기는 순간 카드마다 그 자리 둘레의 지금 무대(배경 + 인물 + 표식)를 <use> 로 비추고, 보는 틀(viewBox)을 그 자리 둘레 네모로 맞춘다.
+       무대의 누름판은 그대로 투명이라 손가락 힌트·눌림 크기는 바뀌지 않는다 */
+    const trayScene = opts => {
+      const tray = document.getElementById('choiceTray'); if (!tray || !P) return null;
+      const ns = 'http://www.w3.org/2000/svg', inv = `translate(${VIEWX} ${FLV}) scale(${1 / PS}) translate(-500 ${-FLV})`;
+      const ref = (parent, el, tf) => { if (!el || !el.id) return; const u = document.createElementNS(ns, 'use'); u.setAttribute('href', '#' + el.id); if (tf) u.setAttribute('transform', tf); parent.appendChild(u); };
+      const fill = () => {
+        const bs = [...tray.querySelectorAll('.ct-b')]; if (bs.length !== opts.length) return;
+        bs.forEach((b, i) => {
+          const sv = b.querySelector('svg'); if (!sv || sv.dataset.nb) return;
+          let bb; try { bb = opts[i].el.firstElementChild.getBBox(); } catch (e) { return; }
+          const side = Math.min(BGBOX.h, Math.max(bb.width, bb.height) * 1.08);
+          const cx = Math.max(BGBOX.x + side / 2, Math.min(BGBOX.x + BGBOX.w - side / 2, bb.x + bb.width / 2)), cy = Math.max(BGBOX.y + side / 2, Math.min(BGBOX.y + BGBOX.h - side / 2, bb.y + bb.height / 2));   // 배경 밖 빈 곳이 카드에 들어오지 않게
+          sv.setAttribute('viewBox', `${(cx - side / 2).toFixed(1)} ${(cy - side / 2).toFixed(1)} ${side.toFixed(1)} ${side.toFixed(1)}`);
+          sv.style.overflow = 'hidden'; sv.style.borderRadius = '14px'; sv.dataset.nb = '1';
+          const g = document.createElementNS(ns, 'g'); g.setAttribute('pointer-events', 'none');
+          const mk = opts[i].c && opts[i].c.mk; if (mk && !mk.id) mk.id = 'nbMk' + Math.random().toString(36).slice(2, 7);
+          ref(g, T.bg, inv); ref(g, T.world, inv); ref(g, mk);   // 표식은 그 카드 자리 것 하나만(옆 자리 표식이 같이 비쳐 헷갈리지 않게)
+          sv.insertBefore(g, sv.firstChild);
+        });
+      };
+      const mo = new MutationObserver(fill); mo.observe(tray, { childList: true });
+      return mo;
+    };
+    const choose = async (ask, opts, wrong, scene = false) => {
       T.fx.style.pointerEvents = '';
       const o = opts.map(c => ({ el: c.el, ok: c.ok, c, onWrong: async () => { sfx('xm_boop_soft', .45); await wrong(c); } }));
-      const r = await T.ask(line(ask), () => T.choose(o, { prompt: line(ask) }));
-      T.fx.style.pointerEvents = 'none';
-      return r.c;
+      const mo = scene ? trayScene(o) : null;
+      try {
+        const r = await T.ask(line(ask), () => T.choose(o, { prompt: line(ask) }));
+        return r.c;
+      } finally { if (mo) mo.disconnect(); T.fx.style.pointerEvents = 'none'; }
     };
     const say = async (k, opts) => { await T.say(line(k), opts); await sleep(GAP); };
 
@@ -586,7 +698,7 @@
         await cut('nb_cut_fly_up', 'xm_sleigh_bells');
         await say('G3'); B.hooves(); await say('G4');
         const zones = roofZones();
-        await choose('ASK_G', zones, async () => { await say('NO_G'); });
+        await choose('ASK_G', zones, async () => { await say('NO_G'); }, true);
         zones.forEach(z => z.el.remove()); S.marks.remove();
         B.roofOK(); await say('G5');
       },
@@ -605,7 +717,7 @@
       async 10() {
         music(TRACK[10]); B.wink(); await say('J1'); B.relieved(); await say('J2'); await Promise.all([B.work(), say('J3')]);
         const zones = sockZones();
-        await choose('ASK_J', zones, async () => { await say('NO_J'); });
+        await choose('ASK_J', zones, async () => { await say('NO_J'); }, true);
         zones.forEach(z => z.el.remove()); S.marks.remove();
         await B.fill(); await say('J4');
       },
@@ -632,7 +744,7 @@
         const mg = T.el('g', {}, S.marks); if (r) mg.setAttribute('transform', `rotate(${r} ${x} ${y})`);
         const mw = k === 'wall' ? 30 : Math.min(w * .8, 170); stand(T, mg, f, x, y + (k === 'wall' ? 38 : 12), k === 'wall' ? 76 : mw / ASP[f]);
         const z = hitZone(T, T.fx, x, y, big(w), big(h)); if (r) z.setAttribute('transform', `rotate(${r} ${x} ${y})`);
-        return { el: z, ok: k === 'roof', k };
+        return { el: z, ok: k === 'roof', k, mk: mg };
       });
     }
     /* 10장 누르는 자리 셋: 양말 속 / 선반 위 / 양말 옆 바닥 */
@@ -640,8 +752,8 @@
       S.marks = T.el('g', { 'pointer-events': 'none' }, T.fx);
       const Z = [['sock', 757, X(200, 203), 300, 96, 'nb_prop_marker_sock'], ['shelf', 757, X(72, 66), 300, 96, 'nb_prop_marker_shelf'], ['floor', X(740, 770), 494, X(200, 170), 100, 'nb_prop_marker_floor']];   // 세로: 판을 88px 로 키우며 양말·선반 사이 12px 를 두려고 조금 벌림
       return Z.map(([k, x, y, w, h, f]) => {
-        const mw = Math.min(w * .7, 180); stand(T, S.marks, f, x, y + (k === 'sock' ? 36 : 12), mw / ASP[f]);
-        return { el: hitZone(T, T.fx, x, y, big(w), big(h)), ok: k === 'sock', k };
+        const mw = Math.min(w * .7, 180), mk = stand(T, S.marks, f, x, y + (k === 'sock' ? 36 : 12), mw / ASP[f]);
+        return { el: hitZone(T, T.fx, x, y, big(w), big(h)), ok: k === 'sock', k, mk };
       });
     }
 

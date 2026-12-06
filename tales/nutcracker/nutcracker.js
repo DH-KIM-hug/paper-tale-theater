@@ -145,7 +145,8 @@
     const X = (l, p) => (P ? p : l);
     const line = k => LINES[k] || k;
     /* 화면 1px 이 무대 몇 칸인지(누르는 판 80px 이상 맞추기) */
-    const ppu = () => { try { const r = document.getElementById('stage').getBoundingClientRect(); return (r.width || 1000) / T.viewWidth(); } catch (e) { return 1; } };
+    /* 가로(meet)는 무대가 화면 높이에 맞춰 줄고 좌우가 비므로(폰 가로 915x412 등) 폭이 아니라 작은 쪽 배율을 쓴다. 세로(slice)는 그대로 */
+    const ppu = () => { try { const st = document.getElementById('stage'), r = st.getBoundingClientRect(); if (/meet/.test(st.getAttribute('preserveAspectRatio') || '') && r.width && r.height) return Math.min(r.width / 1000, r.height / 560); return (r.width || 1000) / T.viewWidth(); } catch (e) { return 1; } };
     const minZ = n => Math.max(n, 88 / ppu());
 
     /* ---- 보는 자리(세로): bg·world·fx 를 함께 옮긴다. pan 은 부드럽게(화면이 안 보이거나 바로 놓을 때는 바로) ---- */

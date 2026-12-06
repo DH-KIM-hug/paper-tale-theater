@@ -9,6 +9,13 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png?v=moon1">
 <link rel="stylesheet" href="../../engine/tale.css?v=20261122face1">
 <script src="../../engine/book4.js?v=20261122b9"></script>
+<style>
+/* 이 동화만(2026-12-05): 세로 휴대폰에서 고르기 카드 줄이 두 줄 대사 상자 아래를 덮던 것(브라우저 막대가 있는 보통 휴대폰, 무대 50svh).
+   대사 상자 아래끝 ≈ 68.5svh + 상자 높이(두 줄 약 90px), 카드 줄 아래끝 = 97svh 이므로 카드 높이를 그 사이에 맞춘다(최소 88px, 최대 132px 그대로). */
+@media (orientation: portrait) and (max-width: 700px) and (max-aspect-ratio: 3/5) {
+  body.pt-title #choiceTray .ct-b { height: clamp(88px, calc(28.5svh - 100px - env(safe-area-inset-bottom, 0px)), 132px); }
+}
+</style>
 </head>
 <body>
 <!-- 대사표: narration.js(한국어)·narration_en.js(영어 화면 글자). 녹음은 ElevenLabs 전용 — narration_el.js·narration_el_en.js 는 녹음 뒤 생긴다.
@@ -19,6 +26,6 @@
 <script src="../../entitlements.js?v=20261126store4"></script>
 <script src="../../audio.js?v=20261125en1"></script>
 <script src="../../engine/tale.js?v=20261124cov1"></script>
-<script src="night_before.js?v=20261128nb4"></script>
+<script src="night_before.js?v=20261205nb2"></script>
 </body>
 </html>
