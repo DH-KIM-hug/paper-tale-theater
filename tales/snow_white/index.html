@@ -9,6 +9,20 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png?v=moon1">
 <link rel="stylesheet" href="../../engine/tale.css?v=20261122face1">
 <script src="../../engine/book4.js?v=20261122b9"></script>
+<style>
+/* 이 동화만(2026-12-08): 세로 휴대폰에서 침대 여덟 개 세기·침대 색 찾기의 고르기 카드가 5~8장이라 엔진 한 줄 배치로는 카드 폭이 38~68px 였다(기준 80px).
+   카드가 5장 넘으면 두 줄로 감는다(7·8장은 넷씩, 5·6장은 셋씩, 폭 360 화면에서도 카드 폭 81px). 카드 높이와 대사 상자 겹침은 snow_white.js 의 trayFit 이 맞춘다.
+   4장 이하와 아이패드 세로(폭 760 이상, 한 줄에 80px 넘게 들어감)는 엔진 배치 그대로. :has 를 모르는 브라우저는 예전 한 줄 그대로 */
+@media (orientation: portrait) and (max-width: 759px) {
+  #choiceTray:has(.ct-b:nth-child(5)) { left: 8px; right: 8px; flex-wrap: wrap; gap: 6px; align-content: flex-end; }
+  #choiceTray:has(.ct-b:nth-child(5)) .ct-b { flex: 0 0 calc((100% - 18px) / 4); max-width: 132px; height: min(11svh, 104px); min-height: 80px; padding: 8px; border-radius: 20px; }
+  #choiceTray:has(.ct-b:nth-child(5)):not(:has(.ct-b:nth-child(7))) .ct-b { flex-basis: calc((100% - 12px) / 3); }
+}
+/* 폭 420 미만 휴대폰에서 카드 4장 한 줄(세다 남은 침대 넷)은 엔진 틈 12px 로 폭 79px(375 화면)였다 → 옆 여백과 틈을 8px 로 줄여 80px 이상 */
+@media (orientation: portrait) and (max-width: 419px) {
+  #choiceTray:has(.ct-b:nth-child(4)):not(:has(.ct-b:nth-child(5))) { left: 8px; right: 8px; gap: 8px; }
+}
+</style>
 </head>
 <body>
 <!-- 녹음: 기본 ElevenLabs(eleven_v4, 한국어·영어), ?voice=tc 이면 Typecast. 합창은 chorus.js(TC) 뒤에 chorus_el.js?v=20261102vx(EL) -->
@@ -20,6 +34,6 @@
 <script src="../../entitlements.js?v=20261126store4"></script>
 <script src="../../audio.js?v=20261125en1"></script>
 <script src="../../engine/tale.js?v=20261124cov1"></script>
-<script src="snow_white.js?v=20261124flow2"></script>
+<script src="snow_white.js?v=20261208pv1"></script>
 </body>
 </html>
