@@ -454,7 +454,43 @@
       el.__pad = T.el('rect', { x: bb.x + bb.width / 2 - w / 2, y: bb.y + bb.height / 2 - h / 2, width: w, height: h, fill: '#000', 'fill-opacity': 0 }, el);
     } catch (e) { /* 크기를 못 재면 그대로 둔다 */ }
   }
+  /* 세로 화면 고르기 카드(2026-12-08): 엔진 카드 줄(#choiceTray)은 카드를 한 줄에 똑같이 나눠서, 잔치의 차례 맞히기(6장·5장)는 폭이 55~68px 로
+     누르는 영역 최소 80px(CLAUDE.md §2) 아래였다. 엔진은 그대로 두고 이 동화에서만: 한 줄 폭이 80px 아래면 ① 간격만 줄여 보고(4장, 폭 375) ② 그래도 모자라면
+     3장씩 두 줄로 감는다(index.html 의 .tn-tight·.tn-two). 두 줄일 때 카드 높이는 대사 상자 자리(두 줄 88px)를 비우고 남는 높이를 나눠 정하고(80~132px),
+     모자라면 카드 줄을 화면 아래 6px 까지 내린다. 그래도 대사 상자와 겹치면(키 낮은 폰) 대사 상자를 겹친 만큼 위로 올린다. 한 줄일 때·가로·아이패드는 엔진 그대로 */
+  function trayFit() {
+    const tray = document.getElementById('choiceTray'), bub = document.getElementById('bubble'), stage = document.getElementById('stageWrap');
+    if (!tray || !bub || !stage || tray.dataset.tnFit) return;
+    tray.dataset.tnFit = '1';
+    const MIN = 80, SP = 8, ROWGAP = 8, BUB2 = 88, LOW = 'calc(env(safe-area-inset-bottom, 0px) + 6px)';
+    const fit = () => {
+      const bs = [...tray.querySelectorAll('.ct-b')];
+      tray.classList.remove('tn-two', 'tn-tight'); tray.style.bottom = ''; bub.style.marginTop = '';
+      bs.forEach(b => { b.style.height = ''; b.style.minHeight = ''; });
+      if (tray.hidden || !bs.length || !matchMedia('(orientation: portrait)').matches) return;
+      if (bs[0].offsetWidth >= MIN) return;
+      tray.classList.add('tn-tight');
+      if (bs[0].offsetWidth >= MIN) return;
+      tray.classList.remove('tn-tight'); tray.classList.add('tn-two');
+      const h0 = bs[0].offsetHeight, stageB = stage.getBoundingClientRect().bottom, bubTop0 = stageB + innerHeight * .025;
+      const room = () => (tray.getBoundingClientRect().bottom - (bubTop0 + BUB2 + SP) - ROWGAP) / 2;
+      let h = room();
+      if (h < MIN) { tray.style.bottom = LOW; h = room(); }
+      h = Math.round(Math.max(MIN, Math.min(h0, h)));
+      bs.forEach(b => { b.style.height = h + 'px'; b.style.minHeight = '0'; });
+      if (!bub.hidden && bub.offsetParent) {   // 말풍선은 뜰 때 크기 애니메이션이 있어 offset 으로 잰다
+        const bubB = bub.offsetParent.getBoundingClientRect().top + bub.offsetTop + bub.offsetHeight;
+        const over = Math.ceil(bubB + SP - tray.getBoundingClientRect().top);
+        if (over > 0) bub.style.marginTop = -over + 'px';
+      }
+    };
+    new MutationObserver(fit).observe(tray, { childList: true, attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(fit).observe(bub, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+    addEventListener('resize', fit);
+  }
+
   async function run(T) {
+    if (!T.reading()) trayFit();
     /* 시작 음악 (2026-10-28): 첫 장면 시작에 12초 깔고, 첫 장면 전환에서 끈다. 읽어 주기는 음량 .25 */
     const intro = (() => {
       let h = null, on = true;
@@ -539,8 +575,96 @@
       cast,
       listener: (r, last) => r === 'grandma' && onStage('girl') ? 'girl' : r === 'cat' && onStage('mouse') ? 'mouse'
         : onStage(HEAR[r]) ? HEAR[r] : (last !== r ? last : null),
+      camTo: () => Promise.resolve(), // 세로 화면(2026-12-08): 말하는 인물 확대는 쓰지 않는다(시점은 아래 see 가 맡는다). 마주 보기·대사 상자 얼굴은 그대로. 가로는 원래 확대가 없다
     });
     const voiceLine = (k, delay = 0) => { const u = Narrator.voiceLine(k); return u && setTimeout(() => AudioFX.voice(u), delay); };
+
+    /* ================= 세로 화면 시점 (2026-12-08 사용자 결정: 가로 자리 그대로 + 부드러운 시점 이동) =================
+       세로 화면은 무대 양옆이 잘려 보이는 폭(T.viewWidth)이 폰 약 500~630, 아이패드 약 780 이다.
+       인물·소품은 가로와 같은 좌표에 두고(예전 세로 전용 좌표·전체 축소는 없앴다), 사건이 바뀔 때마다 카메라를 그쪽으로 옆으로만 부드럽게 옮긴다(확대 1).
+       see(꼭, 되도록, 시간): '꼭'(인물·[왼, 오] 범위·x 숫자)이 모두 화면 안에 들어오게 하고, 남는 폭은 '되도록' 쪽으로 기울인다.
+       그 자리에 다른 인물이 반만 걸리면 다 넣거나 다 빼도록 조금 민다. 무대 끝에 막혀 안 될 때만 1.02~1.08 배로 아주 조금 당긴다.
+       가로에서는 아무것도 하지 않는다. 읽어 주기에서 화면이 꺼져 있으면 바로 옮긴다(낭독은 카메라를 기다리지 않는다).
+       (본보기: tales/elves_shoemaker/elves_shoemaker.js 의 see) */
+    const P = () => T.viewWidth() < 990;
+    const VPAD = 6;
+    const rInstantNow = () => { try { return !!T.readInstant(); } catch (e) { return false; } };   // 읽어 주기 장면 차리기(책장에 덮인 동안): 움직임 없이 바로
+    const poseDx = a => { const m = /translate\((-?[\d.]+)px/.exec((a.lean && a.lean.style.transform) || ''); return m ? +m[1] : 0; };
+    /* 인물의 지금 자세 그림 상자(무대 x 범위). x 를 주면 그 자리에 섰을 때의 범위(이동 중인 인물의 도착 자리) */
+    const boxOf = (a, x = a.x) => {
+      const sp = SPR[a.key + '_' + a.cur] || SPR[a.key + '_stand'], w = sp[0] * sp[2], s = a.scale || 1, dx = poseDx(a);
+      const l = -w * sp[1] + dx, r = w * (1 - sp[1]) + dx;
+      return (a.flip || 1) < 0 ? [x - s * r, x - s * l] : [x + s * l, x + s * r];
+    };
+    const isCast = it => !!(it && it.key && it.lean && it.pos);
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (isCast(it) && it.pos.isConnected && it.x > -60 && it.x < 1060 && (!other || +getComputedStyle(it.pos).opacity > .05)) return boxOf(it);
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    function seeAt(must, want, o, z) {
+      const hw = T.viewWidth() / z / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      if (o.raw) return { c, bad: false };   // 줄지어 당기는 인물들은 그림이 서로 겹쳐 있어 '반 걸림 피하기'를 하면 오히려 덜 보인다 → 되도록 많이 보이는 자리 그대로
+      const others = Object.values(cast).filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad || o.flat) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    let lastSee = null, camBusy = 0, seeTok = 0, seeP = null;
+    let landCam = [500, 280, 1], zoomCam = null;   // 가로에서 잡는 화면(돌렸을 때 돌아갈 자리) · 세로 첫 장면의 가까이 보기
+    const view = { c: 500, z: 1 };                   // 세로에서 지금 향하는 시점(효과 글자 자리 계산용)
+    const see = (must, want = null, dur = 1000, o = {}) => {
+      seeTok++; lastSee = [must, want, o]; zoomCam = null;
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      if (dur && Math.abs(c - view.c) < 1 && z === view.z) return camBusy && seeP ? seeP : Promise.resolve(); // 이미 그 자리(또는 그리로 가는 중)
+      view.c = c; view.z = z;
+      try { if (new URLSearchParams(location.search).get('camlog')) (window.__tnCam = window.__tnCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want), dur }); } catch (e) { /* 검수용(?camlog=1) */ }
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(엔진 camTo 는 마지막으로 끝난 자리에서 출발하므로 겹치면 화면이 튄다) */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) T.camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || rInstantNow() || (isRead() && document.hidden)) { T.camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return (seeP = T.camTo(c, 280, z, dur).finally(() => { camBusy--; }));
+    };
+    /* 차례로 훑기: [꼭, 되도록, 시간, 뒤 쉼] 을 순서대로. 그 사이 다른 see 가 끼어들면 남은 순서는 버린다. 낭독·진행은 기다리지 않는다 */
+    const tour = async (...legs) => {
+      let tok = null;
+      for (const [must, want, dur, rest, o] of legs) {
+        if (tok !== null && tok !== seeTok) return;
+        const p = see(must, want, dur, o || {}); tok = seeTok;
+        await p; if (rest) await T.sleep(rest);
+      }
+    };
+    /* 세로: 효과 글자(영차! 반짝! 등) 자리를 지금 향하는 화면 폭 안으로. 가로는 그대로 */
+    const vx = (x, m = 76) => { if (!P()) return x; const h = T.viewWidth() / 2 / view.z; return h < m ? view.c : Math.min(Math.max(x, view.c - h + m), view.c + h - m); };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 가로 화면 그대로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => {
+      if (!P()) { T.camSnap(...landCam); return; }
+      if (zoomCam) { T.camSnap(...zoomCam); view.c = zoomCam[0]; view.z = zoomCam[2]; } else if (lastSee) { const v = seeCZ(...lastSee); view.c = v.c; view.z = v.z; T.camSnap(v.c, 280, v.z); }
+    }, 120)); } catch (e) { /* 무시 */ }
 
     let turnip, leaves, rise = 0;
     turnip = actor(T.world, 0, 0, g => { leaves = drawTurnip(T, g); });
@@ -554,15 +678,27 @@
 
     /* 옆 모습 텃밭: 순무 + 흙 + 앞에서 n명 */
     const TX = 205;
+    /* 세로 시점에 쓰는 자리: 순무 알뿌리(누르는 곳), 줄 끝 두 명(새로 붙는 인물과 잡히는 인물) */
+    const BULB = () => [TX - 104, TX + 104];
+    const LN = { raw: true };   // 텃밭 줄 장면용 see 옵션
+    const LANDED = [72, 262];   // 뽑혀 날아가 떨어진 순무의 알뿌리(잎은 가로에서도 무대 왼쪽 끝에 걸린다)
+    /* 잔치 자리(가로와 같은 여섯 자리 FX): 왼쪽 셋·오른쪽 셋, 가운데 솥 */
+    let seatsNow = [];
+    const POT = [430, 570];
+    const seatSide = k => seatsNow.slice(k ? 3 : 0, k ? 6 : 3);   // 0 = 상 왼쪽 셋, 1 = 오른쪽 셋
+    const sideOf = a => (seatsNow.indexOf(a) >= 3 ? 1 : 0);
+    const seeSeat = (a, dur = 900) => see(seatSide(sideOf(a)), null, dur);
+    const seeAll = () => tour([seatSide(0), null, 1000, 500], [seatSide(1), null, 1900, 300]);   // 여섯 명을 왼쪽부터 오른쪽까지 훑는다
+    const lineEnd = n => (n > 1 ? [line[n - 1], line[n - 2]] : n ? [line[0]] : [BULB()]);
+    /* 순무부터 줄 끝까지가 보이는 폭보다 긴가(세로 폰에서 다섯·여섯 명) */
+    const lineWide = n => { if (!P() || !n) return false; const s = spanOf(line[n - 1]); return !!s && s[1] - (TX - 104) + 2 * VPAD > T.viewWidth(); };
     function sideView(n) {
       T.clear(); gardenBG(T);
       putTurnip(TX, GROUND - rise, 1);
       soilFront(T);
       for (let i = 0; i < n; i++) { put(line[i], LINE_X[i], GROUND, 1, 'pull'); line[i].pose(POSE.pull(4)); }
-      if (T.portrait()) { // 세로 화면(양옆이 잘림): 순무부터 줄 끝까지 보이게 옮기고, 넘치면 살짝 물러선다
-        const x0 = TX - 150, x1 = (n ? LINE_X[n - 1] : TX) + 60, half = (x1 - x0) / 2 + 12;
-        camSnap((x0 + x1) / 2, 280, Math.min(1, T.viewWidth() / 2 / half));
-      } else camSnap(500, 280, 1);
+      landCam = [500, 280, 1]; camSnap(500, 280, 1);
+      see(lineEnd(n), [BULB()], 0, LN); // 세로 화면(양옆이 잘림): 줄 끝(새로 붙은 인물)이 꼭 보이고, 남는 폭은 순무 쪽으로
     }
     /* 당기기 한 판: 톡톡톡 ×5, 끝나면 순무가 한 뼘 올라온다 */
     async function pullRound(n, gain, prompt, lead) {
@@ -570,10 +706,11 @@
         chorus(T, n);
         for (let k = 0; k < n; k++) { const a = line[k]; setTimeout(() => { a.pose(POSE.pull(PULL_DEG[k])); setTimeout(() => a.pose(POSE.pull(4)), 260); }, k * 70); } // 앞사람일수록 더 젖히고, 쉬는 동안에도 뒤로 기대어 붙잡고 있는다
         wobble();
-        T.pop(i % 2 ? 640 : 360, 180, '영차!', C.bean);
+        T.pop(vx(i % 2 ? 640 : 360), 180, '영차!', C.bean);
       };
-      const tapIt = () => T.tap(turnip.pos, { prompt });
+      const tapIt = () => { see([BULB()], line.slice(0, n), 900, LN); return T.tap(turnip.pos, { prompt }); }; // 세로: 누를 순무가 보이게 (안내와 동시에 눌린다)
       await (lead ? ask(lead, tapIt) : tapIt()); // 한 번 톡 → 영차 다섯 번 저절로 (2026-10-19)
+      if (lineWide(n)) tour([lineEnd(n), line.slice(0, n), 1500, 100, LN], [[BULB()], line.slice(0, n), 800, 0, LN]); // 세로: 줄이 화면보다 길면 당기는 동안 순무에서 줄 끝까지 훑고, 순무가 올라올 때 돌아온다
       for (let i = 1; i <= 5; i++) { pullStep(i); await sleep(420); }
       await sleep(400);
       rise += gain;
@@ -602,17 +739,20 @@
     const R = { view: '', bgp: null, hole: null, seed: null, step: 0, can: null, bush: null, steam: null, ui: null, flopped: false, pot: null };
     const rInstant = () => T.readInstant();
     const rNum = s => String(s).split(',').map(v => (v === '' || isNaN(+v) ? v : +v));
-    const VIEW_CAM = { spring: [500, 280, 1], lowangle: [T.portrait() ? 540 : 500, 280, 1], fence: [500, 280, T.portrait() ? .85 : 1], barn: [T.portrait() ? 700 : 500, 280, 1], mouse: [500, 280, 1], feast: [500, 280, 1] };
-    const lineCam = n => {
-      if (!T.portrait()) return [500, 280, 1];
-      const x0 = TX - 150, x1 = (n ? LINE_X[n - 1] : TX) + 60, half = (x1 - x0) / 2 + 12;
-      return [(x0 + x1) / 2, 280, Math.min(1, T.viewWidth() / 2 / half)];
-    };
     const onLine = () => line.filter(a => a.pos.isConnected && a.x > -40 && a.x < 1040);
-    const viewCam = () => (R.view === 'garden' ? lineCam(onLine().length) : VIEW_CAM[R.view] || [500, 280, 1]);
     const camGo = (c, dur = 700) => (rInstant() ? camSnap(...c) : camTo(...c, dur));
-    /* 세로 화면: 걸어갈 곳이 보이는 폭 밖이면 안쪽으로 */
-    const inView = x => { if (!T.portrait()) return x; const c = T.camera, h = T.viewWidth() / 2 / c.z; return Math.min(Math.max(x, c.x - h + 50), c.x + h - 50); };
+    /* 장면 모양마다 세로에서 처음 볼 곳(가로는 늘 무대 전체). 인물·소품 자리는 가로와 같다 */
+    const viewSee = (dur = 700) => {
+      const on = k => (cast[k].pos.isConnected && cast[k].x > -40 && cast[k].x < 1040 ? [cast[k]] : []);
+      if (R.view === 'garden') { const n = onLine().length; return see(lineEnd(n), [BULB()], dur, LN); }
+      if (R.view === 'spring') return see([...on('grandpa'), [384, 520]], null, dur);
+      if (R.view === 'lowangle') return see([...on('grandpa'), [268, 572]], null, dur);
+      if (R.view === 'fence') return see([...on('dog'), 520], [[270, 770]], dur);
+      if (R.view === 'barn') return see([...on('cat'), [596, 700]], null, dur);
+      if (R.view === 'mouse') return see([[440, 560]], [[600, 690]], dur);
+      if (R.view === 'feast') return see(seatSide(0), null, dur);
+      return see([500], null, dur);
+    };
     const resetMisc = () => { if (R.steam) { clearInterval(R.steam); R.steam = null; } if (R.ui) { R.ui.remove(); R.ui = null; } R.bush = null; R.flopped = false; };
     const toGarden = n => { resetMisc(); sideView(n); R.view = 'garden'; };
     /* 다른 장면 모양에서 텃밭으로: 책장을 한 번 넘긴다 (놀이판의 sceneCard(null, sideView(n)) 와 같다) */
@@ -626,19 +766,22 @@
         a.look('pull'); a.pose(POSE.pull(4)); a.face('left');
         if (Math.abs(a.x - LINE_X[i]) > 2) moves.push(rInstant() ? (a.place(LINE_X[i], GROUND), null) : a.move(LINE_X[i], GROUND, 700));
       }
-      moves.push(camGo(lineCam(n), 700));
+      see(n > 1 ? [boxOf(line[n - 1], LINE_X[n - 1]), boxOf(line[n - 2], LINE_X[n - 2])] : [boxOf(line[0], LINE_X[0])], [BULB()], 700, { skip: line.slice(0, n), raw: true }); // 세로: 줄 끝에 붙는 인물의 도착 자리가 보이게(기다리지 않는다)
       await Promise.all(moves.filter(Boolean));
     };
     const pullRead = async n => {
       if (R.view === 'lowangle') { // 놀이판 pullGrandpa: 할아버지 혼자 다섯 번
-        for (let i = 1; i <= 5; i++) { chorus(T, 1); wobble(); cast.grandpa.pose(POSE.pull(18)); setTimeout(() => cast.grandpa.pose(POSE.stand()), 260); T.pop(i % 2 ? 700 : 560, 300, '영차!', C.bean); await sleep(420); }
+        for (let i = 1; i <= 5; i++) { chorus(T, 1); wobble(); cast.grandpa.pose(POSE.pull(18)); setTimeout(() => cast.grandpa.pose(POSE.stand()), 260); T.pop(vx(i % 2 ? 700 : 560), 300, '영차!', C.bean); await sleep(420); }
         return;
       }
+      /* 세로: 줄이 화면보다 길면 순무에서 줄 끝까지 훑고 순무로 돌아온다. 다 들어오면 순무와 줄이 함께 보이는 자리 그대로 */
+      if (lineWide(n)) tour([[BULB()], line.slice(0, n), 500, 100, LN], [lineEnd(n), line.slice(0, n), 1200, 100, LN], [[BULB()], line.slice(0, n), 700, 0, LN]);
+      else see([BULB()], line.slice(0, n), 600, LN);
       for (let i = 1; i <= 5; i++) { // 놀이판 pullRound 의 누르기 없는 판
         chorus(T, n);
         for (let k = 0; k < n; k++) { const a = line[k]; setTimeout(() => { a.pose(POSE.pull(PULL_DEG[k])); setTimeout(() => a.pose(POSE.pull(4)), 260); }, k * 70); }
         wobble();
-        T.pop(i % 2 ? 640 : 360, 180, '영차!', C.bean);
+        T.pop(vx(i % 2 ? 640 : 360), 180, '영차!', C.bean);
         await sleep(420);
       }
       await sleep(400);
@@ -673,7 +816,7 @@
         if (R.bgp && R.bgp.art) { R.bgp.sun.setAttribute('r', 40 + i * 5); R.bgp.sun.animate([{ opacity: 0 }, { opacity: .8 }, { opacity: .35 }], { duration: 700, fill: 'forwards' }); }
         else if (R.bgp) R.bgp.sun.setAttribute('r', 44 + i * 6);
         T.tone([520, 780], .3, { type: 'sine', vol: .12 });
-        T.pop(150, 200, '반짝!', C.persimmon);
+        T.pop(vx(150), 200, '반짝!', C.persimmon);
       }
       return sleep(700);
     };
@@ -705,7 +848,8 @@
         const [x, y = a.y, ms = 900] = rNum(spec);
         const gy = R.view === 'garden' ? GROUND : y;
         if (rInstant()) { a.place(x, gy); return; }
-        return a.move(inView(x), gy, ms);
+        see([boxOf(a, x)], onLine().filter(m => m !== a), Math.max(600, Math.min(1100, ms)), { skip: [a] }); // 세로: 걸어갈 곳이 보이게 따라간다(자리는 가로와 같다)
+        return a.move(x, gy, ms);
       },
       look(a, l, dir) { a.look(l); a.pose(POSE.stand()); if (dir) a.face(dir); },
       sitdown: a => a.sitDown(),
@@ -771,7 +915,7 @@
       },
       async turnip(a, b) {
         if (a === 'at') return; // 순무 자리는 장면 모양(옆모습 TX · 로우앵글)이 정한다 — 심어 둔 순무는 옮기지 않는다
-        if (a === 'wobble') { wobble(); await sleep(450); return; }
+        if (a === 'wobble') { if (R.view === 'garden') see([BULB()], onLine(), 700, LN); wobble(); await sleep(450); return; }
         if (a === 'rise') {
           rise += +b || 0;
           if (rInstant()) { turnip.place(TX, GROUND - rise); return; }
@@ -779,7 +923,7 @@
           return;
         }
         if (a === 'out') { // 쑥! 순무가 줄 왼쪽으로 날아가 떨어진다 (놀이판 그대로)
-          const landX = T.portrait() ? 290 : 110;
+          const landX = 110;
           T.world.appendChild(turnip.pos);
           turnip.pos.removeAttribute('transform');
           turnip.pos.animate([
@@ -802,13 +946,15 @@
         if (!rInstant()) sfx('whistle_down', .7);
         const g = cast.grandpa;
         g.sitDown();
+        see([boxOf(g, g.x + 80)], R.view === 'lowangle' ? [[268, 572]] : [BULB()], 500, { skip: [g] }); // 세로: 엉덩방아 찧는 자리가 보이게
         await g.move(g.x + 80, g.y, 350, 'ease-out');
-        await T.fitTo([g.pos], { dur: 300 });
-        thud(T); T.shake(); T.pop(g.x - 90, R.view === 'lowangle' ? 340 : g.y - 160, '쿵!');
+        await sleep(300);
+        thud(T); T.shake(); T.pop(vx(g.x - 90), R.view === 'lowangle' ? 340 : g.y - 160, '쿵!');
         const st = stars(T, g.x, g.y - (R.view === 'lowangle' ? 105 : 150));
         setTimeout(() => st.remove(), 2600);
       },
       async flop(a) { // 생쥐부터 할아버지까지 벌렁 도미노
+        see([LANDED, line[0]], line, 1300, LN); // 세로: 날아가 떨어진 순무와 넘어지는 줄 앞쪽
         for (let k = 5; k >= 0; k--) {
           const m = line[k]; if (!m.pos.isConnected) continue;
           m.look('fall'); m.pose(`translate(${R_SPREAD[k]}px,0px)`);
@@ -819,17 +965,19 @@
         thud(T); T.shake(); R.flopped = true;
       },
       async cheer() {
+        see(onLine(), null, 1000, LN); // 세로: 만세 하는 줄 전체(생쥐까지)
         onLine().forEach((m, k) => setTimeout(() => { m.look('cheer'); m.pose(R.flopped ? `translate(${R_SPREAD[line.indexOf(m)]}px,0px)` : POSE.stand()); m.hop(26, 380); }, k * 110));
         await sleep(700);
       },
-      sit: () => { line.slice(0, 5).forEach(m => { if (m.pos.isConnected) m.sitDown(); }); },
+      sit: () => { line.slice(0, 5).forEach(m => { if (m.pos.isConnected) m.sitDown(); }); if (R.view === 'garden') see(onLine(), null, 900, LN); },
       async dog(a) { // 덤불에서 뛰어나와 오른쪽 풀밭에 내려앉는다
         if (a !== 'bushout') return;
         const d = cast.dog;
         T.world.appendChild(d.pos);
         if (d.art) d.face('right');
-        await d.move(T.portrait() ? 600 : 680, 300, 400, 'ease-out');
-        await d.move(T.portrait() ? 620 : 840, 540, 400, 'ease-in');
+        see([boxOf(d, 840)], [[270, 770]], 800, { skip: [d] }); // 세로: 내려앉는 풀밭 쪽으로 따라간다
+        await d.move(680, 300, 400, 'ease-out');
+        await d.move(840, 540, 400, 'ease-in');
         d.hop(30);
       },
       async cat(a) { // 지붕 끝에서 풀밭으로 폴짝
@@ -840,7 +988,7 @@
         await c.hop(40);
         c.pose(POSE.stand());
         await c.move(700, 300, 320, 'ease-out');
-        await c.move(640, T.portrait() ? 470 : 480, 380, 'ease-in');
+        await c.move(640, 480, 380, 'ease-in');
         await c.hop(16, 260);
         c.lean.style.transition = 'transform .28s ease-out';
       },
@@ -852,7 +1000,7 @@
         T.world.appendChild(m.pos);
         await m.move(560, 360, 300, 'ease-out');
         await m.move(640, 520, 300, 'ease-in');
-        T.pop(640, 300, '찍찍!', C.bark);
+        T.pop(vx(640), 300, '찍찍!', C.bark);
       },
       bush(a) {
         if (a !== 'rustle' || !R.bush) return;
@@ -888,28 +1036,22 @@
         voiceLine(k);
       },
       async feast(a, n) {
-        if (a === 'table') { // 놀이판 10장 자리 그대로 (가로: 양쪽 세 명씩, 세로: 3명씩 두 줄)
+        if (a === 'table') { // 놀이판 10장 자리 그대로 (양쪽 세 명씩. 세로도 같은 자리, 시점만 옮긴다)
           const FX = [110, 220, 330, 670, 780, 890], SEAT_S = { grandpa: 1, grandma: 1, girl: 1.1, dog: 1.1, cat: 1.2, mouse: 1.5 };
           const seats = line.slice().sort(() => Math.random() - .5);
-          const tbl = pic(T, T.world, 'table', 360, 376, 280, 280 / 2.346) || T.paper(T.world, [['rect', { x: 390, y: 400, width: 220, height: 20, rx: 6, fill: C.bark }], ['rect', { x: 410, y: 420, width: 16, height: 90, fill: C.bark }], ['rect', { x: 574, y: 420, width: 16, height: 90, fill: C.bark }]]);
+          pic(T, T.world, 'table', 360, 376, 280, 280 / 2.346) || T.paper(T.world, [['rect', { x: 390, y: 400, width: 220, height: 20, rx: 6, fill: C.bark }], ['rect', { x: 410, y: 420, width: 16, height: 90, fill: C.bark }], ['rect', { x: 574, y: 420, width: 16, height: 90, fill: C.bark }]]);
           R.pot = artUrl('pot') ? el('g', {}, T.world) : T.paper(T.world, [['path', { d: 'M446 350 H554 Q556 400 500 402 Q444 400 446 350 Z', fill: C.ink }], ['rect', { x: 438, y: 342, width: 124, height: 12, rx: 6, fill: '#4a3a30' }], ['ellipse', { cx: 500, cy: 344, rx: 50, ry: 8, fill: C.snow }]]);
           pic(T, R.pot, 'pot', 430, 402 - 140 / 1.01, 140, 140 / 1.01);
-          if (!T.portrait()) seats.forEach((m, i) => { put(m, FX[i], 510, SEAT_S[m.key], m.key === 'cat' ? 'sit' : null); if (i < 3) m.face('right'); });
-          else {
-            const TALL = ['grandpa', 'grandma', 'girl'];
-            if (!TALL.includes(seats[1].key)) { const j = seats.findIndex((m, i) => i !== 1 && TALL.includes(m.key)); [seats[1], seats[j]] = [seats[j], seats[1]]; }
-            const PX = [345, 500, 655, 340, 500, 660], PY = [370, 325, 370, 560, 560, 560];
-            seats.forEach((m, i) => {
-              put(m, PX[i], PY[i], SEAT_S[m.key] * (i < 3 ? .9 : 1), m.key === 'cat' ? 'sit' : null);
-              if (i === 0 || i === 3) m.face('right');
-              if (i < 3) T.world.insertBefore(m.pos, tbl);
-            });
-          }
+          seats.forEach((m, i) => { put(m, FX[i], 510, SEAT_S[m.key], m.key === 'cat' ? 'sit' : null); if (i < 3) m.face('right'); });
+          seatsNow = seats;
+          /* 세로: 상 왼쪽 셋에서 시작해 첫 대사 동안 오른쪽 셋까지 천천히 훑고 솥으로 온다 */
+          if (P()) { see(seatSide(0), null, 0); const tok = seeTok; T.sleep(2600).then(() => { if (tok === seeTok && R.view === 'feast') tour([seatSide(1), null, 2600, 600], [[POT], [seatsNow[2], seatsNow[3]], 1300]); }); }
           R.steam = setInterval(() => { const s = el('circle', { cx: 480 + Math.random() * 40, cy: 330, r: 8, fill: C.snow, opacity: .7 }, T.fx); s.animate([{ transform: 'translateY(0)', opacity: .7 }, { transform: 'translateY(-60px)', opacity: 0 }], { duration: 1400 }).finished.then(() => s.remove()); }, 400);
           return;
         }
         if (a === 'soup') { // 한 그릇씩 저절로 (놀이판 냄비 톡톡의 누르기 없는 판)
           const cnt = +n || 6, NUM = ['하나', '둘', '셋', '넷', '다섯', '여섯'];
+          see([POT], [seatsNow[2], seatsNow[3]], 800); // 세로: 국을 뜨는 솥
           R.ui = el('g', {}, document.getElementById('stage'));
           const dots = line.map((_, i) => el('circle', { cx: 380 + i * 48, cy: 118, r: 17, fill: C.cream, stroke: C.gold, 'stroke-width': 5 }, R.ui));
           for (let i = 1; i <= cnt; i++) {
@@ -920,13 +1062,15 @@
             bowl.animate([{ transform: 'translate(500px,330px)' }, { transform: `translate(${(500 + m.x) / 2}px,200px)` }, { transform: `translate(${m.x}px,${ty}px)` }], { duration: 600, easing: 'ease-in-out', fill: 'forwards' });
             if (dots[i - 1]) dots[i - 1].setAttribute('fill', C.persimmon);
             T.tone(523 + i * 40, .2, { type: 'triangle', vol: .16 });
-            setTimeout(() => { m.hop(20, 300); T.pop(m.x, !T.portrait() ? m.y - m.h * m.scale - 90 : m.y > 450 ? m.y - 20 : m.y - m.h * m.scale - 50, NUM[i - 1], C.pine); }, 600);
+            setTimeout(() => { m.hop(20, 300); T.pop(vx(m.x, 60), m.y - m.h * m.scale - 90, NUM[i - 1], C.pine); }, 600);
             await sleep(750);
           }
           await sleep(500);
+          seeAll(); // 세로: 여섯 명이 한 그릇씩 든 모습을 왼쪽부터 훑는다(다음 대사는 기다리지 않는다)
           return;
         }
         if (a === 'eat') {
+          see([POT], [seatsNow[2], seatsNow[3]], 1200); // 세로: 솥과 상으로 돌아온다
           lbFade(T, 'feast', rInstant() ? 0 : 1200);
           line.forEach((m, i) => setTimeout(() => { m.hop(18, 320); T.tone(440 + i * 30, .12, { type: 'triangle', vol: .1 }); }, i * 150));
           T.confetti(); AudioFX.sfx('bell', .5);
@@ -941,10 +1085,10 @@
         if (AudioFX.hasSting && AudioFX.hasSting(n)) return AudioFX.sting(n);
         if (AudioFX[n]) AudioFX[n]();
       },
-      pop(spec) { const [x, y, ...w] = String(spec).split(','); T.pop(+x, +y, w.join(','), C.bean); },
+      pop(spec) { const [x, y, ...w] = String(spec).split(','); T.pop(vx(+x), +y, w.join(','), C.bean); },
       confetti: () => T.confetti(),
       cam(a) {
-        if (a === 'wide') return camGo(viewCam());
+        if (a === 'wide') { landCam = [500, 280, 1]; if (!P()) return camGo([500, 280, 1]); viewSee(700); return null; } // 세로: 그 장면에서 볼 곳으로(기다리지 않는다)
         const [x, y, z = 1] = rNum(a);
         return camGo([x, y, z]);
       },
@@ -1002,7 +1146,8 @@
     el('circle', { cx: 0, cy: 0, r: 46, fill: '#fff', opacity: 0 }, seed);
     if (!pic(T, seed, 'seed', -22, -28, 44, 56)) T.paper(seed, [['ellipse', { cx: 0, cy: 0, rx: 19, ry: 25, fill: C.bark }], ['ellipse', { cx: -6, cy: -8, rx: 6, ry: 9, fill: '#9C7550' }]]); // 첫 탭 목표라 눈에 띄게 크게
     seed.setAttribute('transform', 'translate(496,378)');
-    camSnap(500, T.portrait() ? 360 : 340, T.portrait() ? 1.5 : 1.3);
+    landCam = [500, 340, 1.3]; zoomCam = [500, 360, 1.5]; // 첫 장면만 가까이(씨앗이 첫 누르기라 크게): 가로 1.3배, 세로 1.5배
+    if (P()) { camSnap(...zoomCam); view.c = 500; view.z = 1.5; } else camSnap(...landCam);
     await T.curtain(true);
     amb('birds_chirp_1');
     intro.go(); // 시작 음악 (놀이)
@@ -1020,7 +1165,8 @@
       putTurnip(430, GROUND, .3); showSprout(true);
       soilFront(T);
       T.world.appendChild(cast.grandpa.pos);
-      camSnap(500, 280, 1);
+      landCam = [500, 280, 1]; camSnap(500, 280, 1);
+      see([cast.grandpa, [300, 560]], null, 0); // 세로: 할아버지와 다 자란 순무 잎(264~598)·물뿌리개(292~412)가 들어오는 자리
     }, cast.grandpa.pos);
     await say('파란 싹이 났어요! 물도 주고 햇볕도 줘요.'); // 물주기는 저절로 (2026-10-19)
     const can = el('g', { opacity: 0 }, T.fx);
@@ -1037,7 +1183,7 @@
       turnip.body.style.transition = 'transform .45s cubic-bezier(.3,1.6,.5,1)';
       turnip.body.style.transform = `scale(${s / .3})`;
       if (bgp.art) bgp.skyR.setAttribute('opacity', (.6 * (1 - i / 6)).toFixed(2)); else bgp.skyR.style.fill = mix(C.spring, C.summer, i / 6);
-      if (i === 3 && sprout) { showSprout(false); AudioFX.sfx('pop'); T.pop(430, 300, '쑥쑥!', C.pine); } // 싹 → 순무 잎
+      if (i === 3 && sprout) { showSprout(false); AudioFX.sfx('pop'); T.pop(vx(430), 300, '쑥쑥!', C.pine); } // 싹 → 순무 잎
       if (i % 2) {
         can.setAttribute('transform', canArt ? 'translate(352,208) rotate(28)' : 'translate(330,230) rotate(28)');
         can.animate([{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 900 });
@@ -1055,7 +1201,7 @@
           bgp.sun.animate([{ opacity: 1 }, { opacity: .6 }, { opacity: 1 }], { duration: 500 });
         }
         T.tone([520, 780], .3, { type: 'sine', vol: .12 });
-        T.pop(150, 200, '반짝!', C.persimmon);
+        T.pop(vx(150), 200, '반짝!', C.persimmon);
       }
     };
     // 저절로 (2026-10-19 톡 조작 정리)
@@ -1069,12 +1215,13 @@
       T.clear(); lowAngleBG(T);
       putTurnip(420, 480, 1.6);
       if (!bgFront(T, 'lowangle', 484)) T.paper(T.world, [['rect', { x: -300, y: 498, width: 1600, height: 300, fill: C.soil }]]);
+      camSnap(500, 280, 1); see([[580, 736], [268, 572]], null, 0); // 세로: 순무 알뿌리(268~572)와 할아버지(580~736)
       put(cast.grandpa, 665, 500, 1, 'pull'); // 순무 잎을 꽉 잡은 그림 — 앞 장면(텃밭, 크기 1)과 같은 크기, 두 손이 오른쪽 잎 끝에 닿게 (2026-11-02 그림·대사 맞춤: 옛 .7 은 작아 보이고 손이 잎에 안 닿았다)
     }, cast.grandpa.pos);
     const pullGrandpa = i => {
       chorus(T, 1); wobble();
       cast.grandpa.pose(POSE.pull(18)); setTimeout(() => cast.grandpa.pose(POSE.stand()), 260);
-      T.pop(i % 2 ? 700 : 560, 300, '영차!', C.bean);
+      T.pop(vx(i % 2 ? 700 : 560), 300, '영차!', C.bean);
     };
     await ask('할아버지가 순무 잎을 꽉 잡았어요. 톡 눌러서 영차!', () => T.tap(cast.grandpa.pos, { prompt: '할아버지를 톡 눌러서 영차!' })); // 한 번 누르면 나머지는 저절로 (2026-10-19)
     for (let i = 1; i <= 5; i++) { await pullGrandpa(i); await sleep(420); }
@@ -1082,26 +1229,27 @@
     await say('순무는 꿈쩍도 안 해요.');
     sfx('whistle_down', .7); // 넘어지는 동안 휘리릭, 쿵은 그 뒤
     cast.grandpa.sitDown();
+    see([boxOf(cast.grandpa, 770)], [[268, 572]], 700, { skip: [cast.grandpa] }); // 세로: 엉덩방아 찧는 자리(오른쪽)로 따라간다
     await cast.grandpa.move(770, 500, 350, 'ease-out'); await sleep(500);
-    await T.fitTo([cast.grandpa.pos], { dur: 300 }); // 세로 화면: 엉덩방아 찧은 할아버지가 화면 밖으로 나가지 않게
+    await sleep(P() ? 300 : 0); // 세로: 시점이 다 온 뒤에 쿵 (예전 화면 맞추기 0.3초와 같은 박자)
     stopAmb();
-    thud(T); T.shake(); T.pop(cast.grandpa.x - 90, 340, '쿵!'); // 머리 왼쪽 위 (오른쪽은 세로 화면에서 잘린다)
+    thud(T); T.shake(); T.pop(cast.grandpa.x - 90, 340, '쿵!'); // 머리 왼쪽 위
     const st1 = stars(T, 770, 350); // (킥킥 기계음은 뺐다: 할아버지 "아이코!"와 겹침)
     await say('아이코! 할아버지가 엉덩방아를 찧었어요.');
     st1.remove();
 
     /* --- 4. 할머니~! (오두막 문 앞 → 텃밭) --- */
     let door;
-    // 세로 화면(보이는 폭 ≈260): 문(x 325~405)과 할아버지가 함께 보이게 할아버지를 가까이 두고 살짝 물러선다
-    const pt4 = T.portrait(), GPX = pt4 ? 600 : 720, GMX = pt4 ? 490 : 560, DGY = 450, DS = .8; // 새 그림은 문이 작다(높이 121) → 사람도 줄여 앞마당에 세운다
+    const GPX = 720, GMX = 560, DGY = 450, DS = .8; // 새 그림은 문이 작다(높이 121) → 사람도 줄여 앞마당에 세운다. 세로도 같은 자리(2026-12-08)
     await T.sceneCard('할머니~!', () => {
       T.clear(); door = doorBG(T);
       put(cast.grandpa, GPX, DGY, DS, 'stand');
-      if (pt4) camSnap(480, 280, .72); else camSnap(500, 280, 1);
+      camSnap(500, 280, 1);
+      see([cast.grandpa, [DOOR.x0 - 12, DOOR.x1 + 12]], null, 0); // 세로: 부르는 할아버지와 할머니가 나올 문이 함께 보이게
     }, cast.grandpa.pos);
     await say('혼자서는 안 되겠어요. 할아버지가 할머니를 불러요!');
     cast.grandpa.hop(20);
-    T.pop(620, 230, '할머니~!', C.bean); voiceLine('call_grandma');
+    T.pop(vx(620), 230, '할머니~!', C.bean); voiceLine('call_grandma');
     await sleep(600);
     AudioFX.sfx('door');
     door.style.transform = 'scaleX(.15)';
@@ -1134,7 +1282,9 @@
     /* 2026-11-24 흐름 수정: 고른 뒤 할머니가 먼저 "손녀야~!" 부르고(녹음 첫 조각 1.3초), 그 부름을 듣고 손녀가 달려와 허리를 잡는다.
        예전에는 손녀가 먼저 와서 자리를 잡은 뒤에 부르는 소리가 나왔다. 같은 녹음 한 줄을 쓰고 움직임만 대사 안으로 옮겼다 */
     put(cast.girl, 1080);
-    T.pop(cast.grandma.x + 10, 200, '손녀야~!', C.bean);
+    cast.girl.look('pull'); const girlBox = boxOf(cast.girl, LINE_X[2]); cast.girl.look('stand');
+    see([cast.grandma, girlBox], [BULB()], 900, LN); // 세로: 부르는 할머니와 손녀가 와서 붙을 자리
+    T.pop(vx(cast.grandma.x + 10), 200, '손녀야~!', C.bean);
     await Promise.all([say('"손녀야~!" 손녀가 할머니 허리를 잡았어요. 영차!'), (async () => {
       await sleep(1300);
       await cast.girl.move(LINE_X[2], GROUND, 900);
@@ -1154,7 +1304,8 @@
         T.paper(bushG, [['circle', { cx: 400, cy: 510, r: 70, fill: '#6D8A62' }], ['circle', { cx: 500, cy: 486, r: 84, fill: '#6D8A62' }], ['circle', { cx: 620, cy: 492, r: 82, fill: '#6D8A62' }], ['circle', { cx: 715, cy: 520, r: 60, fill: '#6D8A62' }], ['rect', { x: 330, y: 520, width: 445, height: 110, fill: '#6D8A62' }]]);
         T.paper(bushG, [['circle', { cx: 450, cy: 545, r: 52, fill: '#93AB80' }], ['circle', { cx: 548, cy: 530, r: 60, fill: '#93AB80' }], ['circle', { cx: 650, cy: 546, r: 54, fill: '#93AB80' }], ['rect', { x: 398, y: 545, width: 305, height: 90, fill: '#93AB80' }]]);
       } else T.paper(T.world, [['circle', { cx: 440, cy: 470, r: 90, fill: C.pine }], ['circle', { cx: 560, cy: 450, r: 110, fill: C.leaf }], ['circle', { cx: 670, cy: 480, r: 80, fill: C.pine }], ['rect', { x: 300, y: 500, width: 480, height: 80, fill: C.leaf }]]);
-      camSnap(500, 280, T.portrait() ? .85 : 1); // 세로 화면: 뛰어나온 강아지가 보이게 살짝 물러선다
+      camSnap(500, 280, 1);
+      see([cast.dog], [[270, 770]], 0); // 세로: 덤불(270~770)과 그 뒤 강아지
     });
     const bush = T.world.lastChild;
     const rustle = () => bush.animate([{ translate: '0 0' }, { translate: '-6px 0' }, { translate: '6px 0' }, { translate: '0 0' }], { duration: 400, iterations: 2 });
@@ -1163,13 +1314,14 @@
     await callChoice('dog', 'cat', { q: q6, okSound: () => bark(T), noSound: () => { meow(T); setTimeout(() => { rustle(); bark(T); }, 900); },
       where: '멍멍 하고 우는 친구는 누굴까? 다시 들어 봐요.', who: '강아지예요! 반짝이는 친구를 눌러 봐요!' });
     T.world.appendChild(cast.dog.pos);
-    if (cast.dog.art) cast.dog.face('right'); // 오른쪽으로 뛰어나온다 (세로 화면은 보이는 폭 안에 내려앉게 가까이)
-    await cast.dog.move(T.portrait() ? 600 : 680, 300, 400, 'ease-out');
-    await cast.dog.move(T.portrait() ? 620 : 840, 540, 400, 'ease-in'); // 2026-10-20 세로: 앞 걸음(600)보다 뒤로 가지 않게 620
+    if (cast.dog.art) cast.dog.face('right'); // 오른쪽으로 뛰어나온다
+    see([boxOf(cast.dog, 840)], [[270, 770]], 800, { skip: [cast.dog] }); // 세로: 내려앉는 풀밭 쪽으로 따라간다(자리는 가로와 같다)
+    await cast.dog.move(680, 300, 400, 'ease-out');
+    await cast.dog.move(840, 540, 400, 'ease-in');
     cast.dog.hop(30);
     await say('강아지가 뛰어나왔어요. "나도 도울게요!"');
     await T.sceneCard(null, () => sideView(4), cast.dog.pos);
-    T.pop(560, 330, '꼭!', C.bean);
+    T.pop(vx(560), 330, '꼭!', C.bean);
     await say('강아지가 손녀 치마를 꼭 붙잡았어요. 영차!');
     await pullRound(4, 12, '순무를 톡 눌러서 영차!');
 
@@ -1179,7 +1331,8 @@
       if (bgOK.barn !== false && BG.barn) { put(cast.cat, 655, 129, 1.2, 'sit'); cast.cat.pose('translate(0px,0px) rotate(14deg) scale(1,1)'); } // 그림(2026-10-21 다시 쟀다): 지붕 윗선이 환기탑 오른쪽에서 y = 129 + .425 (x - 666) 으로 내려간다 → 그 선 위에 엉덩이, 비탈을 따라 살짝 기울인다
       else put(cast.cat, 700, 242, 1.9);
       cast.cat.lean.style.filter = 'brightness(.15)';
-      camSnap(T.portrait() ? 700 : 500, 280, 1); // 세로 화면(보이는 폭 ≈260): 지붕 끝(x≈775) 고양이가 다 보이게 오른쪽으로
+      camSnap(500, 280, 1);
+      see([cast.cat, [596, 700]], null, 0); // 세로: 지붕 위 고양이와 내려앉을 풀밭(640)
     });
     meow(T);
     const q7 = '헛간 지붕에서 야옹! 누구일까요?';
@@ -1191,7 +1344,7 @@
     const catDown = (async () => { // 지붕 끝에서 풀밭으로 폴짝 뛰어내린다
       cast.cat.look('jump'); cast.cat.pose(POSE.stand()); // 뛰는 동안만 뛰기 그림
       await cast.cat.move(700, 300, 320, 'ease-out');
-      await cast.cat.move(640, T.portrait() ? 470 : 480, 380, 'ease-in');
+      await cast.cat.move(640, 480, 380, 'ease-in');
       cast.cat.look('stand'); // 내려앉으면 서기 그림
       await cast.cat.hop(16, 260);
     })();
@@ -1201,6 +1354,7 @@
     await T.sceneCard(null, () => sideView(5), cast.cat.pos);
     // 째려보기: 강아지는 뒤(고양이 쪽)로 돌아보고, 고양이는 아직 꼬리를 안 잡고 서서 강아지를 본다 (2026-11-02 그림·대사 맞춤)
     cast.dog.face('right'); cast.cat.look('stand'); cast.cat.pose(POSE.stand()); cast.cat.place(cast.cat.x + 45, cast.cat.y); // 얼굴이 겹치지 않게 한 걸음 떨어져서
+    see([cast.dog, cast.cat], line.slice(0, 5), 0, LN); // 세로: 째려보는 둘이 꼭 보이고 남는 폭은 줄 앞쪽으로
     await say('어? 강아지랑 고양이가 서로 째려봐요.');
     sfx('comic_brass', .6);
     const glare = artUrl('cut_glare') && T.cutImage([{ src: artUrl('cut_glare'), hold: 2200 }], { hold: 2200, onShow: () => voiceLine('cut_glare', 300) });
@@ -1217,6 +1371,7 @@
 
     /* --- 8. 아주 작은 생쥐 (생쥐 눈높이) --- */
     for (let k = 0; k < 5; k++) line[k].sitDown();
+    see(line.slice(0, 5), null, 900, LN); // 세로: 순무 쪽에서 주저앉은 다섯으로
     await sleep(450);
     await say('휴우, 모두 지쳐서 털썩 주저앉았어요.');
     await T.sceneCard('아주 작은 생쥐', () => {
@@ -1227,6 +1382,7 @@
         T.paper(T.world, [['path', { d: 'M380 482 Q520 468 660 482 L700 600 L340 600 Z', fill: C.soil }]]);
       }
       camSnap(500, 280, 1);
+      see([[440, 560]], [[600, 690]], 0); // 세로: 쥐구멍(453~520)과 생쥐가 달려 나올 자리(640)
     });
     squeak(T);
     padHit(T, cast.mouse.pos);
@@ -1236,15 +1392,18 @@
     T.world.appendChild(cast.mouse.pos);
     await cast.mouse.move(560, 360, 300, 'ease-out');
     await cast.mouse.move(640, 520, 300, 'ease-in');
-    T.pop(640, 300, '찍찍!', C.bark); voiceLine('squeak_mouse');
+    T.pop(vx(640), 300, '찍찍!', C.bark); voiceLine('squeak_mouse');
     await say('아주 작은 생쥐가 쪼르르 나왔어요.');
-    await T.sceneCard(null, () => { sideView(5); for (let k = 0; k < 5; k++) line[k].sitDown(); }, cast.cat.pos);
-    put(cast.mouse, 1060);
+    await T.sceneCard(null, () => {
+      sideView(5); for (let k = 0; k < 5; k++) line[k].sitDown();
+      put(cast.mouse, 1060);
+      see([cast.cat, boxOf(cast.mouse, LINE_X[5])], line.slice(0, 5), 0, LN); // 세로: 생쥐가 와서 설 줄 끝이 꼭 보이고 남는 폭은 앉은 줄 쪽으로
+    }, cast.cat.pos);
     await cast.mouse.move(LINE_X[5], GROUND, 700);
     await say('"너무 작아서 안 될 거야~"');
     giggle(T);
     for (let k = 0; k < 5; k++) setTimeout(() => line[k].hop(16, 300), k * 90);
-    T.pop(440, 220, '하하하!', C.persimmon);
+    T.pop(vx(440), 220, '하하하!', C.persimmon);
     await sleep(800);
     cast.mouse.hop(40);
     await say('"나도 할래요!" 생쥐가 고양이 꼬리를 꼭 잡았어요.');
@@ -1258,10 +1417,11 @@
       const p = i / 4;
       line.forEach(a => a.pose(POSE.pull(6 + p * 20)));
       turnip.place(TX, GROUND - rise - p * 22);
-      chorus(T, 6); wobble(); T.pop(460, 170, i % 2 ? '영~' : '차!', C.bean);
+      chorus(T, 6); wobble(); T.pop(vx(460), 170, i % 2 ? '영~' : '차!', C.bean);
     };
     // 한 번 톡 하면 네 번의 영차가 저절로 (2026-11-24 아스트라)
-    await ask('순무를 톡 눌러 봐요. 다 함께 영차!', () => T.tap(turnip.pos, { prompt: '순무를 톡 눌러 봐요. 다 함께 영차!' }));
+    await ask('순무를 톡 눌러 봐요. 다 함께 영차!', () => { see([BULB()], line, 1000, LN); return T.tap(turnip.pos, { prompt: '순무를 톡 눌러 봐요. 다 함께 영차!' }); }); // 세로: 누를 순무가 보이게
+    if (lineWide(6)) see(lineEnd(6), line, 1700, LN); // 세로: 여섯이 당기는 동안 순무에서 줄 끝 생쥐까지 훑는다
     for (let i = 1; i <= 4; i++) { heaveStep(i); await sleep(500); }
     const cutTurnip = (svg, y, s, word) => {
       T.el('rect', { x: 0, y: 220, width: 400, height: 80, fill: C.soil }, svg);
@@ -1275,9 +1435,10 @@
     await T.cut(svg => cutTurnip(svg, 190, .6, '차~'), { hold: 1100 });
     // 쑥! 은 그림 컷(얼굴 없는 순무가 흙을 튀기며 쑥, 여섯이 벌렁) — 없으면 코드 컷
     await ((artUrl('cut_pop') && T.cutImage([{ src: artUrl('cut_pop'), sfx: () => { BGK.dip(2.2, .3); BGK.fx('el_turnip_pop', 1, () => AudioFX.pow()); }, hold: 2000 }], { hold: 2000 })) || T.cut(svg => cutTurnip(svg, 140, .6, '쑥!'), { hold: 1500, sfx: () => { BGK.dip(2.2, .3); BGK.fx('el_turnip_pop', 1, () => AudioFX.pow()); } }));
-    /* 순무가 날아가고, 생쥐부터 할아버지까지 벌렁 도미노. 세로 화면(보이는 폭 ≈520)에선 줄 바로 왼쪽에 떨어진다 */
+    /* 순무가 날아가고, 생쥐부터 할아버지까지 벌렁 도미노. 세로 화면도 가로와 같은 자리(줄 왼쪽 110)에 떨어지고, 시점이 줄 끝에서 순무 쪽으로 도미노를 따라간다 */
     const SPREAD = [0, 6, 16, 32, 46, 54];
-    const landX = T.portrait() ? 290 : 110;
+    const landX = 110;
+    see([LANDED, boxOf(line[0])], line, 1300, LN);
     T.world.appendChild(turnip.pos);
     turnip.pos.removeAttribute('transform');
     turnip.pos.animate([
@@ -1293,11 +1454,12 @@
     }
     await sleep(300);
     thud(T); T.shake();
-    T.pop(520, 260, '벌렁!', C.persimmon); voiceLine('flop');
+    T.pop(vx(520), 260, '벌렁!', C.persimmon); voiceLine('flop');
     await sleep(900);
     await say('쑥! 커다란 순무가 뽑혔어요! 모두 벌렁 넘어졌어요.');
     T.confetti();
     for (let k = 0; k < 6; k++) setTimeout(() => { line[k].look('cheer'); line[k].pose(`translate(${SPREAD[k]}px,0px)`); line[k].hop(26, 380); }, k * 110);
+    see(line, null, 1000, LN); // 세로: 만세 하는 여섯(생쥐까지)
     await sleep(900);
     await say('작은 생쥐까지 모두 힘을 모았더니 뽑혔어요!');
 
@@ -1314,55 +1476,50 @@
       pot = artUrl('pot') ? el('g', {}, T.world) : T.paper(T.world, [['path', { d: 'M446 350 H554 Q556 400 500 402 Q444 400 446 350 Z', fill: C.ink }], ['rect', { x: 438, y: 342, width: 124, height: 12, rx: 6, fill: '#4a3a30' }], ['ellipse', { cx: 500, cy: 344, rx: 50, ry: 8, fill: C.snow }]]);
       pic(T, pot, 'pot', 430, 402 - 140 / 1.01, 140, 140 / 1.01); // 그림: 순무국 솥 (김은 그림 + 코드)
       el('rect', { x: 420, y: 300, width: 160, height: 110, fill: '#fff', opacity: 0 }, pot);
-      if (!T.portrait()) {
-        seats.forEach((a, i) => { put(a, FX[i], 510, SEAT_S[a.key], a.key === 'cat' ? 'sit' : null); if (i < 3) a.face('right'); });
-        camSnap(500, 280, 1);
-      } else {
-        /* 세로 화면(2026-10-22): 한 줄이면 누르는 자리가 36~46px 라서 3명씩 두 줄로. 카메라는 배율 1(보이는 폭 ≈430).
-           자리 0·1·2 = 뒷줄(상 뒤, 원근만큼 .9배, 상·솥보다 뒤에 깐다), 3·4·5 = 앞줄(상 앞).
-           뒷줄 가운데는 솥 뒤라 조금 높이 서고(발은 솥이 가림), 작은 동물이 솥에 묻히지 않게 키 큰 셋 중 하나가 선다 */
-        const TALL = ['grandpa', 'grandma', 'girl'];
-        if (!TALL.includes(seats[1].key)) { const j = seats.findIndex((a, i) => i !== 1 && TALL.includes(a.key)); [seats[1], seats[j]] = [seats[j], seats[1]]; }
-        const PX = [345, 500, 655, 340, 500, 660], PY = [370, 325, 370, 560, 560, 560];
-        seats.forEach((a, i) => {
-          put(a, PX[i], PY[i], SEAT_S[a.key] * (i < 3 ? .9 : 1), a.key === 'cat' ? 'sit' : null);
-          if (i === 0 || i === 3) a.face('right'); // 줄마다 왼쪽 인물은 가운데(솥)를 본다
-          if (i < 3) T.world.insertBefore(a.pos, tbl);
-        });
-        camSnap(500, 280, 1);
-      }
+      /* 세로 화면도 가로와 같은 자리(2026-12-08): 예전 세로 전용 두 줄 배치(뒷줄이 상 뒤 언덕 높이에 떠 보였다)는 없앴다.
+         상 왼쪽 셋에서 시작해 첫 대사 동안 솥으로, 차례 맞히기 안내 때 오른쪽 셋으로 시점을 옮겨 여섯을 다 보여 준다 */
+      seats.forEach((a, i) => { put(a, FX[i], 510, SEAT_S[a.key], a.key === 'cat' ? 'sit' : null); if (i < 3) a.face('right'); });
+      seatsNow = seats;
+      camSnap(500, 280, 1);
+      see(seatSide(0), null, 0);
     });
     const steam = setInterval(() => { const s = el('circle', { cx: 480 + Math.random() * 40, cy: 330, r: 8, fill: C.snow, opacity: .7 }, T.fx); s.animate([{ transform: 'translateY(0)', opacity: .7 }, { transform: 'translateY(-60px)', opacity: 0 }], { duration: 1400 }).finished.then(() => s.remove()); }, 400);
+    see([POT], [seats[2], seats[3]], 1500); // 세로: 왼쪽 셋 → 솥
     await say('맛있는 순무국을 끓였어요.');
-    /* 차례대로 톡 (order): 틀리면 "나는 다음이야~" 하고 다음 차례가 반짝인다 */
-    if (T.portrait()) pot.style.pointerEvents = 'none'; // 세로: 뒷줄 가운데 인물이 솥 그림 상자에 막히지 않게 (나눠 주기 전에 되돌림)
+    /* 차례대로 톡 (order): 틀리면 "나는 다음이야~" 하고 다음 차례가 반짝인다.
+       세로 화면은 여섯이 한 화면에 다 안 들어온다 → 고르기는 화면 아래 카드로 하고(엔진 #choiceTray, 5장 넘으면 두 줄: trayFit), 시점은 방금 맞힌 인물 쪽 자리(왼쪽 셋·오른쪽 셋)에 둔다 */
     const done = new Set();
     for (let k = 0; k < 6; k++) {
       const good = line[k];
       const q = k === 0 ? '맨 처음은 누구였지?' : `${josa(line[k - 1].name, '이/가')} 잡은 다음은 누구?`;
       const opts = line.filter(a => !done.has(a)).map(a => ({ el: a.pos, ok: a === good, onWrong: async () => {
+        seeSeat(a, 700); // 세로: "나는 다음이야~" 하는 인물 쪽으로
         a.hop(24, 360);
         await say(`${a.name}: "나는 다음이야~"`);
         good.pos.style.filter = 'url(#hintGlow)';
         good.pos.animate([{ translate: '0 0' }, { translate: '0 -12px' }, { translate: '0 0' }], { duration: 900, iterations: 3 });
+        seeSeat(good, 900); // 세로: 반짝이는 다음 차례 쪽으로
       } }));
-      /* 세로: 누르는 자리 짧은 변 88px 이상. 장면 카드가 막 걷힌 직후엔 화면 배율이 바뀌는 중일 수 있어 1초 뒤 한 번 더 잰다 */
-      const pad = () => { if (T.portrait()) opts.forEach(o => padHit(T, o.el)); }, padT = setTimeout(pad, 1000);
-      pad();
-      await ask(k === 0 ? '누가 먼저 순무를 잡았지? 차례대로 톡 눌러 봐요!' : q, () => T.choose(opts, { prompt: q, who: `${josa(good.name, '이에요/예요')}! 반짝이는 친구를 눌러 봐요!` }));
+      /* 세로: 무대 속 인물도 그대로 눌린다 → 누르는 자리를 키운다(옆 자리와 겹치지 않게 자리 간격 110 안에서, 최대 88px). 장면 카드가 막 걷힌 직후엔 화면 배율이 바뀌는 중일 수 있어 1초 뒤 한 번 더 잰다 */
+      const unpad = () => line.forEach(a => { if (a.pos.__pad) { a.pos.__pad.remove(); a.pos.__pad = null; } });
+      const pad = () => { if (P()) opts.forEach(o => { try { const m = o.el.parentNode.getScreenCTM(); padHit(T, o.el, Math.min(88, 106 * Math.hypot(m.a, m.b))); } catch (e) { /* 그대로 */ } }); };
+      let padT = 0;
+      if (k === 0) see(seatSide(1), null, 1500); // 세로: 솥 → 오른쪽 셋 (첫 안내 동안 여섯을 다 보여 준다)
+      /* 아래 카드는 인물 그림 상자로 만든다 → 넓힌 누르는 자리(투명 사각)는 카드가 만들어진 뒤에 붙여야 카드 속 그림이 작아지지 않는다 */
+      await ask(k === 0 ? '누가 먼저 순무를 잡았지? 차례대로 톡 눌러 봐요!' : q, () => { unpad(); const r = T.choose(opts, { prompt: q, who: `${josa(good.name, '이에요/예요')}! 반짝이는 친구를 눌러 봐요!` }); pad(); padT = setTimeout(pad, 1000); return r; });
       clearTimeout(padT);
       done.add(good);
       good.pos.style.filter = '';
+      await seeSeat(good, 800); // 세로: 맞힌 인물이 있는 쪽으로 옮긴 뒤에 폴짝·번호표 (같은 쪽이면 그대로)
       good.hop(30, 400);
-      // 세로 앞줄은 머리 위가 솥·뒷줄이라 번호를 발 밑에 단다
-      const ty = T.portrait() && good.y > 450 ? good.y + 22 : good.y - good.h * good.scale - 34;
+      const ty = good.y - good.h * good.scale - 34;
       const tag = T.paper(T.fx, [['circle', { cx: good.x, cy: ty, r: 22, fill: C.cream, stroke: C.gold, 'stroke-width': 4 }]]);
       el('text', { x: good.x, y: ty + 9, 'text-anchor': 'middle', 'font-size': 26, fill: C.bean, 'font-family': "'Pretendard Variable', Pretendard, sans-serif", text: k + 1 }, tag);
       T.tone(392 + k * 60, .25, { type: 'triangle', vol: .16 });
     }
     await say('와! 할아버지, 할머니, 손녀, 강아지, 고양이, 생쥐! 차례를 다 기억했어요.');
     [...T.fx.children].forEach(n => n.remove());
-    pot.style.pointerEvents = '';
+    line.forEach(a => { if (a.pos.__pad) { a.pos.__pad.remove(); a.pos.__pad = null; } });
 
     /* 한 그릇씩 톡 나눠 주기 (counter: 여섯 그릇 · 여섯 명) */
     const ui = el('g', {}, document.getElementById('stage'));
@@ -1377,14 +1534,16 @@
       bowl.animate([{ transform: 'translate(500px,330px)' }, { transform: `translate(${(500 + a.x) / 2}px,200px)` }, { transform: `translate(${a.x}px,${ty}px)` }], { duration: 600, easing: 'ease-in-out', fill: 'forwards' });
       dots[i - 1].setAttribute('fill', C.persimmon);
       T.tone(523 + i * 40, .2, { type: 'triangle', vol: .16 });
-      setTimeout(() => { a.hop(20, 300); T.pop(a.x, !T.portrait() ? a.y - a.h * a.scale - 90 : a.y > 450 ? a.y - 20 : a.y - a.h * a.scale - 50, NUM[i - 1], C.pine); }, 600); // 머리 위 (얼굴을 가리지 않게). 세로 앞줄은 발치
+      setTimeout(() => { a.hop(20, 300); T.pop(vx(a.x, 60), a.y - a.h * a.scale - 90, NUM[i - 1], C.pine); }, 600); // 머리 위 (얼굴을 가리지 않게). 세로: 화면 밖 인물의 숫자는 그쪽 화면 끝에
     };
     // 한 번 톡 하면 여섯 그릇이 차례로 저절로 (2026-11-24 아스트라)
-    await ask('냄비를 톡 눌러 봐요. 여섯 친구의 그릇에 순무국을 담아요!', () => T.tap(pot, { prompt: '냄비를 톡 눌러 봐요!' }));
+    await ask('냄비를 톡 눌러 봐요. 여섯 친구의 그릇에 순무국을 담아요!', () => { see([POT], [seats[2], seats[3]], 900); return T.tap(pot, { prompt: '냄비를 톡 눌러 봐요!' }); }); // 세로: 누를 냄비가 보이게
     for (let i = 1; i <= 6; i++) { soupStep(i); await sleep(750); }
     T.finale();
     await sleep(1200);
+    seeAll(); // 세로: 한 그릇씩 든 여섯을 왼쪽부터 오른쪽까지 훑는다(대사는 기다리지 않는다)
     await say('여섯 그릇, 여섯 명! 딱 맞아요.');
+    see([POT], [seats[2], seats[3]], 1300); // 세로: 솥과 상으로 돌아와 끝
     line.forEach((a, i) => setTimeout(() => { a.hop(18, 320); T.tone(440 + i * 30, .12, { type: 'triangle', vol: .1 }); }, i * 150));
     T.pop(500, 230, '냠냠!', C.persimmon);
     T.confetti(); AudioFX.sfx('bell', .5); finaleMusic(); // 맨 끝 축하 음악(2026-10-31 사용자)
@@ -1396,27 +1555,12 @@
   }
 
   /* ================= 세로 화면 도우미 (이 동화 안에서만) =================
-     세로 화면은 무대 양옆이 잘린다(보이는 폭 = T.viewWidth(), 폰에서 약 430).
-     조작을 기다리기 전에 누를 대상(카메라 안의 그림)이 화면 밖이면 카메라를 옆으로 옮기고,
-     그래도 다 안 들어가면 살짝 물러서서(줌아웃) 모두 보이게 한다.
-     장면이 바뀌면 이 도우미가 옮긴 카메라는 제자리로 돌려놓는다.
-     가로 화면(보이는 폭 1000)에서는 아무것도 하지 않는다. */
+     세로 화면은 무대 양옆이 잘린다(보이는 폭 = T.viewWidth(), 폰에서 약 500).
+     2026-12-08: 누를 대상을 화면에 맞추려고 카메라를 옮기거나 물러서던(줌아웃) 자동 보정은 없앴다. 시점은 run 안의 see 가 사건마다 옮긴다.
+     여기에는 화면 고정 배지를 보이는 폭 안에 놓는 fitRow 만 남긴다. 가로 화면(보이는 폭 1000)에서는 아무것도 하지 않는다. */
   function portraitGuard(api) {
     const T = Object.create(api);
     const portrait = () => api.viewWidth() < 990;
-    let guardCam = null;
-    const inCam = n => n && n.closest && n.closest('#cam');
-    function worldBox(nodes) {
-      const w = document.getElementById('stageWrap').getBoundingClientRect();
-      const s = w.height / 560, c = api.camera; // 세로(slice): 무대 높이 560이 화면 높이에 맞는다
-      const wx = px => c.x + ((px - w.left - w.width / 2) / s) / c.z, wy = py => c.y + ((py - w.top - w.height / 2) / s) / c.z;
-      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-      nodes.forEach(n => {
-        const r = n.getBoundingClientRect(); if (!r.width && !r.height) return;
-        x0 = Math.min(x0, wx(r.left)); x1 = Math.max(x1, wx(r.right)); y0 = Math.min(y0, wy(r.top)); y1 = Math.max(y1, wy(r.bottom));
-      });
-      return x0 < x1 ? { x0, x1, y0, y1 } : null;
-    }
     T.portrait = portrait;
     /* 화면 고정 UI(#stage에 바로 붙은 카드·배지)를 보이는 폭 안에 한 줄로 다시 놓는다.
        gs: translate(x,y)로 놓인 그룹들. 원래 왼쪽→오른쪽 순서를 지키고, 넘치면 함께 줄인다. 세로 화면에서만 */
@@ -1438,27 +1582,6 @@
         it.g._x = cx; x += (it.b.width + gap) * k;
       });
     };
-    /* nodes가 모두 보이게 카메라를 옮긴다 (세로 화면에서만) */
-    T.fitTo = async (nodes, { dur = 600, pad = 22, minZ = .5 } = {}) => {
-      if (!portrait()) return;
-      nodes = [].concat(nodes).filter(inCam); if (!nodes.length) return;
-      const b = worldBox(nodes); if (!b) return;
-      const vw = api.viewWidth(), c = api.camera, vert = c.z > 1.001; // z ≤ 1이면 세로는 늘 무대 전체가 보인다
-      const hx = vw / 2 / c.z, hy = 280 / c.z;
-      if (b.x0 - pad >= c.x - hx && b.x1 + pad <= c.x + hx && (!vert || (b.y0 - pad >= c.y - hy && b.y1 + pad <= c.y + hy))) return;
-      const z = Math.max(minZ, Math.min(c.z, vw / 2 / ((b.x1 - b.x0) / 2 + pad), vert ? 280 / ((b.y1 - b.y0) / 2 + pad) : 9));
-      const nx = vw / 2 / z, ny = 280 / z;
-      const x = Math.min(Math.max(c.x, b.x1 + pad - nx), b.x0 - pad + nx);
-      const y = Math.min(Math.max(c.y, b.y1 + pad - ny), b.y0 - pad + ny);
-      await api.camTo(x, y, z, dur);
-      guardCam = api.camera;
-    };
-    const targetsOf = { tap: a => a[0], mash: a => a[0], swipe: a => a[0], hold: a => a[0], choose: a => a[0].map(o => o.el), free: a => a[0].map(t => t.el) };
-    Object.keys(targetsOf).forEach(k => { T[k] = async (...a) => { await T.fitTo(targetsOf[k](a)); return api[k](...a); }; });
-    T.sceneCard = (label, change, focus) => api.sceneCard(label, () => {
-      if (guardCam) { const c = api.camera; if (c.x === guardCam.x && c.y === guardCam.y && c.z === guardCam.z) api.camSnap(500, 280, 1); guardCam = null; }
-      change && change();
-    }, focus);
     return T;
   }
 

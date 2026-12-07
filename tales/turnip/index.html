@@ -9,6 +9,15 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png?v=moon1">
 <link rel="stylesheet" href="../../engine/tale.css?v=20261122face1">
 <script src="../../engine/book4.js?v=20261122b9"></script>
+<style>
+/* 이 동화만(2026-12-08): 세로 휴대폰에서 차례 맞히기 카드(5~6장)가 한 줄이면 폭 55~68px 로 누르는 영역 최소 80px 아래였다.
+   turnip.js 의 trayFit 이 한 줄 폭을 재서 .tn-tight(간격만 줄임: 4장, 폭 375) 또는 .tn-two(3장씩 두 줄)를 붙인다. 한 줄로 충분하면(아이패드 등) 엔진 그대로 */
+@media (orientation: portrait) {
+  #choiceTray.tn-tight { left: 8px; right: 8px; gap: 8px; }
+  #choiceTray.tn-two { flex-wrap: wrap; gap: 8px 12px; }
+  #choiceTray.tn-two .ct-b { flex: 0 0 calc((100% - 24px) / 3); }
+}
+</style>
 </head>
 <body>
 <script src="narration.js?v=20261124astra2"></script>
@@ -17,6 +26,6 @@
 <script src="../../entitlements.js?v=20261126store4"></script>
 <script src="../../audio.js?v=20261125en1"></script>
 <script src="../../engine/tale.js?v=20261124cov1"></script>
-<script src="turnip.js?v=20261124art1"></script>
+<script src="turnip.js?v=20261208pt1"></script>
 </body>
 </html>
