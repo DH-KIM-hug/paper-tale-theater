@@ -9,6 +9,27 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png?v=moon1">
 <link rel="stylesheet" href="../../engine/tale.css?v=20261122face1">
 <script src="../../engine/book4.js?v=20261122b9"></script>
+<style>
+/* 이 동화만(2026-12-08): 세로 화면 2장 떡 세기의 고르기 카드. 엔진은 카드를 한 줄에 똑같이 나눠서 떡 열 장이면 폭 28px(아이패드 69px)였다.
+   폰: 한 번에 네 장만 보인다(폭 81px 이상, 360px 보다 좁으면 세 장). 하나를 누르면 다음 떡 카드가 이어 나온다. 무대의 떡 열 개는 그대로 모두 눌린다.
+   아이패드: 다섯 장씩 두 줄(접시와 같은 자리: 뒷줄이 위, 고른 떡 자리는 빈칸). 카드 속 떡은 누르는 자리(투명 사각)만큼 작게 나와서 1.45배로 키운다.
+   body.sm-count 는 떡을 세는 동안만 붙는다(sunmoon.js) */
+@media (orientation: portrait) {
+  body.sm-notray #choiceTray { display: none !important; }   /* 하늘 동아줄 고르기: 줄이 카드 안에서 가는 선으로만 보여서 카드는 끄고 무대의 큰 줄을 누른다 */
+  body.sm-count #choiceTray .ct-b { padding: 6px; }
+  body.sm-count #choiceTray .ct-b svg { transform: scale(1.45); }
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  body.sm-count #choiceTray { left: 8px; right: 8px; gap: 6px; }
+  body.sm-count #choiceTray .ct-b:nth-child(n+5) { display: none; }
+  body.sm-count #choiceTray .ct-b { height: min(14svh, 112px); min-height: 84px; }   /* 대사 상자가 있을 때와 없을 때 카드 높이가 널뛰지 않게 한 값으로 */
+}
+@media (orientation: portrait) and (max-width: 359px) { body.sm-count #choiceTray .ct-b:nth-child(n+4) { display: none; } }
+@media (orientation: portrait) and (min-width: 701px) {
+  body.sm-count #choiceTray:not([hidden]) { display: grid; grid-template-columns: repeat(5, minmax(0, 150px)); grid-template-rows: repeat(2, clamp(84px, 8.6svh, 104px)); justify-content: center; gap: 8px 12px; }
+  body.sm-count #choiceTray .ct-b { max-width: none; height: 100%; min-height: 0; }   /* 카드 자리(몇째 줄·몇째 칸)는 sunmoon.js 가 접시의 떡 자리대로 준다 — 고른 떡 자리는 빈칸으로 남는다 */
+}
+</style>
 </head>
 <body>
 <script src="narration.js"></script>
@@ -17,6 +38,6 @@
 <script src="../../entitlements.js?v=20261126store4"></script>
 <script src="../../audio.js?v=20261125en1"></script>
 <script src="../../engine/tale.js?v=20261124cov1"></script>
-<script src="sunmoon.js?v=20261124astra1"></script>
+<script src="sunmoon.js?v=20261208pv1"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
    어둠 속 "어흥!" → 까만 화면 "꿀꺽…" 컷과 내레이션으로만 처리한다.
    호랑이는 헌 줄이 끊어져 수수밭에 엉덩방아 → 혹 달고 산으로 도망. 눈은 늘 동그랗고 순하다. */
 (() => {
+  const QS = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
   const C = { cream: '#F6ECD8', gold: '#D9A94E', persimmon: '#E8703A', bean: '#A93B32', bark: '#6B4A32', pine: '#3F6B4F',
     indigo: '#1F2A56', lav: '#8B7BB8', snow: '#F4F6FA', amber: '#F2B366', ink: '#2E241C', pink: '#E8A0A0', skin: '#F3D2B0',
     stripe: '#4A2F1E', hair: '#3D2B1F', leaf: '#6E9A5B', stone: '#9A9186', night: '#16204a' };
@@ -230,7 +231,9 @@
     const tf = (cx, cy, z) => `translate(500px,280px) scale(${z}) translate(${-cx}px,${-cy}px)`;
     let cur = tf(500, 280, 1);
     g.style.transform = cur;
+    g.__v = { cx: 500, cy: 280, z: 1 };   // 지금 향하는 자리 — 세로 시점(see)이 이 판 안 인물의 무대 자리를 셈할 때 쓴다
     g.to = async (cx, cy, z = 1, dur = 800) => {
+      g.__v = { cx, cy, z };
       const to = tf(cx, cy, z);
       if (dur) await T.anim(g, [{ transform: cur }, { transform: to }], { duration: dur, easing: 'cubic-bezier(.35,0,.25,1)' });
       g.style.transform = to; cur = to;
@@ -548,6 +551,43 @@
     el('rect', { x: 687, y: 60, width: 8, height: 420, fill: C.bark }, b);
   }
 
+  /* 세로 화면 고르기 카드 자리(2026-12-08, 구두장이와 요정 것을 그대로 가져옴): 엔진 고르기 카드 줄(#choiceTray, 화면 아래 3svh, 카드 높이 최대 132px)이 대사 상자 아래를 덮었다
+     (412×700: 두 줄 13px, 4장 영어 세 줄 42px). 카드가 뜨거나 대사 글이 바뀔 때마다 대사 상자 아래끝과 카드 줄 아래끝 사이를 재서
+     카드 높이를 그 안에 맞춘다(사이 10px, 보통 최소 88px). 88px 로도 모자라면 차례로 ① 카드 줄을 화면 아래 6px 까지 내리고 ② 대사 상자를 무대 아래 틈만큼 올리고
+     ③ 카드를 80px(누르는 영역 최소, CLAUDE.md §2)까지 줄이고 ④ 그래도 모자라면 대사 상자를 무대 아래쪽 위로 조금 더 올린다. 한 카드 줄 안에서 카드는 줄기만 한다. 무대 속 누르는 대상·엔진은 그대로 */
+  function trayFit() {
+    const tray = document.getElementById('choiceTray'), bub = document.getElementById('bubble'), stage = document.getElementById('stageWrap');
+    if (!tray || !bub || tray.dataset.fit) return;
+    tray.dataset.fit = '1';
+    const SP = 10, MIN = 88, FLOOR = 80, LOW = 'calc(env(safe-area-inset-bottom, 0px) + 6px)';
+    let st = null;   // 지금 카드 줄의 정한 값. 한 카드 줄 안에서는 카드가 줄기만 하고 다시 커지지 않는다(대사가 사라질 때 카드 크기가 널뛰지 않게)
+    const fit = () => {
+      const bs = [...tray.querySelectorAll('.ct-b')];
+      bs.forEach(b => { b.style.height = ''; b.style.minHeight = ''; });
+      tray.style.bottom = ''; bub.style.marginTop = '';
+      if (tray.hidden || !bs.length || !matchMedia('(orientation: portrait)').matches) { st = null; return; }
+      if (!st || st.b !== bs[0]) st = { b: bs[0], h: bs[0].offsetHeight, h0: bs[0].offsetHeight, low: false };
+      const on = !bub.hidden && !!bub.offsetParent;
+      const bubTop = () => bub.offsetParent.getBoundingClientRect().top + bub.offsetTop;   // 말풍선은 뜰 때 크기 애니메이션이 있어 offset 으로 잰다
+      const room = () => tray.getBoundingClientRect().bottom - (bubTop() + bub.offsetHeight) - SP;
+      if (on) {
+        if (st.low) tray.style.bottom = LOW;
+        let r = room();
+        if (r < st.h) {
+          if (r < MIN && !st.low) { st.low = true; tray.style.bottom = LOW; r = room(); }
+          const slack = Math.max(0, bubTop() - (stage ? stage.getBoundingClientRect().bottom : bubTop()) - 4);   // 무대 아래 틈
+          st.h = Math.min(st.h, r >= MIN ? r : r + slack >= MIN ? MIN : Math.max(FLOOR, r + slack));
+        }
+      }
+      if (st.low) tray.style.bottom = LOW;
+      if (st.h < st.h0) bs.forEach(b => { b.style.height = Math.round(st.h) + 'px'; b.style.minHeight = '0'; });
+      if (on) { const over = Math.ceil(st.h - room()); if (over > 0) bub.style.marginTop = -over + 'px'; }   // 남는 겹침만큼 대사 상자를 올린다
+    };
+    new MutationObserver(fit).observe(tray, { childList: true, attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(fit).observe(bub, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+    addEventListener('resize', fit);
+  }
+
   /* ================= 이야기 ================= */
   async function run(T) {
     /* 시작 음악 (2026-10-28): 첫 장면 시작에 12초 깔고, 첫 장면 전환에서 끈다. 읽어 주기는 음량 .25 */
@@ -567,9 +607,113 @@
     /* 짧은 소리 대사(귀 배지·컷 비명)가 끝난 뒤에 내레이션을 시작한다 — 엔진은 4초만 기다려서 긴 대사는 내레이터와 겹쳤다 */
     const say = async text => { await AudioFX.voiceIdle(10000); return T.say(text); };
     const stageWrap = T.root.querySelector('#stageWrap');
+    if (!T.reading()) trayFit();   // 세로 고르기 카드가 대사 상자를 덮지 않게(놀이 모드만)
+    document.body.classList.remove('sm-count', 'sm-notray');   // 떡 세기·줄 고르기 카드 표시(앞 회차에서 남았으면 지운다)
+    /* ---------- 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동') ----------
+       인물·소품은 가로와 같은 좌표에 두고(예전 세로 전용 좌표 PT·T.portrait() 분기는 없앴다. 해·달 원판 자리 OX 만 남김),
+       세로에서 보이는 무대 폭(viewWidth: 폰 약 480~630, 아이패드 약 780)만큼만 보이므로 장면 시작과 사건이 바뀔 때마다 카메라를 그쪽으로 옮긴다.
+       see(꼭, 되도록, 시간, {skip}): '꼭'(인물·[왼, 오] 범위·x 숫자)이 모두 화면 안에 들어오게 하고 남는 폭은 '되도록' 쪽으로 기울인다. 확대 1 그대로 옆으로만 옮기고,
+       무대 끝에 막혀 다른 인물이 반만 걸릴 때만 1.02~1.08 배. 가로(meet)에서는 아무것도 하지 않는다. 읽어 주기에서 화면이 꺼져 있으면 바로 옮긴다(기다리지 않음).
+       뒷마당·나무·하늘(mkView 판) 안의 인물은 그 판의 카메라(__v)를 거쳐 무대 자리로 바꿔 잰다. 본보기: tales/elves_shoemaker */
+    const P = () => T.viewWidth() < 990;
+    const VPAD = 6;
+    const aSpan = (a, other = false) => {
+      try {
+        if (!a || !a.pos || !a.pos.isConnected || !a.body) return null;
+        if (a.body.style.visibility === 'hidden' || a.body.style.display === 'none') return null;
+        let v = null;
+        for (let n = a.pos; n && n.nodeType === 1 && n.id !== 'cam'; n = n.parentNode) {
+          if (n.style && (n.style.display === 'none' || n.style.visibility === 'hidden')) return null;
+          if (other && n.style && n.style.opacity !== '' && +n.style.opacity < .05) return null;
+          if (n.__v && !v) v = n.__v;
+        }
+        const b = a.body.getBBox(); if (!b || !b.width) return null;
+        const s = a.scale || 1, k = v ? v.z : 1, cx = a.x + (a.flip || 1) * s * (b.x + b.width / 2);
+        const X = v ? 500 + k * (cx - v.cx) : cx, hw = b.width * s * k / 2;
+        return [X - hw, X + hw];
+      } catch (e) { return null; }
+    };
+    const spanOf = (it, other = false) => (Array.isArray(it) ? it : typeof it === 'number' ? [it - 14, it + 14] : aSpan(it, other));
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, sp) => (u ? [Math.min(u[0], sp[0]), Math.max(u[1], sp[1])] : [sp[0], sp[1]]), null);
+    const others = (must, skip) => {   // 반 걸림 검사 대상: '꼭'에 없는 인물. 오누이는 가까이 붙어 있으면 한 덩어리로(한 명만 화면에 남지 않게)
+      const out = [], use = a => a && !must.includes(a) && !skip.includes(a);
+      const kb = use(boy) ? aSpan(boy, true) : null, kg = use(girl) ? aSpan(girl, true) : null;
+      if (kb && kg && Math.max(kb[0], kg[0]) - Math.min(kb[1], kg[1]) < 90) out.push([Math.min(kb[0], kg[0]), Math.max(kb[1], kg[1])]);
+      else { if (kb) out.push(kb); if (kg) out.push(kg); }
+      [mom, ...TIGERS].forEach(a => { if (use(a)) { const sp = aSpan(a, true); if (sp) out.push(sp); } });
+      return out.filter(([l, r]) => r > 0 && l < 1000);
+    };
+    let lastSee = null;
+    function seeAt(must, want, o, z) {
+      const Wv = T.viewWidth() / z, hw = Wv / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      /* 반만 걸린 인물: 다 넣을 수 있으면 넣고, 아니면 다 뺀다(꼭 보일 것은 지킨다) */
+      const oth = [...others(must, o.skip || []), ...(o.extra || [])];   // extra: 인물 대신 직접 준 범위(자세가 바뀌어 폭이 달라질 인물 등)
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of oth) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: oth.some(sp => isPart(sp, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad || o.noZoom) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      lastSee = [must, want, o];
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      if (QS.get('camlog')) (window.__smCam = window.__smCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want), dur });   // 검수용(?camlog=1)
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(엔진 camTo 는 마지막으로 끝난 자리에서 출발하므로 겹치면 화면이 튄다) */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (isReadNow() && document.hidden) || (T.readInstant && T.readInstant())) { camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 판(mkView) 안의 x → 무대 x (그 판이 지금 향하는 카메라 기준) */
+    const vx = (v, x) => 500 + v.__v.z * (x - v.__v.cx);
+    /* 세로 시점 묶음(놀이·읽어 주기 공통). 숫자는 가로 좌표 그대로의 무대 자리 */
+    const SH = {
+      kitchenMom: d => see([mom], [[559, 859]], d),                               // 2장: 엄마와 (들어가는 만큼) 떡 접시
+      plate: (d = 900) => {   // 떡 접시(세는 동안). 바구니 든 엄마(183~398)까지 다 들어가면 함께, 안 들어가면 접시만
+        const Wv = T.viewWidth();
+        if (Wv >= 625 && Wv < 668) return see([[212, 398], [588, 830]], null, d, { skip: [mom] });   // 16:9 폰(보이는 폭 630쯤)은 15쯤 모자라다 → 엄마 등 쪽 끝만 조금(엄마 폭의 1할쯤) 걸치고 얼굴·바구니·접시를 한 화면에(떡이 바구니에 담기는 것이 보인다)
+        return see([[585, 833]], [[183, 398]], d, { skip: [mom], extra: [[183, 398]] });
+      },
+      hillIn: d => see([[225, 375]], [[560, 850]], d, { skip: isReadNow() ? [] : TIGERS }),   // 고개: 걸어 들어올 엄마 자리(300)와 바위 앞. 읽어 주기는 숨은 호랑이가 바위 그림 앞에 놓여(대본의 tiger:at) 귀 끝이 비치므로 그쪽은 화면 밖에 둔다
+      hillRock: (d = 800) => see([[685, 835]], [mom], d, { skip: TIGERS }),       // 바위 뒤에서 불쑥
+      hillTalk: (d = 800) => see([[555, 705]], [mom], d, { skip: TIGERS }),       // 엄마 앞에 내려선 호랑이와 엄마
+      hillTiger: (d = 700) => see([[555, 705]], null, d, { skip: TIGERS }),       // 호랑이만(엄마가 사라진 뒤)
+      hillAway: (d = 1000) => see([[640, 960]], null, d, { skip: [mom, ...TIGERS] }), // 오른쪽 길로 떠난다
+      doorShadow: d => see([[520, 720]], [boy, girl], d),                         // 창호지에 비친 호랑이 그림자
+      doorKids: d => see([boy, girl], [[507, 700]], d),                           // 방 안 오누이(왼쪽)와 문
+      doorPaw: (d = 900) => see([[410, 590]], [boy, girl], d),                    // 문틈으로 들어온 손
+      doorHole: (d = 900) => see([[300, 700]], null, d, { skip: [girl], noZoom: true }), // 창호지 구멍(읽어 주기: 구멍 옆 동생은 그대로 두고, 화면 끝에 한 줄만 걸리는 오빠는 화면 밖으로)
+      well: d => see([[378, 640], [720, 868]], null, d, { skip: TIGERS }),        // 우물 물(두 얼굴)과 들여다보는 호랑이 머리
+      sorghum: d => see([[400, 600]], null, d, { skip: TIGERS }),
+      sorghumAway: (d = 1600) => see([[640, 980]], null, d, { skip: TIGERS }),
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (P()) { if (lastSee) { const v = seeCZ(...lastSee); camSnap(v.c, 280, v.z); } } else camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
     /* ---------- 효과음 (2026-10-28 SFX 배선): 놀이=만화 효과음, 읽어 주기=조용한 장소 소리만 ---------- */
     try { AudioFX.preloadSfx(['finale_korean', 'intro_night', 'fire_crackle', 'crickets_night_1', 'crickets_night_2', 'marimba_1', 'marimba_2', 'marimba_3', 'marimba_4', 'marimba_5', 'marimba_6', 'marimba_7', 'marimba_8', 'tada', 'whistle_down', 'whistle_wobble', 'shimmer', 'daegeum']); } catch (e) { /* 소리 없이도 진행 */ }
     const isRead = () => { try { return !!T.reading(); } catch (e) { return false; } };
+    function isReadNow() { return isRead(); }
     let ambTok = 0; // 장면이 바뀌면 이전 재시도는 버린다
     const amb = (n, vol = .28, dur = 4) => { try { AudioFX.stopAmbient(.4); if (isRead()) { vol = vol * .8; dur = Math.min(dur, 5); } const tok = ++ambTok; if (!AudioFX.ambient(n, { vol, dur })) setTimeout(() => { if (tok === ambTok) { try { AudioFX.ambient(n, { vol, dur }); } catch (e) { /* 무시 */ } } }, 900); } catch (e) { /* 무시 */ } };
     const sfx = (n, v = .9) => { try { if (isRead()) v *= .8; const r = AudioFX.sfx(n, v); if (r === false) console.warn('[sfx] 아직 못 불러옴:', n); return r; } catch (e) { return false; } };
@@ -620,8 +764,7 @@
     /* --- 1. 오막살이 아침 --- */
     houseBG(T);
     const mom = mkMom(T, T.world, 610, 500, 1, { basket: false });
-    const PT = T.portrait(); // 세로 화면(양옆이 잘림)이면 인물을 가운데 쪽으로
-    let boy = mkBoy(T, T.world, PT ? 320 : 235, 510), girl = mkGirl(T, T.world, PT ? 450 : 385, 510);
+    let boy = mkBoy(T, T.world, 235, 510), girl = mkGirl(T, T.world, 385, 510);   // 세로도 가로와 같은 자리(2026-12-08), 세로는 see 로 시점만 옮긴다
     /* 대사 연출: 목소리 주인에게 카메라가 가고 화자·청자가 마주 본다.
        mkView(뒷마당·나무·하늘) 안의 배우는 좌표계가 달라서 빼고, T.world에 바로 있는 배우만 잡는다 */
     TIGERS.length = 0;
@@ -631,10 +774,14 @@
     T.director({
       cast: { mom: () => onWorld(mom), boy: () => onWorld(boy), girl: () => onWorld(girl), tiger: tigerNow },
       listener: r => r === 'tiger' ? (onWorld(mom) ? 'mom' : 'boy') : r === 'mom' ? 'boy' : tigerNow() ? 'tiger' : r === 'boy' ? 'girl' : 'boy',
+      camTo: () => { /* 세로(2026-12-08): 말하는 인물 쪽 확대는 하지 않는다 — 시점은 see 가 맡는다. 가로는 엔진이 원래 카메라를 움직이지 않는다 */ },
     });
+    see([boy, girl], [mom], 0);   // 세로 1장: 오누이(왼쪽)와 엄마(오른쪽)
     /* ================= 읽어 주기 (docs/READ_MODE.md): read_script_el.json 의 동사 → 놀이판 연출을 누르기 없이 감싼 얇은 함수 =================
        장면 차리기(set)는 놀이판 그 장면의 배경·자리·카메라를 그대로 놓는다. 호랑이·엄마·오누이는 장면마다 놀이판 자리에 선다(대본의 at 좌표는 호랑이·엄마만 따른다).
        대본의 set:tree 는 두 번 나온다(오르기 → 참기름·도끼 장면). */
+    /* 해·달 원판 자리: 가로 [260, 740]. 세로는 둘이 한 화면에 들어오게 보이는 폭 안으로 모은다(자리 바꾸기·낮밤 누르기가 한눈에 보여야 한다. 하늘에 뜬 것이라 배경과 어긋날 것이 없다) */
+    const orbX = () => { const hv = T.viewWidth() / 2; return P() ? [Math.max(260, Math.round(500 - hv + 118)), Math.min(740, Math.round(500 + hv - 114))] : [260, 740]; };
     const rs = { n: {}, tag: '', tiger: null, plateCakes: [], given: 0, hidden: false, tx: 760, hideY: 662, peekY: 415, yard: null, hideJar: null, prowl: null,
       tree: null, tt: null, oil: null, bottle: null, refl: null, bucket: null, skyV: null, ropeGood: null, rope: null, step: 0, RX: 325, sunKid: null, moonKid: null, nightVeil: null, skyRect: null, starG: null,
       night: false, rrope: null, sorg: null, peek: null };
@@ -656,12 +803,12 @@
     const rTREE_S = 1.07, rTOP = bgUrl('tree') ? { b: [935, 154], g: [825, 164] } : { b: [540, -140], g: [440, -140] };
     const rCLIMB = bgUrl('tree') ? 85 : 140, rTREE_WIDE = bgUrl('tree') ? [700, 320] : [560, 90];
     const rYARD = bgUrl('backyard') ? { x: -40, y: -250, w: 1600, h: 1600 * 992 / 1760 } : null;
-    const rYJ = rYARD ? { run1: PT ? 470 : 350, hide: [1365, 1322], hideY: 334, hideS: .7, out: [1425, 1360], run2: 30, prowl: [380, 1000] }
+    const rYJ = rYARD ? { run1: 350, hide: [1365, 1322], hideY: 334, hideS: .7, out: [1425, 1360], run2: 30, prowl: [380, 1000] }
       : { run1: 320, hide: [1110, 1050], hideY: 510, hideS: 1, out: [1330, 1250], run2: 330, prowl: [520, 900] };
     const rJAR = [[1478, 500], [1580, 500], [1590, 515], [1603, 545], [1608, 585], [1598, 625], [1585, 645]];
     const rJAR_L = [[1455, 645], [1450, 600], [1452, 560], [1465, 520], [1475, 508]];
     const rJAR_FOOT = [[1585, 670], [1455, 670]];
-    const rYardCam = nb => { const x = T.portrait() ? nb + 40 : Math.max(500, nb + 180); return rYARD ? Math.min(x, rYARD.x + rYARD.w - T.viewWidth() / 2) : x; };
+    const rYardCam = nb => { const x = Math.max(500, nb + 180); return rYARD ? Math.min(x, rYARD.x + rYARD.w - 500) : x; };   // 세로도 가로와 같은 마당 카메라(끝 = 그림 끝 - 500)
     const rScramble = (a, dir, dur = 420) => T.anim(a.body, [{ transform: 'rotate(0deg) scale(1,1)' }, { transform: `rotate(${dir * 7}deg) scale(1.07,.9)` }, { transform: `rotate(${-dir * 5}deg) scale(.96,1.05)` }, { transform: 'rotate(0deg) scale(1,1)' }], { duration: dur, easing: 'ease-in-out' });
     const rBuildTree = kidsUp => {
       T.clear(); camSnap(500, 280, 1);
@@ -671,6 +818,7 @@
         const [mx, my] = ta.at(TREE_PX.moon); el('image', { href: AS + ART.moon_plain, x: mx - 41, y: my - 40, width: 82, height: 81, opacity: .95 }, tree);
         boy = mkBoy(T, tree, kidsUp ? rTOP.b[0] : 610, kidsUp ? rTOP.b[1] : 560, 1);
         girl = mkGirl(T, tree, kidsUp ? rTOP.g[0] : 560, kidsUp ? rTOP.g[1] : 560, .92);
+        if (!kidsUp) see([boy, girl], null, 0);   // 세로: 나무 밑동의 오누이
         return;
       }
       sky(T, tree, C.indigo);
@@ -685,39 +833,54 @@
         ['rect', { x: 180, y: 330, width: 12, height: 140, fill: C.bark }], ['rect', { x: 348, y: 330, width: 12, height: 140, fill: C.bark }], ['rect', { x: 160, y: 322, width: 220, height: 16, fill: C.bark }]]);
       boy = mkBoy(T, tree, kidsUp ? rTOP.b[0] : 610, kidsUp ? rTOP.b[1] : 560, 1);
       girl = mkGirl(T, tree, kidsUp ? rTOP.g[0] : 560, kidsUp ? rTOP.g[1] : 560, .92);
+      if (!kidsUp) see([boy, girl], null, 0);
+    };
+    /* 세로 시점: 큰 나무 판(tree) — 놀이·읽어 주기 공통(판과 자리 값을 받아 쓴다) */
+    const treeShot = {
+      top: (tr, TOPv, d = 500) => see([[vx(tr, TOPv.g[0]) - 55, vx(tr, TOPv.b[0]) + 60]], null, d, { skip: [boy, girl] }),   // 가지 위(오른쪽)로 올라선 오누이
+      wide1: (tr, TOPv, d = 1400) => see([[vx(tr, 420) - 60, vx(tr, 420) + 60], [vx(tr, TOPv.g[0]) - 35, vx(tr, TOPv.b[0]) + 35]], null, d, { skip: [boy, girl, ...TIGERS] }),   // 멀리서: 우물가로 오는 호랑이와 가지 위 오누이
+      under: (tr, t, d = 0) => see([t, boy, girl], [[vx(tr, 860), vx(tr, 1030)]], d),   // 나무 아래 호랑이·가지 위 오누이·참기름 병
+      oil: (tr, d = 900) => see([[vx(tr, 860), vx(tr, 1030)]], [[vx(tr, 640) - 85, vx(tr, 760) + 85], boy, girl], d, { skip: TIGERS }),   // 참기름 병(누를 것)과 미끄러지는 기둥
+      kids: (d = 900) => see([boy, girl], null, d),   // 가지 위 오누이 가까이(호랑이가 걸리면 함께 넣는다)
+      split: () => see([[390, 561]], null, 0, { skip: [mom, boy, girl, ...TIGERS] }),   // 위아래 나눈 화면(떠는 오누이 / 도끼 호랑이)
+      near: (t, d = 900) => see([t, boy, girl], null, d),   // 도끼로 올라온 호랑이와 오누이
     };
     const rSets = {
       cottage() {
         houseBG(T);
         T.world.appendChild(mom.pos); mom.setScale(1); mom.place(610, 500); mom.face('left'); mom.P.holdBasket(false); mom.P.setCakes(0);
-        boy = mkBoy(T, T.world, PT ? 320 : 235, 510); girl = mkGirl(T, T.world, PT ? 450 : 385, 510);
+        boy = mkBoy(T, T.world, 235, 510); girl = mkGirl(T, T.world, 385, 510);
+        see([boy, girl], [mom], 0);
       },
       kitchen() {
         const [dx, dy, ry] = kitchenBG(T) ? [19, -140, 34] : [0, 0, 26];
-        T.world.appendChild(mom.pos); mom.setScale(1.4); mom.place(PT && mom.P.art ? 350 : 290, 545); mom.face('right'); mom.P.holdBasket(!mom.P.art); mom.P.setCakes(0);
+        T.world.appendChild(mom.pos); mom.setScale(1.4); mom.place(290, 545); mom.face('right'); mom.P.holdBasket(!mom.P.art); mom.P.setCakes(0);
         const plate = el('g', {}, T.world);
         el('rect', { x: 530 + dx, y: 290 + dy, width: 320, height: 160, fill: 'transparent' }, plate);
         if (!sprite(T, el('g', { transform: `translate(${690 + dx} ${400 + dy + 44})` }, plate), 'plate', 300, 120, { stretch: true }))
           T.paper(plate, [['ellipse', { cx: 690 + dx, cy: 400 + dy, rx: 110, ry, fill: C.snow, stroke: C.gold, 'stroke-width': 5 }]]);
         rs.plateCakes = [...Array(5)].map((_, k) => { const x = 590 + k * 50, y = 404; return { x: x + dx, y: y + dy, k, g: drawCake(T, plate, x + dx, y + dy, 1.6, k) }; });
+        SH.kitchenMom(0);
       },
       hill(n) {
         let rock = null;
-        if (bgUrl('hill' + n)) { rs.tx = T.portrait() ? 730 : 760; rs.hideY = 662; rs.peekY = 415; T.world.appendChild(rTiger.pos); rTiger.place(rs.tx, rs.hideY); rock = hillArt(T, n); }
+        if (bgUrl('hill' + n)) { rs.tx = 760; rs.hideY = 662; rs.peekY = 415; T.world.appendChild(rTiger.pos); rTiger.place(rs.tx, rs.hideY); rock = hillArt(T, n); }
         if (!rock) {
-          hillBG(T, n); rs.tx = T.portrait() ? 690 : 820; rs.hideY = 610; rs.peekY = 480;
+          hillBG(T, n); rs.tx = 820; rs.hideY = 610; rs.peekY = 480;
           T.world.appendChild(rTiger.pos); rTiger.place(rs.tx, rs.hideY);
           rock = drawRock(T, T.world); if (rs.tx !== 820) rock.setAttribute('transform', `translate(${rs.tx - 820} 0)`);
         }
         rTiger.face('left'); rs.tiger = rTiger;
         if (n === 0) { rTiger.P.setBelly(1); rs.given = 0; }
         T.world.appendChild(mom.pos); mom.setScale(1); mom.place(-120, 500); mom.face('right');
+        SH.hillIn(0);
       },
       door() {
         const doorArt = doorBG(T);
         tigerShadow(T, doorArt);
         el('rect', { x: -1400, y: -1400, width: 3800, height: 3400, fill: C.amber, opacity: .12 }, T.fx);
-        boy = mkBoy(T, T.world, PT ? 320 : 200, 540); girl = mkGirl(T, T.world, PT ? 450 : 340, 540);
+        boy = mkBoy(T, T.world, 200, 540); girl = mkGirl(T, T.world, 340, 540);
+        SH.doorKids(0);
       },
       backyard() {
         const yard = rs.yard = mkView(T, T.world); rs.hidden = false;
@@ -730,7 +893,7 @@
           bgCutout(T, jars, bgUrl('backyard'), rYARD, [...rJAR, ...rJAR_FOOT, ...rJAR_L]);
           rs.hideJar = el('g', {}, jars);
           bgCutout(T, rs.hideJar, bgUrl('backyard'), rYARD, [...rJAR, ...rJAR_L]);
-          if (T.portrait()) yard.to(330, 280, 1, 0);
+          see([boy, girl], null, 0);
           return;
         }
         sky(T, yard, C.indigo);
@@ -745,12 +908,13 @@
         const jar = (x, h, w) => T.paper(jars, [['path', { d: `M${x - w * .35} 510 Q${x - w * .62} ${510 - h * .5} ${x - w * .32} ${510 - h} L${x + w * .32} ${510 - h} Q${x + w * .62} ${510 - h * .5} ${x + w * .35} 510 Z`, fill: '#7A4028' }]]);
         jar(950, 140, 150); jar(1210, 130, 140);
         rs.hideJar = el('g', {}, jars); rs.hideJar.appendChild(jar(1080, 200, 190));
-        if (T.portrait()) yard.to(330, 280, 1, 0);
+        see([boy, girl], null, 0);
       },
       tree1() { rBuildTree(false); },
       tree2() {
         rBuildTree(true); rs.tree.to(...rTREE_WIDE, .58, 0);
         const t = rs.tt = mkTiger(T, rs.tree, 760, 560, 1.1); t.P.wear('scarf'); t.P.setBelly(2.4); rs.tiger = t;
+        treeShot.under(rs.tree, t, 0);
         const oil = rs.oil = el('g', {}, rs.tree);
         const oc = el('clipPath', { id: 'oilRun' }, oil); oil.__clip = el('rect', { x: 560, y: 40, width: 170, height: 0 }, oc);
         const og = el('g', { 'clip-path': 'url(#oilRun)' }, oil);
@@ -787,6 +951,7 @@
         } else T.paper(bucket, [['path', { d: 'M0 -600 V-30', stroke: '#C9B48A', 'stroke-width': 5, fill: 'none' }], ['path', { d: 'M-34 -30 H34 L26 20 H-26 Z', fill: C.bark }]]);
         bucket.setAttribute('transform', 'translate(560,-120)');
         const t = mkTiger(T, T.world, 780, bgUrl('wellTop') ? 730 : 800, 1.5); t.P.wear('scarf'); rs.tiger = t;
+        SH.well(0);
       },
       sky() {
         const skyV = rs.skyV = mkView(T, T.world); rs.step = 0;
@@ -819,6 +984,7 @@
         [[292, 300], [360, 200], [300, 90], [355, 380]].forEach(([x, y]) => el('path', { d: `M${x} ${y - 14} L${x + 4} ${y - 4} L${x + 14} ${y} L${x + 4} ${y + 4} L${x} ${y + 14} L${x - 4} ${y + 4} L${x - 14} ${y} L${x - 4} ${y - 4} Z`, fill: '#FFF3C4' }, rg));
         boy = mkBoy(T, skyV, 440, 510, 1); girl = mkGirl(T, skyV, 580, 510, .92);
         rg.style.transform = 'translateY(-900px)';
+        see([boy, girl, [300, 350]], null, 0);   // 세로: 오누이와 줄이 내려올 자리
       },
       sorghum() {
         const sorgArt = bgImage(T, T.bg, 'sorghum', { back: '#301a25' });
@@ -834,9 +1000,10 @@
           const x = -60 + i * 72, h = 300 + (i % 3) * 40;
           T.paper(front, [['path', { d: `M${x} 600 V${560 - h}`, stroke: C.pine, 'stroke-width': 7 }], ['ellipse', { cx: x, cy: 540 - h, rx: 16, ry: 32, fill: '#C98A3A' }]]);
         }
+        SH.sorghum(0);
       },
       heaven() {
-        const OX = T.portrait() ? [345, 655] : [260, 740];
+        const OX = orbX();
         const drawOrb = girlFace => (T2, g) => {
           const P = {};
           P.sun = T.el('g', {}, g);
@@ -866,6 +1033,7 @@
         rs.sunKid = mk(T, T.world, OX[0], 170, drawOrb(false), .9); rs.moonKid = mk(T, T.world, OX[1], 170, drawOrb(true), .9);
         rs.sunKid.P.set(true); rs.moonKid.P.set(false); rs.OX = OX; rs.night = false; rs.swapped = false;
         boy = rs.sunKid; girl = rs.moonKid;
+        see([[OX[0] - 112, OX[1] + 108]], null, 0, { skip: [boy, girl] });
       },
     };
     const rSetSky = day => {
@@ -890,6 +1058,12 @@
       AudioFX.whoosh();
       await Promise.all([boy.move(nb, 520, dur), girl.move(ng, 520, dur), boy.hop(24, dur), girl.hop(24, dur), rs.yard.to(rYardCam(nb), 280, 1, dur)]);
     };
+    /* 세로 시점: 뒷마당 판 — 마당 카메라는 가로와 같고, 무대 위 시점만 옮긴다 */
+    const yardShot = {
+      jar: (yd, J, d = 700) => see([[vx(yd, J.hide[1]) - 45, vx(yd, J.hide[0]) + 60]], null, d, { skip: [boy, girl] }),   // 숨는 큰 장독
+      prowl: (yd, J, d = 1300) => see([[vx(yd, J.prowl[1]) - 88, vx(yd, J.prowl[1]) + 88]], [[vx(yd, J.hide[1]) - 45, vx(yd, J.hide[0]) + 60]], d, { skip: [boy, girl, ...TIGERS] }),   // 두리번거리는 호랑이와 장독
+      out: (yd, J, d = 700) => see([[vx(yd, J.out[1]) - 55, vx(yd, J.out[0]) + 60]], null, d, { skip: [boy, girl, ...TIGERS] }),   // 장독 앞으로 나온 오누이
+    };
     const rClimb = async i => {
       const tree = rs.tree, gecko = !!(boy.P.art && artUrl('boy_gecko'));
       yeongcha(T, i); if (!rInst()) elfx('el_tree_climb', .6);
@@ -905,6 +1079,7 @@
         boy.hop(10, 420); girl.hop(10, 420);
       }
       tree.to(560, Math.max(bgUrl('tree') ? 112 : -1e9, Math.min(280, by - 60)), 1, 420);
+      if (i === 5) treeShot.top(tree, rTOP);   // 세로: 오른쪽 가지 위로
       setTimeout(() => T.pop(i % 2 || i >= 4 ? 300 : 760, 200, '영차!', C.pine), 420); // 다 올라간 뒤에 띄운다. 4·5번째는 오누이가 오른쪽 가지 끝으로 가므로 왼쪽에
       await sleep(450);
     };
@@ -947,6 +1122,7 @@
       if (verb === 'pose') {
         if (a1 === 'rope' && who === 'boy') return (async () => {
           const GAP = boy.P.art ? ROPE_GAP : 140; rs.RX = boy.P.art ? 325 : 360; rs.GAP = GAP;
+          see([[rs.RX - 82, rs.RX + 82]], null, 700, { skip: [boy, girl] });   // 세로: 동아줄을 가운데로 — 위로 긴 오르기는 세로 화면 그대로
           if (!rInst()) await Promise.all([boy.move(rs.RX, 330, 600), girl.move(rs.RX, 330 + GAP, 600)]); else { boy.place(rs.RX, 330); girl.place(rs.RX, 330 + GAP); }
           boy.P.pose('rope'); girl.P.pose('rope');
         })();
@@ -964,6 +1140,7 @@
         if (rs.tag === 'backyard') return (async () => {
           const p = rs.prowl = mkTiger(T, rs.yard, rYJ.prowl[0], 530, 1); p.P.wear('scarf'); p.P.setBelly(2.4); p.face('right');
           if (rs.yard.__noop) return;
+          yardShot.prowl(rs.yard, rYJ);
           await p.move(rYJ.prowl[1], 530, 1400);
           p.face('left'); await sleep(350); p.face('right'); await sleep(350); p.face('left');
           T.pop(rYARD ? rYJ.prowl[1] - 40 : 500, 170, '두리번두리번', C.bean);
@@ -974,7 +1151,7 @@
       if (verb === 'enter') {
         if (a1 === 'well') return (async () => {
           const tree = rs.tree;
-          if (!rInst()) await tree.to(...rTREE_WIDE, .58, 1400); else tree.to(...rTREE_WIDE, .58, 0);
+          const zo = tree.to(...rTREE_WIDE, .58, rInst() ? 0 : 1400); treeShot.wide1(tree, rTOP, 1400); await zo;
           const tg = rs.tiger = mkTiger(T, tree, -300, 560, 1.1); tg.P.wear('scarf'); tg.P.setBelly(2.4); tg.face('right');
           await tg.move(420, 560, 1500);
         })();
@@ -988,14 +1165,15 @@
           const p = rs.prowl; await p.move(rYJ.prowl[0] - 120, 530, 1300); p.pos.remove();
           boy.setScale(1); girl.setScale(.92);
           rs.yard.appendChild(boy.pos); rs.yard.appendChild(girl.pos);
+          yardShot.out(rs.yard, rYJ);
           await Promise.all([boy.move(rYJ.out[0], 520, 500), girl.move(rYJ.out[1], 520, 500), boy.hop(30, 500), girl.hop(30, 500)]);
         })();
-        if (rs.tag === 'sorghum') return (async () => { t.face('right'); AudioFX.whoosh(); await Promise.all([t.move(1250, 380, 1800, 'ease-in'), T.anim(t.body, [{ transform: 'scale(1)' }, { transform: 'scale(.5)' }], 1800)]); })();
-        return (async () => { t.face('right'); await Promise.all([t.move(1250, 500, 900, 'ease-in'), t.hop(30, 450)]); t.face('left'); })();
+        if (rs.tag === 'sorghum') return (async () => { t.face('right'); AudioFX.whoosh(); SH.sorghumAway(); await Promise.all([t.move(1250, 380, 1800, 'ease-in'), T.anim(t.body, [{ transform: 'scale(1)' }, { transform: 'scale(.5)' }], 1800)]); })();
+        return (async () => { t.face('right'); SH.hillAway(900); await Promise.all([t.move(1250, 500, 900, 'ease-in'), t.hop(30, 450)]); t.face('left'); })();
       }
       if (verb === 'wear') { t.P.wear(a1); return; }
       if (verb === 'face') { t.face(a1); return; }
-      if (verb === 'walk') { const [x, y] = String(a1).split(',').map(Number); return t.move(x, y, 1500, 'ease-in').then(() => t.face('left')); }
+      if (verb === 'walk') { const [x, y] = String(a1).split(',').map(Number); if (x > 1000 && /^hill/.test(rs.tag)) SH.hillAway(1300); return t.move(x, y, 1500, 'ease-in').then(() => t.face('left')); }
       if (verb === 'well') return;
       if (verb === 'bucket') return (async () => {
         const b = rs.bucket;
@@ -1033,13 +1211,15 @@
       const TX = rs.tx;
       await sleep(rInst() ? 0 : 250);
       if (rInst()) return;
+      if (P()) await SH.hillRock(700);   // 세로: 바위 쪽으로 먼저
       await rTiger.move(TX, rs.peekY, 380, 'ease-out'); await sleep(250);
       T.world.appendChild(rTiger.pos); AudioFX.hop();
-      await Promise.all([rTiger.move(T.portrait() ? 610 : 630, 500, 500), rTiger.hop(50, 500)]);
+      SH.hillTalk(800);   // 세로: 엄마 앞으로 내려서는 호랑이를 따라
+      await Promise.all([rTiger.move(630, 500, 500), rTiger.hop(50, 500)]);
     };
     const rAxe = async () => {
       const tree = rs.tree, tt = rs.tt;
-      if (!rInst()) await (bgUrl('tree') ? tree.to(800, 150, 1, 900) : tree.to(500, -200, 1, 900));
+      if (!rInst()) { const zc = (bgUrl('tree') ? tree.to(800, 150, 1, 900) : tree.to(500, -200, 1, 900)); treeShot.kids(); await zc; }
       const split = el('g', {}, T.fx);
       const cpT = el('clipPath', { id: 'splitTop' }, split); el('rect', { x: -1400, y: -1400, width: 3800, height: 1676 }, cpT);
       const cpB = el('clipPath', { id: 'splitBot' }, split); el('rect', { x: -1400, y: 284, width: 3800, height: 1600 }, cpB);
@@ -1056,6 +1236,7 @@
       for (let k = 0; k < 14; k++) el('image', { href: AS + ART.axe_mark, x: 440, y: 148 + k * 40, width: 30, height: 35, filter: 'url(#pp)' }, notches); // 도끼 자국 그림 (V자)
       const st = mkTiger(T, bot, 470, 580, .9); st.P.wear('scarf'); st.P.setBelly(2.4); st.P.wear('axe');
       el('rect', { x: -1400, y: 274, width: 3800, height: 12, fill: C.gold }, split);
+      treeShot.split();
       let ny = 0;
       for (let k = 0; k < 7; k++) {
         kok(T); T.pop(640, 360, '콕!', C.bean); st.P.chop(); st.hop(12, 360);
@@ -1064,28 +1245,29 @@
       }
       tr1.cancel(); tr2.cancel(); split.remove();
       tt.P.wear('axe'); tt.place(640, 240);
-      await tree.to(...rTREE_WIDE, .58, 900);
+      const zw = tree.to(...rTREE_WIDE, .58, 900); treeShot.near(tt); await zw;
     };
     const READ_ACTS = {
       set: key => { if (introDone) { if (key === 'door' || key === 'backyard' || key === 'tree' || key === 'wellTop') bgmFor('el_sunmoon_tense'); else if (key === 'sky' || key === 'sorghum' || key === 'heaven') bgmFor('el_sunmoon_bgm'); }
         if (key === 'kitchen') amb('fire_crackle', .25, 3); else if (key === 'hill2') { amb('crickets_night_1', .25, 4); daeg(); } else if (key === 'backyard') amb('crickets_night_2', .25, 4); else stopAmb(); return rSet(key); },
       daeg: () => daeg(),
       cam: (a, b) => {
+        if (P()) { if (/^hill/.test(rs.tag) && a !== 'wide' && a !== 'snap') return SH.hillTalk(600); return; }   // 세로: 대본의 가로용 카메라 대신 see 가 맡는다(확대 없음)
         if (a === 'wide') return rInst() ? camSnap(500, 280, 1) : camWide(600);
         if (a === 'snap') { const [x, y, z] = String(b).split(',').map(Number); return camSnap(x, y, z || 1); }
         let [x, y, z] = String(a).split(',').map(Number);
-        if (!T.portrait() && z > 1.3) { x = 500; y = 320; z = 1.3; }
+        if (z > 1.3) { x = 500; y = 320; z = 1.3; }
         return rInst() ? camSnap(x, y, z || 1) : camTo(x, y, z || 1, 600);
       },
       mom: (verb, a1) => {
-        if (verb === 'at') { const [x, y] = String(a1).split(',').map(Number); mom.place(x, y); return; }
+        if (verb === 'at') { const [x, y] = String(a1).split(',').map(Number); mom.place(x, y); if (rs.tag === 'kitchen') SH.kitchenMom(0); return; }
         if (verb === 'face') { mom.face(a1); return; }
         if (verb === 'wave') { wave(T, mom); return; }
-        if (verb === 'hide') { mom.pos.remove(); return; }
-        if (verb === 'basket') { if (a1 === 'on') { mom.P.holdBasket(true); mom.P.setCakes(5); mom.P.smile && mom.P.smile(); } else { mom.P.holdBasket(false); mom.P.setCakes(0); } return; }
+        if (verb === 'hide') { mom.pos.remove(); if (/^hill/.test(rs.tag)) SH.hillTiger(700); return; }
+        if (verb === 'basket') { if (a1 === 'on') { mom.P.holdBasket(true); mom.P.setCakes(5); mom.P.smile && mom.P.smile(); if (rs.tag === 'kitchen') SH.kitchenMom(1000); } else { mom.P.holdBasket(false); mom.P.setCakes(0); } return; }
         if (verb === 'walk') {
           let [x, y] = String(a1).split(',').map(Number);
-          if (/^hill/.test(rs.tag) && x < 1000) x = T.portrait() ? 370 : 300;
+          if (/^hill/.test(rs.tag) && x < 1000) x = 300;
           if (x > 1000) mom.face('right');
           return mom.move(x, y, x > 1000 ? (rs.tag === 'cottage' ? 1800 : 1400) : 1500);
         }
@@ -1098,6 +1280,7 @@
         n = +n;
         return (async () => {
           if (rs.tag === 'kitchen') {
+            if (P()) await SH.plate(800);   // 세로: 떡 접시 쪽으로(받은 뒤 mom:basket:on 에서 엄마에게 돌아간다)
             for (let i = 0; i < n && i < rs.plateCakes.length; i++) {
               const c = rs.plateCakes[i], [x1, y1] = rToBasket(i);
               if (rInst() || sfx('marimba_' + Math.min(8, i + 1), .8) === false) T.tone(500 + i * 90, .15, { type: 'triangle', vol: .18 });
@@ -1125,12 +1308,13 @@
             T.paper(paw, [['ellipse', { cx: 0, cy: 10, rx: 70, ry: 62, fill: C.snow }], ['ellipse', { cx: 0, cy: 20, rx: 28, ry: 20, fill: C.pink }]]);
             [-40, -14, 14, 40].forEach(x => { el('ellipse', { cx: x, cy: -44, rx: 16, ry: 18, fill: C.snow, stroke: '#CFC8BA', 'stroke-width': 3 }, paw); el('path', { d: `M${x - 6} -58 L${x} -86 L${x + 6} -58 Z`, fill: C.ink }, paw); });
           }
-          AudioFX.slide();
+          AudioFX.slide(); SH.doorPaw();
           await T.anim(paw, [{ transform: 'translate(500px,320px) scale(.1)' }, { transform: 'translate(500px,320px) scale(1.2)' }], { duration: 600, easing: 'cubic-bezier(.3,1.6,.5,1)' });
           paw.setAttribute('transform', 'translate(500,320) scale(1.2)'); paw.style.transform = '';
         })();
         if (verb === 'hole') return (async () => {
           if (rs.paw) { rs.paw.remove(); rs.paw = null; }
+          SH.doorHole();
           const cp = el('clipPath', { id: 'peekHole' }, T.world), circ = el('circle', { cx: 500, cy: 300, r: 0 }, cp);
           const inside = el('g', { 'clip-path': 'url(#peekHole)' }, T.world);
           const fu = artUrl('peek_fur'), eu = artUrl('peek_eye');
@@ -1158,6 +1342,7 @@
           AudioFX.slide();
           const yard = rs.yard, jarsG = rs.hideJar.parentNode;
           yard.insertBefore(boy.pos, jarsG); yard.insertBefore(girl.pos, jarsG);
+          yardShot.jar(yard, rYJ);
           await Promise.all([boy.move(rYJ.hide[0], rYJ.hideY, 500), girl.move(rYJ.hide[1], rYJ.hideY, 500), boy.hop(40, 500), girl.hop(40, 500)]);
           boy.setScale(rYJ.hideS); girl.setScale(rYJ.hideS * .92); rs.hidden = true;
         })();
@@ -1166,7 +1351,9 @@
           const tree = rs.tree;
           if (rs.n.tree === 1 || rs.tag !== 'tree') { boy.P.pose('stand'); girl.P.pose('stand'); }
           boy.place(rTOP.b[0], rTOP.b[1]); girl.place(rTOP.g[0], rTOP.g[1]);
-          if (!rInst()) await tree.to(...rTREE_WIDE, .58, 1400); else tree.to(...rTREE_WIDE, .58, 0);
+          const zo = tree.to(...rTREE_WIDE, .58, rInst() ? 0 : 1400);
+          if (rs.n.tree === 1) treeShot.wide1(tree, rTOP, 1400); else treeShot.under(tree, rs.tt, 0);
+          await zo;
         })();
         if (verb === 'rope') return (async () => {
           const RX = rs.RX, GAP = rs.GAP || ROPE_GAP;
@@ -1180,7 +1367,7 @@
       })(),
       oil: () => (async () => {
         const bottle = rs.bottle;
-        if (!rInst()) await rs.tree.to(700, 300, .85, 900);
+        if (!rInst()) { const zi = rs.tree.to(700, 300, .85, 900); treeShot.oil(rs.tree); await zi; }
         await T.anim(bottle, [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-60deg)' }], 400);
         bottle.style.transform = 'rotate(-60deg)'; AudioFX.slide();
         for (let hgt = 0; hgt <= 540; hgt += 27) { rs.oil.__clip.setAttribute('height', hgt); await sleep(16); }
@@ -1229,6 +1416,22 @@
       pop: spec => { const [x, y, ...w] = String(spec).split(','); T.pop(+x, +y, w.join(','), C.bean); },
       shake: () => T.shake(),
     };
+    /* 읽어 주기 세로 시점: 동사가 없는 줄에서 시점을 바꿀 곳 — 세트 이름 → 그 세트가 놓인 뒤 몇 번째 줄(0부터). 한·영 대본의 줄 수·동사가 같다.
+       말하기를 기다리게 하지 않는다(see 는 기다리지 않고, 화면이 꺼져 있으면 바로 놓는다) */
+    const R_CUE = {
+      cottage: { 4: () => see([mom], [boy, girl], 1000), 5: () => see([boy, girl], null, 1100) },   // "엄마가 말했어요" → 집에 남은 오누이
+      door: { 1: () => SH.doorShadow(1100), 3: () => SH.doorKids(1100) },         // 문밖 호랑이 그림자 → 고개를 갸웃하는 오누이
+    };
+    if (T.reading()) {
+      const say0 = T.say; let cueKey = '', cueN = 0;
+      T.say = function (text, o) {
+        const k = rs.tag + (rs.n[rs.tag] || 0);
+        if (k !== cueKey) { cueKey = k; cueN = 0; }
+        const f = (R_CUE[rs.tag] || {})[cueN++];
+        if (f && P()) { try { f(); } catch (e) { /* 시점 실패는 무시 */ } }
+        return say0.call(this, text, o);
+      };
+    }
     if (T.reading()) intro.go(300); // 시작 음악 (읽어 주기)
     if (T.reading()) { const rr = await T.readPlay(READ_ACTS); await finaleWait(); stopAmb(); bgmOff(2); return rr; }
 
@@ -1242,6 +1445,7 @@
       await sleep(500);
     }
     wave(T, mom);
+    see([mom], [boy, girl], 900);   // 세로: 말하는 엄마 쪽으로(오누이도 들어가면 함께)
     await say('엄마가 말했어요. "문 꼭 잠그고 엄마 기다려라~"');
     mom.face('right');
     await mom.move(1180, 500, 1800);
@@ -1259,7 +1463,8 @@
       T.clear();
       // 그림 부엌: 상 위의 그림 떡 접시를 이 접시가 덮는다 (떡이 줄면 그림 떡도 안 보이게)
       const [dx, dy, ry] = kitchenBG(T) ? [19, -140, 34] : [0, 0, 26];
-      T.world.appendChild(mom.pos); mom.setScale(1.4); mom.place(PT && mom.P.art ? 350 : 290, 545); mom.face('right'); mom.P.holdBasket(!mom.P.art); mom.P.setCakes(0); // 그림: 첫 떡이 닿으면 바구니를 든다
+      T.world.appendChild(mom.pos); mom.setScale(1.4); mom.place(290, 545); mom.face('right'); mom.P.holdBasket(!mom.P.art); mom.P.setCakes(0); // 그림: 첫 떡이 닿으면 바구니를 든다
+      SH.kitchenMom(0);   // 세로: 엄마와 (들어가는 만큼) 떡 접시
       const plate = el('g', { id: 'plate' }, T.world);
       el('rect', { x: 530 + dx, y: 290 + dy, width: 320, height: 160, fill: 'transparent' }, plate);
       // 그림 나무 접시 (없으면 흰 접시)
@@ -1286,8 +1491,15 @@
     const showBasket = () => mom.P.setCakes(Math.min(5, Math.ceil(inBasket * 5 / TOTAL))); // 바구니 그림은 5칸 — 비율로 보여준다
     /* 세기 (2026-10-19): 접시 위 떡을 아이가 한 개씩 골라 누른다. 누를 때마다 "하나! 둘! …" — 하나에 하나씩 짝지어 세기 */
     const left = plateCakes.map((c, k) => ({ ...c, k }));
+    SH.plate(900);   // 세로: 떡 접시(누를 것) 쪽으로. 떡은 화면 밖 엄마 바구니로 날아가고, 다 세면 엄마에게 돌아간다
+    document.body.classList.add('sm-count');   // 세로 고르기 카드: 떡 열 장이 한 줄(폭 28px)이던 것을 폰 네 장씩·아이패드 두 줄로(index.html 의 동화 한정 CSS)
     for (let i = 1; i <= 10; i++) {
-      const pickCake = () => T.choose(left.map(c => ({ el: c.g, ok: true, c })), { prompt: '떡을 하나씩 톡 눌러 봐요!' });
+      const pickCake = () => {
+        const opts = left.map(c => ({ el: c.g, ok: true, c }));
+        const pr = T.choose(opts, { prompt: '떡을 하나씩 톡 눌러 봐요!' });
+        opts.forEach(o => { if (o._tb) { o._tb.style.gridColumn = String(o.c.k % 5 + 1); o._tb.style.gridRow = o.c.k < 5 ? '2' : '1'; } });   // 세로 아이패드 카드 두 줄: 접시의 떡 자리 그대로(앞줄이 아래). 폰(한 줄 네 장)에서는 쓰이지 않는다
+        return pr;
+      };
       const pick = await (i === 1 ? T.ask('"수고했어요. 떡 가져가요!" 떡을 하나씩 톡! 세면서 담아요.', pickCake) : pickCake());
       const c = pick.c; left.splice(left.indexOf(c), 1); c.g.setAttribute('opacity', 0); c.g.style.pointerEvents = 'none';   // 사라진 떡이 이웃 떡 누름을 가로채지 않게
       const [x1, y1] = toBasket(i - 1);
@@ -1296,7 +1508,9 @@
       T.pop(c.x, c.y - 90, NUMS[i - 1] + '!', C.bean);
       await fly(c.x, c.y, x1, y1, 1.8, 450, c.k).then(() => { inBasket = Math.round(TOTAL * i / 10); showBasket(); mom.P.holdBasket(true); AudioFX.pop(); });
     }
+    document.body.classList.remove('sm-count');
     sfx('tada', .7);
+    SH.kitchenMom(1000);   // 세로: 떡을 가득 받은 엄마에게
     await sleep(700);
     mom.P.smile();
     await say('떡을 바구니 가득 받았어요! "우리 아이들이 좋아하겠다!" 엄마는 서둘러 집으로 떠났어요.');
@@ -1349,42 +1563,44 @@
         rock = null;
         if (bgUrl('hill' + n)) {
           // 그림 속 바위(무대 x 630~990, 꼭대기 y≈230~250) 뒤: 귀 끝까지 숨도록 조금 더 아래에서 기다린다
-          TX = T.portrait() ? 730 : 760; hideY = 662; peekY = 415;
+          TX = 760; hideY = 662; peekY = 415;
           T.world.appendChild(tiger.pos); tiger.place(TX, hideY);
           rock = hillArt(T, n);
         }
         if (!rock) {
           hillBG(T, n);
-          TX = T.portrait() ? 690 : 820; hideY = 610; peekY = 480; // 세로 화면: 호랑이가 보이는 폭 안에서 불쑥
+          TX = 820; hideY = 610; peekY = 480;
           T.world.appendChild(tiger.pos); tiger.place(TX, hideY);
           rock = drawRock(T, T.world);
           if (TX !== 820) rock.setAttribute('transform', `translate(${TX - 820} 0)`);
         }
         T.world.appendChild(mom.pos); mom.setScale(1); mom.place(-120, 500); mom.face('right');
+        SH.hillIn(0);   // 세로: 엄마가 걸어 들어올 자리와 바위 앞
       });
-      const momWalk = mom.move(T.portrait() ? 370 : 300, 500, 1500); // 고개를 넘는다는 말과 함께 걸어 들어온다
+      const momWalk = mom.move(300, 500, 1500); // 고개를 넘는다는 말과 함께 걸어 들어온다
       if (n === 0) await say('해가 뉘엿뉘엿 지고 있어요. 엄마가 첫째 고개를 넘어요.');
       else if (n === 1) await say('하늘이 붉어졌어요. 엄마가 둘째 고개를 넘어요.');
       else await say('깜깜한 밤이 되었어요. 엄마가 셋째 고개를 넘어요.');
       await momWalk;
-      await sleep(300);
+      await Promise.all([sleep(300), P() ? SH.hillRock(800) : null]);   // 세로: 호랑이가 숨은 바위 쪽으로 먼저 옮긴다
       AudioFX.pop_out(); tigerSneak();
       await tiger.move(TX, peekY, 380, 'ease-out');
-      T.pop(T.portrait() ? Math.min(TX, 590) : TX, 190, n ? '또 왔어!' : '불쑥!', C.bean); // 호랑이가 다 솟은 뒤, 머리 위(250→190)에 띄워 귀를 덮지 않게
+      T.pop(TX, 190, n ? '또 왔어!' : '불쑥!', C.bean); // 호랑이가 다 솟은 뒤, 머리 위(250→190)에 띄워 귀를 덮지 않게
       await sleep(250);
       T.world.appendChild(tiger.pos); AudioFX.hop();
-      await Promise.all([tiger.move(T.portrait() ? 610 : 630, 500, 500), tiger.hop(50, 500)]);
-      await camTo(T.portrait() ? 630 : 500, T.portrait() ? 330 : 320, T.portrait() ? 1.6 : 1.3, 600); // (기계음 으르렁은 뺐다: 호랑이 목소리 "어흥!"과 겹침)
+      const toTalk = SH.hillTalk(800);   // 세로: 엄마 앞으로 내려서는 호랑이를 따라 — 엄마와 호랑이가 한 화면에
+      await Promise.all([tiger.move(630, 500, 500), tiger.hop(50, 500)]);
+      if (P()) await toTalk; else await camTo(500, 320, 1.3, 600); // (기계음 으르렁은 뺐다: 호랑이 목소리 "어흥!"과 겹침)
       const ask = ASKS[n];
       if (n < 2) {
         await say(`"어흥! 떡 ${CNT[ask - 1]} 개 주면 안 잡아먹지!"`);
-        await camWide(600);
+        if (!P()) await camWide(600);
         const bub = askBubble(ask);
         await pickPlate(ask, n === 0 ? 5 : 10, '호랑이 말풍선의 떡이랑 똑같이 생긴 접시를 골라요!', `호랑이가 떡 ${CNT[ask - 1]} 개를 달래요. 어느 접시를 줄까요?`);
         bub.remove();
       } else {
         await say('"어흥! 남은 떡 몽땅 주면 안 잡아먹지!"');
-        await camWide(600);
+        if (!P()) await camWide(600);
         // 바구니에 남은 떡을 보여주고, 나머지는 몇 개인지 고른다
         const ui = document.getElementById('stage');
         const left = el('g', {}, ui);
@@ -1408,7 +1624,7 @@
       }
       AudioFX.gulp && AudioFX.gulp();
       await say([`호랑이는 떡 ${CNT[ASKS[0] - 1]} 개를 꿀꺽! 배가 볼록해졌어요.`, `떡 ${CNT[ASKS[1] - 1]} 개를 또 꿀꺽! 배가 더 볼록해졌어요.`, '남은 떡을 몽땅 꿀꺽! 배가 빵빵해졌어요!'][n]);
-      if (n < 2) { AudioFX.whoosh(); tiger.face('right'); await Promise.all([tiger.move(1250, 500, 900, 'ease-in'), tiger.hop(30, 450)]); tiger.face('left'); mom.face('right'); await mom.move(1180, 500, 1400); }
+      if (n < 2) { AudioFX.whoosh(); tiger.face('right'); SH.hillAway(900); await Promise.all([tiger.move(1250, 500, 900, 'ease-in'), tiger.hop(30, 450)]); tiger.face('left'); mom.face('right'); await mom.move(1180, 500, 1400); }
     }
 
     /* --- 5. 떡이 떨어지자 (원작: 엄마를 잡아먹는다 — 화면에는 보여주지 않는다) --- */
@@ -1424,6 +1640,7 @@
       cutVoice('cut_roar');
     }, { sfx: 'boom', hold: 2400 }));
     mom.pos.remove();
+    SH.hillTiger(700);   // 세로: 혼자 남은 호랑이
     AudioFX.gulp && AudioFX.gulp();
     await T.cut(svg => {
       el('rect', { width: 400, height: 300, fill: '#0b0a1a' }, svg);
@@ -1439,6 +1656,7 @@
     }, { sfx: 'whoosh', hold: 2600 });
     await say('호랑이는 엄마 옷을 입고, 오누이가 기다리는 집으로 갔어요.');
     tiger.face('right');
+    SH.hillAway(1300);
     await tiger.move(1250, 480, 1500, 'ease-in');
     tiger.face('left');
 
@@ -1451,12 +1669,14 @@
       // 문밖 호랑이 그림자: 그림 문이면 오른쪽 가운데 문 창호지(무대 x 512~692)에 비친다
       tigerShadow(T, doorArt);
       el('rect', { x: -1400, y: -1400, width: 3800, height: 3400, fill: C.amber, opacity: .12 }, T.fx);
-      T.world.appendChild(boy.pos); boy.place(PT ? 320 : 200, 540);
-      T.world.appendChild(girl.pos); girl.place(PT ? 450 : 340, 540);
+      T.world.appendChild(boy.pos); boy.place(200, 540);
+      T.world.appendChild(girl.pos); girl.place(340, 540);
+      SH.doorShadow(0);   // 세로: 먼저 창호지에 비친 호랑이 그림자(오누이가 다 들어가면 함께)
     });
     AudioFX.thud(); await sleep(250); AudioFX.thud(); // (기계음 호랑이 소리는 뺐다: 호랑이 목소리와 겹침)
     [0, 260, 520].forEach(t => setTimeout(() => AudioFX.sfx('knock'), t));
     await say('똑똑똑. "얘들아~ 엄마 왔다. 문 열어라~" 걸걸한 목소리예요.');
+    SH.doorKids(1100);   // 세로: 귀 기울이는 오누이 쪽으로
     await say('두 목소리를 들어 봐요. 하나는 진짜 엄마, 하나는 가짜예요.');
     /* 진짜 목소리로 고르기: 엄마(재선)와 엄마 흉내 내는 호랑이(학철)가 같은 말을 한다.
        그림으로는 알 수 없게 두 배지는 똑같은 귀 모양 + 번호만, 엄마 쪽은 매번 섞는다. 누르면 다시 듣는다 */
@@ -1494,6 +1714,7 @@
       T.clear();
       // 그림: 창호지 문 두 짝이 가운데(x 500)에서 만나고 그 틈이 살짝 벌어져 있다 (조금 가까이: 배율 1)
       // 그림: 닫힌 문 — 가운데 이음매(x 500)가 살짝 벌어져 그 틈으로 손이 들어온다
+      see([[410, 590]], null, 0);   // 세로: 문 가운데 이음매(손이 들어오는 자리)
       if (bgImage(T, T.bg, 'door', { back: '#8a7660' })) return; // 이음매는 그림에 있다
       sky(T, T.bg, '#C9A77A');
       T.paper(T.bg, [['rect', { x: -300, y: -300, width: 790, height: 1200, fill: C.cream }], ['rect', { x: 510, y: -300, width: 790, height: 1200, fill: C.cream }]]);
@@ -1548,6 +1769,7 @@
     let peekCircle, rim, eye, spot;
     await T.sceneCard('창호지 구멍', () => {
       T.clear();
+      see([[300, 700]], null, 0);   // 세로: 구멍 자리
       // 그림: 창호지 문에 바짝 다가간 모습 (배율 1.25, 문 한 짝 가운데가 구멍 자리 x 500)
       // 그림: 닫힌 문의 창호지에 바짝 다가간 모습 (구멍 자리 500,300 = 오른쪽 가운데 문 창호지)
       if (bgUrl('door')) { el('rect', { x: -1400, y: -1400, width: 3800, height: 3400, fill: '#5a4a48' }, T.bg); place(T, T.bg, bgUrl('door'), DOOR_PEEK); }
@@ -1595,15 +1817,15 @@
     /* 뒷마당 그림 한 장(왼쪽 초가 모퉁이 → 마당 → 오른쪽 돌 장독대·감나무)을 1600 폭으로 깔고 카메라가 따라간다.
        오누이는 마당(땅 y 520)을 달려 장독대 위, 맨 오른쪽 앞 큰 장독(무대 x 1283~1423) 뒤에 작아져서(원근) 숨는다. 그림 끝 x=1560 */
     const YARD = bgUrl('backyard') ? { x: -40, y: -250, w: 1600, h: 1600 * 992 / 1760 } : null;
-    const YJ = YARD ? { run1: T.portrait() ? 470 : 350, hide: [1365, 1322], hideY: 334, hideS: .7, out: [1425, 1360], run2: 30, prowl: [380, 1000] }
+    const YJ = YARD ? { run1: 350, hide: [1365, 1322], hideY: 334, hideS: .7, out: [1425, 1360], run2: 30, prowl: [380, 1000] }
       : { run1: 320, hide: [1110, 1050], hideY: 510, hideS: 1, out: [1330, 1250], run2: 330, prowl: [520, 900] };
     /* 맨 앞 큰 장독 (원본 픽셀): 뚜껑 → 어깨 → 몸통 → 밑동. 가림막은 밑동 아래 장독대 윗면까지 (발이 안 보이게) */
     const JAR = [[1478, 500], [1580, 500], [1590, 515], [1603, 545], [1608, 585], [1598, 625], [1585, 645]];
     const JAR_L = [[1455, 645], [1450, 600], [1452, 560], [1465, 520], [1475, 508]];
     const JAR_FOOT = [[1585, 670], [1455, 670]];
-    const yardCam = nb => {
-      const x = T.portrait() ? nb + 40 : Math.max(500, nb + 180);
-      return YARD ? Math.min(x, YARD.x + YARD.w - T.viewWidth() / 2) : x;
+    const yardCam = nb => {   // 세로도 가로와 같은 마당 카메라(끝 = 그림 끝 - 500). 세로는 그 위에서 see 로 시점만 옮긴다
+      const x = Math.max(500, nb + 180);
+      return YARD ? Math.min(x, YARD.x + YARD.w - 500) : x;
     };
     await T.sceneCard('뒷마당', () => {
       amb('crickets_night_2', .25, 4);
@@ -1620,7 +1842,7 @@
         bigJar = bgCutout(T, jars, bgUrl('backyard'), YARD, [...JAR, ...JAR_FOOT, ...JAR_L]);
         hideJar = el('g', {}, jars);
         bgCutout(T, hideJar, bgUrl('backyard'), YARD, [...JAR, ...JAR_L]);
-        if (T.portrait()) yard.to(330, 280, 1, 0); // 세로 화면: 오누이가 보이게 마당 왼쪽부터
+        see([boy, girl], null, 0);   // 세로: 뒷문 앞 오누이(마당 왼쪽)
         return;
       }
       sky(T, yard, C.indigo);
@@ -1643,7 +1865,7 @@
       jar(950, 140, 150); jar(1210, 130, 140);
       hideJar = el('g', {}, jars);
       bigJar = jar(1080, 200, 190); hideJar.appendChild(bigJar);
-      if (T.portrait()) yard.to(330, 280, 1, 0); // 세로 화면: 오누이가 보이게 마당 왼쪽부터
+      see([boy, girl], null, 0);
     });
     await say('오누이는 뒷문으로 살금살금 나왔어요.');
     const run2 = async (dx, dur = 560) => {
@@ -1661,6 +1883,7 @@
       AudioFX.slide();
       const jarsG = hideJar.parentNode;
       yard.insertBefore(boy.pos, jarsG); yard.insertBefore(girl.pos, jarsG);
+      yardShot.jar(yard, YJ);   // 세로: 숨을 큰 장독 쪽으로
       // 장독대 위로 폴짝 → 큰 장독 뒤에 (그림 장독대는 안쪽이라 원근으로 작아진다)
       await Promise.all([boy.move(YJ.hide[0], YJ.hideY, 500), girl.move(YJ.hide[1], YJ.hideY, 500), boy.hop(40, 500), girl.hop(40, 500)]);
       boy.setScale(YJ.hideS); girl.setScale(YJ.hideS * .92);
@@ -1669,6 +1892,7 @@
     await hiding;
     prowl = mkTiger(T, yard, YJ.prowl[0], 530, 1);
     prowl.P.wear('scarf'); prowl.P.setBelly(2.4); prowl.face('right');
+    yardShot.prowl(yard, YJ);   // 세로: 마당으로 들어오는 호랑이와 장독
     await prowl.move(YJ.prowl[1], 530, 1400);
     prowl.face('left'); await sleep(350); prowl.face('right'); await sleep(350); prowl.face('left');
     T.pop(YARD ? YJ.prowl[1] - 40 : 500, 170, '두리번두리번', C.bean);
@@ -1677,6 +1901,7 @@
     prowl.pos.remove();
     boy.setScale(1); girl.setScale(.92);
     yard.appendChild(boy.pos); yard.appendChild(girl.pos); // 장독 앞으로 나온다
+    yardShot.out(yard, YJ);
     await Promise.all([boy.move(YJ.out[0], 520, 500), girl.move(YJ.out[1], 520, 500), boy.hop(30, 500), girl.hop(30, 500)]);
     await say('휴~ 이제 우물가 큰 나무로 달려가요!');
     const runYard2 = _ => run2(YJ.run2);
@@ -1703,6 +1928,7 @@
         well = el('g', {}, tree); // 우물은 그림 속에
         boy = mkBoy(T, tree, kidsUp ? TOP.b[0] : 610, kidsUp ? TOP.b[1] : 560, 1);
         girl = mkGirl(T, tree, kidsUp ? TOP.g[0] : 560, kidsUp ? TOP.g[1] : 560, .92);
+        if (!kidsUp) see([boy, girl], null, 0);   // 세로: 나무 밑동의 오누이
         return;
       }
       sky(T, tree, C.indigo);
@@ -1717,6 +1943,7 @@
         ['rect', { x: 180, y: 330, width: 12, height: 140, fill: C.bark }], ['rect', { x: 348, y: 330, width: 12, height: 140, fill: C.bark }], ['rect', { x: 160, y: 322, width: 220, height: 16, fill: C.bark }]]);
       boy = mkBoy(T, tree, kidsUp ? TOP.b[0] : 610, kidsUp ? TOP.b[1] : 560, 1);
       girl = mkGirl(T, tree, kidsUp ? TOP.g[0] : 560, kidsUp ? TOP.g[1] : 560, .92);
+      if (!kidsUp) see([boy, girl], null, 0);
     };
     await T.sceneCard('우물가 큰 나무', () => buildTree(false));
     /* 도마뱀처럼 꼼지락: 한 칸 오르며 좌우로 살랑(번갈아 몇 도) + 살짝 납작했다 펴짐. 발끝(0,0)이 기준 */
@@ -1738,6 +1965,7 @@
         moving = Promise.all([boy.move(i === 5 ? TOP.b[0] : 610, by, 420), girl.move(i === 5 ? TOP.g[0] : 560, gy, 420), boy.hop(10, 420), girl.hop(10, 420)]);
       }
       tree.to(560, Math.max(bgUrl('tree') ? 112 : -1e9, Math.min(280, by - 60)), 1, 420); // 그림 나무: 그림 위끝(y≈-168) 밖이 안 보이게
+      if (i === 5) treeShot.top(tree, TOP);   // 세로: 오른쪽 가지 위로 올라서는 오누이를 따라
       setTimeout(() => T.pop(i % 2 || i >= 4 ? 300 : 760, 200, '영차!', C.pine), 420); // 다 올라간 뒤에 띄운다. 4·5번째는 오누이가 오른쪽 가지 끝으로 가므로 왼쪽에
       return moving; // 동생은 0.23초 늦게 따라 오른다 — 다 오른 뒤에 다음 칸(안 기다리면 앞 칸 움직임이 꼭대기 자리를 덮어써 동생이 기둥 앞에 떠 있었다)
     };
@@ -1745,7 +1973,7 @@
     for (let i = 1; i <= 5; i++) { await climbTree(i); await sleep(250); }
     await sleep(600);
     await say('오누이는 나무 꼭대기까지 올라갔어요!');
-    await tree.to(...TREE_WIDE, .58, 1400);
+    { const zo = tree.to(...TREE_WIDE, .58, 1400); treeShot.wide1(tree, TOP, 1400); await zo; }   // 세로: 멀어지는 동안 우물가(호랑이가 올 자리)와 가지 위 오누이가 함께 보이는 쪽으로
     const tg = mkTiger(T, tree, -300, 560, 1.1);
     tg.P.wear('scarf'); tg.P.setBelly(2.4); tg.face('right');
     await tg.move(420, 560, 1500);
@@ -1788,6 +2016,7 @@
       const t = mkTiger(T, T.world, 780, bgUrl('wellTop') ? 730 : 800, 1.5);
       t.P.wear('scarf');
       tHead = t;
+      SH.well(0);   // 세로: 우물 물(두 얼굴·누를 것)과 들여다보는 호랑이 머리
     });
     await say('호랑이가 우물 속을 들여다봤어요. 우물 물에 오누이 얼굴이 비쳤거든요!');
     await say('"두레박으로 건져야지~" 영차!');
@@ -1835,11 +2064,12 @@
         ['rect', { x: 905, y: 470, width: 80, height: 40, rx: 6, fill: C.cream }],
         ['text', { x: 945, y: 499, 'text-anchor': 'middle', 'font-size': 22, fill: C.bark, 'font-family': "'Pretendard Variable', Pretendard, sans-serif", text: T.tr('참기름') }]]);
       origin(bottle, 945, 470);
+      treeShot.under(tree, t, 0);   // 세로: 나무 아래 호랑이·가지 위 오누이·참기름 병
     });
     const tt = T.world.__t;
     await say('호랑이가 올려다보며 물었어요. "얘들아, 거기 어떻게 올라갔니?"');
     await say('오빠가 꾀를 냈어요. "참기름 바르고 올라왔지!"');
-    await tree.to(700, 300, .85, 900);
+    { const zi = tree.to(700, 300, .85, 900); treeShot.oil(tree); await zi; }   // 세로: 참기름 병(누를 것)과 호랑이가 미끄러질 기둥
     await T.ask('참기름 병을 톡 눌러서 나무에 발라 줘요!', () => T.tap(bottle, { prompt: '참기름 병을 톡!' }));
     await T.anim(bottle, [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-60deg)' }], 400);
     bottle.style.transform = 'rotate(-60deg)';
@@ -1856,7 +2086,7 @@
       await sleep(250);
     }
     await say('미끌 쭈르륵! 호랑이는 자꾸자꾸 미끄러졌어요.');
-    await (bgUrl('tree') ? tree.to(800, 150, 1, 900) : tree.to(500, -200, 1, 900)); // 가지 위 오누이 가까이
+    { const zc = (bgUrl('tree') ? tree.to(800, 150, 1, 900) : tree.to(500, -200, 1, 900)); treeShot.kids(); await zc; } // 가지 위 오누이 가까이
     await say('그때 동생이 깔깔 웃으며 말해 버렸어요. "도끼로 콕콕 찍고 올라왔지~"');
     await say('오빠가 "쉿!" 했지만… 벌써 들어 버렸어요!');
 
@@ -1883,6 +2113,7 @@
     const st = mkTiger(T, bot, 470, 580, .9);
     st.P.wear('scarf'); st.P.setBelly(2.4); st.P.wear('axe');
     el('rect', { x: -1400, y: 274, width: 3800, height: 12, fill: C.gold }, split);
+    treeShot.split();   // 세로: 나눈 화면 가운데(위 오누이·아래 호랑이)
     Narrator.speak('호랑이가 도끼로 콕콕 찍으며 올라와요! 오누이는 덜덜 떨었어요.');
     let ny = 0;
     for (let k = 0; k < 7; k++) {
@@ -1896,7 +2127,7 @@
     split.remove();
     tt.P.wear('axe');
     tt.place(640, 240);
-    await tree.to(...TREE_WIDE, .58, 900);
+    { const zw = tree.to(...TREE_WIDE, .58, 900); treeShot.near(tt); await zw; }
     boy.P.pose('hug'); girl.P.pose('hug');
     const tr3 = tremble(boy), tr4 = tremble(girl);
     daeg(); // 하늘에 비는 오누이 — 대금
@@ -1948,12 +2179,14 @@
         ['path', { d: 'M675 440 L660 470 M675 440 L676 474 M675 440 L692 468 M671 250 L650 244 M680 330 L700 324', stroke: '#9A8466', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }],
         ['rect', { x: 664, y: 120, width: 22, height: 26, rx: 4, fill: '#7A6A52' }]]);
       boy = mkBoy(T, skyV, 440, 510, 1); girl = mkGirl(T, skyV, 580, 510, .92);
+      see([boy, girl, [300, 350], [655, 695]], null, 0);   // 세로: 오누이와 줄 두 개가 내려올 자리(누를 것)
       ropeGood.style.transform = 'translateY(-900px)'; ropeBad.style.transform = 'translateY(-900px)';
       ropeBad.style.transformBox = 'fill-box'; ropeBad.style.transformOrigin = '50% 100%'; // 삐걱 흔들림이 줄 아래끝 기준으로 (멀리 휘청이지 않게)
     });
     ropeDown();
     await Promise.all([T.anim(ropeGood, [{ transform: 'translateY(-900px)' }, { transform: 'translateY(0)' }], { duration: 1500, easing: 'ease-out' }),
       T.anim(ropeBad, [{ transform: 'translateY(-900px)' }, { transform: 'translateY(0)' }], { duration: 1700, easing: 'ease-out' })]);
+    document.body.classList.add('sm-notray');   // 세로 고르기 카드를 끈다: 하늘 끝까지 이어진 줄은 카드 안에서 가는 선으로만 보여 두 줄을 가릴 수 없다. 무대의 줄 두 개가 크게(폭 89px 이상) 보이고 그대로 눌린다
     await T.ask('하늘에서 줄이 두 개 내려왔어요! 어떤 줄을 잡을까요?', () => T.choose([{ el: ropeGood, ok: true },
       { el: ropeBad, ok: false, onWrong: async () => {
         creak(T); await T.anim(ropeBad, [{ rotate: '0deg' }, { rotate: '2deg' }, { rotate: '-2deg' }, { rotate: '0deg' }], 600);
@@ -1961,11 +2194,13 @@
         await say('삐걱… 이 줄은 낡았어!');
       } }],
     { prompt: '굵고 반짝이는 튼튼한 줄을 톡 골라요!', where: '굵고 반짝반짝 튼튼한 줄을 찾아봐요!', who: '반짝이는 굵은 줄이 튼튼한 동아줄이에요!' }));
+    document.body.classList.remove('sm-notray');
     AudioFX.jingle();
     T.anim(ropeBad, [{ transform: 'translateY(0)' }, { transform: 'translateY(-1400px)' }], { duration: 1200, easing: 'ease-in' }).then(() => ropeBad.remove());
     await say('맞아요! 굵고 반짝이는 새 동아줄이에요.');
     // 그림: 줄 오르기 자세로 동아줄(x 325)을 꼭 잡는다 (동생은 오빠 발밑에)
     const RX = boy.P.art ? 325 : 360, GAP = boy.P.art ? ROPE_GAP : 140;
+    see([[RX - 82, RX + 82]], null, 700, { skip: [boy, girl] });   // 세로: 동아줄을 가운데로 — 위로 긴 오르기는 세로 화면 그대로 보인다
     await Promise.all([boy.move(RX, 330, 600), girl.move(RX, 330 + GAP, 600)]);
     boy.P.pose('rope'); girl.P.pose('rope'); // 줄에 닿으면 줄 오르기 그림으로
     await say('줄을 꼭 잡고, 영차영차 올라가요!');
@@ -1987,6 +2222,7 @@
     await Promise.all([say('구름을 여섯 겹이나 뚫고, 오누이는 하늘 나라에 닿았어요!'), (async () => {
       await skyV.to(500, CLOUD6 - 150, 1, 700);
       boy.P.pose('stand'); girl.P.pose('stand');
+      see([[563, 772]], [[RX - 20, RX + 20]], 700, { skip: [boy, girl] });   // 세로: 구름 위로 내려서는 오누이와 줄
       await Promise.all([boy.move(620, onCloud, 600), girl.move(720, onCloud, 600), boy.hop(40, 600), girl.hop(40, 600)]);
     })()]);
 
@@ -1998,6 +2234,7 @@
     ropeOld.style.transform = 'translateY(-900px)';
     await Promise.all([say('호랑이도 하늘에 빌었어요. 그랬더니 낡은 줄이 스르르 내려왔어요.'), (async () => {
       setTimeout(() => creak(T), 900);
+      see([[472, 648], [655, 695]], [[RX - 20, RX + 20]], 1200, { skip: [boy, girl, ...TIGERS] });   // 세로: 나무 꼭대기 호랑이와 내려오는 낡은 줄
       await Promise.all([skyV.to(500, 280, 1, 1200), // 내려다보는 동안 줄도 함께 내려온다 (말하는 사이에 줄이 다 보이게)
         T.anim(ropeOld, [{ transform: 'translateY(-900px)' }, { transform: 'translateY(0)' }], { duration: 1800, easing: 'ease-out' })]);
       ropeOld.style.transform = '';
@@ -2037,6 +2274,7 @@
       }
       sorg = mkTiger(T, T.world, 500, 540, 1.2);
       sorg.P.wear('bump'); sorg.P.setBelly(1.5); sorg.P.oMouth();
+      SH.sorghum(0);
       const front = el('g', {}, T.world);
       for (let i = -3; i < 16 && !sorgArt; i++) { // 그림 수수밭이면 앞줄 수수도 그림에 있다
         if (i >= 5 && i <= 9) continue;
@@ -2052,12 +2290,13 @@
     stars3.remove();
     sorg.face('right');
     AudioFX.whoosh();
+    SH.sorghumAway();   // 세로: 산속으로 달아나는 호랑이를 따라
     await Promise.all([sorg.move(1250, 380, 1800, 'ease-in'), T.anim(sorg.body, [{ transform: 'scale(1)' }, { transform: 'scale(.5)' }], 1800)]);
     await say('호랑이는 혹을 달고 산속으로 줄행랑! 다시는 오지 않았대요.');
 
     /* --- 15. 해와 달 (달님 톡 → 밤, 해님 톡 → 낮. 자유 놀이 없음) --- */
     let skyRect, nightVeil = null, starG, sunKid, moonKid, beam, isDay = false;
-    const OX = T.portrait() ? [345, 655] : [260, 740]; // 세로 화면: 해님·달님을 보이는 폭 안으로
+    const OX = orbX(); // 세로 화면: 해님·달님을 보이는 폭 안으로(2026-12-08 남김 — 하늘 원판 둘이 한 화면에 있어야 자리 바꾸기가 보인다)
     const drawOrb = (girlFace) => (T2, g) => {
       const P = {};
       P.sun = T.el('g', {}, g);
@@ -2110,6 +2349,7 @@
       moonKid = mk(T, T.world, OX[1], 170, drawOrb(true), .9);   // 동생 (처음엔 달)
       sunKid.P.set(true); moonKid.P.set(false);
       boy = sunKid; girl = moonKid; // 대사 연출: 해·달이 된 오누이가 말한다
+      see([[OX[0] - 112, OX[1] + 108]], null, 0, { skip: [boy, girl] });
     });
     T.confetti(); AudioFX.bell();
     await Promise.all([sunKid.hop(20), moonKid.hop(20)]);
@@ -2140,27 +2380,14 @@
   }
 
   /* ================= 세로 화면 도우미 (이 동화 안에서만) =================
-     세로 화면은 무대 양옆이 잘린다(보이는 폭 = T.viewWidth(), 폰에서 약 430).
-     조작을 기다리기 전에 누를 대상(카메라 안의 그림)이 화면 밖이면 카메라를 옆으로 옮기고,
-     그래도 다 안 들어가면 살짝 물러서서(줌아웃) 모두 보이게 한다.
-     장면이 바뀌면 이 도우미가 옮긴 카메라는 제자리로 돌려놓는다.
+     세로 화면은 무대 양옆이 잘린다(보이는 폭 = T.viewWidth(), 폰에서 약 480~630).
+     2026-12-08 사용자 결정: 인물·소품은 가로 좌표 그대로 두고, 시점은 동화 코드의 see(run 안)가 사건 쪽으로 부드럽게 옮긴다.
+     예전의 '누를 대상이 화면 밖이면 카메라를 옮기고 안 들어가면 물러서기(전체 축소)'(fitTo)는 없앴다 — 누르기 전에 see 가 대상을 화면 안에 둔다.
+     여기 남은 것: 화면 고정 고르기 카드(접시·귀·손)를 보이는 폭 안에 한 줄로 놓기(fitRow), 누르는 자리 넓히기(fatten).
      가로 화면(보이는 폭 1000)에서는 아무것도 하지 않는다. */
   function portraitGuard(api) {
     const T = Object.create(api);
     const portrait = () => api.viewWidth() < 990;
-    let guardCam = null;
-    const inCam = n => n && n.closest && n.closest('#cam');
-    function worldBox(nodes) {
-      const w = document.getElementById('stageWrap').getBoundingClientRect();
-      const s = w.height / 560, c = api.camera; // 세로(slice): 무대 높이 560이 화면 높이에 맞는다
-      const wx = px => c.x + ((px - w.left - w.width / 2) / s) / c.z, wy = py => c.y + ((py - w.top - w.height / 2) / s) / c.z;
-      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-      nodes.forEach(n => {
-        const r = n.getBoundingClientRect(); if (!r.width && !r.height) return;
-        x0 = Math.min(x0, wx(r.left)); x1 = Math.max(x1, wx(r.right)); y0 = Math.min(y0, wy(r.top)); y1 = Math.max(y1, wy(r.bottom));
-      });
-      return x0 < x1 ? { x0, x1, y0, y1 } : null;
-    }
     T.portrait = portrait;
     /* 화면 고정 UI(#stage에 바로 붙은 카드·배지)를 보이는 폭 안에 한 줄로 다시 놓는다.
        gs: translate(x,y)로 놓인 그룹들. 원래 왼쪽→오른쪽 순서를 지키고, 넘치면 함께 줄인다. 세로 화면에서만 */
@@ -2182,27 +2409,8 @@
         it.g._x = cx; x += (it.b.width + gap) * k;
       });
     };
-    /* nodes가 모두 보이게 카메라를 옮긴다 (세로 화면에서만) */
-    T.fitTo = async (nodes, { dur = 600, pad = 22, minZ = .5 } = {}) => {
-      if (!portrait()) return;
-      nodes = [].concat(nodes).filter(inCam); if (!nodes.length) return;
-      const b = worldBox(nodes); if (!b) return;
-      const vw = api.viewWidth(), c = api.camera, vert = c.z > 1.001; // z ≤ 1이면 세로는 늘 무대 전체가 보인다
-      const hx = vw / 2 / c.z, hy = 280 / c.z;
-      if (b.x0 - pad >= c.x - hx && b.x1 + pad <= c.x + hx && (!vert || (b.y0 - pad >= c.y - hy && b.y1 + pad <= c.y + hy))) return;
-      const z = Math.max(minZ, Math.min(c.z, vw / 2 / ((b.x1 - b.x0) / 2 + pad), vert ? 280 / ((b.y1 - b.y0) / 2 + pad) : 9));
-      const nx = vw / 2 / z, ny = 280 / z;
-      const x = Math.min(Math.max(c.x, b.x1 + pad - nx), b.x0 - pad + nx);
-      const y = Math.min(Math.max(c.y, b.y1 + pad - ny), b.y0 - pad + ny);
-      await api.camTo(x, y, z, dur);
-      guardCam = api.camera;
-    };
     const targetsOf = { tap: a => a[0], mash: a => a[0], swipe: a => a[0], hold: a => a[0], choose: a => a[0].map(o => o.el), free: a => a[0].map(t => t.el) };
-    Object.keys(targetsOf).forEach(k => { T[k] = async (...a) => { await T.fitTo(targetsOf[k](a)); [].concat(targetsOf[k](a)).forEach(e => fatten(e)); return api[k](...a); }; });
-    T.sceneCard = (label, change, focus) => api.sceneCard(label, () => {
-      if (guardCam) { const c = api.camera; if (c.x === guardCam.x && c.y === guardCam.y && c.z === guardCam.z) api.camSnap(500, 280, 1); guardCam = null; }
-      change && change();
-    }, focus);
+    Object.keys(targetsOf).forEach(k => { T[k] = async (...a) => { [].concat(targetsOf[k](a)).forEach(e => fatten(e)); return api[k](...a); }; });
     return T;
   }
 
