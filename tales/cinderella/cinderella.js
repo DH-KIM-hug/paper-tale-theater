@@ -1309,5 +1309,5 @@
     return '착한 마음은 나를 괴롭힌 사람도 용서할 수 있어요.';
   }
 
-  Tale.mount({ title: '신데렐라', subtitle: '착한 마음은 용서할 줄 알아요', read: true, run: T => run(Tale.api) });
+  Tale.mount({ title: '신데렐라', subtitle: '호박 마차와 유리 구두', read: true, run: T => run(Tale.api) });
 })();

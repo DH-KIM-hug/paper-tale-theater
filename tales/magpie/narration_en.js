@@ -1,6 +1,7 @@
 /* magpie — 영어 화면 글자(TEXT_EN). 낭독은 narration_el_en.js */
 const NARRATION_CLIPS_EN = {}; const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "큰 소나무 위 까치 둥지": "The Magpie Nest in the Big Pine",
  "은혜 갚은 까치": "The Grateful Magpie",
  "은혜를 잊지 않고 갚아요": "Remember kindness and pay it back",
  "은혜를 잊지 않고 갚는 마음은, 이렇게 따뜻해요.": "A heart that remembers kindness and gives it back is as warm as this.",

@@ -1017,5 +1017,5 @@
     return '은혜를 잊지 않고 갚아요.';
   }
 
-  Tale.mount({ title: '은혜 갚은 까치', subtitle: '은혜를 잊지 않고 갚아요', read: true, run: T => run(Tale.api) });
+  Tale.mount({ title: '은혜 갚은 까치', subtitle: '큰 소나무 위 까치 둥지', read: true, run: T => run(Tale.api) });
 })();

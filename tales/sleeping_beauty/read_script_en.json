@@ -533,12 +533,12 @@
     {
      "text": "열여섯 살이 되면 물레 바늘에 찔려 영영 깨어나지 않는 깊은 잠에 빠질 거야.",
      "src": "reuse",
-     "en": "When she turns sixteen, she will prick her finger on a spinning wheel. She will fall into a deep sleep and never wake up.",
+     "en": "When she turns sixteen, she will prick her finger on a spinning wheel! She will fall into a deep sleep and never wake up!",
      "segs": [
       [
        "old",
-       "When she turns sixteen, she will prick her finger on a spinning wheel. She will fall into a deep sleep and never wake up.",
-       "sad"
+       "When she turns sixteen, she will prick her finger on a spinning wheel! She will fall into a deep sleep and never wake up!",
+       "angry"
       ]
      ],
      "before": [

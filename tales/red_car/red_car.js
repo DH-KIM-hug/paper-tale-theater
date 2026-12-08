@@ -1415,5 +1415,5 @@
     return '서로 도우면 함께 갈 수 있어요.';
   }
 
-  Tale.mount({ title: '나의 빨간 자동차', subtitle: '서로 도우면 함께 갈 수 있어요', read: true, run: T => run(Tale.api) });
+  Tale.mount({ title: '나의 빨간 자동차', subtitle: '길을 찾는 작은 자동차', read: true, run: T => run(Tale.api) });
 })();

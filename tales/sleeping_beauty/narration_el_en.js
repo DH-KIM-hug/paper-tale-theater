@@ -93,8 +93,8 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/sleeping_beauty/en/nar_d9ff0c3e74.mp3"
  },
  "열여섯 살이 되면 물레 바늘에 찔려 영영 깨어나지 않는 깊은 잠에 빠질 거야.": {
-  "t": "When she turns sixteen, she will prick her finger on a spinning wheel. She will fall into a deep sleep and never wake up.",
-  "c": "audio/el/sleeping_beauty/en/old_6edfea1c3f.mp3"
+  "t": "When she turns sixteen, she will prick her finger on a spinning wheel! She will fall into a deep sleep and never wake up!",
+  "c": "audio/el/sleeping_beauty/en/old_cfb0b80eb2.mp3"
  },
  "영영이 아니에요. 백 년이 지나면 깨어날 거예요. 그리고 왕자님이 올 거예요.": {
   "t": "Not forever. After a hundred years, she will wake up. And a prince will come.",

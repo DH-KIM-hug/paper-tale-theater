@@ -1135,5 +1135,5 @@
     return '겉모습이 아니라 마음을 봐요.';
   }
 
-  Tale.mount({ title: '미녀와 야수', subtitle: '겉모습이 아니라 마음을 봐요', read: true, run: T => run(Tale.api) });
+  Tale.mount({ title: '미녀와 야수', subtitle: '장미 한 송이와 눈 속 궁전', read: true, run: T => run(Tale.api) });
 })();

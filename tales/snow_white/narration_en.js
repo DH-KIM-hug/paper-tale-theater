@@ -2,6 +2,7 @@
 const NARRATION_CLIPS_EN = {};
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "일곱 난쟁이의 작은 집": "The Seven Dwarfs' Tiny House",
  "백설공주": "Snow White",
  "질투는 마음을 해쳐요": "Being jealous hurts the heart",
  "깊은 숲": "Deep Forest",

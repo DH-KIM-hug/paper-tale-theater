@@ -2,6 +2,7 @@
 const NARRATION_CLIPS_EN = {};
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "깊은 바다 밑 인어 나라": "The Mermaid Kingdom Deep in the Sea",
  "인어공주": "The Little Mermaid",
  "사랑하는 마음은 사라지지 않아요": "A loving heart never disappears",
  "열다섯 살": "Fifteen Years Old",

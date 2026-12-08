@@ -242,6 +242,7 @@ const NARRATION_CLIPS_EN = {
 };
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "농부의 밭에서 나온 항아리": "The Jar from the Farmer's Field",
  "땅속": "Underground",
  "마당": "The Yard",
  "이웃 마을": "The Village",

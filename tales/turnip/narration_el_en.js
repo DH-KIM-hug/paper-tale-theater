@@ -140,9 +140,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/turnip/en/nar_408d0d26b8.mp3"
  },
  "\"흥, 알았어!\" 그래도 고양이가 강아지 꼬리를 꼭 잡았어요.": {
-  "t": "\"Hmph!\" But the cat held the puppy's tail tight anyway.",
+  "t": "\"Hmph, fine!\" But the cat held the puppy's tail tight anyway.",
   "c": [
-   "audio/el/turnip/en/cat_36d0026a8b.mp3",
+   "audio/el/turnip/en/cat_926d752899.mp3",
    "audio/el/turnip/en/nar_13005d32cd.mp3"
   ]
  },

@@ -969,5 +969,5 @@
     return '느낀 것을 솔직하게 말하는 마음이 진짜 공주의 마음이에요.';
   }
 
-  Tale.mount({ read: true, title: '완두콩 공주', subtitle: '느낀 것을 솔직하게 말하는 마음이 진짜 공주의 마음이에요', run: T => run(Tale.api) });
+  Tale.mount({ read: true, title: '완두콩 공주', subtitle: '비 오는 밤과 완두콩 한 알', run: T => run(Tale.api) });
 })();

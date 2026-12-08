@@ -238,6 +238,7 @@ const NARRATION_CLIPS_EN = {
 };
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "제비가 물어 온 박씨": "The Gourd Seed from the Swallow",
  "안녕!": "Hi!",
  "하나!": "One!",
  "둘!": "Two!",

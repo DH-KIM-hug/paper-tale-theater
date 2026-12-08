@@ -30,7 +30,7 @@ Object.assign(NARRATION_CLIPS, {
  "피리 솜씨를 줄게.": "audio/el/sleeping_beauty/fpurple_b6d40be2f5.mp3",
  "아기는 쌔근쌔근 웃었어요.": "audio/el/sleeping_beauty/nar_61c3ffe262.mp3",
  "여섯 요정이 선물을 주자 늙은 요정이 아기에게 말했어요.": "audio/el/sleeping_beauty/nar_3ce4604db5.mp3",
- "열여섯 살이 되면 물레 바늘에 찔려 영영 깨어나지 않는 깊은 잠에 빠질 거야.": "audio/el/sleeping_beauty/old_7237d36656.mp3",
+ "열여섯 살이 되면 물레 바늘에 찔려 영영 깨어나지 않는 깊은 잠에 빠질 거야.": "audio/el/sleeping_beauty/old_8bb5d3e5ee.mp3",
  "왕과 왕비는 깜짝 놀라 부들부들 떨었어요.": "audio/el/sleeping_beauty/nar_009bbfa1a9.mp3",
  "그때 커튼 뒤에서 막내 요정이 나왔어요.": "audio/el/sleeping_beauty/nar_999263d025.mp3",
  "영영이 아니에요. 백 년이 지나면 깨어날 거예요. 그리고 왕자님이 올 거예요.": "audio/el/sleeping_beauty/young_a97bce16de.mp3",

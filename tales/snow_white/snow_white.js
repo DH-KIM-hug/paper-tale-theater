@@ -1413,5 +1413,5 @@
     return '낯선 사람이 주는 것은 꼭 어른에게 먼저 물어봐요.';
   }
 
-  Tale.mount({ title: '백설공주', subtitle: '질투는 마음을 해쳐요', read: true, run: T => run(Tale.api) });
+  Tale.mount({ title: '백설공주', subtitle: '일곱 난쟁이의 작은 집', read: true, run: T => run(Tale.api) });
 })();

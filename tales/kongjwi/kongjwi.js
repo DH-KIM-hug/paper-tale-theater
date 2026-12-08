@@ -581,5 +581,5 @@
     return '착한 마음은 도움을 불러와요!';
   }
 
-  Tale.mount({ title: '콩쥐팥쥐', subtitle: '착한 마음은 도움을 불러와요', read: true, run: T => run(Tale.api) });
+  Tale.mount({ title: '콩쥐팥쥐', subtitle: '밑 빠진 독과 나비 꽃신', read: true, run: T => run(Tale.api) });
 })();

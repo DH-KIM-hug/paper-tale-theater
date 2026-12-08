@@ -623,5 +623,5 @@
     return '착한 마음은 복이 되어 돌아와요!';
   }
 
-  Tale.mount({ title: '흥부와 놀부', subtitle: '착한 마음은 복이 되어 돌아와요', read: true, run: T => run(Tale.api) });
+  Tale.mount({ title: '흥부와 놀부', subtitle: '제비가 물어 온 박씨', read: true, run: T => run(Tale.api) });
 })();

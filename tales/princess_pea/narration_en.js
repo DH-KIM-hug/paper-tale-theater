@@ -2,6 +2,7 @@
 const NARRATION_CLIPS_EN = {};
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "비 오는 밤과 완두콩 한 알": "A Rainy Night and One Little Pea",
  "완두콩 공주": "The Princess and the Pea",
  "느낀 것을 솔직하게 말하는 마음이 진짜 공주의 마음이에요": "Saying honestly what you feel is the heart of a true princess",
  "느낀 것을 솔직하게 말하는 마음이 진짜 공주의 마음이에요.": "Saying honestly what you feel is the heart of a true princess.",

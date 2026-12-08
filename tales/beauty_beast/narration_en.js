@@ -2,6 +2,7 @@
 const NARRATION_CLIPS_EN = {};
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "장미 한 송이와 눈 속 궁전": "A Single Rose and the Snowy Palace",
  "미녀와 야수": "Beauty and the Beast",
  "겉모습이 아니라 마음을 봐요": "Look at the heart, not the looks",
  "장미 한 송이": "A Single Rose",

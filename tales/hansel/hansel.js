@@ -1066,5 +1066,5 @@
     return '우리 집이 제일 포근해요!';
   }
 
-  Tale.mount({ title: '헨젤과 그레텔', subtitle: '집이 제일 포근해요', read: true, run: T => run(Tale.api) });
+  Tale.mount({ title: '헨젤과 그레텔', subtitle: '숲속의 과자 집', read: true, run: T => run(Tale.api) });
 })();

@@ -777,5 +777,5 @@
     return '나누면 기쁨이 커져요!';
   }
 
-  Tale.mount({ title: '요술 항아리', subtitle: '나누면 기쁨이 커져요', read: true, run: T => run(Tale.api) });
+  Tale.mount({ title: '요술 항아리', subtitle: '농부의 밭에서 나온 항아리', read: true, run: T => run(Tale.api) });
 })();

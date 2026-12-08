@@ -2,6 +2,7 @@
 const NARRATION_CLIPS_EN = {};
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "길을 찾는 작은 자동차": "A Little Car Finds the Way",
  "나의 빨간 자동차": "My Red Car",
  "서로 도우면 함께 갈 수 있어요": "Helping each other, we can go together",
  "서로 도우면 함께 갈 수 있어요.": "Helping each other, we can go together.",

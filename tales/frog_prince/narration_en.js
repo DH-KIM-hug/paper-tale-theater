@@ -2,6 +2,7 @@
 const NARRATION_CLIPS_EN = {};
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "샘에 빠진 금공": "The Golden Ball in the Spring",
  "개구리 왕자": "The Frog Prince",
  "한 약속은 지켜요": "A promise is a promise",
  "한 약속은 지켜요.": "A promise is a promise.",

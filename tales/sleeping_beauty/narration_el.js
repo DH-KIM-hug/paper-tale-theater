@@ -23,7 +23,7 @@ Object.assign(NARRATION_CLIPS, {
  "꾀꼬리 같은 노래를 줄게.": "audio/el/sleeping_beauty/fblue_f423117963.mp3",
  "피리 솜씨를 줄게.": "audio/el/sleeping_beauty/fpurple_b6d40be2f5.mp3",
  "아기는 쌔근쌔근 웃었어요.": "audio/el/sleeping_beauty/nar_61c3ffe262.mp3",
- "열여섯 살이 되면 물레 바늘에 찔려 영영 깨어나지 않는 깊은 잠에 빠질 거야.": "audio/el/sleeping_beauty/old_7237d36656.mp3",
+ "열여섯 살이 되면 물레 바늘에 찔려 영영 깨어나지 않는 깊은 잠에 빠질 거야.": "audio/el/sleeping_beauty/old_8bb5d3e5ee.mp3",
  "영영이 아니에요. 백 년이 지나면 깨어날 거예요. 그리고 왕자님이 올 거예요.": "audio/el/sleeping_beauty/young_a97bce16de.mp3",
  "온 나라의 물레를 모두 치워라!": "audio/el/sleeping_beauty/king_0dce895685.mp3",
  "사람들은 마을의 물레를 모두 거두었어요. 탑 꼭대기까지는 소식이 닿지 않았지요.": "audio/el/sleeping_beauty/nar_5bc4509ac9.mp3",

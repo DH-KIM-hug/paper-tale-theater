@@ -2,6 +2,7 @@
 const NARRATION_CLIPS_EN = {};
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "요정들의 여섯 가지 선물": "The Fairies' Six Gifts",
  "잠자는 숲속의 공주": "The Sleeping Beauty",
  "아무도 빼놓지 않아요": "No one is left out",
  "아무도 빼놓지 않아요. 잊힌 사람의 마음은 아프답니다.": "No one is left out. Being forgotten hurts.",

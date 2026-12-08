@@ -844,5 +844,5 @@
     return '빨간 모자가 약속을 꼭 지켜요!';
   }
 
-  Tale.mount({ title: '빨간 모자', subtitle: '약속을 꼭 지켜요', read: true, run: T => run(Tale.api) });
+  Tale.mount({ title: '빨간 모자', subtitle: '할머니 댁 가는 숲길', read: true, run: T => run(Tale.api) });
 })();

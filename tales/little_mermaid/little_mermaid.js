@@ -1262,5 +1262,5 @@
     return '사랑하는 마음으로 양보하면, 그 마음은 좋은 일이 되어 남아요.';
   }
 
-  Tale.mount({ title: '인어공주', subtitle: '사랑하는 마음은 사라지지 않아요', read: true, run: T => run(Tale.api) });
+  Tale.mount({ title: '인어공주', subtitle: '깊은 바다 밑 인어 나라', read: true, run: T => run(Tale.api) });
 })();

@@ -263,6 +263,7 @@ const NARRATION_CLIPS_EN = {
 };
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "밑 빠진 독과 나비 꽃신": "The Leaky Jar and the Butterfly Shoe",
  "하나!": "One!",
  "둘!": "Two!",
  "셋!": "Three!",

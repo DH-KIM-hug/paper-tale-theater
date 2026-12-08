@@ -1114,5 +1114,5 @@
     return '포기하지 않으면 다시 만날 수 있어요.';
   }
 
-  Tale.mount({ title: '라푼젤', subtitle: '포기하지 않으면 다시 만날 수 있어요', read: true, run: T => run(Tale.api) });
+  Tale.mount({ title: '라푼젤', subtitle: '문 없는 탑과 금빛 머리', read: true, run: T => run(Tale.api) });
 })();

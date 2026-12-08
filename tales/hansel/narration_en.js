@@ -251,6 +251,7 @@ const NARRATION_CLIPS_EN = {
 };
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "숲속의 과자 집": "The Candy House in the Woods",
  "집 안 밤": "Night at Home",
  "달빛 조약돌": "Moonlit Pebbles",
  "조약돌 길": "The Pebble Path",

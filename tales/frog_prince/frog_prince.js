@@ -898,5 +898,5 @@
     return '한 약속은 지켜요.';
   }
 
-  Tale.mount({ title: '개구리 왕자', subtitle: '한 약속은 지켜요', read: true, run: T => run(Tale.api) });
+  Tale.mount({ title: '개구리 왕자', subtitle: '샘에 빠진 금공', read: true, run: T => run(Tale.api) });
 })();

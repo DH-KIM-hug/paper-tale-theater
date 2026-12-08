@@ -1386,5 +1386,5 @@
     T.finale(); await sleep(2500);
     return '아무도 빼놓지 않아요. 잊힌 사람의 마음은 아프답니다.';
   }
-  Tale.mount({ title: '잠자는 숲속의 공주', subtitle: '아무도 빼놓지 않아요', read: true, run: async T => { try { return await run(Tale.api); } catch (e) { console.error('RUNERR ' + (e && e.stack || e)); throw e; } } });
+  Tale.mount({ title: '잠자는 숲속의 공주', subtitle: '요정들의 여섯 가지 선물', read: true, run: async T => { try { return await run(Tale.api); } catch (e) { console.error('RUNERR ' + (e && e.stack || e)); throw e; } } });
 })();

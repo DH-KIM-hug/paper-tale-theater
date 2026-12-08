@@ -2,6 +2,7 @@
 const NARRATION_CLIPS_EN = {};
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "문 없는 탑과 금빛 머리": "The Doorless Tower and the Golden Hair",
  "라푼젤": "Rapunzel",
  "포기하지 않으면 다시 만날 수 있어요": "Never give up, and you will meet again",
  "포기하지 않으면 다시 만날 수 있어요.": "Never give up, and you will meet again.",

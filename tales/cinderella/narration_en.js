@@ -2,6 +2,7 @@
 const NARRATION_CLIPS_EN = {};
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "호박 마차와 유리 구두": "The Pumpkin Coach and the Glass Slipper",
  "궁전 계단": "The Palace Stairs",
  "끙!": "Ugh!",
  "끙끙!": "Ugh ugh!",
