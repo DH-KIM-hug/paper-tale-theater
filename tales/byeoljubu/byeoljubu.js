@@ -583,7 +583,7 @@
       dive: (d = 0) => see([jara], null, d),
       gate: (d = 0) => see([[GATE_DUO - JW, GATE_DUO + JW], crab1], null, d),
       throne: (d = 0) => see([rabbit], [king, jara], d),
-      throneClose: (d = 0) => see([rabbit], [king], d),
+      throneClose: (d = 0) => { const u = union([rabbit, jara, king]); return u && u[1] - u[0] <= T.viewWidth() - 2 * VPAD ? see([rabbit, jara, king], null, d) : see([rabbit, jara], [king], d, { skip: [king] }); },   // 2026-12-09: 셋이 들어오면(아이패드) 셋 다, 아니면(폰) 토끼·자라를 꼭, 남는 폭은 용왕 쪽 끝까지(용왕은 얼굴·앞자락만)
       morning: (d = 0) => see([[330 - JW, 330 + JW]], [rock], d),
       sage: (d = 0) => see([jara], [[13, 207]], d),                     // 산신령(아직 숨김) 자리까지
       healed: (d = 0) => see([king], [doctor], d),
@@ -763,10 +763,10 @@
       async fall() { see([rabbit], [jara], 0); rabbit.look('shock', 'right'); sting('slip'); popAt(rabbit.x, headY(rabbit) - 20, '깜짝!', '#A93B32'); await rabbit.wiggle(4, 400); },
       async think() { rabbit.look('stand', 'right'); sfx('tiptoe_pizz', .25); await sleep(300); },
       /* 9장 */
-      async clever() { see([rabbit], [king], 700); rabbit.look('clever', 'right'); sfx('magic_wand', .4); sfx('ding', .35, 300); await rabbit.hop(8, 300); },
+      async clever() { START.throneClose(700); rabbit.look('clever', 'right'); sfx('magic_wand', .4); sfx('ding', .35, 300); await rabbit.hop(8, 300); },
       async nod() { see([king], [rabbit], 800); king.look('nod', 'left'); sfx('doop', .45); popAt(king.x - 60, headY(king) + 30, '끄덕끄덕'); await king.hop(4, 400); },
       async jaraDoubt() { jara.look('stand', 'left'); see([jara], [rabbit], 800); await jara.wiggle(2, 400); },
-      async jaraBow() { jara.look('bow', 'right'); await sleep(300); },
+      async jaraBow() { jara.look('bow', 'right'); see([jara], [king], 700); await sleep(300); },   // 세로: 절하며 말하는 자라와 듣는 용왕(2026-12-09 재점검: 용왕이 오른쪽 끝 30%만)
       /* 10장 */
       async arrive() {   // 자라가 토끼를 업고 바다에서 나와 물가에 닿는다 → 토끼가 바위 위로 폴짝
         jara.look('swim', 'right'); jara.place(-120, FL + 10); seatRabbit('swim'); T.world.appendChild(FG.wave_front.pos);
@@ -816,7 +816,8 @@
         await walk(jara, 120, FL + 20, 1600, 'ease-in', 2); await fadeOut(T, jara, 400);
       },
       async well() { see([king], [doctor], 0); king.look('well', 'left'); finaleMusic(); T.confetti(); popAt(king.x - 40, headY(king) + 20, '반짝!', '#D9A94E'); await king.hop(14, 420); },
-      async cheer() { see([jara, doctor], [king], 900); for (const a of [octo, jara, doctor, crab1]) { a.hop(12, 360); await sleep(120); } },
+      /* 세로: 나은 용왕을 꼭, 남는 폭은 의원 쪽(2026-12-09 재점검: 자라·의원 쪽으로 옮겨 용왕이 오른쪽 끝 18%만 보였다). 기뻐 뛰는 자라·문어는 화면 밖이어도 된다 */
+      async cheer() { see([king], [doctor], 900); for (const a of [octo, jara, doctor, crab1]) { a.hop(12, 360); await sleep(120); } },
     };
 
     /* ================= 읽어 주기 (docs/READ_MODE.md): set = 장면 배치(LAY), beat:<이름>[:인자] = 위 연출 조각, 그 밖 cut·snd·pop ================= */

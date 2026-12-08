@@ -897,7 +897,7 @@
     /* 대사마다 세로 시점(말하는 인물·사건 쪽). 기다리지 않는다(카메라가 도는 동안 말이 같이 나온다). 읽어 주기도 같은 표(글자 → 열쇠) */
     const CUE = {
       A1: () => see([C.clara, C.fritz], [S.treeSpan]),
-      A2: () => see([C.godfather], [C.clara, C.fritz]),
+      A2: () => { const u = union([C.clara, C.godfather]); return u && u[1] - u[0] <= T.viewWidth() - 2 * VPAD ? see([C.clara, C.fritz, C.godfather], null, 800) : see([C.clara, C.fritz], [S.treeSpan], 800); },   // 말하는 클라라를 꼭(2026-12-09 재점검: 대부 쪽에 머물러 클라라가 화면 밖). 대부(770)까지는 폭이 모자라므로 장면 첫 시점처럼 클라라·프리츠와 나무 쪽(대부가 든 선물 상자 조각이 화면 끝에 걸리지 않게). 화면이 넓어 대부까지 들어오면(작은 폰 375x667 등) 셋 다
       A3: () => see([C.godfather, C.fritz], [C.clara]),
       B1: () => see([C.godfather, S.boxSpan], [C.clara]),
       B_READ: () => see([S.boxSpan], [C.clara]),
@@ -910,7 +910,7 @@
       D_OK: () => see([C.clara, C.doll]),
       D_READ: () => see([C.clara, C.doll]),
       E1: () => see([C.clara], [S.treeSpan]),
-      E2: () => see([S.treeSpan], [C.clara]),
+      E2: () => see([C.clara], [S.treeSpan], 900),             // 말하는 클라라를 꼭, 남는 폭은 자란 나무 쪽(2026-12-09 재점검: 나무만 보이고 클라라가 화면 밖)
       F2: () => see([C.king], [C.grey, C.brown]),
       F3: () => see([C.doll], [C.clara]),
       G1: () => see([C.clara, C.doll], [S.miceSpan]),
@@ -925,9 +925,13 @@
       K1: () => see([C.clara], [S.basketSpan]),
       K2: () => see([C.clara]),
     };
-    const cue = k => { const f = CUE[k]; if (f && P()) { try { f(); } catch (e) { console.warn('[nc] cue', k, e); } } };
+    const cue = k => { const f = CUE[k]; if (f && P()) { try { return f(); } catch (e) { console.warn('[nc] cue', k, e); } } return null; };
+    /* 앞 사건(문으로 들어오는 대부, 자라는 나무)을 보던 카메라가 말하는 인물 쪽으로 돌아오는 대사: 세로에서만 이동이 끝난 뒤 말한다(말하는 인물이 화면 밖인 순간이 없게).
+       화면이 꺼졌거나 덮인 동안은 see 가 바로 끝나므로 기다리지 않는다. 가로는 cue 가 null 이라 그대로 */
+    const CUE_WAIT = new Set(['A2', 'E2']);
+    const cueWait = k => { const c = cue(k); return c && CUE_WAIT.has(k) ? Promise.race([c, new Promise(r => setTimeout(r, 1300))]) : null; };
     const KEY = {}; Object.entries(LINES).forEach(([k, v]) => { KEY[v] = k; });
-    const say = async k => { cue(k); await T.say(line(k)); await sleep(350); };
+    const say = async k => { const w = cueWait(k); if (w) await w; await T.say(line(k)); await sleep(350); };
     const runStep = async s => {
       if (s.startsWith('say:')) return say(s.slice(4));
       if (s.startsWith('ask:')) return ASK[s.slice(4)]();
@@ -944,7 +948,7 @@
       const RW = Object.create(T);
       /* 녹음이 없는 줄도 글자는 보인다(엔진은 읽어 주기에서 녹음 없는 줄을 바로 건너뛴다 → 이 동화는 말풍선을 읽을 만큼 띄운다, 소리는 없음) */
       const hasClip = t => { try { const en = typeof englishOn === 'function' && englishOn(); if (en) return !!(NARRATION_CLIPS_EN[t] && NARRATION_CLIPS_EN[t].c); return typeof NARRATION_CLIPS !== 'undefined' && !!NARRATION_CLIPS[t]; } catch (e) { return false; } };
-      RW.say = (text, o = {}) => (cue(KEY[text]), hasClip(text) ? T.say(text, o) : T.say(text, { ...o, recordedOnly: false }));
+      RW.say = async (text, o = {}) => { const w = cueWait(KEY[text]); if (w) await w; return hasClip(text) ? T.say(text, o) : T.say(text, { ...o, recordedOnly: false }); };
       try {
         const r = await T.readPlay.call(RW, RA);
         await finaleWait();   // 끝 음악이 끝날 무렵까지(화면을 꺼도 타이머로 넘어간다)
