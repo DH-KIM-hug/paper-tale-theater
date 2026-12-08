@@ -349,6 +349,42 @@
   };
 
 
+  /* 세로 화면 고르기 카드 자리(2026-12-08, 백설공주 trayFit 을 그대로 옮김): 9장 줄 순서 고르기는 카드가 5장이라 index.html 의 동화 한정 CSS 가 두 줄로 감는다.
+     두 줄이 대사 상자 아래에 다 들어가지 않으면 차례로 ① 카드 줄을 화면 아래 6px 까지 내리고 ② 카드 높이를 80px(누르는 영역 최소, CLAUDE.md §2)까지 줄이고
+     ③ 그래도 모자라면 대사 상자를 그만큼 위로 올린다(무대 아래끝을 12px 까지만 덮게). 그보다 더 모자라면(백설공주에서 키 낮은 휴대폰 375×667 두 줄 안내가 33px 올라가 바닥을 덮었다)
+     대사 상자를 무대 맨 위(빈 벽 자리)로 옮겨 바닥의 자동차를 가리지 않게 한다(제목 글자 자리로 올리면 처음으로 단추와 겹친다). 한 카드 묶음 안에서는 카드가 줄기만 한다(대사가 사라질 때 크기가 널뛰지 않게). 무대 속 누르는 대상·엔진은 그대로 */
+  function trayFit() {
+    const tray = document.getElementById('choiceTray'), bub = document.getElementById('bubble'), stage = document.getElementById('stageWrap');
+    if (!tray || !bub || tray.dataset.fit) return;
+    tray.dataset.fit = '1';
+    const SP = 8, FLOOR = 80, LIFT = 12, LOW = 'calc(env(safe-area-inset-bottom, 0px) + 6px)';
+    let st = null;
+    const fit = () => {
+      const bs = [...tray.querySelectorAll('.ct-b')];
+      bs.forEach(b => { b.style.height = ''; b.style.minHeight = ''; });
+      tray.style.bottom = ''; bub.style.marginTop = '';
+      if (tray.hidden || !bs.length || !matchMedia('(orientation: portrait)').matches) { st = null; return; }
+      if (!st || st.b !== bs[0] || st.n !== bs.length) st = { b: bs[0], n: bs.length, h: bs[0].offsetHeight, h0: bs[0].offsetHeight, low: false };
+      const rows = new Set(bs.map(b => b.offsetTop)).size, gap = parseFloat(getComputedStyle(tray).rowGap) || 0;
+      const need = () => rows * st.h + (rows - 1) * gap;
+      const apply = () => { if (st.low) tray.style.bottom = LOW; if (st.h < st.h0) bs.forEach(b => { b.style.height = Math.round(st.h) + 'px'; b.style.minHeight = '0'; }); };
+      apply();
+      if (bub.hidden || !bub.offsetParent) return;
+      const room = () => tray.getBoundingClientRect().bottom - (bub.offsetParent.getBoundingClientRect().top + bub.offsetTop + bub.offsetHeight) - SP;   // 말풍선은 뜰 때 크기 애니메이션이 있어 offset 으로 잰다
+      if (need() > room()) {
+        if (!st.low) { st.low = true; apply(); }
+        if (need() > room()) { st.h = Math.min(st.h, Math.max(FLOOR, Math.floor((room() - (rows - 1) * gap) / rows))); apply(); }
+      }
+      const over = Math.ceil(need() - room());
+      if (over <= 0) return;
+      const top0 = bub.offsetParent.getBoundingClientRect().top + bub.offsetTop, sr = stage ? stage.getBoundingClientRect() : null;
+      if (sr && over - Math.max(0, top0 - sr.bottom) > LIFT) bub.style.marginTop = Math.round(sr.top + 6 - top0) + 'px';   // 무대 아래끝을 12px 넘게 덮게 되면 무대 맨 위(하늘 자리)로 옮긴다: 바닥의 자동차를 가리지 않게
+      else bub.style.marginTop = -over + 'px';   // 남는 겹침만큼 대사 상자를 올린다(무대 아래 틈 + 무대 아래끝 12px 까지)
+    };
+    new MutationObserver(fit).observe(tray, { childList: true, attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(fit).observe(bub, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+    addEventListener('resize', fit);
+  }
   async function run(T) {
     /* 시작 음악 (2026-10-28): 첫 장면 시작에 12초 깔고, 첫 장면 전환에서 끈다. 읽어 주기는 음량 .25 */
     /* 2026-11-02 사용자 지시: 시작 음악 intro_adventure(웅장한 모험 음악, 첫 장면에 안 맞음) → 클래식 슈만 〈어린이 정경〉 중 〈목마의 기사〉(장난감 목마). 제목에 '피아노'라고 적힌 픽사베이 녹음 처음 12초, sounds/CREDITS.md */
@@ -365,6 +401,7 @@
       return { go, stop };
     })();
     const { sleep, camSnap, tr } = T;
+    if (!T.reading()) trayFit();
     T.cardSpeed(.6);   /* 장면 전환을 빠르게(기본의 60%) */
     const GAP = 700, SCENE_END = 1500, DRIVE = 4800, LINE_DRIVE = 6800, SIREN_GAP = 2600;   /* 2026-10-29 대사 없이 달리기만 기다리던 쉼 줄임: DRIVE 6300→4800, LINE_DRIVE 8400→6800, 소리 인사 4000→2600, 장면 끝 달리기 6000→4200 */
     const say = async text => { await T.say(text); await sleep(GAP); };
@@ -438,17 +475,119 @@
     /* 6장 봉제 인형 세상의 인형들(누름 없음, 자동차 뒤 바닥선 y≈412~418에 서서 자동차보다 먼저 put → 뒤).
        큰 곰인형은 왼쪽 베개 집 앞에 앉아 집 대신 서 있고, 행인 토끼·오리는 울타리 앞을 천천히 걷는다(병원 문 740~788·인형 내리는 길 밖), 코끼리는 병원 오른쪽 */
     const plushDolls = () => {
-      layer('doll_teddy_giant', X(125, 150), 420);
-      const rb = layer('doll_rabbit', X(500, 520), 412); rb.turn('left');
-      const dk = layer('doll_duck', X(590, 590), 414); dk.turn('left');
-      const el = layer('doll_elephant', X(940, 900), 414); el.turn('left');
+      layer('doll_teddy_giant', 125, 420);
+      const rb = layer('doll_rabbit', 500, 412); rb.turn('left');
+      const dk = layer('doll_duck', 590, 414); dk.turn('left');
+      const el = layer('doll_elephant', 940, 414); el.turn('left');
       rb.move(rb.x - 90, 412, 9000, 'linear').catch(() => {}); dk.move(dk.x - 60, 414, 9000, 'linear').catch(() => {});
       [rb, dk, el].forEach((a, i) => swayLoop(a, 2, 700 + i * 120));
     };
     const swayLoop = (a, px = 3, ms = 900) => { (async () => { while (a.pos.isConnected && a.pos.style.display !== 'none') await a.wiggle(px, ms); })(); };
-    const P = T.viewWidth() < 990;                 // 세로 화면(보이는 폭 약 260)
-    const X = (l, p) => (P ? p : l);
-    const follow = (x, ms = 700) => (P ? T.camTo(x, 280, 1, ms) : Promise.resolve());
+    /* 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동', 본보기 tales/elves_shoemaker): 인물·자동차·소품은 가로와 같은 좌표에 둔다
+       (예전 세로 전용 좌표 X(가로, 세로)는 없앴다). 세로에서는 보이는 무대 폭(viewWidth: 폰 약 490~630, 아이패드 약 780)만큼만 보이므로
+       장면 시작·사건이 바뀔 때마다 카메라를 그쪽으로 부드럽게 옮기고(see), 달리는 자동차는 카메라가 따라간다(track). 가로(meet)에서는 둘 다 아무것도 하지 않는다 */
+    const QS = new URLSearchParams(location.search);
+    const P = () => T.viewWidth() < 990;
+    const RD = T.reading();
+    /* 누르는 영역: 세로에서 화면 짧은 변 86px 이상(무대 1단위가 화면 몇 px 인지 재서 키운다, §2). 가로는 예전 크기 그대로 */
+    const UPX = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; return /meet/.test(sv.getAttribute('preserveAspectRatio') || '') ? Math.min(r.width / 1000, r.height / 560) : Math.max(r.width / 1000, r.height / 560); } catch (e) { return 1; } };
+    const H = n => (P() ? Math.max(n, 86 / UPX()) : n);
+    /* see(꼭, 되도록, 시간): '꼭'(배우·[왼, 오] 범위·x 숫자)이 모두 화면 안에 들어오게 하고, 남는 폭은 '되도록' 쪽으로 기울인다.
+       확대 1 그대로 옆으로만 옮긴다(전체 축소 없음). 그 자리에 다른 배우가 반만 걸리면 다 넣거나 다 빼도록 조금 민다(반 잘림 방지).
+       움직이는 중인 배우는 도착 자리를 [왼, 오] 로 넘긴다(a.x 는 이동이 끝나야 바뀐다). 읽어 주기에서 화면이 꺼져 있으면 바로 옮긴다(기다리지 않음) */
+    const VPAD = 6;
+    const shown = a => a && a.pos && a.pos.isConnected && a.pos.style.display !== 'none';
+    let ALL = [];   // 반 걸림 검사 대상(배우를 만든 뒤 채운다)
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.look && it.pos && it.pos.isConnected && it.pos.style.display !== 'none' && (!other || +getComputedStyle(it.pos).opacity > .05)) { const hw = (it.w || 80) * (it.scale || 1) / 2; return [it.x - hw, it.x + hw]; }
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    let lastSee = null;
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? (union([...must, ...want]) || M) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      const at = new Map(o.at || []);   // o.at: [[배우, 도착 x]] — 지금 달려가는 중인 차는 도착 자리로 반 걸림을 잰다
+      const others = ALL.filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => (at.has(a) && shown(a) ? [at.get(a) - (a.w || 80) * (a.scale || 1) / 2, at.get(a) + (a.w || 80) * (a.scale || 1) / 2] : spanOf(a, true))).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    /* 확대 1 로 옆으로만 밀어서는 반 걸린 배우를 다 넣지도 다 빼지도 못할 때(무대 끝에 막힘)만 1.02~1.08 배로 아주 조금 당겨 본다. o.z: 마주 보고 말하는 두 배우를 살짝 당길 배율(잘리지 않을 때만) */
+    function seeCZ(must, want, o = {}) {
+      if (o.z > 1) { const r = seeAt(must, null, o, o.z), M = union(must); if (M && !r.bad && M[1] - M[0] <= T.viewWidth() / o.z - 2 * VPAD) return { c: r.c, z: o.z }; }
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0, trackTok = 0, trackLive = 0;
+    /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(엔진 camTo 는 마지막으로 끝난 자리에서 출발하므로 겹치면 화면이 튄다) */
+    const camNow = () => { try { const m = new DOMMatrix(getComputedStyle(document.getElementById('cam')).transform); if (m.a > 0) return { x: (500 - m.e) / m.a, y: (280 - m.f) / m.a, z: m.a }; } catch (e) { /* 무시 */ } return { x: 500, y: 280, z: 1 }; };
+    const camHold = () => { try { const cam = document.getElementById('cam'), v = camNow(); cam.getAnimations().forEach(a => a.cancel()); T.camSnap(v.x, v.y, v.z); } catch (e) { /* 무시 */ } };
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      lastSee = [must, want, o];
+      if (!P()) return Promise.resolve();
+      trackTok++; trackLive = 0;
+      const { c, z } = seeCZ(must, want, o);
+      if (QS.get('camlog')) (window.__rcCam = window.__rcCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want) });   // 검수용(?camlog=1)
+      if (camBusy) camHold();
+      if (!dur || (RD && document.hidden)) { T.camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* track(배우들, 시간): 달리는 자동차를 카메라가 따라간다(세로만). 지금 그려진 자리(이동 중 화면 위치)를 매 프레임 재서 배우들 가운데로,
+       맨 앞(첫째) 배우는 꼭 화면 안에 두고, 부드럽게 늦게 따라간다(갑자기 튀지 않게). see 가 불리면 멈춘다. 기다리지 않는다(읽어 주기 낭독을 막지 않음) */
+    const curX = a => { try { const t = getComputedStyle(a.pos).transform; if (t && t !== 'none') return new DOMMatrix(t).e; } catch (e) { /* 무시 */ } return a.x; };
+    const track = (list, ms, o = {}) => {
+      lastSee = [o.end || list, null, {}];
+      if (!P()) return;
+      const tok = ++trackTok; trackLive = Date.now() + ms;
+      if (camBusy) camHold();
+      const want = (live = true) => {
+        const hw = T.viewWidth() / 2, sp = list.filter(a => a.pos && a.pos.isConnected && a.pos.style.display !== 'none').map(a => { const x = live ? curX(a) : a.x, h = (a.w || 80) * (a.scale || 1) / 2; return [x - h, x + h]; });
+        if (!sp.length) return null;
+        let c = (Math.min(...sp.map(s => s[0])) + Math.max(...sp.map(s => s[1]))) / 2 + (o.ahead || 0);
+        const lo = sp[0][1] - hw + VPAD, hi = sp[0][0] + hw - VPAD;
+        if (lo <= hi) c = Math.min(Math.max(c, lo), hi);
+        return Math.min(Math.max(c, hw), 1000 - hw);
+      };
+      let c = camNow().x, tp = performance.now();
+      const t0 = tp;
+      const step = now => {
+        if (tok !== trackTok) return;
+        let g = want(); if (g != null && o.fwd) g = Math.max(g, c);   // o.fwd: 뒤로는 가지 않는다(저 멀리서 오는 차는 화면에 들어올 때까지 기다렸다가 따라간다)
+        if (g != null) { const dt = Math.min(100, now - tp), mx = .4 * dt; c += Math.max(-mx, Math.min(mx, (g - c) * (1 - Math.exp(-dt / 260)))); T.camSnap(c, 280, 1); }   // 늦게 따라가되 초당 400 넘게는 움직이지 않는다(휙 넘어가지 않게)
+        tp = now;
+        if (now - t0 < ms + 400) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      setTimeout(() => { if (tok === trackTok && (document.hidden || o.end)) { if (o.end) see(o.end, o.endWant || null, document.hidden ? 0 : 700, o.endO || {}); else { const g = want(false); if (g != null) T.camSnap(g, 280, 1); } } }, ms + 60);
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { trackTok++; if (P()) { if (lastSee) { const v = seeCZ(...lastSee); T.camSnap(v.c, 280, v.z); } } else T.camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
+    /* 말하는 배역이 세로 화면 밖에 있으면 그쪽으로 시점을 옮긴다(2026-12-08 '말하는 인물이 화면 밖에 있는 순간이 없게'). 카메라가 움직이는 중이면 끼어들지 않는다 */
+    const inView = a => { const s = spanOf(a), v = camNow(), hw = T.viewWidth() / 2 / v.z; return !s || (s[0] >= v.x - hw - 2 && s[1] <= v.x + hw + 2); };
+    const spk = a => () => {
+      try { if (P() && shown(a) && !inView(a) && !camBusy && Date.now() > trackLive) see([a], lastSee ? lastSee[0] : null, 800); } catch (e) { /* 무시 */ }
+      return a;
+    };
     AudioFX.preloadSfx(['classical_rocking_horse', 'paper_down', 'paper_up', 'swish', 'whoosh', 'rattle', 'knock', 'sparkle', 'tada', 'step_grass', 'pop', 'thud', 'splash', 'squeak', 'door', 'creak', 'police_siren', 'fire_siren', 'ambulance_siren', 'fire_crackle', 'birds_chirp_1', 'birds_chirp_2', 'ding_glock', 'question', 'whistle_down', 'harp_gliss', 'pop_appear', 'water_pour_1', 'latch_click', 'train', 'party_horn', 'finale_happy', 'classical_brahms_lullaby_box']);
     /* 클래식 한 토막(2026-10-31 사용자 지시): sounds/sfx/classical_<곡>.mp3 18초, CREDITS.md. 내레이션 동안 엔진이 자동으로 낮춘다(ambient 덕킹). 장면이 바뀌면 이 동화의 배경 소리 정리가 같이 끈다 */
     const classical = n => { try { elDip(18); const o = { vol: T.reading() ? .2 : .27, loop: false, fadeIn: .6, dur: 18 }; if (!AudioFX.ambient('classical_' + n, o)) setTimeout(() => { try { AudioFX.ambient('classical_' + n, o); } catch (e) { /* 무시 */ } }, 900); } catch (e) { /* 무시 */ } };
@@ -474,10 +613,14 @@
     const CARS = [red, police, fire, amb, tow];
     [kid, ...CARS, thiefA, thiefB, bear, rabbit, bfly, block, duck, house, flame, flame2, flame3, smoke, smoke2, smoke3, water, hook].forEach(hide);
     T.faceArt({ child: '../../assets/v3w/' + art('rc_child_face') + '.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
-    T.director({ cast: { child: kid, red, police, fire, amb, tow }, noFace: ['child', 'red', 'police', 'fire', 'amb', 'tow'] });
+    /* 말하는 인물 얼굴(대사 상자). 2026-12-08: 말하는 인물 확대(T.director)는 세로에서 시점 이동(see·track)과 싸워 자동차가 잘리므로 쓰지 않는다
+       (가로에서는 director 가 카메라를 움직이지 않았고 돌아보기도 noFace 로 모두 꺼 두었으므로 T.faces 와 같다). 말하는 배역이 세로 화면 밖이면 spk 가 그쪽으로 시점을 옮긴다 */
+    T.director(null);
+    T.faces({ child: spk(kid), red: spk(red), police: spk(police), fire: spk(fire), amb: spk(amb), tow: spk(tow) });
+    ALL = [kid, ...CARS, thiefA, thiefB, bfly, block, duck, house];   // 반 걸림 검사 대상(차 안에 탄 인형은 차 기준 좌표라 뺀다)
     /* 그림에서 잰 좌표(차 가운데 x·바닥 y 기준 오프셋, 2026-10-21): 서 있는 이현이 쥔 주먹(그림 왼쪽 손) · 식탁 윗면 · 누운 손 옆 · 호스 끝 · 견인차 사슬 끝(고리 꼭대기가 사슬과 겹치게) · 빨간 차 앞 범퍼(지침 / 걸림 자세) */
     const HAND = { stand: [-14, -80], eat: [38, -96], sleep: [-63, -22] };
-    const DROP = X(380, 400) + 130;   // 2장에서 자동차가 떨어지는 자리(이현이 출발 x + 130). 3장 첫 화면도 이 자리
+    const DROP = 380 + 130;   // 2장에서 자동차가 떨어지는 자리(이현이 출발 x + 130). 3장 첫 화면도 이 자리
     const NOZ = [49, -56], TIP_PULL = [-90, -1], BUMPER = [60, -16], BUMPER9 = [66, -48];
     /* 견인(8~9장, 2026-10-21 그림에서 잰 값): 견인차 사슬 끝은 견인차 그림 기준 (-90, -42) 에 매달리고, 걸림 자세 범퍼 윗면은 빨간 차 기준 (+67, -57) 이다.
        고리가 하나의 사슬로 이어지려면 견인차 사슬 끝과 범퍼가 같은 자리에 와야 하므로 두 차의 가운데 간격을 TOWGAP(=90+67)로 두고,
@@ -495,52 +638,57 @@
     const on = a => a.pos.isConnected && a.pos.style.display !== 'none';
     const num = s => String(s).split(',').map(Number);
     const rSeen = {};
-    let rTag = '', rCamX = 500, rFlights = [], rBed = null, rCabin = null, rChase = false, rConv = 0, rBush = null, rZoom = null, rStopFire = null, rWob = [], rFlameN = 0;
-    const PCAM = { room: 560, yard: 560, gate: 500, road_a: 520, road_b: 560, road_c: 600, road_long: 400, road_hill: 600, playground: 560 };
+    const rDest = new Map();   // 세로 시점: 이 장면에서 달려가는 차의 도착 x
+    let rTag = '', rFlights = [], rBed = null, rCabin = null, rChase = false, rConv = 0, rBush = null, rZoom = null, rStopFire = null, rWob = [], rFlameN = 0;
+    /* 세로: 장면을 차린 뒤(cam:wide) 처음 볼 곳 = 놀이판의 장면 시작 see 와 같은 자리 [꼭, 되도록] */
+    const RSTART = {
+      room1: () => [[kid], [red, block, duck]], yard1: () => [[kid, bfly]], yard2: () => [[red]], gate1: () => [[red], [[600, 800]]],
+      road_a1: () => [[police, thiefA, thiefB]], road_b1: () => [[fire, house]], road_c1: () => [[amb]], road_long1: () => [[red], [police]],
+      road_hill1: () => [[red], [police, fire]], road_long2: () => [[tow], [red]], playground1: () => [[kid], [[Math.min(...Object.values(REND10)) - 40, REND10.tow + 40]]],
+    };
     const flight = p => { const q = Promise.resolve(p).catch(() => {}); rFlights.push(q); return q; };
     const flightsDone = async () => { while (rFlights.length) { const l = rFlights.splice(0); await Promise.all(l); } };
     const stagger = ms => sleep(Math.min(ms, 250));
     const rToy = () => ['room1', 'yard1', 'yard2', 'playground1'].includes(rTag);
     const RCY = id => (id === 'tow' && rTag === 'road_hill1' ? LANE_T : (rTag === 'playground1' ? FL + 6 : FL));
-    const RKX = { 300: X(300, 420), 380: X(380, 400), 780: X(640, 600), 800: X(640, 600) };
-    const RSPOTS = X([480, 600, 720], [495, 570, 645]);
-    const RTOW8 = X(685, 600) + LEN.red / 2 + 20 + LEN.tow / 2;   // 2026-11-02 싱크: 놀이판 8장과 같게
+    const RKX = { 300: 300, 380: 380, 780: 640, 800: 640 };
+    const RSPOTS = [480, 600, 720];
+    const RTOW8 = 685 + LEN.red / 2 + 20 + LEN.tow / 2;   // 2026-11-02 싱크: 놀이판 8장과 같게
     const RORD = ['tow', 'red', 'police', 'fire', 'amb'];
-    const RC7 = chain(845, ['red', 'police', 'fire', 'amb'], 30), RC8 = chain(X(685, 600), ['red', 'police', 'fire', 'amb'], X(12, 20));
+    const RC7 = chain(845, ['red', 'police', 'fire', 'amb'], 30), RC8 = chain(685, ['red', 'police', 'fire', 'amb'], 12);
     const REND9 = chain(880, RORD, 10); { const sh = REND9.tow - REND9.red - TOWGAP; RORD.slice(1).forEach(k => { REND9[k] += sh; }); }
-    const REND10 = chain(X(520, 500), RORD, 6, S_TOY);
+    const REND10 = chain(520, RORD, 6, S_TOY);
     const RE5 = chain(900, ['fire', 'red', 'police'], 12), RE6 = chain(640, ['amb', 'red', 'police', 'fire'], 12);
-    const RDX = { 'road_a1:red:200': X(430, 380), 'road_b1:police:250': X(150, 300), 'road_b1:red:330': X(330, 440), 'road_c1:police:300': X(120, 300), 'road_c1:red:420': X(300, 440), 'road_c1:fire:180': X(-60, 100), 'road_hill1:tow:250': RTOW8 };
+    const RDX = { 'road_a1:red:200': 430, 'road_b1:police:250': 150, 'road_b1:red:330': 330, 'road_c1:police:300': 120, 'road_c1:red:420': 300, 'road_c1:fire:180': -60, 'road_hill1:tow:250': RTOW8 };
     const RFL3 = [flame, flame2, flame3], RSMK = [smoke, smoke2, smoke3];
     const RFPOS = [[-42, -108], [2, -150], [44, -70]], RWCH = { x: 0.785, y: -0.145 };
     const RALL = [kid, ...CARS, thiefA, thiefB, bear, rabbit, bfly, block, duck, house, ...RFL3, ...RSMK, water, hook];
-    const RAMB_X = X(620, 600), RDOOR = 764, RSTEP = 407;
+    const RAMB_X = 620, RDOOR = 764, RSTEP = 407;
     const rLong = dir => {
       trainRun();
-      [layer('flags', X(250, 400), 110, { front: true }), layer('flags', X(750, 760), 110, { front: true })].forEach(f => swayLoop(f, 4, 1800));
+      [layer('flags', 250, 110, { front: true }), layer('flags', 750, 110, { front: true })].forEach(f => swayLoop(f, 4, 1800));
     };
     const RLAY = {
-      room1() { layer('toybox', X(60, 330), 585, { front: true }); layer('ball', X(960, 790), 585, { front: true }); },
-      yard1() { layer('flowerbed', X(150, 300), FL - 25); layer('ladybug', X(230, 340), FL + 2); layer('snail', X(880, 790), FL + 2); layer('meadow', X(980, 800), 585, { front: true }); },
-      yard2() { layer('flowerbed', X(150, 300), FL - 25); layer('ladybug', X(230, 340), FL + 2); layer('snail', X(880, 790), FL + 2); rBush = layer('grass_front', DROP, FL + 38, { front: true }); },
+      room1() { layer('toybox', 60, 585, { front: true }); layer('ball', 960, 585, { front: true }); },
+      yard1() { layer('flowerbed', 150, FL - 25); layer('ladybug', 230, FL + 2); layer('snail', 880, FL + 2); layer('meadow', 980, 585, { front: true }); },
+      yard2() { layer('flowerbed', 150, FL - 25); layer('ladybug', 230, FL + 2); layer('snail', 880, FL + 2); rBush = layer('grass_front', DROP, FL + 38, { front: true }); },
       gate1() { layer('rings', 900, FL - 5); layer('crayons', 1000, FL - 5); layer('arch', 700, FL + 4, { front: true }); layer('flags', 850, 120, { front: true }); layer('buttons', 980, 585, { front: true }); },
-      road_a1() { layer('tower', X(80, 360), FL - 10); layer('bricks', X(1005, 720), 585, { front: true }); },
-      road_b1() { layer('crayon_front', X(20, 200), 590, { front: true }); },
-      road_c1() { plushDolls(); layer('yarn', X(990, 800), 585, { front: true }); },
+      road_a1() { layer('tower', 80, FL - 10); layer('bricks', 1005, 585, { front: true }); },
+      road_b1() { layer('crayon_front', 20, 590, { front: true }); },
+      road_c1() { plushDolls(); layer('yarn', 990, 585, { front: true }); },
       road_long1() { rLong(-1); },
-      road_hill1() { layer('tyres', X(995, 860), 585, { front: true }); },
+      road_hill1() { layer('tyres', 995, 585, { front: true }); },
       road_long2() { rLong(1); },
-      playground1() { layer('sand_tools', X(60, 330), 585, { front: true }); layer('grass_front', X(990, 790), 585, { front: true, s: 90 / 70 }); },
+      playground1() { layer('sand_tools', 60, 585, { front: true }); layer('grass_front', 990, 585, { front: true, s: 90 / 70 }); },
     };
-    const rFollow = (x, ms) => follow(x, ms);
     const carDrive = (a, x, ms, ease = 'ease-out', y) => {
       y = y ?? a.y;
       if (inst()) { a.place(x, y); return; }
       const fl = flight(drive(a, x, y, ms, ease, 3));
       return stagger(ms).then(() => fl && null);
     };
-    const exitChain = (E, order, camX) => {
-      rFollow(camX, 6000);
+    const exitChain = (E, order) => {
+      { const L = order.slice().sort((p, q) => E[q] - E[p]).map(k => RCARS[k]).filter(on); track(L, 6000 + 200 * order.length, { end: L.slice(0, 2), endWant: L.slice(2) }); }   // 세로: 맨 앞 차를 따라가다 앞 두 대에서 멈춘다
       order.forEach((k, i) => { const a = RCARS[k]; if (on(a)) { a.look('run'); flight(sleep(i * 200).then(() => drive(a, E[k], a.y, 6000, 'ease-out', 3))); } });
     };
     const rSpray = async f => {
@@ -574,17 +722,17 @@
         const go = () => {
           rSeen[key] = (rSeen[key] || 0) + 1; rTag = key + rSeen[key];
           if (rStopFire) { rStopFire(); rStopFire = null; }
-          rWob.forEach(w => { w.on = false; }); rWob = []; rCabin = null; rBed = null; rChase = false; rConv = 0; rBush = null; rZoom = null;
+          rDest.clear(); rWob.forEach(w => { w.on = false; }); rWob = []; rCabin = null; rBed = null; rChase = false; rConv = 0; rBush = null; rZoom = null;
           RALL.forEach(hide);
           scene('rc_bg_' + key);
-          rCamX = P ? PCAM[key] : 500; if (P) camSnap(rCamX, 280, 1);
           (RLAY[rTag] || (() => {}))();
+          if (rTag === 'gate1') see([[200 - LEN.red / 2, 200 + LEN.red / 2]], [[600, 800]], 0);   // 세로: 책장이 걷히기 전에 문 앞 자리로(대본에 cam:wide 가 없다)
         };
         if (inst() || !rTag) { go(); return; }
         return flightsDone().then(() => veil(T, go));
       },
       cam(a) {
-        if (a === 'wide') { if (P) return inst() ? camSnap(rCamX, 280, 1) : T.camTo(rCamX, 280, 1, 700); return inst() ? camSnap(500, 280, 1) : T.camTo(500, 280, 1, 700); }
+        if (a === 'wide') { if (P()) { const st = (RSTART[rTag] || (() => [[]]))(); return see(st[0], st[1] || null, inst() ? 0 : 700); } return inst() ? camSnap(500, 280, 1) : T.camTo(500, 280, 1, 700); }
         const [x, y, z] = num(a); return inst() ? camSnap(x, y, z || 1) : T.camTo(x, y, z || 1, 800);
       },
       kid(verb, a1, a2) {
@@ -592,7 +740,7 @@
         if (verb === 'at') { const [x] = num(a1); put(T, kid, RKX[x] ?? x, FL, { look: kid.cur, to: kid.want }); return; }
         if (verb === 'hop') return kid.hop(10, 320);
         if (verb === 'wiggle') return kid.wiggle(5, 500);
-        if (verb === 'walk') { const [x, , ms] = num(a1); return kid.move(RKX[x] ?? x, FL, ms || 1500, 'linear'); }
+        if (verb === 'walk') { const [x, , ms] = num(a1), tx = RKX[x] ?? x; if (rTag === 'yard1') see([[DROP - 35, tx + 55]], null, 1500); return kid.move(tx, FL, ms || 1500, 'linear'); }
         if (verb === 'look') {
           if (a1 === 'sleep') return;   /* 잠은 침대 그림(hand:sleep)이 맡는다 */
           if (a1 === 'hug' && rTag === 'playground1' && on(kid)) {   /* 자동차 다섯 대가 품으로 */
@@ -618,19 +766,25 @@
         if (verb === 'wiggle') return a.wiggle(3, 500);
         if (verb === 'at') {
           let [x] = num(a1);
-          if (rTag === 'gate1') x = X(200, 380); else if (rTag === 'yard2') x = DROP; else if (rTag === 'road_a1' && id === 'police') x = X(300, 400);
-          put(T, a, x, rTag === 'yard2' ? FL + 6 : RCY(id), { look: a.cur, to: a.want, s: rToy() ? S_TOY : 1 }); return;
+          if (rTag === 'gate1') x = 200; else if (rTag === 'yard2') x = DROP; else if (rTag === 'road_a1' && id === 'police') x = 300;
+          put(T, a, x, rTag === 'yard2' ? FL + 6 : RCY(id), { look: a.cur, to: a.want, s: rToy() ? S_TOY : 1 });
+          if (rTag === 'gate1') see([a], [[600, 800]], 0);   // 세로: 장난감 세상 문 앞(대본에 cam:wide 가 없는 장면)
+          return;
         }
         if (verb === 'drive') {
           let [x, ms] = num(a1); x = RDX[`${rTag}:${id}:${x}`] ?? x;
+          rDest.set(a, x);
           if (id === 'tow') ms = 7000; else if (ms <= 1500) ms = 3000;
-          if (rTag === 'road_a1' && id === 'police' && x === 900) { fadeOut(T, thiefA, 700); fadeOut(T, thiefB, 700); rFollow(800, 6000); }
-          else if (ms > 3000 || x > 400) rFollow(Math.min(x, 900), ms);
+          /* 세로 시점: 떠나는 경찰차·다가오는 견인차는 따라가고, 들어와 서는 빨간 차는 도착 자리와 그 장면의 주인공 차를 함께 */
+          if (rTag === 'road_a1' && id === 'police' && x === 900) { fadeOut(T, thiefA, 700); fadeOut(T, thiefB, 700); track([police, red], 6000, { end: [police, red] }); }
+          else if (id === 'tow') track([tow], ms, { end: [tow, red], fwd: true });
+          else if (ms > 3000) track([a], ms, { end: [a] });
+          else if (id === 'red') { const hw = a.w * a.scale / 2, host = { road_a1: police, road_b1: fire, road_c1: amb }[rTag.replace(/\d+$/, '') + '1']; see([[x - hw, x + hw], ...(host && on(host) ? [host] : [])], null, inst() ? 0 : ms * .8, { at: [...rDest] }); }
           return carDrive(a, x, ms, id === 'tow' ? 'linear' : 'ease-out');
         }
         if (verb === 'look') {
           const pose = a1 === 'open' ? 'run' : a1;
-          if (!on(a) && rTag === 'road_b1' && id === 'fire') { put(T, a, house.x - X(220, 150), FL, { look: pose, to: 'right' }); return; }
+          if (!on(a) && rTag === 'road_b1' && id === 'fire') { put(T, a, house.x - 220, FL, { look: pose, to: 'right' }); return; }
           if (rTag === 'yard1' && id === 'red' && pose === 'tired') {   /* 나비를 따라가다 톡, 떨어뜨림 */
             sfx('paper_down', .5); vo('tok');
             a.look('tired', 'right');
@@ -642,8 +796,8 @@
           a.look(pose, a2 || undefined);
           if (pose === 'hooked' && on(tow) && on(a)) a.place(a.x, LANE_R);
           if (pose === 'run' && wasJoy && on(a)) {
-            if (rTag === 'road_b1' && id === 'fire') exitChain(RE5, ['police', 'red', 'fire'], 750);
-            if (rTag === 'road_c1' && id === 'amb') exitChain(RE6, ['police', 'red', 'fire', 'amb'], 560);
+            if (rTag === 'road_b1' && id === 'fire') exitChain(RE5, ['police', 'red', 'fire']);
+            if (rTag === 'road_c1' && id === 'amb') exitChain(RE6, ['police', 'red', 'fire', 'amb']);
           }
           return;
         }
@@ -664,11 +818,11 @@
           fadeOut(T, kid, 350); fadeOut(T, red, 350);
           const t = tint(T, '#1F2A56', 0); T.anim(t, [{ opacity: 0 }, { opacity: .22 }], 900).then(() => t.setAttribute('opacity', .22));
           rBed = bedSleep(T);
-          return (P ? T.camTo(870, 300, 1.3, 900) : T.camTo(760, 310, 1.9, 900)).then(() => rBed.show());
+          return (P() ? T.camTo(870, 300, 1.3, 900) : T.camTo(760, 310, 1.9, 900)).then(() => rBed.show());
         }
       },
       bfly(verb, a1) {
-        if (verb === 'flutter') { put(T, bfly, X(700, 640), 300, { look: 'open' }); flutter(bfly); return; }
+        if (verb === 'flutter') { put(T, bfly, 700, 300, { look: 'open' }); flutter(bfly); return; }
         if (verb === 'fly') {
           const [x, y] = num(a1), ms = x > 1000 ? 3000 : 2000;
           sfx('swish', .4);
@@ -677,12 +831,12 @@
         }
       },
       thieves(verb) {
-        if (verb === 'run') { put(T, thiefA, X(520, 560), FL, { look: 'run' }); put(T, thiefB, X(580, 620), FL, { look: 'run' }); return; }
+        if (verb === 'run') { put(T, thiefA, 520, FL, { look: 'run' }); put(T, thiefB, 580, FL, { look: 'run' }); return; }
         if (verb === 'hands') { thiefA.look('hands'); thiefB.look('hands'); thiefA.hop(12, 320); thiefB.hop(12, 320); return; }
       },
       house(verb) {
         if (verb !== 'fire') return;
-        put(T, house, X(800, 640), FL - 30);
+        put(T, house, 800, FL - 30);
         RFL3.forEach((f, i) => put(T, f, house.x + RFPOS[i][0], house.y + RFPOS[i][1]));
         rWob = RFL3.map(() => ({ on: true }));
         RFL3.forEach((f, i) => { (async () => { while (rWob[i] && rWob[i].on) await f.wiggle(4, 600 + i * 90); })(); });
@@ -739,12 +893,12 @@
           const n = rConv++;
           if (rTag === 'road_long1') {
             const ms = n ? 5000 : LINE_DRIVE, d = n ? 110 : 0;
-            rFollow(845, ms);
+            track([red, police, fire, amb], ms + 300, { end: [red], endWant: [police] });
             ['red', 'police', 'fire', 'amb'].forEach(k => flight(drive(RCARS[k], RC7[k] + d, FL, ms, n ? 'ease-out' : 'linear', 3)));
             return stagger(ms);
           }
           if (rTag === 'road_long2') {
-            rFollow(REND9.tow, LINE_DRIVE);
+            track([tow, red, police, fire, amb], LINE_DRIVE + 300, { end: [tow, red] });
             RORD.forEach(k => flight(drive(RCARS[k], REND9[k], RCARS[k].y, LINE_DRIVE, 'linear', 3)));
             flight(drive(hook, REND9.tow + HOOK_DX, LANE_T + HOOK_DY, LINE_DRIVE, 'linear', 3));
             return stagger(LINE_DRIVE);
@@ -762,16 +916,16 @@
           const [s, c] = SIR;
           sfx(s, long ? .45 : .3);
           if (k === 'siren_police' && rTag === 'road_a1' && !rChase) {   /* 사이렌과 함께 도둑을 쫓기 시작 */
-            rChase = true; rFollow(620, 4400);
+            rChase = true; track([thiefB, thiefA, police], 4400, { end: [police, thiefA, thiefB] });
             flight(drive(thiefA, thiefA.x + 300, FL, 4400, 'linear', 8)); flight(drive(thiefB, thiefB.x + 300, FL, 4400, 'linear', 8)); flight(drive(police, police.x + 300, FL, 4400, 'linear', 3));
           }
           if (k === 'siren_amb' && rTag === 'road_c1') {   /* 병원 문 앞까지 */
-            rFollow(600, DRIVE);
-            flight(drive(amb, RAMB_X - 90, FL, DRIVE, 'linear', 3).then(() => { rFollow(650, 2600); return drive(amb, RAMB_X, FL, 2600, 'ease-out', 3); }));
+            track([amb], DRIVE + 2600, { end: [amb], endWant: [[740, 790]] });
+            flight(drive(amb, RAMB_X - 90, FL, DRIVE, 'linear', 3).then(() => drive(amb, RAMB_X, FL, 2600, 'ease-out', 3)));
           }
           blink(T, c);
           const u = vo(k);
-          if (long) { c.hop(10, 320); T.pop(c.x, FL - c.h - 40, tr(SIR[2])); }
+          if (long) { see([c], null, inst() ? 0 : 700); c.hop(10, 320); T.pop(c.x, FL - c.h - 40, tr(SIR[2])); }
           /* 사이렌 목소리가 끝난 뒤 대사로 (말하기의 voiceIdle 은 4초까지만 기다려서, 4.6초짜리 위이잉 위로 내레이션이 겹쳤다) */
           return u ? Promise.race([u, sleep(6000)]) : sleep(800);
         }
@@ -782,7 +936,7 @@
       pop(spec) {
         let [x, y, ...w] = String(spec).split(','); x = +x; y = +y; const text = w.join(',');
         if (rBed && text === '쌔근') { T.pop(rBed.head[0] - 40, rBed.head[1] - 75, tr(text), '#1F2A56'); return; }
-        if (P) { const cx = T.camera.x, lim = 190; x = Math.max(cx - lim, Math.min(cx + lim, x)); }
+        if (P()) { const v = camNow(), lim = T.viewWidth() / 2 / v.z - 55; x = Math.max(v.x - lim, Math.min(v.x + lim, x)); }   // 세로: 효과 글자는 지금 보이는 폭 안에
         if (rTag === 'road_hill1' && text === '영차!') {   /* 영차, 영차! 견인차가 앞에서 끈다 */
           [tow, hook, red].forEach(a => flight(a.move(a.x + 60, a.y, 3200, 'ease-in-out')));
         }
@@ -803,15 +957,16 @@
 
     /* ===== 1. 언제나 함께 (배움 놀이 1: 빨간 것 찾기 — 첫 조작) ===== */
     scene('rc_bg_room');
-    put(T, kid, X(300, 420), FL, { look: 'stand' });
-    layer('toybox', X(60, 330), 585, { front: true }); layer('ball', X(960, 790), 585, { front: true });   // 앞 가림 층(빨강 없음)
-    const kinds = ['red', 'block', 'duck'].sort(() => Math.random() - .5), spots = X([480, 600, 720], [495, 570, 645]), toy = { red, block, duck };
-    kinds.forEach((k, i) => { if (k !== 'red') { put(T, toy[k], spots[i], FL + 6); hitBox(T, toy[k], 100, 100); } });
-    kinds.forEach((k, i) => { if (k === 'red') { put(T, red, spots[i], FL + 6, { look: 'run', s: S_TOY }); hitBox(T, red, 100, 100); } });
-    if (P) camSnap(560, 280, 1);
+    put(T, kid, 300, FL, { look: 'stand' });
+    layer('toybox', 60, 585, { front: true }); layer('ball', 960, 585, { front: true });   // 앞 가림 층(빨강 없음)
+    const kinds = ['red', 'block', 'duck'].sort(() => Math.random() - .5), spots = [480, 600, 720], toy = { red, block, duck };
+    kinds.forEach((k, i) => { if (k !== 'red') { put(T, toy[k], spots[i], FL + 6); hitBox(T, toy[k], H(100), H(100)); } });
+    kinds.forEach((k, i) => { if (k === 'red') { put(T, red, spots[i], FL + 6, { look: 'run', s: S_TOY }); hitBox(T, red, H(100), H(100)); } });
+    see([kid], [red, block, duck], 0);   // 세로: 이현이와 장난감 쪽
     await T.curtain(true);
     intro.go(); // 시작 음악 (놀이)
     await say(S.L0);
+    see([[spots[0] - 60, spots[2] + 60]], null, 900);   // 세로: 고를 장난감 셋이 다 보이게
     await sleep(300);
     [red, block, duck].forEach(a => bob(a.pos));
     cue('question', .6);
@@ -824,6 +979,7 @@
     unhit(red);
     fadeOut(T, block, 400); fadeOut(T, duck, 400);
     sfx('paper_up', .5);
+    see([kid], null, 800, { skip: [red] });   // 세로: 자동차가 이현이 손으로 오는 쪽
     await red.move(kid.x + HAND.stand[0], FL + HAND.stand[1], 700, 'ease-out');
     kid.hop(10, 320);
     const toHand = h => red.place(kid.x + h[0], FL + h[1]);
@@ -834,7 +990,7 @@
       fadeOut(T, kid, 350); fadeOut(T, red, 350);
       const t = tint(T, '#1F2A56', 0); T.anim(t, [{ opacity: 0 }, { opacity: .22 }], 900).then(() => t.setAttribute('opacity', .22));
       const nightBed = bedSleep(T);
-      await (P ? T.camTo(870, 300, 1.3, 900) : T.camTo(760, 310, 1.9, 900));
+      await (P() ? T.camTo(870, 300, 1.3, 900) : T.camTo(760, 310, 1.9, 900));
       nightBed.show();
       T.pop(nightBed.head[0] - 40, nightBed.head[1] - 75, tr('쌔근'), '#1F2A56');
     })();
@@ -844,12 +1000,12 @@
     /* ===== 2. 나비다! (자동 — 나비는 저절로 날아간다) ===== */
     await T.sceneCard(tr('나비다!'), () => {
       scene('rc_bg_yard');
-      layer('flowerbed', X(150, 300), FL - 25); layer('ladybug', X(230, 340), FL + 2); layer('snail', X(880, 790), FL + 2);   // 중간 층
-      put(T, kid, X(380, 400), FL, { look: 'stand' });
+      layer('flowerbed', 150, FL - 25); layer('ladybug', 230, FL + 2); layer('snail', 880, FL + 2);   // 중간 층
+      put(T, kid, 380, FL, { look: 'stand' });
       put(T, red, kid.x + HAND.stand[0], FL + HAND.stand[1], { look: 'run', s: S_TOY });
-      put(T, bfly, X(700, 640), 300, { look: 'open' }); flutter(bfly);
-      layer('meadow', X(980, 800), 585, { front: true });
-      if (P) camSnap(560, 280, 1);
+      put(T, bfly, 700, 300, { look: 'open' }); flutter(bfly);
+      layer('meadow', 980, 585, { front: true });
+      see([kid, bfly], null, 0);
     }, bfly.pos);
     await say(S.L3);
     kid.look('point', 'right'); kid.hop(8, 300);
@@ -858,7 +1014,8 @@
     sfx('swish', .4); T.pop(bfly.x, bfly.y - 50, tr('팔랑팔랑'));
     const bflyGo = bfly.move(1150, 120, 2800, 'ease-in');
     kid.look('run', 'right');
-    const kidGo = kid.move(X(640, 600), FL, 1800, 'linear');
+    see([[DROP - 35, 640 + 55]], null, 1500, { skip: [kid, red] });   // 세로: 떨어질 자리와 이현이가 멈출 자리
+    const kidGo = kid.move(640, FL, 1800, 'linear');
     await sleep(500);
     cue('whistle_down', .5) || sfx('paper_down', .5); vo('tok'); T.pop(red.x, FL - 40, tr('톡!'));
     /* 자동차는 수풀 속에 떨어져 반쯤만 보인다 (잃어버린 느낌) */
@@ -879,11 +1036,11 @@
     /* ===== 3. 장난감 세상으로 붕붕! (자동 — 카메라 줌) ===== */
     await T.sceneCard(tr('장난감 세상으로 붕붕!'), () => {
       scene('rc_bg_yard');
-      layer('flowerbed', X(150, 300), FL - 25); layer('ladybug', X(230, 340), FL + 2);
-      layer('snail', X(880, 790), FL + 2);
+      layer('flowerbed', 150, FL - 25); layer('ladybug', 230, FL + 2);
+      layer('snail', 880, FL + 2);
       put(T, red, DROP, FL + 6, { look: 'tired', to: 'right', s: S_TOY });   // 2장에서 떨어진 그 자리·크기·방향 그대로
       layer('grass_front', DROP, FL + 38, { front: true });
-      if (P) camSnap(560, 280, 1);
+      see([red], null, 0);
     }, red.pos);
     const l8 = say(S.L8);
     const zoom = T.camTo(DROP, 470, 1 / S_TOY, 4000);
@@ -895,7 +1052,8 @@
     await veil(T, () => {
       scene('rc_bg_gate');
       const mids = [layer('rings', 900, FL - 5), layer('crayons', 1000, FL - 5)];   // 중간 층: 아치 너머 장난감 도시
-      put(T, red, X(200, 380), FL, { look: 'run', s: 1 });
+      put(T, red, 200, FL, { look: 'run', s: 1 });
+      see([red], [[600, 800]], 0);   // 세로: 자동차와 아치 쪽
       layer('arch', 700, FL + 4, { front: true });                                  // 앞 가림 층: 자동차가 아치 뒤로 지나간다
       const late = [layer('flags', 850, 120, { front: true }), layer('buttons', 980, 585, { front: true }), ...mids];
       late.forEach(hide);
@@ -905,9 +1063,9 @@
     red.hop(6, 300);
     await sleep(900);
     const stopR3 = rattle(.25, 1200);
-    if (P) T.camTo(700, 280, 1, 2500);
+    track([red], DRIVE);   // 세로: 달리는 자동차를 카메라가 따라간다
     setTimeout(() => { T.pop(700, 250, tr('부릉부릉!')); cue('harp_gliss', .6) || sparkleSfx(T); pop3();   // 아치를 지나는 순간: 깃발·단추 꽃·링 탑이 차례로 톡톡
-      if (!P) T.camTo(700, 300, 1.12, 900).then(() => T.camTo(500, 280, 1, 1400)); }, 2700);
+      if (!P()) T.camTo(700, 300, 1.12, 900).then(() => T.camTo(500, 280, 1, 1400)); }, 2700);
     await Promise.all([drive(red, 1150, FL, DRIVE), l9]);
     stopR3();
     await sleep(SCENE_END);
@@ -915,15 +1073,15 @@
     /* ===== 4. 경찰차 형아 (자동) ===== */
     await T.sceneCard(tr('경찰차 형아'), () => {
       scene('rc_bg_road_a');
-      layer('tower', X(80, 360), FL - 10);   // 중간 층: 블록 세상의 블록 탑
-      put(T, thiefA, X(520, 560), FL, { look: 'run' }); put(T, thiefB, X(580, 620), FL, { look: 'run' }); put(T, police, X(300, 400), FL, { look: 'run' });
-      layer('bricks', X(1005, 720), 585, { front: true });   // 앞 가림 층: 블록 더미
-      if (P) camSnap(520, 280, 1);
+      layer('tower', 80, FL - 10);   // 중간 층: 블록 세상의 블록 탑
+      put(T, thiefA, 520, FL, { look: 'run' }); put(T, thiefB, 580, FL, { look: 'run' }); put(T, police, 300, FL, { look: 'run' });
+      layer('bricks', 1005, 585, { front: true });   // 앞 가림 층: 블록 더미
+      see([police, thiefA, thiefB], null, 0);
     }, police.pos);
     const l10 = say(S.L10).then(() => say(S.L12));   // 쫓아가는 동안 설명하고, 멈춘 뒤에 '게 멈춰라!'와 두 손(검수 20261124)
     sfx('police_siren', .3); const u4 = vo('siren_police'); blink(T, police); T.pop(police.x, FL - 150, tr('삐뽀삐뽀!'));
     const stopR4 = rattle(.25, 1200);
-    follow(620, 7000);
+    track([thiefB, thiefA, police], 7000, { end: [police, thiefA], endWant: [thiefB] });   // 세로: 쫓는 경찰차와 도둑을 따라간다
     await Promise.all([drive(thiefA, thiefA.x + 440, FL, 7000, 'linear', 8), drive(thiefB, thiefB.x + 440, FL, 7000, 'linear', 8), drive(police, police.x + 440, FL, 7000), l10]);
     stopR4();
     await say(S.L11);
@@ -932,15 +1090,15 @@
     await sleep(500);
     put(T, red, -120, FL, { look: 'run' });
     const stopR4b = rattle(.25, 1200);
-    follow(380, 2500);
-    await drive(red, X(430, 380), FL, 2500, 'ease-out');
+    see([[430 - LEN.red / 2, 430 + LEN.red / 2], police], null, 2500, { at: [[red, 430]], z: 1.12 });   // 세로: 들어와 설 빨간 차와 경찰차(마주 보고 말한다)
+    await drive(red, 430, FL, 2500, 'ease-out');
     stopR4b();
     await say(S.L13);
     red.hop(8, 300); await say(S.L14);
     police.look('joy'); police.hop(8, 300); await say(S.L15);
     police.look('run');
     const l16 = say(S.L16), stopR4c = rattle(.25, 1200);
-    follow(800, DRIVE);
+    track([police, red], 4600, { end: [police, red] });
     fadeOut(T, thiefA, 700); fadeOut(T, thiefB, 700);   // 잡힌 도둑은 차들이 떠날 때 사라진다(차가 도둑 위를 지나가지 않게)
     const go4 = [drive(police, 900, FL, 4200, 'ease-out'), sleep(400).then(() => { red.look('run'); return drive(red, 730, FL, 4200, 'ease-out'); })];   // 장면 끝에도 차가 화면 안에 남는다(빈 배경으로 넘어가지 않게)
     await Promise.all([...go4, l16]);
@@ -953,11 +1111,11 @@
     const WCH = { x: 0.785, y: -0.145 };                // 물줄기 그림의 시작(왼쪽 아래)에서 끝(오른쪽 위 물방울)까지, 그림 폭·높이 비율
     await T.sceneCard(tr('소방차 이모'), () => {
       scene('rc_bg_road_b');
-      put(T, house, X(800, 640), FL - 30);
-      FL3.forEach((f, i) => { put(T, f, house.x + FPOS[i][0], house.y + FPOS[i][1]); hitBox(T, f, 84, 100); });
-      put(T, fire, house.x - X(220, 150), FL, { look: 'spray' });
-      layer('crayon_front', X(20, 200), 590, { front: true });   // 앞 가림 층: 색칠 세상의 큰 크레용(불꽃 ±120 밖)
-      if (P) camSnap(560, 280, 1);
+      put(T, house, 800, FL - 30);
+      FL3.forEach((f, i) => { put(T, f, house.x + FPOS[i][0], house.y + FPOS[i][1]); hitBox(T, f, H(84), H(100)); });
+      put(T, fire, house.x - 220, FL, { look: 'spray' });
+      layer('crayon_front', 20, 590, { front: true });   // 앞 가림 층: 색칠 세상의 큰 크레용(불꽃 ±120 밖)
+      see([fire, house], null, 0);
     }, fire.pos);
     const wob = [0, 1, 2].map(() => ({ on: true }));
     FL3.forEach((f, i) => { (async () => { while (wob[i].on) await f.wiggle(4, 600 + i * 90); })(); });
@@ -1003,14 +1161,14 @@
     await Promise.all(smokes);
     put(T, police, -200, FL, { look: 'run' }); put(T, red, -120, FL, { look: 'run' });
     const stopR5 = rattle(.25, 1200);
-    follow(440, 2800);
-    await Promise.all([drive(police, X(150, 300), FL, 2800, 'ease-out'), sleep(300).then(() => drive(red, X(330, 440), FL, 2800, 'ease-out'))]);
+    see([[330 - LEN.red / 2, 330 + LEN.red / 2], fire], null, 2800, { at: [[police, 150], [red, 330]], z: 1.12 });   // 세로: 말하는 빨간 차와 듣는 소방차
+    await Promise.all([drive(police, 150, FL, 2800, 'ease-out'), sleep(300).then(() => drive(red, 330, FL, 2800, 'ease-out'))]);
     stopR5();
     red.hop(8, 300); await say(S.L20);
     fire.look('joy'); fire.hop(8, 300); await say(S.L21);
     fire.look('run');
     const l22 = say(S.L22), stopR5b = rattle(.25, 1200);
-    follow(750, 6000);
+    track([fire, red, police], 4600, { end: [fire, red], endWant: [police] });
     const E5 = chain(900, ['fire', 'red', 'police'], 12);
     await Promise.all([drive(police, E5.police, FL, 4200, 'ease-out'), sleep(400).then(() => drive(red, E5.red, FL, 4200, 'ease-out')), drive(fire, E5.fire, FL, 4200, 'ease-out'), l22]);
     stopR5b();
@@ -1038,16 +1196,15 @@
       scene('rc_bg_road_c');
       plushDolls();   // 중간 층: 큰 곰인형·행인 인형
       put(T, amb, 40, FL, { look: 'run' }); ride();
-      layer('yarn', X(990, 800), 585, { front: true });   // 앞 가림 층: 털실·단추
-      if (P) camSnap(600, 280, 1);
+      layer('yarn', 990, 585, { front: true });   // 앞 가림 층: 털실·단추
+      see([amb], null, 0);
     }, amb.pos);
-    const ambX = X(620, 600), DOOR = 764, STEP = 407;   // 병원 문(봉제 병원 v3 그림 1156~1227px → 화면 x 740~788, 문 아래 391), 문턱 y
+    const ambX = 620, DOOR = 764, STEP = 407;   // 병원 문(봉제 병원 v3 그림 1156~1227px → 화면 x 740~788, 문 아래 391), 문턱 y
     const l23 = say(S.L23), stopR6 = rattle(.25, 1200);
-    follow(600, DRIVE);
+    track([amb], DRIVE + 2700, { end: [amb], endWant: [[DOOR - 24, DOOR + 26]] });   // 세로: 병원 문 앞까지 구급차를 따라간다
     setTimeout(() => { sfx('ambulance_siren', .3); vo('siren_amb'); blink(T, amb); T.pop(amb.x, FL - 170, tr('삐용삐용!')); }, 800);
     await Promise.all([drive(amb, ambX - 90, FL, DRIVE), l23]);
     const l24 = say(S.L24);   // 아직 병원으로 가는 중: 창 안의 인형을 태운 채 병원 문 앞까지
-    follow(650, 2600);
     await Promise.all([drive(amb, ambX, FL, 2600, 'ease-out'), l24]);
     stopR6();
     /* 내리기: 창 아래로 쏙(건너편으로 내림) → 병원 쪽 차 뒤에서 나와 문으로 콩콩 → 문 안으로 */
@@ -1060,14 +1217,14 @@
     await Promise.all([fadeOut(T, bear, 500), fadeOut(T, rabbit, 500)]);
     put(T, police, -250, FL, { look: 'run' }); put(T, red, -130, FL, { look: 'run' }); put(T, fire, -400, FL, { look: 'run' });
     const stopR6b = rattle(.25, 1200);
-    follow(500, 2800);
-    await Promise.all([drive(police, X(120, 300), FL, 2800, 'ease-out'), sleep(300).then(() => drive(red, X(300, 440), FL, 2800, 'ease-out')), sleep(300).then(() => drive(fire, X(-60, 100), FL, 2800, 'ease-out'))]);
+    see([[300 - LEN.red / 2, 300 + LEN.red / 2], amb], null, 2800, { at: [[police, 120], [red, 300], [fire, -60]], z: 1.12 });   // 세로: 말하는 빨간 차와 듣는 구급차
+    await Promise.all([drive(police, 120, FL, 2800, 'ease-out'), sleep(300).then(() => drive(red, 300, FL, 2800, 'ease-out')), sleep(300).then(() => drive(fire, -60, FL, 2800, 'ease-out'))]);
     stopR6b();
     red.hop(8, 300); await say(S.L25);
     amb.look('joy'); amb.hop(8, 300); await say(S.L26);
     amb.look('run');
     const l27 = say(S.L27), stopR6c = rattle(.25, 1200);
-    follow(560, 4200);
+    track([amb, red, police, fire], 4400, { end: [amb, red], endWant: [police] });
     const E6 = chain(640, ['amb', 'red', 'police', 'fire'], 12);
     await Promise.all([drive(police, E6.police, FL, 4200, 'ease-out'), drive(red, E6.red, FL, 4200, 'ease-out'), drive(fire, E6.fire, FL, 4200, 'ease-out'), drive(amb, E6.amb, FL, 4200, 'ease-out'), l27]);
     stopR6c();
@@ -1076,7 +1233,7 @@
     /* 7·9장 긴 길: 뒤 기찻길 위로 장난감 기차가 천천히 지나가고(40초에 화면 한 번), 위에는 깃발 줄 두 장이 살랑 */
     const longRoad = (dir, front) => {
       trainRun();
-      const flags = [layer('flags', X(250, 400), 110, { front: true }), layer('flags', X(750, 760), 110, { front: true })];
+      const flags = [layer('flags', 250, 110, { front: true }), layer('flags', 750, 110, { front: true })];
       flags.forEach(f => swayLoop(f, 4, 1800));
       front(); return flags;
     };
@@ -1086,15 +1243,15 @@
       scene('rc_bg_road_long');
       longRoad(-1, () => {});
       put(T, amb, C7.amb - 450, FL, { look: 'run' }); put(T, fire, C7.fire - 450, FL, { look: 'run' }); put(T, police, C7.police - 450, FL, { look: 'run' }); put(T, red, C7.red - 450, FL, { look: 'run' });
-      if (P) camSnap(400, 280, 1);
+      see([red], [police], 0);
     }, red.pos);
     const l28 = say(S.L28), stopR7 = rattle(.3, 1200);
-    follow(845, LINE_DRIVE);
+    track([red, police, fire, amb], LINE_DRIVE, { end: [red], endWant: [police] });
     await Promise.all([drive(red, C7.red, FL, LINE_DRIVE), drive(police, C7.police, FL, LINE_DRIVE), drive(fire, C7.fire, FL, LINE_DRIVE), drive(amb, C7.amb, FL, LINE_DRIVE), l28]);
     stopR7();
     await sleep(400);
     for (const [c, k, word] of [[police, 'siren_police', '삐뽀삐뽀!'], [fire, 'siren_fire', '위이잉!'], [amb, 'siren_amb', '삐용삐용!'], [red, 'vroom', '부릉부릉!']]) {
-      follow(c.x);
+      see([c], null, 700);   // 세로: 소리로 인사하는 차 쪽으로
       if (k !== 'vroom') sfx({ siren_police: 'police_siren', siren_fire: 'fire_siren', siren_amb: 'ambulance_siren' }[k], .45);
       const u = vo(k); if (c === red) glow(red, 700); else blink(T, c);
       c.hop(10, 320); T.pop(c.x, FL - c.h - 40, tr(word));
@@ -1102,21 +1259,21 @@
     }
     red.hop(8, 300);
     const l29 = say(S.L29), stopR7b = rattle(.3, 1200);
-    follow(845);
+    track([red, police, fire, amb], 5000, { end: [red], endWant: [police] });
     await Promise.all([drive(red, C7.red + 110, FL, 5000, 'ease-out'), drive(police, C7.police + 110, FL, 5000, 'ease-out'), drive(fire, C7.fire + 110, FL, 5000, 'ease-out'), drive(amb, C7.amb + 110, FL, 5000, 'ease-out'), l29]);
     stopR7b();
     await sleep(SCENE_END);
 
     /* ===== 8. 에구구, 지쳤어요 (톡 2 — 고리) ===== */
-    const C8X = X(685, 600), C8 = chain(C8X, ['red', 'police', 'fire', 'amb'], X(12, 20)), TOW8 = C8X + LEN.red / 2 + 20 + LEN.tow / 2;   // 2026-11-02 싱크: 가로 화면에서 구급차가 왼쪽 끝에 반쯤 잘리던 것 → 줄을 오른쪽으로 당기고 간격을 좁힘   // 견인차는 빨간 차 앞(오른쪽)
+    const C8X = 685, C8 = chain(C8X, ['red', 'police', 'fire', 'amb'], 12), TOW8 = C8X + LEN.red / 2 + 20 + LEN.tow / 2;   // 2026-11-02 싱크: 가로 화면에서 구급차가 왼쪽 끝에 반쯤 잘리던 것 → 줄을 오른쪽으로 당기고 간격을 좁힘   // 견인차는 빨간 차 앞(오른쪽)
     await T.sceneCard(tr('에구구, 지쳤어요'), () => {
       scene('rc_bg_road_hill');
       put(T, amb, C8.amb - 260, FL, { look: 'run' }); put(T, fire, C8.fire - 260, FL, { look: 'run' }); put(T, police, C8.police - 260, FL, { look: 'run' }); put(T, red, C8.red - 260, FL, { look: 'run' });
-      layer('tyres', X(995, 860), 585, { front: true });   // 앞 가림 층: 정비소 타이어(고리 ±120 밖, 견인차 끝 938 밖)
-      if (P) camSnap(600, 280, 1);
+      layer('tyres', 995, 585, { front: true });   // 앞 가림 층: 정비소 타이어(고리 ±120 밖, 견인차 끝 938 밖)
+      see([red], [police], 0);
     }, red.pos);
     const l30 = say(S.L30), stopR8 = rattle(.25, 1200);
-    follow(600, 4000);
+    track([red, police], 4000, { end: [red], endWant: [police] });
     await Promise.all([drive(amb, C8.amb, FL, 4000, 'ease-out'), drive(fire, C8.fire, FL, 4000, 'ease-out'), drive(police, C8.police, FL, 4000, 'ease-out'), drive(red, C8.red, FL, 4000, 'ease-out')]);
     stopR8();
     if (cue('whistle_down', .5)) setTimeout(() => cue('thud', .3), 500); else sfx('thud', .4);
@@ -1130,12 +1287,12 @@
     put(T, tow, -300, LANE_T, { look: 'run' });
     const stopR8b = rattle(.45, 900);
     setTimeout(() => T.pop(tow.x, FL - 150, tr('덜컹덜컹')), 0); setTimeout(() => T.pop(tow.x, FL - 150, tr('덜컹덜컹')), 3500);
-    follow(TOW8 - 96, 9500);
+    track([tow], 7000, { end: [tow, red], endO: { z: 1.12 }, fwd: true });   // 세로: 저 멀리서 오는 견인차를 따라가 빨간 차 앞에서 멈춘다
     await Promise.all([drive(tow, TOW8, LANE_T, 7000, 'linear', 4), l33]);   /* 2026-10-29 9500→7000 */
     stopR8b();
     tow.hop(8, 300); await say(S.L34);
     tow.look('pull'); sfx('creak', .4);
-    put(T, hook, tow.x + HOOK_DX, tow.y + HOOK_DY, { to: 'right', s: HOOK_S }); hitBox(T, hook, 90, 90);
+    put(T, hook, tow.x + HOOK_DX, tow.y + HOOK_DY, { to: 'right', s: HOOK_S }); hitBox(T, hook, H(90), H(90));
     bob(hook.pos);
     await T.ask(S.L35, () => T.tap(hook.hit));
     unhit(hook);
@@ -1146,6 +1303,7 @@
     red.look('hooked'); red.place(red.x, LANE_R); glow(red, 600); red.hop(4, 260);   // 코가 들려 고리에 걸린다
     await say(S.L36);
     const l37 = say(S.L37);
+    see([[red.x - LEN.red / 2 + 60, tow.x + LEN.tow / 2 + 60]], null, 3000, { skip: [tow, red] });
     T.pop(tow.x, FL - 170, tr('영차!')); setTimeout(() => T.pop(tow.x, FL - 170, tr('영차!')), 1100);
     await Promise.all([tow.move(tow.x + 60, tow.y, 3200, 'ease-in-out'), hook.move(hook.x + 60, hook.y, 3200, 'ease-in-out'), red.move(red.x + 60, red.y, 3200, 'ease-in-out'), l37]);
     await sleep(SCENE_END);
@@ -1161,12 +1319,12 @@
       flags9 = longRoad(1, () => {});
       put(T, amb, END9.amb - 430, FL, { look: 'run' }); put(T, fire, END9.fire - 430, FL, { look: 'run' }); put(T, police, END9.police - 430, FL, { look: 'run' });
       put(T, red, END9.red - 430, LANE_R, { look: 'hooked' }); put(T, tow, END9.tow - 430, LANE_T, { look: 'pull' }); put(T, hook, tow.x + HOOK_DX, tow.y + HOOK_DY, { to: 'right', s: HOOK_S });
-      if (P) camSnap(400, 280, 1);
+      see([tow], [red], 0);
     }, tow.pos);
     const l38 = say(S.L38), stopR9 = rattle(.3, 1000);
     setTimeout(() => T.pop(tow.x, FL - 160, tr('칙칙폭폭!')), 2000); setTimeout(() => T.pop(tow.x, FL - 160, tr('칙칙폭폭!')), 5000);
     classical('vienna_march'); // 기차처럼 한 줄로 행진: 빈 행진곡(제목에 Wiener Marsch 라고 적힌 오케스트라 녹음) 18초
-    follow(END9.tow, LINE_DRIVE);
+    track([tow, red, police, fire, amb], LINE_DRIVE);   // 세로: 맨 앞 견인차를 따라가며 줄이 지나가는 것을 보여 준다
     await Promise.all([drive(tow, END9.tow, LANE_T, LINE_DRIVE), drive(red, END9.red, LANE_R, LINE_DRIVE), drive(hook, END9.tow + HOOK_DX, LANE_T + HOOK_DY, LINE_DRIVE),
       drive(police, END9.police, FL, LINE_DRIVE), drive(fire, END9.fire, FL, LINE_DRIVE), drive(amb, END9.amb, FL, LINE_DRIVE), l38]);
     stopR9();
@@ -1174,11 +1332,18 @@
     const CAR = { tow, red, police, fire, amb }, order = ['tow', 'red', 'police', 'fire', 'amb'].sort(() => Math.random() - .5);
     const QK = ['front', 'mid', 'back'][Math.floor(Math.random() * 3)], ANS = { front: 'tow', mid: ORD9[2], back: ORD9[4] }[QK];   // 오늘의 질문 하나(맨 앞·가운데·맨 뒤)
     const QLINE = { front: S.L39, mid: S.Q_mid, back: S.Q_back }[QK], CLINE = QK === 'front' ? S.C2 : S['C_' + QK + '_' + ANS];
-    const CX = P ? null : [200, 350, 500, 650, 800], cs = X(1, .54);
-    const posP = [[413, 110], [500, 110], [587, 110], [456, 180], [544, 180]];
-    if (P) camSnap(500, 280, 1);
+    const CX = [200, 350, 500, 650, 800], cs = P() ? .54 : 1;
+    /* 세로(2026-12-08): 줄(폭 약 930)이 화면 폭보다 길어 한 번에 다 보이지 않는다. 줄을 따라온 뒤 오늘의 질문 자리로 시점을 옮긴다
+       (맨 앞: 견인차와 빨간 차 / 가운데: 가운데 차와 앞뒤 차 / 맨 뒤: 맨 뒤 차와 그 앞 차). 맨 뒤·가운데는 맨 앞에서 거기까지 줄을 훑으며 간다.
+       무대 위 카드 다섯 장은 옮긴 시점 가운데 위 하늘(두 줄)에 둔다. 폰 세로의 큰 카드는 엔진 고르기 판(index.html 두 줄 CSS) */
+    const posP = [[-87, 110], [0, 110], [87, 110], [-44, 180], [44, 180]];
+    if (P()) {
+      const Q9 = { front: [[tow, red], [CAR[ORD9[2]]]], mid: [[CAR[ORD9[2]]], [CAR[ORD9[1]], CAR[ORD9[3]]]], back: [[CAR[ORD9[4]]], [CAR[ORD9[3]]]] }[QK];
+      await see(Q9[0], Q9[1], QK === 'front' ? 600 : 1600);
+    }
+    const cc = P() ? camNow().x : 500;
     flags9.forEach(f => T.anim(f.pos, [{ opacity: 1 }, { opacity: 0 }], 300).then(() => hide(f)));   // 카드 띠와 겹치지 않게 깃발 줄은 잠깐 걷는다
-    const cards = order.map((k, i) => carCard(T, k, P ? posP[i][0] : CX[i], P ? posP[i][1] : 150, cs));
+    const cards = order.map((k, i) => carCard(T, k, P() ? cc + posP[i][0] : CX[i], P() ? posP[i][1] : 150, cs));
     cards.forEach((c, i) => c.g.animate([{ opacity: 0, translate: '0 20px' }, { opacity: 1, translate: '0 0' }], { duration: 450, delay: i * 120, fill: 'backwards' }));
     const W = QK === 'front' ? { red: S.W_red, police: S.W_police, fire: S.W_fire, amb: S.W_amb } : { red: S.W2_red, police: S.W2_police, fire: S.W2_fire, amb: S.W2_amb, tow: S.W2_tow };
     cue('question', .6);
@@ -1193,19 +1358,19 @@
     winner.look({ tow: 'pull', red: 'hooked' }[ANS] || 'run');
     const l40 = say(S.L40), stopR9b = rattle(.3, 1000);
     T.pop(tow.x + 40, FL - 170, tr('칙칙폭폭!')); setTimeout(() => T.pop(red.x, FL - 140, tr('붕붕붕!')), 1800);
-    follow(END9.tow);
+    track([tow, red, police, fire, amb], 5000, { end: [tow, red] });
     await Promise.all([...[tow, red, police, fire, amb].map(c => drive(c, c.x + 90, c.y, 5000, 'ease-out')), drive(hook, hook.x + 90, hook.y, 5000, 'ease-out'), l40]);
     stopR9b();
     await sleep(SCENE_END);
 
     /* ===== 10. 이현이야, 안녕! (톡 3 — 마지막 인사) ===== */
-    const END10 = chain(X(520, 500), ORD9, 6, S_TOY), CK10 = new Map([[tow, 'tow'], [red, 'red'], [police, 'police'], [fire, 'fire'], [amb, 'amb']]);
+    const END10 = chain(520, ORD9, 6, S_TOY), CK10 = new Map([[tow, 'tow'], [red, 'red'], [police, 'police'], [fire, 'fire'], [amb, 'amb']]);
     await T.sceneCard(tr('이현이야, 안녕!'), () => {
       scene('rc_bg_playground');
-      put(T, kid, X(640, 600), FL, { look: 'stand' });
-      layer('sand_tools', X(60, 330), 585, { front: true }); layer('grass_front', X(990, 790), 585, { front: true, s: 90 / 70 });   // 앞 가림 층
+      put(T, kid, 640, FL, { look: 'stand' });
+      layer('sand_tools', 60, 585, { front: true }); layer('grass_front', 990, 585, { front: true, s: 90 / 70 });   // 앞 가림 층
       [amb, fire, police, red, tow].forEach(c => put(T, c, END10[CK10.get(c)] - 330, FL + 6, { look: 'run', s: S_TOY }));
-      if (P) camSnap(560, 280, 1);
+      see([kid], [[Math.min(...Object.values(END10)) - 40, END10.tow + 40]], 0);   // 세로: 이현이와 자동차들이 와서 설 쪽
     }, kid.pos);
     const endX = END10;
     const l41 = say(S.L41), stopR10 = rattle(.25, 1200);
@@ -1215,8 +1380,11 @@
     await say(S.L42);
     kid.hop(8, 300);
     bob(kid.pos);
-    await T.ask(S.L43, () => T.tap(kid.pos));
+    if (P()) hitBox(T, kid, H(120), H(240));   // 세로: 375 폭 폰에서 이현이 그림 폭이 68px 라 누르는 자리를 86px 넘게(가로는 그림 그대로)
+    await T.ask(S.L43, () => T.tap(kid.hit || kid.pos));
+    unhit(kid);
     kid.look('hug');
+    see([kid], null, 700);
     const HUG = { amb: [24, -64], fire: [-18, -62], police: [26, -50], red: [-24, -50], tow: [2, -46] }, CK = { tow, red, police, fire, amb };
     ['amb', 'fire', 'police', 'red', 'tow'].forEach(k => put(T, CK[k], CK[k].x, CK[k].y, { look: 'run', s: S_TOY }));   // 견인차가 맨 앞(품 가운데)에 보이게 뒤→앞 순서
     sfx('paper_up', .5);
@@ -1226,7 +1394,7 @@
     for (let i = 0; i < 3; i++) await Promise.all([kid.hop(30, 480), ...CARS.map(c => c.hop(30, 480))]);
     await say(S.L44);
     await say(S.L45);
-    T.pop(kid.x + X(-90, -45), FL - 250, tr('빵빵!')); T.pop(kid.x + X(90, 35), FL - X(250, 305), tr('부릉부릉!'));
+    T.pop(kid.x + -90, FL - 250, tr('빵빵!')); T.pop(kid.x + 90, FL - 250, tr('부릉부릉!'));
     elfx('el_toy_horn', .8); setTimeout(() => elfx('car_drive', .45), 700); // 빵빵(장난감 경적 녹음) · 부릉부릉
     await say('부릉부릉, 빵빵!');
     await finaleWait();
