@@ -9,11 +9,16 @@ for (const t of fs.readdirSync(root).sort()) {
   const read = f => { const p = path.join(dir, f); if (!fs.existsSync(p)) return {}; const ctx = { NARRATION_CLIPS: {}, NARRATION_CLIPS_EN: {}, VOICE_LINES: {}, VOICE_LINES_EN: {} }; vm.runInNewContext(fs.readFileSync(p, 'utf8'), ctx); return ctx; };
   const ko = read('narration_el.js'), en = read('narration_el_en.js');
   const kr = Object.assign({}, ko.NARRATION_CLIPS), enr = Object.assign({}, en.NARRATION_CLIPS_EN);
-  // 영어 항목은 {t: 대사, c: 파일} 형태이므로 둘 다 받는다
-  const toList = m => Object.entries(m).filter(([, v]) => !(v && typeof v === 'object' && !v.c)).map(([key, v]) => {
-    const text = v && typeof v === 'object' ? (v.t || key) : key;
-    const file = v && typeof v === 'object' ? v.c : v;
-    return { text, file: '../../' + file };
+  // 영어 항목은 {t: 대사, c: 파일} 형태이므로 둘 다 받는다.
+  // 배역+내레이터 두 조각 줄은 파일이 배열이다(한국어 ["cat_…", "nar_…"], 영어 {t, c: [...]}).
+  // 2026-12-08: 배열을 '.c 없는 객체'로 보고 걸러 내 한국어 목록에서 두 조각 줄 217개(23편)가 통째로 빠졌고("흥, 알았어!" 등),
+  // 영어는 두 번째 조각 앞에 ../../ 가 붙지 않았다. 배열은 조각마다 경로를 붙여 ' + ' 로 잇는다(검증 화면 vClipFile 과 같은 꼴)
+  const isArr = Array.isArray;
+  const toList = m => Object.entries(m).filter(([, v]) => !(v && typeof v === 'object' && !isArr(v) && !v.c)).map(([key, v]) => {
+    const text = v && typeof v === 'object' && !isArr(v) ? (v.t || key) : key;
+    const file = v && typeof v === 'object' && !isArr(v) ? v.c : v;
+    // key = 녹음 맵의 열쇠(한국어 문장). 검증 화면이 목록 줄을 누르면 이 열쇠로 skipto 한다(영어 글로 찾으면 대사를 못 찾아 '불러오는 중'에 멈춤)
+    return { text, ...(text !== key ? { key } : {}), file: [].concat(file).map(f => '../../' + f).join(' + ') };
   });
   let vs = {}; try { vs = JSON.parse(fs.readFileSync(path.join(dir, 'voice_script_el.json'), 'utf8')); } catch (e) { }
   // 읽어 주기 대본(read_script_el.json·_en.json)의 줄 순서: text = 화면 글, key = 클립 키(한국어 문장, skipto 에 쓴다)
