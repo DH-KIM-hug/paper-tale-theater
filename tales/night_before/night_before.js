@@ -149,28 +149,89 @@
     T.cardSpeed(.7);
     const GAP = 550;
     const line = k => L[k] || k;
-    const P = T.viewWidth() < 990;
-    const VW = T.viewWidth();
-    const PS = P ? Math.min(1, VW / 400) : 1;
-    const X = (l, p) => (P ? p : l);
-    /* 누르는 판 최소 크기(CLAUDE.md §2 짧은 변 80px 이상, 여유 두고 88px): 무대 1단위 = 화면 몇 px 를 재서 world 단위로(세로는 PS 배율까지 나눔) */
+    /* 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동'): 예전 세로 전용 좌표 X(가로, 세로)·층 밀기 setView(lx)·fitX 는 없앴다.
+       인물·소품은 가로와 같은 자리에 두고, 세로에서 보이는 무대 폭(viewWidth: 폰 약 500~630, 아이패드 약 780)만큼만 보이므로
+       장면 시작·사건이 바뀔 때마다 카메라를 그쪽으로 부드럽게 옮긴다(see 아래, 본보기 elves_shoemaker). 가로 화면은 그대로다 */
+    const isP = () => T.viewWidth() < 990;
+    /* 누르는 판 최소 크기(CLAUDE.md §2 짧은 변 80px 이상, 여유 두고 88px): 무대 1단위 = 화면 몇 px 를 재서 world 단위로 */
     const stageK = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; const m = /meet/.test(sv.getAttribute('preserveAspectRatio') || ''); return m ? Math.min(r.width / 1000, r.height / 560) : Math.max(r.width / 1000, r.height / 560); } catch (e) { return 1; } };
-    const MINW = () => 88 / (PS * stageK());
+    const MINW = () => 88 / stageK();
     const big = n => Math.max(n, MINW());
     let FLV = 470;
-    /* 세로 화면: 보는 가운데(lx)로 배경과 무대를 함께 옮긴다(red_hen setView 방식) */
-    /* 2026-12-05: 보는 가운데를 배경 그림(BGBOX) 안으로 묶는다. 화면 폭이 넓은 휴대폰에서 4장(오른쪽)·7장(왼쪽)이 배경 밖 빈 띠를 비췄다 */
-    let VIEWX = 500;
-    const halfView = () => (P ? T.viewWidth() / PS / 2 : 500);
-    const setView = (lx = 500) => {
-      if (P) { const hv = halfView(); lx = Math.max(BGBOX.x + hv, Math.min(BGBOX.x + BGBOX.w - hv, lx)); }
-      VIEWX = lx;
-      const t = P ? `translate(500 ${FLV}) scale(${PS}) translate(${-lx} ${-FLV})` : '';
-      [T.bg, T.world, T.fx].forEach(g => (t ? g.setAttribute('transform', t) : g.removeAttribute('transform')));
+    const setView = () => {
+      [T.bg, T.world, T.fx].forEach(g => g.removeAttribute('transform'));
       T.camSnap(500, 280, 1);
     };
-    /* 세로 화면에서 폭 w 인 것이 화면 안에 다 들어오게 가운데 x 를 좁힌다(가로는 그대로) */
-    const fitX = (x, w, pad = 8) => { if (!P) return x; const hv = halfView(); return Math.max(VIEWX - hv + w / 2 + pad, Math.min(VIEWX + hv - w / 2 - pad, x)); };
+    /* 세로 시점 see(꼭, 되도록, 시간): '꼭'(인물·[왼, 오] 범위)이 모두 화면 안에 들어오게 하고, 남는 폭은 '되도록' 쪽으로 기울인다.
+       확대 1 그대로 옆으로만 옮긴다(전체 축소 없음). 그 자리에 다른 인물이 반만 걸리면 다 넣거나 다 빼도록 조금 민다(반 잘림 방지).
+       가로(meet)에서는 아무것도 하지 않는다. 이동 중인 것은 도착 자리를 [왼, 오] 로 넘긴다. 읽어 주기에서 화면이 꺼졌거나 책장이 덮인 동안은 바로 옮긴다(기다리지 않음).
+       창 속 아빠(windowDad)는 창 사각형 폭, 썰매 팀 속 산타·순록은 팀 범위(teamSpan)로 잰다 */
+    const VPAD = 6;
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.win) return it.win;
+      if (it && it.look && it.pos && !it.inTeam && it.pos.isConnected && it.pos.style.display !== 'none' && (!other || +getComputedStyle(it.pos).opacity > .05)) { const hw = (it.w || 80) * (it.scale || 1) / 2; return [it.x - hw, it.x + hw]; }
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    const ALL = () => [S.mom, S.dad, S.santa, S.kid1, S.kid2].filter(a => a && !a.win && !a.inTeam);
+    let lastSee = null;
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      const others = ALL().filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean).map(([l, r]) => [Math.max(0, l), Math.min(1000, r)]).filter(([l, r]) => r - l > 1);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      lastSee = [must, want, o];
+      if (!isP()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      if (QS.get('camlog')) (window.__nbCam = window.__nbCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want), sc: (window.__nb || {}).scene });   // 검수용(?camlog=1)
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(엔진 camTo 는 마지막으로 끝난 자리에서 출발하므로 겹치면 화면이 튄다) */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) T.camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || document.hidden || T.readInstant()) { T.camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 함께 들어가면(아이패드 세로 등 넓은 화면) 둘 다, 안 들어가면 '꼭'만 가운데에(옆 사람 쪽으로 기울이다 주인공이 화면 끝에 몰리지 않게) */
+    const seeOr = (must, extra, dur) => { const U = union([...must, ...extra]); return see(U && U[1] - U[0] <= T.viewWidth() - 2 * VPAD - 4 ? [...must, ...extra] : must, null, dur); };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (isP()) { if (lastSee) { const v = seeCZ(...lastSee); T.camSnap(v.c, 280, v.z); } } else T.camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
+    /* 썰매 팀(그룹 하나를 translate·rotate 로 옮김)이 (x, y, r) 에 있을 때의 무대 가로 범위. 인자를 빼면 지금 자리 */
+    const teamSpan = (x, y, r) => {
+      const t = S.team; if (!t) return null;
+      if (x == null) [x, y, r] = t.to || [t.x, t.y, t.r];
+      /* 그룹 getBBox 는 고삐 잇기(늘인 산타 그림을 오린 것)의 오리기 전 크기까지 잡아 쓰지 않는다. 순록·산타·썰매 상자로 잰다 */
+      const m = new DOMMatrix().translate(x, y).rotate(r), xs = [];
+      const box = (cx, hw, top, bot) => [[cx - hw, top], [cx + hw, top], [cx - hw, bot], [cx + hw, bot]].forEach(([px, py]) => xs.push(m.transformPoint(new DOMPoint(px, py)).x));
+      [...t.deer, t.santa].forEach(a => box(a.x, a.w * a.scale / 2, a.y - a.h * a.scale, a.y));
+      box(t.sx, t.sleighW / 2, -t.sleighW * .5, 6);
+      return [Math.min(...xs), Math.max(...xs)];
+    };
     /* 배경 한 조각을 오려 인물 앞에 다시 얹는다(침대 기둥 등): poly = [[x,y]...] */
     const bgFront = (key, poly, parent = T.world) => {
       const id = 'nbFront' + Math.random().toString(36).slice(2, 7), cp = T.el('clipPath', { id }, parent);
@@ -240,14 +301,14 @@
     const SANP = ['stand_pack', 'show_pack', 'laugh', 'wink', 'fill', 'done', 'finger_nose', 'rise', 'land', 'bound_down'];
 
     /* ---- 공통 차림 ---- */
-    const clear = (bg, fl, lx, lxp) => { T.clear(); S = { bg }; FLV = fl; bgImage(bg); setView(X(500, lxp ?? lx)); };
+    const clear = (bg, fl) => { T.clear(); S = { bg }; FLV = fl; bgImage(bg); setView(); };
     /* 창 속 얼굴(밖에서 본 아빠): 창 사각형으로 오린다 */
     const windowDad = (rect, look, cx, cy, k) => {
       const id = 'nbWin' + Math.random().toString(36).slice(2, 7), cp = T.el('clipPath', { id }, T.world);
       T.el('rect', { x: rect[0], y: rect[1], width: rect[2] - rect[0], height: rect[3] - rect[1] }, cp);
       const holder = T.el('g', { 'clip-path': `url(#${id})`, 'pointer-events': 'none' }, T.world);
       const d = mk(T, holder, pz('dad', ['window_face', 'window_up']));
-      d.setScale(k);
+      d.setScale(k); d.win = [rect[0], rect[2]];   // 세로 시점(see)은 창 폭으로 잰다
       /* 얼굴 가운데(그림 비율, 뒤집기 전)가 늘 창 가운데 (cx, cy)에 오게 자세를 바꿀 때마다 다시 놓는다(2026-12-05: window_face 를 뒤집어 오른쪽을 보게 하면서) */
       const FC = { window_face: [.433, .367], window_up: [.58, .37] }, lk = d.look;
       d.look = (n, dir) => {
@@ -304,15 +365,16 @@
         const i = c * 2 + row, d = mk(T, g, pz('deer', ['stand', 'prance', 'run', 'fly', 'roof']), 'nb_prop_harness_' + REIN[i]);
         d.setScale(k); d.look('stand', dir); d.place(sgn * (c * sp + row * 19 * k / .75), -row * 9 * k / .75); d.i = i; deer[i] = d;
       }
-      const santa = mk(T, g, pz('santa', ['drive', 'whistle', 'jump_sleigh', 'sleigh_wave']));
+      const santa = mk(T, g, pz('santa', ['drive', 'whistle', 'jump_sleigh', 'sleigh_wave'])); santa.inTeam = true;   // 팀 그룹 안 좌표(see 는 teamSpan 으로)
       santa.setScale(k); santa.look('drive', dir); santa.place(sx - sgn * 8, -sleighH * .32);
       const sl = T.el('g', {}, g);
       if (dir === 'right') sl.setAttribute('transform', `translate(${2 * sx} 0) scale(-1 1)`);
       stand(T, sl, 'nb_prop_sleigh', sx, 6, sleighH);
       const t = { g, deer, santa, sx, sleighW, x: 0, y: 0, r: 0,
-        at(x, y, r = 0) { t.x = x; t.y = y; t.r = r; g.style.transform = `translate(${x}px,${y}px) rotate(${r}deg)`; },
+        at(x, y, r = 0) { t.x = x; t.y = y; t.r = r; t.to = [x, y, r]; g.style.transform = `translate(${x}px,${y}px) rotate(${r}deg)`; },
         async go(x, y, r, ms, easing = 'ease-in-out', mid) {
           if (inst() || hidden()) { t.at(x, y, r); return; }
+          t.to = [x, y, r];   // 세로 시점(teamSpan)은 가는 중이면 도착 자리를 본다
           const from = { transform: `translate(${t.x}px,${t.y}px) rotate(${t.r}deg)` }, to = { transform: `translate(${x}px,${y}px) rotate(${r}deg)` };
           const kf = mid ? [from, { transform: `translate(${mid[0]}px,${mid[1]}px) rotate(${mid[2] || 0}deg)`, offset: .5 }, to] : [from, to];
           const a = g.animate(kf, { duration: ms, easing, fill: 'forwards' });
@@ -346,20 +408,23 @@
       return t;
     };
 
+    /* 세로 시점에 쓰는 범위(무대 x): 1장 벽난로·양말, 1장 창, 3·4장 덧문 창, 8·11장 굴뚝 통로, 9장 고르기 카드 셋 */
+    const SOCKS1 = [600, 905], WIN1 = [135, 292], SHUT = [821, 976], CHIM = [640, 780];
     /* ================= 장면 차리기(놓기만, 움직임 없음) ================= */
     const SET = {
-      1() { clear('nb_bg_living', 470, 500, 690); living(); socks([645, 720, 795, 870], 140, 1); breathe(S.mouse); },
+      1() { clear('nb_bg_living', 470); living(); socks([645, 720, 795, 870], 140, 1); breathe(S.mouse); see(SOCKS1, [[495, 545]], 0); },
       2() {
-        clear('nb_bg_kids', 470, 500, 470);
+        clear('nb_bg_kids', 470);
         glow(T, T.bg, 468, 268, 70, '#F2B366', .45);
         S.kid1 = mk(T, T.world, pz('kid1', ['sleep', 'smile'])); S.kid2 = mk(T, T.world, pz('kid2', ['sleep', 'smile']));
         const lay = (a, f, fx, fy, hx, hy) => { const h = HT[f], w = h * ASP[f]; a.look('sleep', 'left'); a.place(hx - (fx - .5) * w, hy + (1 - fy) * h); };
         lay(S.kid1, 'nb_kid1_sleep', .708, .337, 292, 300); lay(S.kid2, 'nb_kid2_sleep', .284, .344, 648, 300);
         stand(T, T.world, 'nb_prop_lamb_toy', 815, 334, HT.nb_prop_lamb_toy);
         breathe(S.kid1.body); breathe(S.kid2.body);
+        see([S.kid1], null, 0);   // 세로: 첫째 → (B1) 둘째 → (B2) 첫째의 꿈 방울 차례로(두 침대가 한 화면보다 넓다)
       },
       3() {
-        clear('nb_bg_parents', 470, 500, 720);
+        clear('nb_bg_parents', 470);
         stand(T, T.world, 'nb_prop_candle', 778, 344, HT.nb_prop_candle);
         shutters();
         /* 2026-12-05 큰 이불: 쌓는 순서 = 엄마 → 젖힌 이불(back, 처음엔 숨김) → 아빠 → 덮은 이불(cover) → 젖힌 이불 앞띠(숨김) → 머리맡 기둥.
@@ -373,46 +438,53 @@
         S.qCover = quilt('nb_quilt_cover');
         S.qStrip = quilt('nb_quilt_back', { y0: QSTRIP }); S.qStrip.style.display = 'none';
         S.post = bgFront('nb_bg_parents', BED_POST);   // 머리맡 기둥을 이불 앞에 다시 얹는다(젖힌 이불 오른쪽 끝·일어난 아빠 이불 끝이 기둥 뒤로 들어가게)
+        see([S.mom, S.dad], [SHUT], 0);
       },
       4() {
-        clear('nb_bg_parents', 470, 500, 790);
+        clear('nb_bg_parents', 470);
         stand(T, T.world, 'nb_prop_candle', 778, 344, HT.nb_prop_candle);
         S.mom = mk(T, T.world, pz('mom', ['sleep']));
         const h = HT.nb_mom_sleep, w = h * ASP.nb_mom_sleep; S.mom.look('sleep', 'left'); S.mom.place(590 - .208 * w, 288 + .678 * h); breathe(S.mom.body);
         S.qBack = quilt('nb_quilt_back', { xMax: BED_POST[0][0] });   // 아빠가 젖히고 나간 이불(엄마 쪽은 가슴까지 덮음). 엄마 그림 속 짧은 이불은 이 아래에 가린다. 오른쪽 끝은 기둥 왼쪽 선(699)에서 끊는다
         shutters();
-        S.dad = put(mk(T, T.world, pz('dad', DADP)), X(470, 620), 474, { look: 'dash', to: 'right' });
+        S.dad = put(mk(T, T.world, pz('dad', DADP)), 470, 474, { look: 'dash', to: 'right' });
+        see([S.dad], [S.mom], 0);
       },
-      5() { yard(); S.team.at(X(470, 450) + 460, 482); },
-      6() { yard(); S.team.at(X(470, 450), 482); },
-      7() { yard(210); S.team.at(X(470, 450), 482); S.team.pose('run'); },
+      5() { yard(); S.team.at(470 + 460, 482); see([S.dad], [[880, 1000]], 0); },
+      6() { yard(); S.team.at(470, 482); see([teamSpan()], null, 0); },
+      7() { yard(); S.team.at(470, 482); S.team.pose('run'); see([teamSpan()], null, 0); },
       8() {
-        clear('nb_bg_living_tall', 490, 500, 560); livingTall(); socks([600, 670, 740, 810], 304, .7);
-        S.dad = put(mk(T, T.world, pz('dad', DADP)), X(115, 400), 494, { look: 'turn', to: 'right', s: .7 });
+        clear('nb_bg_living_tall', 490); livingTall(); socks([600, 670, 740, 810], 304, .7);
+        S.dad = put(mk(T, T.world, pz('dad', DADP)), 115, 494, { look: 'turn', to: 'right', s: .7 });
         S.santa = mk(T, chimneyClip(), pz('santa', SANP)); S.santa.setScale(.7); S.santa.look('bound_down', 'left'); S.santa.place(705, -40); S.santa.pos.style.display = 'none';
+        see([S.dad], [[180, 296]], 0);
       },
       9() {
-        clear('nb_bg_living', 470, 500, 600); living(); socks([645, 720, 795, 870], 140, 1);
-        /* 문틀 뒤에서 반만 내다보는 peek 는 가로(문틀 x 70)에서만. 세로는 문틀이 화면 밖이라 몸이 허공에서 반 잘려 보여(2026-12-05 사용자 사진) 온몸 서기로 산타 쪽을 본다 */
-        S.dad = put(mk(T, T.world, pz('dad', DADP)), P ? fitX(440, HT.nb_dad_stand * ASP.nb_dad_stand) : 70, 474, { look: P ? 'stand' : 'peek', to: 'right' });
+        clear('nb_bg_living', 470); living(); socks([645, 720, 795, 870], 140, 1);
+        /* 문틀 뒤에서 반만 내다보는 아빠(x 70). 2026-12-08: 세로도 가로 자리 그대로(문틀이 함께 보이게 카메라가 왼쪽 끝으로 간다, I11) */
+        S.dad = put(mk(T, T.world, pz('dad', DADP)), 70, 474, { look: 'peek', to: 'right' });
         S.santa = put(mk(T, T.world, pz('santa', SANP)), 720, 470, { look: 'stand_pack', to: 'left' });
+        seeOr([S.santa], [S.dad], 0);
       },
       10() {
-        clear('nb_bg_living', 470, 500, 650); living(); socks([645, 720, 795, 870], 140, 1);   // 세로 보는 가운데 690 → 650: 키 큰 휴대폰(보이는 폭 약 506)에서 아빠가 왼쪽 끝에 반 잘렸다(2026-12-05)
-        S.dad = put(mk(T, T.world, pz('dad', DADP)), P ? fitX(440, HT.nb_dad_giggle * ASP.nb_dad_giggle) : 70, 474, { look: 'giggle', to: 'right' });
-        S.santa = put(mk(T, T.world, pz('santa', SANP)), X(560, 600), 470, { look: 'wink', to: 'left' });
+        clear('nb_bg_living', 470); living(); socks([645, 720, 795, 870], 140, 1);
+        S.dad = put(mk(T, T.world, pz('dad', DADP)), 70, 474, { look: 'giggle', to: 'right' });
+        S.santa = put(mk(T, T.world, pz('santa', SANP)), 560, 470, { look: 'wink', to: 'left' });
+        seeOr([S.santa], [S.dad], 0);   // 세로 폰: 아빠(문틀 옆)와 한 화면에 들지 않아 찡긋하는 산타를 가운데에, 안심하는 아빠는 J2 에서(아이패드 세로는 둘 다)
       },
       11() {
-        clear('nb_bg_living_tall', 490, 500, 560); livingTall(); socks([600, 670, 740, 810], 304, .7, true);
-        S.dad = put(mk(T, T.world, pz('dad', DADP)), X(115, 400), 494, { look: 'relieved', to: 'right', s: .7 });
+        clear('nb_bg_living_tall', 490); livingTall(); socks([600, 670, 740, 810], 304, .7, true);
+        S.dad = put(mk(T, T.world, pz('dad', DADP)), 115, 494, { look: 'relieved', to: 'right', s: .7 });
         S.santa = mk(T, chimneyClip(), pz('santa', SANP)); S.santa.setScale(.7); put(S.santa, 640, 490, { look: 'finger_nose', to: 'left' });
+        seeOr([S.santa, CHIM], [S.dad], 0);
       },
       12() {
-        clear(BG_SKY, 470, 500, 380);
+        clear(BG_SKY, 470);
         S.dad = windowDad([92, 466, 170, 548], 'window_up', 128, 505, .75);
-        S.team = team('right', .75, X(70, 55)); S.team.pose('fly', 'right');
+        S.team = team('right', .75, 70); S.team.pose('fly', 'right');
         S.santa = S.team.santa; S.santa.look('jump_sleigh', 'right');
-        S.team.at(X(420, 400), 330, -8);
+        S.team.at(420, 330, -8);
+        see([teamSpan(), S.dad], null, 0);
       },
     };
     /* 부모 방 덧문(닫힘): 창 안쪽 x 821~976, y 64~296 을 두 장이 반씩 덮는다. 누르는 묶음 = S.shut */
@@ -430,17 +502,17 @@
       return T.el('g', { 'clip-path': `url(#${id})`, 'pointer-events': 'none' }, T.world);
     }
     /* 앞마당(5~7장, K .75): 창 속 아빠 + 썰매 팀 */
-    function yard(lxp = 640) {
-      clear(BG_YARD, 482, 500, lxp);
+    function yard() {
+      clear(BG_YARD, 482);
       S.dad = windowDad([152, 247, 236, 331], 'window_face', 193, 290, .75);
-      S.team = team('left', .75, X(72, 55));
+      S.team = team('left', .75, 72);
       S.santa = S.team.santa;
     }
 
     /* ================= 동작(놀이와 읽어 주기가 함께 쓴다). 조작 자리는 읽어 주기에서 '저절로' 동작으로 대신한다 ================= */
     const B = {
       /* 1 */
-      tick() { sfx('el_nb_clock_tick', .35); sfx('el_nb_embers', .25); if (!P && !inst()) T.camTo(700, 300, 1.08, 7000); },
+      tick() { sfx('el_nb_clock_tick', .35); sfx('el_nb_embers', .25); if (!isP() && !inst()) T.camTo(700, 300, 1.08, 7000); },
       snore() { sfx('el_nb_mouse_snore', .4); },
       sway() { sfx('xm_pizz_tiptoe', .35); if (inst()) return; S.socks.forEach((s, i) => s.g.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(4deg)' }, { transform: 'rotate(-3deg)' }, { transform: 'rotate(0deg)' }], { duration: 1600, delay: i * 140 })); },
       chime() { sfx('xm_wind_chime_snow', .35); },
@@ -448,7 +520,7 @@
       dream() {
         sfx('el_nb_candy_swirl', .4); sfx('xm_xylo_up_swirl', .3);
         S.kid1.look('smile'); S.kid2.look('smile');
-        [[X(250, 330), 180], [X(720, 615), 180]].forEach(([x, y], i) => {
+        [[250, 180], [720, 180]].forEach(([x, y], i) => {
           const g = T.el('g', { 'pointer-events': 'none' }, T.fx), ig = stand(T, g, 'nb_prop_dream_bubble', x, y, HT.nb_prop_dream_bubble);
           ig.style.transformBox = 'fill-box'; ig.style.transformOrigin = 'center';
           if (!inst()) { ig.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 600, delay: i * 250, fill: 'backwards', easing: 'ease-out' }); g.animate([{ transform: 'rotate(-3deg)' }, { transform: 'rotate(3deg)' }, { transform: 'rotate(-3deg)' }], { duration: 2400, iterations: Infinity }); }
@@ -469,12 +541,13 @@
       async dash() {
         sfx('el_nb_dash_whistle', .4);
         S.dad.look('dash', 'right');
-        if (inst() || hidden()) { S.dad.place(X(735, 760), 474); return; }
-        await S.dad.move(X(735, 760), 474, 900, 'ease-out');
+        const hw = S.dad.w / 2; see([[735 - hw, 735 + hw]], [SHUT], 900);   // 세로: 창가로 달려가는 아빠를 따라(도착 자리)
+        if (inst() || hidden()) { S.dad.place(735, 474); return; }
+        await S.dad.move(735, 474, 900, 'ease-out');
       },
       async open() {   // 덧문 벌컥 → 창 쓱 → 달빛
         sfx('el_nb_shutters_open', .55);
-        S.dad.look('open_window', 'right'); S.dad.place(898, 474);
+        S.dad.look('open_window', 'right'); S.dad.place(898, 474); see([S.dad, SHUT], null, 600);
         const ob = bgImage('nb_bg_parents_open'); ob.style.opacity = 0;
         const gl = glow(T, T.bg, 900, 200, 260, '#FBF3D5', .5); gl.style.opacity = 0;
         const fade = [{ opacity: 0 }, { opacity: 1 }];
@@ -491,13 +564,14 @@
       /* 5 */
       async arrive() {
         sfx('xm_sleigh_glide', .45); sfx('el_nb_sleigh_land', .4);
-        S.team.bob(); await S.team.go(X(470, 450), 482, 0, 2400, 'ease-out');
+        see([teamSpan(470, 482, 0)], null, 2400);   // 세로: 달려오는 썰매 팀을 따라(도착 자리)
+        S.team.bob(); await S.team.go(470, 482, 0, 2400, 'ease-out');
         sfx('xm_sleigh_bells', .3);
       },
       hopSanta() { if (!inst()) S.santa.hop(10, 320); sfx('xm_woodblock_tok', .3); },
       realize() { sfx('el_nb_realize_ding', .45); if (!inst()) S.dad.hop(8, 300); },
       /* 6 */
-      cam6() { if (!P && !inst()) T.camTo(560, 330, 1.12, 1600); },
+      cam6() { if (!isP() && !inst()) T.camTo(560, 330, 1.12, 1600); },
       gallop() { S.team.bob(); sfx('el_nb_drumroll_gallop', .3); },
       whistle() { S.santa.look('whistle', 'left'); sfx('el_nb_whistle_santa', .45); },
       async names(half) {
@@ -518,12 +592,13 @@
         sfx('xm_snow_wind_soft', .35); sfx('xm_whistle_slide_up', .3);
         if (inst()) return;
         const g = T.el('g', { 'pointer-events': 'none' }, T.fx); stand(T, g, 'nb_prop_leaves', 0, 0, HT.nb_prop_leaves);
-        g.animate([{ transform: `translate(${X(700, 380)}px,480px) rotate(0deg)`, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: `translate(${X(250, 160)}px,60px) rotate(-200deg)`, opacity: 0 }], { duration: 2600, easing: 'ease-out', fill: 'forwards' }).finished.then(() => g.remove(), () => g.remove());
+        g.animate([{ transform: `translate(700px,480px) rotate(0deg)`, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: `translate(250px,60px) rotate(-200deg)`, opacity: 0 }], { duration: 2600, easing: 'ease-out', fill: 'forwards' }).finished.then(() => g.remove(), () => g.remove());
       },
       async fly() {
         sfx('el_nb_fly_up', .45); sfx('xm_sleigh_bells', .3);
         S.team.pose('fly', 'left');
-        await S.team.go(ROOF[0], ROOF[1], ROOF[2], 2400, 'ease-in-out', [X(420, 300), 120, -16]);
+        see([teamSpan(ROOF[0], ROOF[1], ROOF[2])], [S.dad], 2400);   // 세로: 지붕으로 날아오르는 팀을 따라(도착 자리)
+        await S.team.go(ROOF[0], ROOF[1], ROOF[2], 2400, 'ease-in-out', [420, 120, -16]);
         S.team.pose('roof', 'left'); sfx('el_nb_snow_dust', .3);
         if (!inst()) S.team.bob();
         S.dad.look('window_up', 'right');
@@ -541,13 +616,13 @@
       hush() { mDip(2.2, 0); sfx('xm_snare_roll_short', .3); },
       async down() {
         const s = S.santa; s.pos.style.display = '';
-        s.look('bound_down'); s.place(705, -40);
+        s.look('bound_down'); s.place(705, -40); see([CHIM], [S.dad], 500);
         sfx('el_nb_chimney_slide', .5);
         if (!(inst() || hidden())) await s.move(705, 490, 600, 'ease-in');
         s.look('land', 'left'); s.place(690, 490);
         sfx('el_nb_soot_poof', T.reading() ? .35 : .5);
         S.dad.look('startled', 'right');
-        puff(700, 488, .7);
+        puff(700, 488, .7); seeOr([S.santa, CHIM], [S.dad], 700);
       },
       /* 9 */
       shine(part) {
@@ -563,7 +638,7 @@
         if (S.cards) return;
         sfx('xm_triangle_ta_da', .35);
         S.cards = ['cherry', 'snowball', 'jelly'].map((k, i) => {
-          const cx = X([385, 515, 645], [464, 600, 736])[i], cy = X(236, 188), g = hitZone(T, T.fx, cx, cy, big(118), big(150));   // 카드 사이 12px 이상(2026-11-28 검수)
+          const cx = [385, 515, 645][i], cy = 236, g = hitZone(T, T.fx, cx, cy, big(118), big(150));   // 카드 사이 12px 이상(2026-11-28 검수)
           const pg = T.el('g', { 'pointer-events': 'none' }, g); stand(T, pg, 'nb_prop_card_' + k, cx, cy + 70, 140);
           g.style.transformBox = 'fill-box'; g.style.transformOrigin = 'center';
           if (!inst()) g.animate([{ transform: 'translateY(-30px) scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: i * 120, easing: 'ease-out', fill: 'backwards' });
@@ -585,8 +660,9 @@
       async work() {
         sfx('xm_pizz_tiptoe', .35);
         S.santa.look('fill', 'right');
-        if (!(inst() || hidden())) await S.santa.move(X(500, 560), 470, 700);
-        else S.santa.place(X(500, 560), 470);
+        const hw = S.santa.w * S.santa.scale / 2; see([[500 - hw, 500 + hw], SOCKS1], null, 900);   // 세로: 양말 앞으로 가는 산타와 양말 넷
+        if (!(inst() || hidden())) await S.santa.move(500, 470, 700);
+        else S.santa.place(500, 470);
       },
       async fill() {   // 선물 넷: 하나 쏙 → 셋 저절로 쏙쏙쏙
         for (let i = 0; i < 4; i++) {
@@ -605,17 +681,18 @@
       spin() { S.santa.look('finger_nose', 'left'); sfx('xm_whistle_slide_down', .25); if (!inst()) S.santa.hop(10, 300); },
       nod() { sfx('el_nb_nod_tok', .45); if (inst()) return; S.santa.body.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(5px)' }, { transform: 'translateY(0)' }, { transform: 'translateY(5px)' }, { transform: 'translateY(0)' }], 800); },
       async rise() {
-        const s = S.santa; s.look('rise'); sfx('el_nb_up_chimney', .5); puff(700, 488, .6);
+        const s = S.santa; s.look('rise'); sfx('el_nb_up_chimney', .5); puff(700, 488, .6); see([CHIM], null, 700);
         if (!(inst() || hidden())) await s.move(705, -60, 900, 'ease-in');
         s.pos.style.display = 'none';
-        S.dad.look('watch_up', 'right');
+        S.dad.look('watch_up', 'right'); see([S.dad], [CHIM], 1300);   // 세로: 굴뚝을 올려다보는 아빠 쪽으로
       },
       /* 12 */
       hopSleigh() { S.santa.look('jump_sleigh', 'right'); sfx('el_nb_sleigh_hop', .4); if (!inst()) S.santa.hop(16, 340); },
       whistle12() { S.santa.look('whistle', 'right'); sfx('el_nb_whistle_santa', .45); },
       async away() {
         sfx('el_nb_sleigh_takeoff_bells', .45); sfx('xm_harp_gliss_up', .3);
-        await S.team.go(X(800, 520), X(235, 250), -10, 2800, 'ease-in-out', [X(600, 470), 280, -14]);
+        see([teamSpan(800, 235, -10)], null, 3400);   // 세로: 날아가는 썰매를 따라(도착 자리). 썰매(2.8초)보다 조금 늦게 따라가 맨 뒤 산타가 화면 왼쪽 끝에 잘리지 않게
+        await S.team.go(800, 235, -10, 2800, 'ease-in-out', [600, 280, -14]);
         S.dad.look('window_up', 'right');
       },
       async wave() {
@@ -625,11 +702,12 @@
       },
       async gone() {
         sfx('xm_bells_fade_away', .4); mOff(5);
+        see([S.dad], null, 2600);   // 세로: 썰매가 하늘 끝으로 사라지는 동안 창가의 아빠(집)로 돌아온다
         await S.team.go(1250, -40, -12, 2600, 'ease-in');
       },
       ding() { sfx('xm_ding_bell', .3); },
     };
-    const ROOF = [X(42, 42), X(82, 82), 27];   // 지붕 비탈(왼쪽 위 굴뚝 쪽) 위 팀 자리: 앞 순록 발끝, 기울기(도)
+    const ROOF = [42, 82, 27];   // 지붕 비탈(왼쪽 위 굴뚝 쪽) 위 팀 자리: 앞 순록 발끝, 기울기(도)
     function puff(x, y, k) {
       if (inst()) return;
       const g = T.el('g', { 'pointer-events': 'none' }, T.fx), ig = stand(T, g, 'nb_prop_ash_cloud', x, y, HT.nb_prop_ash_cloud * k / .7);
@@ -641,8 +719,8 @@
        scene=true 면 카드가 생기는 순간 카드마다 그 자리 둘레의 지금 무대(배경 + 인물 + 표식)를 <use> 로 비추고, 보는 틀(viewBox)을 그 자리 둘레 네모로 맞춘다.
        무대의 누름판은 그대로 투명이라 손가락 힌트·눌림 크기는 바뀌지 않는다 */
     const trayScene = opts => {
-      const tray = document.getElementById('choiceTray'); if (!tray || !P) return null;
-      const ns = 'http://www.w3.org/2000/svg', inv = `translate(${VIEWX} ${FLV}) scale(${1 / PS}) translate(-500 ${-FLV})`;
+      const tray = document.getElementById('choiceTray'); if (!tray || !isP()) return null;
+      const ns = 'http://www.w3.org/2000/svg', inv = '';   // 2026-12-08: 층 밀기(setView 변환)를 없애 무대 좌표 그대로 비춘다
       const ref = (parent, el, tf) => { if (!el || !el.id) return; const u = document.createElementNS(ns, 'use'); u.setAttribute('href', '#' + el.id); if (tf) u.setAttribute('transform', tf); parent.appendChild(u); };
       const fill = () => {
         const bs = [...tray.querySelectorAll('.ct-b')]; if (bs.length !== opts.length) return;
@@ -671,7 +749,38 @@
         return r.c;
       } finally { if (mo) mo.disconnect(); T.fx.style.pointerEvents = 'none'; }
     };
-    const say = async (k, opts) => { await T.say(line(k), opts); await sleep(GAP); };
+    /* 대사마다 세로 시점(그 줄의 사건 쪽). 기다리지 않는다(카메라가 도는 동안 말이 같이 나온다). 읽어 주기도 같은 표(글자 → 열쇠).
+       움직이는 동작(dash·arrive·fly·work·away·gone·down·rise)은 동작 안에서 도착 자리를 본다 */
+    const CUE = {
+      A2: () => see([[495, 545]], [SOCKS1], 1000),          // 쥐
+      A3: () => see([SOCKS1], null, 1000),                  // 양말
+      A5: () => see([WIN1], null, 1500),                    // 눈 오는 창
+      B1: () => see([S.kid2], [S.kid1], 3000),              // 첫째에서 둘째로 천천히
+      B2: () => see([S.kid1, [185, 315]], null, 3000),      // 둘째의 꿈 방울 뒤 첫째의 꿈 방울로
+      C3: () => see([S.dad, SHUT], [S.mom], 1100),          // 덧문이 덜컹
+      C4: () => see([S.dad], [SHUT], 900),                  // 벌떡 일어난 아빠
+      E1: () => see([S.dad], [[880, 1000]], 900),           // 창 속 아빠(눈이 동그래짐)
+      E3: () => see([teamSpan()], null, 700),               // 썰매 모는 할아버지
+      E4: () => see([S.dad], [teamSpan()], 1100),           // 아, 알겠다! (창 속 아빠)
+      F1: () => see([teamSpan()], null, 700),
+      G3: () => see([teamSpan()], [S.dad], 700),            // 지붕 위 썰매
+      G4: () => see([S.dad, teamSpan()], null, 900),        // 발굽 소리에 올려다보는 아빠와 지붕
+      H1: () => see([S.dad], [[180, 296]], 600),
+      H2: () => see([CHIM], [S.dad], 1100),                 // 그때! 굴뚝 쪽
+      I1: () => seeOr([S.santa], [S.dad], 700),
+      I4: () => seeOr(S.cards ? [[326, 704], S.santa] : [S.santa], [S.dad], 900),   // 고르기 카드 셋과 산타
+      I10: () => seeOr([S.santa], [S.dad], 900),
+      I11: () => see([S.dad], [S.santa], 1300),             // 웃음이 난 아빠(문틀 옆)
+      J1: () => seeOr([S.santa], [S.dad], 800),
+      J2: () => see([S.dad], [S.santa], 1200),              // 안심한 아빠
+      K1: () => seeOr([S.santa, CHIM], [S.dad], 700),
+      L1: () => see([teamSpan(), S.dad], null, 700),
+      L3: () => see([teamSpan()], null, 900),
+      L4: () => see([teamSpan()], [S.dad], 700),            // 산타 인사(말하는 산타)
+    };
+    const cue = k => { const f = CUE[k]; if (f && isP()) { try { f(); } catch (e) { console.warn('[nb] cue', k, e); } } };
+    const KEY = {}; Object.entries(L).forEach(([k, v]) => { KEY[v] = k; });
+    const say = async (k, opts) => { cue(k); await T.say(line(k), opts); await sleep(GAP); };
 
     /* ================= 놀이 모드 장면 ================= */
     const PLAY = {
@@ -681,7 +790,7 @@
       async 4() {
         music(TRACK[4]);
         await Promise.all([B.dash(), say('D1')]);
-        S.shut.style.pointerEvents = '';
+        S.shut.style.pointerEvents = ''; see([S.dad, SHUT], null, 600);   // 누르기 직전: 덧문 창
         await T.ask(line('ASK_D'), () => T.tap(S.shut, { prompt: line('ASK_D') }));
         await B.open();
         await say('D2'); await say('D3');
@@ -697,7 +806,7 @@
         music(TRACK[7]); B.leaves(); await say('G1'); await Promise.all([B.fly(), say('G2')]);
         await cut('nb_cut_fly_up', 'xm_sleigh_bells');
         await say('G3'); B.hooves(); await say('G4');
-        const zones = roofZones();
+        const zones = roofZones(); see([[12, 290], S.dad], [[450, 750]], 800);   // 누르기 직전: 지붕·창 옆(세로는 고르기 카드 줄로 누른다)
         await choose('ASK_G', zones, async () => { await say('NO_G'); }, true);
         zones.forEach(z => z.el.remove()); S.marks.remove();
         B.roofOK(); await say('G5');
@@ -716,7 +825,7 @@
       },
       async 10() {
         music(TRACK[10]); B.wink(); await say('J1'); B.relieved(); await say('J2'); await Promise.all([B.work(), say('J3')]);
-        const zones = sockZones();
+        const zones = sockZones(); see([[607, 907]], [S.santa], 700);   // 누르기 직전: 양말·선반
         await choose('ASK_J', zones, async () => { await say('NO_J'); }, true);
         zones.forEach(z => z.el.remove()); S.marks.remove();
         await B.fill(); await say('J4');
@@ -727,7 +836,7 @@
         await cut('nb_cut_moon_sleigh', 'xm_sleigh_bells');
         await say('L3');
         const hb = S.team.g.getBBox(), m = new DOMMatrix(S.team.g.style.transform || ''), c = m.transformPoint(new DOMPoint(hb.x + hb.width / 2, hb.y + hb.height / 2));
-        const hit = hitZone(T, T.fx, c.x, c.y, Math.max(160, hb.width), Math.max(120, hb.height));
+        const hit = hitZone(T, T.fx, c.x, c.y, Math.max(160, hb.width), Math.max(120, hb.height)); see([teamSpan()], null, 600);   // 누르기 직전: 썰매
         T.fx.style.pointerEvents = '';
         await T.ask(line('ASK_L'), () => T.tap(hit, { prompt: line('ASK_L') }));
         T.fx.style.pointerEvents = 'none'; hit.remove();
@@ -739,7 +848,7 @@
     /* 7장 누르는 자리 셋: 지붕 위 / 마당 아래 / 창문 옆(작은 Honey 표식 + 투명 누름판) */
     function roofZones() {
       S.marks = T.el('g', { 'pointer-events': 'none' }, T.fx);
-      const Z = [['roof', X(165, 165), 128, 250, 110, 'nb_prop_marker_roof', -28], ['yard', X(600, 320), 470, X(300, 130), 104, 'nb_prop_marker_yard', 0], ['wall', 62, X(305, 312), 100, 104, 'nb_prop_marker_wall', 0]];
+      const Z = [['roof', 165, 128, 250, 110, 'nb_prop_marker_roof', -28], ['yard', 600, 470, 300, 104, 'nb_prop_marker_yard', 0], ['wall', 62, 305, 100, 104, 'nb_prop_marker_wall', 0]];
       return Z.map(([k, x, y, w, h, f, r]) => {
         const mg = T.el('g', {}, S.marks); if (r) mg.setAttribute('transform', `rotate(${r} ${x} ${y})`);
         const mw = k === 'wall' ? 30 : Math.min(w * .8, 170); stand(T, mg, f, x, y + (k === 'wall' ? 38 : 12), k === 'wall' ? 76 : mw / ASP[f]);
@@ -750,7 +859,7 @@
     /* 10장 누르는 자리 셋: 양말 속 / 선반 위 / 양말 옆 바닥 */
     function sockZones() {
       S.marks = T.el('g', { 'pointer-events': 'none' }, T.fx);
-      const Z = [['sock', 757, X(200, 203), 300, 96, 'nb_prop_marker_sock'], ['shelf', 757, X(72, 66), 300, 96, 'nb_prop_marker_shelf'], ['floor', X(740, 770), 494, X(200, 170), 100, 'nb_prop_marker_floor']];   // 세로: 판을 88px 로 키우며 양말·선반 사이 12px 를 두려고 조금 벌림
+      const Z = [['sock', 757, 200, 300, 96, 'nb_prop_marker_sock'], ['shelf', 757, 72, 300, 96, 'nb_prop_marker_shelf'], ['floor', 740, 494, 200, 100, 'nb_prop_marker_floor']];   // 2026-12-08: 세로도 가로 자리 그대로(세로는 고르기 카드 줄로 누른다)
       return Z.map(([k, x, y, w, h, f]) => {
         const mw = Math.min(w * .7, 180), mk = stand(T, S.marks, f, x, y + (k === 'sock' ? 36 : 12), mw / ASP[f]);
         return { el: hitZone(T, T.fx, x, y, big(w), big(h)), ok: k === 'sock', k, mk };
@@ -785,7 +894,7 @@
       const RW = Object.create(T);
       /* 녹음 없는 줄: 엔진 읽어 주기는 바로 건너뛰지만(recordedOnly), 녹음 전에는 글자만 읽을 만큼 띄우고 넘어간다(소리 없음, TTS 없음) */
       const hasClip = t => { try { const en = typeof englishOn === 'function' && englishOn(); return en ? !!(NARRATION_CLIPS_EN[t] && NARRATION_CLIPS_EN[t].c) : !!(typeof NARRATION_CLIPS !== 'undefined' && NARRATION_CLIPS[t]); } catch (e) { return false; } };
-      RW.say = (text, o = {}) => T.say(text, hasClip(text) ? o : { ...o, recordedOnly: false });
+      RW.say = (text, o = {}) => (cue(KEY[text]), T.say(text, hasClip(text) ? o : { ...o, recordedOnly: false }));
       try { await T.readPlay.call(RW, READ_ACTS); } finally { mOff(3); }
       window.__nb.scene = 13;
       return MORAL;
