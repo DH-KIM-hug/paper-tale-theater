@@ -284,12 +284,98 @@
     const elfx = (n, v, alt) => { try { if (T.reading()) v *= .8; if (AudioFX.sfx(n, v)) return true; } catch (e) { /* 무시 */ } if (alt) try { alt(); } catch (e) { /* 무시 */ } return false; };
     const cue = (name, v) => { try { if (T.reading() && document.hidden && name === 'cushion') return true; /* 화면 꺼짐: 스무 번이 한꺼번에 울리지 않게 */ return AudioFX.sfx(name, T.reading() ? v * .8 : v); } catch (e) { return false; } };
     const SCENE_AMB = { pp_bg_room_day_v2: 'waves', pp_bg_gate_night_lb: 'rain_1', pp_bg_guest_night_lb: 'crickets_night_1', pp_bg_yard_day_v2: 'birds_chirp_1' };
-    const scene = key => { try { AudioFX.stopAmbient(.5); } catch (e) { /* */ } T.clear(); bgImage(T, key); newRig(T); dress(key); camSnap(500, 280, 1); if (SCENE_AMB[key]) amb(SCENE_AMB[key]); };
+    const scene = key => { try { AudioFX.stopAmbient(.5); } catch (e) { /* */ } T.clear(); bgImage(T, key); newRig(T); dress(key); camSnap(500, 280, 1); aim = { c: 500, z: 1 }; lastSee = null; if (SCENE_AMB[key]) amb(SCENE_AMB[key]); };
     if (T.fx) T.fx.style.pointerEvents = 'none';  // 빗줄기·꽃잎·'뚝뚝' 같은 효과 조각이 톡 대상을 덮지 않게
-    const P = T.viewWidth() < 990;                 // 세로 화면(보이는 폭 약 260)
-    const X = (l, p) => (P ? p : l);
-    const follow = (x, ms = 700) => (P ? T.camTo(x, 280, 1, ms) : Promise.resolve());
-    const TX = X(560, 520);                        // 탑(침대) 가운데 x — 4·5·6·7·8장 공통
+    /* 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동'): 인물·소품은 가로와 같은 좌표에 두고(예전 세로 전용 좌표 X(가로, 세로)·장면별 고정 카메라는 없앴다),
+       세로에서 보이는 무대 폭(viewWidth: 폰 약 450~510, 아이패드 약 700)만큼만 보이므로 장면 안 사건이 바뀔 때마다 카메라를 그쪽으로 부드럽게 옮긴다(see 아래).
+       탑은 위아래로 길어(누운 공주 꼭대기 ~ 맨 아래 완두콩) rig 를 내리고 올려 위아래를 훑는다(가로와 같은 방식, 세로는 탑 쪽에 시점을 맞춘다) */
+    const P = () => T.viewWidth() < 990;
+    const RD = T.reading();
+    const QS = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
+    const TX = 560;                                // 탑(침대) 가운데 x — 4·5·6·7·8장 공통
+    const VPAD = 6;
+    let CAST = [];   // 반 걸림 검사 대상(배우를 만든 뒤 채운다)
+    let aim = { c: 500, z: 1 };   // 세로에서 카메라가 향하는 곳(이동 중이어도 도착 자리)
+    const shown = a => !!(a && a.pos && a.pos.isConnected && a.pos.style.display !== 'none');
+    const actorSpan = a => { const hw = (a.w || 80) * (a.scale || 1) / 2 + 3; return [a.x - hw, a.x + hw]; };   // 그림 상자 폭 + 그림자 여유 3
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.body && it.pos) { if (!shown(it) || (other && +getComputedStyle(it.pos).opacity < .05)) return null; return actorSpan(it); }
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    /* 배우 a 가 x 에 섰을 때의 폭(움직이는 중인 인물은 도착 자리로 잰다) */
+    const at = (a, x) => { const hw = (a.w || 80) * (a.scale || 1) / 2 + 3; return [x - hw, x + hw]; };
+    let lastSee = null;
+    /* see(꼭, 되도록, 시간, o): '꼭'이 모두 화면 안에 들어오게 하고 남는 폭은 '되도록' 쪽으로 기울인다. 옆으로만 옮긴다(o.z 기본 1, 전체 축소 없음).
+       그 자리에 다른 인물이 반만 걸리면 다 넣거나 다 빼도록 조금 민다. 확대 그대로 밀어서는 안 될 때만 1.02~1.08 배로 아주 조금 당겨 본다.
+       o.z: 마주 보고 말하는 둘을 살짝 당길 때(1.1~1.2, 잘리면 1 로). 가로(meet)에서는 아무것도 하지 않는다(가로 모습 그대로) */
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true, wide: true };
+      const U = want ? union([...must, ...want]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      const rest = CAST.filter(a => !must.includes(a)), wide = sp => sp[1] - sp[0] > W * .9;
+      const isSoft = a => a.soft || (o.skip || []).includes(a);
+      const others = rest.filter(a => !isSoft(a)).map(a => spanOf(a, true)).filter(sp => sp && !wide(sp));
+      const soft = rest.map(a => (isSoft(a) || (spanOf(a, true) && wide(spanOf(a, true)))) ? spanOf(a, true) : null).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      const bad = others.some(sp => isPart(sp, c));
+      /* soft(열린 성문처럼 넓은 것): 35% 안 되게 걸리면 다 빼 본다 */
+      for (const [l, r] of soft) {
+        const vis = cc => Math.max(0, Math.min(r, cc + hw) - Math.max(l, cc - hw)) / Math.max(1, r - l);
+        const v = vis(c);
+        if (!(v > 0 && v < .35)) continue;
+        const out = [l - hw - 2, r + hw + 2].filter(v2 => v2 >= lo && v2 <= hi && !others.some(sp => isPart(sp, v2)));
+        if (out.length) c = out.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+      }
+      return { c, bad: bad || others.some(sp => isPart(sp, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      if (o.z && o.z > 1) {   // 살짝 당기기: 꼭 볼 것이 다 들어가고 반 걸림이 없을 때만, 아니면 확대 1
+        const r = seeAt(must, want, o, o.z);
+        if (!r.bad) return { c: r.c, z: o.z };
+      }
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const k of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, k); if (!r.bad) return { c: r.c, z: k }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      if (!union(must)) return Promise.resolve();   // 잴 것이 없으면(장면이 바뀌어 무대에서 빠진 인물 등) 그대로 둔다
+      lastSee = [must, want, o];
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o), y = 280;
+      aim = { c, z };
+      if (QS.get('camlog')) (window.__ppCam = window.__ppCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want) });   // 검수용(?camlog=1)
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다 */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) T.camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (RD && document.hidden) || T.readInstant()) { T.camSnap(c, y, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, y, z, dur).finally(() => { camBusy--; });
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (P()) { if (lastSee) { const v = seeCZ(...lastSee); aim = v; T.camSnap(v.c, 280, v.z); } } else T.camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
+    /* 지금 시점에서 list 가 보이는 몫(0~1) */
+    const seenPart = list => { const U = union(list); if (!U || U[1] <= U[0]) return 1; const hw = T.viewWidth() / aim.z / 2; return Math.max(0, Math.min(U[1], aim.c + hw) - Math.max(U[0], aim.c - hw)) / (U[1] - U[0]); };
+    /* 세로: 효과 글자(똑똑, 우르릉 등)가 보이는 폭 밖에 뜨지 않게 x 를 안으로 당긴다. 가로는 그대로 */
+    const popX = (x, m = 64) => { if (!P()) return x; const hw = T.viewWidth() / aim.z / 2; return Math.max(aim.c - hw + m, Math.min(aim.c + hw - m, x)); };
+    const pop = (x, y, t, c) => T.pop(popX(x), y, t, c);
     AudioFX.preloadSfx && AudioFX.preloadSfx(['intro_magic', 'finale_fairy', 'paper_down', 'paper_up', 'swish', 'whoosh', 'knock', 'creak', 'boom', 'sparkle', 'tada', 'step_wood', 'poke', 'splash', 'bubbles', 'waves', 'rain_1', 'crickets_night_1', 'birds_chirp_1', 'birds_chirp_2', 'thunder', 'door_heavy_1', 'question', 'ding_glock', 'cushion', 'sleepy_tuba', 'party_horn', 'applause_1']);
     /* 클래식 한 토막(2026-10-31 사용자 지시): sounds/sfx/classical_<곡>.mp3 18초, CREDITS.md. 내레이션 동안 엔진이 자동으로 낮춘다(ambient 덕킹). 장면이 바뀌면 이 동화의 배경 소리 정리가 같이 끈다 */
     const classical = n => { try { elDip(18); const o = { vol: T.reading() ? .2 : .27, loop: false, fadeIn: .6, dur: 18 }; if (!AudioFX.ambient('classical_' + n, o)) setTimeout(() => { try { AudioFX.ambient('classical_' + n, o); } catch (e) { /* 무시 */ } }, 900); } catch (e) { /* 무시 */ } };
@@ -333,19 +419,19 @@
         c.animate([{ transform: 'scale(.4)', opacity: .9 }, { transform: 'scale(3)', opacity: 0 }], { duration: 1400, delay: d, iterations: Infinity }); });
     }
     function dress(key) {
-      if (key === 'pp_bg_room_day_v2') mid(L.map_table, X(150, 250), FL);
+      if (key === 'pp_bg_room_day_v2') mid(L.map_table, 150, FL);
       if (key === 'pp_bg_gate_night_lb') {
         flicker(mid(L.lantern_post, 940, FL)); L.lantern_post.pos.style.filter = 'brightness(.7) saturate(.85)';   // 빛 상자 밤: 기둥을 조금 낮춰 성문 빛이 가장 밝게
-        front(L.puddle, X(80, 470), 585); front(L.puddle2, X(960, 830), 585); [L.puddle, L.puddle2].forEach(a => { a.pos.style.filter = 'brightness(.55) saturate(.8)'; }); rings(X(80, 470), 560); rings(X(960, 830), 560);
+        front(L.puddle, 80, 585); front(L.puddle2, 960, 585); [L.puddle, L.puddle2].forEach(a => { a.pos.style.filter = 'brightness(.55) saturate(.8)'; }); rings(80, 560); rings(960, 560);
       }
       if (key === 'pp_bg_guest_day_v2' || key === 'pp_bg_guest_night_lb') {
         mid(L.pea_vine, 40, FL); L.pea_vine.body.style.filter = key === 'pp_bg_guest_night_lb' ? 'brightness(.6) saturate(.8)' : '';
       }
       if (key === 'pp_bg_yard_day_v2') {
-        mid(L.rose_arch, X(120, 330), FL); mid(L.fountain, 950, FL);
+        mid(L.rose_arch, 120, FL); mid(L.fountain, 950, FL);
         L.fountain.body.animate([{ translate: '0 0' }, { translate: '0 -3px' }, { translate: '0 0' }], { duration: 900, iterations: Infinity });
-        [[L.bunting, X(250, 470)], [L.bunting2, X(750, 690)]].forEach(([g, x]) => { front(g, x, 92); g.body.animate([{ rotate: '-1.5deg' }, { rotate: '1.5deg' }, { rotate: '-1.5deg' }], { duration: 4000, iterations: Infinity, easing: 'ease-in-out' }); });
-        front(L.flowerbed, X(40, 290), 585);
+        [[L.bunting, 250], [L.bunting2, 750]].forEach(([g, x]) => { front(g, x, 92); g.body.animate([{ rotate: '-1.5deg' }, { rotate: '1.5deg' }, { rotate: '-1.5deg' }], { duration: 4000, iterations: Infinity, easing: 'ease-in-out' }); });
+        front(L.flowerbed, 40, 585);
       }
     }
     /* 탑 꼭대기 별(코드, 크림 별) */
@@ -357,9 +443,36 @@
       }
     }
     const towerShake = () => { rig.style.transformBox = 'view-box'; rig.style.transformOrigin = `${TX}px ${FL}px`; rig.animate([{ rotate: '0deg' }, { rotate: '1deg' }, { rotate: '-1deg' }, { rotate: '0deg' }], 400); sparkleSfx(T); };
-    hitBox(T, boat, 100, 100); hitBox(T, peaC, 100, 100); hitBox(T, pillow, 100, 100); hitBox(T, matC, 250, 100); hitBox(T, kase, 100, 150);
+    /* 누르는 영역: 세로에서는 화면 짧은 변 86px 이상(무대 1단위가 화면 몇 px 인지 재서 키운다, 375 폭 폰은 1단위 0.6px 라 100 이면 60px 였다). 가로는 전과 같다 */
+    const UPX = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; return /meet/.test(sv.getAttribute('preserveAspectRatio') || '') ? Math.min(r.width / 1000, r.height / 560) : Math.max(r.width / 1000, r.height / 560); } catch (e) { return 1; } };
+    const HB = n => (P() ? Math.max(n, 86 / UPX()) : n);
+    hitBox(T, boat, HB(100), HB(100)); hitBox(T, peaC, 100, 100); hitBox(T, pillow, 100, 100);   /* 완두콩·베개·매트리스 고르기는 세로에서 고르기 카드(#choiceTray)로 누른다 */
+    const KASE_W = P() ? Math.max(100, 82 / UPX()) : 100;   // 유리 상자: 세로에서 82px 이상(412 폭 폰에서 공주·왕자와 함께 화면 안에 들도록 86 대신 82)
+    hitBox(T, matC, 250, 100); hitBox(T, kase, KASE_W, HB(150));
     T.faceArt({ pea: '../../assets/v3w/pp_pea_face.webp', prince: '../../assets/v3w/pp_prince_face.webp', queen: '../../assets/v3w/pp_queen_face.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
-    T.director({ cast: { pea, prince, queen, king }, noFace: ['pea', 'prince', 'queen', 'king'] });
+    /* 반 걸림 검사 대상: 사람 넷과 눌리거나 이야기에 나오는 소품. 열린 성문(폭 420)은 넓어 조금만 걸리는 것만 피한다 */
+    CAST = [pea, prince, queen, king, boat, doorC, doorO, kase, matC, pillow, peaC, board, ladder, pile[0]];   // pile[0]: 5장 더미(맨 아래 장, 15장째까지 남는다) — 화면 끝에 실오라기처럼 걸리지 않게
+    doorO.soft = true; board.soft = true;   // 침대 판자(탑 밑, 폭 261)도 넓어 화면 끝에 조금만 걸리는 것만 피한다
+    const RIGHT_END = [[990, 1000]], LEFT_END = [[0, 10]];
+    const fits = list => { const U = union(list); return !!U && U[1] - U[0] <= T.viewWidth() - 2 * VPAD; };
+    /* 6장 왕비 말: 왕비(330)·탑·공주(740)가 한 화면에 들면 셋 다, 폰처럼 좁으면 공주가 반만 걸리지 않게 왕비와 탑까지만(사다리 오른쪽 끝은 조금 잘려도 된다) */
+    const queenTower = (dur = 1100) => (fits([queen, board, pea]) ? see([queen, board, pea], null, dur) : see([queen, [TX - 120, TX + 116]], LEFT_END, dur, { skip: [ladder] }));   // '되도록'에 넣으면 시점이 무대 오른쪽 끝까지 기운다(왼쪽 인물이 반만 걸리지 않게 아예 뺀다)
+    /* 대사 연출(2026-12-08): 말하는 인물 확대(director 카메라)는 세로에서 시점 이동(see)과 싸워 인물이 잘리므로(점검: 3장 공주·왕비 반만 보임, 6장 침대·사다리 잘림)
+       카메라를 넘겨받아, 말하는 인물이 화면 밖일 때만 see 로 옮긴다(얼굴은 그대로 대사 상자에). 가로에서는 director 가 원래 카메라를 움직이지 않았으므로 그대로다 */
+    const DCAST = { pea, prince, queen, king };
+    let spkRole = null;
+    const speakSee = a => {
+      try {
+        const cp = document.getElementById('cutPanel');
+        if (!P() || !a || !shown(a) || (cp && !cp.hidden) || seenPart([a]) >= .85) return;
+        see([a], lastSee ? lastSee[0].filter(x => x !== a) : null, 900, lastSee ? lastSee[2] : {});
+      } catch (e) { /* 무시 */ }
+    };
+    T.director({ cast: DCAST, noFace: ['pea', 'prince', 'queen', 'king'],
+      listener: r => { spkRole = r; return null; },
+      camTo: () => { const a = DCAST[spkRole]; setTimeout(() => speakSee(a), 0); return Promise.resolve(); } });
+    /* 마주 보고 말하는 둘(잘리지 않을 때만 1.12배, 세로만) */
+    const TWO = { z: 1.12 };
 
     /* 탑 한 채를 rig 안에 세운다(6·7·8장) */
     const buildTower = () => {
@@ -372,17 +485,42 @@
     const wrongSay = (a, text) => async () => { await a.wiggle(8, 360); await say(text); };
 
     /* ===== 읽어 주기: 동사 맵(READ_ACTS). 놀이판 장면·배우·소품 함수를 그대로 감싼다 ===== */
-    const READ_CAMP = [770, 700, 630, 500, TX, TX, TX, 520, 560];   // 세로 화면 카메라 가운데 — 장면 차례별(놀이판 camSnap 값)
-    const READ_PX = { pea: { 500: 560, 740: TX + 160, 720: 620, 520: 540 }, queen: { 410: 330, 690: 620, 350: 400, 330: 400, 290: 400 }, prince: { 300: 420, 400: 500, 430: 450 } };
+    /* 세로 시점(2026-12-08): 대본 좌표는 가로 그대로 쓰고(예전 READ_PX 가운데로 모으기·READ_CAMP 장면별 고정 카메라는 없앴다),
+       장면 차리기 끝(cam 동사)에 RSTART, 줄마다(장면 안 몇 번째 줄) RLINE 으로 사건 쪽에 시점을 옮긴다(기다리지 않는다 — 낭독이 막히지 않게).
+       한국어·영어 대본은 줄 수와 동사가 같다. 움직이는 동사(배 항해·사다리 오르기·왕비 포옹)는 동사 안에서 도착 자리를 본다 */
+    const PILE_SPAN = [730, 970];
+    const RSTART = [
+      () => see([prince, queen], [boat], 0),
+      () => see([doorC], [bolt], 0),
+      () => see([pea, doorC], null, 0),
+      () => see([matC, pillow, peaC], [queen], 0),
+      () => see([queen, board], null, 0),
+      () => see([board, pea], [queen], 0),
+      () => see([board, ladder], null, 0),
+      () => see([pea, ladder], RIGHT_END, 0),
+      () => see([prince, pea], null, 0, TWO),
+    ];
+    const RLINE = [
+      { 5: () => see([prince], [queen]) },
+      { 4: () => see([doorC], [bolt]) },
+      { 1: () => see([pea, king, queen], null, 900, TWO) },
+      { 3: () => see([queen], [peaC]), 4: () => see([peaC, queen, [740, 780]], [board]) },
+      { 2: () => see([queen, board]), 3: () => see([board], [PILE_SPAN]), 5: () => see([queen, board]), 7: () => see([board, at(ladder, TX + 125)]) },
+      { 2: () => queenTower(), 3: () => see([board, pea]), 4: () => see([board, ladder]) },
+      {},
+      { 3: () => see([queen, prince], [pea]), 4: () => see([queen], [pea]), 5: () => see([queen], [pea]), 6: () => see([pea], [queen]), 7: () => see([queen], [pea]), 8: () => see([queen, prince], [pea]), 10: () => see([prince, pea, queen]) },
+      { 5: () => see([kase], [pea, prince]), 6: () => see([kase], [pea, prince]), 7: () => see([prince, pea], [kase]) },
+    ];
+    let rLine = 0;
+    if (RD) { const say0 = T.say; T.say = function (...a) { rLine++; if (P()) { const f = (RLINE[rsc] || {})[rLine]; if (f) try { f(); } catch (e) { /* 무시 */ } } return say0.apply(this, a); }; }
     const POPC = { '휴우': '#1F2A56', '뚝뚝': '#1F2A56', '뒤척뒤척': '#1F2A56', '하암': '#1F2A56', '우르릉': '#1F2A56', '번쩍': '#D9A94E' };
-    let rsc = -1, rcamP = 500, rrain = null, rtoss = null, rtowerRig = false, rclimb = false;
+    let rsc = -1, rrain = null, rtoss = null, rtowerRig = false, rclimb = false;
     const rinst = () => T.readInstant();
-    const rcam = (ms = 600) => (P ? (rinst() ? (camSnap(rcamP, 280, 1), Promise.resolve()) : T.camTo(rcamP, 280, 1, ms)) : Promise.resolve());
     const rstop = () => { if (rtoss) { clearInterval(rtoss); rtoss = null; } };
     const rkey = k => { const b = k.replace(/_(v2|lb)$/, ''); return b + (b === 'pp_bg_gate_night' || b === 'pp_bg_guest_night' ? '_lb' : '_v2'); };   // 밤 두 장면은 빛 상자판
     const rat = (who, a, args) => {
       const [xy, look, dir] = args; const [x0, y] = String(xy).split(',').map(Number);
-      const x = P && READ_PX[who] && READ_PX[who][x0] != null ? READ_PX[who][x0] : x0;
+      const x = x0;
       if (a === pea) rstop();
       put(T, a, x, y, { look: look || undefined, to: dir || undefined });
       if (a === pea && rtowerRig) inRig(a);
@@ -398,13 +536,13 @@
     };
     const peaAct = actorAct('pea', pea);
     const READ_ACTS = {
-      set: key => { rsc++; rcamP = READ_CAMP[Math.min(rsc, READ_CAMP.length - 1)]; rstop(); rrain = null; rtowerRig = false; rclimb = false; scene(rkey(key)); if (P) camSnap(rcamP, 280, 1); },
-      cam: () => rcam(),
-      follow: x => { if (!P) return; const m = { 300: 420, 700: 700, 600: TX + 40 }; return follow(m[x] != null ? m[x] : +x); },
+      set: key => { rsc++; rLine = 0; rstop(); rrain = null; rtowerRig = false; rclimb = false; scene(rkey(key)); },
+      cam: () => { if (P()) { const f = RSTART[Math.min(rsc, RSTART.length - 1)]; if (f) f(); } },
+      follow: () => { /* 가로는 대본 follow 가 원래 아무것도 하지 않았다. 세로 시점은 RLINE·동사가 맡는다 */ },
       rig: d => { rtowerRig = true; return rigTo(T, d === 'up' ? RIG_UP : 0, rinst() ? 0 : 1600); },
       pea: (cmd, ...args) => {
         if (cmd === 'climb') {
-          rstop(); pea.look('climb', 'left'); pea.place(TX + 125, FL); inRig(pea); follow(TX + 40);
+          rstop(); pea.look('climb', 'left'); pea.place(TX + 125, FL); inRig(pea); see([board, pea]);
           return (async () => {
             let on = true; (async () => { while (on) { sfx(T, 'step_wood', .3); await sleep(500); } })();
             await Promise.all([pea.move(TX + 125, TOP20, CLIMB, 'linear'), rigTo(T, RIG_UP, CLIMB)]); on = false;
@@ -425,6 +563,7 @@
       queen: (cmd, ...args) => {
         if (cmd === 'hug') {
           queen.look('hug'); sfx(T, 'paper_up', .4);
+          see([at(queen, pea.x - 85), pea], [prince], 700, { skip: [queen] });
           return (async () => { await queen.move(pea.x - 85, FL, 700, 'ease-out'); queen.hop(10, 360); pea.hop(10, 360); topStars(3); })();
         }
         return actorAct('queen', queen)(cmd, ...args);
@@ -435,7 +574,7 @@
       },
       boat: cmd => {
         if (cmd === 'set') { put(T, boat, 600, 300, { to: 'right' }); boat.body.animate([{ translate: '0 0' }, { translate: '0 -4px' }, { translate: '0 0' }], { duration: 900, iterations: Infinity }); return; }
-        if (cmd === 'sail') return (async () => { await boat.move(900, 300, 3500, 'linear'); await sleep(300); boat.turn('left'); await boat.move(600, 300, 3500, 'linear'); boat.turn('right'); })();
+        if (cmd === 'sail') return (async () => { see([at(boat, 900)], RIGHT_END, 3500, { skip: [queen] }); await boat.move(900, 300, 3500, 'linear'); await sleep(300); boat.turn('left'); see([prince, queen], [boat], 3500); await boat.move(600, 300, 3500, 'linear'); boat.turn('right'); })();
       },
       lands: () => { put(T, lands, 754, 262); },
       storm: () => {
@@ -463,19 +602,18 @@
       },
       compare: cmd => {
         if (cmd === 'hide') { hide(matC); hide(pillow); hide(peaC); return; }
-        put(T, board, X(820, 760), FL); inRig(board);
-        if (P) { put(T, peaC, 500, 300); put(T, pillow, 500, 400); put(T, matC, 500, FL); }
-        else { put(T, matC, 180, FL); put(T, pillow, 360, FL); put(T, peaC, 470, FL); }
+        put(T, board, 820, FL); inRig(board);
+        put(T, matC, 180, FL); put(T, pillow, 360, FL); put(T, peaC, 470, FL);
       },
       pile: () => {
-        const PILE_X = X(850, 700);
+        const PILE_X = 850;
         mats.forEach(hide); duvs.forEach(hide);
         pile.forEach((p, k) => put(T, p, PILE_X, FL - k * MAT_H));
       },
       tower: (cmd, a) => {
         if (cmd === 'build') { buildTower(); rtowerRig = true; rig.appendChild(peaB.pos); return; }
         if (cmd === 'stack') {
-          const [from, to] = a.split(',').map(Number), PILE_X = X(850, 700);
+          const [from, to] = a.split(',').map(Number), PILE_X = 850;
           return (async () => {
             for (let i = from; i < to; i++) {
               const m = mats[i];
@@ -495,7 +633,7 @@
         rig.appendChild(peaB.pos); duvs.forEach(d => d.hop(6, 400));
       },
       ladder: () => { put(T, ladder, TX + 125, FL); inRig(ladder); },
-      case: () => { put(T, kase, X(800, 660), FL); put(T, peaM, kase.x, kase.y - 95); },
+      case: () => { put(T, kase, 800, FL); put(T, peaM, kase.x, kase.y - 95); },
       glow: w => {
         if (w === 'king') glow(king, 1200);
         else if (w === 'pea') glow(pea, 1200);
@@ -511,8 +649,8 @@
       amb: (n, v = .2, d = 4) => { try { AudioFX.ambient(n, { vol: +v, dur: Math.min(+d, 5) }); } catch (e) { /* */ } },
       fx: n => { if (n === 'creak' && cue('door_heavy_1', .6)) return; sfx(T, n, n === 'tada' ? undefined : .4, n === 'tada' ? () => sparkleSfx(T) : undefined); },
       pop: s => {
-        const [x0, y, ...t] = s.split(','), txt = t.join(','), x = P ? Math.max(rcamP - 110, Math.min(rcamP + 110, +x0)) : +x0;
-        T.pop(x, +y, tr(txt), POPC[txt]);
+        const [x0, y, ...t] = s.split(','), txt = t.join(',');
+        pop(+x0, +y, tr(txt), POPC[txt]);
       },
     };
     if (T.reading()) intro.go(300); // 시작 음악 (읽어 주기)
@@ -524,25 +662,28 @@
     put(T, lands, 754, 262);
     put(T, boat, 600, 300, { to: 'right' });
     boat.body.animate([{ translate: '0 0' }, { translate: '0 -4px' }, { translate: '0 0' }], { duration: 900, iterations: Infinity });
-    put(T, queen, X(410, 330), FL, { look: 'smile' });
-    put(T, prince, X(300, 420), FL, { look: 'sigh' });
-    if (P) camSnap(770, 280, 1);
+    put(T, queen, 410, FL, { look: 'smile' });
+    put(T, prince, 300, FL, { look: 'sigh' });
+    see([prince, queen], [boat], 0);
     await T.curtain(true);
     intro.go(); // 시작 음악 (놀이)
     await say('옛날에 진짜 공주와 결혼하고 싶은 왕자가 있었어요.');
+    see([boat], [prince, queen]);
     await T.ask('배를 톡 눌러 봐요.', () => T.tap(boat.hit, { prompt: '배를 톡 눌러 봐요.' }));
-    sfx(T, 'swish', .35); T.pop(754, 200, tr('출렁출렁'));
+    sfx(T, 'swish', .35); pop(754, 200, tr('출렁출렁'));
     {
+      see([at(boat, 900)], RIGHT_END, SAIL, { skip: [queen] });   // 세로: 배를 따라 창 오른쪽 끝까지(왕자는 반만 걸리지 않게 화면 밖으로. 375 폭 폰은 왕비 왼쪽 끝이 조금 잘린다)
       const t = boat.move(900, 300, SAIL, 'linear');
       await say('왕자는 배를 타고 온 세상을 돌아다녔어요.'); await t;
       await sleep(500);
       boat.turn('left');
+      see([prince, queen], [boat], SAIL);   // 세로: 돌아오는 배와 함께 왕자 쪽으로
       const back = boat.move(600, 300, SAIL, 'linear');
-      setTimeout(() => T.pop(754, 200, tr('출렁출렁')), 1500);
+      setTimeout(() => pop(754, 200, tr('출렁출렁')), 1500);
       await back; boat.turn('right'); await sleep(300);
     }
-    follow(X(300, 420), 600);
-    prince.wiggle(3, 500); T.pop(prince.x - 95, FL - 250, tr('휴우'), '#1F2A56');
+    see([prince], [queen], 600);
+    prince.wiggle(3, 500); pop(prince.x - 95, FL - 250, tr('휴우'), '#1F2A56');
     await say('온 세상을 다 가 봤지만, 진짜 공주인지 알 수 없었어요.');
     await sleep(SCENE_END);
 
@@ -555,23 +696,23 @@
       rain(T);
       cloudA.body.animate([{ translate: '0 0' }, { translate: '6px 0' }, { translate: '0 0' }], { duration: 2400, iterations: Infinity });
       cloudB.body.animate([{ translate: '0 0' }, { translate: '-6px 0' }, { translate: '0 0' }], { duration: 2400, iterations: Infinity });
-      if (P) camSnap(700, 280, 1);
+      see([doorC], [bolt], 0);
     }, doorC.pos);
     {
       const t = (async () => {
         await sleep(1200);
         bolt.pos.animate([{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .5 }, { opacity: 0 }], { duration: 450 });
         elDip(2.5); cue('thunder', .45) || sfx(T, 'boom', .35, () => T.tone([120, 60], .4, { type: 'square', vol: .12 }));
-        T.pop(480, 60, tr('번쩍'), '#D9A94E'); T.shake();
+        pop(480, 60, tr('번쩍'), '#D9A94E'); T.shake();
         await sleep(800);
-        T.pop(250, 40, tr('우르릉'), '#1F2A56');
+        pop(250, 40, tr('우르릉'), '#1F2A56');
       })();
       await say('그날 밤, 비가 쏟아지고 천둥이 우르릉!'); await t;
     }
     await sleep(600);
-    doorC.wiggle(4, 300); sfx(T, 'knock', .6, () => T.tone([900, 400], .1, { vol: .2 })); T.pop(700, 150, tr('똑똑'));
+    doorC.wiggle(4, 300); sfx(T, 'knock', .6, () => T.tone([900, 400], .1, { vol: .2 })); pop(700, 150, tr('똑똑'));
     await sleep(900);
-    doorC.wiggle(4, 300); sfx(T, 'knock', .6, () => T.tone([900, 400], .1, { vol: .2 })); T.pop(740, 150, tr('똑똑'));
+    doorC.wiggle(4, 300); sfx(T, 'knock', .6, () => T.tone([900, 400], .1, { vol: .2 })); pop(740, 150, tr('똑똑'));
     await say('누가 성문을 똑똑, 두드려요.');
     await sleep(SCENE_END);
 
@@ -583,23 +724,24 @@
       put(T, doorO, 700, FL); hide(doorO);
       put(T, queen, 745, FL, { look: 'smile' }); put(T, king, 700, FL, { look: 'lantern' }); hide(queen); hide(king);
       put(T, doorC, 700, FL);
-      put(T, pea, X(500, 560), FL, { look: 'wet', to: 'right' });
+      put(T, pea, 500, FL, { look: 'wet', to: 'right' });
       rain3 = rain(T);
-      if (P) camSnap(630, 280, 1);
+      see([pea, doorC], null, 0);
     }, doorC.pos);
-    T.pop(pea.x - 85, FL - 40, tr('뚝뚝'), '#1F2A56');
+    pop(pea.x - 85, FL - 40, tr('뚝뚝'), '#1F2A56');
     bob(doorC.pos); doorC.pos.style.pointerEvents = 'auto';
     await T.ask('성문을 톡 눌러 봐요.', () => T.tap(doorC.pos, { prompt: '성문을 톡 눌러 봐요.' }));
     doorC.pos.style.pointerEvents = 'none';
-    sfx(T, 'door_heavy_1', .6, () => sfx(T, 'creak', .5)); T.pop(700, 150, tr('끼익'));
+    sfx(T, 'door_heavy_1', .6, () => sfx(T, 'creak', .5)); pop(700, 150, tr('끼익'));
     fadeOut(T, doorC, 300); fadeIn(doorO, 300);
     fadeIn(queen, 400); fadeIn(king, 400); glow(king, 1200);
+    see([pea, king, queen], null, 900, TWO);   // 세로: 문 앞 공주와 왕·왕비를 한 화면에 살짝 당겨서
     await say('이 밤에 누구지?');
     pea.hop(10, 320);
     await say('비를 맞았지만 괜찮아요. 저는 진짜 공주예요!');
     queen.wiggle(3, 400);
     await say('어서 들어와 몸을 말리렴.');
-    queen.look('wink'); T.pop(queen.x + 70, FL - 250, tr('찡긋'));
+    queen.look('wink'); pop(queen.x + 70, FL - 250, tr('찡긋'));
     await say('진짜 공주인지는… 살짝 알아볼까?');
     await T.anim(rain3, [{ opacity: 1 }, { opacity: 0 }], 600);
     await sleep(SCENE_END);
@@ -607,11 +749,10 @@
     /* ===== 4. 왕비의 완두콩 (배움 놀이 1: 제일 작은 것 · 제일 큰 것) ===== */
     await T.sceneCard(tr('왕비의 완두콩'), () => {
       scene('pp_bg_guest_day_v2');
-      put(T, board, X(820, 760), FL); inRig(board);
-      put(T, queen, X(690, 620), FL, { look: 'place', to: 'right' });
-      if (P) { put(T, peaC, 500, 300); put(T, pillow, 500, 400); put(T, matC, 500, FL); }   // 세로: 누르는 자리 100씩(화면 90px) 겹치지 않게
-      else { put(T, matC, 180, FL); put(T, pillow, 360, FL); put(T, peaC, 470, FL); }
-      if (P) camSnap(500, 280, 1);
+      put(T, board, 820, FL); inRig(board);
+      put(T, queen, 690, FL, { look: 'place', to: 'right' });
+      put(T, matC, 180, FL); put(T, pillow, 360, FL); put(T, peaC, 470, FL);   // 세로도 가로와 같이 바닥에 나란히(예전 세로는 완두콩·베개를 벽에 띄워 쌓았다)
+      see([matC, pillow, peaC], [queen], 0);
     }, peaC.pos);
     await say('왕비님은 손님방에 완두콩 한 알, 베개, 매트리스 한 장을 가져왔어요.');
     cue('question', .6);
@@ -620,7 +761,7 @@
       { el: pillow.hit, ok: false, onWrong: wrongSay(pillow, '그건 베개예요. 더 작은 걸 찾아봐요.') },
       { el: matC.hit, ok: false, onWrong: wrongSay(matC, '그건 매트리스예요. 더 작은 걸 찾아봐요.') },
     ], { prompt: '셋 중에서 제일 작은 것은 뭘까요? 눌러 봐요.' }));
-    reward(peaC); T.pop(peaC.x, peaC.y - 70, tr('반짝!'));
+    reward(peaC); pop(peaC.x, peaC.y - 70, tr('반짝!'));
     await say('맞아요, 완두콩이 제일 작아요!');
     await sleep(500);
     cue('question', .6);
@@ -629,16 +770,16 @@
       { el: peaC.hit, ok: false, onWrong: wrongSay(peaC, '그건 완두콩이에요. 더 큰 걸 찾아봐요.') },
       { el: pillow.hit, ok: false, onWrong: wrongSay(pillow, '그건 베개예요. 더 큰 걸 찾아봐요.') },
     ], { prompt: '그럼 제일 큰 것은 뭘까요? 눌러 봐요.' }));
-    reward(matC, 1200, 10); T.pop(matC.x, matC.y - 60, tr('반짝!'));
+    reward(matC, 1200, 10); pop(matC.x, matC.y - 60, tr('반짝!'));
     await say('맞아요, 매트리스가 제일 커요!');
-    follow(X(700, 700));
+    see([peaC, queen, [740, 780]], [board]);   // 세로: 왕비 손으로 날아가 침대 판자(760)에 놓이는 완두콩
     {
       const t = (async () => {
         peaC.move(queen.x + 60, FL - 120, 600, 'ease-in');
         await sleep(600); hide(peaC);
         await sleep(300);
         put(T, peaB, board.x - 60, BOARD_TOP + 4); inRig(peaB); fadeIn(peaB, 250);
-        sfx(T, 'poke', .4, () => T.tone([600, 900], .06, { vol: .15 })); T.pop(board.x - 60, BOARD_TOP - 50, tr('톡'));
+        sfx(T, 'poke', .4, () => T.tone([600, 900], .06, { vol: .15 })); pop(board.x - 60, BOARD_TOP - 50, tr('톡'));
       })();
       await say('요 조그만 완두콩 한 알을 침대 판자에 톡. 아무도 못 본 척!'); await t;
     }
@@ -647,19 +788,20 @@
     await sleep(SCENE_END);
 
     /* ===== 5. 매트리스 스무 장 (배움 놀이 2: 수 세기 1~20, 한 장에 톡 한 번 — 2026-10-31) ===== */
-    const PILE_X = X(850, 700);
+    const PILE_X = 850;
     let bedHit;
     await T.sceneCard(tr('매트리스 스무 장'), () => {
       scene('pp_bg_guest_day_v2');
       put(T, board, TX, FL); inRig(board);
       put(T, peaB, TX - 60, BOARD_TOP + 4); inRig(peaB);
       pile.forEach((p, k) => put(T, p, PILE_X, FL - k * MAT_H));
-      put(T, queen, X(350, 400), FL, { look: 'lift' });
+      put(T, queen, 350, FL, { look: 'lift' });
       bedHit = T.el('g', {}, rig);
       const bedR = T.el('rect', { x: TX - 125, y: BOARD_TOP - 230, width: 250, height: 260, fill: '#000', 'fill-opacity': 0 }, bedHit);
       const pileR = T.el('rect', { x: PILE_X - 130, y: FL - 5 * MAT_H - 60, width: 260, height: 5 * MAT_H + 60, fill: '#000', 'fill-opacity': 0 }, bedHit);   // 들썩이는 더미(5장) 자리
-      (P ? bedR : pileR).dataset.hand = '1';
-      if (P) camSnap(TX, 280, 1);
+      (P() ? bedR : pileR).dataset.hand = '1';   // 세로: 더미는 화면 오른쪽 밖이므로 손가락 힌트·누름은 침대 쪽(가로는 둘 다 받는다)
+      if (P()) pileR.style.display = 'none';
+      see([queen, board], null, 0);   // 세로: 수를 세는 왕비와 쌓이는 탑을 함께(더미는 화면 오른쪽 밖, 매트리스가 그쪽에서 날아든다)
     }, board.pos);
     bob(pile[4].pos);
     /* 2026-10-31 사용자: 세기는 다시 손으로 — 한 번 톡에 매트리스 한 장, 왕비가 그 수를 말한다(사자와 생쥐 그물 세기와 같은 방식).
@@ -689,7 +831,7 @@
       sfx(T, 'swish', .3); await sleep(550);
     }
     rig.appendChild(peaB.pos);
-    T.pop(TX, 150, tr('푹신푹신')); duvs.forEach(d => d.hop(6, 400));
+    pop(TX, 150, tr('푹신푹신')); duvs.forEach(d => d.hop(6, 400));
     await say(QUILT);
     await sleep(SCENE_END);
 
@@ -699,10 +841,10 @@
       scene('pp_bg_guest_day_v2');
       buildTower();
       put(T, ladder, TX + 125, FL); inRig(ladder);
-      put(T, pea, X(TX + 180, TX + 160), FL, { look: 'stand' }); inRig(pea);
-      put(T, queen, X(330, 400), FL, { look: 'smile' });
+      put(T, pea, TX + 180, FL, { look: 'stand' }); inRig(pea);
+      put(T, queen, 330, FL, { look: 'smile' });
       zTop = zone(T, TX - 125, 0, 250, 190); zBot = zone(T, TX - 125, 330, 250, 175);
-      if (P) camSnap(TX, 280, 1);
+      see([board, pea], [queen], 0);   // 세로: 위·아래를 묻는 탑과 그 옆 공주
     }, board.pos);
     /* 2026-11-24 아스트라: 묻는 동안 침대 쪽만 밝게 — 침대 기둥 밖(벽 깃발·덩굴·창)은 어두운 띠로 흐리게 한다(인물·침대 뒤) */
     const dim = T.el('g', { 'pointer-events': 'none', opacity: 0 });
@@ -719,19 +861,20 @@
       { el: zBot, ok: true },
       { el: zTop, ok: false, onWrong: async () => { await wiggleEl(T, zTop); await say('거긴 매트리스 위예요. 완두콩은 맨 아래에 있어요. 아래를 눌러 봐요.'); } },
     ], { prompt: '침대에 숨긴 완두콩은 매트리스 위에 있을까요, 아래에 있을까요?' }));
-    glow(peaB, 1500); peaB.hop(10, 360); cue('ding_glock', .8) || sparkleSfx(T); T.pop(TX, 420, tr('반짝!'));
+    glow(peaB, 1500); peaB.hop(10, 360); cue('ding_glock', .8) || sparkleSfx(T); pop(TX, 420, tr('반짝!'));
     await say('맞아요! 완두콩은 맨 아래에 있어요.'); await sleep(400);
     cue('question', .6);
     await T.ask('공주님은 어디서 잘까요? 위? 아래?', () => T.choose([
       { el: zTop, ok: true },
       { el: zBot, ok: false, onWrong: async () => { await wiggleEl(T, zBot); await say('거긴 탑의 아래예요. 공주님은 맨 위에서 자요. 위를 눌러 봐요.'); } },
     ], { prompt: '공주님은 어디서 잘까요? 위? 아래?' }));
-    zTop.style.filter = 'url(#hintGlow)'; setTimeout(() => { zTop.style.filter = ''; }, 1200); cue('ding_glock', .8) || sparkleSfx(T); T.pop(TX, 110, tr('반짝!'));
+    zTop.style.filter = 'url(#hintGlow)'; setTimeout(() => { zTop.style.filter = ''; }, 1200); cue('ding_glock', .8) || sparkleSfx(T); pop(TX, 110, tr('반짝!'));
     await say('맞아요! 공주님은 맨 위에서 자요.');
     await hideZones(); zTop.remove(); zBot.remove();
+    queenTower();   // 세로: 말하는 왕비와 탑
     await say('완두콩은 맨 아래, 공주님은 맨 위에서 자요.');
     pea.look('climb', 'left'); pea.place(TX + 125, FL);
-    follow(TX + 40);
+    see([board, pea, ladder]);   // 세로: 사다리를 오르는 공주와 탑(위로 오르는 동안 rig 가 내려와 꼭대기가 보인다)
     {
       let climbing = true;
       (async () => { while (climbing) { sfx(T, 'step_wood', .3); await sleep(500); } })();
@@ -749,12 +892,12 @@
       put(T, ladder, TX + 125, FL); inRig(ladder);
       put(T, pea, TX, DUV_TOP, { look: 'lie_a' }); inRig(pea);
       rigTo(T, RIG_UP, 0);
-      if (P) camSnap(TX, 280, 1);
+      see([board, ladder], null, 0);   // 세로: 탑 한가운데. 꼭대기 공주 → 맨 아래 완두콩 → 꼭대기는 rig 를 내리고 올려 훑는다
     }, pea.pos);
     {
       const toss = setInterval(() => pea.look(pea.cur === 'lie_a' ? 'lie_b' : 'lie_a'), 900);
-      T.pop(X(TX - 180, TX - 60), 36, tr('뒤척뒤척'), '#1F2A56');
-      setTimeout(() => T.pop(X(TX - 180, TX - 60), 36, tr('뒤척뒤척'), '#1F2A56'), 2700);
+      pop(TX - 180, 36, tr('뒤척뒤척'), '#1F2A56');
+      setTimeout(() => pop(TX - 180, 36, tr('뒤척뒤척'), '#1F2A56'), 2700);
       await say('밤이 깊었는데… 공주는 이리 뒤척, 저리 뒤척.');
       clearInterval(toss); pea.look('lie_a');
       /* 공주가 말하는 동안은 위(공주)를 보여 주고, 말이 끝난 뒤 아래 완두콩으로 내려간다(말하는 중에 카메라가 내려가 공주가 잘리던 것, 2026-11-02 싱크 점검) */
@@ -774,38 +917,43 @@
       scene('pp_bg_guest_day_v2'); amb('birds_chirp_2');
       buildTower();
       put(T, ladder, TX + 125, FL); inRig(ladder);
-      put(T, queen, X(290, 400), FL, { look: 'smile' });
-      put(T, prince, X(400, 500), FL, { look: 'stand' });
-      put(T, pea, X(720, 620), FL, { look: 'sleepy' });
-      if (P) camSnap(520, 280, 1);
+      put(T, queen, 290, FL, { look: 'smile' });
+      put(T, prince, 400, FL, { look: 'stand' });
+      put(T, pea, 720, FL, { look: 'sleepy' });
+      see([pea, ladder], RIGHT_END, 0);   // 세로: 사다리를 내려온 공주부터(왕비·왕자는 폰에서 반만 걸리지 않게 화면 밖)
     }, pea.pos);
-    pea.wiggle(3, 500); cue('sleepy_tuba', .6); T.pop(pea.x, FL - 290, tr('하암'), '#1F2A56');
+    pea.wiggle(3, 500); cue('sleepy_tuba', .6); pop(pea.x, FL - 290, tr('하암'), '#1F2A56');
     classical('morning_mood_flute'); // 성의 아침: 그리그 〈아침 기분〉(제목에 플루트라고 적힌 녹음) 18초
     await say('아침이 되었어요. 공주가 사다리를 내려왔어요.');
+    see([queen, prince], [pea]);   // 세로: 묻는 왕비(왕자와 함께). 공주는 화면 폭보다 멀어 되도록
     await say('잘 잤니?');
     pea.look('honest'); pea.hop(8, 300);
+    see([pea], [queen]);   // 세로: 대답하는 공주
     await say('아니요, 솔직히 한숨도 못 잤어요. 뭔가 딱딱한 게 있어서 몸이 뻐근하고 졸려요.');
+    see([queen, prince], [pea]);   // 세로: 놀라 말하는 왕비와 왕자
     prince.look('surprise'); prince.hop(10, 320);
     await say('매트리스 스무 장 아래 완두콩을 느끼다니! 진짜 공주로구나!');
     queen.look('hug'); sfx(T, 'paper_up', .4);
+    see([at(queen, pea.x - 85), pea], [prince], 700, { skip: [queen] });   // 세로: 공주에게 가는 왕비를 따라(도착 자리로 잰다), 왕자까지 되도록
     await queen.move(pea.x - 85, FL, 700, 'ease-out');
-    T.pop(queen.x - 95, FL - 240, tr('꼬옥')); queen.hop(10, 360); pea.hop(10, 360); topStars(3);
+    pop(queen.x - 95, FL - 240, tr('꼬옥')); queen.hop(10, 360); pea.hop(10, 360); topStars(3);
     prince.look('joy'); prince.hop(12, 360);
     await sleep(1200);   /* 2026-10-29 2500→1200 */
 
     /* ===== 9. 진짜 공주 (톡 3 — 유리 상자, 마지막 인사) ===== */
     await T.sceneCard(tr('진짜 공주'), () => {
       scene('pp_bg_yard_day_v2');
-      put(T, kase, X(800, 660), FL);
+      put(T, kase, 800, FL);
       put(T, peaM, kase.x, kase.y - 95);
-      put(T, prince, X(430, 450), FL, { look: 'hold', to: 'right' });
-      put(T, pea, X(520, 540), FL, { look: 'hold', to: 'left' });
-      if (P) camSnap(560, 280, 1);
+      put(T, prince, 430, FL, { look: 'hold', to: 'right' });
+      put(T, pea, 520, FL, { look: 'hold', to: 'left' });
+      see([prince, pea], null, 0, TWO);   // 세로: 손잡은 둘을 살짝 당겨서
     }, kase.pos);
     await say('왕자와 공주는 손을 꼭 잡았어요.');
     prince.hop(8, 320); pea.hop(8, 320);
     await say('진짜 공주님을 드디어 찾았어요!');
     petals(T);
+    see([[kase.x - KASE_W / 2 - 1, kase.x + KASE_W / 2 + 1]], [pea, prince]);   // 세로: 유리 상자(누르는 자리까지) 쪽으로, 공주·왕자는 되도록
     await say('완두콩은 박물관에 갔대요.');
     bob(kase.pos);
     await T.ask('유리 상자를 톡 눌러 봐요.', () => T.tap(kase.hit, { prompt: '유리 상자를 톡 눌러 봐요.' }));
@@ -813,7 +961,8 @@
     [L.bunting, L.bunting2].forEach(g => g.wiggle(6, 700));
     pea.look('wave'); prince.look('joy'); pea.hop(12, 360); prince.hop(12, 360);
     finaleMusic(); T.confetti(); setTimeout(() => cue('applause_1', .4), 900);
-    T.pop(X(475, 495), FL - 290, tr('안녕!'));
+    see([prince, pea], [kase]);   // 세로: 손 흔드는 공주·왕자
+    pop(475, FL - 290, tr('안녕!'));
     await say('안녕!');
     await sleep(2500); try { await finaleWait(); elOff(2); AudioFX.stopAmbient(); } catch (e) { /* */ }
     T.finale(); await sleep(1500);
