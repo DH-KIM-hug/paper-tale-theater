@@ -170,47 +170,114 @@
       // 선반 위 절구처럼 높은 곳을 비출 때 대상이 화면 밖으로 밀려나면 예외로 둔다
       return Math.abs(anchored - y) < 0.55 * 280 / z ? anchored : y;
     };
-    /* 세로 화면: 양옆이 잘리므로 카메라를 좌우로 옮겨 호랑이 전신이 늘 보이게 한다 */
-    let tigerDest = null, camBusy = 0;
+    /* 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동', 본보기 tales/elves_shoemaker):
+       인물·소품은 가로와 같은 자리에 두고(예전 세로 전용: 팥밭 호랑이 500, 호랑이 붙잡기 keepTiger, 둘 다 넣는 축소 fitCam, 1.6~2.6배 친구 확대는 없앴다),
+       세로에서 보이는 무대 폭(viewWidth: 폰 약 470~600, 아이패드 약 780)만큼만 보이므로 사건이 바뀔 때마다 see 로 카메라를 확대 1 그대로 옆으로 옮긴다.
+       가로(meet)는 see 가 아무것도 하지 않고 아래 camTo 가 예전 그대로 움직인다 */
     const portrait = () => T.viewWidth() < 990;
-    function keepTiger(x, z) {
-      let tg; try { tg = tiger; } catch (e) { return x; } // 호랑이를 만들기 전(오프닝)에는 그대로
-      if (!portrait() || tg.pos.style.opacity === '0') return x;
-      const tx = tigerDest ?? tg.x, hw = T.viewWidth() / 2 / z, tw = 112 * tg.scale + 12;
-      const lo = tx + tw - hw, hi = tx - tw + hw;
-      return lo > hi ? tx : Math.min(Math.max(x, lo), hi);
-    }
-    let holdCam = false; // 둘을 함께 잡은 화면: 말하는 사람 쪽으로 당기는 연출(director)을 다음 카메라 이동까지 멈춘다
-    /* 2026-10-24 사용자 의견: 가로(아이패드 1180x820 등)는 확대가 심해 보기 힘들다 → 가로 화면 확대는 1.15배까지.
-       달밤 마당(pj_lb_yard_moon)은 확대하면 달·별 하늘이 잘려 낮처럼 보이므로 가로는 확대 없이 와이드. 세로 따라가기는 그대로 */
-    const LAND_Z = 1.15;
-    const zCap = z => (scene === 'B2' && night ? Math.min(z, 1) : portrait() ? z : Math.min(z, LAND_Z)); // 달밤 마당은 세로도 1배까지
-    const camTo = async (x, y, z = 1, dur = 800) => {
-      z = zCap(z);
-      holdCam = false;
-      camBusy++;
-      try { await T.camTo(keepTiger(x, z), groundY(y, z), z, dur); } finally { camBusy--; }
+    const P = portrait;
+    const RD = T.reading();
+    const QS = new URLSearchParams(location.search);
+    /* 무대 좌표로 본 배우의 좌우 범위(화면 상자를 지금 카메라로 되돌려 잰다 — 친구가 act 로 옮겨 가거나 잔치에서 커진 것까지 그대로 잰다) */
+    const worldX = () => {
+      const st = stage.getBoundingClientRect(), s = Math.max(st.width / 1000, st.height / 560) || 1;
+      let m; try { m = new DOMMatrix(getComputedStyle(cam).transform); } catch (e) { m = null; }
+      const a = m && m.a > 0 ? m.a : 1, e = m && m.a > 0 ? m.e : 0;
+      return px => ((px - st.left - st.width / 2) / s + 500 - e) / a;
     };
-    const camSnap = (x, y, z = 1) => { z = zCap(z); holdCam = false; T.camSnap(keepTiger(x, z), groundY(y, z), z); };
-    const camWide = (dur = 800) => camTo(500, 280, 1, dur);
-    /* 세로 화면: 주어진 요소들이 모두 보이도록 카메라를 맞춘다 (화면 좌표 → 무대 좌표로 바꿔 합친 상자) */
-    async function fitCam(els, maxZ, pad, dur, minZ = 0, raw = false) { // raw: 호랑이 붙잡기(keepTiger) 없이 — 상자에 호랑이가 이미 들어 있을 때
-      const r = stage.getBoundingClientRect(), c = T.camera, k = Math.max(r.width / 1000, r.height / 560) * c.z;
-      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-      els.forEach(e => { const b = e.getBoundingClientRect(); if (!b.width) return;
-        x0 = Math.min(x0, c.x + (b.left - cx) / k); x1 = Math.max(x1, c.x + (b.right - cx) / k);
-        y0 = Math.min(y0, c.y + (b.top - cy) / k); y1 = Math.max(y1, c.y + (b.bottom - cy) / k); });
-      if (!isFinite(x0)) return;
-      const z = Math.max(minZ, Math.min(maxZ, T.viewWidth() / (x1 - x0 + 2 * pad), 560 / (y1 - y0 + 2 * pad)));
-      if (raw) { holdCam = false; camBusy++; try { await T.camTo((x0 + x1) / 2, groundY((y0 + y1) / 2, z), z, dur); } finally { camBusy--; } return; }
-      await camTo((x0 + x1) / 2, (y0 + y1) / 2, z, dur);
+    const VPAD = 6;
+    const hiddenPos = a => { for (let n = a.pos; n && n !== T.world; n = n.parentNode) { if (n.style && n.style.display === 'none') return true; } return false; };
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (!it || !it.pos || !it.pos.isConnected || hiddenPos(it)) return null;
+      if (other && +(it.pos.style.opacity || 1) < .05) return null;   // '다른 인물'은 사라진(투명) 인물을 뺀다('꼭'에 넣은 인물은 막 나타나는 중이어도 잰다)
+      const r = it.pos.getBoundingClientRect(); if (!r.width) return null;
+      const wx = worldX(); return [wx(r.left), wx(r.right)];
+    };
+    /* 배우 a 가 x 에 서 있을 때의 범위(이동 중인 인물의 도착 자리) */
+    const anchorX = a => { try { const t = getComputedStyle(a.pos).transform; if (t && t !== 'none') return new DOMMatrix(t).e; } catch (e) { /* 무시 */ } return a.x; };   // 걷는 중이면 지금 그려진 자리(a.x 는 걸음이 끝나야 바뀐다)
+    const at = (a, x) => { const s = spanOf(a), ax = anchorX(a); return s ? [s[0] + x - ax, s[1] + x - ax] : [x - 60, x + 60]; };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    const ALL = () => { try { return [granny, tiger, rolled, ...Object.values(friends)]; } catch (e) { return []; } };
+    let lastSee = null, camBusy = 0;
+    /* see(꼭, 되도록, 시간): '꼭'(배우·[왼, 오] 범위·x 숫자)이 모두 화면 안에 들어오게 하고 남는 폭은 '되도록' 쪽으로 기울인다.
+       그 자리에 다른 배우가 반만 걸리면 다 넣거나 다 빼도록 조금 민다(반 잘림 방지). 무대 끝에 막힐 때만 1.02~1.08 배로 아주 조금 당긴다 */
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M0 = union(must);
+      if (!M0) return { c: 500, bad: false };
+      const M = [Math.max(0, M0[0]), Math.min(1000, M0[1])];   // 무대(0~1000) 밖으로 나간 부분(부엌문 앞 호랑이 꼬리 등)은 어차피 안 보인다 — 무대 끝에서는 여백도 두지 않는다
+      const lo = Math.max(hw, M[1] - hw + (M[1] >= 999 ? 0 : VPAD)), hi = Math.min(1000 - hw, M[0] + hw - (M[0] <= 1 ? 0 : VPAD));
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const W2 = (want || []).map(w => spanOf(w, true)).filter(Boolean);   // '되도록'은 지금 보이는 것만(숨겨 둔 호랑이 등은 뺀다)
+      const U = W2.length ? union([...must, ...W2]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      const others = (o.people ? [granny, tiger, rolled] : ALL()).filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
     }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      /* 그래도 안 되면 사람(할멈·호랑이)만 반 잘림을 피한다 — 숨은 자리에 있는 작은 친구(물독 속 자라 등)보다 사람이 먼저 */
+      if (!o.people) { for (const z of [1, 1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, { ...o, people: true }, z); if (!r.bad) return { c: r.c, z }; } }
+      return { c: r1.c, z: 1 };
+    }
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      if (!P()) return Promise.resolve();
+      must = must.filter(Boolean); want = want && want.filter(Boolean);
+      lastSee = [must.map(m => spanOf(m) || m), want && want.map(m => spanOf(m) || m), {}];   // 화면을 돌렸을 때 다시 쓰는 시점(그때의 범위로)
+      const { c, z } = seeCZ(must, want, o);
+      if (QS.get('camlog')) (window.__pjCam = window.__pjCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want), sc: scene });   // 검수용(?camlog=1)
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(엔진 camTo 는 마지막으로 끝난 자리에서 출발하므로 겹치면 화면이 튄다) */
+      if (camBusy) { try { const m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) T.camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (RD && (document.hidden || T.readInstant()))) { T.camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (P()) { if (lastSee) { const v = seeCZ(...lastSee); T.camSnap(v.c, 280, v.z); } } else T.camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
+    /* 2026-10-24 사용자 의견: 가로(아이패드 1180x820 등)는 확대가 심해 보기 힘들다 → 가로 화면 확대는 1.15배까지.
+       달밤 마당(pj_lb_yard_moon)은 확대하면 달·별 하늘이 잘려 낮처럼 보이므로 가로는 확대 없이 와이드 */
+    const LAND_Z = 1.15;
+    const zCap = z => (scene === 'B2' && night ? Math.min(z, 1) : Math.min(z, LAND_Z));
+    /* 세로에서 따로 see 를 주지 않은 카메라 요청: 확대 없이 그 x 쪽으로 옆으로만(호랑이가 보이면 되도록 같이, 반 잘림 방지) */
+    const pcam = (x, dur) => see([x], [tiger], dur);
+    const camTo = async (x, y, z = 1, dur = 800) => {
+      if (P()) return pcam(x, dur);
+      z = zCap(z);
+      camBusy++;
+      try { await T.camTo(x, groundY(y, z), z, dur); } finally { camBusy--; }
+    };
+    const camSnap = (x, y, z = 1) => { if (P()) return void pcam(x, 0); z = zCap(z); T.camSnap(x, groundY(y, z), z); };
+    const camWide = (dur = 800) => camTo(500, 280, 1, dur);
+    /* 가로는 원래 카메라(lx, ly, lz), 세로는 see(꼭, 되도록) */
+    const shot = (l, must, want, dur = 800) => (P() ? see(must, want, dur) : camTo(l[0], l[1], l[2] ?? 1, dur));
 
-    /* 할멈과 호랑이를 함께: 가로는 와이드 그대로, 세로는 둘이 다 들어오게 맞춘다 */
-    const camPair = async (dur = 600) => { await (portrait() ? fitCam([granny.pos, tiger.pos], 1.3, 18, dur, .95, true) : camWide(dur)); holdCam = true; };
-    /* 팥밭에 버티는 호랑이 자리: 세로 화면은 할멈과 한 화면에 들도록 조금 가까이 */
-    const fieldTigerX = () => (portrait() ? 500 : 700);
+    /* 할멈과 호랑이를 함께: 가로는 와이드 그대로, 세로는 둘이 한 화면에 안 들어오므로 호랑이를 꼭, 할멈은 되도록 */
+    const camPair = (dur = 600) => shot([500, 280, 1], [tiger], [granny], dur);
+    /* 팥밭에 버티는 호랑이 자리: 가로·세로 같은 자리(2026-12-08, 예전 세로는 500) */
+    const fieldTigerX = () => 700;
+    /* 호랑이 자리마다 세로에서 함께 볼 것: 호랑이(그 자리)와 다음에 칠 친구는 꼭, 할멈은 되도록 */
+    const homeOf = id => { const c = FR[id]; return [c.x + c.box[0] - 6, c.x + c.box[0] + c.box[2] + 6]; };   // 친구가 숨는 자리의 좌우 범위
+    const NEXT_ID = ['bam', 'jara', 'ddong', 'songgot', 'jeolgu', 'myeongseok', 'jige'];
+    const stationSee = (i, dur = 900, tx = POS.tigerStage[i]) => {
+      const big = rolled.pos.style.display !== 'none' ? rolled : (tiger.pos.style.opacity === '0' ? null : at(tiger, tx));
+      const f = friends[NEXT_ID[i]];
+      return see([big, f && FRIEND_SET[f.id] === scene ? f : null], [granny], dur);
+    };
 
     /* ---------- 배우 ---------- */
     function makeGranny() {
@@ -392,15 +459,13 @@
       a.art && a.art.classList.add('walking');
       const moving = a.move(x, a.y, dur, 'ease-in-out');
       let follow = null;
-      if (a === tiger) {
-        tigerDest = x;
+      if ((a === tiger || a === granny) && P() && x >= 0 && x <= 1000) {
         await Promise.resolve(); // 같은 Promise.all 안의 카메라 이동이 먼저 시작되게
-        // 세로 화면에서 따로 카메라를 움직이는 중이 아니면, 호랑이를 따라 카메라를 옮긴다
-        if (portrait() && !camBusy) { const c = T.camera; follow = camTo(c.x, c.y, c.z, dur); }
+        // 세로 화면에서 따로 카메라를 움직이는 중이 아니면 걷는 인물의 도착 자리로 시점을 함께 옮긴다(무대 밖으로 나가는 걸음은 따라가지 않는다)
+        if (!camBusy) follow = see([at(a, x)], null, dur);
       }
       await moving;
       if (follow) await follow;
-      if (a === tiger) tigerDest = null;
       a.art && a.art.classList.remove('walking');
     }
     /* 무대 밖 대기: 가로 화면 클로즈업 때 레터박스 가장자리로 비치지 않게 숨긴다 */
@@ -428,23 +493,22 @@
     }
     const impact = (x, y, word, color = '#8e3b2f') => T.pop(x, y, word, color);
     const bounceFriend = id => friends[id].hop(26, 500);
+    /* 숨는 친구 가까이: 가로는 예전 확대(1.15배까지), 세로는 확대 없이 친구를 꼭·팥죽을 건네는 할멈은 되도록 */
     function camFriend(id, dur) {
       const f = friends[id];
+      if (P()) return see([f], [granny], dur);
       const z = Math.min(2.6, Math.max(1.6, (560 * .3) / f.h));
       return camTo(f.gx, f.gy + f.by + f.h / 2 - 20, z, dur);
     }
+    /* 가로 전용: 호랑이 자리마다 카메라(세로는 stationSee) */
     function stationCam(i, tigerX = POS.tigerStage[i]) {
       const [cx, cy, z] = STATION_CAM[i];
       if (scene !== 'B1') return [cx, cy, z];
       const tw = 90 * tiger.scale, gw = 50 * granny.scale; // 호랑이·할멈 반 폭 (크기에 맞춰, 잘리지 않게)
       const lo = Math.min(tigerX - tw, POS.grannyCorner - gw), hi = Math.max(tigerX + tw, POS.grannyCorner + gw);
-      if (!portrait()) return [(lo + hi) / 2, cy, Math.min(z, Math.max(1.1, 1000 / (hi - lo)))];
-      // 세로 화면: 둘이 다 들어오면 둘을, 아니면 호랑이만 잡고 할멈은 화면 밖으로 완전히 뺀다 (가장자리에 반쯤 잘려 보이지 않게)
-      const vw = T.viewWidth(), zf = vw / (hi - lo);
-      if (zf >= .95) return [(lo + hi) / 2, cy, Math.min(z, zf)];
-      const gl = POS.grannyCorner - gw - 6;
-      return [Math.min(tigerX, gl - vw / 2 / z), cy, z];
+      return [(lo + hi) / 2, cy, Math.min(z, Math.max(1.1, 1000 / (hi - lo)))];
     }
+    const station = (i, dur, tigerX = POS.tigerStage[i]) => (P() ? stationSee(i, dur, tigerX) : camTo(...stationCam(i, tigerX), dur));
     function friendTo(id, x, dur, big = false) {
       const f = friends[id];
       f.shown = true; f.pos.style.display = '';
@@ -543,10 +607,20 @@
 
     /* 대사 연출: 목소리 주인에게 카메라가 가고, 말하는 쪽과 듣는 쪽이 서로 마주 본다 */
     T.faceArt({ jeolgu: '../../assets/v3w/pj3_jeolgu_face.webp', jara: '../../assets/v3w/pj3_jara_face.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
+    /* 2026-12-08: 말하는 인물 확대(director 카메라)는 세로에서 시점 이동(see)과 싸워 인물이 잘리므로 쓰지 않는다.
+       대신 말하는 인물이 세로 화면 밖(또는 반만 보임)일 때만 see 로 그쪽에 옮기고, 듣는 인물은 되도록 함께. 가로는 엔진이 원래 카메라를 움직이지 않는다(얼굴 띄우기·마주 보기만) */
+    const CAST = { halmi: granny, tiger, ...friends };
+    let spkRole = null;
+    const inView = a => { const s = spanOf(a); if (!s) return true; const m = new DOMMatrix(getComputedStyle(cam).transform), c = (500 - m.e) / (m.a || 1), hw = T.viewWidth() / 2 / (m.a || 1); return s[0] >= c - hw - 2 && s[1] <= c + hw + 2; };
+    const speakSee = r => {
+      const a = CAST[r]; if (!a || !P() || camBusy || !spanOf(a) || +(a.pos.style.opacity || 1) < .05 || inView(a)) return;
+      const li = r === 'halmi' ? tiger : granny;
+      see([a], [li], 700);
+    };
     T.director({
-      cast: { halmi: granny, tiger, ...friends },
-      listener: r => (r === 'halmi' ? 'tiger' : 'halmi'),
-      camTo: (x, y, z, dur) => (holdCam ? Promise.resolve() : camTo(x, y, z, dur)),
+      cast: CAST,
+      listener: r => { spkRole = r; return r === 'halmi' ? 'tiger' : 'halmi'; },
+      camTo: () => { const r = spkRole; setTimeout(() => speakSee(r), 0); },
     });
 
     /* ================= 읽어 주기 (docs/READ_MODE.md): 대본 read_script_el.json 의 동사 → 놀이판 연출을 감싼 얇은 함수 ================= */
@@ -564,6 +638,7 @@
       const fr = friends[id], set = FRIEND_SET[id];
       fr.shown = true; fr.pos.style.display = '';
       const doorDx = DOOR_X[set] - fr.gx, groundDy = Math.max(0, 520 - fr.gy);
+      see([homeOf(id)], [granny], T.readInstant() ? 0 : Math.max(500, Math.abs(doorDx) * 3));   // 세로: 문에서 들어오는 친구가 숨을 자리로 시점을 함께 옮긴다
       await anim(fr.act, [{ transform: `translate(${doorDx}px, ${groundDy}px)` }, { transform: `translate(0px, ${groundDy}px)` }],
         { duration: Math.max(500, Math.abs(doorDx) * 3), easing: 'ease-out' });
       if (groundDy > 4) {
@@ -628,7 +703,7 @@
         await Promise.all([
           rolled.move(930, 475, 1700),
           anim(fact(id), [{ transform: 'translate(-45px,0px)' }, { transform: 'translate(215px,0px)' }], { duration: 1700, easing: 'ease-in-out' }),
-          camTo(880, 440, 1.4, 1700),
+          shot([880, 440, 1.4], [at(rolled, 930)], [friends.jige], 1700),
         ]);
       },
     };
@@ -653,18 +728,35 @@
       5: () => walk(tiger, POS.tigerStage[5], 260),
       6: () => walk(tiger, POS.tigerStage[6], 260),
     };
+    /* 세로 읽어 주기 카메라(대본의 cam: 동사): 확대 없이 see 로. 'wide' 는 장면에서 지금 주인공(호랑이가 있으면 호랑이, 없으면 할멈)을 꼭, 나머지는 되도록 */
+    const shownFriends = () => Object.values(friends).filter(f => f.pos.style.display !== 'none');
+    const tigerOn = () => tiger.pos.style.opacity !== '0' && tiger.x > -40 && tiger.x < 1040;
+    function readSee(a, b, dur) {
+      if (a === 'friend') return see([friends[b]], [granny], dur);
+      if (a === 'station') return stationSee(+b, dur, tiger.x);
+      if (a === 'pair') return see([tiger], [granny], dur);
+      if (a === 'wide' || friends.bam.pos.classList.contains('party')) {
+        if (friends.bam.pos.classList.contains('party')) return see([friends.ddong], [granny, ...shownFriends()], dur);   // 잔치: 가운데 친구들 쪽(모두는 한 화면에 안 들어온다)
+        if (rolled.pos.style.display !== 'none') return see([rolled], [friends.jige], dur);
+        if (tigerOn()) return see([tiger], [granny], dur);
+        if (granny.pos.style.display !== 'none') return see([granny], shownFriends(), dur);
+        const fs = shownFriends(); return see(fs.length ? [fs[0]] : [500], fs, dur);
+      }
+      const x = String(a).split(',').map(num)[0];
+      if (x >= 800 && rolled.pos.style.display !== 'none') return see([at(rolled, 930)], [friends.jige], dur);   // 지게가 멍석말이를 지고 물가로
+      return pcam(x, dur);
+    }
     const READ_ACTS = {
       set: k => { setScene(k); if (daylight && readDusk != null) setDusk(readDusk); }, // 부엌 저녁 빛은 다음 부엌 장면에도 이어진다
       daylight: m => { readDusk = m === 'dusk' ? .25 : 0; setDusk(readDusk, T.readInstant() ? 0 : 1200); },
       cam(a, b) {
+        if (P()) return readSee(a, b, T.readInstant() ? 0 : 800);
         const go = (x, y, z) => (T.readInstant() ? camSnap(x, y, z) : camTo(x, y, z, 800));
         if (a === 'wide') return T.readInstant() ? camSnap(500, 280, 1) : camWide(700);
         if (a === 'friend') { if (T.readInstant()) { const f = friends[b]; return camSnap(f.gx, f.gy + f.by + f.h / 2 - 20, Math.min(2.6, Math.max(1.6, (560 * .3) / f.h))); } return camFriend(b, 650); }
         if (a === 'station') return go(...stationCam(+b, tiger.x));
         if (a === 'pair') return camPair(T.readInstant() ? 0 : 700);
         const [x, y, z] = String(a).split(',').map(num);
-        if (portrait() && moonBox && scene === 'B2' && friends.bam.pos.classList.contains('party')) // 잔치(달밤): 놀이판처럼 모두 + 초승달
-          return fitCam([...FRIENDS.map(f => friends[f.id].hit), granny.pos, moonBox], 1, 20, T.readInstant() ? 0 : 800);
         return go(x, y, z || 1);
       },
       granny(a, b) {
@@ -694,7 +786,7 @@
             tiger.pos.style.opacity = 0;
             tiger.place(scene === 'B2' ? DOOR_X.B2 + 30 : DOOR_X.B1 - 25, 520); tiger.face('left');
             if (!T.readInstant()) { await sleep(150); tigerShow(); T.shake(); } else tigerShow();
-            if (portrait() && scene === 'B1') { if (T.readInstant()) camSnap(DOOR_X.B1 - 25, 280, 1); else camTo(DOOR_X.B1 - 25, 280, 1, 600); } // 세로 화면: 문가의 호랑이가 보이게
+            see([tiger], null, T.readInstant() ? 0 : 600); // 세로 화면: 문가의 호랑이가 보이게(부엌·마당 모두)
             if (scene === 'B1' && granny.pos.style.display !== 'none') granny.face('right');
             return;
           }
@@ -788,7 +880,7 @@
       grannyMood('cook');
       granny.place(POS.grannyCook, 520); parkTiger();
       granny.face(GRANNY_FACE.A); // 장면 안에서 한 방향(§5-1)
-      camSnap(500, 280, 1);
+      if (P()) see([granny], null, 0); else camSnap(500, 280, 1);
       await sleep(300);
       await T.curtain(true);
       intro.go(); // 시작 음악 (놀이)
@@ -801,27 +893,31 @@
       // 1. 낮 — 팥밭에서 일하는 할멈 클로즈업
       beats.push(async () => {
         grannyMood('cook');
-        await camTo(300, 400, 1.3, 1100);
+        await shot([300, 400, 1.3], [granny], null, 1100);
         await say(INTRO.opening[0]);
       });
       // 2. 호랑이 등장 — 와이드로 빠졌다가 호랑이 쪽으로
       beats.push(async () => {
-        await camWide(700);
+        if (!P()) await camWide(700);
         AudioFX.growl();
         tiger.pos.style.opacity = 1;
-        await walk(tiger, fieldTigerX(), 340);
+        await walk(tiger, fieldTigerX(), 340);   // 세로: 걸어 들어오는 호랑이를 따라 시점이 옮겨 간다(walk)
         tiger.face('left');
         granny.face('right');
         grannyMood('scared');
         impact(tiger.x + 30, 170, '어흥!', '#c0392b');
         elHit(); AudioFX.thud(); T.shake();
         granny.hop(26, 420);
+        // 세로: 둘이 한 화면에 안 들어오므로 '어흥!' 뒤에 놀라 뒷걸음치는 할멈 쪽으로 옮겨 보여 주고, 호랑이 대사에서 다시 호랑이(아래 camPair)
+        if (P()) await sleep(350);
+        const gBack = see([at(granny, granny.x - 24)], null, 700);
         // 호랑이를 본 채 뒤로 밀린다(보는 쪽은 그대로, 2026-10-24 방향 고정)
         await granny.move(granny.x - 24, 520, 420, 'ease-out');
         granny.art.style.transition = 'rotate .22s ease-in';
         granny.art.style.rotate = '-24deg';
         await sleep(240); // 기우는 할멈(rotate .22s)까지 상자에 담도록
-        await camPair(600); // 할멈이 떠는 모습과 호랑이를 함께 (가로는 확대 없이 와이드)
+        if (P()) { await gBack; await sleep(500); }
+        await camPair(P() ? 900 : 600); // 할멈이 떠는 모습과 호랑이를 함께 (가로는 확대 없이 와이드)
         await say(INTRO.opening[1]);
       });
       // 3. 약속 — 와이드, 호랑이 퇴장
@@ -831,7 +927,7 @@
         await sleep(360);
         granny.art.style.transition = ''; granny.art.style.rotate = '';
         grannyMood('cook');
-        await camWide(700);
+        await shot([500, 280, 1], [granny], [tiger], 700);   // 세로: 말하는 할멈(호랑이는 되도록)
         await say(INTRO.opening[2]);
         await walk(tiger, POS.tigerEnter, 340);
         parkTiger();
@@ -844,7 +940,7 @@
           granny.place(POS.grannyCook, 520); granny.face(GRANNY_FACE.B1);
           grannyMood('cry');
           setDusk(.25);
-          camSnap(240, 430, 1.6);
+          if (P()) see([granny], null, 0); else camSnap(240, 430, 1.6);
         }, granny.pos);
         await say(INTRO.opening[3]);
       });
@@ -852,14 +948,15 @@
       FRIENDS.forEach(f => beats.push(async () => {
         if (skipRequested) return;
         const set = FRIEND_SET[f.id];
-        if (set === 'B2' && scene !== 'B2') await T.sceneCard('마당', () => setScene('B2'), granny.pos);
-        await camWide(500);
+        if (set === 'B2' && scene !== 'B2') await T.sceneCard('마당', () => { setScene('B2'); if (P()) see([granny], null, 0); }, granny.pos);
+        if (!P()) await camWide(500);
         sfx('chime_up', .45); // 친구 등장(옛 합성 징글 → 녹음, 2026-10-30)
         const fr = friends[f.id];
         fr.shown = true; fr.pos.style.display = '';
         // 세트의 문에서 들어와 바닥을 따라 걸어온 뒤, 숨는 자리로 폴짝 오른다
         const doorDx = DOOR_X[set] - fr.gx;
         const groundDy = Math.max(0, 520 - fr.gy);
+        see([homeOf(f.id)], [granny], Math.max(500, Math.abs(doorDx) * 3));   // 세로: 문에서 들어오는 친구를 따라 숨을 자리로(팥죽을 건네는 할멈은 되도록)
         await anim(fr.act, [{ transform: `translate(${doorDx}px, ${groundDy}px)` }, { transform: `translate(0px, ${groundDy}px)` }],
           { duration: Math.max(500, Math.abs(doorDx) * 3), easing: 'ease-out' });
         if (groundDy > 4) {
@@ -893,7 +990,7 @@
       granny.place(POS.grannyCook, 520); granny.face(GRANNY_FACE.B1);
       grannyMood('cry');
       setDusk(0, 900, skipRequested ? 1 : .25);
-      await camWide(600);
+      await shot([500, 280, 1], [granny], shownFriends(), 600);   // 세로: 도와 달라고 말하는 할멈
       // 호랑이가 오기 전, 숨은 친구들에게 작전 속삭이기 (놀이 설명)
       await say(INTRO.help);
       skipBtn.hidden = true;
@@ -911,14 +1008,14 @@
         setDusk(0);
         granny.place(POS.grannyCook, 520); grannyMood('cry');
         parkTiger();
-        camSnap(500, 280, 1);
+        if (P()) see([at(tiger, DOOR_X.B1 - 25)], null, 0); else camSnap(500, 280, 1);
         await sleep(300);
         await T.curtain(true);
       } else {
         await T.sceneCard('깜깜한 밤', () => {
           setScene('B1');
           setDusk(0);
-          camSnap(500, 280, 1);
+          if (P()) { tiger.place(DOOR_X.B1 - 25, 520); see([at(tiger, DOOR_X.B1 - 25)], null, 0); } else camSnap(500, 280, 1);   // 세로: 호랑이가 나타날 부엌문 쪽
         });
       }
       AudioFX.growl(); if (!T.reading()) setTimeout(() => elfx('el_tiger_sneak', .7), 900); // 밤에 돌아온 호랑이: 살금살금 악당 금관
@@ -930,16 +1027,18 @@
       tiger.pos.style.opacity = 1;
       T.shake();
       impact(DOOR_X.B1 - 25, 340, '어흥!', '#c0392b');
-      if (portrait()) camTo(DOOR_X.B1 - 25, 280, 1, 600); // 세로 화면: 문가의 호랑이가 화면 밖에 있으면 '어흥!'만 보인다 → 호랑이 쪽으로
+      see([tiger], null, 600); // 세로 화면: 문가의 호랑이
       grannyMood('scared'); granny.face('right');
       await arrive;
       // 할멈의 말에 이끌려 호랑이가 아궁이로 가고, 그 틈에 할멈은 반대편 구석으로 피한다
-      const lure = say(PROMPTS[0]);
+      const lure = say(PROMPTS[0]);   // 할멈 대사로 시작: 세로에서는 director(speakSee)가 화면 밖 할멈 쪽으로 옮긴다
       await sleep(1400);
       await Promise.all([
         walk(tiger, POS.tigerStage[0], 240),
         walk(granny, POS.grannyCorner, 300).then(() => grannyMood('scared')),
-        camTo(...stationCam(0), 1300),
+        /* 세로: 둘이 엇갈려 걷는다(할멈 → 구석 660, 호랑이 → 아궁이 270, 한 화면에 안 들어옴). 아직 말하는 할멈을 따라 구석으로 갔다가,
+           할멈 대사가 끝날 무렵(호랑이가 아궁이에 닿을 때) 아궁이 앞 호랑이와 알밤 쪽으로 옮긴다 */
+        P() ? (async () => { await see([at(granny, POS.grannyCorner)], [at(tiger, POS.tigerStage[0])], 1200); await sleep(900); await stationSee(0, 1100); })() : station(0, 1300),
       ]);
       tiger.face('left');
       faceTo(granny, tiger);
@@ -966,7 +1065,7 @@
     async function handleWrong(idx) {
       const f = FRIENDS[idx], fr = friends[f.id];
       if (FRIEND_SET[f.id] === scene) {
-        await camTo(fr.gx, fr.gy + fr.by / 2, 1.45, 550); // 헛수고하는 친구에게 컷
+        await shot([fr.gx, fr.gy + fr.by / 2, 1.45], [fr], [tiger], 550); // 헛수고하는 친구에게 컷
         await FAIL[f.id]();
         impact(fr.gx, fr.gy + fr.by - 30, '어라?', '#7a6a55');
       }
@@ -975,7 +1074,7 @@
       AudioFX.miss();
       await say(f.fail);
       misses++;
-      await camTo(...stationCam(stageI, tiger.x), 550); // 호랑이에게 컷백
+      await station(stageI, 550, tiger.x); // 호랑이에게 컷백
       await giveHelp();
     }
     /* 틀릴수록 더 도와준다: 1회 = 장소 힌트, 2회부터 = 정답 카드·친구가 들썩이며 이름을 알려줌 */
@@ -1073,7 +1172,7 @@
         await Promise.all([
           rolled.move(930, 475, 1700),
           anim(act('jige'), [{ transform: 'translate(-45px,0px)' }, { transform: 'translate(215px,0px)' }], { duration: 1700, easing: 'ease-in-out' }),
-          camTo(880, 440, 1.4, 1700),
+          shot([880, 440, 1.4], [at(rolled, 930)], [friends.jige], 1700),
         ]);
         // 물에 풍덩
         rolled.pos.removeAttribute('transform');
@@ -1097,20 +1196,20 @@
 
     /* ===== 단계 전환: 다음 공격 지점으로 호랑이 이동 ===== */
     const ADVANCE = {
-      1: async () => { tigerEyesHurt(true); await Promise.all([walk(tiger, POS.tigerStage[1], 380), camTo(...stationCam(1), 900)]); tiger.face('left'); jaraZ(true);
+      1: async () => { tigerEyesHurt(true); await Promise.all([walk(tiger, POS.tigerStage[1], 380), station(1, 900)]); tiger.face('left'); jaraZ(true);
         // "눈을 씻으려고 물독에 얼굴을 쏙": 물독 쪽으로 고개를 숙여 쏙 넣었다가 뺀다 (말하는 동안 두 번)
         const dip = [{ transform: 'translate(0px,0px) rotate(0deg)' }, { transform: 'translate(-10px,14px) rotate(24deg)', offset: .35 }, { transform: 'translate(-10px,14px) rotate(24deg)', offset: .6 }, { transform: 'translate(0px,0px) rotate(0deg)' }];
         sleep(500).then(() => anim(tiger.body, dip, { duration: 1500, easing: 'ease-in-out' })).then(() => sleep(300)).then(() => anim(tiger.body, dip, { duration: 1500, easing: 'ease-in-out' }));
       },
-      2: async () => { tigerEyesHurt(false); tiger.face('left'); await Promise.all([walk(tiger, POS.tigerStage[2], 300, false), camTo(...stationCam(2), 900)]); jaraZ(false); }, // 물독에서 놀라 뒷걸음질: 물독(왼쪽)을 본 채로 물러난다
-      3: async () => { await camTo(...stationCam(3, tiger.x), 600); /* 이미 미끄러져 넘어진 상태 */ },
+      2: async () => { tigerEyesHurt(false); tiger.face('left'); await Promise.all([walk(tiger, POS.tigerStage[2], 300, false), station(2, 900)]); jaraZ(false); }, // 물독에서 놀라 뒷걸음질: 물독(왼쪽)을 본 채로 물러난다
+      3: async () => { await station(3, 600, tiger.x); /* 이미 미끄러져 넘어진 상태 */ },
       4: async () => {
         // 문 쪽으로 도망치다 구석의 할멈을 폴짝 뛰어넘는다
         const over = sleep(Math.max(0, (POS.grannyCorner - 60 - tiger.x) / 360 * 1000)).then(() => {
           grannyMood('scared'); sfx('whistle_up', .7);
           return anim(tiger.body, [{ transform: 'translateY(0px)' }, { transform: 'translateY(-120px)', offset: .5 }, { transform: 'translateY(0px)' }], { duration: 520, easing: 'ease-in-out' });
         });
-        await Promise.all([walk(tiger, POS.tigerStage[4], 360), camTo(...stationCam(4), 900), over]);
+        await Promise.all([walk(tiger, POS.tigerStage[4], 360), station(4, 900), over]);
         tiger.face('left');
       },
       5: async () => {
@@ -1118,7 +1217,7 @@
         await T.sceneCard('마당', () => {
           setScene('B2');
           granny.pos.style.display = 'none'; // 할멈은 부엌에 남는다
-          camSnap(500, 280, 1);
+          if (P()) { tiger.pos.style.opacity = 0; tiger.place(DOOR_X.B2 + 30, 520); see([at(tiger, DOOR_X.B2 + 30)], null, 0); } else camSnap(500, 280, 1);   // 세로: 호랑이가 뛰쳐나올 집 문 쪽
         }, tiger.pos);
         tiger.pos.style.opacity = 0;
         tiger.place(DOOR_X.B2 + 30, 520); tiger.face('left');
@@ -1126,13 +1225,13 @@
         tiger.pos.style.opacity = 1;
         T.shake();
         await sleep(300);
-        await Promise.all([walk(tiger, POS.tigerStage[5], 260), camTo(...STATION_CAM[5], 1400)]);
+        await Promise.all([walk(tiger, POS.tigerStage[5], 260), station(5, P() ? 1600 : 1400)]);
         dizzy(false);
         pose('flat');
         elHit(); AudioFX.thud();
         await sleep(300);
       },
-      6: async () => { await camTo(...STATION_CAM[6], 600); /* 멍석에 말린 상태 */ },
+      6: async () => { await station(6, 600); /* 멍석에 말린 상태 */ },
     };
 
     /* ===== 오답 연출: 헛수고 장면 ===== */
@@ -1181,7 +1280,7 @@
       try { AudioFX.stopAmbient(.5); } catch (e) { /* 무시 */ }
       await lastCut; // 풍덩 컷이 잔치 장면을 가리지 않게 끝까지 보고 넘어간다
       elDip(3); AudioFX.sting('win'); // 두구두구-짜잔!-와아
-      await camWide(900);
+      await shot([500, 280, 1], [[DOOR_X.B2 - 70, DOOR_X.B2 + 70]], null, 900);   // 세로: 할멈이 나올 집 문 쪽
       T.confetti();
       grannyMood('happy');
       // 할멈이 집 문에서 마당으로 걸어 나온다
@@ -1189,15 +1288,18 @@
       granny.pos.style.opacity = 0; granny.pos.style.display = '';
       await sleep(150);
       granny.pos.style.opacity = 1;
-      await walk(granny, 560, 260);
+      await walk(granny, 560, 260);   // 세로: 걸어 나오는 할멈을 따라 시점이 옮겨 간다(walk)
       granny.face('left');
       const GATHER = { jara: 395, bam: 445, ddong: 495, songgot: 625, jeolgu: 670, myeongseok: 735, jige: 810 };
       Object.values(friends).forEach(fr => fr.pos.classList.add('party'));
-      await Promise.all([...FRIENDS.map(f => friendTo(f.id, GATHER[f.id], 850, true)), camTo(600, 430, 1.4, 1100)]);
-      // 세로 화면: 1.4배 클로즈업이면 양 끝 친구가 잘린다 → 잔치에 모인 모두가 들어오게 카메라를 맞춘다.
+      await Promise.all([...FRIENDS.map(f => friendTo(f.id, GATHER[f.id], 850, true)), P() ? Promise.resolve() : camTo(600, 430, 1.4, 1100)]);
+      // 세로 화면(2026-12-08): 잔치에 모인 모두(x 330~910)는 한 화면에 안 들어오고 전체 축소는 쓰지 않는다 → 할멈을 꼭, 친구들은 되도록(가운데 쪽).
+      // 인사는 아래에서 한 친구씩 차례로 시점을 옮겨 간다. 누르기는 세로 고르기 판(#choiceTray, 두 줄)에서 모두 보인다
+      await see([granny], shownFriends(), 900);
       // 친구 그림(act)만 누름 대상으로 쓴다 (원래 자리에 남은 그림자까지 넣으면 누름 영역이 화면 밖으로 넓어진다)
-      const partyEl = f => friends[f.id].hit;
-      if (portrait()) await fitCam([...FRIENDS.map(partyEl), granny.pos, ...(moonBox ? [moonBox] : [])], 1, 20, 800); // 세로 화면: 잔치 모두 + 초승달(달밤이 낮처럼 보이지 않게)
+      /* 세로: 고르기 판(#choiceTray)은 누르는 대상을 복사해 카드에 그리므로 투명한 판(hit) 대신 친구 그림(sway)을 쓴다(예전 카드는 빈 칸이었다).
+         카드가 큰 누름 자리라서 무대의 친구 그림은 넓히지 않는다(넓힌 투명 판까지 복사되면 카드 속 그림이 작아진다). 가로는 그대로 hit */
+      const partyEl = f => { if (!P()) return friends[f.id].hit; const sw = friends[f.id].sway; sw.__noFat = true; return sw; };
       tiger.pos.style.pointerEvents = 'none'; // 호랑이 그림이 친구 누름을 가로막지 않게
       T.finale();
       await say(LINES.happyEnd);
@@ -1206,18 +1308,18 @@
       const hello = k => { const u = Narrator.voiceLine(k); return u && AudioFX.voice(u); };
       // 한 명씩 차례로 톡 (자유 놀이 없이): 친구들 → 할멈 순서
       const greet = [
-        ...FRIENDS.map(f => ({ el: partyEl(f), go: () => { const s = FINALE_SFX[f.id]; s && AudioFX[s] && AudioFX[s](); friends[f.id].hop(26, 500); return hello('hi_' + f.id); } })),
-        { el: granny.pos, go: () => { sfx('chime_up', .5); granny.hop(22, 420); return hello('hi_halmi'); } },
+        ...FRIENDS.map(f => ({ el: partyEl(f), who: friends[f.id], go: () => { const s = FINALE_SFX[f.id]; s && AudioFX[s] && AudioFX[s](); friends[f.id].hop(26, 500); return hello('hi_' + f.id); } })),
+        { el: granny.pos, who: granny, go: () => { sfx('chime_up', .5); granny.hop(22, 420); return hello('hi_halmi'); } },
       ];
       // 잔치 친구들은 서로 겹쳐 서 있어 첫 친구(알밤) 그림이 이웃에 덮인다 → 누구를 눌러도 시작한다(choose, 모두 정답)
       await T.ask(LINES.finaleTap, () => T.choose(greet.map(g => ({ el: g.el, ok: true }))));
-      for (let i = 0; i < greet.length; i++) { const done = Promise.resolve(greet[i].go()).catch(() => {}); await Promise.race([done, sleep(4000)]); await sleep(250); } /* 인사 하나가 끝나야 다음 친구가 말한다 */  /* 한 번 누르면 나머지는 저절로 (2026-10-20 톡 조작 정리) */
+      for (let i = 0; i < greet.length; i++) { if (P()) await see([greet[i].who], null, 500); const done = Promise.resolve(greet[i].go()).catch(() => {}); await Promise.race([done, sleep(4000)]); await sleep(250); } /* 인사 하나가 끝나야 다음 친구가 말한다 */  /* 한 번 누르면 나머지는 저절로 (2026-10-20 톡 조작 정리) */
       await bowTogether();
     }
 
     /* 마무리: 종이 조리개가 한 번 닫혔다 열리면 모두 한 줄로 서 있고, 차례로 꾸벅 인사한다 */
     async function bowTogether() {
-      await camWide(700);
+      if (!P()) await camWide(700);
       const LINE_X = { jara: 235, bam: 295, ddong: 355, songgot: 420, jeolgu: 595, myeongseok: 675, jige: 770 };
       await T.sceneCard('모두 꾸벅', () => {
         $('#confetti').innerHTML = '';
@@ -1228,26 +1330,26 @@
         pose(null); tigerEyesHurt(false); dizzy(false);
         tiger.place(880, 520); tiger.face('left');
         tiger.pos.style.opacity = 1;
-        camSnap(500, 280, 1);
+        if (P()) see([friends.jara], null, 0); else camSnap(500, 280, 1);   // 세로: 첫 번째로 꾸벅할 자라 쪽
       });
-      await camTo(560, 440, 1.3, 900);
+      if (!P()) await camTo(560, 440, 1.3, 900);
       finaleMusic();
       // 차례로 꾸벅. 세로 화면은 한 줄(x 235~880)이 다 안 들어오므로 꾸벅하는 쪽으로 카메라를 옮겨 간다 (엔진 camTo: 호랑이 붙잡기 없이)
       const bow = t => anim(t, [{ rotate: '0deg' }, { rotate: '-16deg' }, { rotate: '0deg' }], { duration: 520, easing: 'ease-in-out' });
-      const look = x => { const z = zCap(1.3); return portrait() ? T.camTo(x, groundY(440, z), z, 380) : Promise.resolve(); };
+      const look = a => see([a], null, 380);   // 세로: 확대 없이 꾸벅하는 쪽으로 옆으로만(가로는 그대로)
       for (const f of FRIENDS) {
-        await look(LINE_X[f.id]);
+        await look(friends[f.id]);
         const s = FINALE_SFX[f.id]; s && AudioFX[s] && AudioFX[s]();
         await bow(friends[f.id].sway);
       }
-      await look(505);
+      await look(granny);
       await bow(granny.art);
-      await look(880);
+      await look(tiger);
       elfx('whistle_wobble', .7, () => AudioFX.whimper());
       pose('bow'); // 반창고 붙인 호랑이도 꾸벅 — 무섭지 않게 끝낸다
       await bow(tiger.art);
       await sleep(700);
-      await camWide(700);
+      await shot([500, 280, 1], [granny], [tiger], 700);
       await finaleWait();
     }
 

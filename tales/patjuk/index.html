@@ -10,6 +10,24 @@
 <link rel="stylesheet" href="../../engine/tale.css?v=20261122face1">
 <script src="../../engine/book4.js?v=20261122b9"></script>
 <link rel="stylesheet" href="patjuk.css?v=20261031all1">
+<style>
+/* 2026-12-08 세로 화면: 잔치 인사 고르기 판(#choiceTray)에 친구 일곱과 할멈 8장이 한 줄로 서면 카드 폭이 38px 로 작아진다 → 5장 넘으면 네 장씩 두 줄로 감아 짧은 변 80px 이상 */
+@media (orientation: portrait) {
+  #choiceTray:has(.ct-b:nth-child(5)) { left: max(8px, calc(50% - 312px)); right: max(8px, calc(50% - 312px)); flex-wrap: wrap; gap: 8px; align-content: flex-end; }   /* 아이패드 세로도 네 장씩(한 줄 폭 624px 까지) */
+  #choiceTray:has(.ct-b:nth-child(5)) .ct-b { flex: 0 0 calc((100% - 24px) / 4); max-width: none; height: min(11svh, 104px); min-height: 84px; padding: 8px; border-radius: 20px; }
+  /* 친구 카드 두 줄(#tray)이 보일 때 대사 상자는 카드 아래로. patjuk.css 의 같은 규칙(#tale ~ #bubble)은 대사 상자가 #tale 안으로 옮겨진 뒤로 맞지 않아
+     대사 상자가 카드 첫 줄(4장)을 덮고 있었다(안내를 읽는 동안 누를 카드가 가려짐) */
+  body.pt-title:not(:has(#tray[hidden])) #tale:not(.reading) #bubble:not([hidden]) { top: calc(env(safe-area-inset-top, 0px) + var(--tt, 11svh) + 3svh + var(--pv, 43svh) + 196px + 1svh); }
+}
+/* 키가 작은 세로 화면(높이 830 미만, 예: 375x667): 카드 아래에 대사 넉 줄이 들어갈 자리가 없다 → 카드가 보이는 동안만 대사 상자를 맨 위(제목 글씨 자리)로.
+   왼쪽 위 홈 단추(12+52px)를 덮지 않게 그 오른쪽에 두고, 얼굴 동그라미와 글씨를 조금 작게 */
+@media (orientation: portrait) and (max-height: 829px) {
+  body.pt-title:not(:has(#tray[hidden])) #tale:not(.reading) #bubble:not([hidden]) { top: max(10px, env(safe-area-inset-top, 0px)); left: 72px; right: 8px; width: auto; max-width: none; transform: rotate(-.4deg); font-size: 18px; padding: .45em .9em .5em; animation: pjBubPop .28s cubic-bezier(.3, 1.5, .5, 1); }
+  body.pt-title:not(:has(#tray[hidden])) #tale:not(.reading) #bubble.has-face:not([hidden]) { padding-left: 58px; min-height: 60px; }
+  body.pt-title:not(:has(#tray[hidden])) #tale:not(.reading) #bubble #bubbleFace:not([hidden]) { left: 6px; width: 44px; height: 44px; margin-top: -22px; }
+  @keyframes pjBubPop { from { transform: translateY(-6px) scale(.9); opacity: 0; } }
+}
+</style>
 </head>
 <body>
 <script src="../../story.js"></script>
@@ -19,6 +37,6 @@
 <script src="../../entitlements.js?v=20261126store4"></script>
 <script src="../../audio.js?v=20261125en1"></script>
 <script src="../../engine/tale.js?v=20261124cov1"></script>
-<script src="patjuk.js?v=20261125en1"></script>
+<script src="patjuk.js?v=20261208pv1"></script>
 </body>
 </html>
