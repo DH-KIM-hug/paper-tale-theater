@@ -46,12 +46,92 @@
     const say = T.say, sleep = T.sleep, tr = T.tr;
     if (T.fx) T.fx.style.pointerEvents = 'none'; // 효과 글자(pop)가 누르는 대상을 덮어 누름을 가로채지 않게 (2026-10-22)
     const portrait = () => T.viewWidth() < 990;
+    /* 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동'): 인물·소품·집은 가로와 같은 좌표·같은 크기(§4-1)에 두고,
+       세로에서 보이는 무대 폭(viewWidth: 폰 412 약 500, 375x667 약 630, 아이패드 세로 약 780)만큼만 보이므로 사건이 바뀔 때마다 카메라를 그쪽으로 부드럽게 옮긴다(see).
+       예전 세로 분기(집 640·420·310, 돼지·더미를 집 앞으로 모으기, 세로 가게에서 부채 숨기기·돼지 줄, 읽어 주기 CAMP 축소 .55~.62 등)는 없앴다:
+       6장 벽돌이 돼지 뒤 왼쪽 위로 날아가던 것, 재료 더미가 배경 대비 350 옮겨진 것, 11장 늑대 잘림의 원인.
+       세로 전용으로 남긴 것: 1-2 옷 맞히기 돼지 줄과 8장 '어느 집으로?' 세 집 줄(셋을 한 화면에서 견주어야 하므로 보이는 폭에 맞춰 줄을 좁히고 크기를 정한다).
+       see(꼭, 되도록, 시간, {skip, talk}): '꼭'(인물·[왼, 오]·x 숫자)이 모두 화면에 들어오게 하고 남는 폭은 '되도록' 쪽으로 기울인다. 확대 1 기본, 무대 끝에 걸릴 때만 1.02~1.08,
+       두 인물이 가까이 말하거나 한 인물이 주인공인 대목만 다 들어올 때 1.1~1.15(o.talk, 발끝이 잘리지 않게 바닥에 맞춘다). 전체 축소는 쓰지 않는다.
+       가로(meet)에서는 아무것도 하지 않는다(가로 모습 그대로). 도우미는 tales/elves_shoemaker·sleeping_beauty 의 것을 옮겨 왔다 */
+    const P = portrait;
+    const QS = new URLSearchParams(location.search);
+    const VPAD = 6;
+    let ACT = [];   // 반 걸림 검사 대상(인물만: 돼지·엄마·늑대). 배경을 바꿀 때 비운다
+    const shown = a => a && a.pos && a.pos.isConnected && a.pos.style.display !== 'none';
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.pos && shown(it) && (!other || +getComputedStyle(it.pos).opacity > .05)) { const hw = (it.w || 80) / 2; return [it.x - hw, it.x + hw]; }
+      return null;
+    };
+    /* 옮겨 가는 중인 인물의 도착 자리 → [왼, 오] */
+    const at = (a, x) => { const hw = (a.w || 80) / 2; return [x - hw, x + hw]; };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      /* 무대 끝(0·1000)에 닿는 '꼭'은 카메라가 더 갈 수 없으므로 끝까지만 본다(끝에 닿았다고 '넓다'로 치지 않게) */
+      const lo = Math.min(Math.max(hw, M[1] - hw + VPAD), 1000 - hw), hi = Math.max(Math.min(1000 - hw, M[0] + hw - VPAD), hw);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true, tight: true };
+      const U = want ? union([...must, ...want]) || M : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      /* 반만 걸린 인물: 다 넣거나(8할 넘게) 다 빼도록(1할 안) [lo, hi] 안에서 가장 가까운 자리를 찾는다(꼭 보일 것은 지킨다).
+         겹쳐 선 무리는 한쪽으로 미는 것만으로는 번갈아 걸리므로(2026-12-08 1장 엄마 품의 삼 형제) 2 단위씩 훑어 걸리는 수가 가장 적은 자리 */
+      const others = ACT.filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const pen = cc => others.reduce((n, [l, r]) => { const f = Math.max(0, Math.min(r, cc + hw) - Math.max(l, cc - hw)) / Math.max(1, r - l); return n + (f > .1 && f < .8 ? 1 : 0); }, 0);
+      let best = c, bp = pen(c);
+      if (bp) for (let cc = lo; cc <= hi; cc += 2) { const p = pen(cc); if (p < bp || (p === bp && Math.abs(cc - c) < Math.abs(best - c))) { best = cc; bp = p; } }
+      return { c: best, bad: bp > 0 };
+    }
+    function seeCZ(must, want, o = {}) {
+      if (o.talk) for (const z of [1.15, 1.12, 1.1]) { if (z > o.talk) continue; const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad || r1.tight) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    /* 당길 때는 바닥(발끝)이 잘리지 않게 무대 아래에 맞춘다 */
+    const camY = z => (z > 1 ? 560 - 280 / z : 280);
+    let lastSee = null, camBusy = 0, camC = 500, camZ = 1, seeTok = 0;
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      must = must.filter(v => v != null); want = want && want.filter(v => v != null);
+      lastSee = [must, want, o]; seeTok++;
+      if (!P()) return Promise.resolve();
+      let cz; try { cz = seeCZ(must, want, o); } catch (e) { console.warn('see', e); return Promise.resolve(); }   // 시점 계산이 틀려도 이야기는 멈추지 않게
+      const { c, z } = cz;
+      if (QS.get('camlog')) (window.__esCam = window.__esCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want), dur });   // 검수용(?camlog=1)
+      /* 거의 같은 자리(8 단위 안)이고 '꼭'이 지금 화면에 다 들어와 있으면 움직이지 않는다(조금씩 흔들리지 않게) */
+      const M = union(must), hw0 = T.viewWidth() / camZ / 2;
+      if (dur && !camBusy && z === camZ && Math.abs(c - camC) < 8 && (!M || (M[0] >= camC - hw0 && M[1] <= camC + hw0))) return Promise.resolve();
+      camC = c; camZ = z;
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(엔진 camTo 는 마지막으로 끝난 자리에서 출발하므로 겹치면 화면이 튄다) */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) T.camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (T.reading() && (document.hidden || T.readInstant()))) { T.camSnap(c, camY(z), z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, camY(z), z, dur).finally(() => { camBusy--; });
+    };
+    /* 장면을 차릴 때(장면 카드가 덮인 동안) 첫 시점: 세로는 그 자리로 바로, 가로는 무대 전체(예전과 같음) */
+    const snap0 = (must, want = null) => { if (P()) see(must, want, 0); else { T.camSnap(500, 280, 1); lastSee = [must, want, {}]; } };
+    /* 다음 시점을 ms 뒤에. 그 사이 다른 시점 이동(see)이 있었으면 하지 않는다 */
+    const later = (ms, fn) => { const t = seeTok; setTimeout(() => { if (t === seeTok) fn(); }, ms); };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { try { document.getElementById('cam').getAnimations().forEach(a => a.cancel()); } catch (e) { /* 무시 */ } if (P()) { if (lastSee) { const v = seeCZ(...lastSee); T.camSnap(v.c, camY(v.z), v.z); camC = v.c; camZ = v.z; } } else { T.camSnap(500, 280, 1); camC = 500; camZ = 1; } }, 120)); } catch (e) { /* 무시 */ }
+    /* 효과 글자: 세로에서 지금 보는 폭 밖에 뜨면 안 보이므로 보는 폭 안쪽으로 당긴다(가로는 그대로) */
+    const popV = (x, y, word, color) => {
+      if (P() && x >= 0 && x <= 1000) { const hw = T.viewWidth() / camZ / 2, m = Math.min(hw * .6, 44 + [...String(word)].length * 19); x = Math.min(Math.max(x, camC - hw + m), camC + hw - m); }
+      return T.pop(x, y, word, color);
+    };
+    /* 누르는 영역: 화면에서 짧은 변 86px 이상(무대 1단위가 화면 몇 px 인지 재서 키운다, §2). 가로(meet)는 폭·높이 중 작은 쪽, 세로(slice)는 큰 쪽 */
+    const UPX = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; return /meet/.test(sv.getAttribute('preserveAspectRatio') || '') ? Math.min(r.width / 1000, r.height / 560) : Math.max(r.width / 1000, r.height / 560); } catch (e) { return 1; } };
+    const H = n => Math.max(n, 86 / UPX());
     /* 한 번 누르면 나머지 단계는 저절로 이어 간다(2026-11-24 아스트라 검수): 안내와 누르기 동시 */
     const askSteps = async (text, target, count, prompt, onStep, gap = 450) => {
       await T.ask(text, () => T.tap(target, { prompt }));
       for (let i = 1; i <= count; i++) { try { AudioFX.countBeat && count >= 3 && AudioFX.countBeat(i); } catch (e) { /* 무시 */ } onStep(i); if (i < count) await sleep(gap); }
     };
-    const look = (x, dur = 700) => T.camTo(x, 280, 1, dur);
+    /* 시점 옮기기(기다림): 세로는 see, 가로는 예전과 같이 무대 전체(가로 camTo 는 확대 1 이면 늘 500 으로 묶인다) */
+    const look = (must, want = null, dur = 700, o = {}) => (P() ? see(must, want, dur, o) : T.camTo(500, 280, 1, dur));
     const sfx = (n, v) => { try { return AudioFX.sfx(n, v); } catch (e) { return false; } }; // 소리 없이도 진행
     const raf = () => new Promise(r => requestAnimationFrame(r));
     /* 효과음 (2026-10-28): 시간·장소 단서만 실제 소리, 나머지는 만화·악기 소리. 읽어 주기에서는 부드러운 배경 소리만(vol ≤ .2, dur ≤ 4) */
@@ -82,7 +162,7 @@
       if (key === 'brick_out') { layer('sil_cypress', 20, 600, 300, { front: true }); layer('sil_cypress', 985, 600, 300, { front: true, flip: true }); }
     }
     function bg(key) {
-      T.bg.innerHTML = ''; T.world.innerHTML = ''; T.fx.innerHTML = '';
+      T.bg.innerHTML = ''; T.world.innerHTML = ''; T.fx.innerHTML = ''; ACT = [];
       T.el('image', { href: BGF[key] ? `../../assets/v3w/tp_${BGF[key]}.webp` : U('bg_' + key), x: BG.x, y: BG.y, width: BG.w, height: BG.h, preserveAspectRatio: 'none' }, T.bg);
       dress(key);
     }
@@ -95,6 +175,7 @@
       a.h = h;
       a.set = (n, hh = a.h) => {
         a.h = hh; const [, h0] = SZ[n], [nw, nh] = NW[n] || SZ[n], w = hh * nw / h0, h = hh * nh / h0;
+        a.w = w;   // 세로 시점(see)이 재는 그림 폭
         im.setAttribute('href', U(n)); im.setAttribute('x', -w / 2); im.setAttribute('y', -h);
         im.setAttribute('width', w); im.setAttribute('height', h);
       };
@@ -103,8 +184,12 @@
       /* 누르는 자리: 작은 그림도 화면 짧은 변 80px 이상(세로 휴대폰 포함)이 되게 투명 사각을 깐다 (2026-10-22) */
       const hh = Math.max(h, 96), hr = T.el('rect', { x: -48, y: -hh, width: 96, height: hh, fill: '#000', 'fill-opacity': 0 }, a.pos);
       a.pos.insertBefore(hr, a.pos.firstChild);
+      a.hr = hr;
+      if (/^(pig|mama|wolf)/.test(name)) ACT.push(a);
       return a;
     }
+    /* 누르는 대상의 투명 사각을 화면 짧은 변 86px 이상으로(그림은 그대로) */
+    const grow = a => { const w = H(96), hh = Math.max(a.h, H(96)); a.hr.setAttribute('x', -w / 2); a.hr.setAttribute('width', w); a.hr.setAttribute('y', -hh); a.hr.setAttribute('height', hh); return a; };
     const hit = (x, y, w, h) => T.el('rect', { x, y, width: w, height: h, fill: '#000', 'fill-opacity': 0 }, T.world);
     const tune = (notes, type = 'triangle') => notes.forEach((f, i) => T.tone(f, .22, { type, vol: .12, when: i * .2 }));
     /* 읽어 주기에서 더한 대사를 놀이에도 (2026-11-01 사용자 결정: 인물 대사·살 붙이기·장면 잇기만, 조작을 말로 대신한 줄은 빼고).
@@ -121,7 +206,6 @@
     /* ================= 읽어 주기 (docs/READ_MODE.md): 대본 read_script_el.json 의 동사 → 놀이판 연출을 감싼 얇은 함수 =================
        장면 자리·크기는 놀이판 그 장면 그대로(대본 좌표는 놀이판 그림과 맞지 않아 쓰지 않는다). 세로 화면은 meadow·shop·sunset 만 카메라를 물려 넓게 본다. */
     const READ_ACTS = (() => {
-      const P = portrait();
       const KIND = {
         straw: { n: 1, build: 'pig1_build', play: 'pig1_play', pigH: 245, playH: 245, pile: 'straw', pileH: 95, house: 'house_straw', ruin: 'house_straw_ruin', taps: 3, tick: 'pop', cut: 'cut_strawhat' },
         wood: { n: 2, build: 'pig2_build', play: 'pig2_play', pigH: 230, playH: 214, pile: 'wood', pileH: 100, house: 'house_wood', ruin: 'house_wood_ruin', taps: 5, tick: 'chop', cut: 'cut_planks' },
@@ -129,14 +213,72 @@
       };
       const LOT = { strawlot: 'straw', woodlot: 'wood', bricklot: 'brick' };
       const rPIECE = { straw: [40, 41], wood: [50, 41], brick: [36, 20] };
-      const hx = P ? 640 : 700, hy = P ? 420 : GROUND, houseH = P ? 310 : 390;
-      const BL = P ? { pigX: 560, pigY: 548, pigS: .85, pileX: 735, pileY: 556 } : { pigX: 160, pigY: GROUND, pigS: 1, pileX: 385, pileY: 490 };
+      const hx = 700, hy = GROUND, houseH = 390;   // 세로도 가로 자리 그대로(2026-12-08), 시점은 줄마다 rAim
+      const BL = { pigX: 160, pigY: GROUND, pigS: 1, pileX: 385, pileY: 490 };
       let key = '', mode = '', kind = '', seen = {}, A = {}, house = null, stages = [], pile = null, glow = null, vh = [], vstages = [], vchain = Promise.resolve();
       const rI = () => T.readInstant();
       const nums = s => String(s).split(',').map(Number);
-      const CAMP = { meadow: [490, 280, .62], shop: [500, 280, .62], sunset: [500, 280, .55], strawlot: [hx, 280, 1], woodlot: [hx, 280, 1], bricklot: [hx, 280, 1], brick_in: [450, 280, 1], brick_out: [450, 280, 1] };
-      const camGo = (a, y, z) => { const c = P && CAMP[key] ? CAMP[key] : [a, y, z]; T.camSnap(c[0], c[1], c[2]); };
-      const popAt = (x, y, w) => { if (P) { const c = T.camera, h = T.viewWidth() / 2 / (c.z || 1) - 40; x = Math.min(Math.max(x, c.x - h), c.x + h); } T.pop(x, y, w); };
+      /* 세로는 대본 cam(가로용 좌표)을 쓰지 않는다: 줄마다 읽기 직전에 rAim 이 옆으로 옮긴다(예전 CAMP 의 .55~.62 전체 축소는 없앴다) */
+      const camGo = (a, y, z) => { if (P()) { rAim(0); return; } T.camSnap(a, y, z); };
+      const popAt = (x, y, w) => popV(x, y, w);
+      /* 읽어 주기 세로 시점(2026-12-08): rFoc = { m: 꼭, w: 되도록, o } — 동사(걷기·부채·더미)나 줄 글자(lineFoc)가 정하고, 줄마다 읽기 직전에 rAim 이 옮긴다.
+         정한 것이 없으면 무대 위 인물 모두. 낭독은 카메라를 기다리지 않는다(화면이 꺼졌거나 순식간에 놓는 중이면 see 가 바로 옮긴다) */
+      let rFoc = null;
+      const F = (m, w = null, o = {}) => ({ m: m.filter(Boolean), w: w && w.filter(Boolean), o });
+      const cast = () => ['mom', 'pig1', 'pig2', 'pig3', 'wolf'].map(n => A[n]).filter(a => a && shown(a) && +getComputedStyle(a.pos).opacity > .05 && a.x > -60 && a.x < 1060);
+      const rAim = (dur = 900) => {
+        if (!P()) return null;
+        if (rFoc && rFoc.m && rFoc.m.length) return see(rFoc.m, rFoc.w, dur, rFoc.o);
+        const c = cast(); return see(c.length ? c : [500], null, dur);
+      };
+      /* 줄 글자로 고르는 시점: 돌려준 값이 없으면(undefined) 동사가 정한 rFoc 그대로, false 면 옮기지 않는다 */
+      const lineFoc = t => {
+        const pg = ['pig1', 'pig2', 'pig3'].map(n => A[n]).filter(Boolean), [p1, p2, p3] = ['pig1', 'pig2', 'pig3'].map(n => A[n]), w = A.wolf, m = A.mom;
+        const WALL = [420, 690], DOOR = [420, 600];
+        if (key === 'meadow') {
+          if (/옛날 옛날|첫째는 피리/.test(t)) return F(pg);
+          if (/풀밭에 엄마/.test(t)) return F([m], [p1]);
+          if (/엄마 돼지가 말했어요|튼튼하게 지어야/.test(t)) return F([m], [p1], { talk: 1.15 });
+          if (/엄마께 인사하고/.test(t)) return F([m, p1], [p2]);
+          if (/나란히 총총/.test(t)) return F(T.viewWidth() > 670 ? [m, [600, 760]] : [[760, 990]]);
+        }
+        if (key === 'shop') {
+          if (/가게에 갔어요/.test(t)) return F(pg);
+          if (/짚 한 묶음/.test(t)) { later(2200, () => see([A.mats[2]], [A.mats[1]], 1200)); return F([A.mats[0], A.mats[1]]); }
+          if (/바람을 불어/.test(t)) return F([A.fan, A.mats[0]]);
+          return undefined;
+        }
+        if (mode === 'build') {
+          const me = A['pig' + KIND[kind].n];
+          if (/도착했어요|날랐어요|짓기로 했어요/.test(t)) return F([me], [[hx - 100, hx + 100]]);
+          if (/형들이 놀렸어요/.test(t)) { later(2800, () => see([p3, pile], null, 1200)); return F([p1, p2]); }
+          if (/튼튼하게 짓는 게/.test(t)) return F([p3], [pile], { talk: 1.15 });
+          if (/완성됐어요/.test(t)) { if (kind !== 'brick') later(2400, () => see([me], [house], 1200)); return F([house], kind === 'brick' ? [me] : null); }
+          return undefined;
+        }
+        if (mode === 'blow') {
+          if (/놀고 있었어요|안으로 후다닥/.test(t)) return F([house], pg);
+          if (/싫어요/.test(t)) { if (!p2) return F([w, p1]); later(3000, () => see([w], [p1], 1000)); return F([p1, p2], [w]); }   // 나무 집: 두 형이 말하고 → 늑대가 말할 때 늑대(둘째가 반만 걸리지 않게)
+          if (/볼을 빵빵|삐걱삐걱/.test(t)) return F([[330 - 70, hx + 52]], [w, house]);   // 부는 동안 늑대와 집(문까지) 함께
+          if (/훨훨 날아가|와르르/.test(t)) return kind === 'straw' ? F([w, p1]) : F([p1, p2], [w]);
+          if (/달려갔어요/.test(t)) return F(pg);
+          return undefined;
+        }
+        if (key === 'brick_in') return F(pg, null, /셋이서 함께라서/.test(t) ? { talk: 1.1 } : {});
+        if (key === 'brick_out') {
+          if (/싫어요|불고 또 불었어요|여덟 번이나/.test(t)) return F([w, DOOR]);
+          if (/벽돌 집에 왔어요|털썩|다른 수를/.test(t)) return F([w], [WALL], { talk: 1.12 });
+          return F([w], [WALL]);
+        }
+        if (key === 'chimney') return F(pg, [[440, 560]]);
+        if (key === 'sunset') {
+          if (/영차영차/.test(t)) return false;   // 집 짓기 동사(house:build)가 집마다 옮긴다
+          if (/하나, 둘, 셋/.test(t)) { later(1000, () => see([vh[2]], null, 2400)); return F([vh[1]]); }
+          if (/행복하게|정성껏/.test(t)) return F(pg, null, { talk: 1.12 });
+          return F(pg, [vh[0]]);
+        }
+        return undefined;
+      };
       const reveal = async (a, ms = 380) => {
         a.show(true);
         const im = a.pos.querySelector('image');
@@ -166,7 +308,7 @@
       };
       const mkHouse = (k, x, h, y) => { const c = KIND[k]; const hs = sprite(c.house, x, h, y); hs.pos.style.pointerEvents = 'none'; return hs; };
       const build = k => {
-        key = k; A = {}; house = null; stages = []; pile = null; glow = null;
+        key = k; A = {}; house = null; stages = []; pile = null; glow = null; rFoc = null;
         { const ra = { meadow: ['birds_chirp_1', .15], strawlot: ['rustle_1', .15], chimney: ['pot_boil', .15] }[k]; if (ra && !amb(ra[0], { vol: ra[1], dur: 4, fadeIn: 1 })) setTimeout(() => { if (key === k) amb(ra[0], { vol: ra[1], dur: 3, fadeIn: 1 }); }, 1500); }
         seen[k] = (seen[k] || 0) + 1;
         bg(k === 'strawlot' || k === 'woodlot' || k === 'bricklot' ? k : k);
@@ -176,7 +318,6 @@
         if (k === 'shop') {
           A.fan = sprite('fan', 90, 190); A.mats = [sprite('straw', 310, 95), sprite('wood', 520, 105), sprite('bricks', 720, 150)];
           A.mats.forEach(m => { m.pos.style.pointerEvents = 'none'; });
-          if (P) A.fan.show(false);
         }
         if (mode === 'build') {
           (async () => {
@@ -189,7 +330,7 @@
           glow = fireGlow(T);
         }
         if (k === 'sunset') {
-          const hxs = P ? [500, 230, 770] : [500, 200, 800], vhh = P ? 230 : 270;
+          const hxs = [500, 200, 800], vhh = 270;
           vh = hxs.map(x => { const hs = sprite('house_brick', x, vhh); hs.show(false); hs.pos.style.pointerEvents = 'none'; return hs; });
           vstages = [];
           hxs.forEach((x, i) => { stageSprites('brick', x, vhh, GROUND).then(st => { vstages[i] = st; }); });
@@ -201,10 +342,10 @@
         let a;
         if (key === 'meadow') a = sprite(nm + '_base', [500, 650, 800][i], 215);
         else if (mode === 'build') { const c = KIND[kind]; a = sprite(c.build, BL.pigX, c.pigH * BL.pigS, BL.pigY); }
-        else if (mode === 'blow') a = sprite(nm + '_base', hx - (P ? 50 : 70) + (n === 'pig1' ? 0 : 1) * (P ? 100 : 140), P ? 150 : 215, hy + (P ? 20 : 0));
+        else if (mode === 'blow') a = sprite(nm + '_base', hx - 70 + (n === 'pig1' ? 0 : 1) * 140, 215, hy);
         else if (key === 'brick_in') a = sprite(nm + '_base', [300, 440, 580][i], 210);
         else if (key === 'chimney' || key === 'sunset') a = sprite(nm + '_base', [380, 500, 620][i], 140, 548);
-        else if (key === 'shop') { if (P) return null; a = sprite(nm + '_base', [95, 195, 295][i], 215, 548); }
+        else if (key === 'shop') a = sprite(nm + '_base', [95, 195, 295][i], 215, 548);
         else a = sprite(nm + '_base', x, 215);
         if (key === 'bricklot' && x >= 600) { a.place(n === 'pig1' ? 540 : 880, 548); } // 셋째를 놀리러 온 형들
         a.pos.style.pointerEvents = 'none';
@@ -213,7 +354,7 @@
       const wolfAt = () => {
         let w;
         if (key === 'brick_out') { w = sprite('wolf_puff', 230, 210); w.face('right'); }
-        else { const wh = P ? 170 : 230; w = sprite('wolf_sniff', -160, wh, P ? 548 : GROUND); w.face('right'); w.wh = wh; }
+        else { const wh = 230; w = sprite('wolf_sniff', -160, wh, GROUND); w.face('right'); w.wh = wh; }
         w.pos.style.pointerEvents = 'none';
         return w;
       };
@@ -224,7 +365,7 @@
         if (op === 'at') {
           if (A[n] && A[n].pos.isConnected) A[n].pos.remove();
           let a = null;
-          if (n === 'mom') { a = sprite('mama', P ? 230 : 230, 300); }
+          if (n === 'mom') { a = sprite('mama', 230, 300); }
           else if (n === 'wolf') a = wolfAt();
           else { const x = nums(spec)[0]; a = pigAt(n, x); }
           if (a) { a._n = n; A[n] = a; }
@@ -235,7 +376,7 @@
         if (op === 'hop') { a.hop(36); sfx('pop'); return; }
         if (op === 'walk') {
           const [x, y = a.y] = nums(spec);
-          if (n === 'wolf') { sfx('step_grass'); const wx = P ? 560 : 330; const p = a.move(x > 1000 ? 1200 : wx, a.y, x > 1000 ? 1100 : 1300); return p.then(async () => { await sleep(500); a.wiggle(5, 500); }); }
+          if (n === 'wolf') { sfx('step_grass'); const wx = 330; rFoc = x > 1000 ? F([[750, 1000]]) : F([at(a, wx), [hx - 130, hx + 20]]); const p = a.move(x > 1000 ? 1200 : wx, a.y, x > 1000 ? 1100 : 1300); return p.then(async () => { await sleep(500); a.wiggle(5, 500); }); }
           if (/^pig/.test(n) && key === 'meadow') { a.set(n + '_base'); const pr = a.move(x, a.y, 1500); return n === 'pig3' ? pr : null; }
           if (/^pig/.test(n)) return a.move(x, a.y, 1100);
           return a.move(x, y, 900);
@@ -244,7 +385,7 @@
           if (n === 'wolf') { if (spec === 'blow') a.set('wolf_puff', a.wh || 230); else if (spec === 'tired') { a.set('wolf_tired', 230); } return; }
           const c = KIND[kind];
           if (spec === 'build') return;
-          if (spec === 'play') { const kk = Object.values(KIND).find(v => v.n === pigIdx(n) + 1); if (kk) a.set(kk.play, kk.playH * (P ? .85 : 1)); return; }
+          if (spec === 'play') { const kk = Object.values(KIND).find(v => v.n === pigIdx(n) + 1); if (kk) a.set(kk.play, kk.playH); return; }
           if (spec === 'flee') { a.set(n + '_flee'); return; }
           if (spec === 'base') a.set(n + '_base');
         }
@@ -259,10 +400,10 @@
           if (op !== 'blow') return;
           const i = { straw: 0, wood: 1, brick: 2 }[what], m = A.mats && A.mats[i], f = A.fan;
           if (!m) return;
-          if (P) T.camTo(m.x - 20, 280, .8, 400);
-          if (f && !P) f.move(m.x - 210, GROUND, 500);
+          rFoc = F([f ? at(f, m.x - 210) : null, m]); rAim(500);   // 세로: 부채와 그 재료가 함께 보이게
+          if (f) f.move(m.x - 210, GROUND, 500);
           return (async () => {
-            await sleep(P ? 300 : 500); sfx('blow'); T.pop(m.x - 60, 330, tr('후우~'));
+            await sleep(500); sfx('blow'); popV(m.x - 60, 330, tr('후우~'));
             if (i === 0) { m.pos.style.transition = 'opacity 1s'; m.pos.style.opacity = 0; m.move(m.x + 650, 250, 1100); }
             else if (i === 1) await m.wiggle(14, 800);
             else await sleep(500);
@@ -270,9 +411,10 @@
         },
         pile(op, what) {
           const c = KIND[what]; if (!c) return;
-          if (!pile || !pile.pos.isConnected) pile = sprite(c.pile, BL.pileX, c.pileH * (P ? .85 : 1), BL.pileY);
+          if (!pile || !pile.pos.isConnected) pile = sprite(c.pile, BL.pileX, c.pileH, BL.pileY);
           pile.pos.style.pointerEvents = 'none';
           const pig = A['pig' + c.n], target = [hx, hy - houseH * .25];
+          rFoc = F([pile, [hx - 80, hx + 80]], [pig]);   // 세로: 더미와 조각이 떨어지는 집 자리가 함께
           (async () => { // 말과 동시에 조각들이 집 자리로 (누르기 없이 저절로)
             for (let i = 0; i < c.taps; i++) {
               sfx(c.tick); if (pig) pig.hop(26, 300); pile.wiggle(6, 300);
@@ -306,7 +448,8 @@
               const band = A['pig' + (i + 1)];
               if (band) band.hop(24, 300);
               sfx('thud');
-              dropPieces('brick', band ? band.x : 500, 480, hs.x, GROUND - (P ? 230 : 270) * .25, 4);
+              if (P()) see([hs, band], null, rI() ? 0 : 700);   // 세로: 지금 짓는 집과 그 앞 돼지
+              dropPieces('brick', band ? band.x : 500, 480, hs.x, GROUND - 270 * .25, 4);
               await sleep(300);
               let prev = null;
               for (const s of (vstages[i] || [])) { await reveal(s, 260); if (prev) prev.show(false); prev = s; }
@@ -337,6 +480,7 @@
         pop(spec) { const a = String(spec).split(','); popAt(+a[0], +a[1], tr(a.slice(2).join(','))); },
       };
       ['mom', 'pig1', 'pig2', 'pig3'].forEach(n => { acts[n] = actorVerb(n); });
+      acts._line = t => { if (!P()) return; const f = lineFoc(t); if (f === false) return; if (f) rFoc = f; rAim(); };
       const wv = actorVerb('wolf');
       acts.wolf = (op, a1, a2) => {
         if (op === 'blow') { // 후~ n 번 (세지 않고 저절로)
@@ -401,29 +545,36 @@
     { const TENSE = ['후~ 짚 집', '후~ 나무 집', '쿵쿵쿵!', '보글보글'], sc1 = T.sceneCard;
       if (!T.reading()) T.sceneCard = function (label, ...a) { try { BGK.to(TENSE.includes(label) ? 'el_wolf_goats_tense' : BGK.main); } catch (e) { /* 무시 */ } return sc1.call(this, label, ...a); }; }
     if (READ_ACTS && READ_ACTS.set) { const set0 = READ_ACTS.set, seen = {}; READ_ACTS.set = function (k) { try { seen[k] = (seen[k] || 0) + 1; const t = k === 'brick_out' || k === 'chimney' || ((k === 'strawlot' || k === 'woodlot') && seen[k] > 1); BGK.to(t ? 'el_wolf_goats_tense' : BGK.main); } catch (e) { /* 무시 */ } return set0.apply(this, arguments); }; }
+    if (T.reading() && READ_ACTS && READ_ACTS._line) { const say0 = T.say; T.say = function (t, o) { try { READ_ACTS._line(String(t)); } catch (e) { /* 시점이 틀려도 낭독은 그대로 */ } return say0.call(this, t, o); }; } // 줄마다 읽기 직전에 세로 시점
     if (T.reading()) intro.go(300); // 시작 음악 (읽어 주기)
     if (T.reading()) return T.readPlay(READ_ACTS).finally(() => BGK.off(2));
 
     /* 1. 엄마 배웅 */
-    bg('meadow'); T.camSnap(500, 280, 1);
+    bg('meadow');
     const mama = sprite('mama', 230, 300);
     const pigs = [sprite('pig1_base', 500, 215), sprite('pig2_base', 650, 215), sprite('pig3_base', 800, 215)];
+    snap0(pigs);   // 세로: 첫 줄 '삼 형제가 살았어요' — 삼 형제부터
     await T.curtain(true);
     intro.go(); // 시작 음악 (놀이)
-    await look(300, 300);
+    await look(pigs, null, 300);
     amb('birds_chirp_1', { vol: .25, dur: 4 }); // 풀밭 새소리
     sfx('toy_flute', .5);
     await say('옛날 옛날에 아기 돼지 삼 형제가 살았어요.');
     await more('첫째는 피리를 삐리리, 둘째는 바이올린을 깽깽, 셋째는 책을 읽는 걸 좋아했지요.');
+    see([mama], [pigs[0]]);   // 세로: 엄마 쪽으로(첫째까지, 둘째는 반만 걸리지 않게)
     await more('풀밭에 엄마 돼지와 삼 형제가 모였어요.');
+    see([mama], [pigs[0]], 900, { talk: 1.15 });   // 엄마가 말하는 대목은 살짝 당겨서
     await say('엄마 돼지가 말했어요. "이제 너희도 다 컸구나. 세상에 나가서 각자 집을 지어 보렴."');
     mama.wiggle(6, 700);   // 아기 돼지 한 마리씩 카메라로 비추며 띄우던 소개는 뺌(2026-10-31 사용자)
-    pigs.forEach((p, i) => p.move([360, 480, 600][i], p.y, 700)); // 엄마 품으로 (꼭 안아 주기)
-    await sleep(700);
+    const hug = pigs.map((p, i) => p.move([360, 480, 600][i], p.y, 700)); // 엄마 품으로 (꼭 안아 주기)
+    see([mama, at(pigs[0], 360)], [at(pigs[1], 480)], 800, { skip: pigs });
+    await Promise.all([sleep(700), ...hug]);
+    see([mama, pigs[0]], [pigs[1]], 500);   // 품에 안긴 뒤 다시 잡는다(셋째가 반만 걸리지 않게)
     pigs.forEach((p, i) => setTimeout(() => p.hop(18, 300), i * 100));
     await more('"튼튼하게 지어야 한다!" 엄마 돼지는 삼 형제를 꼭 안아 주었어요.');
     await say('삼 형제는 엄마께 인사하고 길을 떠났어요.');
     pigs.forEach((p, i) => p.move(1250 + i * 120, p.y, 2600 + i * 150)); // 나란히 총총 길을 떠난다
+    see(T.viewWidth() > 670 ? [mama, [600, 760]] : [[760, 990]], null, 2200);   // 세로: 길을 떠나는 삼 형제를 따라 오른쪽으로(아이패드 세로는 엄마가 반만 걸리지 않게 엄마부터)
     await more('셋은 나란히 총총, 신나게 걸어갔어요.');
 
     /* 1-2. 옷 맞히기 (이야기와 상관없는 관찰 놀이): 두 문제를 무작위로, 돼지 자리는 매번 섞는다 */
@@ -433,10 +584,12 @@
         { q: '파란 멜빵바지를 입은 돼지는 누구일까요?', ans: 1 }, { q: '빨간 멜빵바지를 입은 돼지는 누구일까요?', ans: 2 }];
       const qs = POOL.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).slice(0, 2).map(v => v[1]);
       const order = [0, 1, 2].map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]); // 자리 → 돼지 번호
-      await T.sceneCard('누구일까요?', () => { bg('meadow'); T.camSnap(500, 280, 1); });
-      const P = portrait(), xs = P ? [414, 500, 586] : [250, 500, 750], ph = P ? 118 : 270;
-      const row = order.map((pi, j) => sprite(`pig${pi + 1}_base`, xs[j], ph, GROUND + (P ? 30 : 0)));
-      await look(500, 200);
+      await T.sceneCard('누구일까요?', () => { bg('meadow'); snap0([500]); });
+      /* 세로 전용 줄(셋을 한 화면에서 견주어야 하므로 남김, 2026-12-08 크기 키움): 보이는 폭에 맞춰 간격 31%, 돼지 폭이 간격보다 조금 작게(폰 412 약 184, 가로 270) */
+      const isP = portrait(), VW = T.viewWidth(), pgap = Math.round(VW * .31), ph = isP ? Math.min(270, Math.round((pgap - 12) / .775)) : 270;
+      const xs = isP ? [500 - pgap, 500, 500 + pgap] : [250, 500, 750];
+      const row = order.map((pi, j) => grow(sprite(`pig${pi + 1}_base`, xs[j], ph, GROUND + (isP ? 30 : 0))));
+      await look([500], null, 200);
       await say('아기 돼지들의 옷을 잘 보세요.');
       for (const q of qs) {
         const opts = row.map((a, j) => ({ el: a.pos, ok: order[j] === q.ans }));
@@ -449,32 +602,34 @@
 
     /* 2. 바람 실험 */
     await T.sceneCard('무엇으로 지을까?', () => {
-      bg('shop'); T.camSnap(300, 280, 1);
+      bg('shop'); snap0([[748, 984]]);   // 세로: 벽돌 옆에 선 삼 형제부터
     });
     const fan = sprite('fan', 90, 190);
-    const mats = [sprite('straw', 310, 95), sprite('wood', 520, 105), sprite('bricks', 720, 150)];
-    if (portrait()) fan.show(false);
-    /* 2026-11-02 싱크: "삼 형제는 가게에 갔어요" 때 가게에 돼지가 없었다 → 벽돌 옆 빈자리에 셋이 재료 쪽을 보고 선다 */
-    /* 세로는 화면이 좁아 벽돌 옆이 안 보인다 → 재료 사이 조금 뒤쪽에(재료 그림 뒤로 깔아 누름을 가리지 않게) */
+    const mats = [sprite('straw', 310, 95), sprite('wood', 520, 105), sprite('bricks', 720, 150)].map(grow);
+    /* 2026-11-02 싱크: "삼 형제는 가게에 갔어요" 때 가게에 돼지가 없었다 → 벽돌 옆 빈자리에 셋이 재료 쪽을 보고 선다.
+       세로도 같은 자리(2026-12-08: 예전에는 재료 사이 뒤쪽으로 옮기고 부채를 숨겼다 — 배경 대비 어긋남). 부채도 세로에서 보인다(시점이 부채와 재료를 함께 잡는다) */
     const shoppers = ['pig1_base', 'pig2_base', 'pig3_base'].map((k, i) => {
-      const P = portrait(), p = sprite(k, P ? [200, 415, 620][i] : 805 + i * 62, 150, P ? GROUND - 40 : GROUND);
+      const p = sprite(k, 805 + i * 62, 150, GROUND);
       p.face('left'); p.pos.style.pointerEvents = 'none';
-      if (P) mats[0].pos.parentNode.insertBefore(p.pos, mats[0].pos);
       return p;
     });
-    await look(310, 200);
+    await look(shoppers, null, 200);
     await more('삼 형제는 집 지을 재료를 사러 가게에 갔어요.');
+    see([mats[0], mats[1]], null, 1200); later(2200, () => see([mats[2]], [mats[1]], 1200));   // 세로: 짚 → 나무 → 벽돌 차례로
     await more('짚 한 묶음, 나무 한 더미, 벽돌 한 무더기가 나란히 있었지요.');
+    see([fan, mats[0]], null, 1200);
     await say('가게에서 바람을 불어 보기로 했어요.');
     const lesson = ['짚은 훨훨 날아가요. 아주 가벼워요.', '나무는 흔들흔들! 조금 튼튼해요.', '벽돌은 끄떡없어요! 아주 아주 튼튼해요.'];
     for (let i = 0; i < 3; i++) {
-      await look(mats[i].x - 20);
-      if (!portrait()) fan.move(mats[i].x - 210, GROUND, 500);
+      /* 세로: 부채(도착 자리)와 바람 맞을 재료가 함께. 벽돌은 옆에 선 삼 형제까지 보이게 부채는 바람 나오는 쪽 반만 */
+      if (i < 2) await look([at(fan, mats[i].x - 210), mats[i]], null, 700, { skip: [fan] });
+      else await look([[mats[2].x - 220, mats[2].x + 77]], shoppers, 700, { skip: [fan] });
+      fan.move(mats[i].x - 210, GROUND, 500);
       await T.mash(mats[i].pos, { count: 1, prompt: '손가락으로 톡 눌러서 바람을 불어 봐요.' });
-      sfx('blow'); T.pop(mats[i].x - 60, 330, '후우~');
+      sfx('blow'); popV(mats[i].x - 60, 330, '후우~');
       if (i === 0) { mats[0].pos.style.transition = 'opacity 1s'; mats[0].pos.style.opacity = 0; mats[0].move(mats[0].x + 650, 250, 1100); }
       else if (i === 1) await mats[1].wiggle(14, 800);
-      else { await sleep(500); T.pop(mats[2].x, 330, '끄떡없어!', '#3F6B4F'); }
+      else { await sleep(500); popV(mats[2].x, 330, '끄떡없어!', '#3F6B4F'); }
       shoppers.forEach((p, j) => setTimeout(() => p.hop(14, 260), j * 90));
       await say(lesson[i]);
     }
@@ -513,18 +668,18 @@
       }
     }
     async function build({ label, bgKey, pigKey, pigH, playH, pileKey, pileH, houseKey, kind, stageAt, taps, play, line, done, tick, tease, arrive, after }) {
-      const P = portrait();
-      // 가로: 돼지·더미는 왼쪽, 집은 오른쪽 땅 위. 세로: 집이 가운데, 돼지·더미는 집 앞(아래)
-      const L = P ? { pigX: 560, pigY: 548, pigS: .85, pileX: 735, pileY: 556, houseX: 640, houseY: 420, houseH: 310 }
-        : { pigX: 160, pigY: GROUND, pigS: 1, pileX: 385, pileY: 490, houseX: 700, houseY: GROUND, houseH: 390 };
-      await T.sceneCard(label, () => { bg(bgKey); T.camSnap(P ? L.houseX : L.pileX, 280, 1); });
+      // 돼지·더미는 왼쪽, 집은 오른쪽 땅 위(세로도 같은 자리, 2026-12-08: 예전 세로는 집을 가운데 위로·돼지와 더미를 집 앞으로 모아 벽돌이 돼지 뒤 왼쪽 위로 날아갔다)
+      const L = { pigX: 160, pigY: GROUND, pigS: 1, pileX: 385, pileY: 490, houseX: 700, houseY: GROUND, houseH: 390 };
+      const SPOT = [L.houseX - 80, L.houseX + 80];   // 조각이 떨어져 쌓이는 집 자리(가운데 ±38 의 조각 셋)
+      await T.sceneCard(label, () => { bg(bgKey); snap0([[40, 470]]); });   // 세로: 돼지와 더미부터
       const stages = await mkStages(kind, L.houseX, L.houseH, L.houseY);
       const house = sprite(houseKey, L.houseX, L.houseH, L.houseY); house.show(false); house.pos.style.pointerEvents = 'none';
       const pig = sprite(pigKey, L.pigX, pigH * L.pigS, L.pigY);
       if (kind !== 'brick') pig.face('right');   // 첫째·둘째 망치질 그림은 왼쪽을 봐서 집(오른쪽)을 등졌다 — 집 쪽으로 뒤집음(2026-10-31 사용자)
-      const pile = sprite(pileKey, L.pileX, pileH * (P ? .85 : 1), L.pileY);
-      await look(P ? L.houseX : L.pileX, 200);
+      const pile = grow(sprite(pileKey, L.pileX, pileH, L.pileY));
+      await look([pig, pile], null, 200);
       if (arrive) await more(arrive); // 장면 잇기(읽어 주기 대사)
+      see([pig, pile], [SPOT]);
       await say(line);
       let cur = null; // 지금 보이는 단계 그림
       const target = [L.houseX, L.houseY - L.houseH * .25];
@@ -533,7 +688,7 @@
         sfx(i <= 8 ? 'marimba_' + i : 'marimba_note', .45); // 쌓을 때마다 한 음씩 올라간다
         const said = NUM[i - 1] ? Narrator.speak(NUM[i - 1]).catch(() => { /* 소리 실패는 무시 */ }) : null; // 하나, 둘, 셋… (끝까지 듣고 나서야 다음 톡을 받는다)
         pig.hop(26, 300); pile.wiggle(6, 300);
-        T.pop(L.pileX, P ? 380 : 330, NUM[i - 1] || '톡');
+        popV(L.pileX, 330, NUM[i - 1] || '톡');
         drop(kind, L.pileX, L.pileY - pileH * .5, target[0], target[1]);
         const last = i === taps, sIdx = stageAt[i];
         if (!stages.length) { // 단계 그림이 없으면 예전처럼 완성 그림만 올라온다
@@ -551,16 +706,20 @@
         if (said) await Promise.race([said, sleep(2500)]); // 숫자 목소리가 끝나기 전에는 다음 톡이 안 받아진다 (2026-10-28, 사자와 생쥐 그물 세기와 같은 방식)
       };
       const PILE_PROMPT = '쌓을 것을 톡톡 눌러요.';
+      let bros = [];   // 놀리러 왔다 나가는 형들(나가는 중에는 시점 계산에서 뺀다)
       for (let i = 1; i <= taps; i++) {
+        await see([pile, SPOT], [pig], i === 1 ? 900 : 700, { skip: bros });   // 세로: 누르는 더미와 조각이 쌓이는 집 자리가 함께(옮길 때만 기다린다, 형들이 놀린 뒤 등)
         await T.tap(pile.pos, { prompt: PILE_PROMPT });
         await step(i);
         if (tease && i === tease.at) {   // 2026-11-02 싱크: "형들이 놀렸어요" 때 형 둘이 오른쪽에서 들어와 놀리고 나간다(짓는 집 뒤쪽 땅)
-          const bx = P ? [800, 880] : [845, 925], by = L.pigY - (P ? 40 : 60);
-          const bros = [['pig1_play', 245], ['pig2_play', 214]].map(([k, h], j) => {
+          const bx = [845, 925], by = L.pigY - 60;
+          bros = [['pig1_play', 245], ['pig2_play', 214]].map(([k, h], j) => {
             const b = sprite(k, 1300 + j * 120, h * L.pigS * .8, by); b.face('left'); b.pos.style.pointerEvents = 'none';
             const back = stages[0] || house; back.pos.parentNode.insertBefore(b.pos, back.pos); return b;
           });
           bros.forEach((b, j) => b.move(bx[j], by, 900));
+          see(bros.map((b, j) => at(b, bx[j])), [house], 900, { skip: bros });   // 세로: 놀리러 온 형들 쪽으로, 뒤에 '그래도 셋째는' 때 셋째와 더미로
+          later(3300, () => see([pig, pile], null, 1100));
           await sleep(700);
           bros.forEach((b, j) => setTimeout(() => b.hop(20, 300), j * 150));
           await say(tease.line);
@@ -569,14 +728,15 @@
         }
       }
       pile.show(false);
-      pig.face('left'); pig.set(play, playH * L.pigS); await look(L.houseX);
+      pig.face('left'); pig.set(play, playH * L.pigS); await look([house]);
       sfx('level_win', .6); T.confetti();
+      later(2300, () => see([pig], [house], 1200));   // 세로: 다 지은 집 → '○○는 피리를/바이올린을…' 때 노는 돼지
       await say(done);
       // 진짜 악기 소리 (2026-10-28): 첫째 피리, 둘째 바이올린, 셋째 북. 못 불러오면 합성음으로 대신
       if (!sfx(kind === 'straw' ? 'pig_flute' : kind === 'wood' ? 'pig_violin' : 'drum', .5)) tune(tick === 'chop' ? [392, 440, 494, 523] : [523, 494, 440, 392]);
       pig.hop(40, 500);
       await sleep(700);
-      if (after) { pig.hop(24, 300); await more(after); } // 다 지은 뒤 인물 대사(읽어 주기 대사)
+      if (after) { see([pig], [house], 900, { talk: 1.15 }); pig.hop(24, 300); await more(after); } // 다 지은 뒤 인물 대사(읽어 주기 대사). 세로: 셋째가 말할 때 살짝 당겨서
     }
     await build({ label: '첫째의 짚 집', bgKey: 'strawlot', pigKey: 'pig1_build', pigH: 245, playH: 245, pileKey: 'straw', pileH: 95, houseKey: 'house_straw', kind: 'straw',
       stageAt: { 1: 1, 2: 2, 3: 3 }, taps: 3, play: 'pig1_play', tick: 'pop', arrive: '가게를 떠난 첫째가 집 지을 터에 도착했어요.',
@@ -591,33 +751,39 @@
 
     /* 6~7. 늑대가 후~ */
     async function blow({ label, bgKey, houseKey, ruinKey, cutKey, lines, pigKeys, arrive, stopX }) {
-      const P = portrait();
-      const hx = P ? 640 : 700, hy = P ? 420 : GROUND, houseH = P ? 310 : 390, pigH = P ? 150 : 215;
-      await T.sceneCard(label, () => { bg(bgKey); T.camSnap(P ? hx : 500, 280, 1); });
+      // 세로도 가로와 같은 자리·크기(2026-12-08: 예전 세로는 집 640·420·310, 늑대 560·548·170 으로 집 앞에 겹쳤다)
+      const hx = 700, hy = GROUND, houseH = 390, pigH = 215;
+      const FRONT = [hx - 130, hx + 20];   // 집 앞쪽 절반(문): 늑대와 함께 보일 몫
+      await T.sceneCard(label, () => { bg(bgKey); snap0([[500, 900]]); });   // 세로: 집부터
       const house = sprite(houseKey, hx, houseH, hy);
-      const pg = pigKeys.map((k, i) => sprite(k, hx - (P ? 50 : 70) + i * (P ? 100 : 140), pigH, hy + (P ? 20 : 0)));
+      const pg = pigKeys.map((k, i) => sprite(k, hx - 70 + i * 140, pigH, hy));
       pg.forEach(p => { p.show(false); p.pos.style.pointerEvents = 'none'; }); // 숨은 돼지가 집 누름을 가로막지 않게
-      const wy = P ? 548 : GROUND, wx = P ? 560 : 330, wh = P ? 170 : 230;
+      const wy = GROUND, wx = 330, wh = 230;
       const wolf = sprite('wolf_sniff', -160, wh, wy); wolf.face('right');
-      await look(P ? hx : 500, 200);
+      await look([house], null, 200);
       if (arrive) await more(arrive); // 장면 잇기(읽어 주기 대사): 돼지는 집 안에 숨어 있다
-      wolf.move(wx, wy, 1300); await sleep(700);
+      wolf.move(wx, wy, 1300); see([at(wolf, wx), FRONT], null, 1300, { skip: [wolf] }); await sleep(700);   // 세로: 늑대가 오는 쪽으로, 집 문과 함께
       sfx('tiptoe_pizz', .6); // 늑대가 살금살금
       await wolf.wiggle(5, 500);
       await say(lines[0]);
       await say(lines[1]);
       wolf.set('wolf_puff', wh);
+      /* 세로: 늑대가 집을 부는 동안은 늑대와 집(문까지)이 함께 — 폰 412 폭에서는 늑대 꼬리 끝이 조금 걸리는 대신 집이 문까지 6할 넘게 보인다 */
+      see([[wx - 70, hx + 52]], [wolf, house], 700);
       let n = 0;
       await T.mash(house.pos, { count: 3, prompt: '손가락으로 톡톡 눌러서 늑대와 같이 후~ 불어요.', onStep: i => {
-        n = i; sfx('blow'); T.pop(P ? hx - 90 : wx + 130, 300, '후~!'); house.wiggle(5 + i * 4, 450); wolf.hop(10, 300);
+        n = i; sfx('blow'); popV(wx + 130, 300, '후~!'); house.wiggle(5 + i * 4, 450); wolf.hop(10, 300);
       } });
       sfx('fall_crash', .8); T.shake(); // 와르르 (놀라지 않게 만화 소리로)
       house.set(ruinKey, houseH * .7);
       pg.forEach(p => { p.show(true); p.hop(30, 350); });
+      if (pg.length > 1) see(pg, [wolf], 700); else see([wolf, pg[0]], null, 700);   // 세로: 날아간 집에서 드러난 돼지(짚 집은 늑대와 함께)
       await say(lines[2]);
       await T.cutImage([{ src: U(cutKey), hold: 2600 }]);
       /* stopX: 집에서 뛰어나와 그 자리에 멈춘다(어디로 갈지는 다음 장면에서 아이가 고른 뒤, 2026-11-24 흐름 수정) */
-      pg.forEach((p, i) => { p.set(pigKeys[i].replace('base', 'flee')); p.move(stopX ? stopX + i * (P ? 90 : 130) : 1200, hy, stopX ? 700 + i * 120 : 1100 + i * 150); });
+      pg.forEach((p, i) => { p.set(pigKeys[i].replace('base', 'flee')); p.move(stopX ? stopX + i * 130 : 1200, hy, stopX ? 700 + i * 120 : 1100 + i * 150); });
+      /* 세로: 나무 집은 뛰어나와 멈춘 두 형을(늑대가 반만 걸리지 않게 살짝 당겨서), 짚 집은 지금 화면(늑대·첫째) 그대로 두고 첫째가 화면 밖으로 달려 나간다 */
+      if (stopX) see(pg.map((p, i) => at(p, stopX + i * 130)), null, 900, { skip: pg, talk: 1.15 });
       await sleep(900);
       if (stopX) pg.forEach((p, i) => setTimeout(() => p.hop(16, 280), i * 120));
       await say(lines[3]);
@@ -627,16 +793,20 @@
         '짚 집이 훨훨 날아가 버렸어요!', '첫째는 둘째네 집으로 달려갔어요.'] });
     await blow({ label: '후~ 나무 집', bgKey: 'woodlot', houseKey: 'house_wood', ruinKey: 'house_wood_ruin', cutKey: 'cut_planks', pigKeys: ['pig1_base', 'pig2_base'], arrive: '첫째가 나무 집 안으로 후다닥 들어갔어요.',
       lines: ['늑대가 나무 집에도 왔어요. "아기 돼지야, 문 열어라!"', '첫째와 둘째가 말했어요. "싫어요, 싫어요!" 늑대가 말했어요. "그럼 후~ 후~ 불어 주지!"',
-        '나무 집이 와르르 무너졌어요!', '두 형이 무너지는 집에서 뛰어나왔어요!'], stopX: portrait() ? 600 : 760 });
+        '나무 집이 와르르 무너졌어요!', '두 형이 무너지는 집에서 뛰어나왔어요!'], stopX: 760 });
 
     /* 8. 어느 집으로? */
-    await T.sceneCard('어느 집으로?', () => { bg('field'); T.camSnap(500, 280, 1); });
+    await T.sceneCard('어느 집으로?', () => { bg('field'); snap0([500]); });
     sfx('question', .6);
-    const small = portrait(), gap = small ? 88 : 300, ch = small ? 76 : 270; // 세 집은 같은 높이 (벽돌만 튼튼해 보이게 키우지 않는다)
+    /* 세 집은 같은 높이 (벽돌만 튼튼해 보이게 키우지 않는다). 세로 전용 줄(셋을 한 화면에서 견주어야 하므로 남김, 2026-12-08 크기 키움):
+       보이는 폭에 맞춰 간격 31%, 벽돌 집 폭이 간격보다 조금 작게(폰 412 높이 약 130, 예전 76). 달려온 두 형도 같은 비율(150/270)로 짚 집 앞에 */
+    const small = portrait(), gap = small ? Math.round(T.viewWidth() * .31) : 300, ch = small ? Math.min(270, Math.round((gap - 12) / 1.1)) : 270;
     /* 2026-11-02 싱크: 날아간 짚 집·무너진 나무 집이 멀쩡히 서 있었다 → 무너진 그림(늑대 장면과 같은 0.7배) */
-    const choiceA = sprite('house_straw_ruin', 500 - gap, ch * .7, 470), choiceB = sprite('house_wood_ruin', 500, ch * .7, 470), choiceC = sprite('house_brick', 500 + gap, ch, 470);
-    const runners = [sprite('pig1_flee', 60, small ? 55 : 150, 540), sprite('pig2_flee', 150, small ? 55 : 150, 540)];
-    await look(500, 200);
+    const choiceA = grow(sprite('house_straw_ruin', 500 - gap, ch * .7, 470)), choiceB = grow(sprite('house_wood_ruin', 500, ch * .7, 470)), choiceC = grow(sprite('house_brick', 500 + gap, ch, 470));
+    const rh = small ? Math.round(ch * 150 / 270) : 150, rx = small ? [500 - gap - 20, 500 - gap + 40] : [60, 150];
+    const runners = [sprite('pig1_flee', rx[0], rh, 540), sprite('pig2_flee', rx[1], rh, 540)];
+    runners.forEach(r => { r.pos.style.pointerEvents = 'none'; });   // 앞에 선 두 형이 집 고르기를 가로막지 않게
+    await look([500], null, 200);
     const pick = await T.ask('두 형은 숨이 차서 헉헉! 어느 집으로 가야 할까요?', () => T.choose([{ el: choiceA.pos }, { el: choiceB.pos }, { el: choiceC.pos, ok: true }],
       { prompt: '가장 튼튼한 집을 골라 봐요!', where: '짚은 너무 가벼워요. 다시 골라 봐요.', who: '벽돌 집이 가장 튼튼해요!' }));
     /* 아이가 벽돌 집을 고른 뒤에야 두 형이 막내네로 달려간다(2026-11-24 흐름 수정: 고르기 전에 '막내네로 달려갔어요'가 먼저 나오던 것) */
@@ -645,28 +815,33 @@
     await say('맞아요! 가장 튼튼한 벽돌 집이에요. 삼 형제는 문을 꼭 닫았어요.');
 
     /* 9. 집 안, 그리고 늑대 */
-    await T.sceneCard('벽돌 집 안', () => { bg('brick_in'); T.camSnap(450, 280, 1); });
+    await T.sceneCard('벽돌 집 안', () => { bg('brick_in'); snap0([[220, 660]]); });
     sfx('latch_click', .7); // 빗장 철컥
     const inside = [sprite('pig1_base', 300, 210), sprite('pig2_base', 440, 210), sprite('pig3_base', 580, 210)];
-    await look(440, 200);
+    await look(inside, null, 200);
     await say('삼 형제는 모두 모였어요.');   // 하나·둘·셋 세기는 뺌(2026-10-31 사용자)
     inside.forEach(p => p.hop(24));
+    see(inside, null, 800, { talk: 1.1 });   // 세로: 셋이 함께 말하는 대목은 다 들어오면 살짝 당겨서
     await say('"셋이서 함께라서 무섭지 않아!"');
-    await T.sceneCard('쿵쿵쿵!', () => { bg('brick_out'); T.camSnap(450, 280, 1); });
+    const WALL = [420, 690], DOOR = [420, 600];   // 벽돌 집 앞(누르는 벽), 그중 문 쪽
+    await T.sceneCard('쿵쿵쿵!', () => { bg('brick_out'); snap0([[144, 316]], [WALL]); });   // 세로: 늑대와 벽돌 집 문(예전 세로는 가운데 450 이라 늑대가 63%만 보였다)
     const wolf2 = sprite('wolf_puff', 230, 210);
     wolf2.face('right');
     const wall = hit(420, 190, 270, 290);
-    await look(450, 200);
+    await look([wolf2], [WALL], 200);
     await more('삼 형제가 숨은 벽돌 집 밖에서 발소리가 났어요.');
     sfx('knock', .7);
+    see([wolf2], [WALL], 900, { talk: 1.12 });   // 늑대가 말할 때 살짝 당겨서
     await say('늑대가 벽돌 집에 왔어요. "아기 돼지야, 문 열어라!"');
+    see([wolf2, DOOR], null, 900);   // 집 안 돼지들의 대답과 늑대: 늑대와 문
     await say('"싫어요, 싫어요!" "그럼 후~ 후~ 불어 주지!"');
     await askSteps('벽돌 집을 톡 눌러 봐요. 늑대가 몇 번 부는지 함께 세어요!', wall, 8, '벽돌 집을 톡 눌러 봐요.', i => {
-      sfx(i <= 8 ? 'marimba_' + i : 'marimba_note', .6); T.pop(400, 300, NUM[i - 1]); wolf2.hop(12, 300); // 센 만큼 한 음씩
+      sfx(i <= 8 ? 'marimba_' + i : 'marimba_note', .6); popV(400, 300, NUM[i - 1]); wolf2.hop(12, 300); // 센 만큼 한 음씩
     });
     await say('후~ 후~ 여덟 번이나 불었지만 벽돌 집은 끄떡없어요!');
     wolf2.set('wolf_tired', 230); sfx('sad_trombone', .6); // 늑대가 지쳐서 풀썩
     await T.cutImage([{ src: U('cut_tired'), hold: 2600 }]);
+    see([wolf2], [WALL], 800, { talk: 1.12 });   // 세로: 주저앉은 늑대가 주인공인 대목
     await say('늑대는 숨이 차서 털썩 주저앉았어요.');
     wolf2.wiggle(4, 600);
     await more('"흥, 그럼 다른 수를 써야지!" 늑대는 눈을 데굴데굴 굴렸어요.');
@@ -674,14 +849,16 @@
     /* 10. 굴뚝 */
     sfx('tiptoe_pizz', .6);
     await Promise.all([T.cutImage([{ src: U('cut_crawl'), hold: 2600 }]), say('늑대는 지붕으로 살금살금 올라갔어요. 굴뚝으로 몰래 들어가려고요.')]);   // 2026-11-02 싱크: 컷이 대사 동안
-    await T.sceneCard('보글보글', () => { bg('chimney'); T.camSnap(500, 280, 1); });
-    const fire = hit(425, 290, 150, 100); // 2026-10-20 새 배경: 벽난로 불이 무대 y≈345 (옛 그림은 바닥 근처였다)
+    const FIRE = [440, 560];   // 벽난로 불(누르는 곳) 가운데
+    await T.sceneCard('보글보글', () => { bg('chimney'); snap0([[83, 417], FIRE]); });   // 세로: 삼 형제와 벽난로 불이 함께
+    const fh = H(100), fire = hit(425, 340 - fh / 2, 150, fh); // 2026-10-20 새 배경: 벽난로 불이 무대 y≈345 (옛 그림은 바닥 근처였다). 누르는 높이는 화면 86px 이상
     const glow = fireGlow(T);
-    /* 굴뚝 장면에 배경만 덩그러니 → 삼 형제가 불 옆에서 지켜보다 늑대가 내려올 때 덜덜(2026-10-31 사용자) */
-    const huddle = (portrait() ? [330, 395, 460] : [150, 250, 350]).map((x, i) => {
-      const p = sprite(['pig1_base', 'pig2_base', 'pig3_base'][i], x, portrait() ? 125 : 175, portrait() ? 560 : 520); p.pos.style.pointerEvents = 'none'; return p;
+    /* 굴뚝 장면에 배경만 덩그러니 → 삼 형제가 불 옆에서 지켜보다 늑대가 내려올 때 덜덜(2026-10-31 사용자). 세로도 같은 자리·크기(예전 세로는 불 옆으로 모으고 125 로 줄였다) */
+    const huddle = [150, 250, 350].map((x, i) => {
+      const p = sprite(['pig1_base', 'pig2_base', 'pig3_base'][i], x, 175, 520); p.pos.style.pointerEvents = 'none'; return p;
     });
-    const shiver = () => { const id = setInterval(() => huddle.forEach((p, i) => setTimeout(() => p.wiggle(4, 160), i * 50)), 200); T.pop(portrait() ? 395 : 250, portrait() ? 400 : 300, '덜덜'); return () => clearInterval(id); };
+    const shiver = () => { const id = setInterval(() => huddle.forEach((p, i) => setTimeout(() => p.wiggle(4, 160), i * 50)), 200); popV(250, 300, '덜덜'); return () => clearInterval(id); };
+    see([...huddle, FIRE], null, 0);
     huddle.forEach((p, i) => setTimeout(() => p.hop(14, 260), i * 90)); // 귀를 쫑긋
     await more('지붕에서 바스락바스락 소리가 났어요. 삼 형제는 귀를 쫑긋 세웠지요.');
     await more('집 안의 삼 형제는 굴뚝 아래에 솥을 놓았어요.');
@@ -690,7 +867,7 @@
     await askSteps('불을 톡 눌러 봐요. 물이 보글보글 끓어요.', fire, 5, '불을 톡 눌러 봐요.', i => {
       const p = i / 5;
       glow.setAttribute('rx', 18 + 62 * p); glow.setAttribute('ry', 14 + 40 * p); glow.setAttribute('opacity', .15 + .5 * p);
-      T.pop(500 + (Math.random() - .5) * 100, 250, '보글');
+      popV(500 + (Math.random() - .5) * 100, 250, '보글');
     });
     sfx('drumroll_crash', .6); // 늑대가 내려오기 전
     const stopShiver = shiver();
@@ -704,29 +881,31 @@
     await Promise.all([T.cutImage([{ src: U('cut_launch'), hold: 2600, sfx: 'zip_away' }]), say('늑대는 굴뚝으로 휙! 날아가서 멀리멀리 도망쳤어요. 다시는 오지 않았어요.')]);
 
     /* 11. 벽돌 마을 */
-    await T.sceneCard('벽돌 마을', () => { bg('sunset'); T.camSnap(500, 280, 1); });
-    const hx = portrait() ? [500, 230, 770] : [500, 200, 800], vh = portrait() ? 230 : 270;
+    await T.sceneCard('벽돌 마을', () => { bg('sunset'); snap0([[327, 673]]); });   // 세로: 첫 집과 그 앞 삼 형제
+    const hx = [500, 200, 800], vh = 270;   // 세로도 가로 자리·크기(예전 세로 230·770·230 은 배경 마을과 어긋났다)
     const hs = hx.map(x => sprite('house_brick', x, vh));
     const vOk = await stageArt('brick');
     const vstages = hx.map(x => vOk ? [1, 2, 3].map(i => { const s = sprite(`tp2_brick_s${i}`, x, vh); s.show(false); s.pos.style.pointerEvents = 'none'; return s; }) : []);
     hs[1].show(false); hs[2].show(false);
     const band = [sprite('pig1_base', 380, 140, 548), sprite('pig2_base', 500, 140, 548), sprite('pig3_base', 620, 140, 548)];
     band.forEach(b => { b.pos.style.pointerEvents = 'none'; }); // 앞에 선 돼지가 집 누름을 가로막지 않게
-    await look(500, 200);
+    await look(band, [hs[0]], 200);
     await more('늑대가 떠난 뒤, 삼 형제는 집 밖으로 나왔어요.');
     await say('이제 늑대는 오지 않아요. 아기 돼지들은 벽돌 집을 더 지었어요.');
-    T.pop(500, 240, NUM[0]);
+    popV(500, 240, NUM[0]);
     for (let i = 1; i < 3; i++) {
-      await look(hs[i - 1].x);
+      await look([hs[i - 1], band[i - 1]]);   // 세로: 누를 집과 그 앞 돼지(반만 걸리지 않게)
       await T.tap(hs[i - 1].pos, { prompt: '집을 톡 눌러서 새 집을 지어요.' });
-      sfx('pop_appear', .6); band.forEach((b, j) => setTimeout(() => b.hop(24, 300), j * 100)); await look(hs[i].x);
+      sfx('pop_appear', .6); band.forEach((b, j) => setTimeout(() => b.hop(24, 300), j * 100)); await look([hs[i], band[i]]);   // 세로: 새로 짓는 집과 벽돌을 나르는 돼지
       drop('brick', band[i].x, 480, hs[i].x, GROUND - vh * .25, 4);
       let prev = null; await sleep(300);
       for (const s of vstages[i]) { await reveal(s, 260); if (prev) prev.show(false); prev = s; }
-      await reveal(hs[i], 300); if (prev) prev.show(false); hs[i].hop(8, 240); T.pop(hs[i].x, 240, NUM[i]); sfx('marimba_' + (i + 1), .6);
+      await reveal(hs[i], 300); if (prev) prev.show(false); hs[i].hop(8, 240); popV(hs[i].x, 240, NUM[i]); sfx('marimba_' + (i + 1), .6);
     }
-    await look(500, 700);
+    await look([hs[1]], null, 700);   // 세로: 세 채가 한 화면에 안 들어가므로 왼쪽 집부터 오른쪽 집까지 천천히 훑는다
+    later(300, () => see([hs[2]], null, 2600));
     await say('하나, 둘, 셋! 튼튼한 벽돌 집이 세 채가 되었어요.');
+    see(band, null, 1000, { talk: 1.12 });   // 함께 연주하는 삼 형제
     band.forEach((b, i) => b.set(['pig1_play', 'pig2_play', 'pig3_play'][i], 150));
     T.confetti();
     // 진짜 악기 연주 (2026-10-28): 피리·바이올린·북이 함께 6.4초. 못 불러오면 합성음 4번
