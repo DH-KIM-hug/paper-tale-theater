@@ -1355,10 +1355,15 @@
       btns.wind = wind(T, 630, 200, .5);
       btns.snowc = T.actor(T.world, 870, 200, g => pic(T, g, 'cloud_snow', -72, -66, 144, 144 * 281 / 300) || T.paper(g, [['circle', { cx: -34, cy: 4, r: 34, fill: '#E6EEF4' }], ['circle', { cx: 6, cy: -18, r: 42, fill: '#E6EEF4' }], ['circle', { cx: 44, cy: 6, r: 32, fill: '#E6EEF4' }], ['rect', { x: -60, y: 0, width: 130, height: 36, rx: 18, fill: '#E6EEF4' }],
         ...[-30, 0, 30].map(x => ['circle', { cx: x, cy: 58, r: 7, fill: C.snow, stroke: C.cloudBack, 'stroke-width': 3 }])]));
-      // 세로 화면(2026-12-08): 날씨 단추 넷은 가로와 같은 자리. 모아서 물러서던 것을 없애고, 누를 차례의 단추와 나그네 쪽으로 시점을 옮긴다
+      /* 세로 화면: 날씨 단추 넷과 나그네가 한눈에 보이게 가운데로 모으고 살짝 물러선다(가로는 그대로).
+         2026-12-08 사용자 결정: 이 장면만 세로 전용 배치를 남긴다(다른 장면은 가로 자리 + 시점 이동). 누르는 영역은 fatten 이 화면에서 84px 이상으로 넓힌다 */
+      ALL = []; lastSee = null;
+      if (T.portrait()) {
+        const k = .62;
+        Object.values(btns).forEach(b => b.place(Math.round(500 + (b.x - 500) * k), b.y));
+        camSnap(500, 280, Math.min(1, T.viewWidth() / 2 / (370 * k + 95)));
+      }
       aimWind(btns.wind, M8); // 나그네 쪽으로 분다
-      ['rain', 'snowc'].forEach(k => { btns[k].sp = () => { const h = 72 * (btns[k].scale || 1); return [btns[k].x - h, btns[k].x + h]; }; });   // 구름 그림 폭 144
-      ALL = [M8, ...Object.values(btns)]; see([btns.sun, M8], null, 0);
     }, null);
     const WEATHER = {
       sun: { sky: SKY.hot, ground: C.grass, word: '쨍쨍!', cloth: '반팔', col: C.persimmon, wear: () => setOutfit(M8.P, 'shirt'),
@@ -1373,7 +1378,6 @@
     T.finale();
     for (const [wi, [k, w]] of Object.entries(WEATHER).entries()) {
       const tapW = () => T.tap(btns[k].pos);
-      if (wi > 0) await see([btns[k], M8], null, 1000);   // 세로: 누를 차례의 날씨 단추와 옷이 바뀔 나그네
       await (wi === 0 ? T.ask('하늘을 톡 눌러서 날씨를 바꿔 볼까요?', tapW) : tapW());
       btns[k].hop(20);
       if (wfx) { wfx.remove(); wfx = null; }
@@ -1381,20 +1385,14 @@
       T.pop(popX(btns[k].x), 85, w.word, w.col);
       PL.sky.setAttribute('fill', w.sky); PL.ground.setAttribute('fill', w.ground);
       w.wear(); M8.P.face('big'); M8.hop(16);
-      T.pop(popX(M8.x + (P() && btns[k].x > M8.x ? -185 : 185)), 380, w.cloth, C.bean); // 몸 옆(세로: 단추 반대쪽, 보이는 폭 안)
+      T.pop(popX(M8.x + 185), 380, w.cloth, C.bean); // 몸 옆 (세로 화면 보이는 폭 안)
       if (wi === 0) await say('옷도 저절로 바뀐대요!');   // 첫 번째 눌렀을 때 옷이 바뀌는 걸 보며 안내
       await sleep(1200); // 바뀐 날씨를 잠깐 보여 준다 (2026-10-29: 1.8 → 1.2초)
     }
     if (wfx) { wfx.remove(); wfx = null; }
     PL.sky.setAttribute('fill', SKY.day); PL.ground.setAttribute('fill', C.grass); setOutfit(M8.P, 'shirt'); M8.P.face('big');
     [btns.sun, btns.wind].forEach(a => a.hop(24)); finaleMusic();
-    /* 세로: 해님과 바람이 한 화면에 다 안 들면(폰) 바람 → 해님 차례로 (아이패드는 둘 다) */
-    const twoFit = seeAt([btns.sun, btns.wind], null, {}, 1).bad === false && (() => { const u = union([btns.sun, btns.wind]); return u[1] - u[0] + 2 * VPAD <= T.viewWidth(); })();
-    let endT = 0;
-    if (twoFit) see([btns.sun, btns.wind], [M8], 1100); else { see([btns.wind], [M8], 900); endT = setTimeout(() => see([btns.sun], [M8], 1600), 1700); }
     await say('해님과 바람은 오늘도 사이좋게 하늘을 지켜요.');
-    clearTimeout(endT);
-    see([M8], [btns.sun, btns.wind], 1100);
     await say('다정한 마음이 제일 힘이 세답니다. 끝!');
     await finaleWait(); BGK.off(1.5);
     return '다정한 마음이 제일 힘이 세요!';
