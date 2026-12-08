@@ -9,6 +9,13 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png?v=moon1">
 <link rel="stylesheet" href="../../engine/tale.css?v=20261122face1">
 <script src="../../engine/book4.js?v=20261122b9"></script>
+<style>
+/* 이 동화만(2026-12-08 세로 화면): 고르기 카드가 넷(5장 음악대 연습·7장 탑 쌓기 첫 고르기)일 때 좁은 휴대폰(375 폭)에서 카드 폭이 79px 로
+   80px 아래였다 → 좁은 세로 화면에서만 카드 줄 양옆 여백·카드 사이를 12px → 8px 로 줄여 84px 쯤. 셋일 때도 그대로 넉넉하다 */
+@media (orientation: portrait) and (max-width: 400px) {
+  #choiceTray { left: 8px; right: 8px; gap: 8px; }
+}
+</style>
 </head>
 <body>
 <script src="narration.js?v=20261201st"></script>
@@ -17,6 +24,6 @@
 <script src="../../entitlements.js?v=20261126store4"></script>
 <script src="../../audio.js?v=20261125en1"></script>
 <script src="../../engine/tale.js?v=20261124cov1"></script>
-<script src="bremen.js?v=20261201fv"></script>
+<script src="bremen.js?v=20261208pv"></script>
 </body>
 </html>
