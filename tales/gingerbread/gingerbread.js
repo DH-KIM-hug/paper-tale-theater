@@ -179,24 +179,100 @@
     if (!RD) trayFit();
     const GAP = 450;
     const line = k => L[k] || k;
-    const say = async k => { await T.say(line(k)); await sleep(GAP); };
-    const P = T.viewWidth() < 990;
-    const VW = T.viewWidth();
-    const PS = P ? Math.min(1, VW / 400) : 1;
-    const X = (l, p) => (P ? p : l);
-    const H = n => (P ? n / PS : n);
+    const say = async k => { spkSee(line(k)); await T.say(line(k)); await sleep(GAP); };
+    /* 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동', 본보기 elves_shoemaker·red_hen): 인물·소품은 가로와 같은 좌표에 두고
+       (예전 세로 전용 좌표 X(가로, 세로)와 층을 통째로 미는 setView(lx) 는 없앴다. 2장 쿠키판만 세로 전용 배치를 남겼다), 세로에서 보이는 무대 폭
+       (viewWidth: 폰 약 500~630, 아이패드 약 780)만큼만 보이므로 장면 시작과 사건이 바뀔 때마다 카메라를 그쪽으로 0.7~1.5초 이징으로 옮긴다(see 아래) */
+    const isP = () => T.viewWidth() < 990;
+    const P = isP();   // 2장 쿠키판 세로 배치·눈송이 수·효과 글자 크기만 이것을 본다
+    const X = (l, p) => (P ? p : l);   // 2장 세로 전용 배치에만 쓴다
     /* 누르는 판 최소 크기(CLAUDE.md §2 짧은 변 80px 이상, 여유 두고 88px): 무대 1단위가 화면 몇 px 인지 재서 무대 단위로 바꾼다.
-       세로(slice)는 높이 기준, 가로(meet)는 작은 쪽. setView 의 PS 배율까지 나눠 world 단위로 준다 */
+       세로(slice)는 높이 기준, 가로(meet)는 작은 쪽 */
     const stageK = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; const m = /meet/.test(sv.getAttribute('preserveAspectRatio') || ''); return m ? Math.min(r.width / 1000, r.height / 560) : Math.max(r.width / 1000, r.height / 560); } catch (e) { return 1; } };
-    const MINW = () => 88 / ((P ? PS : 1) * stageK());
-    let LX = 500;
-    const setView = (lx = 500) => {
-      LX = P ? lx : 500;
-      const t = P ? `translate(500 500) scale(${PS}) translate(${-lx} -500)` : '';
-      [T.bg, T.world, T.fx].forEach(g => (t ? g.setAttribute('transform', t) : g.removeAttribute('transform')));
+    const MINW = () => 88 / stageK();
+    const H = n => n;
+    const setView = () => {
+      [T.bg, T.world, T.fx].forEach(g => g.removeAttribute('transform'));
       T.fx.style.pointerEvents = 'none';
-      T.camSnap(500, 280, 1);
+      T.camSnap(500, 280, 1); camC = 500; camZ = 1;
     };
+    /* 세로 시점 see(꼭, 되도록, 시간): '꼭'(인물·[왼, 오] 범위·x 숫자)이 모두 화면 안에 들어오게 하고, 남는 폭은 '되도록' 쪽으로 기울인다.
+       확대 1 그대로 옆으로만 옮긴다(전체 축소 없음). 다른 인물이 반만 걸리면 다 넣거나 다 빼도록 조금 밀고, 무대 끝에 막히면 1.02~1.08 배까지만 당긴다.
+       가로(meet)에서는 아무것도 하지 않는다(가로 모습 그대로). 이동 중인 인물은 도착 자리를 [왼, 오] 로 넘긴다.
+       읽어 주기에서 화면이 꺼져 있으면 바로 옮긴다(낭독을 막지 않음) */
+    const VPAD = 6;
+    let camC = 500, camZ = 1;                      // 카메라가 가는 곳(움직이는 중이어도 도착 자리)
+    let ALL = [];
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.look && it.pos && it.pos.isConnected && it.pos.style.display !== 'none' && (!other || +getComputedStyle(it.pos).opacity > .05)) { const hw = (it.w || 80) * (it.scale || 1) / 2; return [it.x - hw, it.x + hw]; }
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    let lastSee = null;
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M0 = union(must);
+      if (!M0) return { c: 500, bad: false };
+      const M = [Math.max(VPAD, M0[0]), Math.min(1000 - VPAD, M0[1])];   // 무대 끝 밖으로 나간 그림 끝은 가로에서도 안 보이므로 무대 안까지만
+      const others = ALL.filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean).map(([l, r]) => [Math.max(0, l), Math.min(1000, r)]).filter(([l, r]) => r - l > 1);
+      const isPart = ([l, r], cc) => { const Lx = cc - hw, Rx = cc + hw; return ((l < Lx + 2 && r > Lx + 1) || (r > Rx - 2 && l < Rx - 1)) && !(l >= Lx && r <= Rx); };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) { const c0 = Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw); return { c: c0, bad: true, part: others.some(s => isPart(s, c0)) }; }
+      const U = want ? union([...must, ...want]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= Math.max(hw, lo - VPAD) && v <= Math.min(1000 - hw, hi + VPAD));
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      const pt = others.some(s => isPart(s, c));
+      return { c, bad: pt, part: pt };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad || o.z1) return { c: r1.c, z: 1 };   // o.z1: 달리는 장면처럼 사람이 많이 지나가는 순간은 당기지 않는다
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    const camSync = () => { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) T.camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } };
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      lastSee = [must, want, o];
+      if (!isP()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      camC = c; camZ = z;
+      if (QS.get('camlog')) (window.__gbCam = window.__gbCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want), sc: (window.__gb || {}).scene, o: ALL.filter(x => !must.includes(x)).map(x => spanOf(x, true)).filter(Boolean).map(v => v.map(Math.round)) });   // 검수용(?camlog=1)
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(엔진 camTo 는 마지막으로 끝난 자리에서 출발하므로 겹치면 화면이 튄다) */
+      if (camBusy) camSync();
+      if (!dur || (RD && (document.hidden || T.readInstant()))) { T.camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 달리는 인물 따라가기: 도착 자리 x 둘레를 dur 동안 따라간다(화면 밖으로 나가면 무대 끝까지) */
+    const follow = (x, dur, want = null, pad = 70, o = {}) => see([[Math.max(0, Math.min(1000, x) - pad), Math.min(1000, Math.max(0, x) + pad)]], want, Math.max(700, dur), { z1: true, ...o });
+    /* 말하는 인물이 화면 밖이면 그쪽으로(놀이·읽어 주기 공통 안전망, 2026-12-08 추가 지시). 대사표 키 → 말하는 인물(narration_el.js 녹음 배역) */
+    let ROLE = {};
+    const REV = {}; Object.entries(L).forEach(([k, v]) => { if (!(v in REV)) REV[v] = k; });
+    const spkSee = text => {
+      if (!isP()) return;
+      const who = ROLE[REV[text] || text];
+      const list = [].concat(who || []).filter(a => a.pos.isConnected && a.pos.style.display !== 'none' && +getComputedStyle(a.pos).opacity > .05);
+      if (!list.length) return;
+      const hwT = T.viewWidth() / 2 / camZ, s = union(list), Lx = camC - hwT, Rx = camC + hwT;
+      const tol = s ? Math.max(2, (s[1] - s[0]) * .3) : 2;   // 말하는 인물이 70% 넘게 보이면 그대로(기지개 켜는 여우·소처럼 넓은 그림은 꼬리 쪽이 걸려도 얼굴은 보인다)
+      if (s && s[0] >= Lx - tol && s[1] <= Rx + tol) return;
+      const prev = lastSee ? [...(lastSee[0] || []), ...(lastSee[1] || [])].filter(x => !list.includes(x)) : null;
+      see(list, prev && prev.length ? prev : null, 900);
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (isP()) { if (lastSee) { const v = seeCZ(...lastSee); camC = v.c; camZ = v.z; T.camSnap(v.c, 280, v.z); } } else { camC = 500; camZ = 1; T.camSnap(500, 280, 1); } }, 120)); } catch (e) { /* 무시 */ }
     const bgImage = key => T.el('image', { href: src(key), x: BGBOX.x, y: BGBOX.y, width: BGBOX.w, height: BGBOX.h, preserveAspectRatio: 'none' }, T.bg);
     const fg = (f, x, by, h, flip) => { const g = stand(T, T.fx, f, x, by, h); if (flip) g.setAttribute('transform', `translate(${2 * x} 0) scale(-1 1)`); return g; };
 
@@ -242,7 +318,13 @@
     const cow = mk(T, pz('cow', ['stand_l', 'graze', 'look_r', 'run', 'pant']));
     const pig = mk(T, pz('pig', ['stand_l', 'peek_fence', 'jump_over', 'run', 'pant']));
     const fox = mk(T, pz('fox', ['lie', 'ear_up', 'stretch', 'stand_l', 'run', 'block_front', 'mouth_open', 'lick', 'walk_away']));
-    const ALL = [man, granny, grandpa, thA, thB, moA, moB, cow, pig, fox];
+    ALL = [man, granny, grandpa, thA, thB, moA, moB, cow, pig, fox];
+    /* 말하는 인물(대사표 키 → 배우). 합창 S5-2·S6-2 는 두 사람 */
+    ['S1-3', 'S2-1', 'S2-2', 'S2-3', 'S2-4', 'S2-5', 'S2-W1', 'S2-W2', 'S2-W3', 'S3-5', 'S4-1', 'S11-4'].forEach(k => { ROLE[k] = granny; });
+    ['S1-4', 'S2-6', 'S3-2', 'S3-6', 'S4-2', 'S11-3'].forEach(k => { ROLE[k] = grandpa; });
+    ['S3-4', 'RUN', 'S5-3', 'S6-3', 'S7-3', 'S8-3', 'S9-2', 'S9-3', 'S9-5', 'S10-2', 'S10-5', 'S10-6', 'S10-7'].forEach(k => { ROLE[k] = man; });
+    ['S9-4', 'S9-6', 'S10-4', 'S10-9'].forEach(k => { ROLE[k] = fox; });
+    ROLE['S5-2'] = [thA, thB]; ROLE['S6-2'] = [moA, moB]; ROLE['S7-2'] = cow; ROLE['S8-2'] = pig;
     const face = k => AS + k + '.webp';
     T.faceArt({ man: face('gb_man_face'), granny: face('gb_granny_face'), grandpa: face('gb_grandpa_face'), thresha: face('gb_thresher_face'), mowa: face('gb_mower_face'),
       cow: face('gb_cow_face'), pig: face('gb_pig_face'), fox: face('gb_fox_face') });   // 말풍선 얼굴 전용 그림(첫 그림이 얼굴이 아니어도 같은 얼굴)
@@ -274,7 +356,7 @@
     /* 반복 구절 효과 글자: 진저브레드맨 위에 두 줄이 통통(누름 안 받음) */
     function chant(a) {
       const g = T.el('g', { 'pointer-events': 'none' }, T.fx);
-      const half = P ? 190 / PS : 470, cx = P ? LX : Math.max(LX - half + 230, Math.min(LX + half - 230, a.x)), top = Math.max(70, Math.min(150, a.y - a.h * a.scale - 110));   // 하늘 띠(150 위)에 둔다: 진저브레드맨 머리 위에 맞추면 키 큰 탈곡하는 사람들 얼굴을 덮었다(2026-11-28 검수, 5장)
+      const half = 470, cx = isP() ? camC : Math.max(500 - half + 230, Math.min(500 + half - 230, a.x)), top = Math.max(70, Math.min(150, a.y - a.h * a.scale - 110));   // 하늘 띠(150 위)에 둔다: 진저브레드맨 머리 위에 맞추면 키 큰 탈곡하는 사람들 얼굴을 덮었다(2026-11-28 검수, 5장)
       const mkT = (t, y, size, fill) => { const n = T.el('text', { x: cx, y, 'text-anchor': 'middle', 'font-size': size, 'font-weight': 900, fill, stroke: '#FBF3D5', 'stroke-width': 7, 'paint-order': 'stroke', 'stroke-linejoin': 'round', 'font-family': FONT, 'letter-spacing': '2px', text: t }, g); n.style.transformBox = 'fill-box'; n.style.transformOrigin = 'center'; return n; };
       const en = tr('달려라 달려, 날 잡아 봐!') !== '달려라 달려, 날 잡아 봐!';
       const k = P ? .72 : 1, t1 = mkT(tr('달려라 달려, 날 잡아 봐!'), top, (en ? 34 : 44) * k, '#C8303A'), t2 = mkT(tr('나는 진저브레드맨!'), top + (en ? 44 : 54) * k, (en ? 26 : 36) * k, '#8A4A1F');
@@ -284,14 +366,14 @@
     }
     /* 반복 구절 한 세트: 드럼롤 + 효과 글자(runPre) → 구절 'RUN'(한 클립, 줄 항목) → 챙(runPost). 읽어 주기에서도 같은 항목이 줄 앞뒤로 돈다 */
     let chantOff = null;
-    const runPre = (a = man) => { cue('el_gb_chorus_roll', .5) || cue('xm_snare_roll_short', .5); a.look('run_lookback', 'right'); a.hop(10, 300); if (chantOff) chantOff(); chantOff = chant(a); };
+    const runPre = (a = man, want = null, o = {}) => { see([a], want, 800, o); cue('el_gb_chorus_roll', .5) || cue('xm_snare_roll_short', .5); a.look('run_lookback', 'right'); a.hop(10, 300); if (chantOff) chantOff(); chantOff = chant(a); };
     const runPost = () => { cue('xm_cymbal_tap', .45); if (chantOff) { chantOff(); chantOff = null; } };
     /* 뒤쫓는 줄: 왼쪽 밖에서 들어와 오른쪽 밖으로(배경에서 도는 일, 기다리지 않음) */
     function chase(list, y, { from = -140, to = 1180, dur = 4200, gap = 120, delay = 0 } = {}) {
       list.forEach(([a, k], i) => {
         const on = a.pos.isConnected && a.pos.style.display !== 'none';
-        if (on) a.look(k, 'right'); else put(T, a, X(from, LX - 260) - i * gap, y, { look: k, to: 'right' });
-        setTimeout(() => { if (a.pos.isConnected) runTo(a, X(to, LX + 300) + (list.length - i) * 10, dur, { amp: a === cow ? 3 : a === pig ? 5 : 4, period: a === cow ? 500 : a === pig ? 180 : 260, tilt: 5, ease: 'linear' }).then(() => hide(a)); }, delay + i * 160);
+        if (on) a.look(k, 'right'); else put(T, a, from - i * gap, y, { look: k, to: 'right' });
+        setTimeout(() => { if (a.pos.isConnected) runTo(a, to + (list.length - i) * 10, dur, { amp: a === cow ? 3 : a === pig ? 5 : 4, period: a === cow ? 500 : a === pig ? 180 : 260, tilt: 5, ease: 'linear' }).then(() => hide(a)); }, delay + i * 160);
       });
       cue('el_gb_woodblock_slow', .35);
     }
@@ -320,34 +402,36 @@
     function zone(parent, cx, cy, w, h) { const g = T.el('g', {}, parent), zw = Math.max(H(w), MINW()), zh = Math.max(H(h), MINW()); T.el('rect', { x: cx - zw / 2, y: cy - zh / 2, width: zw, height: zh, rx: 14, fill: '#000', 'fill-opacity': 0 }, g); return g; }
 
     /* ================= 장면 차리기 ================= */
-    const FK = X(522, 522);   // 부엌 바닥(발끝)
+    const FK = 522;   // 부엌 바닥(발끝)
     function kitchen() { T.clear(); bgImage('gb_bg_kitchen'); S = {}; S.mid = T.el('g', {}, T.world); }
     /* 1장 부엌 */
-    const DOUGH = { x: X(470, 425) };
+    const DOUGH = { x: 470 };
     function s1() {
-      kitchen(); setView(X(500, 400));
-      stand(T, S.mid, 'gb_prop_rocking_chair', X(735, 560), FK - 4);
+      kitchen(); setView(500);
+      stand(T, S.mid, 'gb_prop_rocking_chair', 735, FK - 4);
       S.ovenX = 905; stand(T, S.mid, 'gb_prop_oven_closed', S.ovenX, FK);
       S.tableTop = FK - HT.gb_prop_table * .93;
       standW(T, S.mid, 'gb_prop_table', DOUGH.x, FK, 260);
       stand(T, S.mid, 'gb_prop_flour_tin', DOUGH.x + 95, S.tableTop + 4);
       S.tray = standW(T, S.mid, 'gb_prop_tray', DOUGH.x - 10, S.tableTop + 6, 120);
       S.dough = T.el('g', {}, S.mid);
-      put(T, granny, X(215, 270), FK, { look: 'sad_window', to: 'left' });
-      put(T, grandpa, X(735, 560), FK - 6, { look: 'chair', to: 'left' });
-      fg('gb_fg_chair_back', X(1010, 610), 590, HT.gb_fg_chair_back);
+      put(T, granny, 215, FK, { look: 'sad_window', to: 'left' });
+      put(T, grandpa, 735, FK - 6, { look: 'chair', to: 'left' });
+      fg('gb_fg_chair_back', 1010, 590, HT.gb_fg_chair_back);
+      see([granny], [[DOUGH.x - 130, DOUGH.x + 130]], 0);   // 세로: 창가 할머니와 탁자
     }
     const B = {};
     B[1] = [
       () => { music(MUS[1]); cue('el_gb_window_chime', .45); },
       'S1-1',
-      () => { cue('el_gb_teacup', .45); },
+      () => { cue('el_gb_teacup', .45); see([grandpa], [[DOUGH.x - 130, DOUGH.x + 130]], 1500); },   // 세로: '두 사람' — 찻잔 든 할아버지 쪽으로 천천히
       'S1-2',
-      () => { granny.look('stand_r', 'right'); granny.hop(6, 260); },
+      () => { granny.look('stand_r', 'right'); granny.hop(6, 260); see([granny], [grandpa], 1100); },
       'S1-3',
-      async () => { grandpa.look('stand_l', 'left'); grandpa.place(grandpa.x, FK); cue('xm_boing_cartoon', .3); },
+      async () => { grandpa.look('stand_l', 'left'); grandpa.place(grandpa.x, FK); cue('xm_boing_cartoon', .3); see([grandpa], [granny], 1000); },
       'S1-4',
       async () => {
+        see([[DOUGH.x - 150 - 75, DOUGH.x + 130]], [grandpa], 900);   // 세로: 탁자로 가는 할머니(도착 자리)와 반죽
         await runTo(granny, DOUGH.x - 150, 700, { look: 'stand_r', amp: 3, tilt: 2 });
         granny.look('knead', 'right');
         const roll = setInterval(() => { granny.body.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], 500); }, 520);
@@ -386,10 +470,16 @@
         const [x, y] = P ? [[355, 540], [500, 548], [645, 540]][i] : [[690, 215], [705, 330], [690, 445]][i];
         sprite(T, g, f, x - dw / 2, y - dw / 1.22 / 2, dw, dw / 1.22); S.dish[k] = { g, x, y };
       });
-      put(T, granny, X(215, 345), 590, { look: 'decorate', to: 'right', s: X(1.25, 1.05) });
-      put(T, grandpa, X(865, 650), 590, { look: 'stand_l', to: 'left', s: X(1.25, 1.05) });
-      if (P) { granny.pos.style.opacity = '.0'; grandpa.pos.style.opacity = '.0'; }
+      /* 세로(2026-12-08): 할머니·할아버지를 지우지 않고 가로와 같은 크기(1.25)로 쿠키판 양옆에 둔다. 할머니는 세로 쿠키판(357~643)과 접시에
+         닿지 않게 왼쪽(180)에, 말할 때마다 카메라가 그쪽으로 간다 */
+      put(T, granny, X(215, 180), 590, { look: 'decorate', to: 'right', s: 1.25 });
+      put(T, grandpa, 865, 590, { look: 'stand_l', to: 'left', s: 1.25 });
+      see([granny], [COL2()], 0);
     }
+    /* 2장 세로 시점: 고리 기둥(고리 + 낱말 꼬리표), 접시 하나와 고리 기둥 */
+    const COL2 = () => [TR.x - 70, TR.x + 130];
+    const dishSpan = k => { const d = S.dish[k], hw = X(120, 92) / 2 + 4; return [d.x - hw, d.x + hw]; };
+    const askFrame = k => see([dishSpan(k), COL2()], null, 900);
     /* 조각 자리(반죽 그림 비율): 눈 = 머리 위쪽, 단추 = 배, 신발 = 발 */
     const SPOT = { eyes: .17, buttons: .55, shoes: .93 };
     const spotY = k => TR.y - TR.h / 2 + TR.h * SPOT[k];
@@ -419,11 +509,13 @@
       const rings = T.el('g', {}, T.world);
       const opts = ['eyes', 'buttons', 'shoes'].map(s => {
         const el = ring(rings, TR.x, spotY(s), s === 'buttons' ? 108 : 100, { eyes: '위', buttons: '가운데', shoes: '아래' }[s]);
-        return { el, ok: s === k, onWrong: async () => { cue('xm_boop_soft', .45); await wiggle(el); await say(wrong); } };
+        return { el, ok: s === k, onWrong: async () => { cue('xm_boop_soft', .45); await wiggle(el); await say(wrong); askFrame(k); } };   // 세로: 할머니가 말하면(안전망이 그쪽으로) 다시 접시와 고리로
       });
+      askFrame(k);   // 세로: 반짝이는 접시와 세 고리(안내는 내레이션)
       await T.ask(line(ask), () => T.choose(opts, { prompt: line(ask) }));
       rings.remove(); bob.cancel();
       await place(k); granny.look('decorate', 'right');
+      see([granny], [COL2()], 900);   // 세로: 칭찬하는 할머니와 쿠키
       await say(ok);
     }
     B[2] = [
@@ -433,7 +525,7 @@
       'S2-2',
       async () => { cue('el_gb_stick_pops', .45); addLayer('smile'); await sleep(500); },
       { p: async () => { await where('eyes', 'S2-A1', 'S2-3', 'S2-W1'); await where('buttons', 'S2-A2', 'S2-4', 'S2-W2'); await where('shoes', 'S2-A3', 'S2-5', 'S2-W3'); } },
-      { r: async () => { (async () => { for (const k of ['eyes', 'buttons', 'shoes']) { await place(k); await sleep(250); } })(); } },
+      { r: async () => { see([dishSpan('eyes'), dishSpan('shoes'), COL2()], [granny], 900); (async () => { for (const k of ['eyes', 'buttons', 'shoes']) { await place(k); await sleep(250); } })(); } },
       'S2-R',
       async () => {
         await sleep(300);
@@ -441,23 +533,25 @@
         S.layers.innerHTML = ''; S.base.setAttribute('href', src('gb_man_face'));   // 완성(같은 오림의 완성 그림)
         S.cookie.animate([{ filter: 'brightness(1.25)' }, { filter: 'brightness(1)' }], 700);
         grandpa.look('laugh_front'); grandpa.hop(6, 280);
+        see([grandpa], [[TR.x - 90, TR.x + 90]], 1000);   // 세로: 웃는 할아버지와 다 꾸민 쿠키
       },
       'S2-6',
       async () => { cue('xm_xylo_up_swirl', .4); await cutPic('gb_cut_decorate'); },
     ];
 
     /* 3장 오븐 가까이 */
-    const OV = { x: X(780, 600), by: 528, s: 1.12 };
+    const OV = { x: 780, by: 528, s: 1.12 };
     function s3() {
-      kitchen(); setView(X(500, 540));
+      kitchen(); setView(500);
       S.oven = T.el('g', {}, S.mid);
       S.ovenImg = stand(T, S.oven, 'gb_prop_oven_closed', OV.x, OV.by, HT.gb_prop_oven_closed * OV.s);
       const oh = HT.gb_prop_oven_closed * OV.s; S.ovenWin = [OV.x, OV.by - oh * .42];
-      put(T, granny, X(560, 440), OV.by, { look: 'stand_r', to: 'right', s: OV.s });
-      put(T, grandpa, X(360, 330), OV.by, { look: 'sniff', to: 'right', s: OV.s });
-      if (P) grandpa.pos.style.opacity = '0';
-      fg('gb_fg_chair_back', X(30, 250), 600, HT.gb_fg_chair_back * 1.1, true);
+      put(T, granny, 560, OV.by, { look: 'stand_r', to: 'right', s: OV.s });
+      put(T, grandpa, 360, OV.by, { look: 'sniff', to: 'right', s: OV.s });
+      fg('gb_fg_chair_back', 30, 600, HT.gb_fg_chair_back * 1.1, true);
+      see([granny, OVS()], null, 0);   // 세로: 오븐과 그 앞 할머니(할아버지는 냄새를 맡을 때 보인다)
     }
+    const OVS = () => [OV.x - 127, OV.x + 127];   // 오븐 그림 폭(약 253)
     const ovenOpen = async () => {
       cue('el_gb_oven_door', .7); musicDip(1.8);
       S.ovenImg.remove(); S.ovenImg = stand(T, S.oven, 'gb_prop_oven_open', OV.x, OV.by, HT.gb_prop_oven_closed * OV.s);
@@ -467,7 +561,7 @@
     const jumpOut = async () => {
       put(T, man, S.ovenWin[0], S.ovenWin[1] + 40, { look: 'jump_out', s: OV.s });
       cue('el_gb_jump_out', .7);
-      const lx = X(660, 560);
+      const lx = 660;
       await man.pos.animate([{ transform: `translate(${S.ovenWin[0]}px,${S.ovenWin[1] + 40}px) scale(${OV.s * .5})` }, { transform: `translate(${(S.ovenWin[0] + lx) / 2}px,${S.ovenWin[1] - 120}px) scale(${OV.s})`, offset: .5 }, { transform: `translate(${lx}px,${OV.by}px) scale(${OV.s})` }], { duration: 750, easing: 'ease-out' }).finished;
       man.place(lx, OV.by); cue('el_gb_land_timp', .6);
     };
@@ -479,29 +573,32 @@
         S.smell = T.el('g', { 'pointer-events': 'none' }, T.fx);
         [0, 1, 2].forEach(i => { const g = T.el('g', {}, S.smell); stand(T, g, 'gb_prop_smell', 0, 0, 90); g.animate([{ transform: `translate(${S.ovenWin[0] - 20 + i * 30}px,${S.ovenWin[1]}px)`, opacity: 0 }, { opacity: .9, offset: .3 }, { transform: `translate(${grandpa.x + 40 - i * 40}px,${120}px)`, opacity: 0 }], { duration: 2600, delay: i * 500, iterations: 2 }); });
         cue('el_gb_sniff_kazoo', .45);
+        see([grandpa, granny], [OVS()], 1500);   // 세로: 냄새를 따라 킁킁 할아버지 쪽으로
       },
       'S3-2',
       async () => { if (S.smell) S.smell.remove(); granny.look('oven_open', 'right'); },
       { p: async () => {
         const hz = zone(T.world, OV.x, OV.by - HT.gb_prop_oven_closed * OV.s * .45, 200, 230);
         const bob = S.oven.animate([{ translate: '0 0' }, { translate: '0 -5px' }, { translate: '0 0' }], { duration: 900, iterations: Infinity });
+        await see([OVS()], [granny], 800);   // 세로: 누르기 직전 오븐 문
         await T.ask(line('S3-A'), () => T.tap(hz, { prompt: line('S3-A') }));
         bob.cancel(); hz.remove(); await ovenOpen();
       } },
-      { r: async () => { granny.look('oven_open', 'right'); } },
+      { r: async () => { granny.look('oven_open', 'right'); see([granny, OVS()], null, 900); } },
       'S3-R',
       { r: ovenOpen },
-      async () => { await jumpOut(); },
+      async () => { see([granny, OVS()], null, 600); await jumpOut(); },
       'S3-3',
       async () => { man.look('stand_front'); man.hop(14, 320); },
       'S3-4',
       async () => { granny.look('shocked'); granny.hop(10, 260); cue('xm_boing_cartoon', .5); },
       'S3-5',
-      async () => { grandpa.pos.style.opacity = ''; grandpa.look('point_r', 'right'); },
+      async () => { grandpa.pos.style.opacity = ''; grandpa.look('point_r', 'right'); see([grandpa], [man, granny], 1000); },
       'S3-6',
       async () => {
         cue('el_gb_run_out', .6); puffs(man, 900);
-        runTo(man, X(-140, 260), 1300, { look: 'run_a', to: 'left', ease: 'ease-in', amp: 6, period: 220, tilt: 8 }).then(() => hide(man));
+        see([[0, 60], grandpa], [granny], 1300, { z1: true });   // 세로: 문밖(왼쪽)으로 달려 나가는 진저브레드맨을 따라
+        runTo(man, -140, 1300, { look: 'run_a', to: 'left', ease: 'ease-in', amp: 6, period: 220, tilt: 8 }).then(() => hide(man));
         granny.look('stand_r', 'left'); grandpa.look('point_r', 'left');
       },
       'S3-7',
@@ -510,26 +607,30 @@
 
     /* 4장 집 앞 눈길: 집 문(배경 x 155~285)에서 진저브레드맨이 달려 나온다 */
     const ROAD = 530;
-    function outdoor(bg, lx) { T.clear(); bgImage(bg); S = {}; setView(lx); S.snow = snow(P ? 12 : 20); }
+    function outdoor(bg, lx) { T.clear(); bgImage(bg); S = {}; setView(lx); S.snow = snow(20); }   // 세로도 무대 전체에 같은 수(보이는 폭만 좁다)
     function s4() {
-      outdoor('gb_bg_yard_snow', X(500, 440));
-      fg('gb_fg_snowbank', X(820, 600), 600, HT.gb_fg_snowbank);
-      fg('gb_fg_fir_branch_r', X(940, 640), 210, HT.gb_fg_fir_branch_r);
+      outdoor('gb_bg_yard_snow', 500);
+      fg('gb_fg_snowbank', 820, 600, HT.gb_fg_snowbank);
+      fg('gb_fg_fir_branch_r', 940, 210, HT.gb_fg_fir_branch_r);
     }
     B[4] = [
       async () => {
         music(MUS[4]); cue('el_gb_snow_crunch', .5);
         put(T, man, 230, ROAD - 40, { look: 'run_a', to: 'right' }); puffs(man, 1500);
-        await runTo(man, X(600, 520), 1500, { amp: 6, period: 220, tilt: 8 });
+        see([[60, 300]], null, 0); follow(600, 1500);   // 세로: 집 문에서 달려 나오는 진저브레드맨을 따라
+        await runTo(man, 600, 1500, { amp: 6, period: 220, tilt: 8 });
         man.look('run_lookback', 'right');
-        put(T, granny, X(200, 300), ROAD, { look: 'reach_run', to: 'right' }); put(T, grandpa, X(90, 230), ROAD + 8, { look: 'reach_run', to: 'right' });
+        put(T, granny, 200, ROAD, { look: 'reach_run', to: 'right' }); put(T, grandpa, 90, ROAD + 8, { look: 'reach_run', to: 'right' });
         [granny, grandpa].forEach(a => { a.pos.animate([{ opacity: 0 }, { opacity: 1 }], 400); startRun(a, { amp: 4, period: 280, tilt: 4 }); });
         cue('el_gb_woodblock_slow', .35);
+        see([granny], [grandpa, man], 1000);   // 세로: 부르는 할머니와 할아버지(진저브레드맨은 되도록: 폰 세로는 셋이 한 화면에 안 들어와 반만 걸리지 않게 뺀다)
       },
       'S4-1',
+      () => { see([grandpa], [granny, man], 800); },
       'S4-2',
       async () => { [granny, grandpa].forEach(stopRun); },
       { p: async () => {
+        await see([man], [granny], 900);   // 세로: 누르기 직전 진저브레드맨
         const hz = zone(T.world, man.x, man.y - man.h / 2, 130, 180);
         T.world.appendChild(hz);
         const bob = man.body.animate([{ translate: '0 0' }, { translate: '0 -8px' }, { translate: '0 0' }], { duration: 700, iterations: Infinity });
@@ -541,28 +642,33 @@
       () => runPost(),
       async () => {
         cue('el_gb_woodblock_run', .5); puffs(man, 1400);
-        runTo(man, X(1150, 760), 1800, { look: 'run_a', to: 'right', amp: 6, period: 220, tilt: 8, ease: 'ease-in' }).then(() => hide(man));
-        runTo(granny, X(470, 420), 2400, { amp: 4, period: 280, tilt: 4 }).then(() => granny.look('pant', 'right'));
-        runTo(grandpa, X(340, 330), 2400, { amp: 4, period: 280, tilt: 4 });
+        runTo(man, 1150, 1800, { look: 'run_a', to: 'right', amp: 6, period: 220, tilt: 8, ease: 'ease-in' }).then(() => hide(man));
+        follow(1150, 1300);   // 세로: 달아나는 진저브레드맨을 따라 오른쪽 끝까지 → 화면을 벗어나면 헐떡이며 쫓는 할머니·할아버지에게로 돌아온다(S4-3)
+        { const t = tok; setTimeout(() => { if (alive(t)) see([[340 - 80, 470 + 85]], null, 1200); }, 1400); }
+        runTo(granny, 470, 2400, { amp: 4, period: 280, tilt: 4 }).then(() => granny.look('pant', 'right'));
+        runTo(grandpa, 340, 2400, { amp: 4, period: 280, tilt: 4 });
       },
       'S4-3',
       async () => {
+        follow(1100, 2700, null, 120);   // 세로: 뒤따라 달리는 할머니·할아버지가 화면을 지나간다
         granny.look('reach_run', 'right'); cue('el_gb_woodblock_slow', .35);
-        runTo(granny, X(1150, 760), 2600, { ease: 'ease-in', amp: 4, period: 280, tilt: 4 }).then(() => hide(granny));
-        await runTo(grandpa, X(1100, 740), 2700, { ease: 'ease-in', amp: 4, period: 280, tilt: 4 }); hide(grandpa);
+        runTo(granny, 1150, 2600, { ease: 'ease-in', amp: 4, period: 280, tilt: 4 }).then(() => hide(granny));
+        await runTo(grandpa, 1100, 2700, { ease: 'ease-in', amp: 4, period: 280, tilt: 4 }); hide(grandpa);
       },
     ];
 
     /* 5장 헛간: 문 안에서 도리깨질 → 진저브레드맨이 지나가며 뽐냄 → 줄이 길어짐 */
     function s5() {
-      outdoor('gb_bg_barn', X(500, 450));
-      put(T, thA, X(250, 330), 470, { look: 'work', to: 'right' });
-      put(T, thB, X(400, 450), 470, { look: 'work', to: 'right' });
-      fg('gb_fg_haybale', X(980, 650), 610, HT.gb_fg_haybale);
+      outdoor('gb_bg_barn', 500);
+      put(T, thA, 250, 470, { look: 'work', to: 'right' });
+      put(T, thB, 400, 470, { look: 'work', to: 'right' });
+      fg('gb_fg_haybale', 980, 610, HT.gb_fg_haybale);
+      see([thA, thB], null, 0);   // 세로: 헛간 문 안 탈곡하는 두 사람
     }
     /* 진저브레드맨이 왼쪽에서 달려 들어와 멈춘다 */
-    async function enterMan(x, y = ROAD) {
-      put(T, man, X(-120, LX - 260), y, { look: 'run_a', to: 'right' }); puffs(man, 1200);
+    async function enterMan(x, y = ROAD, want = null) {
+      put(T, man, -120, y, { look: 'run_a', to: 'right' }); puffs(man, 1200);
+      if (want !== false) follow(x, 1500, want);   // 세로: 들어오는 진저브레드맨을 따라(도착 자리). false 면 카메라는 그대로(7장: 소를 보는 동안 들어온다)
       cue('el_gb_woodblock_run', .45);
       await runTo(man, x, 1500, { amp: 6, period: 220, tilt: 8, ease: 'ease-out' });
     }
@@ -570,7 +676,8 @@
     function exitAll(runners, y = ROAD + 10) {
       cue('el_gb_woodblock_run', .5); puffs(man, 1400);
       man.look('run_a', 'right');
-      runTo(man, X(1160, LX + 300), 1700, { amp: 6, period: 220, tilt: 8, ease: 'ease-in' }).then(() => hide(man));
+      runTo(man, 1160, 1700, { amp: 6, period: 220, tilt: 8, ease: 'ease-in' }).then(() => hide(man));
+      follow(1160, 1700);   // 세로: 달아나는 진저브레드맨을 따라 오른쪽 끝으로. 쫓는 줄(크기 그대로)이 그 화면을 지나간다
       chase(runners, y, { delay: 500, dur: 3600, gap: 125 });
     }
     B[5] = [
@@ -578,11 +685,12 @@
         music(MUS[5]);
         const flail = setInterval(() => { [thA, thB].forEach((a, i) => setTimeout(() => a.body.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(4deg)' }, { transform: 'rotate(0)' }], 300), i * 200)); }, 700);
         cue('el_gb_flail', .5); S.iv = flail;
-        enterMan(X(680, 560));
+        enterMan(680, ROAD, [thB]);
       },
       'S5-1',
-      async () => { clearInterval(S.iv); cue('xm_ding_bell', .35); [thA, thB].forEach(a => { a.look('look_r', 'right'); a.hop(6, 240); }); man.look('taunt_stand', 'left'); },
+      async () => { clearInterval(S.iv); cue('xm_ding_bell', .35); [thA, thB].forEach(a => { a.look('look_r', 'right'); a.hop(6, 240); }); man.look('taunt_stand', 'left'); see([thA, thB], [man], 900); },
       'S5-2',
+      () => { see([man], [thB], 900); },
       'S5-3',
       () => runPre(),
       'RUN',
@@ -598,23 +706,24 @@
 
     /* 6장 들판: 왼쪽 갈대 앞에서 마른 풀 베기 */
     function s6() {
-      outdoor('gb_bg_field', X(500, 420));
-      put(T, moA, X(210, 310), 520, { look: 'work', to: 'right' });
-      put(T, moB, X(360, 420), 528, { look: 'work', to: 'right' });
-      fg('gb_fg_reeds', X(40, 240), 610, HT.gb_fg_reeds);
-      fg('gb_fg_snowbank', X(760, 560), 610, HT.gb_fg_snowbank);
+      outdoor('gb_bg_field', 500);
+      put(T, moA, 210, 520, { look: 'work', to: 'right' });
+      put(T, moB, 360, 528, { look: 'work', to: 'right' });
+      fg('gb_fg_reeds', 40, 610, HT.gb_fg_reeds);
+      fg('gb_fg_snowbank', 760, 610, HT.gb_fg_snowbank);
+      see([moA, moB], null, 0);   // 세로: 갈대 앞 풀 베는 두 사람
     }
     B[6] = [
       async () => {
         music(MUS[6]);
         S.iv = setInterval(() => { [moA, moB].forEach((a, i) => setTimeout(() => a.body.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-3deg)' }, { transform: 'rotate(0)' }], 320), i * 220)); }, 760);
         cue('el_gb_scythe', .5);
-        enterMan(X(700, 560));
+        enterMan(700, ROAD, false); see([moA, moB], [[650, 750]], 1500);   // 세로: '들판에서 풀을 베고 있었어요' — 풀 베는 두 사람(진저브레드맨은 되도록)
       },
       'S6-1',
-      async () => { clearInterval(S.iv); cue('xm_ding_bell', .35); moA.look('look_r', 'right'); moB.look('look_r', 'right'); moA.hop(6, 240); },
+      async () => { clearInterval(S.iv); cue('xm_ding_bell', .35); moA.look('look_r', 'right'); moB.look('look_r', 'right'); moA.hop(6, 240); see([moA, moB], [man], 900); },
       'S6-2',
-      async () => { man.look('run_lookback', 'right'); },
+      async () => { man.look('run_lookback', 'right'); see([man], [moB], 900); },
       'S6-3',
       () => runPre(),
       'RUN',
@@ -630,17 +739,18 @@
 
     /* 7장 소: 울타리 앞 건초 더미 옆에서 우물우물 → 비교(빠르다, 느리다) */
     function s7() {
-      outdoor('gb_bg_pasture', X(500, 440));
-      stand(T, T.world, 'gb_prop_haystack_snow', X(95, 300), 520);
-      put(T, cow, X(250, 400), 540, { look: 'graze', to: 'left' });
-      fg('gb_fg_fence_post', X(985, 650), 610, HT.gb_fg_fence_post);
+      outdoor('gb_bg_pasture', 500);
+      stand(T, T.world, 'gb_prop_haystack_snow', 95, 520);
+      put(T, cow, 250, 540, { look: 'graze', to: 'left' });
+      fg('gb_fg_fence_post', 985, 610, HT.gb_fg_fence_post);
+      see([[cow.x - 230, cow.x + 230]], null, 0);   // 세로: 건초를 먹는 소(그림이 화면 폭만큼 커서 몸통 범위로)
     }
     B[7] = [
-      async () => { music(MUS[7]); cue('el_gb_cow_munch', .5); enterMan(X(720, 560)); },
+      async () => { music(MUS[7]); cue('el_gb_cow_munch', .5); enterMan(720, ROAD, false); },
       'S7-1',
-      async () => { cow.look('look_r', 'right'); cue('el_gb_cow_bell', .4); },
+      async () => { cow.look('look_r', 'right'); cue('el_gb_cow_bell', .4); see([[cow.x - 150, cow.x + cow.w * cow.scale / 2]], [man], 1000); },   // 세로: 고개를 든 소(머리는 오른쪽)와 진저브레드맨 쪽
       'S7-2',
-      async () => { man.look('taunt_stand', 'left'); },
+      async () => { man.look('taunt_stand', 'left'); see([man], [[cow.x + 40, cow.x + cow.w * cow.scale / 2]], 1000, { skip: [cow] }); },   // 세로: 뽐내는 진저브레드맨과 소 머리
       'S7-3',
       () => runPre(),
       'RUN',
@@ -648,15 +758,16 @@
       async () => {
         /* 비교 보여 주기: 소는 느릿느릿(0.4), 진저브레드맨은 쌩쌩(1.0) 2초 — 둘 다 화면 안에 남는다 */
         cue('el_gb_cow_steps', .45); cue('el_gb_woodblock_run', .4);
-        const c7 = runTo(cow, cow.x + X(80, 40), 2400, { look: 'run', to: 'right', amp: 3, period: 500, tilt: 3, ease: 'linear' }).then(() => cow.look('look_r', 'right'));
-        put(T, man, man.x - X(260, 150), man.y, { look: 'run_a', to: 'right' }); puffs(man, 1000);
-        const m7 = runTo(man, X(800, 600), 1100, { amp: 6, period: 220, tilt: 8, ease: 'ease-out' }).then(() => man.look('stand_front'));
+        const c7 = runTo(cow, cow.x + 80, 2400, { look: 'run', to: 'right', amp: 3, period: 500, tilt: 3, ease: 'linear' }).then(() => cow.look('look_r', 'right'));
+        put(T, man, man.x - 260, man.y, { look: 'run_a', to: 'right' }); puffs(man, 1000);
+        const m7 = runTo(man, 800, 1100, { amp: 6, period: 220, tilt: 8, ease: 'ease-out' }).then(() => man.look('stand_front'));
+        see([[750, 850]], [[cow.x + 80, cow.x + 260]], 1100, { skip: [cow] });   // 세로: 쌩쌩 앞선 진저브레드맨과 뒤에 느릿느릿 소 머리(도착 자리)
         S.cmp7 = Promise.all([c7, m7]).catch(() => {});   // 고르기 판은 둘 다 멈춘 자리에서 만든다(달리는 중이면 판이 옛 자리에 생겨 소 판과 겹쳤다, 2026-11-28 검수)
       },
       'S7-4',
       { p: async () => {
         await sleep(400); if (S.cmp7) await S.cmp7;
-        const zc = pickZone(cow, 'cow', P ? { dx: -.15, fw: .6 } : {}), zm = pickZone(man, 'man');   // 세로: 소 판을 엉덩이 쪽으로 좁혀 진저브레드맨 판과 떨어뜨린다
+        const zc = pickZone(cow, 'cow'), zm = pickZone(man, 'man');   // 세로도 가로 자리라 소 판과 진저브레드맨 판이 떨어져 있다(옛 세로 전용 판 좁히기는 없앴다)
         const opts = [{ el: zc, ok: false, onWrong: async () => { cue('xm_boop_soft', .45); await wiggle(zc); await say('S7-W'); } }, { el: zm, ok: true }];
         await T.ask(line('S7-A'), () => T.choose(opts, { prompt: line('S7-A') }));
         zc.remove(); zm.remove();
@@ -673,33 +784,37 @@
 
     /* 8장 돼지와 긴 줄: 우리(배경 왼쪽) → 울타리 뛰어넘기 → 멀리 빠져 줄 전체(같은 비율로 작게) → 맨 뒤 고르기 */
     const LINE = () => {   // [배우, 자세, x] 앞(오른쪽) → 뒤(왼쪽). 맨 뒤 = 할머니
-      const xs = P ? [752, 712, 588, 535, 495, 458, 422, 386, 348] : [920, 835, 700, 615, 545, 475, 405, 335, 265, 175];   // 돼지와 소 사이를 띄워 고르기 판이 겹치지 않게(2026-11-28 검수)
+      const xs = [920, 835, 700, 615, 545, 475, 405, 335, 265, 175];   // 세로도 가로와 같은 자리(카메라가 줄을 따라 훑는다)   // 돼지와 소 사이를 띄워 고르기 판이 겹치지 않게(2026-11-28 검수)
       return [[man, 'run_lookback'], [pig, 'run'], [cow, 'run'], [moA, 'reach_run'], [moB, 'reach_run'], [thA, 'reach_run'], [thB, 'reach_run'], [grandpa, 'reach_run'], [granny, 'reach_run']].map((r, i) => [...r, xs[i]]);
     };
     const lineY = x => 560 - (x - 100) * .2;   // 길이 왼쪽 아래 → 오른쪽 위로 오른다
     function s8() {
-      outdoor('gb_bg_pigpen_hill', X(500, 330));
-      put(T, pig, X(185, 220), 455, { look: 'peek_fence', to: 'right' });
-      S.fence = stand(T, T.world, 'gb_prop_pigpen_fence', X(185, 220), 470);
-      fg('gb_fg_snowbank', X(150, 320), 612, HT.gb_fg_snowbank);
+      outdoor('gb_bg_pigpen_hill', 500);
+      put(T, pig, 185, 455, { look: 'peek_fence', to: 'right' });
+      S.fence = stand(T, T.world, 'gb_prop_pigpen_fence', 185, 470);
+      fg('gb_fg_snowbank', 150, 612, HT.gb_fg_snowbank);
+      see([pig], [fenceSpan()], 0);   // 세로: 우리 울타리 너머 돼지
     }
     const lineUp = () => {
-      setView(X(500, 520));
-      const sc = X(.56, .4);
-      LINE().forEach(([a, k, x], i) => { put(T, a, x, lineY(x) - (P ? 30 : 0), { look: k, to: 'right', s: sc }); startRun(a, { amp: 3, period: a === cow ? 500 : a === pig ? 180 : 260 + i * 7, tilt: 3 }); });
+      setView(500);
+      const sc = .56;   // 멀리 빠진 줄: 모두 같은 비율로 함께 작게(세로도 가로와 같은 크기·자리, CLAUDE.md §4-1)
+      LINE().forEach(([a, k, x], i) => { put(T, a, x, lineY(x), { look: k, to: 'right', s: sc }); startRun(a, { amp: 3, period: a === cow ? 500 : a === pig ? 180 : 260 + i * 7, tilt: 3 }); });
       if (S.fence) S.fence.style.display = 'none';
+      see([man, pig], [cow], 0);   // 세로: 줄 맨 앞(진저브레드맨)에서 시작해 뒤로 훑는다
     };
+    const fenceSpan = () => [185 - 120, 185 + 120];
     B[8] = [
-      async () => { music(MUS[8]); pig.hop(8, 260); enterMan(X(560, 470)); },
+      async () => { music(MUS[8]); pig.hop(8, 260); enterMan(560, ROAD, false); see([pig], [[560 - 50, 560 + 50]], 1500); },   // 세로: 울타리 너머 돼지와 그 앞에 멈추는 진저브레드맨
       'S8-1',
       async () => {
         pig.look('jump_over', 'right'); cue('el_gb_fence_hop', .55);
-        const jx = X(120, 70);
+        const jx = 120;
         await pig.pos.animate([{ transform: `translate(${pig.x}px,${pig.y}px) scale(-1,1)` }, { transform: `translate(${pig.x + jx / 2}px,${pig.y - 50}px) scale(-1,1)`, offset: .5 }, { transform: `translate(${pig.x + jx}px,${ROAD}px) scale(-1,1)` }], { duration: 700, easing: 'ease-in-out' }).finished;
         pig.place(pig.x + jx, ROAD); pig.look('run', 'right');
+        see([pig], [man], 900);
       },
       'S8-2',
-      async () => { man.look('run_lookback', 'right'); },
+      async () => { man.look('run_lookback', 'right'); see([man], [pig], 900); },
       'S8-3',
       () => runPre(),
       'RUN',
@@ -709,6 +824,7 @@
         cue('el_gb_chime_pullback', .5);
         await T.sceneCard('', lineUp);
         cue('el_gb_long_line_run', .45);
+        see([granny], [grandpa, thB], 3400, { z1: true });   // 세로: '줄이 아주 길어졌어요' — 맨 앞에서 맨 뒤(할머니)까지 천천히 훑는다
       },
       'S8-4',
       { p: async () => {
@@ -721,25 +837,32 @@
         await T.ask(line('S8-A'), () => T.choose(opts, { prompt: line('S8-A') }));
         opts.forEach(o => o.el.remove()); pick.forEach(a => startRun(a, { amp: 3, period: 260, tilt: 3 }));
         granny.hop(14, 300); setTimeout(() => man.hop(14, 300), 300); cue('xm_triangle_ta_da', .45);
+        see([man, pig], null, 3200, { z1: true });   // 세로: '맨 뒤는 할머니, 맨 앞은 진저브레드맨' — 뒤에서 앞으로 천천히
         await say('S8-5');
         void L8;
       } },
+      { r: () => { see([man, pig], null, 3200, { z1: true }); } },   // 읽어 주기 '맨 앞은 진저브레드맨, 맨 뒤는 할머니'
       'S8-R',
       async () => { ALL.forEach(stopRun); await cutPic('gb_cut_chase_line'); },
     ];
 
     /* 9장 숲가 여우: 오른쪽 큰 나무 아래 여우(누움) — 처음으로 마주 본다 */
-    const TREE = X(780, 600);
+    const TREE = 780;
     function s9() {
-      outdoor('gb_bg_forest_edge', X(500, 470));
+      outdoor('gb_bg_forest_edge', 500);
       put(T, fox, TREE, 540, { look: 'lie', to: 'left' });
-      fg('gb_fg_fir_branch_l', X(70, 330), 230, HT.gb_fg_fir_branch_l);
+      fg('gb_fg_fir_branch_l', 70, 230, HT.gb_fg_fir_branch_l);
+      see([fox], null, 0);   // 세로: 나무 아래 누운 여우
     }
+    /* 9~10장 세로: 여우와 진저브레드맨을 함께(2026-12-08 지시). 누운·기지개 여우는 그림이 넓어 머리 쪽(왼쪽을 볼 때 왼쪽)까지를 '꼭' 넣는다 */
+    const foxHead = () => { const hw = fox.w * fox.scale / 2, lft = fox.want === 'left'; return lft ? [fox.x - hw, fox.x + hw * .25] : [fox.x - hw * .25, fox.x + hw]; };
+    const seeFM = (dur = 900) => see([man, foxHead()], [fox], dur, { skip: [fox] });
     B[9] = [
       async () => {
         music(MUS[9]);
-        put(T, man, X(-120, 230), ROAD, { look: 'run_a', to: 'right' }); puffs(man, 1200); cue('el_gb_woodblock_run', .45);
-        await runTo(man, X(360, 380), 1500, { amp: 6, period: 220, tilt: 8, ease: 'ease-out' });
+        put(T, man, -120, ROAD, { look: 'run_a', to: 'right' }); puffs(man, 1200); cue('el_gb_woodblock_run', .45);
+        follow(385, 1800, [foxHead()], 70, { skip: [fox] });   // 세로: 달려오는 진저브레드맨을 따라 여우 앞까지(도착 자리)
+        await runTo(man, 360, 1500, { amp: 6, period: 220, tilt: 8, ease: 'ease-out' });
         man.look('skid', 'right'); cue('el_gb_skid', .55); puffs(man, 500);
         await man.move(man.x + 25, man.y, 300, 'ease-out');
         cue('el_gb_fox_bass', .55);
@@ -749,25 +872,27 @@
       'S9-2',
       async () => { man.look('taunt_stand', 'right'); fox.look('ear_up', 'left'); cue('el_gb_ear_ting', .5); },
       'S9-3',
-      () => runPre(),
+      () => runPre(man, [foxHead()], { skip: [fox] }),
       'RUN',
       () => { runPost(); man.look('taunt_stand', 'right'); },
-      async () => { fox.look('stretch', 'left'); cue('el_gb_stretch', .5); },
+      async () => { fox.look('stretch', 'left'); cue('el_gb_stretch', .5); seeFM(); },
       'S9-4',
+      () => { seeFM(); },
       'S9-5',
-      async () => { fox.look('stand_l', 'left'); },
+      async () => { fox.look('stand_l', 'left'); seeFM(); },
       'S9-6',
-      async () => { fox.look('stretch', 'left'); cue('el_gb_stretch', .4); await sleep(500); await runTo(fox, X(600, 520), 1400, { look: 'stand_l', to: 'left', amp: 2, period: 380, tilt: 1 }); },   // 천천히 일어나 다가온다
+      async () => { fox.look('stretch', 'left'); cue('el_gb_stretch', .4); await sleep(500); see([man, [600 - 125, 600 + 125]], null, 1400); await runTo(fox, 600, 1400, { look: 'stand_l', to: 'left', amp: 2, period: 380, tilt: 1 }); },   // 천천히 일어나 다가온다
       'S9-7',
       async () => { await cutPic('gb_cut_fox_stretch'); },
     ];
 
     /* 10장 여우가 가장 빨랐어요: 진저브레드맨이 여우 옆을 지나 오른쪽으로 → 여우가 순식간에 앞질러 가로막음 → 입 벌림(이빨 없음) → 눈가루가 화면을 덮음 */
     function s10() {
-      outdoor('gb_bg_forest_edge', X(500, 560));
-      put(T, man, X(300, 380), ROAD, { look: 'taunt_stand', to: 'right' });
-      put(T, fox, X(600, 520), 540, { look: 'stand_l', to: 'left' });
-      fg('gb_fg_fir_branch_l', X(70, 330), 230, HT.gb_fg_fir_branch_l);
+      outdoor('gb_bg_forest_edge', 500);
+      put(T, man, 300, ROAD, { look: 'taunt_stand', to: 'right' });
+      put(T, fox, 600, 540, { look: 'stand_l', to: 'left' });
+      fg('gb_fg_fir_branch_l', 70, 230, HT.gb_fg_fir_branch_l);
+      see([man, fox], null, 0);
     }
     /* 눈가루 덮기: 흰 둥근 조각 40개가 아래에서 위로 퍽 → 덮였다가 흩어짐(코드 파티클) */
     /* 눈가루 퍽(10장): 먹는 모습은 보이지 않게 여우와 진저브레드맨 둘레만 눈 조각이 잠깐 덮는다.
@@ -800,23 +925,25 @@
       async () => {
         music(MUS[10]); cue('el_gb_woodblock_run', .5); puffs(man, 2000);
         fox.look('stand_l', 'left');
-        const run1 = runTo(man, X(720, 640), 2000, { look: 'run_worried', to: 'right', amp: 6, period: 220, tilt: 8, ease: 'linear', keep: true });
+        see([fox, [720 - 60, 720 + 60]], null, 2000, { z1: true });   // 세로: 여우 옆을 지나가는 진저브레드맨을 따라(도착 자리)
+        const run1 = runTo(man, 720, 2000, { look: 'run_worried', to: 'right', amp: 6, period: 220, tilt: 8, ease: 'linear', keep: true });
         await sleep(1300); fox.look('stand_l', 'right');   // 지나가는 진저브레드맨을 따라 고개를 돌린다
         await run1;
       },
       async () => {   // 여우가 달리기 시작: 뒤에서 순식간에 앞지른다(진저브레드맨보다 빠르게)
         cue('el_gb_fox_zoom', .6);
         put(T, fox, fox.x, 540, { look: 'run', to: 'right' });
-        runTo(fox, X(845, 750), 700, { amp: 1, period: 200, tilt: 2, ease: 'ease-in' });
+        runTo(fox, 845, 700, { amp: 1, period: 200, tilt: 2, ease: 'ease-in' });
         man.move(man.x + 30, man.y, 700);
+        see([[690, 930]], null, 800, { z1: true });   // 세로: 앞지르는 여우와 진저브레드맨(도착 자리)
       },
       'S10-1',
       async () => { man.look('run_worried', 'right'); man.hop(6, 200); },
       'S10-2',
       async () => {
         musicStop(1.2);   // 잡히는 순간부터 음악을 쉰다(PLAN 판단 12 확정)
-        fox.look('block_front'); fox.place(X(850, 740), 540); cue('el_gb_block_thump', .6);
-        stopRun(man); man.look('caught_front'); man.place(X(745, 650), ROAD); man.hop(10, 220);
+        fox.look('block_front'); fox.place(850, 540); cue('el_gb_block_thump', .6);
+        stopRun(man); man.look('caught_front'); man.place(745, ROAD); man.hop(10, 220);
       },
       'S10-3',
       'S10-4',   // "잡았다!" 뒤에 와앙 → 눈가루 퍽(기획서 장면표 순서. 2026-11-28 눈가루를 짧게 줄이며 '잡았다' 앞에서 뒤로 옮김: 앞에 두면 진저브레드맨이 대사 전에 사라져 보였다)
@@ -836,26 +963,29 @@
     /* 11장 눈 내리는 저녁: 여우는 오른쪽 숲으로, 쫓던 모두는 숲가에 멈춰 헐떡 → 집으로 → 창에 불 */
     const WIN11 = [bgX(170), bgY(545)];   // 배경 왼쪽 아래 작은 집 창
     function s11() {
-      T.clear(); bgImage('gb_bg_evening_hill'); S = {}; setView(X(500, 470)); S.snow = snow(P ? 14 : 24, true);
-      put(T, fox, X(720, 600), 520, { look: 'walk_away', to: 'right', s: .8 });
-      fg('gb_fg_fir_sil', X(0, 240), 610, HT.gb_fg_fir_sil);
+      T.clear(); bgImage('gb_bg_evening_hill'); S = {}; setView(500); S.snow = snow(24, true);
+      put(T, fox, 720, 520, { look: 'walk_away', to: 'right', s: .8 });
+      fg('gb_fg_fir_sil', 0, 610, HT.gb_fg_fir_sil);
+      see([fox], null, 0);   // 세로: 숲으로 가는 여우
     }
-    const ARRIVE = () => (P ? [[granny, 560], [grandpa, 495], [thA, 440], [thB, 395], [moA, 350], [moB, 305], [cow, 250], [pig, 420]] : [[granny, 690], [grandpa, 610], [thA, 530], [thB, 465], [moA, 400], [moB, 335], [cow, 175], [pig, 470]]);
+    const ARRIVE = () => [[granny, 690], [grandpa, 610], [thA, 530], [thB, 465], [moA, 400], [moB, 335], [cow, 175], [pig, 470]];   // 세로도 가로와 같은 자리·크기
     B[11] = [
       async () => {
         music(MUS[11]); cue('el_gb_fox_leave', .45);
-        runTo(fox, X(1150, 800), 6500, { amp: 2, period: 420, tilt: 0, ease: 'linear' }).then(() => hide(fox));
+        runTo(fox, 1150, 6500, { amp: 2, period: 420, tilt: 0, ease: 'linear' }).then(() => hide(fox));
+        see([[880, 1000]], null, 3000, { z1: true });   // 세로: 느릿느릿 사라지는 여우를 따라
       },
       'S11-1',
       async () => {
         cue('el_gb_pant_slow', .5);
-        const sc = X(.66, .58);
+        const sc = .66;
         ARRIVE().forEach(([a, x], i) => {
           const pk = a === cow ? 'run' : a === pig ? 'run' : 'reach_run';
           put(T, a, x - 420, a === pig ? 560 : 535 - (i % 2) * 8, { look: pk, to: 'right', s: a === pig ? sc * .95 : sc });
           runTo(a, x, 1800 + i * 80, { amp: 3, period: 280, tilt: 4, ease: 'ease-out' }).then(() => a.look('pant', 'right'));
         });
         T.world.appendChild(pig.pos);
+        see([[610 - 70, 690 + 70]], [[300, 540]], 2000, { z1: true });   // 세로: 숲가에 모여 헐떡이는 사람들(할머니·할아버지 꼭, 도착 자리)
         await sleep(2000);
       },
       'S11-2',
@@ -864,7 +994,7 @@
       async () => { grandpa.look('shrug_l'); cue('el_gb_oops_xylo', .4); granny.look('stand_l_sad', 'left'); },
       'S11-4',
       async () => {
-        grandpa.look('arm_granny', 'left'); grandpa.place(granny.x + X(70, 55), grandpa.y);
+        grandpa.look('arm_granny', 'left'); grandpa.place(granny.x + 70, grandpa.y);
         cue('xm_wind_chime_snow', .4);
         ARRIVE().forEach(([a], i) => { if (a === granny || a === grandpa) return; const k = a === cow || a === pig ? 'run' : 'reach_run'; setTimeout(() => runTo(a, a.x - 600, 4200, { look: k, to: 'left', amp: 3, period: 300, tilt: 3, ease: 'ease-in' }).then(() => hide(a)), 300 + i * 120); });
       },
@@ -874,7 +1004,9 @@
         const gl = glow(T, T.bg, WIN11[0], WIN11[1], 90, '#F2B366', .95);
         gl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1600, fill: 'forwards', delay: 900 });
         setTimeout(() => cue('el_gb_window_ding', .55), 900);
-        T.camTo(X(WIN11[0] + 120, 400), WIN11[1] - 60, 1.15, 2400);
+        if (camBusy) camSync();   // 세로: 앞 시점 이동이 도는 중이면 지금 자리에서 이어 간다(가로는 늘 0)
+        camC = WIN11[0] + 120; camZ = 1.15; lastSee = [[[WIN11[0] - 40, WIN11[0] + 160]], null, {}];
+        T.camTo(WIN11[0] + 120, WIN11[1] - 60, 1.15, 2400);
       },
       'S11-6',
       async () => { cue('xm_xylo_down3', .45); await sleep(1500); await cutPic('gb_cut_snow_evening'); },   // 기획 §7 컷 '11 끝'(2026-11-28 다시 그려 붙임)
@@ -923,7 +1055,7 @@
       /* 녹음이 없는 줄: readPlay 는 바로 건너뛰므로(recordedOnly) 말풍선만 읽을 만큼 띄운다(TTS 없음). 녹음이 있으면 엔진 그대로 */
       const RW = Object.create(T);
       const hasClip = t => { try { const en = typeof englishOn === 'function' && englishOn(); return en ? !!(NARRATION_CLIPS_EN[t] && NARRATION_CLIPS_EN[t].c) : !!(typeof NARRATION_CLIPS !== 'undefined' && NARRATION_CLIPS[t]); } catch (e) { return false; } };
-      RW.say = (text, o = {}) => (hasClip(text) ? T.say(text, o) : T.say(text, { ...o, recordedOnly: false }));
+      RW.say = (text, o = {}) => { spkSee(text); return hasClip(text) ? T.say(text, o) : T.say(text, { ...o, recordedOnly: false }); };   // 세로: 말하는 인물이 화면 밖이면 그쪽으로(기다리지 않음)
       /* RUN 줄은 효과 글자도 함께 */
       try {
         const rr = await T.readPlay.call(RW, R);
