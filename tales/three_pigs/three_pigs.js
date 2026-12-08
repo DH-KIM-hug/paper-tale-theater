@@ -354,7 +354,14 @@
         const i = pigIdx(n), nm = n;
         let a;
         if (key === 'meadow') a = sprite(nm + '_base', [500, 650, 800][i], 215);
-        else if (mode === 'build') { const c = KIND[kind]; a = sprite(c.build, BL.pigX, c.pigH * BL.pigS, BL.pigY); }
+        else if (mode === 'build') {
+          const c = KIND[kind];
+          if (c.n === i + 1) a = sprite(c.build, BL.pigX, c.pigH * BL.pigS, BL.pigY);   // 짓는 돼지
+          else {   // 놀리러 온 형(2026-12-09: 예전엔 형들도 짓는 돼지 그림으로 만들어 셋째가 셋으로 보였다). 놀이 모드와 같은 노는 그림·같은 크기(첫째 245, 둘째 214)
+            const kk = Object.values(KIND).find(v => v.n === i + 1);
+            a = sprite(kk.play, x, kk.playH * BL.pigS, BL.pigY); a.face('left');
+          }
+        }
         else if (mode === 'blow') a = sprite(nm + '_base', hx - 70 + (n === 'pig1' ? 0 : 1) * 140, 215, hy);
         else if (key === 'brick_in') a = sprite(nm + '_base', [300, 440, 580][i], 210);
         else if (key === 'chimney' || key === 'sunset') a = sprite(nm + '_base', [380, 500, 620][i], 140, 548);
