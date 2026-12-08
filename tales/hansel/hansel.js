@@ -29,7 +29,7 @@
   const BGBOX = { x: -40, y: -24, w: 1080, h: 1080 * 992 / 1760 };
   const INK = '#2E241C';
 
-  let SC = 1; /* 세로 화면(폭이 좁다)에서는 그림을 조금 줄인다 */
+  const SC = 1; /* 그림 배율(2026-12-08 세로 화면도 가로와 같은 크기. 예전 세로 .8배는 없앴다) */
   function mk(T, poses) {
     const looks = {};
     const a = T.actor(T.world, -400, GROUND, g => {
@@ -39,14 +39,14 @@
           T.el('rect', { x: -w / 2, y: -h, width: w, height: h, rx: Math.min(12, h / 4), fill: NEWART[f][1], opacity: .92 }, wrap);
           if (h > 40) T.el('text', { x: 0, y: -h / 2, 'text-anchor': 'middle', 'font-size': Math.round(h * .1), fill: INK }, wrap).textContent = NEWART[f][2];
         } else T.el('image', { href: AS + 'hg_' + f + '.webp', x: -w / 2 + ox * w, y: -h, width: w, height: h, preserveAspectRatio: 'none' }, wrap);
-        wrap.style.display = 'none'; looks[k] = { wrap, h, nat };
+        wrap.style.display = 'none'; looks[k] = { wrap, h, nat, w, ox };
       });
     });
     a.want = 'left';
     a.turn = d => { a.want = d; a.face(looks[a.cur].nat === d ? 'left' : 'right'); };
     a.look = (k, d) => {
       Object.entries(looks).forEach(([n, l]) => { l.wrap.style.display = n === k ? '' : 'none'; });
-      a.cur = k; a.h = looks[k].h; a.turn(d || a.want);
+      a.cur = k; a.h = looks[k].h; a.w = looks[k].w; a.ox = looks[k].ox * looks[k].w; a.turn(d || a.want);
     };
     a.look(Object.keys(poses)[0]);
     return a;
@@ -128,8 +128,88 @@
     { const sc0 = T.sceneCard; if (sc0) T.sceneCard = function (...a) { stopAmb(.5); return sc0.apply(this, a); }; } // 장면이 바뀌면 배경 소리를 끈다
     const fx = document.getElementById('fxL'); if (fx) fx.style.pointerEvents = 'none'; /* 말풍선·효과 글자는 누름을 받지 않는다 */
     const tr = T.tr;
-    const P = T.viewWidth() < 990; /* 세로 화면은 가운데 좁은 폭만 보인다 */
-    SC = P ? .8 : 1;
+    /* ---------- 세로 화면 시점 (2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동') ----------
+       세로(slice)는 무대 1000x560 을 높이에 맞추고 양옆을 잘라 보이는 폭(T.viewWidth(): 폰 약 430~500, 아이패드 약 780)만 보인다.
+       예전에는 세로 전용 좌표 L(가로, 세로)·.8배로 물건을 가운데로 모았는데, 배경(집·문틀·과자 집·화덕)과 어긋나고 헨젤을 감추기도 했다.
+       이제 인물·소품은 가로와 같은 자리·같은 크기에 두고, 장면 시작과 사건이 바뀔 때 카메라만 사건 쪽으로 옮긴다(see).
+       가로(meet)에서는 아무것도 하지 않는다. 본보기: tales/elves_shoemaker·lion_mouse 의 see */
+    const QS = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
+    const P = () => T.viewWidth() < 990;
+    const VPAD = 6;
+    let ALL = [];   // 반 걸림 검사 대상(배우를 만든 뒤 채운다)
+    let aim = { c: 500, z: 1 };   // 세로에서 카메라가 향하는 곳(이동 중이어도 도착 자리)
+    const shown = a => !!(a && a.pos && a.pos.isConnected && a.pos.style.display !== 'none');
+    /* 배우 폭: 지금 자세 그림 폭 × 배율(발 기준 가운데, ox 만큼 옮긴 그림은 그만큼) */
+    const actorSpan = a => { const s = a.scale || 1, f = a.flip || 1, hw = (a.w || 80) * s / 2, cx = a.x + f * s * (a.ox || 0); return [cx - hw, cx + hw]; };
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.body && it.pos) { if (!shown(it) || (other && +getComputedStyle(it.pos).opacity < .05)) return null; return actorSpan(it); }
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    /* 배우 a 가 x 에 섰을 때의 폭(움직이는 중인 인물은 도착 자리로 잰다) */
+    const at = (a, x) => { const s = actorSpan(a); return [s[0] - a.x + x, s[1] - a.x + x]; };
+    let lastSee = null;
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      /* 반만 걸린 인물: 다 넣을 수 있으면 넣고, 아니면 다 뺀다(꼭 보일 것은 지킨다) */
+      const others = ALL.filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const k of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, k); if (!r.bad) return { c: r.c, z: k }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    /* see(꼭, 되도록, 시간, o): '꼭'(인물·[왼, 오] 범위)이 모두 화면 안에 들어오게 하고 남는 폭은 '되도록' 쪽으로 기울인다. 확대 1 로 옆으로만 옮긴다(전체 축소 없음).
+       읽어 주기에서 화면이 꺼져 있거나 바로 놓는 중이면 기다리지 않고 바로 옮긴다(낭독을 막지 않는다) */
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      if (!union(must)) return Promise.resolve();
+      lastSee = [must, want, o];
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      aim = { c, z };
+      if (QS.get('camlog')) (window.__hgCam = window.__hgCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want) });   // 검수용(?camlog=1)
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(엔진 camTo 는 마지막으로 끝난 자리에서 출발하므로 겹치면 화면이 튄다) */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) T.camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (T.reading() && (document.hidden || T.readInstant()))) { T.camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (P()) { if (lastSee) { const v = seeCZ(...lastSee); aim = v; T.camSnap(v.c, 280, v.z); } } else T.camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
+    /* 세로: 효과 글자가 보이는 폭 밖에 뜨지 않게 x 를 안으로 당긴다. 가로는 그대로 */
+    const popX = (x, m = 64) => { if (!P()) return x; const hw = T.viewWidth() / aim.z / 2; return Math.max(aim.c - hw + m, Math.min(aim.c + hw - m, x)); };
+    const pop = (x, y, t) => T.pop(popX(x), y, t);
+    /* 누르는 영역: 세로에서 화면 짧은 변 90px 이상(무대 1단위가 화면 몇 px 인지 재서 투명 판을 키운다, §2). 가로는 그림 그대로 */
+    const UPX = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; return /meet/.test(sv.getAttribute('preserveAspectRatio') || '') ? Math.min(r.width / 1000, r.height / 560) : Math.max(r.width / 1000, r.height / 560); } catch (e) { return 1; } };
+    const padHit = a => {
+      let r = a._pad; if (!r) r = a._pad = T.el('rect', { fill: 'rgba(0,0,0,0)' }, a.body);
+      if (!P()) { r.style.display = 'none'; return a.pos; }
+      const s = a.scale || 1, m = 90 / UPX() / s, w = Math.max(a.w || 80, m), h = Math.max(a.h || 80, m);
+      Object.entries({ x: -w / 2 + (a.ox || 0), y: -h, width: w, height: h }).forEach(([k, v]) => r.setAttribute(k, v)); r.style.display = '';
+      return a.pos;
+    };
     /* 층 소품(VISUAL_PLAN §3~§12): 누름 없음. 중간 층은 T.bg(배우 뒤), 앞 가림 층은 T.fx(배우 위, 누름 없음). 세로 화면은 가운데 밖 소품을 대부분 뺀다 */
     const LY = {};
     const still = () => T.reading() && T.readInstant();
@@ -152,24 +232,23 @@
     function dress(key) {
       if (key === 'cottage_night') {   // 라이트박스: 달빛 조약돌·그날 밤
         const night = g => { if (g) g.parentNode.style.filter = 'brightness(.42) saturate(.5)'; return g; };   // 달밤 lb2: 갈색 실루엣을 거의 검은 남빛 쪽으로(따뜻한 색은 창 등불만)
-        sway(night(layer('branch_sil', L(90, 300), -24, 200, { top: true })), 1, 9000);
-        if (!P) night(layer('pine_sil', 975, 585, 420));
+        sway(night(layer('branch_sil', 90, -24, 200, { top: true })), 1, 9000);
+        night(layer('pine_sil', 975, 585, 420));
         [170, 500, 830].forEach((x, i) => night(layer('grass_sil', x, 600, 70, { flip: i === 1 })));
         lightOn(); twinkles([[560, 60], [640, 110], [860, 70], [930, 140], [470, 40], [700, 30], [800, 160], [520, 150]], '#FFF4CC');
       }
-      if (key === 'cottage' && !P) { layer('wildflowers', 55, 505, 90, { front: false }); layer('wildflowers', 905, 505, 90, { front: false, flip: true }); layer('wildflowers', 985, 600, 90, { name: 'flowers' }); }
+      if (key === 'cottage') { layer('wildflowers', 55, 505, 90, { front: false }); layer('wildflowers', 905, 505, 90, { front: false, flip: true }); layer('wildflowers', 985, 600, 90, { name: 'flowers' }); }
       if (key === 'house') {   // 라이트박스: 과자 집·마녀
-        layer('candy_cane', L(150, 300), 505, 110, { front: false });
-        if (!P) { layer('candy_cane', 820, 505, 110, { front: false, flip: true }); layer('lollipop_sil', 90, 585, 150); layer('pine_sil', 25, 585, 420); layer('pine_sil', 975, 585, 420, { flip: true }); }
+        layer('candy_cane', 150, 505, 110, { front: false });
+        { layer('candy_cane', 820, 505, 110, { front: false, flip: true }); layer('lollipop_sil', 90, 585, 150); layer('pine_sil', 25, 585, 420); layer('pine_sil', 975, 585, 420, { flip: true }); }
         lightOn(); twinkles([[120, 60], [220, 140], [280, 50], [720, 70], [800, 150], [880, 50]], '#FFF4CC', 2.5);
       }
-      if (key === 'cage' || key === 'oven') [L(180, 120), L(820, 330)].forEach((x, i) => layer('beam_herbs', x, -24, 120, { top: true, flip: i === 1, name: 'beam' + i }));
+      if (key === 'cage' || key === 'oven') [180, 820].forEach((x, i) => layer('beam_herbs', x, -24, 120, { top: true, flip: i === 1, name: 'beam' + i }));
       if (key === 'river') {
-        if (!P) { sway(layer('reeds', 120, 517, 170, { front: false }), 1.5, 6000); layer('reeds', 30, 600, 170, { name: 'reedL' }); layer('reeds', 970, 600, 170, { flip: true, name: 'reedR' }); }
+        { sway(layer('reeds', 120, 517, 170, { front: false }), 1.5, 6000); layer('reeds', 30, 600, 170, { name: 'reedL' }); layer('reeds', 970, 600, 170, { flip: true, name: 'reedR' }); }
       }
     }
     const scene = (key, cx = 500) => { T.clear(); bgImage(T, key); dress(key); camSnap(cx, 280, 1); };
-    const L = (l, p) => (P ? p : l); /* 가로 값, 세로 값 */
 
     /* 종이로 오린 작은 그림들 (눈 없는 것만) */
     const crumbAt = (x, y) => {
@@ -204,6 +283,8 @@
       T.el('rect', { x: x - 34, y: y - 48, width: 68, height: 110, fill: 'rgba(0,0,0,0)' }, g);
       return g;
     };
+    /* 열쇠 셋 자리: 폰 세로(보이는 폭 700 미만)는 자물쇠(x 215)와 열쇠 셋이 한 화면에 들게 조금 좁혀 둔다(고르기 전용 배치). 아이패드 세로·가로는 가로 자리 */
+    const keyXs = () => (P() && T.viewWidth() < 700 ? [450, 530, 610] : [470, 570, 670]);
     const lockAt = (x, y, k = 1) => {
       const g = T.el('g', { filter: 'url(#pp)' }, T.world);
       pic('hg_lock', x - 32.5 * k, y - 36 * k, 65 * k, 82 * k, g); /* 475×600 */
@@ -236,7 +317,12 @@
     const bird = mk(T, { crumb: ['bird_crumb', 80, 'left'], peck: ['bird_peck', 70, 'left'] });
     const duck = mk(T, { a: ['duck_ride', 135, 'right'], b: ['duck_ride2', 135, 'right'] });
     T.faceArt({ duck: '../../assets/v3w/hg_duck_face.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
-    T.faces({ hans, gret, father, step, witch, bird, duck }); // 말하는 인물 얼굴(세로 휴대폰 대사 상자)
+    ALL = [hans, gret, father, step, witch, bird, duck];
+    /* 말하는 인물 얼굴(세로 휴대폰 대사 상자). 읽어 주기에서는 배역 대사가 시작될 때 말하는 인물이 화면 밖이면 그쪽으로 시점을 옮긴다
+       (놀이는 대사마다 see 를 직접 부른다. 화면이 꺼져 있으면 바로 옮기고 기다리지 않는다) */
+    const seenPart = a => { const U = spanOf(a); if (!U || U[1] <= U[0]) return 1; const hw = T.viewWidth() / Math.max(aim.z, .1) / 2; return Math.max(0, Math.min(U[1], aim.c + hw) - Math.max(U[0], aim.c - hw)) / (U[1] - U[0]); };
+    const speakSee = a => { try { if (T.reading() && P() && shown(a) && a.x > -40 && a.x < 1040 && seenPart(a) < .98) see([a], ALL.filter(b => b !== a && shown(b)), 800); } catch (e) { /* 무시 */ } return a; };
+    T.faces(Object.fromEntries(Object.entries({ hans, gret, father, step, witch, bird, duck }).map(([k, a]) => [k, () => speakSee(a)])));
 
     /* ================= 읽어 주기 (docs/READ_MODE.md): 대본 read_script_el.json 의 동사 → 놀이판 연출을 감싼 얇은 함수 =================
        장면 자리·자세·크기는 놀이판 그 장면 그대로(FIX 표). 대본 좌표는 놀이판 그림과 맞지 않아 FIX 가 우선한다. */
@@ -245,30 +331,44 @@
       const LOOKMAP = { hans: { sleep: 'doze' }, gret: { sleep: 'doze' }, witch: { sleep: 'oven' } };
       const BGK = { house_night: 'house_night', cottage_night: 'cottage_night', trail: 'trail', cottage: 'cottage', glade: 'glade', ground: 'ground', house: 'house', roof: 'roof', cage: 'cage', oven: 'oven', river: 'river' };
       const CARDS = { trail: '숲길', roof: '지붕', cage: '새장' };
-      const CXM = { house_night: L(500, 790), cage: L(500, 215) };
+      const CXM = { house_night: 500, cage: 500 };
       let key = '', houseN = 0, trailN = 0, cottageN = 0, pebs = [], glints = [], keys = [], lock = null, holes = [], holeRings = [];
       const rI = () => T.readInstant();
       const nums = s => String(s).split(',').map(Number);
-      const S = P ? .9 : 1;
+      const S = 1;
+      /* 세로: 장면마다 첫 시점(꼭 볼 것, 되도록 볼 것). 무대에 없는 인물은 union 이 빼 준다. 말하는 인물은 speakSee 가 따라간다 */
+      const readView = (dur = 0) => {
+        const V = {
+          house_night: [[step, father], [hans]], cottage_night: [[hans, [510, 760]]],
+          trail: trailN >= 2 ? [[gret, hans]] : [[gret, hans], [father]],
+          cottage: cottageN >= 2 ? [[hans, gret], [father]] : [[step, gret, hans], [father]],
+          glade: [[hans, gret], [father]], ground: [[hans, gret], [bird]],
+          house: houseN <= 1 ? [[hans, gret]] : [[gret, witch], [hans]],
+          roof: [[[428, 641]], [hans, gret]], cage: [[hans, gret]], oven: [[hans, gret], [witch]], river: [[hans, gret], [duck]],
+        }[key];
+        if (!V) return null;
+        const m = union(V[0]) ? V[0] : V[1] || [];
+        see(m, V[1] || null, dur); return null;
+      };
       /* 놀이판 자리 [x, y, {look, to, s}] — 같은 set 이 두 번 나오면 번호로 구분 */
       const fixOf = (k, n) => {
         const G = GROUND;
         const t = {
-          house_night: { step: [L(330, 640), G, { look: 'point', to: 'right' }], father: [L(560, 775), G, { look: 'worry', to: 'left' }], hans: [DOOR.edge - 17, DOOR.sill, { look: 'walk', to: 'left', s: .9 }] },
-          cottage_night: { hans: [L(430, 400), G, { look: 'crumb', to: 'right' }] },
+          house_night: { step: [330, G, { look: 'point', to: 'right' }], father: [560, G, { look: 'worry', to: 'left' }], hans: [DOOR.edge - 17, DOOR.sill, { look: 'walk', to: 'left', s: .9 }] },
+          cottage_night: { hans: [430, G, { look: 'crumb', to: 'right' }] },
           trail: trailN >= 2
-            ? { gret: [L(250, 400), G, { look: 'walk', to: 'right' }], hans: [L(330, 430), G, { look: 'crumb', to: 'right' }] }
-            : { father: [L(180, 355), G, { look: 'wood', to: 'right', s: S }], gret: [L(330, 440), G, { look: 'walk', to: 'right' }], hans: [L(450, 520), G, { look: 'crumb', to: 'right' }] },
-          cottage: cottageN >= 2 ? { hans: [L(660, 580), G, { look: 'walk', to: 'left' }], gret: [L(740, 625), G, { look: 'walk', to: 'left' }], father: [-100, G, { look: 'wood', to: 'right', s: S }] } : { step: [L(200, 345), G, { look: 'stand', to: 'right' }], gret: [L(340, 430), G, { look: 'walk', to: 'right' }], hans: [L(440, 515), G, { look: 'walk', to: 'right' }], father: [L(560, 625), G, { look: 'wood', to: 'right', s: S }] },
-          glade: { hans: [L(430, 445), G, { look: 'walk', to: 'right' }], gret: [L(540, 555), G, { look: 'walk', to: 'left' }], father: [L(700, 615), G, { look: 'wood', to: 'left', s: S }] },
-          ground: { hans: [L(400, 425), G, { look: 'walk', to: 'right' }], gret: [L(490, 500), G, { look: 'walk', to: 'right' }], bird: [L(640, 590), G + 10, { look: 'crumb', to: 'left' }] },
+            ? { gret: [250, G, { look: 'walk', to: 'right' }], hans: [330, G, { look: 'crumb', to: 'right' }] }
+            : { father: [180, G, { look: 'wood', to: 'right', s: S }], gret: [330, G, { look: 'walk', to: 'right' }], hans: [450, G, { look: 'crumb', to: 'right' }] },
+          cottage: cottageN >= 2 ? { hans: [660, G, { look: 'walk', to: 'left' }], gret: [740, G, { look: 'walk', to: 'left' }], father: [-100, G, { look: 'wood', to: 'right', s: S }] } : { step: [200, G, { look: 'stand', to: 'right' }], gret: [340, G, { look: 'walk', to: 'right' }], hans: [440, G, { look: 'walk', to: 'right' }], father: [560, G, { look: 'wood', to: 'right', s: S }] },
+          glade: { hans: [430, G, { look: 'walk', to: 'right' }], gret: [540, G, { look: 'walk', to: 'left' }], father: [700, G, { look: 'wood', to: 'left', s: S }] },
+          ground: { hans: [400, G, { look: 'walk', to: 'right' }], gret: [490, G, { look: 'walk', to: 'right' }], bird: [640, G + 10, { look: 'crumb', to: 'left' }] },
           house: houseN <= 1
-            ? { hans: [L(400, 440), G, { look: 'walk', to: 'right' }], gret: [L(500, 540), G, { look: 'walk', to: 'right' }] }
-            : { hans: [L(380, 420), G, { look: 'walk', to: 'right' }], gret: [L(470, 480), G, { look: 'walk', to: 'right' }], witch: [L(640, 590), G, { look: 'beckon', to: 'left' }] },
-          roof: { gret: [L(390, 420), G, { look: 'eat', to: 'left' }], hans: [L(500, 520), G, { look: 'walk', to: 'left' }] },
-          cage: { hans: [140, 490, { look: 'cage', to: 'left', s: CAGE_H }], gret: [L(340, 300), G, { look: 'clever', to: 'left', s: CAGE_S }] },
-          oven: { hans: [L(250, 380), G, { look: 'joy', to: 'right' }], gret: [L(400, 445), G, { look: 'clever', to: 'right' }], witch: [L(760, 640), G, { look: 'grope', to: 'left' }] },
-          river: { hans: [L(380, 420), G + 12, { look: 'walk', to: 'right' }], gret: [L(470, 490), G + 12, { look: 'walk', to: 'right' }], duck: [L(820, 640), 470, { look: 'a', to: 'left' }] },
+            ? { hans: [400, G, { look: 'walk', to: 'right' }], gret: [500, G, { look: 'walk', to: 'right' }] }
+            : { hans: [380, G, { look: 'walk', to: 'right' }], gret: [470, G, { look: 'walk', to: 'right' }], witch: [640, G, { look: 'beckon', to: 'left' }] },
+          roof: { gret: [390, G, { look: 'eat', to: 'left' }], hans: [500, G, { look: 'walk', to: 'left' }] },
+          cage: { hans: [140, 490, { look: 'cage', to: 'left', s: CAGE_H }], gret: [340, G, { look: 'clever', to: 'left', s: CAGE_S }] },
+          oven: { hans: [250, G, { look: 'joy', to: 'right' }], gret: [400, G, { look: 'clever', to: 'right' }], witch: [760, G, { look: 'grope', to: 'left' }] },
+          river: { hans: [380, G + 12, { look: 'walk', to: 'right' }], gret: [470, G + 12, { look: 'walk', to: 'right' }], duck: [820, 470, { look: 'a', to: 'left' }] },
         };
         return t[k] && t[k][n];
       };
@@ -285,7 +385,7 @@
           T.el('rect', { x: DOOR.open, y: DOOR.top, width: DOOR.edge - DOOR.open, height: DOOR.sill - DOOR.top, fill: '#F2B366', opacity: .16, 'pointer-events': 'none' }, T.world);
         }
         if (k === 'glade') {
-          [L(330, 392), L(680, 612)].forEach(bx => {
+          [330, 680].forEach(bx => {
             const g = T.el('g', { filter: 'url(#pp)' }, T.world);
             pic('hg_layer_berry_bush_front', bx - 54, GROUND + 6 - 101, 108, 101, g); /* 산딸기 덤불 642×600 */
           });
@@ -294,18 +394,16 @@
           holes = [[446, 108], [502, 108], [557, 108], [623, 108], [535, 150]];
           holeRings = holes.map(([x, y]) => T.el('circle', { cx: x, cy: y, r: 18, fill: 'none', stroke: '#FFD54F', 'stroke-width': 3, 'stroke-dasharray': '5 4', opacity: .6 }, T.world));
         }
-        if (k === 'cage') { lock = lockAt(L(215, 197), 381, CAGE_H); }
+        if (k === 'cage') { lock = lockAt(215, 381, CAGE_H); }
       };
       const posOf = (n, spec) => {
         const f = fixOf(key, n);
         if (f) return f;
         let [x, y = GROUND] = nums(spec);
-        if (P) x = 500 + (x - 500) * .5;
         return [x, y, {}];
       };
       const popAt = (x, y, w) => {
-        if (P) { const c = T.camera.x; x = Math.min(Math.max(x, c - 190), c + 190); }
-        T.pop(x, y, tr(w));
+        pop(x, y, tr(w));
       };
       const actorVerb = (n, a) => (op, spec) => {
         if (op === 'at') {
@@ -313,7 +411,6 @@
           put(T, a, x, y, o);
           if (n === 'hans' && key === 'house_night') { a.pos.style.pointerEvents = 'none'; }
           if (n === 'witch' && key === 'house' && houseN > 1) fadeIn(a);
-          if (n === 'hans' && key === 'oven' && P) hide(a);
           return;
         }
         if (op === 'look') {
@@ -335,15 +432,16 @@
           let [x, y = a.y] = nums(spec);
           if (rI()) { a.place(x, y); return; }
           if (key === 'trail' && trailN < 2 && (n === 'father' || n === 'gret' || n === 'hans')) { // 셋이 함께 뚜벅뚜벅
-            const pr = a.move(a.x + L(40, 10), GROUND, 1600);
+            const pr = a.move(a.x + 40, GROUND, 1600);
+            if (n === 'hans') see([at(gret, gret.x + 40), at(hans, hans.x + 40)], [at(father, father.x + 40)], 1600);
             return n === 'hans' ? pr : null;
           }
           if (key === 'trail' && n === 'father') return a.move(1150, GROUND, 2600);
           if (key === 'ground' && n === 'hans') { a.look('walk', 'right'); a.move(1100, GROUND, 1500); return; }
           if (key === 'ground' && n === 'gret') { a.look('walk', 'right'); return a.move(1200, GROUND, 1500); }
-          if (key === 'cottage' && n === 'father') return a.move(L(450, 480), GROUND, 800);
-          if (key === 'river' && n === 'duck') return a.move(L(640, 570), 470, 1100);
-          return a.move(P ? 500 + (x - 500) * .5 : x, y, 900);
+          if (key === 'cottage' && n === 'father') { see([at(father, 450)], [hans, gret], 800); return a.move(450, GROUND, 800); }
+          if (key === 'river' && n === 'duck') { see([at(duck, 640)], [hans, gret], 1100); return a.move(640, 470, 1100); }
+          return a.move(x, y, 900);
         }
       };
       const acts = {
@@ -353,12 +451,13 @@
             build(k);
             if (k === 'trail') { const f = fixOf('trail', 'gret'), g = fixOf('trail', 'hans'); put(T, gret, f[0], f[1], f[2]); put(T, hans, g[0], g[1], g[2]); }
             if (k === 'cage') { const f = fixOf('cage', 'hans'), g = fixOf('cage', 'gret'); put(T, hans, f[0], f[1], f[2]); hans.setScale(SC * CAGE_H); put(T, gret, g[0], g[1], g[2]); if (lock) T.world.appendChild(lock); } /* 자물쇠가 새장 그림 뒤로 숨지 않게 맨 앞으로 */
+            readView(0);
           });
         },
-        cam(a) { camSnap(CXM[key] || (a === 'wide' ? 500 : (P ? +a : 500)), 280, 1); },
+        cam(a) { camSnap(CXM[key] || 500, 280, 1); readView(0); }, // 세로: 장면의 첫 시점(readView)
         pebbles(op, n) {
           if (op === 'show') {
-            const PX = L([520, 575, 630, 690, 750], [470, 520, 570, 620, 660]);
+            const PX = [520, 575, 630, 690, 750];
             pebs = pebbles.slice();
             pebs.forEach((p, i) => put(T, p, PX[i], GROUND, { to: 'right' }));
             glints = pebs.map((p, i) => sparkleAt(PX[i], GROUND, i * 300));
@@ -371,11 +470,12 @@
           }
           if (op === 'drop') { // 걸으며 하나씩 (이어서 문장을 읽는다)
             (async () => {
-              const dx = L(60, 25);
+              const dx = 60;
               for (let i = 0; i < +n; i++) {
                 const px = hans.x - 34 * SC;
                 put(T, pebbles[i], px, GROUND + 12, { to: 'right' }); fadeIn(pebbles[i], 260);
                 sparkleAt(px, GROUND + 12, 0, false); popSfx(T); hans.hop(8, 220);
+                see([at(gret, gret.x + dx), at(hans, hans.x + dx)], [at(father, father.x + dx), px], 400);
                 await Promise.all([father.move(father.x + dx, GROUND, 400), gret.move(gret.x + dx, GROUND, 400), hans.move(hans.x + dx, GROUND, 400)]);
                 await sleep(450);
               }
@@ -384,10 +484,11 @@
         },
         crumbs(op, n) {
           (async () => {
-            const stepX = L(110, 36); let hx = hans.x, gx = gret.x;
+            const stepX = 110; let hx = hans.x, gx = gret.x;
             for (let i = 1; i <= +n; i++) {
               crumbAt(hx - 14, 520); popSfx(T); hx += stepX; gx += stepX;
               hans.hop(10, 220); hans.move(hx, GROUND, 360); gret.move(gx, GROUND, 360);
+              see([at(gret, gx), at(hans, hx)], [hx - 14 - stepX], 480);
               await sleep(520);
             }
           })();
@@ -396,6 +497,7 @@
         candy(op, n) {
           (async () => {
             for (let i = 1; i <= +n; i++) {
+              if (!holes[i - 1]) break; // 화면이 꺼져 지붕 장면 차리기보다 먼저 불리면 구멍 자리가 아직 없다(원래 있던 오류, 2026-12-08)
               const [x, y] = holes[i - 1], sx = hans.x, sy = hans.y - 150, c = candyAt(0, 0, i - 1);
               holeRings[i - 1] && holeRings[i - 1].remove();
               c.animate([{ transform: `translate(${sx}px,${sy}px) scale(.4)` }, { transform: `translate(${x}px,${y}px) scale(1)` }], { duration: 480, easing: 'ease-out', fill: 'forwards' });
@@ -404,8 +506,9 @@
           })();
         },
         keys(op) {
-          const kc = keyAt(L(470, 410), 440, 'circle'), ks = keyAt(L(570, 500), 440, 'tri'), kt = keyAt(L(670, 590), 440, 'star');
+          const KX = keyXs(), kc = keyAt(KX[0], 440, 'circle'), ks = keyAt(KX[1], 440, 'tri'), kt = keyAt(KX[2], 440, 'star');
           keys = [kc, ks, kt];
+          see([[183, 247], [KX[0] - 34, KX[2] + 34]], [gret], 900); // 세로: 자물쇠와 열쇠 셋
           keys.forEach(k => k.animate([{ opacity: 0, transform: 'translateY(-20px)' }, { opacity: 1, transform: 'translateY(0)' }], 350));
         },
         cage(op) {
@@ -415,7 +518,8 @@
           return (async () => {
             await sleep(500);
             if (lock) lock.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' });
-            put(T, hans, L(250, 215), GROUND, { look: 'joy', to: 'left', s: CAGE_S });
+            put(T, hans, 250, GROUND, { look: 'joy', to: 'left', s: CAGE_S });
+            see([hans, gret], null, 700);
             hans.hop(34, 420);
           })();
         },
@@ -442,7 +546,8 @@
           const pr = T.cutImage([{ src: cutSrc(k), sfx: k === 'slam' ? 'door_heavy_2' : 'pop', hold: HOLD[k] || 2600 }], { hold: HOLD[k] || 2600 });
           if (k === 'hug') return pr.then(() => { // 안아 올린 뒤 모두 모인 자리
             put(T, father, 500, GROUND, { look: 'hug', to: 'left' });
-            put(T, hans, L(400, 440), GROUND, { look: 'joy', to: 'left' }); put(T, gret, L(600, 565), GROUND, { look: 'clever', to: 'left' });
+            put(T, hans, 400, GROUND, { look: 'joy', to: 'left' }); put(T, gret, 600, GROUND, { look: 'clever', to: 'left' });
+            see([hans, father, gret], null, 0);
           });
           return pr;
         },
@@ -454,7 +559,7 @@
         },
         shake() {
           T.shake();
-          if (key === 'oven' && witch.x > L(700, 600)) witch.move(L(640, 585), GROUND, 1000); // 마녀가 쿵쿵 걸어온다
+          if (key === 'oven' && witch.x > 700) { see([at(witch, 640), gret], [hans], 1000); witch.move(640, GROUND, 1000); } // 마녀가 쿵쿵 걸어온다(세로: 마녀 쪽으로)
         },
         pop(spec) { const a = String(spec).split(','); popAt(+a[0], +a[1], a.slice(2).join(',')); },
       };
@@ -466,8 +571,9 @@
             put(T, hans, hans.x, hans.y, { look: 'walk', to: 'right' }); put(T, gret, gret.x, gret.y, { look: 'walk', to: 'right' });
             await Promise.all([hans.move(duck.x - 22, GROUND + 12, 700), gret.move(duck.x + 22, GROUND + 12, 700)]);
             hans.setScale(.55 * SC); gret.setScale(.55 * SC); hans.place(hans.x, 428); gret.place(gret.x, 428);
-            const tx = L(780, 600);
+            const tx = 780;
             duck.turn('right');
+            see([at(duck, tx)], [[tx - 22 + 50 - 40, tx + 22 + 50 + 40]], 2600); // 세로: 강을 건너는 오리를 따라간다
             await Promise.all([duck.move(tx, 330, 2600), hans.move(tx - 22, 290, 2600), gret.move(tx + 22, 290, 2600)]);
             await Promise.all([hans.move(tx - 22 + 50, 250, 700), gret.move(tx + 22 + 50, 250, 700)]);
           })();
@@ -497,9 +603,9 @@
     if (T.reading()) { const rr = await T.readPlay(READ_ACTS).finally(() => bgmOff(3)); await finaleWait(); stopAmb(.5); return rr; } // 끝 음악이 끝날 때까지 기다림(화면을 꺼도 계속)
 
     /* --- 1. 집 안 밤: 문틈으로 엿듣기 --- */
-    scene('house_night', L(500, 790)); /* 세로 화면은 오른쪽 끝(문틀)까지 보이게 */
-    put(T, step, L(330, 640), GROUND, { look: 'stand', to: 'right' }); /* 계모 ↔ 아빠 마주 봄 */
-    put(T, father, L(560, 775), GROUND, { look: 'worry', to: 'left' });
+    scene('house_night', 500);
+    put(T, step, 330, GROUND, { look: 'stand', to: 'right' }); /* 계모 ↔ 아빠 마주 봄 */
+    put(T, father, 560, GROUND, { look: 'worry', to: 'left' });
     /* 문틈 빛 띠: 문 구멍 위에서 문간 바닥까지(떠 있지 않게), 기둥과 문짝 사이 틈에만 */
     T.el('rect', { x: DOOR.open, y: DOOR.top, width: DOOR.edge - DOOR.open, height: DOOR.sill - DOOR.top, fill: '#F2B366', opacity: .16, 'pointer-events': 'none' }, T.world); /* 등잔 빛(앰버) */
     /* 헨젤은 문 너머 방(벽 면, 조금 멀어 .9)에 서서 왼쪽 어른들을 본다 — 얼굴 앞쪽만 틈에 보이고 뒤통수·몸 뒤는 문짝에 가린다 */
@@ -509,18 +615,25 @@
       T.el('rect', { x: DOOR.post, y: DOOR.top - 40, width: DOOR.open - DOOR.post, height: DOOR.sill + 20 - DOOR.top + 40 }, cp);
       T.el('image', { href: bgSrc('house_night'), x: BGBOX.x, y: BGBOX.y, width: BGBOX.w, height: BGBOX.h, preserveAspectRatio: 'none', 'clip-path': 'url(#hgPost)', 'pointer-events': 'none' }, T.world);
     }
-    put(T, door, DOOR.edge + (DOOR.sill - DOOR.top) * aspOf('prop_door') / 2, DOOR.sill, { to: 'left', s: 1 / SC }); /* 배경 문틀에 맞춘 크기라 세로 화면에서도 줄이지 않는다. 손잡이는 틈 쪽 */
+    put(T, door, DOOR.edge + (DOOR.sill - DOOR.top) * aspOf('prop_door') / 2, DOOR.sill, { to: 'left', s: 1 / SC }); /* 배경 문틀에 맞춘 크기. 손잡이는 틈 쪽 */
+    see([step, father], [hans], 0); // 세로: 두 어른부터(문틈의 헨젤은 엿들을 때 옮겨 간다)
     await T.curtain(true);
     amb('crickets_night_1', { vol: .25, dur: 4 }); // 깊은 밤 귀뚜라미
     intro.go(); // 시작 음악 (놀이)
     await say('옛날 옛날에 숲 옆 작은 집에 헨젤과 그레텔이 살았어요.');
+    see([[40, 250]], [step], 1100); // 빈 찬장(왼쪽 벽)
     await say('그런데 집에는 먹을 것이 점점 떨어져, 찬장이 텅텅 비었지요.');
+    see([step, father], null, 1000);
     await say('헨젤과 그레텔은 밤마다 배가 꼬르륵꼬르륵 울었어요.');
+    see([hans], [father], 1200); // 문틈의 헨젤
     await say('어느 날 밤, 헨젤은 문틈으로 엿들었어요.');
     step.look('point'); step.hop(8, 300);
+    see([step], [father], 1100); // 새엄마가 말한다
     await say('"먹을 게 없어요. 내일 아이들을 숲에 두고 와요." 새엄마가 말했어요.');
     step.look('arms'); father.hop(6, 300);
+    see([father], [step], 900); // 아빠가 말한다
     await say('"음… 아이들이 가엾은데…" 아빠는 망설였어요.');
+    see([hans], [father], 1000); // 엿들은 헨젤
     await sleep(300); hans.hop(6, 260); /* 헨젤이 깜짝 — 들었어요 */
     sfx('drum', .25); // 콩닥, 작은 북으로
     await say('헨젤은 가슴이 콩닥콩닥 뛰었어요. 그래도 꼭 참고 생각했지요.');
@@ -530,18 +643,19 @@
     await sleep(300);
 
     /* --- 2. 달빛 조약돌: 톡 한 번으로 조약돌 다섯 개가 저절로 --- */
-    const PX = L([520, 575, 630, 690, 750], [470, 520, 570, 620, 660]);
+    const PX = [520, 575, 630, 690, 750];
     T.cardSpeed(.7); /* 첫 조작을 30초 안에 */
     await T.sceneCard(tr('달빛 조약돌'), () => {
       scene('cottage_night');
-      put(T, hans, L(430, 400), GROUND, { look: 'crumb', to: 'right' });
+      put(T, hans, 430, GROUND, { look: 'crumb', to: 'right' });
       pebbles.forEach((p, i) => put(T, p, PX[i], GROUND, { to: 'right' }));
+      see([hans, [PX[0] - 12, PX[4] + 14]], null, 0); // 세로: 헨젤과 조약돌 다섯 개
     }, hans.pos);
     T.cardSpeed(1);
     const glints = pebbles.map((p, i) => sparkleAt(PX[i], GROUND, i * 300));
     classical('clair_de_lune_box'); // 달빛에 반짝이는 조약돌: 드뷔시 〈달빛〉(오르골 판) 18초
     await say('헨젤은 살금살금 밖으로 나왔어요. 달빛에 조약돌이 반짝반짝!');
-    await T.ask('헨젤을 톡! 조약돌을 주워요.', () => T.tap(hans.pos, { prompt: '헨젤을 톡! 조약돌을 주워요.' })); /* 안내 도중에도 눌린다 (첫 조작 30초 안) */
+    await T.ask('헨젤을 톡! 조약돌을 주워요.', () => T.tap(padHit(hans), { prompt: '헨젤을 톡! 조약돌을 주워요.' })); /* 안내 도중에도 눌린다 (첫 조작 30초 안) */
     hans.hop(10, 240); glints.forEach(g => g.remove());
     const picking = say('헨젤은 하얀 조약돌을 하나, 또 하나, 주머니에 쏙쏙 넣었어요.'); /* 조약돌이 날아드는 동안 읽는다 */
     await Promise.all(pebbles.map(async (p, i) => {
@@ -549,42 +663,46 @@
       await p.move(hans.x - 6 * SC, hans.y - 62 * SC, 320, 'ease-in'); /* 반바지 주머니 자리 */
       hide(p); popSfx(T);
     }));
-    T.pop(hans.x + 40, hans.y - 265, tr('쏙!')); /* 머리 위로 비켜서(얼굴을 가리지 않게) */
+    pop(hans.x + 40, hans.y - 265, tr('쏙!')); /* 머리 위로 비켜서(얼굴을 가리지 않게) */
     await picking;
     hans.turn('left'); /* 집 쪽으로 돌아선다 */
     await sleep(500);
     await say('헨젤은 조약돌을 주머니에 가득 채웠어요. "이제 괜찮아."');
-    hans.look('walk', 'left'); await hans.move(hans.x - L(150, 90), GROUND, 1200); /* 살금살금 집으로 (가는 쪽을 본다) */
+    hans.look('walk', 'left'); see([at(hans, hans.x - 150)], [[20, 200]], 1200); await hans.move(hans.x - 150, GROUND, 1200); /* 살금살금 집으로 (가는 쪽을 본다). 세로: 따라가며 집 쪽 */
     await sleep(300);
 
     /* --- 3. 조약돌 길: 조약돌을 떨어뜨리고, 밤에 달빛을 따라 돌아와요 --- */
     await T.sceneCard(tr('조약돌 길'), () => {
       scene('trail');
-      put(T, father, L(180, 355), GROUND, { look: 'wood', to: 'right', s: P ? .9 : 1 });
-      put(T, gret, L(330, 440), GROUND, { look: 'walk', to: 'right' });
-      put(T, hans, L(450, 520), GROUND, { look: 'crumb', to: 'right' });
+      put(T, father, 180, GROUND, { look: 'wood', to: 'right' });
+      put(T, gret, 330, GROUND, { look: 'walk', to: 'right' });
+      put(T, hans, 450, GROUND, { look: 'crumb', to: 'right' });
+      see([father, gret, hans], null, 0); // 세로: 셋이 함께(좁으면 남매 쪽)
     }, hans.pos);
     await say('다음 날, 아빠는 둘을 데리고 숲 깊은 곳으로 갔어요.');
-    const walkIn = Promise.all([father, gret, hans].map(a => a.move(a.x + L(40, 10), GROUND, 1600))); /* 뚜벅뚜벅 — 조금만 더 걸어도 다섯 걸음 뒤 셋 다 화면 안 */
+    see([at(gret, gret.x + 40), at(hans, hans.x + 40)], [at(father, father.x + 40)], 1600); // 걷는 셋을 따라간다
+    const walkIn = Promise.all([father, gret, hans].map(a => a.move(a.x + 40, GROUND, 1600))); /* 뚜벅뚜벅 — 조금만 더 걸어도 다섯 걸음 뒤 셋 다 화면 안 */
     amb('leaves_footsteps', { vol: .25, dur: 4 }); // 낙엽 바스락
     await say('뚜벅뚜벅, 셋은 숲속 깊이 들어갔어요. 나뭇잎이 바스락바스락 소리를 냈지요.');
     await walkIn;
     await say('헨젤은 조약돌을 하나씩 살짝 떨어뜨렸어요.');
     { /* 2026-11-01 사용자: 조약돌 내려놓기는 손으로 — 헨젤을 톡 할 때마다 한 개씩 떨어뜨리고 한 걸음 */
-      const dx = L(60, 25); /* 다섯 걸음 뒤에도 셋 다 화면 안 */
+      const dx = 60; /* 다섯 걸음 뒤에도 셋 다 화면 안 */
       const DROP = '헨젤을 톡! 조약돌을 떨어뜨려요.';
       for (let i = 0; i < 5; i++) {
-        if (i === 0) await T.ask(DROP, () => T.tap(hans.pos, { prompt: DROP }));
-        else await T.tap(hans.pos, { prompt: DROP });
+        if (i === 0) await T.ask(DROP, () => T.tap(padHit(hans), { prompt: DROP }));
+        else await T.tap(padHit(hans), { prompt: DROP });
         const px = hans.x - 34 * SC; /* 헨젤 발 뒤, 길 위 */
         put(T, pebbles[i], px, GROUND + 12, { to: 'right' }); fadeIn(pebbles[i], 260);
-        sparkleAt(px, GROUND + 12, 0, false); popSfx(T); T.pop(px, i % 2 ? 120 : 95, tr('반짝!')); /* 머리 위 하늘(인물을 가리지 않게) */
+        sparkleAt(px, GROUND + 12, 0, false); popSfx(T); pop(px, i % 2 ? 120 : 95, tr('반짝!')); /* 머리 위 하늘(인물을 가리지 않게) */
         hans.hop(8, 220);
+        see([at(gret, gret.x + dx), at(hans, hans.x + dx)], [at(father, father.x + dx), px], 450); // 세로: 한 걸음씩 남매를 따라간다(떨어뜨린 조약돌도 되도록)
         await Promise.all([father.move(father.x + dx, GROUND, 400), gret.move(gret.x + dx, GROUND, 400), hans.move(hans.x + dx, GROUND, 400)]);
         await sleep(150);
       }
     }
     hans.look('walk', 'right');
+    see([gret, hans], null, 1200); // 아빠는 화면 밖으로, 남은 남매
     const leave = father.move(1150, GROUND, 2600);
     await say('아빠는 둘을 숲에 남겨 두고 돌아갔어요.');
     await leave;
@@ -603,38 +721,46 @@
       await sp;
     } else {
       scene('cottage_night');
-      put(T, gret, L(300, 400), GROUND, { look: 'walk', to: 'right' }); put(T, hans, L(380, 440), GROUND, { look: 'walk', to: 'right' });
-      const home = Promise.all([gret.move(L(520, 520), GROUND, 4000), hans.move(L(600, 570), GROUND, 4000)]);
+      put(T, gret, 300, GROUND, { look: 'walk', to: 'right' }); put(T, hans, 380, GROUND, { look: 'walk', to: 'right' });
+      see([gret, hans], null, 0); see([at(gret, 520), at(hans, 600)], null, 4000);
+      const home = Promise.all([gret.move(520, GROUND, 4000), hans.move(600, GROUND, 4000)]);
       await say(N11); await home; gret.hop(14, 300); await say(N11b);
     }
 
     /* --- 4. 집 앞: 또 숲에 가요 --- */
     await T.sceneCard(tr('집 앞'), () => {
       scene('cottage');
-      put(T, step, L(200, 345), GROUND, { look: 'stand', to: 'right' }); /* 집 문 옆에서 아이들을 본다 */
-      put(T, gret, L(340, 430), GROUND, { look: 'walk', to: 'right' });
-      put(T, hans, L(440, 515), GROUND, { look: 'walk', to: 'right' });
-      put(T, father, L(560, 625), GROUND, { look: 'wood', to: 'right', s: P ? .9 : 1 });
+      put(T, step, 200, GROUND, { look: 'stand', to: 'right' }); /* 집 문 옆에서 아이들을 본다 */
+      put(T, gret, 340, GROUND, { look: 'walk', to: 'right' });
+      put(T, hans, 440, GROUND, { look: 'walk', to: 'right' });
+      put(T, father, 560, GROUND, { look: 'wood', to: 'right' });
+      see([step, gret, hans], [father], 0); // 세로: 집 문 옆 새엄마와 남매
     }, hans.pos);
     await say('하지만 얼마 뒤, 새엄마가 또 아이들을 숲에 두고 오자고 했어요.');
     await say('이번엔 밤에 문이 잠겨서, 조약돌을 주울 수 없었어요.');
+    see([father], [hans, gret], 1000); // 아빠가 말한다
     await say('"얘들아, 숲에 산딸기 따러 가자!" 아빠가 말했어요.');
+    see([hans], [gret, father], 900);
     await say('헨젤은 빵 부스러기로 길을 표시하기로 했어요.');
     popSfx(T); hans.hop(20, 300);
+    see([at(gret, gret.x + 50), at(hans, hans.x + 50)], [at(father, father.x + 50)], 900);
     await Promise.all([gret.move(gret.x + 50, GROUND, 900), hans.move(hans.x + 50, GROUND, 900), father.move(father.x + 50, GROUND, 900)]);
 
     /* --- 2. 숲길: 빵 부스러기 세기 --- */
     await T.sceneCard(tr('숲길'), () => {
       scene('trail');
-      put(T, gret, L(250, 400), GROUND, { look: 'walk', to: 'right' });
-      put(T, hans, L(330, 430), GROUND, { look: 'crumb', to: 'right' });
+      put(T, gret, 250, GROUND, { look: 'walk', to: 'right' });
+      put(T, hans, 330, GROUND, { look: 'crumb', to: 'right' });
+      see([gret, hans], null, 0);
     }, hans.pos);
-    const stepX = L(110, 36);
+    const stepX = 110;
     let hx = hans.x, gx = gret.x;
-    await askSteps('헨젤을 톡 눌러 봐요. 빵 부스러기를 하나씩 떨어뜨려요!', hans.pos, 5, '헨젤을 톡! 부스러기를 떨어뜨려요.', i => {
+    await askSteps('헨젤을 톡 눌러 봐요. 빵 부스러기를 하나씩 떨어뜨려요!', padHit(hans), 5, '헨젤을 톡! 부스러기를 떨어뜨려요.', i => {
       const cx = hx - 14;
-      crumbAt(cx, 520); sfx('marimba_' + i, .6) || popSfx(T); T.pop(cx, i % 2 ? 260 : 200, tr(NUM[i - 1])); // 한 개에 한 음
+      crumbAt(cx, 520); sfx('marimba_' + i, .6) || popSfx(T);
       hx += stepX; gx += stepX;
+      see([at(gret, gx), at(hans, hx)], [cx - 20], 420); // 세로: 걷는 남매를 따라간다(방금 떨어뜨린 부스러기도 되도록)
+      pop(cx, i % 2 ? 260 : 200, tr(NUM[i - 1])); // 한 개에 한 음
       hans.hop(10, 220); hans.move(hx, GROUND, 360); gret.move(gx, GROUND, 360);
     });
     await say('빵 부스러기가 하나, 둘, 셋, 넷, 다섯! 길이 생겼어요.');
@@ -644,15 +770,16 @@
     await sleep(REST); /* 장면 끝 쉼 */
     await T.sceneCard(tr('빈터'), () => {
       scene('glade');
-      put(T, hans, L(430, 445), GROUND, { look: 'walk', to: 'right' });
-      put(T, gret, L(540, 555), GROUND, { look: 'walk', to: 'left' });
+      put(T, hans, 430, GROUND, { look: 'walk', to: 'right' });
+      put(T, gret, 540, GROUND, { look: 'walk', to: 'left' });
+      see([hans, gret], [[276, 734]], 0); // 세로: 남매와 산딸기 덤불
     }, hans.pos);
-    [L(330, 392), L(680, 612)].forEach(bx => {
+    [330, 680].forEach(bx => {
       const g = T.el('g', { filter: 'url(#pp)' }, T.world);
       pic('hg_layer_berry_bush_front', bx - 54, GROUND + 6 - 101, 108, 101, g); /* 산딸기 덤불 642×600 */
       g.animate([{ opacity: 0 }, { opacity: 1 }], 500);
     });
-    put(T, hans, L(430, 445), GROUND, { look: 'eat', to: 'right' }); put(T, gret, L(540, 555), GROUND, { look: 'eat', to: 'left' });
+    put(T, hans, 430, GROUND, { look: 'eat', to: 'right' }); put(T, gret, 540, GROUND, { look: 'eat', to: 'left' });
     const eating = (async () => { await sleep(900); hans.hop(14, 300); gret.hop(14, 300); await sleep(900); hans.hop(14, 300); gret.hop(14, 300); })();
     await say('빈터에는 빨간 산딸기가 가득했어요. 둘은 냠냠 따 먹었어요.');
     await eating;
@@ -664,17 +791,17 @@
     { /* 2026-11-02 그림-대사 맞춤: '졸려서'를 읽는 동안 잠든다(대사 뒤로 한 줄 밀려 있던 것) */
       const dozing = say('배가 부르니 졸려서 둘은 나무 밑에서 깜빡 잠이 들었어요.');
       await sleep(1400);
-      put(T, hans, L(430, 445), GROUND + 6, { look: 'doze' }); put(T, gret, L(540, 555), GROUND + 6, { look: 'doze' });
+      put(T, hans, 430, GROUND + 6, { look: 'doze' }); put(T, gret, 540, GROUND + 6, { look: 'doze' });
       await dozing;
     }
     await sleep(900);
     AudioFX.animal('owl', .3); // 밤 숲 부엉부엉
-    put(T, hans, L(430, 445), GROUND, { look: 'walk', to: 'right' }); put(T, gret, L(540, 555), GROUND, { look: 'walk', to: 'left' }); /* 눈을 떠 보니 — 대사와 함께 깬다 */
+    put(T, hans, 430, GROUND, { look: 'walk', to: 'right' }); put(T, gret, 540, GROUND, { look: 'walk', to: 'left' }); /* 눈을 떠 보니 — 대사와 함께 깬다 */
     await say('눈을 떠 보니 아빠가 보이지 않았어요. 둘은 길을 잃었어요.');
     await say('그레텔은 마음이 조금 무서웠어요.');
     await say('"오빠, 무서워…" 그레텔이 헨젤의 손을 꼭 잡았어요.');
     await sleep(700); /* 저절로 */
-    popSfx(T); gret.hop(14, 300); hans.move(gret.x - L(46, 40), GROUND, 420); T.pop(gret.x, gret.y - 215, tr('꼭!'));
+    popSfx(T); gret.hop(14, 300); hans.move(gret.x - 46, GROUND, 420); pop(gret.x, gret.y - 215, tr('꼭!'));
     [-26, 0, 26].forEach((dx, k) => { const h = T.el('g', { 'pointer-events': 'none', transform: `translate(${gret.x + dx - 22},${gret.y - 150})` }, T.world); pic('wc_prop_fx_heart', -15, -17, 30, 27, h);
       h.animate([{ translate: '0 0', opacity: 0 }, { opacity: 1, offset: .2 }, { translate: `${dx / 2}px -60px`, opacity: 0 }], { duration: 1100, delay: k * 140, easing: 'ease-out', fill: 'both' }); setTimeout(() => h.remove(), 1600); });
     await say('"괜찮아, 빵 부스러기 길을 따라가자!" 헨젤이 말했어요.');
@@ -683,43 +810,50 @@
     await sleep(REST); /* 장면 끝 쉼 */
     await T.sceneCard(tr('숲 바닥'), () => {
       scene('ground');
-      put(T, hans, L(400, 425), GROUND, { look: 'walk', to: 'right' });
-      put(T, gret, L(490, 500), GROUND, { look: 'walk', to: 'right' });
+      put(T, hans, 400, GROUND, { look: 'walk', to: 'right' });
+      put(T, gret, 490, GROUND, { look: 'walk', to: 'right' });
+      see([hans, gret], [[595, 690]], 0); // 세로: 남매(새가 올 자리도 되도록)
     }, hans.pos);
     amb('birds_chirp_1', { vol: .22, dur: 3 }); // 작은 새
     await say('그런데 이상해요. 빵 부스러기가 하나도 없어요!');
     hans.turn('left'); /* 두리번두리번 — 헨젤은 뒤쪽, 그레텔은 앞쪽 */
     await say('둘은 두리번두리번, 땅바닥을 샅샅이 살폈어요.');
     hans.turn('right');
-    put(T, bird, L(640, 590), GROUND + 10, { look: 'crumb', to: 'left' }); fadeIn(bird);
+    put(T, bird, 640, GROUND + 10, { look: 'crumb', to: 'left' }); fadeIn(bird);
+    see([bird], [gret, hans], 900); // 새
     await say('작은 새가 빵 부스러기를 물고 있어요.');
     await sleep(700); /* 저절로 */
-    bird.hop(18, 300); AudioFX.sfx('squeak') || popSfx(T); T.pop(bird.x, bird.y - 110, tr('짹짹!'));
+    bird.hop(18, 300); AudioFX.sfx('squeak') || popSfx(T); pop(bird.x, bird.y - 110, tr('짹짹!'));
     await T.cutImage([{ src: cutSrc('bird'), sfx: 'pop', hold: 2600 }], { hold: 2600 });
     scene('ground');
-    put(T, hans, L(400, 425), GROUND, { look: 'walk', to: 'right' }); put(T, gret, L(490, 500), GROUND, { look: 'walk', to: 'right' });
-    put(T, bird, L(640, 590), GROUND + 10, { look: 'peck', to: 'left' });
+    put(T, hans, 400, GROUND, { look: 'walk', to: 'right' }); put(T, gret, 490, GROUND, { look: 'walk', to: 'right' });
+    put(T, bird, 640, GROUND + 10, { look: 'peck', to: 'left' });
+    see([bird], [gret, hans], 0); // 새가 말한다
     await say('"짹짹! 맛있어서 내가 다 먹었어!" 새가 말했어요.');
     gret.hop(12, 300);
+    see([gret], [bird, hans], 800); // 그레텔이 말한다
     await say('"아이고, 우리 길이 없어졌네!" 그레텔이 울상을 지었어요.');
-    const flyOff = bird.move(bird.x + L(140, 60), 150, 1000).then(() => hide(bird)); /* 포르르 — 오른쪽 위 하늘로 */
+    const flyOff = bird.move(bird.x + 140, 150, 1000).then(() => hide(bird)); /* 포르르 — 오른쪽 위 하늘로 */
+    see([gret], [at(bird, bird.x + 140), hans], 1000); // 날아가는 새 쪽으로 조금
     await say('새는 포르르, 하늘로 날아가 버렸어요.');
     await flyOff;
+    see([hans, gret], null, 900);
     await say('헨젤은 눈물이 글썽했지만 그레텔의 손을 꼭 잡고 걸었어요.');
 
     /* --- 5. 과자 집 --- */
     await sleep(REST); /* 장면 끝 쉼 */
     await T.sceneCard(tr('과자 집'), () => {
       scene('house');
-      put(T, hans, L(400, 440), GROUND, { look: 'walk', to: 'right' });
-      put(T, gret, L(500, 540), GROUND, { look: 'walk', to: 'right' });
+      put(T, hans, 400, GROUND, { look: 'walk', to: 'right' });
+      put(T, gret, 500, GROUND, { look: 'walk', to: 'right' });
+      see([hans, gret], [[250, 690]], 0); // 세로: 남매와 과자 집
     }, gret.pos);
     sfx('ding_glock', .5); // 과자 집 발견
     classical('fur_elise_box'); // 달콤한 과자 집: 베토벤 〈엘리제를 위하여〉(오르골 판) 18초
     await say('그때 달콤한 냄새가 솔솔 났어요. 앗, 과자 집이에요!');
     await say('벽은 쿠키, 지붕은 사탕이에요.');
     await sleep(700); /* 저절로 냠냠 */
-    gret.look('eat'); hans.look('eat'); AudioFX.sfx('crunch') || popSfx(T); gret.hop(16, 300); T.pop(gret.x, gret.y - 215, tr('냠냠!'));
+    gret.look('eat'); hans.look('eat'); AudioFX.sfx('crunch') || popSfx(T); gret.hop(16, 300); pop(gret.x, gret.y - 215, tr('냠냠!'));
     await T.cutImage([{ src: cutSrc('eat'), sfx: 'pop', hold: 2600 }], { hold: 2600 });
     hans.hop(12, 300); setTimeout(() => gret.hop(12, 300), 500);
     await say('헨젤은 쿠키 벽을 와삭, 그레텔은 사탕 지붕을 오도독 깨물었어요.');
@@ -729,19 +863,20 @@
     await sleep(REST); /* 장면 끝 쉼 */
     await T.sceneCard(tr('지붕'), () => {
       scene('roof');
-      put(T, gret, L(390, 420), GROUND, { look: 'eat', to: 'left' });
-      put(T, hans, L(500, 520), GROUND, { look: 'walk', to: 'left' });
+      put(T, gret, 390, GROUND, { look: 'eat', to: 'left' });
+      put(T, hans, 500, GROUND, { look: 'walk', to: 'left' });
+      see([hans, gret, [428, 641]], null, 0); // 세로: 남매와 사탕 구멍 다섯 곳
     }, hans.pos);
     /* 지붕 그림의 빈 구멍 다섯 곳(세계 좌표): 위 줄 넷, 아래 한 곳 */
     const HOLES = [[446, 108], [502, 108], [557, 108], [623, 108], [535, 150]];
     const holeRing = HOLES.map(([x, y]) => T.el('circle', { cx: x, cy: y, r: 18, fill: 'none', stroke: '#FFD54F', 'stroke-width': 3, 'stroke-dasharray': '5 4', opacity: .0 }, T.world));
     holeRing.forEach(c => c.animate([{ opacity: .35 }, { opacity: .95 }, { opacity: .35 }], { duration: 1200, iterations: Infinity }));
-    await askSteps('헨젤을 톡 눌러 봐요. 지붕에 사탕을 하나씩 붙여요!', hans.pos, 5, '헨젤을 톡! 사탕을 붙여요.', i => {
+    await askSteps('헨젤을 톡 눌러 봐요. 지붕에 사탕을 하나씩 붙여요!', padHit(hans), 5, '헨젤을 톡! 사탕을 붙여요.', i => {
       try { Narrator.hideBubble(); } catch (e) { /* 자막이 지붕 사탕 자리를 가리지 않게 누르는 동안은 숨긴다 */ }
       const [x, y] = HOLES[i - 1], sx = hans.x, sy = hans.y - 150, c = candyAt(0, 0, i - 1);
       holeRing[i - 1].remove();
       c.animate([{ transform: `translate(${sx}px,${sy}px) scale(.4)` }, { transform: `translate(${x}px,${y}px) scale(1)` }], { duration: 480, easing: 'ease-out', fill: 'forwards' });
-      hans.hop(12, 240); sfx('marimba_' + i, .6) || popSfx(T); setTimeout(() => T.pop(x + 34, y + 44, tr(NUM[i - 1])), 400);   /* 숫자는 사탕 오른쪽 아래(사탕을 가리지 않게) */
+      hans.hop(12, 240); sfx('marimba_' + i, .6) || popSfx(T); setTimeout(() => pop(x + 34, y + 44, tr(NUM[i - 1])), 400);   /* 숫자는 사탕 오른쪽 아래(사탕을 가리지 않게) */
     });
     await say('사탕이 하나, 둘, 셋, 넷, 다섯! 지붕이 예뻐졌어요.');
 
@@ -749,37 +884,47 @@
     await sleep(REST); /* 장면 끝 쉼 */
     await T.sceneCard(tr('마녀'), () => {
       scene('house');
-      put(T, hans, L(380, 420), GROUND, { look: 'walk', to: 'right' });
-      put(T, gret, L(470, 480), GROUND, { look: 'walk', to: 'right' });
+      put(T, hans, 380, GROUND, { look: 'walk', to: 'right' });
+      put(T, gret, 470, GROUND, { look: 'walk', to: 'right' });
+      see([hans, gret], [[480, 600]], 0); // 세로: 남매와 과자 집 문
     }, hans.pos);
-    put(T, witch, L(640, 590), GROUND, { look: 'beckon', to: 'left' }); fadeIn(witch);
+    put(T, witch, 640, GROUND, { look: 'beckon', to: 'left' }); fadeIn(witch);
+    see([gret, witch], [hans], 900); // 문에서 나온 마녀
     sfx('creak', .8);
     await say('그때 문이 열리고 마녀 할머니가 나왔어요.');
     await T.cutImage([{ src: cutSrc('witch'), sfx: 'surprise_sting', hold: 2600 }], { hold: 2600 });
+    see([witch], [gret, hans], 800); // 마녀가 말한다
     await say('"내 과자 집을 누가 먹었니!" 마녀가 투덜거렸어요.');
     await say('마녀는 과자를 아끼는 심술쟁이 할머니였어요.');
     witch.hop(10, 260); setTimeout(() => witch.hop(10, 260), 400); /* 발을 쿵쿵 */
     elfx('el_tiger_sneak', .7, () => sfx('comic_brass', .6)); // 심술쟁이 마녀: 살금살금 악당 금관(2026-11-21, 트롬본은 악당만)
     await say('"내 사탕! 내 쿠키! 으으, 아까워라!" 마녀는 발을 쿵쿵 굴렀어요.');
+    see([hans], [witch, gret], 900); // 헨젤이 말한다
     await say('"죄송해요. 배가 너무 고팠어요." 헨젤이 작은 목소리로 말했어요.');
     hans.look('cage'); hans.place(hans.x, GROUND); hans.setScale(.55 * SC); hans.hop(14, 320); popSfx(T);
     sfx('latch_click', .7);
+    see([witch, hans], [gret], 800); // 마녀가 말한다(새장 속 헨젤도)
     await say('마녀는 헨젤을 새장에 쏙 넣어 버렸어요. "과자 값을 낼 때까지 여기 있어!"');
     gret.hop(10, 260);
+    see([gret, hans], [witch], 800); // 그레텔이 새장 속 오빠에게
     await say('그레텔은 눈물이 그렁그렁했어요. "오빠, 내가 꼭 꺼내 줄게!"');
 
     /* --- 8. 새장: 별 열쇠 고르기 --- */
-    const CX = L(500, 215);
+    const CX = 500;
     await sleep(REST); /* 장면 끝 쉼 */
     await T.sceneCard(tr('새장'), () => {
       scene('cage', CX);
       put(T, hans, 140, 490, { look: 'cage', to: 'left', s: 1 });
-      put(T, gret, L(340, 300), GROUND, { look: 'clever', to: 'left', s: CAGE_S });
+      put(T, gret, 340, GROUND, { look: 'clever', to: 'left', s: CAGE_S });
+      hans.setScale(SC * CAGE_H);
+      see([hans, gret], null, 0); // 세로: 새장 속 헨젤과 그레텔
     }, hans.pos);
     hans.setScale(SC * CAGE_H); /* 새장 그림 하나를 배경의 새장 자리에 맞춘다 */
-    const lock = lockAt(L(215, 197), 381, CAGE_H);
+    const lock = lockAt(215, 381, CAGE_H);
     await say('그레텔은 마녀가 낮잠을 자는 사이에 열쇠 세 개를 가져왔어요.');
-    const kc = keyAt(L(470, 410), 440, 'circle'), ks = keyAt(L(570, 500), 440, 'tri'), kt = keyAt(L(670, 590), 440, 'star');
+    const KX = keyXs();
+    const kc = keyAt(KX[0], 440, 'circle'), ks = keyAt(KX[1], 440, 'tri'), kt = keyAt(KX[2], 440, 'star');
+    see([[183, 247], [KX[0] - 34, KX[2] + 34]], [gret], 900); // 세로: 자물쇠(별 구멍)와 열쇠 셋을 한 화면에
     const keys = [kc, ks, kt];
     keys.forEach(k => k.animate([{ opacity: 0, transform: 'translateY(-20px)' }, { opacity: 1, transform: 'translateY(0)' }], 350));
     await say('동그라미, 세모, 별 모양. 그레텔은 자물쇠 구멍을 요리조리 살펴보았어요.');
@@ -787,10 +932,11 @@
     await T.ask('새장 자물쇠에는 별 모양 구멍이 있어요. 별 모양 열쇠를 톡!', () => T.choose([{ key: 'c', el: kc, ok: false }, { key: 's', el: ks, ok: false }, { key: 't', el: kt, ok: true }],
       { prompt: '별 모양 열쇠를 톡!', where: '열쇠 머리 모양을 잘 봐요.', who: '반짝이는 별 열쇠를 톡!' }));
     clinkSfx(T); kc.remove(); ks.remove(); kt.remove();
-    gret.look('key'); gret.hop(14, 300); T.pop(L(251, 224), L(170, 317), tr('찰칵!'));
+    gret.look('key'); gret.hop(14, 300); pop(251, 170, tr('찰칵!'));
     await sleep(500);
     lock.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' });
-    put(T, hans, L(250, 215), GROUND, { look: 'joy', to: 'left', s: CAGE_S });
+    put(T, hans, 250, GROUND, { look: 'joy', to: 'left', s: CAGE_S });
+    see([hans, gret], null, 700); // 풀려난 헨젤과 그레텔
     hans.hop(34, 420);
     sfx('latch_click', .7);
     await say('찰칵! 새장이 열렸어요. 헨젤이 폴짝 뛰어나왔어요!');
@@ -800,34 +946,39 @@
     await sleep(REST); /* 장면 끝 쉼 */
     await T.sceneCard(tr('화덕'), () => {
       scene('oven');
-      put(T, hans, L(250, 380), GROUND, { look: 'joy', to: 'right' });
-      put(T, gret, L(400, 445), GROUND, { look: 'clever', to: 'right' });
-      put(T, witch, L(760, 640), GROUND, { look: 'grope', to: 'left' });
-      if (P) hide(hans);
+      put(T, hans, 250, GROUND, { look: 'joy', to: 'right' });
+      put(T, gret, 400, GROUND, { look: 'clever', to: 'right' });
+      put(T, witch, 760, GROUND, { look: 'grope', to: 'left' });
+      see([hans, gret], null, 0); // 세로: 남매(예전에는 세로에서 헨젤을 감췄다)
     }, gret.pos);
-    await witch.move(L(640, 585), GROUND, 1000);
+    see([at(witch, 640), gret], [hans], 1000); // 쿵쿵 걸어오는 마녀와 그레텔
+    await witch.move(640, GROUND, 1000);
     amb('fire_crackle', { vol: .25, dur: 4 }); // 화덕 타닥
     await say('그때 마녀가 일어나 쿵쿵 걸어왔어요. 눈이 나빠서 더듬더듬 찾았어요.');
+    see([gret], [witch], 900); // 그레텔이 말한다
     await say('그레텔은 꾀가 났어요. "마녀님, 화덕 안에 반짝이는 게 있어요!"');
     witch.turn('right'); /* 화덕(오른쪽)을 본다 */
-    const stride = witch.move(witch.x + L(100, 20), GROUND, 900); /* 성큼성큼 화덕 쪽으로(오른쪽) */
+    see([at(witch, witch.x + 100)], [gret], 900); // 마녀가 말하며 화덕 쪽으로
+    const stride = witch.move(witch.x + 100, GROUND, 900); /* 성큼성큼 화덕 쪽으로(오른쪽) */
     await say('"반짝이는 거? 어디, 어디?" 마녀는 화덕 쪽으로 성큼성큼 갔어요.');
     await stride;
     witch.look('oven', 'right'); witch.hop(10, 300); /* 화덕 입구를 들여다본다 */
-    await T.ask('마녀가 화덕 안을 들여다봐요. 그레텔을 톡! 화덕 문을 쾅 밀어요.', () => T.tap(gret.pos, { prompt: '그레텔을 톡! 쾅 밀어요.' }));
-    gret.look('push', 'right'); sfx('door_heavy_2', .8); T.shake(); wig('beam0', 3, 700); wig('beam1', 3, 700); T.pop(L(500, 500), 330, tr('쾅!')); /* 2026-10-20 쾅 소리 */
+    see([gret], [witch], 900, { skip: [witch] }); // 누를 그레텔은 꼭, 화덕 앞 마녀는 되도록(반쯤 걸려도 빼지 않는다)
+    await T.ask('마녀가 화덕 안을 들여다봐요. 그레텔을 톡! 화덕 문을 쾅 밀어요.', () => T.tap(padHit(gret), { prompt: '그레텔을 톡! 쾅 밀어요.' }));
+    gret.look('push', 'right'); sfx('door_heavy_2', .8); T.shake(); wig('beam0', 3, 700); wig('beam1', 3, 700); pop(500, 330, tr('쾅!')); /* 2026-10-20 쾅 소리 */
     await T.cutImage([{ src: cutSrc('slam'), sfx: null, hold: 2600 }], { hold: 2600 });
     /* 2026-11-02 그림-대사 맞춤: 컷 뒤 장면을 대사 전에 다시 놓는다 — 마녀는 화덕 앞에서 깜짝 놀라 펄쩍(모자만 따로 된 그림은 없음), 다음 줄에 하늘로 날아간다 */
     scene('oven');
-    put(T, hans, L(300, 380), GROUND, { look: 'joy', to: 'right' }); put(T, gret, L(440, 480), GROUND, { look: 'clever', to: 'right' });
-    if (P) hide(hans);
-    put(T, witch, L(740, 605), GROUND, { look: 'grope', to: 'left' });
+    put(T, hans, 300, GROUND, { look: 'joy', to: 'right' }); put(T, gret, 440, GROUND, { look: 'clever', to: 'right' });
+    put(T, witch, 740, GROUND, { look: 'grope', to: 'left' });
+    see([witch], [gret], 0); // 깜짝 놀란 마녀
     witch.hop(40, 420); setTimeout(() => witch.hop(24, 320), 500);
     await say('쾅! 마녀는 깜짝 놀라 모자가 휙 날아갔어요.');
-    const flyAway = witch.move(witch.x + L(60, 30), -320, 1800, 'ease-in').then(() => hide(witch)); /* 굴뚝(위)으로 휘리릭 */
-    sfx('zip_away', .6) || AudioFX.sfx('whoosh'); T.pop(L(500, 500), 300, tr('휘리릭!'));
+    const flyAway = witch.move(witch.x + 60, -320, 1800, 'ease-in').then(() => hide(witch)); /* 굴뚝(위)으로 휘리릭 */
+    sfx('zip_away', .6) || AudioFX.sfx('whoosh'); pop(500, 300, tr('휘리릭!'));
     await say('마녀는 빗자루를 타고 굴뚝으로 휘리릭 날아갔어요. "다시는 안 올게~!"');
     await flyAway;
+    see([hans, gret], null, 900); // 헨젤이 말한다
     gret.hop(24, 400); hans.hop(24, 400);
     await say('"휴, 이제 집으로 가자!" 헨젤이 그레텔의 손을 잡았어요.');
 
@@ -835,30 +986,34 @@
     await sleep(REST); /* 장면 끝 쉼 */
     await T.sceneCard(tr('강'), () => {
       scene('river');
-      put(T, hans, L(380, 420), GROUND + 12, { look: 'walk', to: 'right' });
-      put(T, gret, L(470, 490), GROUND + 12, { look: 'walk', to: 'right' });
+      put(T, hans, 380, GROUND + 12, { look: 'walk', to: 'right' });
+      put(T, gret, 470, GROUND + 12, { look: 'walk', to: 'right' });
+      see([hans, gret], [[560, 700]], 0); // 세로: 강가의 남매
     }, hans.pos);
     amb('stream_1', { vol: .25, dur: 4 }); // 강물 졸졸
     await say('집으로 가는 길에 넓은 강이 나왔어요. 다리가 없어요!');
     await say('강물이 콸콸, 세차게 흘렀어요.');
     gret.hop(10, 260); setTimeout(() => gret.hop(10, 260), 400); /* 발을 동동 */
     await say('"어떡하지? 우리는 헤엄을 못 치는데." 그레텔이 발을 동동 굴렀어요.');
-    put(T, duck, L(820, 640), 470, { look: 'a', to: 'left' }); fadeIn(duck);
-    await duck.move(L(640, 570), 470, 1100);
+    put(T, duck, 820, 470, { look: 'a', to: 'left' }); fadeIn(duck);
+    see([at(duck, 640)], [gret, hans], 1100); // 헤엄쳐 오는 오리
+    await duck.move(640, 470, 1100);
     await say('그때 흰 오리가 헤엄쳐 왔어요.');
     await sleep(700); /* 저절로 */
-    duck.look('b'); duck.hop(14, 300); AudioFX.animal('duck', .5) || AudioFX.sfx('squeak') || popSfx(T); wig('reedL', 3, 400); wig('reedR', 3, 400); T.pop(duck.x, duck.y - 150, tr('꽥꽥!'));
+    duck.look('b'); duck.hop(14, 300); AudioFX.animal('duck', .5) || AudioFX.sfx('squeak') || popSfx(T); wig('reedL', 3, 400); wig('reedR', 3, 400); pop(duck.x, duck.y - 150, tr('꽥꽥!'));
     await T.cutImage([{ src: cutSrc('duck'), sfx: 'pop', hold: 2600 }], { hold: 2600 });
     scene('river');
-    put(T, duck, L(640, 570), 470, { look: 'b', to: 'left' });
-    put(T, hans, L(380, 420), GROUND + 12, { look: 'walk', to: 'right' }); put(T, gret, L(470, 490), GROUND + 12, { look: 'walk', to: 'right' });
+    put(T, duck, 640, 470, { look: 'b', to: 'left' });
+    put(T, hans, 380, GROUND + 12, { look: 'walk', to: 'right' }); put(T, gret, 470, GROUND + 12, { look: 'walk', to: 'right' });
+    see([duck], [gret, hans], 0); // 오리가 말한다
     await say('"꽥꽥! 내 등에 타!" 오리가 말했어요.');
     const cross = (async () => {
       put(T, hans, hans.x, hans.y, { look: 'walk', to: 'right' }); put(T, gret, gret.x, gret.y, { look: 'walk', to: 'right' });
       await Promise.all([hans.move(duck.x - 22, GROUND + 12, 700), gret.move(duck.x + 22, GROUND + 12, 700)]);
       hans.setScale(.55 * SC); gret.setScale(.55 * SC); hans.place(hans.x, 428); gret.place(gret.x, 428);
-      const tx = L(780, 600);
+      const tx = 780;
       duck.turn('right'); // 가는 쪽(오른쪽)을 본다
+      see([at(duck, tx)], [[tx - 22 + 50 - 40, tx + 22 + 50 + 40]], 2600); // 세로: 강을 건너는 오리를 따라간다
       await Promise.all([duck.move(tx, 330, 2600), hans.move(tx - 22, 290, 2600), gret.move(tx + 22, 290, 2600)]);
       await Promise.all([hans.move(tx - 22 + 50, 250, 700), gret.move(tx + 22 + 50, 250, 700)]);
     })();
@@ -870,34 +1025,41 @@
     await sleep(REST); /* 장면 끝 쉼 */
     await T.sceneCard(tr('우리 집'), () => {
       scene('cottage');
-      put(T, hans, L(660, 580), GROUND, { look: 'walk', to: 'left' });
-      put(T, gret, L(740, 625), GROUND, { look: 'walk', to: 'left' });
-      put(T, father, L(300, 400), GROUND, { look: 'hug', to: 'right' });
+      put(T, hans, 660, GROUND, { look: 'walk', to: 'left' });
+      put(T, gret, 740, GROUND, { look: 'walk', to: 'left' });
+      put(T, father, 300, GROUND, { look: 'hug', to: 'right' });
+      see([hans, gret], null, 0); // 세로: 돌아온 남매
     }, hans.pos);
+    see([father], [[20, 380]], 1300); // 저 멀리 집과 아빠(남매는 폭이 되면 함께)
     await say('저 멀리 집이 보여요. 아빠가 숲에서 둘을 애타게 찾고 있었어요.');
-    const runAhead = gret.move(gret.x - L(120, 50), GROUND, 900); /* 그레텔이 먼저 아빠 쪽으로 */
+    see([at(gret, gret.x - 120)], [father], 900, { skip: [hans] }); // 그레텔이 달려가며 아빠를 부른다(아빠도 되도록, 뒤의 헨젤은 반쯤 걸려도 된다)
+    const runAhead = gret.move(gret.x - 120, GROUND, 900); /* 그레텔이 먼저 아빠 쪽으로 */
     await say('"아빠다! 아빠!" 그레텔이 먼저 달려갔어요.');
     await runAhead;
-    await father.move(L(450, 480), GROUND, 800);
+    see([at(father, 450), gret], [hans], 800); // 아빠가 달려온다
+    await father.move(450, GROUND, 800);
     await say('"헨젤! 그레텔!" 아빠가 달려왔어요.');
     await sleep(700); /* 저절로 */
     popSfx(T); father.hop(20, 300);
     await T.cutImage([{ src: cutSrc('hug'), sfx: 'pop', hold: 3000 }], { hold: 3000 });
     scene('cottage');
     put(T, father, 500, GROUND, { look: 'hug', to: 'left' });
-    put(T, hans, L(400, 440), GROUND, { look: 'joy', to: 'left' }); put(T, gret, L(600, 565), GROUND, { look: 'clever', to: 'left' });
+    put(T, hans, 400, GROUND, { look: 'joy', to: 'left' }); put(T, gret, 600, GROUND, { look: 'clever', to: 'left' });
+    see([hans, father, gret], null, 0); // 셋이 함께
     await say('"찾았다! 보고 싶었어!" 아빠가 말했어요.');
     await say('"얘들아, 너희를 숲에 두고 와서 미안하다. 얼마나 무서웠니?" 아빠가 미안해하며 말했어요.'); /* 2026-11-24 아스트라: 아빠가 아이들을 숲에 두고 온 일을 인정하고 사과한다 */
     hans.hop(10, 300);
     await say('"아빠, 다시는 우리를 두고 가지 마세요." 헨젤이 말했어요.');
-    father.hop(10, 300); hans.move(L(425, 455), GROUND, 500); gret.move(L(578, 550), GROUND, 500); /* 꼭 안기게 아빠 품으로 바짝 */
+    father.hop(10, 300); hans.move(425, GROUND, 500); gret.move(578, GROUND, 500); /* 꼭 안기게 아빠 품으로 바짝 */
     await say('"그래, 다시는 안 그럴게. 약속할게." 아빠가 두 아이를 꼭 안았어요.');
-    await T.ask('헨젤과 그레텔은 마음이 따뜻하고 행복했어요. 여러분은 기분이 어때요? 헨젤을 톡! 만세!', () => T.tap(hans.pos, { prompt: '헨젤을 톡! 만세!' }));
-    T.pop(hans.x - 90, hans.y - 230, tr('만세!'));
+    see([hans, father, gret], null, 500);
+    await T.ask('헨젤과 그레텔은 마음이 따뜻하고 행복했어요. 여러분은 기분이 어때요? 헨젤을 톡! 만세!', () => T.tap(padHit(hans), { prompt: '헨젤을 톡! 만세!' }));
+    pop(hans.x - 90, hans.y - 230, tr('만세!'));
     T.confetti(); sfx('party_horn', .6); wig('flowers', 3, 500);
     await Promise.all([hans.hop(40, 500), gret.hop(34, 500), father.hop(26, 500)]);
     await sleep(REST);
     scene('cottage_night'); /* 그날 밤 — 창문만 환한 집(모두 안에서 잔다) */
+    see([[40, 370]], null, 0); // 세로: 불 켜진 창이 있는 집
     amb('crickets_night_2', { vol: .2, dur: 4 }); // 포근한 밤
     await say('그날 밤, 둘은 포근한 이불 속에서 새근새근 잠이 들었답니다.');
     await say('우리 집이 제일 포근해요.');
