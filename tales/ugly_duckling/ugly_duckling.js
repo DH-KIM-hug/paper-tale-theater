@@ -411,10 +411,13 @@
       };
     });
   }
+  /* 무대에 올린 배우 목록(세로 시점 see 가 '반만 걸린 다른 인물'을 찾을 때 쓴다, 2026-12-08) */
+  const REG = new Set();
   function cast(T, key, x, y, scale = 1, parent = T.world) {
     let parts;
     const a = T.actor(parent, x, y, g => { parts = DRAW[key](T, g); }, { scale });
     a.parts = parts || {};
+    REG.add(a);
     return a;
   }
   /* 물에 뜬 배우: 다리(발끝 위 frac 만큼)를 감추고 물결 한 줄을 깐다 — 앞에 오려 깔 물 그림이 없는 하이앵글 늪에서 기러기가 물 위에 '서' 있지 않게 */
@@ -458,7 +461,7 @@
   function fill(T, color) { return T.el('rect', { x: -400, y: -400, width: 1800, height: 1400, fill: color }, T.bg); }
   function tufts(T, list, color = C.leaf) { list.forEach(([x, y]) => T.paper(T.bg, [['path', { d: `M${x - 14} ${y} L${x - 8} ${y - 22} L${x - 2} ${y} L${x + 4} ${y - 28} L${x + 10} ${y} L${x + 16} ${y - 18} L${x + 20} ${y} Z`, fill: color }]])); }
   function nestBG(T) { // 둥지 하이앵글 (여름)
-    if (bgImage(T, 'nest')) { const nw = narrow(); layer(T, 'iris_mid', nw ? 290 : 120, 556, 90, { front: false }); layer(T, 'iris_mid', nw ? 720 : 900, 556, 90, { front: false, flip: true }); return true; }
+    if (bgImage(T, 'nest')) { layer(T, 'iris_mid', 120, 556, 90, { front: false }); layer(T, 'iris_mid', 900, 556, 90, { front: false, flip: true }); return true; } // 세로도 가로 자리 그대로(2026-12-08)
     const { paper, el } = T;
     fill(T, '#A6BF74');
     paper(T.bg, [['ellipse', { cx: 960, cy: 40, rx: 300, ry: 150, fill: C.water }], ['ellipse', { cx: 980, cy: 30, rx: 230, ry: 100, fill: C.waterLt }]]);
@@ -581,7 +584,7 @@
   }
   function springBG(T) { // 봄 호수 와이드
     if (bgImage(T, 'spring')) {
-      const nw = narrow(); layer(T, 'iris_mid', nw ? 290 : 120, 556, 90, { front: false }); layer(T, 'iris_mid', nw ? 720 : 900, 556, 90, { front: false, flip: true });
+      layer(T, 'iris_mid', 120, 556, 90, { front: false }); layer(T, 'iris_mid', 900, 556, 90, { front: false, flip: true }); // 세로도 가로 자리 그대로(2026-12-08)
       layer(T, 'willow_top', 60, -24, 220, { top: true, sway: 1.5, ms: 7000 });
       return true;
     }
@@ -617,7 +620,7 @@
   }
   const narrow = () => visW() < 760; // 세로(좁은) 화면: 양옆이 잘린다
   function slots(n) {
-    const vw = visW(), sp = Math.min(230, (vw - 24) / n), r = Math.min(84, sp * .45);
+    const vw = visW(), sp = Math.min(230, (vw - 24) / n), r = Math.min(84, sp * .465); // 2026-12-08: .45 → .465 — 375 폭 세로에서 카드 넷이 79px 이던 것을 80px 넘게(카드 사이 틈은 남는다). 가로는 84 상한이라 그대로
     return { xs: [...Array(n)].map((_, i) => 500 + (i - (n - 1) / 2) * sp), r };
   }
   function card(T, x, y, r, draw, label) {
@@ -737,6 +740,118 @@
     const hero = makeHero(T);
     const put = (a, x, y, s = a.scale, dir = 'left') => { T.world.appendChild(a.pos); a.setScale(s); a.face(dir); a.place(x, y); };
     let snowT = null;
+    REG.add(hero);
+
+    /* ================= 세로 화면 시점 (2026-12-08 사용자 결정: 가로 자리 그대로 + 부드러운 시점 이동) =================
+       세로 화면은 무대 양옆이 잘려 보이는 폭(T.viewWidth)이 폰 약 500~630, 아이패드 약 780 이다.
+       인물·소품은 가로와 같은 좌표에 두고(예전 세로 전용 좌표 narrow() ? : 와 전체 축소는 없앴다), 사건이 바뀔 때마다 카메라를 그쪽으로 옆으로만 부드럽게 옮긴다(확대 1).
+       see(꼭, 되도록, 시간): '꼭'(배우·[왼, 오] 범위·x 숫자)이 모두 화면 안에 들어오게 하고, 남는 폭은 '되도록' 쪽으로 기울인다.
+       그 자리에 다른 배우가 반만 걸리면 다 넣거나 다 빼도록 조금 민다. 무대 끝에 막혀 안 될 때만 1.02~1.08 배로 아주 조금 당긴다.
+       가로에서는 아무것도 하지 않는다. 읽어 주기에서 화면이 꺼져 있거나 장면을 차리는 중이면 바로 옮긴다(낭독은 카메라를 기다리지 않는다).
+       말하는 배역: 대사 상자 얼굴(faceArt) 이 불릴 때 그 배역이 화면 밖이면 그쪽으로 옮긴다(speakSee, 아래). (본보기: tales/elves_shoemaker 의 see) */
+    const P = () => T.viewWidth() < 990;
+    const RD = () => { try { return !!T.reading(); } catch (e) { return false; } };
+    const rInstantNow = () => { try { return RD() && !!T.readInstant(); } catch (e) { return false; } };
+    const VPAD = 3; // 그림 상자가 그림에 꼭 맞게 오려져 있어(여백 0.5%) 화면 끝 여유는 3 이면 된다
+    /* 배우의 무대 x 범위(그림 상자). x 를 주면 그 자리에 섰을 때(이동 중인 배우의 도착 자리) */
+    const boxX = (a, x = a.x) => {
+      let bx = null, bw = 0;
+      const k = a === hero && a.parts && a.parts.art, s0 = k && SPR[k];
+      if (s0) { bx = -s0[2] * s0[0]; bw = s0[0]; } // 주인공은 누름 자리(그림보다 24 넓은 투명 상자) 말고 그림 상자로
+      else { try { const im = a.body.querySelector('image'), b = (im || a.body).getBBox(); if (b && b.width) { bx = b.x; bw = b.width; } } catch (e) { /* 무시 */ } } // 그림 한 장(누름 자리 투명 상자 말고)
+      if (bx === null) { bx = -50; bw = 100; }
+      const s = a.scale || 1, f = a.flip || 1, l = x + f * s * bx, r = x + f * s * (bx + bw);
+      return [Math.min(l, r), Math.max(l, r)];
+    };
+    const isActor = it => !!(it && it.pos && it.body && typeof it.place === 'function');
+    const hiddenA = a => { for (let n = a.pos; n && n !== T.world; n = n.parentNode) { if (n.style && n.style.opacity !== '' && +n.style.opacity < .05) return true; } return false; };
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (isActor(it) && it.pos.isConnected && (!other || (!hiddenA(it) && it.y > 20))) return boxX(it); // '다른 배우'는 사라진(투명)·하늘 위로 날아간 배우를 뺀다
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    const fits = list => { const U = union(list); return !U || U[1] - U[0] <= T.viewWidth() - 2 * VPAD; };
+    let lastSee = null;
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) : M;
+      const ideal = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      /* 반만 걸린 배우: 다 넣거나 다 빼는 자리를 고른다(꼭 보일 것은 지킨다). 그림 상자 끝이 10 이하만 가려지는 것(눈에 거의 안 띄는 꼬리 끝)은 걸림으로 치지 않는다.
+         후보 자리(배우 가장자리에 화면 끝을 맞춘 자리들)를 모두 재서: 반 걸림 수 → '되도록' 이 빠진 수 → 처음 자리에서 먼 정도 순으로 고른다 */
+      const TOL = 10;
+      const others = [...REG].filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean).concat(o.others || []); // o.others: 움직이는 배우의 도착 자리
+      const wants = (want || []).map(it => spanOf(it)).filter(Boolean);
+      const visOf = ([l, r], cc) => Math.min(r, cc + hw) - Math.max(l, cc - hw);
+      const isPart = ([l, r], cc) => { const v = visOf([l, r], cc); return v > 2 && (r - l) - v > TOL; }; // 화면 끝에 남는 조각은 2 넘으면 걸림(꼬리 조각이 보이면 어색), 가려지는 끝은 TOL 까지 괜찮음
+      const cand = [ideal, lo, hi];
+      [...others, ...wants].forEach(([l, r]) => cand.push(r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2));
+      let best = null;
+      for (const cc of cand) {
+        if (cc < lo - .01 || cc > hi + .01) continue;
+        const parts = others.filter(sp => isPart(sp, cc)).length, miss = wants.filter(([l, r]) => (r - l) - visOf([l, r], cc) > TOL).length;
+        const sc = parts * 1000 + miss * 50 + Math.abs(cc - ideal) * .05;
+        if (!best || sc < best.sc) best = { c: cc, sc, parts };
+      }
+      return { c: best.c, bad: best.parts > 0 };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    /* 지금 카메라가 향하는 곳(움직이는 중이면 도착 자리) */
+    const camAim = () => {
+      try {
+        const cam = document.getElementById('cam'); let m = new DOMMatrix(getComputedStyle(cam).transform);
+        const an = cam.getAnimations().find(a => a.playState === 'running');
+        if (an) { const kf = an.effect.getKeyframes(); const t = kf.length && kf[kf.length - 1].transform; if (t) { const d = document.createElement('div'); d.style.transform = t; document.body.appendChild(d); m = new DOMMatrix(getComputedStyle(d).transform); d.remove(); } }
+        return m.a > 0 ? { c: (500 - m.e) / m.a, z: m.a } : { c: 500, z: 1 };
+      } catch (e) { return { c: 500, z: 1 }; }
+    };
+    let camBusy = 0;
+    const camQS = (() => { try { return !!new URLSearchParams(location.search).get('camlog'); } catch (e) { return false; } })();
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      lastSee = [must, want, o];
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      const now = camAim();
+      if (camQS) (window.__udCam = window.__udCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want), dur, from: Math.round(now.c) });   // 검수용(?camlog=1)
+      if (Math.abs(c - now.c) < 2 && Math.abs(z - now.z) < .005) return Promise.resolve(); // 이미 그 자리(또는 그리로 가는 중)
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(엔진 camTo 는 마지막으로 끝난 자리에서 출발하므로 겹치면 화면이 튄다) */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) T.camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || rInstantNow() || (RD() && document.hidden)) { T.camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 말하는 배역이 화면 밖(반 걸림 포함)이면 그쪽으로: 무리(오리들·기러기·백조)는 무리 전체가 꼭, 주인공은 되도록.
+       주인공까지 다 들어가면 함께, 아니면 말하는 쪽이 먼저(2026-12-08 지시: 말하는 인물이 화면 밖에 있는 순간이 없게) */
+    let RA = () => ({}); // 읽어 주기 배우 표(READ_ACTS 가 채운다)
+    const speakers = role => {
+      const A = RD() ? RA() : {}, pick = f => { try { return f(); } catch (e) { return null; } };
+      const list = {
+        hero: () => [hero], mom: () => [RD() ? A.mom : momNow()], rooster: () => [RD() ? A.rooster : rooster], ducks: () => (RD() ? A.ducks : ducks) || [],
+        geese: () => (RD() ? A.geese : geese) || [], farmer: () => [RD() ? A.farmer : farmer], cat: () => [RD() ? A.cat : cat],
+        hen: () => [RD() ? (A.henin || A.hen) : henIn], swan: () => (RD() ? A.swans : swans) || [],
+      }[role];
+      return ((list && pick(list)) || []).filter(a => isActor(a) && a.pos.isConnected && !hiddenA(a) && a.y > 20);
+    };
+    const inView = list => { const U = union(list); if (!U) return true; const v = camAim(), hw = T.viewWidth() / v.z / 2; return U[0] >= v.c - hw - 1 && U[1] <= v.c + hw + 1; };
+    const speakSee = role => {
+      const cp = document.getElementById('cutPanel');
+      if (!P() || !role || role === 'nar' || (cp && !cp.hidden)) return;
+      const sp = speakers(role); if (!sp.length || inView(sp)) return;
+      const withHero = role !== 'hero' && !sp.includes(hero) && hero.pos.isConnected && !hiddenA(hero);
+      if (withHero && fits([...sp, hero])) see([...sp, hero], null, 900);
+      else see(sp, withHero ? [hero] : null, 900);
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (P()) { if (lastSee) { const v = seeCZ(...lastSee); T.camSnap(v.c, 280, v.z); } } else if (camAim().z < 1.1) T.camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }   // 가로: 물에 비친 모습(1.3배 확대)은 그대로
 
     /* 대사 연출: 목소리 주인에게 카메라가 가고, 말하는 쪽과 듣는 쪽이 서로 마주 본다.
        동물들은 장면마다 새로 만들어지므로 함수로 (아직 없거나 무대에 없으면 건너뜀) */
@@ -745,6 +860,13 @@
     const vo = k => { const u = Narrator.voiceLine(k); return u && setTimeout(() => AudioFX.voice(u), 380); };
     const momNow = () => onStage(() => far._ducks[0], () => mom); // 마지막 장면: 멀리서 손 흔드는 엄마 오리
     T.faceArt({ ducks: '../../assets/v3w/ud_duck_face.webp', mom: '../../assets/v3w/ud_duck_face.webp', geese: '../../assets/v3w/ud_goose_face.webp', hen: '../../assets/v3w/ud_hen_face.webp', cat: '../../assets/v3w/ud_cat_face.webp', rooster: '../../assets/v3w/ud_rooster_face.webp', farmer: '../../assets/v3w/ud_farmer_face.webp', swan: '../../assets/v3w/ud_swan_face.webp', hero: () => '../../assets/v3w/' + (hero.form === 'swan' ? 'ud_face_swan_happy' : 'ud_face_happy') + '.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
+    /* 세로(2026-12-08): 배역 대사가 시작될 때(대사 상자 얼굴을 고를 때) 그 배역이 화면 밖이면 시점을 옮긴다. 그림 주소는 위와 같다(위에서 미리 받아 둠). 가로는 speakSee 가 아무것도 하지 않는다 */
+    {
+      const U = '../../assets/v3w/', F = { ducks: 'ud_duck_face', mom: 'ud_duck_face', geese: 'ud_goose_face', hen: 'ud_hen_face', cat: 'ud_cat_face', rooster: 'ud_rooster_face', farmer: 'ud_farmer_face', swan: 'ud_swan_face' };
+      const m = {}; Object.keys(F).forEach(r => { m[r] = () => { try { speakSee(r); } catch (e) { /* 무시 */ } return U + F[r] + '.webp'; }; });
+      m.hero = () => { try { speakSee('hero'); } catch (e) { /* 무시 */ } return U + (hero.form === 'swan' ? 'ud_face_swan_happy' : 'ud_face_happy') + '.webp'; };
+      T.faceArt(m);
+    }
     T.director({
       cast: {
         hero, mom: momNow,
@@ -758,6 +880,7 @@
         const m = momNow(); // 둥지 위·먼 언덕처럼 위아래로 멀면 둘을 한 화면에 못 잡으니 엄마만
         return m && Math.abs(m.y - hero.y) > 120 ? null : 'hero';
       },
+      camTo: () => { /* 세로(2026-12-08): 말하는 인물 쪽 확대는 하지 않는다 — 시점은 see·speakSee 가 맡는다. 마주 보기·대사 상자 얼굴은 그대로. 가로는 엔진이 원래 카메라를 움직이지 않는다 */ },
     });
 
     /* 감정 골라요: 주인공 얼굴을 크게 보여주고, 아래에 얼굴 카드 */
@@ -813,6 +936,8 @@
       const nums = s => String(s).split(',').map(Number);
       let key = '', A = {}, swampN = 0, reflN = 0, eggsR = [], sibsR = [], icePatchR = null, iceCollarR = null, kyR = 372, bushR = null, bgReedsR = null, fgReedsR = null;
       let unfloatR = () => {}, leafT = null, snowR = null, shivR = null, tremR = null, flapR = [], reflR = null, bobR = null, hatR = null, farR = null, swansR = [], flockR = null, headDX = 0;
+      RA = () => A; // 세로 말하는 배역 시점(speakSee)이 읽어 주기 배우를 찾는다
+      let rView = null; // 장면마다 세로 기본 시점(cam 동사가 다시 부른다)
       const clearT = () => {
         if (leafT) { clearInterval(leafT); leafT = null; }
         if (snowR) { clearInterval(snowR); snowR = null; }
@@ -838,8 +963,7 @@
       };
       const build = k => {
         clearT();
-        const nw = narrow();
-        A = {}; swansR = []; farR = null;
+        A = {}; swansR = []; farR = null; rView = null;
         if (k === 'swamp_high' || k === 'swamp') { swampN++; k = swampN === 1 ? 'swamp' : 'swamp_high'; }
         if (k === 'reflect') { reflN++; k = reflN === 1 ? 'reflect' : 'family'; }
         key = k;
@@ -858,7 +982,8 @@
             return { g, x, y };
           });
           if (artNest) put(hero, 470, 340, 1.2); else put(hero, 570, 470, 1.25);
-          hero.setForm('egg'); sibsR = []; camSnap(500, 280, 1); return;
+          hero.setForm('egg'); sibsR = []; camSnap(500, 280, 1);
+          rView = () => see([hero, A.mom], [[320, 720]], 0); rView(); return;
         }
         if (k === 'pond') {
           const art = pondSideBG(T), WL = art ? 392 : 430, LINE = [0, 1, 2, 3].map(q => 300 - q * 80);
@@ -867,7 +992,8 @@
           put(hero, -40, WL + 1, 1.15, 'right'); hero.setForm('baby');
           unfloatR = swimmersFloat([A.mom, ...sibsR, hero]);
           frontBand(T, 'pond', WL - 30, 398) || waterFront(T, WL - 28, C.water, .92);
-          if (nw) camSnap(250, 280, 1); else camSnap(500, 280, 1);
+          camSnap(500, 280, 1); // 세로: 가로 자리 그대로 두고 맨 끝 주인공 쪽으로 시점만(2026-12-08)
+          rView = () => see([hero], [...sibsR, A.mom], 0); rView();
           return;
         }
         if (k === 'yard') {
@@ -877,7 +1003,8 @@
           A.ducks = [cast(T, 'mom', 650, 505, 1.5), cast(T, 'mom', 750, 515, 1.6)];
           put(hero, 525, 525, 1.35); hero.setForm('baby');
           A.mom = cast(T, 'mom', 960, 505, 1.85); A.mom.face('left');
-          camSnap(nw ? 420 : 500, 280, 1); return;
+          camSnap(500, 280, 1);
+          rView = () => see([hero], [A.hen, A.rooster, A.ducks[0]], 0); rView(); return;
         }
         if (k === 'reeds') {
           bgReedsR = reedEyeBG(T); camSnap(500, 280, 1);
@@ -885,14 +1012,16 @@
           const list = []; for (let i = 0; i < 14; i++) list.push([60 + i * 130 + (i % 2) * 30, 562]);
           if (artUrl('reed')) { fgReedsR = el('g', {}, T.world); list.forEach(([x, y], i) => { const g = el('g', { transform: `translate(${x},${y}) scale(${i % 2 ? -1 : 1},1)` }, fgReedsR); sprite(T, g, 'reed', .85 + (i % 3) * .1); }); }
           else fgReedsR = reeds(T, T.world, list, 460, C.reedDk);
+          rView = () => see([hero], null, 0); rView();
           return;
         }
         if (k === 'swamp') {
           swampBG(T);
-          put(hero, nw ? 372 : 380, 476, 1.45); hero.face('right'); hero.setForm('baby');
-          A.geese = (nw ? [[552, 470], [632, 484], [708, 474]] : [[580, 470], [690, 484], [800, 474]]).map(([x, y], q) => cast(T, 'goose', x, y, [1.3, 1.35, 1.25][q]));
-          camSnap(nw ? 530 : 500, 280, 1);
-          water('swamp', 446, 446, '#6A8FA4'); return;
+          put(hero, 380, 476, 1.45); hero.face('right'); hero.setForm('baby'); // 세로도 가로 자리 그대로(2026-12-08)
+          A.geese = [[580, 470], [690, 484], [800, 474]].map(([x, y], q) => cast(T, 'goose', x, y, [1.3, 1.35, 1.25][q]));
+          camSnap(500, 280, 1);
+          water('swamp', 446, 446, '#6A8FA4');
+          rView = () => see([hero, A.geese[0]], A.geese.slice(1), 0); rView(); return;
         }
         if (k === 'swamp_high') {
           const art = swampHighBG(T); camSnap(500, 280, 1);
@@ -907,11 +1036,12 @@
             else T.paper(leaf, [['path', { d: `M${x} ${y} Q${x + dir * 30} ${y - 150} ${x + dir * 10} ${y - 230} Q${x + dir * 60} ${y - 140} ${x + dir * 40} ${y} Z`, fill: C.reed }], ['path', { d: `M${x + dir * 20} ${y} Q${x + dir * 70} ${y - 120} ${x + dir * 60} ${y - 200} Q${x + dir * 100} ${y - 110} ${x + dir * 70} ${y} Z`, fill: C.reedDk }]]);
             leaf.style.transformBox = 'view-box'; leaf.style.transformOrigin = `${x}px ${y}px`; leaf.style.transition = 'transform .9s cubic-bezier(.3,1.3,.5,1)'; leaf._dir = dir;
           });
-          bushR.style.pointerEvents = 'none'; return;
+          bushR.style.pointerEvents = 'none';
+          rView = () => see([hero], A.geese, 0); rView(); return;
         }
         if (k === 'autumn') {
           autumnLowBG(T);
-          hero.setForm('young'); put(hero, nw ? 440 : 400, 548, 1.45, 'right'); hero.pose('rotate(-8deg)');
+          hero.setForm('young'); put(hero, 400, 548, 1.45, 'right'); hero.pose('rotate(-8deg)'); // 세로도 가로 자리 그대로(2026-12-08)
           flockR = el('g', {}, T.world);
           [[0, 0], [70, 44], [-70, 44], [140, 88], [-140, 88]].forEach(([x, y]) => flyingSwan(T, flockR, 560 + x, 110 + y, 1.15));
           flockR.animate([{ translate: '0 0' }, { translate: '0 -10px' }, { translate: '0 0' }], { duration: 2400, iterations: Infinity });
@@ -921,7 +1051,8 @@
             const x0 = Math.random() * 1000;
             lf.animate([{ transform: `translate(${x0}px,-20px) rotate(0deg)` }, { transform: `translate(${x0 - 80}px,560px) rotate(400deg)` }], { duration: 4200 }).finished.then(() => lf.remove());
           }, 700);
-          camSnap(500, 280, 1); return;
+          camSnap(500, 280, 1);
+          rView = () => see([hero], [[372, 748]], 0); rView(); return;
         }
         if (k === 'winter') {
           kyR = winterHighBG(T) ? 345 : 372;
@@ -939,20 +1070,23 @@
             f.animate([{ transform: `translate(${x0}px,-10px)` }, { transform: `translate(${x0 + 40}px,570px)` }], { duration: 5000 }).finished.then(() => f.remove());
           }, 260);
           shivR = hero.body.animate([{ translate: '0 0' }, { translate: '2px 0' }, { translate: '-2px 0' }], { duration: 120, iterations: Infinity });
-          camSnap(500, 280, 1); return;
+          camSnap(500, 280, 1);
+          rView = () => see([hero], [[349, 599]], 0); rView(); return;
         }
         if (k === 'cabin') {
           cabinBG(T);
-          A.grandma = cast(T, 'grandma', nw ? 680 : 715, 505, 1.55);
+          A.grandma = cast(T, 'grandma', 715, 505, 1.55); // 세로도 가로 자리 그대로(2026-12-08)
           A.cat = cast(T, 'cat', 480, 520, 1.7); A.cat.face('left');
           A.henin = cast(T, 'hen', 610, 490, 1.45); A.henin.face('left');
           if (!prop(T, T.world, 'basket', 604, 501, 58)) T.paper(T.world, [['path', { d: 'M545 516 L560 478 L670 478 L655 516 Z', fill: '#C39445' }], ['rect', { x: 556, y: 486, width: 104, height: 6, fill: C.bark }]]);
-          put(hero, nw ? 385 : 355, 525, 1.25, 'right'); hero.setForm('young');
-          camSnap(500, 280, 1); return;
+          put(hero, 355, 525, 1.25, 'right'); hero.setForm('young');
+          camSnap(500, 280, 1);
+          rView = () => see([hero], [A.cat, A.henin], 0); rView(); return;
         }
         if (k === 'spring') {
           put(hero, 470, springBG(T) ? 548 : 470, 1.5, 'right'); hero.setForm('young'); hero.setMood('happy');
-          camSnap(500, 280, 1); return;
+          camSnap(500, 280, 1);
+          rView = () => see([hero], null, 0); rView(); return;
         }
         if (k === 'reflect') {
           reflectBG(T);
@@ -966,7 +1100,7 @@
           put(hero, 500, 250, 1.1, 'left'); wade(T, hero, 'swan', .2);
           bobR = hero.body.animate([{ translate: '0 -1px' }, { translate: '0 3px' }], { duration: 1100, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
           hero.pos.style.opacity = 0;
-          camSnap(500, narrow() ? 215 : 220, narrow() ? 1.35 : 1.3); return;
+          camSnap(500, 220, 1.3); return; // 세로도 가로와 같은 확대(2026-12-08)
         }
         if (k === 'family') {
           const art = springBG(T), sy = art ? -32 : 0;
@@ -975,10 +1109,11 @@
           const fs = [0, 1, 2, 3].map(q => { const d = cast(T, 'duckling', 336 + q * 24, 302, .45, farR); d.face('right'); return d; });
           farR._ducks = [fm, ...fs]; A.mom = fm; A.sibs = fs;
           hero.setForm('swan'); hero.setMood('happy'); put(hero, 440, 472 + sy, 1, 'right');
-          swansR = [[585, 462 + sy], [685, 490 + sy], [785, 468 + sy]].map(([x, y]) => { let parts; const a = T.actor(T.world, x, y, g => { parts = HERO.swan(T, g, 'happy'); }, { scale: .9 }); a.parts = parts; return a; });
+          swansR = [[585, 462 + sy], [685, 490 + sy], [785, 468 + sy]].map(([x, y]) => { let parts; const a = T.actor(T.world, x, y, g => { parts = HERO.swan(T, g, 'happy'); }, { scale: .9 }); a.parts = parts; REG.add(a); return a; });
           A.swans = swansR;
           water('spring', 452 + sy, 452, '#80AECB', .8, 1);
-          if (nw) camSnap(605, 280, Math.min(1, visW() / 610)); else camSnap(500, 280, 1);
+          camSnap(500, 280, 1); // 세로: 전체 축소 대신 주인공 쪽 시점(2026-12-08)
+          rView = () => see([hero, swansR[0], swansR[1]], null, 0); rView();
         }
       };
       const heroVerb = (op, a1) => {
@@ -1028,11 +1163,11 @@
       };
       const acts = {
         set(k) { if (rI()) { build(k); return; } return T.sceneCard(k === 'swamp_high' && swampN >= 1 ? '늪 한가운데' : '', () => build(k)); },
-        cam() { if (key === 'family') { return; } camSnap(key === 'yard' && narrow() ? 420 : key === 'pond' && narrow() ? 250 : key === 'swamp' && narrow() ? 530 : 500, key === 'reflect' ? 280 : 280, 1); },
+        cam() { if (key === 'family') { return; } camSnap(500, 280, 1); if (rView) rView(); }, // 세로: 그 장면 기본 시점(see), 가로는 무대 전체 그대로
         hero(op, a1) { return heroVerb(op, a1); },
         mom(op, a1) {
           const a = A.mom; if (!a) return;
-          if (op === 'at') { if (key === 'yard' && !rI()) { a.pos.parentNode || T.world.appendChild(a.pos); return (async () => { quack(T); if (narrow()) camTo(560, 280, 1, 600); await a.move(655, 508, 800); })(); } return; }
+          if (op === 'at') { if (key === 'yard' && !rI()) { a.pos.parentNode || T.world.appendChild(a.pos); return (async () => { quack(T); see([boxX(a, 655), hero], null, 800, { skip: [a] }); await a.move(655, 508, 800); })(); } return; }
           if (op === 'hop') { quack(T); a.hop(16); return; }
           if (op === 'wave') { if (a.parts.wing) a.parts.wing.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-40deg)' }, { transform: 'rotate(0deg)' }], { duration: 500, iterations: 4 }); a.hop(10, 300); quack(T, .4); return; }
           if (op === 'hide') hide(a);
@@ -1057,7 +1192,7 @@
         farmer(op) {
           const a = A.farmer; if (!a) return;
           if (op === 'hide') { hide(a); return; }
-          if (op === 'at') { a.pos.style.opacity = ''; AudioFX.sfx('step_grass', .5); a.move(bgUrl('winter') ? FARM_ART.x : 640, a.y, 1600).then(() => hero.face('right')); }
+          if (op === 'at') { a.pos.style.opacity = ''; AudioFX.sfx('step_grass', .5); const fx = bgUrl('winter') ? FARM_ART.x : 640; see([hero, boxX(a, fx)], null, 1400, { skip: [a] }); a.move(fx, a.y, 1600).then(() => hero.face('right')); }
         },
         flock(op) {
           if (op === 'fly' && flockR) T.anim(flockR, [{ transform: 'translate(0px,0px)' }, { transform: 'translate(-900px,-60px)' }], { duration: 3200, easing: 'ease-in' });
@@ -1109,7 +1244,8 @@
             for (let i = 1; i <= 3; i++) {
               if (key !== 'pond') return;
               AudioFX.sfx('splash', .35) || AudioFX.splash();
-              swimmers.forEach((a, q) => setTimeout(() => { if (a === hero && narrow()) camTo(a.x + 280, 280, 1, 650); a.move(a.x + 150, a.y, 650); }, q * 70));
+              see([boxX(hero, hero.x + 150)], swimmers.filter(a => a !== hero).map(a => boxX(a, a.x + 150)), 700, { skip: swimmers }); // 세로: 맨 끝 주인공을 따라간다
+              swimmers.forEach((a, q) => setTimeout(() => { a.move(a.x + 150, a.y, 650); }, q * 70));
               await sleep(700);
             }
           };
@@ -1269,6 +1405,7 @@
     });
     if (artNest) put(hero, 470, 340, 1.2); else put(hero, 570, 470, 1.25);
     hero.setForm('egg');
+    see([hero, mom], [[320, 720]], 0); // 세로: 큰 알·엄마·둥지 (2026-12-08 가로 자리 그대로 + 시점 이동)
     const sibs = [];
     await T.curtain(true);
     amb('birds_chirp_1', { vol: .25, dur: 4 }); // 여름 아침 새소리
@@ -1330,15 +1467,15 @@
       put(hero, 60, WL + 1, 1.15, 'right');
       unfloat = swimmersFloat([mom, ...sibs, hero]);
       frontBand(T, 'pond', WL - 30, 398) || waterFront(T, WL - 28, C.water, .92);
-      if (narrow()) camSnap(330, 280, 1); // 세로: 줄 선 오리들 쪽을 비춘다
+      see([hero], [...sibs, mom], 0); // 세로: 줄 맨 끝 주인공은 온전히, 남는 폭은 줄 선 형제·엄마 쪽으로
     }, hero.pos);
     await say('엄마 오리가 아기들을 데리고 연못에 갔어요. 줄을 서서 헤엄쳐요.');
     const swimmers = [mom, ...sibs, hero];
     await T.ask('톡! 눌러서 헤엄쳐 볼까요?', () => T.tap(T.root.querySelector('#stageWrap'), { prompt: '톡! 헤엄쳐요' })); // 한 번 톡 하면 줄이 저절로 헤엄쳐 간다
     for (let i = 1; i <= 3; i++) {
       AudioFX.sfx('splash', .35) || AudioFX.splash();
+      see([boxX(hero, hero.x + 150)], swimmers.filter(a => a !== hero).map(a => boxX(a, a.x + 150)), 800, { skip: swimmers }); // 세로: 맨 끝 회색 오리를 카메라가 따라간다(도착 자리)
       swimmers.forEach((a, k) => setTimeout(() => {
-        if (a === hero && narrow()) camTo(a.x + 150 + 130, 280, 1, 650); // 세로: 맨 끝 회색 오리를 카메라가 따라간다
         a.move(a.x + 150, a.y, 650); }, k * 70)); // 걷는 듯한 폴짝 없이 물 위를 미끄러진다
       if (i === 3) setTimeout(async () => { // 회색 아기 오리는 쏙 들어갔다가 퐁!
         await T.anim(hero.inner, [{ transform: 'translateY(0)' }, { transform: 'translateY(60px)' }, { transform: 'translateY(60px)' }, { transform: 'translateY(0)' }], 900);
@@ -1347,6 +1484,7 @@
       await sleep(700);
     }
     await sleep(900);
+    see([hero], [...sibs, mom], 700);
     await say('회색 아기 오리는 헤엄을 제일 잘해요! 쏙 들어갔다가 퐁!');
     await say('그런데 늘 줄 맨 끝에서 혼자 따라가요.');
     unfloat();
@@ -1360,16 +1498,19 @@
       ducks = [cast(T, 'mom', 650, 505, 1.5), cast(T, 'mom', 750, 515, 1.6)];
       put(hero, 525, 525, 1.35);
       put(mom, 880, 505, 1.85); // 2026-11-02: 옛 x 960 은 오른쪽이 잘렸다 // 엄마는 놀린 오리들(1.5)보다 확실히 크게 — 같은 흰 오리라 헷갈리지 않게
-      camSnap(narrow() ? 420 : 500, 280, 1); // 세로: 먼저 닭 쪽
+      camSnap(500, 280, 1);
+      see([hero], [hen, rooster, ducks[0]], 0); // 세로: 주인공과 둘레 닭·오리
     }, hero.pos);
     await say('농장 마당에 닭이랑 오리들이 모여 있어요.');
+    await see([rooster, hero], [hen], 800); // 세로: 말하는 수탉 쪽으로
     crow(T); rooster.hop(20);
     T.pop(420, 250, '못생겼다!', C.bean);
     await say('수탉이 말했어요. "꼬꼬댁! 너는 못생겼어!"');
-    if (narrow()) await camTo(600, 280, 1, 600); // 세로: 말하는 오리들 쪽으로
+    await see([...ducks], [hero, mom], 800); // 세로: 말하는 오리들 쪽으로(주인공은 되도록)
     quack(T); ducks.forEach(d => d.hop(14));
     await say('오리들도 말했어요. "꽥꽥! 너는 우리랑 달라!"');
     hero.setMood('sad'); hero.pose('translateY(4px) scale(1,.96)');
+    see([hero], [rooster, ...ducks], 700);
     await askMood('sad', ['happy', 'sad', 'angry'], '아기 오리 마음은 어떨까요?');
     await say('맞아요. 아기 오리는 슬퍼요. 눈물이 똑 떨어졌어요.');
     await T.ask('아기 오리를 톡 눌러서 쓰다듬어 줄까요? "괜찮아."', () => T.tap(hero.pos, { prompt: '아기 오리를 톡! 쓰다듬어 줘요.' }));
@@ -1386,13 +1527,15 @@
     hero.setMood('neutral'); hero.pose('');
     T.pop(hero.x, hero.y - 190, '괜찮아', C.pine);
     await say('"괜찮아. 너는 너라서 멋져."');
+    see([boxX(mom, 655), hero], null, 800, { skip: [mom, ...ducks], others: ducks.map(d => boxX(d, d.x + 130)) }); // 세로: 다가오는 엄마 오리 쪽으로(도착 자리, 비켜 가는 오리들도 도착 자리로 잰다)
     quack(T); ducks.forEach((d, k) => { d.face('right'); d.move(d.x + 130, d.y, 600).then(() => d.face('left')); }); await mom.move(655, 508, 800); // 오리들은 돌아서 비켜 갔다가 다시 아기 오리 쪽을 본다
     await say('엄마 오리도 말했어요. "우리 아기는 헤엄을 제일 잘한단다!"');
-    if (narrow()) await camTo(470, 280, 1, 600); // 세로: 머쓱한 수탉 쪽으로
+    await see([rooster, hen, hero], null, 800); // 세로: 머쓱한 수탉·암탉 쪽으로
     rooster.wiggle(6); hen.wiggle(6);
     await say('수탉과 오리들이 머쓱해서 말했어요. "놀려서 미안해."');
 
     /* --- 4. 떠나기 (갈대숲 눈높이) --- */
+    see([hero], null, 800);
     await say('그래도 아기 오리는 마음이 쓸쓸했어요. 넓은 세상을 보러 길을 떠났어요.');
     let bgReeds, fgReeds;
     await T.sceneCard('갈대숲', () => {
@@ -1403,6 +1546,7 @@
         fgReeds = el('g', {}, T.world);
         list.forEach(([x, y], i) => { const g = el('g', { transform: `translate(${x},${y}) scale(${i % 2 ? -1 : 1},1)` }, fgReeds); sprite(T, g, 'reed', .85 + (i % 3) * .1); });
       } else fgReeds = reeds(T, T.world, list, 460, C.reedDk);
+      see([hero], null, 0);
     }, hero.pos);
     amb('rustle_1', { vol: .25, dur: 3 }); // 갈대 바스락
     await say('갈대가 아기 오리 머리보다 훨씬 높아요.');
@@ -1424,11 +1568,11 @@
     let geese;
     await T.sceneCard('늪', () => {
       T.clear(); swampBG(T);
-      const nw = narrow(); // 세로: 기러기 셋과 아기 오리가 한 화면에
-      put(hero, nw ? 372 : 380, 476, 1.45);  hero.face('right');
-      geese = (nw ? [[552, 470], [632, 484], [708, 474]] : [[580, 470], [690, 484], [800, 474]]).map(([x, y], k) => cast(T, 'goose', x, y, [1.3, 1.35, 1.25][k]));
-      camSnap(nw ? 530 : 500, 280, 1);
+      put(hero, 380, 476, 1.45);  hero.face('right'); // 세로도 가로 자리 그대로(2026-12-08)
+      geese = [[580, 470], [690, 484], [800, 474]].map(([x, y], k) => cast(T, 'goose', x, y, [1.3, 1.35, 1.25][k]));
+      camSnap(500, 280, 1);
       water('swamp', 446, 446, '#6A8FA4');
+      see([hero, geese[0]], geese.slice(1), 0); // 세로: 주인공과 가까운 기러기, 남는 폭은 기러기 무리 쪽
     }, hero.pos);
     honk(T); geese.forEach((g, k) => setTimeout(() => g.hop(16), k * 120));
     amb('birds_chirp_2', { vol: .22, dur: 4 }); // 늪 물새
@@ -1436,6 +1580,7 @@
     sfx('geese_swan', .4);
     await say('기러기들이 말했어요. "안녕! 우리랑 같이 놀자!"');
     hero.setMood('happy'); hero.hop(24);
+    see([hero, geese[0]], geese.slice(1), 800);
     await askMood('happy', ['happy', 'sad', 'scared'], '아기 오리 마음은 지금 어떨까요?');
     await say('맞아요! 친구가 생겨서 기뻐요.');
     [hero, ...geese].forEach((a, k) => setTimeout(() => { a.hop(20, 380); k ? honk(T) : quack(T); }, k * 150));
@@ -1462,6 +1607,7 @@
       });
       if (art) el('rect', { x: 340, y: 100, width: 370, height: 230, fill: '#fff', opacity: 0 }, bush);
       else el('rect', { x: 330, y: 150, width: 340, height: 250, fill: '#fff', opacity: 0 }, bush);
+      see([hero], geese, 0); // 세로: 주인공 둘레 기러기(가로 자리 그대로)
     }, hero.pos);
     await say('기러기들과 아기 오리는 신나게 놀았어요.');
     geese.forEach((g, k) => setTimeout(() => g.wiggle(8), k * 100));
@@ -1483,6 +1629,7 @@
     const tremble = hero.body.animate([{ translate: '0 0' }, { translate: '3px 0' }, { translate: '-3px 0' }], { duration: 140, iterations: Infinity });
     await askMood('scared', ['happy', 'scared', 'angry'], '혼자 남은 아기 오리 마음은 어떨까요?');
     await say('맞아요. 아기 오리는 무서워요. 갈대 속에 웅크렸어요.');
+    await see([hero, [340, 710]], null, 600); // 세로: 누를 갈대 덤불 둘(가운데 누름 자리 340~710)이 화면 안에
     await T.ask('갈대를 톡 눌러서 아기 오리를 살포시 덮어 줄까요?', () => T.tap(bush, { prompt: '갈대를 톡! 살포시 덮어 줘요.' }));
     [...bush.children].forEach(l => { if (l._dir) l.style.transform = `rotate(${l._dir * -28}deg)`; });
     AudioFX.swish();
@@ -1503,12 +1650,13 @@
     await T.sceneCard('둘째 막 · 가을', () => {
       T.clear(); autumnLowBG(T); hero.body.removeAttribute('clip-path'); if (hero.ripple) { hero.ripple.remove(); hero.ripple = null; }
       hero.setForm('young');
-      put(hero, narrow() ? 440 : 400, 548, 1.45, 'right');
+      put(hero, 400, 548, 1.45, 'right'); // 세로도 가로 자리 그대로(2026-12-08)
       hero.pose('rotate(-8deg)');
       flock = el('g', {}, T.world);
       [[0, 0], [70, 44], [-70, 44], [140, 88], [-140, 88]].forEach(([x, y]) => flyingSwan(T, flock, 560 + x, 110 + y, 1.15));
       el('rect', { x: 380, y: 50, width: 360, height: 180, fill: '#fff', opacity: 0 }, flock);
       flock.animate([{ translate: '0 0' }, { translate: '0 -10px' }, { translate: '0 0' }], { duration: 2400, iterations: Infinity });
+      see([hero], [[372, 748]], 0); // 세로: 주인공과 하늘의 백조 무리
     }, hero.pos);
     sfx('harp_gliss', .5); // 시간이 흘러 가을
     await say('어느덧 가을이 되었어요. 아기 오리는 조금 더 자라 어린 새가 되었어요.');
@@ -1537,6 +1685,7 @@
       iceCollarArt(T, iceCollar);
       hero.setMood('sad');
       farmer = cast(T, 'farmer', 1200, bgUrl('winter') ? FARM_ART.y : ky - 20, 1.2);
+      see([hero], [[349, 599]], 0); // 세로: 얼음판 위 주인공
     }, hero.pos);
     snowT = setInterval(() => {
       const f = el('circle', { r: 4 + Math.random() * 3, fill: '#fff', opacity: .9 }, T.fx);
@@ -1560,6 +1709,7 @@
     hero.setMood('neutral'); hero.parts.wing.style.transform = 'scale(1.5,1.9)';
     await say('날개로 몸을 꼭 감쌌더니 조금 따뜻해졌어요.');
     AudioFX.sfx('step_grass', .5);
+    see([hero, boxX(farmer, bgUrl('winter') ? FARM_ART.x : 640)], null, 1400, { skip: [farmer] }); // 세로: 다가오는 농부 할아버지 쪽으로(도착 자리)
     await farmer.move(bgUrl('winter') ? FARM_ART.x : 640, farmer.y, 1600);
     hero.face('right'); // 다가온 농부 할아버지를 본다
     await say('그때 농부 할아버지가 지나가다 아기 오리를 보았어요. "저런, 얼음에 발이 붙었구나!"');
@@ -1599,12 +1749,13 @@
     let cat, henIn, grandma;
     await T.sceneCard('할머니 집', () => {
       T.clear(); [...T.fx.children].forEach(n => n.remove()); cabinBG(T);
-      grandma = cast(T, 'grandma', narrow() ? 680 : 715, 505, 1.55);
+      grandma = cast(T, 'grandma', 715, 505, 1.55); // 세로도 가로 자리 그대로(2026-12-08)
       cat = cast(T, 'cat', 480, 520, 1.7); cat.face('left');
       henIn = cast(T, 'hen', 610, 490, 1.45); henIn.face('left');
       if (!prop(T, T.world, 'basket', 604, 501, 58)) // 그림: 바구니가 암탉 앞에 와서 다리를 가린다 → 바구니에 앉은 암탉
         T.paper(T.world, [['path', { d: 'M545 516 L560 478 L670 478 L655 516 Z', fill: '#C39445' }], ['rect', { x: 556, y: 486, width: 104, height: 6, fill: C.bark }]]);
-      put(hero, narrow() ? 385 : 355, 525, 1.25, 'right');
+      put(hero, 355, 525, 1.25, 'right');
+      see([hero], [cat, henIn], 0); // 세로: 주인공과 고양이·암탉
     }, hero.pos);
     amb('fire_crackle', { vol: .25, dur: 4 }); // 난로 타닥
     await say('할머니 집은 난로가 있어 따뜻했어요. 고양이와 암탉도 함께 살았어요.');
@@ -1624,8 +1775,10 @@
     await T.cut(svg => hugeHero(svg, '꽥!', 'happy'), { hold: 1500, sfx: 'pop' }); // 그림: 활짝 웃는 어린 새(young_happy)
     giggle(T);
     hero.setMood('happy'); hero.hop(16); // "아기 오리도 웃었어요"
+    see([hero, cat, henIn], [grandma], 700); // 세로: 함께 웃는 모두(할머니는 되도록)
     [cat, henIn, grandma].forEach((a, k) => setTimeout(() => a.hop(14, 320), k * 120));
     await say('가르릉이 아니라 꽥! 모두 깔깔 웃었어요. 아기 오리도 웃었어요.');
+    see([henIn, hero], [cat], 700); // 세로: 말하는 암탉 쪽으로
     cluck(T); henIn.hop(14);
     hero.setMood('neutral');
     await say('암탉이 말했어요. "꼬꼬. 그럼 알은 낳을 줄 아니?" 아기 오리는 고개를 저었어요.');
@@ -1658,6 +1811,7 @@
       T.clear();
       put(hero, 470, springBG(T) ? 548 : 470, 1.5, 'right'); // 그림: 호수 앞 풀밭에 선다. 오른쪽으로 날아갈 테니 오른쪽을 본다
       hero.setMood('happy');
+      see([hero], null, 0);
     }, hero.pos);
     sfx('harp_gliss', .5); // 시간이 흘러 봄
     await say('따뜻한 봄이 왔어요. 아기 오리는 몸이 부쩍 자랐어요.');
@@ -1706,7 +1860,7 @@
       wade(T, hero, 'swan', .2);
       bob = hero.body.animate([{ translate: '0 -1px' }, { translate: '0 3px' }], { duration: 1100, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
       hero.pos.style.opacity = 0;
-      camSnap(500, narrow() ? 215 : 220, narrow() ? 1.35 : 1.3); // 내려앉는 모습이 보이게 위쪽을 비춘다
+      camSnap(500, 220, 1.3); // 내려앉는 모습이 보이게 위쪽을 비춘다 (세로도 가로와 같은 확대, 2026-12-08)
     });
     // 날개를 활짝 편 채 미끄러져 내려와 배부터 물에 닿고, 퐁! 물결이 퍼지며 날개를 접고 물에 앉는다
     const landing = (async () => {
@@ -1744,26 +1898,28 @@
       swans = [[585, 462 + sy], [685, 490 + sy], [785, 468 + sy]].map(([x, y]) => {
         let parts;
         const a = T.actor(T.world, x, y, g => { parts = HERO.swan(T, g, 'happy'); }, { scale: .9 });
-        a.parts = parts; return a;
+        a.parts = parts; REG.add(a); return a;
       });
       water('spring', 452 + sy, 452, '#80AECB', .8, 1); // 반투명이면 물 아래 몸이 비쳐 이음 줄이 보인다
+      see([hero, swans[0], swans[1]], null, 0); // 세로: 주인공과 헤엄쳐 온 백조들(가로 자리 그대로). 폰은 셋째 백조가 화면 끝에 걸린다(머리·목은 보임) — 백조 말 때는 speakSee 가 백조 무리 쪽으로 옮긴다
     }, hero.pos);
     swanCall(T);
     await say('백조들이 헤엄쳐 왔어요. "안녕! 너도 우리 친구야. 같이 살자!"');
+    see([hero, swans[0], swans[1]], null, 700);
     await askMood('happy', ['happy', 'sad', 'scared', 'angry'], '지금 백조 마음은 어떨까요?');
     T.finale();
     await say('맞아요! 백조는 정말 정말 기뻐요.');
     far._ducks.forEach((d, k) => setTimeout(() => { d.parts.wing && d.parts.wing.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-40deg)' }, { transform: 'rotate(0deg)' }], { duration: 500, iterations: 4 }); d.hop(10, 300); }, k * 100));
     quack(T, .4);
+    see([...far._ducks, hero], [swans[0]], 800); // 세로: 멀리 손 흔드는 엄마 오리와 형제들
     await say('저 멀리 엄마 오리와 형제들도 반갑게 날개를 흔들어요. "잘 자랐구나!"');
-    // 세로: 백조 넷이 한 화면에 다 들어오게 카메라를 살짝 물린다
-    if (narrow()) await camTo(605, 280, Math.min(1, visW() / 610), 700);
     let askG1 = '백조들을 톡톡 눌러서 함께 춤을 춰요!'; // 안내는 첫 번째 누름에만 (T.ask)
     const askOnce1 = f => { const g = askG1; askG1 = null; return g ? T.ask(g, f) : f(); };
     const NOTES = [392, 440, 523, 587];
     const dancers = [hero, ...swans];
     for (let i = 0; i < dancers.length; i++) { // 한 마리씩 차례로 톡 (자유 놀이 없음)
       const a = dancers[i];
+      await see(i < 3 ? [hero, swans[0], swans[1]] : [swans[2], swans[1]], null, 600); // 세로: 차례인 백조가 화면 안에. 전체 축소 대신 앞 셋 → 마지막 백조 쪽으로 한 번만 옮긴다
       await askOnce1(() => T.tap(a.pos));
       T.tone(NOTES[i], .35, { type: 'triangle', vol: .18 });
       a.hop(34, 420);
@@ -1772,6 +1928,7 @@
       await sleep(500);
     }
     T.confetti(); finaleMusic();
+    see([hero, swans[0], swans[1]], null, 900);
     await say('다르게 생겼던 아기 오리는 이렇게 멋진 백조로 자랐답니다.');
     await finaleWait();
     stopAmb(.8); BGK.off(1.5);
