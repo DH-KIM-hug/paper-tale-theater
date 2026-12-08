@@ -69,6 +69,6 @@ Object.assign(NARRATION_CLIPS, {
  "개굴개굴~ 노래가 잦아들고, 개구리 가족은 쿨쿨 잠이 들었답니다.": "audio/el/frog/nar_755934b71c.mp3"
 });
 Object.assign(VOICE_LINES, {
- "cut_pop": "audio/el/frog/mom_9f9f88c3d8.mp3",
- "ox_thud": "audio/el/frog/ox_13e477a5d9.mp3"
+ "cut_pop": "audio/el/frog/mom_9f9f88c3d8_t1.mp3",
+ "ox_thud": "audio/el/frog/ox_13e477a5d9_t1.mp3"
 });

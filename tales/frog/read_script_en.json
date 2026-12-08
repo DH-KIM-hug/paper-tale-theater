@@ -774,18 +774,6 @@
      "before": [
       "chorus:fade"
      ]
-    },
-    {
-     "text": "개구리는 개구리대로, 황소는 황소대로 멋지답니다.",
-     "src": "new",
-     "en": "A frog is wonderful as a frog, and an ox is wonderful as an ox.",
-     "segs": [
-      [
-       "nar",
-       "A frog is wonderful as a frog, and an ox is wonderful as an ox.",
-       "whisper"
-      ]
-     ]
     }
    ]
   }

@@ -314,7 +314,7 @@
        햇살 연못의 마림바·칼림바·피치카토 곡. 폴짝 대회 클래식 한 토막(하이든) 동안 dip, 황소 쿵은 또렷한 북소리(el_big_steps)로 치며 잠깐 낮춘다.
        밤 연못(개구리 합창·자장가)부터는 노래와 음이 부딪치지 않게 끈다. */
     try { AudioFX.preloadMusic(['el_frog_bgm']); AudioFX.preloadSfx(['el_big_steps']); } catch (e) { /* 무시 */ }
-    const BGM_VOL = () => (T.reading() ? 0.15 : 0.26);
+    const BGM_VOL = () => (T.reading() ? 0.21 : 0.26);
     let bgmTok = 0, bgmName = '';
     const bgm = (n = 'el_frog_bgm') => { try { bgmName = n; const tok = ++bgmTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번)
       const go = () => { if (tok !== bgmTok) return; try { if (AudioFX.bgm(n, { vol: BGM_VOL(), fadeIn: 2.5, xfade: 2 })) return; } catch (e) { return; } if (++k < 12) setTimeout(go, 1000); }; go(); } catch (e) { /* 무시 */ } };
@@ -332,7 +332,96 @@
     const stopAmb = () => { ambTok++; try { AudioFX.stopAmbient(.5); } catch (e) { /* 무시 */ } };
 
     // 세로 화면: 글자가 보이는 폭 밖으로 잘려 나가지 않게 안쪽으로 모은다
-    const inV = x => { if (T.viewWidth() >= 990) return x; const c = T.camera, h = T.viewWidth() / 2 / Math.max(c.z, .1) - 70; return Math.max(c.x - h, Math.min(c.x + h, x)); };
+    const inV = x => { if (T.viewWidth() >= 990) return x; const h = T.viewWidth() / 2 / Math.max(aim.z, .1) - 70; return Math.max(aim.c - h, Math.min(aim.c + h, x)); };
+    /* ---------- 세로 화면(2026-12-08 사용자 결정 '가로 좌표 그대로 + 부드러운 시점 이동') ----------
+       인물·소품은 가로와 같은 좌표에 둔다(예전 세로 전용 가운데 모으기·전체 물러서기(줌아웃)는 없앴다). 세로에서는 보이는 무대 폭
+       (T.viewWidth(): 폰 약 500~630, 아이패드 약 780)만큼만 보이므로 장면 시작과 사건이 바뀔 때마다 카메라를 그쪽으로 0.5~1.5초에 옮긴다(see).
+       가로(meet)에서는 아무것도 하지 않는다(가로 모습 그대로). 본보기: tales/elves_shoemaker·tales/fox_crane 의 see. 배우 폭은 그림 상자(getBBox)로 잰다 */
+    const RD = T.reading();
+    const QS = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
+    const P = () => T.viewWidth() < 990;
+    const VPAD = 6;
+    let ALL = [];   // 반 걸림 검사 대상(장면마다 그 장면 인물로 채운다)
+    let aim = { c: 500, z: 1 };   // 세로에서 카메라가 향하는 곳(이동 중이어도 도착 자리)
+    const shown = a => !!(a && a.pos && a.pos.isConnected && a.pos.style.display !== 'none');
+    /* 배우 폭: 그림 상자 × 배우 배율 × 몸 부풀기(엄마개구리 body 의 scale, 발끝 기준) */
+    const actorSpan = a => {
+      let b = null; try { b = a.body.getBBox(); } catch (e) { b = null; }
+      if (!b || !b.width) return [a.x - 40, a.x + 40];
+      const m = /scale\(\s*([\d.]+)/.exec(a.body.style.transform || ''), k = m ? +m[1] : 1;
+      const s = (a.scale || 1) * k, f = a.flip || 1, x1 = a.x + f * s * b.x, x2 = a.x + f * s * (b.x + b.width);
+      return [Math.min(x1, x2), Math.max(x1, x2)];
+    };
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.body && it.pos) { if (!shown(it) || (other && +getComputedStyle(it.pos).opacity < .05)) return null; return actorSpan(it); }
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    /* 배우 a 가 x 에 섰을 때의 폭(뛰어가는 중인 인물은 도착 자리로 잰다) */
+    const at = (a, x) => { const s = actorSpan(a); return [s[0] - a.x + x, s[1] - a.x + x]; };
+    let lastSee = null;
+    /* see(꼭, 되도록, 시간, o): '꼭'이 모두 화면 안에 들어오게 하고 남는 폭은 '되도록' 쪽으로 기울인다. 옆으로만 옮긴다(확대 1, 전체 축소 없음).
+       그 자리에 다른 인물이 반만 걸리면 다 넣거나 다 빼도록 조금 민다. 그래도 안 될 때만 1.02~1.08 배로 아주 조금 당겨 본다. o.skip: 반 걸림 검사에서 뺄 것 */
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) || M : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      const others = ALL.filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      if (!union(must)) return Promise.resolve();   // 잴 것이 없으면(장면이 바뀌어 무대에서 빠진 인물 등) 그대로 둔다
+      lastSee = [must, want, o];
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      aim = { c, z };
+      if (QS.get('camlog')) (window.__esCam = window.__esCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want) });   // 검수용(?camlog=1)
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(엔진 camTo 는 마지막으로 끝난 자리에서 출발하므로 겹치면 화면이 튄다) */
+      if (camBusy) { try { const cm = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cm).transform); cm.getAnimations().forEach(a => a.cancel()); if (m.a > 0) camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (RD && document.hidden) || T.readInstant()) { camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (P()) { if (lastSee) { const v = seeCZ(...lastSee); aim = v; camSnap(v.c, 280, v.z); } } else { aim = { c: 500, z: 1 }; camSnap(500, 280, 1); } }, 120)); } catch (e) { /* 무시 */ }
+    /* 지금 시점에서 list 가 보이는 몫(0~1) */
+    const seenPart = list => { const U = union(list); if (!U || U[1] <= U[0]) return 1; const hw = T.viewWidth() / aim.z / 2; return Math.max(0, Math.min(U[1], aim.c + hw) - Math.max(U[0], aim.c - hw)) / (U[1] - U[0]); };
+    /* 세로: 말하는 인물이 화면 밖이면(2026-12-08 지시) 대사가 시작될 때 그쪽으로. 직전 시점의 '꼭'은 되도록 함께 */
+    const speakSee = a => {
+      try {
+        const cp = document.getElementById('cutPanel');
+        if (!P() || !a || !shown(a) || (cp && !cp.hidden) || seenPart([a]) >= .7) return;
+        see([a], lastSee ? lastSee[0].filter(x => x !== a) : null, 900, { skip: lastSee ? (lastSee[2].skip || []) : [] });
+      } catch (e) { /* 무시 */ }
+    };
+    /* 조작을 열 때(portraitGuard): 누를 대상이 화면 밖으로 걸치면 그쪽으로(옆으로만) */
+    T.seeHook = span => (seenPart([span]) >= .999 ? null : see([span], lastSee ? lastSee[0] : null, 700));
+    /* 장면이 바뀌면 시점 기록을 새로(새 장면 첫 see 전까지 무대 가운데) */
+    const seeReset = () => { lastSee = null; aim = { c: 500, z: 1 }; };
     /* --- 1. 연못의 아침: 아기 개구리 깨우기 --- */
     let pads = pondBG(T);
     let momArt;
@@ -350,10 +439,15 @@
     /* 대사 연출: 목소리 주인에게 카메라가 가고 서로 마주 본다. 개구리는 정면 그림이라 돌려세우지 않는다 */
     let oxActor = null, oxArt = null;
     T.faceArt({ baby: '../../assets/v3w/frog_baby_face.webp', babyb: '../../assets/v3w/frog_baby_face.webp', babyc: '../../assets/v3w/frog_baby_face.webp', ox: '../../assets/v3w/frog_ox_face.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
+    /* 2026-12-08: 말하는 인물 확대(director 카메라)는 세로에서 시점 이동(see)과 싸워 황소 머리·아기가 잘리므로 끈다. 대신 말하는 인물이 화면 밖일 때만 see 로 옮긴다.
+       가로에서는 director 가 원래 카메라를 움직이지 않았으므로(얼굴 띄우기·마주 보기만) 그대로다 */
+    let spkRole = null;
+    const castOf = { mom: () => mom, baby: () => babies[0], babyb: () => babies[1], babyc: () => babies[2], ox: () => oxActor };
     T.director({
       cast: { mom, baby: babies[0], babyb: babies[1], babyc: babies[2], ox: () => oxActor },
-      listener: r => (r === 'mom' ? 'baby' : 'mom'),
+      listener: r => { spkRole = r; return r === 'mom' ? 'baby' : 'mom'; },
       noFace: ['mom', 'baby', 'babyb', 'babyc'],
+      camTo: () => { const a = spkRole && castOf[spkRole] ? castOf[spkRole]() : null; setTimeout(() => speakSee(a), 0); },
     });
     const vo = k => { const u = Narrator.voiceLine(k); return u && AudioFX.voice(u); }; // 말풍선 없는 소리 대사
     /* ================= 읽어 주기 (docs/READ_MODE.md): read_script_el.json 의 동사 → 놀이판 그림·연출을 누르기 없이 감싼 얇은 함수 =================
@@ -376,7 +470,25 @@
       return rox;
     };
     const croakBaby = i => { AudioFX.animalNote('frog', [1.19, 1.0, 1.33][i], .85) || croak(T, 420); };
-    const rCam = (x, z = 1, ms = 700) => (inst() ? camSnap(x, 280, z) : camTo(x, 280, z, ms));
+    /* 세로: 'cam:wide'(장면 첫 화면) 대신 그 장면의 주인공 쪽으로 */
+    const rWide = () => {
+      if (rScene === 'night') return see([mom, runcle].filter(shown), babies, 900);
+      if (rScene === 'pond') return see([mom], [babies[0], babies[1]], 900);
+      if (rScene === 'meadow') {
+        if (rpeek) return see([[300, 700]], null, 900, { skip: ALL.slice() });   // 들여다보기 창은 무대 가운데
+        if (rMeadow >= 3) return see([mom], babies.filter(shown), 900);
+        if (rox && shown(rox) && !rSilh) return see([rox], babies.filter(shown), 900);
+        return see(babies.filter(shown), rox && shown(rox) ? [rox] : null, 900);
+      }
+      return see([[300, 700]], null, 900);
+    };
+    /* 날아다니는 엄마개구리: 세로는 보이는 폭 안에서만(가로는 1 = 그대로). 전체 물러서기(줌아웃)는 쓰지 않는다 */
+    const flyK = () => (P() ? Math.min(1, (T.viewWidth() / 2 - 95) / 320) : 1);
+    /* 밤 합창: 세로는 한 화면에 다 안 들어가므로 앞 소절은 왼쪽(아기 둘·엄마), 뒤 소절은 오른쪽(엄마·아기·삼촌)으로 천천히 */
+    const choirPan = (i, uncle) => {
+      if (i === 0) see([babies[0], babies[1], mom], null, 1500);
+      if (i === 7) see([mom, babies[2], uncle].filter(Boolean), null, 1500);
+    };
     const rFx = {
       ribbit: () => croak(T, 400), splash: () => AudioFX.splash(), thud: () => oxThud(), whoosh: () => AudioFX.whoosh(),
       boing: () => AudioFX.sfx('hop') || AudioFX.hop(),
@@ -387,7 +499,7 @@
         stopFly(); rScene = key; rpeek = null; rSilh = false; rMomJump = false; rStars = null; momReset();
         if (key === 'meadow') { rMeadow++; rSteps = rMeadow >= 2 ? 3 : 0; }
         if (key === 'pond' || key === 'night') rPond++;
-        T.clear(); camSnap(500, 280, 1);
+        T.clear(); camSnap(500, 280, 1); seeReset(); ALL = [mom, ...babies];
         if (key === 'night') bgmOff(3); // 밤 연못 합창·자장가: 배경 음악 끄기
         if (key === 'night') amb('crickets_night_1'); else if (key === 'pond' && rPond === 1) amb('birds_chirp_1'); else if (key === 'meadow' && rMeadow === 1) amb('birds_chirp_2'); else stopAmb();
         momArt.set('base'); runcle = null;
@@ -401,7 +513,7 @@
         } else if (key === 'meadow') {
           grassBG(T);
           babies.forEach((b, i) => { T.world.appendChild(b.pos); b.setScale(.9); b.place(meadowX(i), 490); });
-          rCam(T.portrait() ? babies[1].x : 500, 1, 0);
+          ALL = [mom, ...babies]; see(babies, null, 0);
         } else if (key === 'chart') {
           rChartFloor = chartBG(T) || 470; rChart = [];
         }
@@ -412,7 +524,7 @@
         if (verb === 'wake') {
           babies.forEach(b => b.parts.lids.setAttribute('opacity', 0));
           if (inst()) return;
-          babies.forEach((b, i) => setTimeout(() => { b.hop(40); croakBaby(i); T.pop(T.portrait() ? Math.max(300, Math.min(700, b.x)) : b.x, b.y - 80, '개굴!', C.pine); }, i * 260));
+          babies.forEach((b, i) => setTimeout(() => { b.hop(40); croakBaby(i); T.pop(inV(b.x), b.y - 80, '개굴!', C.pine); }, i * 260));
           return sleep(900);
         }
         if (verb === 'hide') { babies.forEach(b => { if (b.pos.isConnected) b.pos.remove(); }); return; }
@@ -428,7 +540,7 @@
             if (!inst() && rMeadow === 1 && !rBoing) { rBoing = 1; sfx('boing_steps', .7); }
             if (inst()) { babies.forEach((b, i) => b.place(meadowX(i), 490)); return; }
             babies.forEach((b, k) => setTimeout(() => { croak(T, 380 + k * 40); b.move(meadowX(k), 490, 420); b.hop(40, 420); }, k * 90));
-            if (T.portrait()) camTo(meadowX(1), 280, 1, 500);
+            see([at(babies[0], meadowX(0)), at(babies[2], meadowX(2))], null, 500);
             return sleep(800);
           }
           if (inst()) return;
@@ -448,6 +560,7 @@
           if (!inst()) { T.tone([200 + i * 40, 420 + i * 40], .25, { type: 'sine', vol: .18 }); mom.body.style.transition = 'transform .35s cubic-bezier(.3,1.6,.5,1)'; }
           else mom.body.style.transition = '';
           mom.body.style.transform = `scale(${SIZES_R[i] * 1.08}, ${SIZES_R[i]})`;
+          see([mom], [babies[1]], 600);   // 세로: 커지는 엄마가 화면 끝에 잘리지 않게
           if (i >= 8 && !inst()) { rShiver = mom.body.animate([{ translate: '0 0' }, { translate: '4px 0' }, { translate: '-4px 0' }], { duration: 120, iterations: Infinity }); }
           else if (i >= 8) rShiver = mom.body.animate([{ translate: '0 0' }, { translate: '4px 0' }, { translate: '-4px 0' }], { duration: 120, iterations: Infinity });
           return;
@@ -456,8 +569,8 @@
           if (rShiver) { rShiver.cancel(); rShiver = null; }
           momArt.set('flying'); if (!inst()) short('balloon_fly', .6, 2);
           mom.body.style.transition = 'transform 3s linear'; mom.body.style.transform = 'scale(1.6)';
-          const fz = T.portrait() ? .72 : 1; if (fz < 1) camSnap(500, 280, fz);
-          const fk = Math.min(1, (T.viewWidth() / 2 / fz - 150) / 320), FX = x => Math.round(500 + (x - 500) * fk);
+          const fk = flyK(), FX = x => Math.round(500 + (x - 500) * fk);
+          see([[500 - 150, 500 + 150]], null, 0);
           mom.pos.removeAttribute('transform');
           rFly = mom.pos.animate([
             { transform: `translate(${FX(520)}px,500px)` }, { transform: `translate(${FX(760)}px,220px) rotate(40deg)` }, { transform: `translate(${FX(300)}px,160px) rotate(-30deg)` },
@@ -468,8 +581,7 @@
         }
         if (verb === 'dizzy') {
           stopFly(); if (rShiver) { rShiver.cancel(); rShiver = null; } momReset();
-          camSnap(500, 280, 1);
-          mom.place(500, 468); momArt.set('dizzy'); if (!inst()) sfx('whistle_down', .7);
+          mom.place(500, 468); see([mom], null, 0); momArt.set('dizzy'); if (!inst()) sfx('whistle_down', .7);
           if (!inst()) {
             const stars = el('g', { transform: 'translate(500,370)' }, T.fx);
             dizzyStars(T, stars);
@@ -482,7 +594,9 @@
         if (verb === 'hop') {
           if (rScene === 'meadow' && !rMomJump) {   /* 풀밭을 가로질러 멀리멀리 */
             rMomJump = true; croak(T, 460);
-            if (inst()) { mom.place(470, 470); return; }
+            const ws = rox && shown(rox) ? [at(mom, 470), [rox.x - 242, rox.x - 60]] : [at(mom, 470)];   // 뛰어간 자리 + 엎드린 황소 머리 쪽
+            if (inst()) { mom.place(470, 470); see(ws, rox ? [rox] : null, 0); return; }
+            see(ws, rox ? [rox] : null, 1000);
             mom.hop(90, 1000);
             return mom.move(470, 470, 1000, 'ease-out');
           }
@@ -496,12 +610,15 @@
         if (verb === 'show') {
           if (!inst() && !rDrum) { rDrum = 1; sfx('drumroll_crash', .8); }
           const o = oxShow('stand'); rSilh = true; o.body.style.filter = 'brightness(.18)';   /* 아직 무엇인지 모르는 어두운 그림자 */
+          if (!ALL.includes(o)) ALL.push(o);
+          see([o], babies, 900);
           if (!inst()) fadeInR(o.pos);
           return;
         }
         if (verb === 'part') {
           const first = !rpeek;
           if (first) {
+            see([[300, 700]], null, 600, { skip: ALL.slice() });   // 들여다보기 창은 무대 가운데
             oxShow('stand'); rox.body.style.filter = 'brightness(.18)'; rSilh = true;
             rpeek = oxPeek(T, ROX);
             babies.forEach(b => { if (b.pos.isConnected) T.world.appendChild(b.pos); });
@@ -512,8 +629,10 @@
         if (verb === 'stand' || verb === 'kneel' || verb === 'jumpfail') {
           const hadPeek = !!rpeek;
           const o = oxShow(verb);
-          if (hadPeek) { const p = rpeek; rpeek = null; rPeekPart = ''; o.body.style.filter = ''; rSilh = false; return (async () => { await p.hide(); T.world.appendChild(o.pos); await camTo(500, 280, 1, 900); if (!inst()) meadowSun(T, true); })(); }
+          if (hadPeek) { const p = rpeek; rpeek = null; rPeekPart = ''; o.body.style.filter = ''; rSilh = false; return (async () => { await p.hide(); T.world.appendChild(o.pos); await (P() ? see([o], babies.filter(shown), 900) : camTo(500, 280, 1, 900)); if (!inst()) meadowSun(T, true); })(); }
           if (rSilh) { o.body.style.filter = ''; rSilh = false; }
+          if (!ALL.includes(o)) ALL.push(o);
+          if (verb === 'stand' && rMeadow >= 3) see([mom, [o.x - 240, o.x + 100]], [o], 900);   // 폴짝 대회: '황소도 따라 뛰어 볼까요?' 엄마와 황소(머리 쪽은 꼭)
           if (verb === 'jumpfail' && !inst()) { sfx('whistle_up', .7); T.anim(o.pos, [{ translate: '0 0' }, { translate: '0 -14px' }, { translate: '0 0' }], 400); }
           return;
         }
@@ -522,11 +641,12 @@
       chart(verb) {
         if (verb !== 'line') return;
         const spec = [['tadpole', 150, 1.5], ['frog', 310, 1.4], ['duck', 480, 1], ['sheep', 660, 1], ['ox', 850, .62]];
-        const pt = T.portrait(), vw = T.viewWidth(), z = Math.min(1, vw / 760);
-        if (pt) camSnap(500, 280, z);
+        /* 세로: 전체 물러서기 대신 줄을 따라 옆으로(새로 선 동물과 앞 동물이 함께 보이게) */
+        ALL = []; let prev = null;
         return (async () => {
           for (const [k, x, s] of spec) {
             const a = actor(T.world, x, rChartFloor, g => ANIMALS[k].draw(T, g), { scale: s });
+            ALL.push(a); see(prev ? [a, prev] : [a], null, prev ? 450 : 0); prev = a;
             if (!inst()) { fadeInR(a.pos, 300); a.hop(18, 300); await sleep(450); }
           }
         })();
@@ -534,12 +654,13 @@
       uncle(verb) {
         if (verb !== 'show') return;
         if (!rOn(runcle)) { runcle = actor(T.world, rpads[4][0], rpads[4][1], g => sprite(T, g, 'uncle', 110, 108) || drawFrog(T, g, { color: '#58805a' }), { scale: 1.05 }); }
+        if (!ALL.includes(runcle)) ALL.push(runcle);
         if (!inst()) fadeInR(runcle.pos);
       },
       cut(k) {
         const SF = { monster: ['cut_monster', 'surprise', 2600], pop: ['cut_pop', 'boom'], fly: ['cut_fly', 'whoosh', 2000], splash: ['cut_splash', 'splash', 2200], jump: ['cut_jump', 'boing', 2600] };
         const c = SF[k]; if (!c) return console.warn('[read] cut 모름', k);
-        if (k === 'splash') { stopFly(); momReset(); mom.place(500, 468); camSnap(500, 280, 1); }
+        if (k === 'splash') { stopFly(); momReset(); mom.place(500, 468); see([mom], null, 0); }
         return cutArt(T, [c]);
       },
       vo(k) { const u = Narrator.voiceLine(k); return u && AudioFX.voice(u); },
@@ -549,6 +670,7 @@
         T.pop(inV(+x), +y, t, /퐁당/.test(t) ? C.indigo : /개굴/.test(t) ? C.pine : undefined);
       },
       cam(a) {
+        if (a === 'wide' && P()) return rWide();   // 세로: 장면의 주인공 쪽으로(가로는 아래 그대로 무대 전체)
         if (a === 'wide') return inst() ? camSnap(500, 280, 1) : camTo(500, 280, 1, 700);
         const [x, y, z] = String(a).split(',').map(Number); return inst() ? camSnap(x, y, z || 1) : camTo(x, y, z || 1, 700);
       },
@@ -560,9 +682,9 @@
           const croakNote = (n, d = .4) => { const r = Math.pow(2, (T.semi(n) - 4) / 12); AudioFX.animalNote('frog', r, .75, 0, Math.min(d, .5)) || T.tone(T.hz(n), Math.min(d, .5), { type: 'triangle', vol: .22 }); };
           const bass = () => { AudioFX.animalNote('frog', .55, .6, 0, .6) || T.tone(130, .5, { type: 'triangle', vol: .2 }); if (uncle) uncle.hop(14, 300); };
           const TW = T.parseSong('C4:1 C4:1 G4:1 G4:1 A4:1 A4:1 G4:2 F4:1 F4:1 E4:1 E4:1 D4:1 D4:1 C4:2');
-          return T.playMelody(TW, { beat: .5, voice: (n, d, i) => { croakNote(n, d); if (i === 0 || i === 7) bass(); }, onNote: i => frogs[i % 4].hop(22, 300) });
+          return T.playMelody(TW, { beat: .5, voice: (n, d, i) => { croakNote(n, d); if (i === 0 || i === 7) bass(); }, onNote: i => { frogs[i % 4].hop(22, 300); choirPan(i, uncle); } });
         }
-        if (verb === 'fade') { babies.forEach(b => b.parts.lids.setAttribute('opacity', 1)); if (!inst()) sfx('sleepy_tuba', .6); return; }
+        if (verb === 'fade') { babies.forEach(b => b.parts.lids.setAttribute('opacity', 1)); see([babies[1], mom, babies[2]], null, 1500); if (!inst()) sfx('sleepy_tuba', .6); return; }
       },
     };
     const SIZES_R = [1, 1.35, 1.7, 2.05, 2.4, 2.75, 3.1, 3.4, 3.65];
@@ -573,16 +695,19 @@
     if (READ_ACTS && typeof READ_ACTS === 'object') READ_ACTS.classical = n => { try { if (!T.readInstant()) classical(n); } catch (e) { /* 무시 */ } return null; }; // 클래식 읽기 동사 classical:<곡>
     if (T.reading()) { const rr = await T.readPlay(READ_ACTS); await lullabyWait(); bgmOff(2); stopAmb(); return rr; }   // 자장가가 끝날 때까지(화면을 꺼도 계속)
 
+    ALL = [mom, ...babies]; see([mom], [babies[0], babies[1]], 0);   // 세로: 엄마와 왼쪽 아기 둘부터(가로 자리 그대로)
     await T.curtain(true);
     amb('birds_chirp_1');
     intro.go(); // 시작 음악 (놀이)
     await say('연못에 아침이 왔어요. 아기 개구리들이 아직 쿨쿨 자고 있네요.');
     for (const [bi, b] of babies.entries()) {
+      await see([b], [mom], 900);   // 세로: 누를 아기 쪽으로(오른쪽 끝 아기는 엄마와 함께)
       const wake = () => T.tap(b.pos, { prompt: '자고 있는 아기 개구리를 톡 눌러 봐요!' });
       await (bi === 0 ? T.ask('아기 개구리들을 톡 눌러서 깨워 줄까요?', wake) : wake());
       b.parts.lids.setAttribute('opacity', 0); b.hop(40); T.pop(inV(b.x), b.y - 80, '개굴!', C.pine); AudioFX.animalNote('frog', [1.19, 1.0, 1.33][bi], .85) || croak(T, 420); // 깨울 때는 개구리 울음 효과음
       await sleep(300);
     }
+    see([mom], babies, 900);
     await say('엄마개구리가 말했어요. "얘들아, 멀리 가면 안 된다~"');
 
     /* --- 2. 풀밭 모험 --- */
@@ -590,10 +715,10 @@
       amb('birds_chirp_2', .25, 3);
       T.clear(); grassBG(T);
       babies.forEach((b, i) => { T.world.appendChild(b.pos); b.setScale(.9); b.place(200 + i * 70, 490); });
+      seeReset(); ALL = [...babies]; see(babies, null, 0);
     }, babies[1].pos);
-    if (T.portrait()) camSnap(babies[1].x, 280, 1);
-    const hopStep = () => { babies.forEach((b, k) => { setTimeout(() => { croak(T, 380 + k * 40); b.move(b.x + 95, 490, 420); b.hop(50, 420); }, k * 90); });
-      if (T.portrait()) camTo(babies[1].x + 95, 280, 1, 500); }; // 세로 화면: 카메라가 아기들을 따라간다 (가로는 그대로)
+    const hopStep = () => { see([at(babies[0], babies[0].x + 95), at(babies[2], babies[2].x + 95)], null, 500); // 세로 화면: 카메라가 아기들을 따라간다 (가로는 그대로)
+      babies.forEach((b, k) => { setTimeout(() => { croak(T, 380 + k * 40); b.move(b.x + 95, 490, 420); b.hop(50, 420); }, k * 90); }); };
     await T.ask('아기 개구리들이 몰래 풀밭으로 나왔어요. 톡 눌러서 폴짝폴짝 가 볼까요?', () => T.tap(T.root.querySelector('#stageWrap'), { prompt: '화면을 톡! 폴짝폴짝!' })); // 한 번 누르면 나머지는 저절로 (2026-10-19)
     sfx('boing_steps', .7);
     for (let i = 1; i <= 5; i++) { hopStep(i); await sleep(700); }
@@ -608,7 +733,7 @@
       T.clear(); grassBG(T);
       actor(T.world, ...OX_AT, g => drawOx(T, g), { scale: 1 });
       peek = oxPeek(T, OX_AT);
-      camSnap(500, 280, 1);
+      camSnap(500, 280, 1); seeReset(); ALL = [];   // 들여다보기 창은 무대 가운데(세로 전용 창·배지 자리는 고르기 배치라 그대로)
     }, babies[1].pos);
     await say('어? 눈앞에 커다란 무언가가 있어요!');
     const quiz = [
@@ -631,7 +756,7 @@
     }
     await peek.hide();
     sfx('drumroll_crash', .8);
-    await camTo(500, 280, 1, 1600);
+    await (P() ? see([[300, 700]], null, 1600) : camTo(500, 280, 1, 1600));   // 세로: 무대 가운데 = 황소 전체(280~720)
     // 황소 발치에 있던 아기 개구리 셋이 깜짝 뛰어올랐다가 대사와 함께 왼쪽으로 폴짝폴짝 달아난다 (2026-11-02: 장면에 아기들이 없던 것)
     babies.forEach((b, i) => { T.world.appendChild(b.pos); b.setScale(.9); b.place(430 + i * 70, 536); }); // 황소 앞발 앞(양옆 앞 풀 층에 가리지 않는 가운데)
     T.shake(); moo(T); // 음매~는 황소 효과음으로
@@ -651,6 +776,7 @@
       T.clear(); pads = pondBG(T);
       T.world.appendChild(mom.pos); mom.place(pads[2][0], pads[2][1]);
       babies.forEach((b, i) => { T.world.appendChild(b.pos); b.setScale(babyS); b.place(pads[[0, 1, 4][i]][0], pads[[0, 1, 4][i]][1]); });
+      seeReset(); ALL = [mom, ...babies]; see([babies[0], mom], [babies[1]], 0);   // 세로: "엄마! 괴물을 봤어요!" 하는 아기와 엄마
     });
     babies.forEach(b => b.hop(30));
     await cutArt(T, [['cut_monster', 'surprise']], 2600); // 그림 컷: 아기들이 본 '괴물' (대사와 겹치면 연출 카메라가 못 돌아온다 → 따로)
@@ -659,18 +785,18 @@
 
     /* --- 5. 누가 더 커요? (비교 놀이) --- */
     let floor = 470;
-    await T.sceneCard('키재기', () => { T.clear(); floor = chartBG(T) || 470; }, mom.pos);
+    await T.sceneCard('키재기', () => { T.clear(); floor = chartBG(T) || 470; seeReset(); ALL = []; see([[300, 700]], null, 0); }, mom.pos);   // 세로: 기린 자가 가운데
     await say('누가 더 큰지 키를 재 볼까요?');
     const pairs = [['tadpole', 'frog'], ['frog', 'duck'], ['duck', 'sheep'], ['sheep', 'ox']];
+    /* 세로(2026-12-08): 키를 견주는 둘은 한 화면에 함께 보여야 한다. 가로 자리(500 ± d)가 보이는 폭에 들어가면 가로 그대로 두고 시점만 옮기고,
+       안 들어가면(폰 세로) 기린 자 양옆에 붙여 세운다 — 왼쪽 친구 오른끝 458, 오른쪽 친구 왼끝 612(기린 다리·꼬리 465~625를 비운다).
+       그래도 넘치면 둘을 같은 비율로 조금 줄인다(둘의 크기 관계는 그대로). 예전 세로 배치(가운데 ±70 으로 모아 기린 앞에 겹침, 황소 차례 줌아웃)는 없앴다 */
+    const GIR = [458, 612];
     for (const [small, big] of pairs) {
-      // 세로 화면: 둘을 가운데로 모으고, 황소 차례엔 살짝 물러서서(줌아웃) 둘 다 보이게
-      const vw = T.viewWidth(), pt = vw < 990;
       // 작은 친구끼리는 크게 키워 키 차이가 보이게 (황소 차례는 그대로: 황소가 무대에 들어오는 크기)
       const hasSheep = small === 'sheep' || big === 'sheep', isOx = big === 'ox';
-      const fk = isOx ? 1 : pt ? (hasSheep ? 1 : 1.4) : hasSheep ? 1.35 : 1.8;
-      const zc = pt ? (isOx ? Math.min(1, vw / 680) : hasSheep ? .72 : 1) : 1;
-      const d = pt ? (isOx ? Math.min(160, vw / 2 / zc - 95) : hasSheep ? 85 : 70) : isOx ? 160 : hasSheep ? 200 : 230;
-      if (pt) camSnap(500, 280, zc);
+      const fk = isOx ? 1 : hasSheep ? 1.35 : 1.8;
+      const d = isOx ? 160 : hasSheep ? 200 : 230;
       const bigLeft = Math.random() < .5;
       const mk = (k, x) => {
         const s = k === 'ox' ? .62 : fk; // 황소는 무대에 들어오게 줄여서
@@ -679,6 +805,16 @@
       };
       const A = mk(bigLeft ? big : small, 500 - d), B = mk(bigLeft ? small : big, 500 + d);
       const bigA = bigLeft ? A : B, smallA = bigLeft ? B : A;
+      if (P()) {
+        const room = T.viewWidth() - 2 * VPAD - 4, sa = actorSpan(A), sb = actorSpan(B);
+        if (sb[1] - sa[0] > room) {
+          const k = Math.min(1, (room - (GIR[1] - GIR[0])) / ((sa[1] - sa[0]) + (sb[1] - sb[0])));
+          if (k < 1) { A.setScale(A.scale * k); B.setScale(B.scale * k); }
+          const ta = actorSpan(A), tb = actorSpan(B);
+          A.place(A.x + GIR[0] - ta[1], floor); B.place(B.x + GIR[1] - tb[0], floor);
+        }
+        ALL = [A, B]; see([A, B], null, 600);
+      }
       await T.ask(`${T.josa(ANIMALS[A.key].name, '이랑/랑')} ${ANIMALS[B.key].name}, 누가 더 커요?`, () => T.choose([
         { el: bigA.pos, ok: true },
         { el: smallA.pos, ok: false, onWrong: async () => {
@@ -696,17 +832,22 @@
       await say(`맞아요! ${T.josa(ANIMALS[big].name, '이/가')} 더 커요!`);
       A.pos.remove(); B.pos.remove();
     }
-    camSnap(500, 280, 1);
+    if (!P()) camSnap(500, 280, 1);
 
     /* --- 6. 엄마개구리 부풀리기 --- */
+    /* 세로(2026-12-08 사용자): 부풀며 황소와 견주는 동안 엄마개구리와 점선 황소 머리 쪽(왼쪽 위)이 한 화면에. 응원하는 아기가 화면 밖이면 그 대사 동안만 아기 쪽으로 */
+    let dotOx = null;
+    const OXHEAD = [230, 362];   // 점선 황소(520, 1.15배) 머리·뿔 무대 x
+    const seeOx = (dur = 900) => see([OXHEAD, mom], [dotOx], dur, { skip: [dotOx] });
     await T.sceneCard('연못가', () => {
       T.clear(); pondBG(T);
-      actor(T.world, 520, 500, g => drawOx(T, g, { dotted: true }), { scale: 1.15 });
+      dotOx = actor(T.world, 520, 500, g => drawOx(T, g, { dotted: true }), { scale: 1.15 });
       if (ART.bg_pond) padAt(T, 520, 500); // 그림 연못: 엄마는 물 위 연잎에 (연잎 그림이 없으면 임시 도형 연잎)
       T.world.appendChild(mom.pos); mom.place(520, 500);
       const k = squeeze(T);
       const spots = ART.bg_pond ? [PADS.day[0], PADS.day[1], PADS.day[4]] : [150, 230, 860].map(x => [Math.round(500 + (x - 500) * k), 500]);
       babies.forEach((b, i) => { T.world.appendChild(b.pos); b.place(...spots[i]); });
+      seeReset(); ALL = [mom, ...babies, dotOx]; seeOx(0);
     });
     await say('"흥, 나도 황소만큼 클 수 있어!" 엄마개구리가 숨을 크게 들이마셨어요.');
     const SIZES = [1, 1.35, 1.7, 2.05, 2.4, 2.75, 3.1, 3.4, 3.65];
@@ -719,8 +860,13 @@
       mom.body.style.transition = 'transform .35s cubic-bezier(.3,1.6,.5,1)';
       mom.body.style.transform = `scale(${SIZES[i] * 1.08}, ${SIZES[i]})`;
       if (i >= 5) momArt.set('puffed'); // 부푼 그림이 있으면 (없으면 기본 그림을 키운 채로)
-      if (cheer[i]) await Narrator.speak(cheer[i], { onSeg: T.faceSeg });   // 말풍선 얼굴(2026-11-22): 아기 개구리 얼굴
-      else await sleep(450);
+      if (cheer[i]) {
+        const who = i === 2 ? babies[1] : babies[2];
+        const away = P() && seenPart([who]) < .7;
+        if (away) see([who, mom], null, 700, { skip: [dotOx] });   // 말하는 아기가 화면 밖이면 아기와 엄마를
+        await Narrator.speak(cheer[i], { onSeg: T.faceSeg });   // 말풍선 얼굴(2026-11-22): 아기 개구리 얼굴
+        if (away) seeOx(900);   // 다시 황소 머리와 엄마
+      } else await sleep(450);
     }
     await sleep(500);
 
@@ -741,9 +887,9 @@
     momArt.set('flying'); short('balloon_fly', .6, 2);
     mom.body.style.transition = 'transform 3s linear';
     mom.body.style.transform = 'scale(1.6)';
-    // 세로 화면: 살짝 물러서고, 보이는 폭 안에서만 날아다닌다 (가로는 fz = fk = 1)
-    const fz = T.portrait() ? .72 : 1; if (fz < 1) camSnap(500, 280, fz);
-    const fk = Math.min(1, (T.viewWidth() / 2 / fz - 150) / 320), FX = x => Math.round(500 + (x - 500) * fk); // 세로 화면: 보이는 폭 안에서만 날아다닌다
+    // 세로 화면: 물러서지 않고(확대 1) 무대 가운데를 보며, 보이는 폭 안에서만 날아다닌다 (가로는 fk = 1)
+    see([[500 - 150, 500 + 150]], null, 600);
+    const fk = flyK(), FX = x => Math.round(500 + (x - 500) * fk);
     const fly = mom.pos.animate([
       { transform: `translate(${FX(520)}px,500px)` }, { transform: `translate(${FX(760)}px,220px) rotate(40deg)` }, { transform: `translate(${FX(300)}px,160px) rotate(-30deg)` },
       { transform: `translate(${FX(820)}px,380px) rotate(60deg)` }, { transform: `translate(${FX(200)}px,330px) rotate(-50deg)` }, { transform: `translate(${FX(520)}px,200px)` },
@@ -761,7 +907,6 @@
     await caught;
     document.removeEventListener('pointerdown', near, true);
     clearInterval(whoosh); fly.cancel();
-    if (fz < 1) camSnap(500, 280, 1);
     mom.body.style.transition = ''; mom.body.style.transform = '';
     mom.place(500, 468); momArt.set('dizzy'); sfx('whistle_down', .7); await sleep(900);
     await (cutArt(T, [['cut_splash', 'splash', 2200]]) || AudioFX.splash());
@@ -779,19 +924,20 @@
       momArt.set('base');
       if (ART.bg_pond) padAt(T, ...START, 56);
       T.world.appendChild(mom.pos); mom.place(...(ART.bg_pond ? START : [120, 480]));
-      if (T.portrait()) camSnap(mom.x, 280, 1);
       // 그림 연못: 황소는 오른쪽 앞 얕은 물에 서 있다 (몸을 낮추고 말한다)
       noFront(T);
       oxActor = actor(T.world, ART.bg_pond ? 850 : 900, ART.bg_pond ? 546 : 520, g => { oxArt = drawOx(T, g, { pose: 'kneel' }); }, { scale: .55 });
+      seeReset(); ALL = [mom, oxActor]; see([oxActor], [mom], 0);   // 세로: 말하는 황소부터(출발 자리의 엄마는 멀어 다음에)
     }, mom.pos);
     const ox = oxActor.pos;
     moo(T);
     await say('황소가 몸을 낮추고 다정하게 말했어요. "크지 않아도 괜찮아. 너는 폴짝 뛰기 선수잖아!"');
+    await see([mom], [oxActor], 900);   // 세로: 출발 자리의 엄마개구리 쪽으로(누르기 전). 넓은 화면(아이패드)은 황소도 되도록
     let pi = 0;
     const padStep = () => {
       const [x, y] = pads[pi++]; croak(T, 360 + pi * 30);
       mom.pos.animate([{ transform: `translate(${mom.x}px,${mom.y}px) scale(1.2)` }, { transform: `translate(${(mom.x + x) / 2}px,${y - 120}px) scale(1.2)` }, { transform: `translate(${x}px,${y}px) scale(1.2)` }], { duration: 420, easing: 'ease-out' });
-      mom.place(x, y); if (T.portrait()) camTo(x, 280, 1, 420);
+      see([at(mom, x)], [oxActor], 420); mom.place(x, y);   // 세로: 뛰어갈 연잎 쪽으로(황소는 되도록)
     };
     /* 연잎 다섯 장을 한 장씩 톡해서 폴짝(2026-10-31 사용자: 자동 말고 다 누르게) */
     for (let i = 1; i <= 5; i++) {
@@ -802,7 +948,7 @@
     await sleep(500);
     oxArt.set('stand');
     await say('황소도 따라 뛰어 볼까요? 하나, 둘…');
-    if (T.portrait()) await camTo(oxActor.x, 280, 1, 700); // 세로 화면: 황소 쪽으로
+    await see([oxActor], [mom], 700); // 세로 화면: 황소 쪽으로
     oxArt.set('jumpfail'); sfx('whistle_up', .7);
     await T.anim(ox, [{ translate: '0 0' }, { translate: '0 -14px' }, { translate: '0 0' }], 400);
     oxThud(); T.shake(); T.pop(oxActor.x, oxActor.y - 190, '쿵!'); vo('ox_thud');
@@ -814,12 +960,13 @@
     bgmOff(3); // 밤 연못 합창·자장가: 배경 음악 끄기
     await T.sceneCard('밤 연못', () => {
       amb('crickets_night_1', .25, 4);
-      T.clear(); pads = pondBG(T, true); if (T.portrait()) camSnap(500, 280, 1);
+      T.clear(); pads = pondBG(T, true); seeReset();
       T.world.appendChild(mom.pos); mom.place(pads[2][0], pads[2][1]);
       [0, 1, 3].forEach((p, i) => { const b = babies[i]; T.world.appendChild(b.pos); b.place(pads[p][0], pads[p][1]); });
       const x = actor(T.world, pads[4][0], pads[4][1], g => sprite(T, g, 'uncle', 110, 108) || drawFrog(T, g, { color: '#58805a' }), { scale: 1.05 }); // 삼촌 (엄마보다는 작고 아기들보다 크게) 개구리 그림 (진초록·나비넥타이)
       x.pos.id = 'uncleFrog';
       T.world.__uncle = x;
+      ALL = [mom, ...babies, x]; see([mom, x], babies, 0);   // 세로: 놀러 온 삼촌과 엄마(아기들은 되도록)
     }, mom.pos);
     const choir = [babies[0], babies[1], mom, babies[2], T.world.__uncle];
     /* 〈반짝반짝 작은 별〉을 개구리 울음소리로 부른다 (프랑스 전래 곡, 모차르트 변주곡으로 유명 — 작곡가 사후 70년이 지난 공개 곡).
@@ -832,10 +979,11 @@
     const voice = (n, d, i) => { croakNote(n, d); if (BAR.includes(i)) bass(); };
     T.finale();
     await say('밤이 되었어요. 나비넥타이를 맨 삼촌 개구리가 놀러 왔어요. 개구리 가족이 노래를 불러요.');
-    await T.playMelody(TWINKLE, { beat: .5, voice, onNote: i => frogs[i % 4].hop(22, 300) });
+    await T.playMelody(TWINKLE, { beat: .5, voice, onNote: i => { frogs[i % 4].hop(22, 300); choirPan(i, uncle); } });
     await sleep(500);   // 음마다 개구리 누르기(followMelody)는 뺐다(2026-10-31 사용자: 너무 힘듦)
     /* 끝: 온 가족이 한 번 더 함께 — 자장가도 같이 시작 */
     lullaby();
+    see([babies[1], mom, babies[2]], null, 1500);   // 세로: 가운데 식구들
     T.playMelody(TWINKLE, { beat: .5, voice, onNote: () => choir.forEach(f => f.hop(18, 300)) });
     await sleep(7200);
     await say('개굴개굴~ 노래가 잦아들고, 개구리 가족은 쿨쿨 잠이 들었답니다.');
@@ -857,7 +1005,8 @@
     const inCam = n => n && n.closest && n.closest('#cam');
     function worldBox(nodes) {
       const w = document.getElementById('stageWrap').getBoundingClientRect();
-      const s = w.height / 560, c = api.camera; // 세로(slice): 무대 높이 560이 화면 높이에 맞는다
+      const s = w.height / 560; let c = api.camera; // 세로(slice): 무대 높이 560이 화면 높이에 맞는다
+      try { const m = new DOMMatrix(getComputedStyle(document.getElementById('cam')).transform); if (m.a > 0) c = { x: (500 - m.e) / m.a, y: (280 - m.f) / m.a, z: m.a }; } catch (e) { /* 무시 */ }   // 이동 중이면 지금 보이는 자리로 잰다
       const wx = px => c.x + ((px - w.left - w.width / 2) / s) / c.z, wy = py => c.y + ((py - w.top - w.height / 2) / s) / c.z;
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       nodes.forEach(n => {
@@ -892,6 +1041,8 @@
       if (!portrait()) return;
       nodes = [].concat(nodes).filter(inCam); if (!nodes.length) return;
       const b = worldBox(nodes); if (!b) return;
+      /* 2026-12-08: 물러서기(줌아웃) 없이 동화의 시점 이동(see)으로 옆으로만 옮긴다 */
+      if (T.seeHook) { await T.seeHook([b.x0, b.x1]); return; }
       const vw = api.viewWidth(), c = api.camera, vert = c.z > 1.001; // z ≤ 1이면 세로는 늘 무대 전체가 보인다
       const hx = vw / 2 / c.z, hy = 280 / c.z;
       if (b.x0 - pad >= c.x - hx && b.x1 + pad <= c.x + hx && (!vert || (b.y0 - pad >= c.y - hy && b.y1 + pad <= c.y + hy))) return;

@@ -234,6 +234,6 @@ Object.assign(NARRATION_CLIPS_EN, {
  }
 });
 Object.assign(VOICE_LINES_EN, {
- "cut_pop": "audio/el/frog/en/mom_223a4d59a5.mp3",
- "ox_thud": "audio/el/frog/en/ox_3d7e81d25a.mp3"
+ "cut_pop": "audio/el/frog/en/mom_223a4d59a5_t1.mp3",
+ "ox_thud": "audio/el/frog/en/ox_3d7e81d25a_t1.mp3"
 });

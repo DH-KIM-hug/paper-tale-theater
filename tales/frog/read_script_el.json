@@ -789,18 +789,6 @@
      "before": [
       "chorus:fade"
      ]
-    },
-    {
-     "text": "개구리는 개구리대로, 황소는 황소대로 멋지답니다.",
-     "src": "new",
-     "segs": [
-      [
-       "nar",
-       "개구리는 개구리대로, 황소는 황소대로 멋지답니다.",
-       "whisper",
-       "[whispers, warm, gentle, closing]"
-      ]
-     ]
     }
    ]
   }
