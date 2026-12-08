@@ -337,10 +337,15 @@
     let P;
     const a = T.actor(T.world, x, y, g => { P = drawTraveler(T, g, opts); }, { scale });
     a.P = P; setOutfit(P, kind, arms, opts);
+    /* 세로 시점(see)이 재는 무대 x 범위: 지금 자세 그림의 폭 (2026-12-08) */
+    a.sp = () => { const t = TRAV[P.cur] || TRAV.trav_walk, s = a.scale || 1, f = a.flip || 1, c = a.x + f * t[2] * s, h = t[0] * s / 2; return [c - h, c + h]; };
     return a;
   }
-  const sun = (T, x, y, s = 1, parent = T.world) => { let p; const a = T.actor(parent, x, y, g => { p = drawSun(T, g); }, { scale: s }); a.p = p; return a; };
-  const wind = (T, x, y, s = 1, parent = T.world) => { let p; const a = T.actor(parent, x, y, g => { p = drawWind(T, g); }, { scale: s }); a.p = p; return a; };
+  const sun = (T, x, y, s = 1, parent = T.world) => { let p; const a = T.actor(parent, x, y, g => { p = drawSun(T, g); }, { scale: s }); a.p = p; a.sp = () => { const h = SUN_D / 2 * (a.scale || 1); return [a.x - h, a.x + h]; }; return a; };
+  /* 바람 그림 상자 x: -189 ~ 123 중 왼쪽 20% 는 바람 줄(소용돌이 꼬리) → 시점은 구름 몸통 -127 ~ 123 만 잰다(꼬리 끝은 잘려도 된다). 뒤집으면 반대 */
+  const WIND_BODY = [-127, 123];
+  const wind = (T, x, y, s = 1, parent = T.world) => { let p; const a = T.actor(parent, x, y, g => { p = drawWind(T, g); }, { scale: s }); a.p = p;
+    a.sp = () => { const [l, r] = WIND_BODY, s2 = a.scale || 1; return a.flip === -1 ? [a.x - r * s2, a.x - l * s2] : [a.x + l * s2, a.x + r * s2]; }; return a; };
   /* 내려다본 길: 위(먼 곳)일수록 작게 — 발끝 y 160 → 0.24, 476 → 0.34 (일정 비율) */
   const pathScale = y => +(0.24 + Math.max(0, Math.min(1, (y - 160) / 316)) * 0.10).toFixed(3);
   /* 길 따라 걷기: 점들을 잇는 한 번의 움직임(길이에 비례한 시간), 걷는 쪽으로 뒤집고, 멀고 가까움에 따라 크기를 바꾼다 */
@@ -565,15 +570,118 @@
     })();
     const { el, sleep, say, camTo, camWide, camSnap, josa } = T;
     T.fx.style.pointerEvents = 'none';
+    /* 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동'): 해님·바람·나그네·소품은 가로와 같은 좌표에 둔다(예전 세로 전용 좌표와 물러서기는 없앴다).
+       세로에서는 보이는 무대 폭(viewWidth: 폰 약 430~500, 아이패드 약 780)만 보이므로 장면 안 사건이 바뀔 때마다 카메라를 그쪽으로 부드럽게 옮긴다(see).
+       가로(meet)에서는 see 가 아무것도 하지 않는다(가로 모습 그대로). 본보기: tales/elves_shoemaker */
+    const QS = new URLSearchParams(location.search);
+    const P = () => T.viewWidth() < 990;
+    const RDm = () => { try { return !!T.reading(); } catch (e) { return false; } };
+    const VPAD = 6;
+    let ALL = [];   // 지금 장면의 배우(반 걸림 검사용)
+    /* 배우의 무대 x 범위: 그림 상자(sp)로 잰다. [왼, 오] 배열·x 숫자도 받는다 */
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.pos && it.pos.isConnected && it.pos.style.display !== 'none' && (!other || +getComputedStyle(it.pos).opacity > .05)) {
+        if (it.sp) return it.sp();
+        const hw = (it.w || 80) * (it.scale || 1) / 2; return [it.x - hw, it.x + hw];
+      }
+      return null;
+    };
+    const clip = s => s && [Math.max(s[0], VPAD), Math.min(s[1], 1000 - VPAD)];   // 무대 밖으로 나간 몫(가로에서도 안 보인다)은 빼고 잰다
+    const union = list => list.map(it => clip(spanOf(it))).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    let lastSee = null, aim = { c: 500, z: 1 };
+    /* '꼭'(must)이 모두 보이게, 남는 폭은 '되도록'(want) 쪽으로. 반만 걸린 다른 배우는 다 넣거나 다 뺀다. 확대 1 그대로 옆으로만(무대 끝에 막힐 때만 1.02~1.08) */
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) || M : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      const others = ALL.filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => clip(spanOf(a, true))).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      /* 1.10·1.12 는 무대 끝에 붙은 바람·해님 곁의 나그네가 반만 걸릴 때(폰 세로 4장 '우와, 해님이 해냈네!', 16:9 폰 날씨 놀이 첫 단추)만 쓰인다 */
+      for (const z of [1.02, 1.04, 1.06, 1.08, 1.1, 1.12]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      must = [].concat(must).filter(x => x != null); want = want && [].concat(want).filter(x => x != null);
+      lastSee = [must, want, o];
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      aim = { c, z };
+      if (QS.get('camlog')) (window.__swCam = window.__swCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want) });   // 검수용(?camlog=1)
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다 */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (RDm() && document.hidden) || T.readInstant()) { camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (P()) { if (lastSee) { const v = seeCZ(...lastSee); aim = v; camSnap(v.c, 280, v.z); } } else camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
+    /* 지금 카메라(실제 화면)가 보이는 무대 x 범위 */
+    const viewNow = () => { try { const m = new DOMMatrix(getComputedStyle(document.getElementById('cam')).transform); if (m.a > 0) { const c = (500 - m.e) / m.a, hw = T.viewWidth() / m.a / 2; return [c - hw, c + hw]; } } catch (e) { /* 무시 */ } const hw = T.viewWidth() / aim.z / 2; return [aim.c - hw, aim.c + hw]; };
+    /* 지금 시점에서 list 가 보이는 몫(0~1) */
+    const seenPart = list => { const U = union(list); if (!U || U[1] <= U[0]) return 1; const [L, R] = viewNow(); return Math.max(0, Math.min(U[1], R) - Math.max(U[0], L)) / (U[1] - U[0]); };
+    /* 세로: 효과 글자(휘잉!, 펄럭펄럭 등)가 보이는 폭 밖에 뜨지 않게 x 를 안으로 당긴다. 가로는 그대로 */
+    const popX = (x, m = 70) => { if (!P()) return x; let [L, R] = viewNow(); if (camBusy) { const hw = T.viewWidth() / aim.z / 2; L = aim.c - hw; R = aim.c + hw; } return Math.max(L + m, Math.min(R - m, x)); };
+    /* 세로: 말하는 인물이 화면 밖이면(2026-12-08 지시) 대사가 시작될 때 그쪽으로. 직전 시점의 '꼭'은 되도록 함께 */
+    const speakSee = a => {
+      try {
+        const cp = document.getElementById('cutPanel');
+        if (!P() || !a || !a.pos || !a.pos.isConnected || (cp && !cp.hidden) || seenPart([a]) >= .8) return;
+        see([a], lastSee ? lastSee[0].filter(x => x !== a) : null, 900);
+      } catch (e) { /* 무시 */ }
+    };
+    /* 조작 대상(누를 것)이 화면 밖이면 그쪽으로(세로만). 예전 portraitGuard.fitTo 의 물러서기(최소 .5배) 대신 확대 1 그대로 옆으로만 */
+    T.fitTo = async nodes => {
+      if (!P()) return;
+      nodes = [].concat(nodes).filter(n => n && n.closest && n.closest('#cam')); if (!nodes.length) return;
+      /* 배우(바람·해님·나그네 등)는 그림 상자 폭(바람은 꼬리 뺀 몸통)으로 재고, 85% 넘게 보이면 그대로 둔다(누르는 자리는 fatten 이 84px 이상으로 넓힌다) */
+      const acts = nodes.map(n => ALL.find(a => a && a.pos === n)).filter(Boolean);
+      if (acts.length === nodes.length) { if (seenPart(acts) >= .85) return; await see(acts, lastSee ? lastSee[0].filter(x => !acts.includes(x)) : null, 800); return; }
+      let x0 = Infinity, x1 = -Infinity;
+      try {
+        const inv = T.world.getScreenCTM().inverse();
+        nodes.forEach(n => { const r = n.getBoundingClientRect(); if (!r.width) return; [r.left, r.right].forEach(px => { const x = new DOMPoint(px, r.top + r.height / 2).matrixTransform(inv).x; x0 = Math.min(x0, x); x1 = Math.max(x1, x); }); });
+      } catch (e) { return; }
+      if (!(x0 < x1)) return;
+      const [L, R] = viewNow();
+      if (x0 >= L - 1 && x1 <= R + 1) return;
+      await see([[x0, x1]], lastSee ? lastSee[0] : null, 800);
+    };
     const stageWrap = T.root.querySelector('#stageWrap');
     /* 대사 연출: 목소리 주인에게 카메라가 가고 서로 마주 본다. 장면마다 새로 만든 배우 중 지금 무대에 있는 쪽을 고른다.
        해님·나그네는 정면 그림이라 돌려세우지 않고, 바람 그림은 오른쪽을 보고 있어서 face 방향을 뒤집어 넘긴다 */
     const live = (...fs) => () => { for (const f of fs) { try { const a = f(); if (a && a.pos && a.pos.isConnected) return a; } catch (e) { /* 아직 없는 장면 */ } } return null; };
     const mirror = get => () => { const a = get(); return a && new Proxy(a, { get: (o, k) => (k === 'face' ? d => o.face(d === 'right' ? 'left' : 'right') : o[k]) }); };
     const sunNow = live(() => S1, () => T.world.__sw[0], () => SN, () => Sr, () => SS, () => btns.sun);
+    const windNow = live(() => W1, () => T.world.__sw[1], () => W, () => Wl, () => WW, () => btns.wind), manNow = live(() => N, () => M8, () => T.world.__man);
+    /* 2026-12-08: 말하는 인물 확대(director 카메라)는 세로에서 시점 이동(see)과 싸워 인물이 잘리므로 쓰지 않는다. 대신 말하는 인물이 화면 밖일 때만 see 로 옮긴다.
+       가로에서는 director 가 원래 카메라를 움직이지 않았으므로(얼굴 띄우기·마주 보기만) 그대로다 */
+    let spkRole = null;
     T.director({
-      cast: { sun: sunNow, wind: mirror(live(() => W1, () => T.world.__sw[1], () => W, () => Wl, () => WW, () => btns.wind)), man: live(() => N, () => M8, () => T.world.__man) },
-      listener: r => (r === 'sun' ? 'wind' : r === 'wind' ? (sunNow() ? 'sun' : 'man') : (sunNow() ? 'sun' : 'wind')),
+      cast: { sun: sunNow, wind: mirror(windNow), man: manNow },
+      listener: r => { spkRole = r; return r === 'sun' ? 'wind' : r === 'wind' ? (sunNow() ? 'sun' : 'man') : (sunNow() ? 'sun' : 'wind'); },
+      camTo: () => { const a = spkRole === 'sun' ? sunNow() : spkRole === 'wind' ? windNow() : spkRole === 'man' ? manNow() : null; setTimeout(() => speakSee(a), 0); },
       noFace: ['sun', 'man'],
     });
     const vo = k => { const u = Narrator.voiceLine(k); return u && AudioFX.voice(u); }; // 말풍선 없는 소리 대사
@@ -607,16 +715,18 @@
     let rCicada = 0, rSawSky = 0, rScene = '', rFieldN = 0, rS = null, rW = null, rN = null, rF = null, rHB = null, rST = null, rFlying = null, rPant = null, rBabble = null, rHatGone = false, rButtoned = false, rWalkBob = null, rFlapShut = false;
     const rOn = a => a && a.pos.isConnected;
     const rAim = () => { if (rOn(rW)) aimWind(rW, rOn(rN) ? rN : rOn(rS) ? rS : 500); };
-    const rSync = () => { T.world.__sw = [rS, rW]; T.world.__man = rN; };
-    const inV = x => { if (!rPt()) return x; const c = T.camera, h = T.viewWidth() / 2 / Math.max(c.z, .1) - 60; return Math.max(c.x - h, Math.min(c.x + h, x)); };
-    const POPC = { '반짝!': C.persimmon, '쨍쨍!': C.persimmon, '훌러덩!': C.bean, '꽉!': C.bean, '쏙!': C.persimmon, '퐁당!': C.indigo, '살랑~': C.pine, '휘잉!': C.indigo, '펄럭펄럭': C.bean, '악수!': C.bean };
-    const fieldCam = () => {
-      if (!rPt()) { camSnap(500, 280, 1); return; }
-      const vw = T.viewWidth();
-      if (rFieldN <= 2) camSnap(395, 280, Math.min(1, vw / 2 / 320));
-      else if (rFieldN === 3) camSnap(672, 280, Math.min(1, vw / 2 / 270));
-      else camSnap(500, 280, Math.min(1, vw / 2 / 400));
+    const rSync = () => { T.world.__sw = [rS, rW]; T.world.__man = rN; ALL = [rS, rW, rN].filter(Boolean); };
+    const inV = x => popX(x, 60);
+    /* 세로 시점(see): 읽어 주기는 동사가 부를 때 그 사건 쪽으로(기다리지 않는다 — 낭독이 막히지 않게). 장면 차리기 끝(cam:wide)에서 장면 첫 시점 */
+    const rSee = (must, want, dur = 1000) => { if (!rPt()) return; must = [].concat(must).filter(rOn); if (!must.length) return; see(must, [].concat(want || []).filter(rOn), inst() ? 0 : dur); };
+    const rFrame = () => {
+      if (rScene === 'sky') rSee([rS], [rW]);
+      else if (rScene === 'high') rSee([rN], [rS, rW]);
+      else if (rScene === 'field') { if (rFieldN === 3) rSee([rS, rN], [rW]); else if (rFieldN >= 4) rSee([rN], [rS]); else rSee([rW], [rN]); }
+      else if (rScene === 'stream') rSee([rN, rW], [rS]);
     };
+    const POPC = { '반짝!': C.persimmon, '쨍쨍!': C.persimmon, '훌러덩!': C.bean, '꽉!': C.bean, '쏙!': C.persimmon, '퐁당!': C.indigo, '살랑~': C.pine, '휘잉!': C.indigo, '펄럭펄럭': C.bean, '악수!': C.bean };
+    const fieldCam = () => { camSnap(500, 280, 1); };   // 세로 시점은 장면 차리기 끝(cam:wide)의 rFrame 이 잡는다
     const mkSun = (x, y, s) => { if (rOn(rS)) rS.pos.remove(); rS = sun(T, x, y, s); rS.pos.style.opacity = ''; rSync(); return rS; };
     const mkWind = (x, y, s) => { if (rOn(rW)) rW.pos.remove(); rW = wind(T, x, y, s); rSync(); rAim(); return rW; };
     const mkMan = (x, kind = 'coat', arms = 'down', opts = {}) => {
@@ -638,9 +748,9 @@
         if (key === 'sky' && !rSawSky) { rSawSky = 1; amb('birds_chirp_1'); } else if (key === 'stream') amb('stream_1', .25, 4); else if (key === 'high') amb('leaves_footsteps', .25, 3); else stopAmb();
         T.clear();
         if (key === 'sky') {
-          const pt = rPt(), sky1 = skyBG(T, pt ? 335 : 290);
-          rS = sun(T, pt ? 335 : 290, 250, 1); rW = aimWind(wind(T, pt ? 610 : 720, 255, 1), pt ? 335 : 290); rSync();
-          if (pt) camSnap(510, 280, Math.min(1, T.viewWidth() / 2 / 300)); else camSnap(500, 280, 1);
+          const sky1 = skyBG(T, 290);
+          rS = sun(T, 290, 250, 1); rW = aimWind(wind(T, 720, 255, 1), 290); rSync();
+          camSnap(500, 280, 1);
           sky1.drift.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(30px)' }, { transform: 'translateX(0)' }], { duration: 6000, iterations: Infinity });
         } else if (key === 'high') {
           rHB = highBG(T); camSnap(500, 280, 1);
@@ -649,15 +759,15 @@
           if (rFieldN === 3) rF.sky.setAttribute('fill', SKY.grey);
           fieldCam();
         } else if (key === 'stream') {
-          rST = streamBG(T); camSnap(rPt() ? (rST.art ? 330 : 440) : 500, 280, 1);
+          rST = streamBG(T); camSnap(500, 280, 1);
           rBabble = SND.babble(T);
         }
       },
       sun(verb, a, b) {
         if (verb === 'at') {
           const [x, y] = String(a).split(',').map(Number);
-          const hi = rScene === 'high', st = rScene === 'stream', pt = rPt();
-          const fd = rScene === 'field', sx = hi ? (pt ? 300 : x) : x, sy = st ? 160 : fd ? 190 : y, s = hi ? .8 : st ? .7 : .85;
+          const hi = rScene === 'high', st = rScene === 'stream';
+          const fd = rScene === 'field', sx = x, sy = st ? 160 : fd ? 190 : y, s = hi ? .8 : st ? .7 : .85;
           if (fd && rF && rF.light) { mkSun(680, 80, .8); return; } // 라이트박스 들길: 그림 속 해 자리
           if (st && rST && rST.art) { mkSun(771, 62, .65); return; } // 개울 그림: 그림 속 해 자리
           mkSun(sx, sy, s); return;
@@ -669,7 +779,7 @@
           const lv = +a;
           if (rScene === 'field' && !rCicada && !inst()) { rCicada = 1; amb('cicada', .25, 4); }
           if (inst()) return;
-          rS.pos.style.opacity = '';
+          rS.pos.style.opacity = ''; rSee([rS], [rN]);
           spinRays(rS); SND.warm(T, lv); sparkles(T, rS.x, rS.y, 120, 8); rS.hop(16, 500);
           rS.p.glow.animate([{ opacity: 0, transform: 'scale(.8)' }, { opacity: .6, transform: 'scale(1.1)' }, { opacity: 0, transform: 'scale(1)' }], 1200);
           if (rF && rF.sky && rFieldN >= 3 && lv >= 1) { const [c, o] = rWarmLv[Math.min(lv, 3) - 1]; rF.sky.setAttribute('fill', c); rF.warm.setAttribute('opacity', o); if (rF.light) rF.light([.4, .75, 1][Math.min(lv, 3) - 1]); }
@@ -684,12 +794,13 @@
       wind(verb, a) {
         if (verb === 'at') {
           const [x, y] = String(a).split(',').map(Number);
-          const hi = rScene === 'high', st = rScene === 'stream', pt = rPt();
-          const wx = hi ? (pt ? 700 : x) : st ? (rST && rST.art ? 520 : 400) : x, wy = st ? 165 : rScene === 'field' ? 190 : y, s = hi ? .8 : st ? .7 : .8;
+          const hi = rScene === 'high', st = rScene === 'stream';
+          const wx = hi ? x : st ? (rST && rST.art ? 520 : 400) : x, wy = st ? 165 : rScene === 'field' ? 190 : y, s = hi ? .8 : st ? .7 : .8;
           mkWind(wx, wy, s); return;
         }
         if (!rOn(rW)) return;
         rAim();
+        if (/^(puff|gentle|blow|pant)$/.test(verb)) rSee([rW], [rN]);
         if (verb === 'smile') { rW.p.setMouth('smile'); rW.p.puffCheeks(1); rW.p.puff.style.transform = ''; rW.p.wrinkles.setAttribute('opacity', 0); rW.p.sweat.setAttribute('opacity', 0); if (rPant) { rPant.cancel(); rPant = null; } return; }
         if (verb === 'puff') {
           rW.p.setMouth('blow'); rW.p.puffCheeks(rScene === 'sky' ? 1.6 : 1.3);
@@ -727,8 +838,8 @@
             if (!(msx > 0) || inst()) return;
             rWalkBob = rN.body.animate([{ translate: '0 0' }, { translate: '0 -4px' }, { translate: '0 0' }], { duration: 360, iterations: Infinity });
             const tok = rScene + rFieldN, a = rN;
-            walkPath(T, rN, rHB.path, 7400).then(() => { if (rWalkBob) { rWalkBob.cancel(); rWalkBob = null; } if (rScene === 'high' && rN === a) camTo(500, 280, 1, 900); });
-            camTo(rHB.art ? 510 : 530, T.portrait() ? (rHB.art ? 340 : 300) : 300, T.portrait() ? 1.5 : 1.3, 1400);
+            walkPath(T, rN, rHB.path, 7400).then(() => { if (rWalkBob) { rWalkBob.cancel(); rWalkBob = null; } if (rScene === 'high' && rN === a) { if (rPt()) rSee([rN], [rS, rW], 900); else camTo(500, 280, 1, 900); } });
+            camTo(rHB.art ? 510 : 530, 300, 1.3, 1400);   // 걷는 나그네 가까이(가로·세로 같은 확대)
             return;
           }
           if (!rOn(rN)) { mkMan(x); return; }
@@ -740,6 +851,8 @@
           rN = traveler(T, rST.seat[0], rST.seat[1], 1.2, 'shirt', 'down', { sit: true }); rN.P.face('smile'); rSync(); rAim(); return;
         }
         const N = needMan();
+        if (verb === 'hat' || verb === 'hold' || verb === 'dip') rSee([N], [rW]);
+        if (verb === 'unbutton' || verb === 'fan' || verb === 'coat') rSee([N], [rS]);
         if (verb === 'hat') {
           if (a === 'off') {
             rHatGone = true; N.P.hat.style.opacity = 0; N.P.hat.dataset.gone = '1'; N.P.face('o'); refreshPose(N.P);
@@ -775,7 +888,7 @@
           rButtoned = true;
           if (inst()) return;
           return (async () => {
-            await camTo(T.portrait() ? N.x : 430, T.portrait() ? N.y - 150 : 300, T.portrait() ? 1.7 : 1.2, 800); // 가로: 왼쪽 바람이 잘리지 않게
+            await camTo(T.portrait() ? N.x : 430, 300, 1.2, 800); // 단추 가까이(가로·세로 같은 확대). 가로: 왼쪽 바람이 잘리지 않게
             for (let i = 0; i < 4; i++) { if (N.P.buttons[i]) N.P.buttons[i].setAttribute('opacity', 1); AudioFX.sfx('pop', .5) || AudioFX.pop(); await sleep(260); }
           })();
         }
@@ -801,6 +914,7 @@
       leaves() { if (rF) leaves(T, 10, ...rF.tree, rOn(rW) ? windDir(rW) : 1); },
       flap(onoff) {
         const N = needMan(), on = onoff === 'on';
+        if (on) rSee([N], [rW]);
         if (!on && rPant && !inst()) sfx('whistle_down', .7); // 바람 헉헉 끝: 볼이 쭈글쭈글
         if (rScene === 'field' && rFieldN === 4) {   /* 누가 이겼을까: 바람이 불면 외투를 꽉 여미고, 해님이 비추면 벗는다 */
           if (on) { rFlapShut = true; setOutfit(N.P, 'coatShut', 'cross', { buttons: 4 }); N.P.face('cold'); if (!N.__shiver) N.__shiver = shiver(N); }
@@ -811,6 +925,7 @@
       },
       sweat() { const N = needMan(); N.P.sweat.setAttribute('opacity', 1); },
       breeze() {
+        rSee([rW], [rN]);
         if (inst()) return;
         SND.breeze(T);
         if (rOn(rW)) { rW.p.setMouth('blow'); rW.p.puffCheeks(1.1); windGust(T, rW, 2, { y0: 220, y1: 400, w: 4, alpha: .55, dur: 1800, dist: rST && rST.art ? 520 : 600 }); setTimeout(() => rW.p.setMouth('smile'), 700); }
@@ -835,7 +950,7 @@
         if (rScene === 'field' && rOn(rN) && Math.abs(x - rN.x) < 100 && y > 200) x = rN.x + 185;   /* 나그네 얼굴을 가리지 않게 옆으로 */
         T.pop(inV(x), y, t, POPC[t]);
       },
-      cam(a) { if (a === 'wide') return; const [x, y, z] = String(a).split(',').map(Number); return inst() ? camSnap(x, y, z || 1) : camTo(x, y, z || 1, 700); },
+      cam(a) { if (a === 'wide') { rFrame(); return; } const [x, y, z] = String(a).split(',').map(Number); return inst() ? camSnap(x, y, z || 1) : camTo(x, y, z || 1, 700); },
     };
     const READ_ACTS = { set: R.set, sun: R.sun, wind: R.wind, man: R.man, leaves: R.leaves, flap: R.flap, sweat: R.sweat, breeze: R.breeze, cut: R.cut, vo: R.vo, fx: R.fx, pop: R.pop, cam: R.cam };
     READ_ACTS.finale = () => { finaleMusic(); }; // 끝 축하 음악 (2026-10-31 사용자 지시)
@@ -887,26 +1002,31 @@
 
 
     /* --- 1. 하늘 자랑 --- */
-    const sky1 = skyBG(T, T.portrait() ? 335 : 290);
-    // 세로 화면(양옆이 잘림): 해님·바람을 가운데 쪽으로 모으고 살짝 물러선다. 가로는 그대로
-    const S1 = sun(T, T.portrait() ? 335 : 290, 250, 1), W1 = aimWind(wind(T, T.portrait() ? 610 : 720, 255, 1), T.portrait() ? 335 : 290); // 구름 바다 위 하늘에 떠 있다. 바람은 해님 쪽을 본다
-    if (T.portrait()) camSnap(510, 280, Math.min(1, T.viewWidth() / 2 / 300)); // 커진 바람까지 보이게 조금 더 물러선다
+    const sky1 = skyBG(T, 290);
+    // 세로 화면: 가로와 같은 자리. 둘이 한 화면에 다 안 들면(폰) 해님 → 바람 → 해님 차례로 시점을 옮긴다 (2026-12-08)
+    const S1 = sun(T, 290, 250, 1), W1 = aimWind(wind(T, 720, 255, 1), 290); // 구름 바다 위 하늘에 떠 있다. 바람은 해님 쪽을 본다
+    ALL = [S1, W1]; see([S1], [W1], 0);
     sky1.drift.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(30px)' }, { transform: 'translateX(0)' }], { duration: 6000, iterations: Infinity });
     await T.curtain(true);
     amb('birds_chirp_1');
     intro.go(); // 시작 음악 (놀이)
+    const intro1 = P() && seenPart([W1]) < .8 ? setTimeout(() => see([W1], [S1], 1500), 1400) : 0;   // 세로 폰: 첫 줄 동안 바람까지 소개
     await say('하늘 높이 해님과 바람이 살았어요.');
+    clearTimeout(intro1);
+    if (seenPart([S1]) < .8) await see([S1], [W1], 1200);
     await sleep(500); // 해님은 저절로 반짝 (2026-10-20)
     spinRays(S1); S1.hop(26); sparkles(T, S1.x, S1.y, 130, 8); T.pop(S1.x, 110, '반짝!', C.persimmon);
     S1.p.glow.animate([{ opacity: 0, transform: 'scale(.8)' }, { opacity: .6, transform: 'scale(1.1)' }, { opacity: 0, transform: 'scale(1)' }], 1200);
     await say('"내가 제일 따뜻해!"');
+    if (seenPart([W1]) < .8) await see([W1], [S1], 1100);
     await sleep(500); // 바람은 저절로 휘잉 (2026-10-20)
     aimWind(W1, S1); W1.p.setMouth('blow'); W1.p.puffCheeks(1.6); SND.whoosh(T, 2); windGust(T, W1, 6, { y0: 180, y1: 340, dist: 400 });
     sky1.drift.animate([{ translate: '0 0' }, { translate: '60px 0' }, { translate: '0 0' }], { duration: 1400, easing: 'ease-out' });
-    T.pop(W1.x - 30, 110, '휘잉!', C.indigo); // 세로 화면(보이는 폭 ≈500)에서 오른쪽이 잘리지 않게 조금 안쪽
+    T.pop(popX(W1.x - 30), 110, '휘잉!', C.indigo); // 세로 화면에서 오른쪽이 잘리지 않게 조금 안쪽
     await W1.wiggle(6, 700);
     W1.p.setMouth('smile'); W1.p.puffCheeks(1);
     await say('"아니야, 내가 제일 세!"');
+    see([S1], [W1], 1500);   // 세로 폰: 바람 줄기가 날아간 해님 쪽으로 (가로·아이패드는 그대로)
     await say('해님과 바람은 서로 자기가 최고래요.');
 
     /* --- 2. 내기 (하이앵글) --- */
@@ -914,23 +1034,24 @@
     await T.sceneCard('내기', () => {
       amb('leaves_footsteps', .25, 3);
       T.clear(); HB = highBG(T);
-      if (T.portrait()) camSnap(500, 280, 1);
+      camSnap(500, 280, 1);
       // 정면 얼굴 그림이라 멀어지면 뒤로 걷는 모양 → 위(먼 곳)에서 아래(가까운 쪽)로 길을 따라 걸어 내려온다
       N = traveler(T, HB.path[0][0], HB.path[0][1], pathScale(HB.path[0][1]), 'coat');
       N.P.face('smile');
-      const pt = T.portrait(); // 세로 화면: 양 귀퉁이에서 빼꼼 보이게 안쪽으로
-      const s = sun(T, pt ? 270 : 70, 520, 1.05), w = aimWind(wind(T, pt ? 715 : 940, 520, 1.05), 520); // 바람은 길 위 나그네 쪽(왼쪽)을 본다
-      T.world.__sw = [s, w];
+      // 세로 화면도 가로와 같은 자리(양 귀퉁이에서 빼꼼). 말할 때 그쪽으로 시점을 옮긴다
+      const s = sun(T, 70, 520, 1.05), w = aimWind(wind(T, 940, 520, 1.05), 520); // 바람은 길 위 나그네 쪽(왼쪽)을 본다
+      T.world.__sw = [s, w]; ALL = [N, s, w]; see([[HB.path[0][0] - 20, HB.path[0][0] + 20]], null, 0);
     });
     const walk = N.body.animate([{ translate: '0 0' }, { translate: '0 -4px' }, { translate: '0 0' }], { duration: 360, iterations: Infinity });
     const walking = walkPath(T, N, HB.path, 7400);
     await say('저 아래 길로 나그네가 걸어가요.');
-    await camTo(HB.art ? 510 : 530, T.portrait() ? (HB.art ? 340 : 300) : 300, T.portrait() ? 1.5 : 1.3, 1400);
+    await camTo(HB.art ? 510 : 530, 300, 1.3, 1400);   // 걷는 나그네 가까이(가로·세로 같은 확대)
     await say('나그네는 두툼한 외투를 입었어요.');
     await walking; walk.cancel();
-    await camWide(900);
+    if (P()) await see([T.world.__sw[1]], [N], 1100); else await camWide(900);   // 세로: 말하는 바람(오른쪽 아래)과 나그네
     T.world.__sw[1].hop(24);
     await say('바람이 말했어요. "저 외투를 먼저 벗기는 쪽이 이기기!"');
+    await see([T.world.__sw[0]], [N], 1300);   // 세로: 이제 해님(왼쪽 아래)이 말한다
     T.world.__sw[0].hop(24);
     await say('해님이 웃었어요. "좋아. 바람아, 너 먼저 해 봐."');
 
@@ -941,7 +1062,7 @@
       T.clear(); F = fieldBG(T, { lb: 'wind' });
       N = traveler(T, 600, 500, 1.25, 'coat');
       W = aimWind(wind(T, 150, 180, .8), N); // 나그네(오른쪽) 쪽으로 분다
-      if (T.portrait()) camSnap(395, 280, Math.min(1, T.viewWidth() / 2 / 320)); // 세로 화면: 바람과 나그네가 함께 보이게
+      ALL = [N, W]; see([W], [N], 0);   // 세로: 부는 바람 쪽부터(나그네는 되도록). 사건마다 바람 ↔ 나그네로 옮긴다
     }, N.pos);
     const hatHead = () => [N.x, N.y - 228 * N.scale];
     let flying = null;
@@ -954,15 +1075,16 @@
       N.body.animate([{ transform: 'rotate(0)' }, { transform: `rotate(${-1 - k}deg)` }, { transform: 'rotate(0)' }], { duration: 900, easing: 'ease-in-out' });
     };
     const steps = [
-      async () => { leaves(T, 10, ...F.tree, windDir(W)); await say('휘잉~ 나뭇잎이 날아가요!'); },
+      async () => { leaves(T, 10, ...F.tree, windDir(W)); const tl = setTimeout(() => see([N], [W], 1600), 350); await say('휘잉~ 나뭇잎이 날아가요!'); clearTimeout(tl); },   // 세로: 날아가는 나뭇잎을 따라 나그네 쪽으로
       async () => {
+        await see([N], [W], 800);   // 세로: 모자가 날아가는 나그네 쪽으로
         N.P.hat.style.opacity = 0; N.P.hat.dataset.gone = '1'; N.P.face('o'); refreshPose(N.P);
         const [hx, hy] = hatHead();
         flying = hatArt(T, T.fx);
         const sc = N.scale;
         flying.animate([{ transform: `translate(${hx}px,${hy}px) scale(${sc}) rotate(0deg)` }, { transform: `translate(${hx + 160}px,${hy - 120}px) scale(${sc}) rotate(200deg)`, offset: .5 },
           { transform: `translate(${hx + 520}px,${hy - 200}px) scale(${sc}) rotate(520deg)` }], { duration: 1300, easing: 'ease-out', fill: 'forwards' });
-        T.pop(hx - 115, hy - 70, '앗!', C.bean); // 얼굴을 가리지 않게 머리 왼쪽 위
+        T.pop(popX(hx - 115), hy - 70, '앗!', C.bean); // 얼굴을 가리지 않게 머리 왼쪽 위
         await sleep(900);
         await (cutArt(T, 'cut_hat', 'whoosh', 2200) || T.cut(svg => {
           T.paper(T.el('g', { transform: 'translate(210,150) rotate(-24) scale(2.4)' }, svg), HAT_SHAPES);
@@ -971,8 +1093,9 @@
         }, { hold: 2200, sfx: 'whoosh' }));
         await say('"앗, 내 모자!" 모자가 훨훨 날아갔어요.');
       },
-      async () => { N.P.face('cold'); flap(N.P, true); T.pop(N.x - 175, N.y - 120, '펄럭펄럭', C.bean); await say('외투 자락이 펄럭펄럭!'); }, // 바람 쪽(왼쪽) — 세로 화면에서 오른쪽은 잘린다
+      async () => { await see([N], [W], 800); N.P.face('cold'); flap(N.P, true); T.pop(popX(N.x - 175, 90), N.y - 120, '펄럭펄럭', C.bean); await say('외투 자락이 펄럭펄럭!'); }, // 바람 쪽(왼쪽). 세로는 보이는 폭 안으로
       async () => {
+        await see([N], [W], 800);
         flap(N.P, false); setOutfit(N.P, 'coatShut', 'cross', { buttons: 0 }); N.P.face('cold');
         N.__shiver = shiver(N); SND.shiver(T);
         await (cutArt(T, 'cut_hold', null, 2200) || T.cut(svg => {
@@ -984,7 +1107,7 @@
         await say('"으으, 추워!" 나그네는 외투를 꽉 여몄어요.');
       },
       async () => {
-        await camTo(T.portrait() ? N.x : 430, T.portrait() ? N.y - 150 : 300, T.portrait() ? 1.7 : 1.2, 800); // 가로: 왼쪽 바람이 잘리지 않게
+        await camTo(P() ? N.x : 430, 300, 1.2, 800); // 단추 가까이(가로·세로 같은 확대). 가로: 왼쪽 바람이 잘리지 않게
         for (let i = 0; i < 4; i++) { N.P.buttons[i].setAttribute('opacity', 1); AudioFX.sfx('pop', .5) || AudioFX.pop(); await sleep(260); }
         await say('단추까지 꼭꼭 채웠어요. 외투는 꼼짝도 안 해요!');
       },
@@ -998,7 +1121,7 @@
     }
 
     /* --- 4. 바람 헉헉 --- */
-    await camWide(700);
+    if (P()) await see([W], [N], 700); else await camWide(700);
     vo('cut_pant'); // 컷 속 바람의 헉헉 (말풍선 없음)
     short('wind_gust', .6, 2.6);
     await (cutArt(T, 'cut_pant', null, 2400) || T.cut(svg => {
@@ -1009,12 +1132,14 @@
     W.p.wrinkles.setAttribute('opacity', 1); W.p.sweat.setAttribute('opacity', 1);
     W.p.puff.style.transition = 'transform .5s'; W.p.puff.style.transform = W.p.art ? 'scale(.94,.88)' : 'scale(.85,.75)';
     const pant = W.p.puff.animate([{ scale: '1 1' }, { scale: '1.06 1.1' }, { scale: '1 1' }], { duration: 700, iterations: Infinity });
-    await camTo(T.portrait() ? W.x : 390, T.portrait() ? W.y + 40 : 280, T.portrait() ? 2.1 : 1.3, 900); // 가로: 바람이 화면 안에
+    /* 지친 바람 가까이 1.3배(가로와 같다. 예전 세로 2.1배). 세로는 무대 왼쪽 끝에 붙이고, 아이패드처럼 넓으면 나그네가 반만 걸리지 않게 조금 더(최대 1.6) 당긴다 */
+    const zPant = P() ? Math.min(1.6, Math.max(1.3, T.viewWidth() / (spanOf(N)[0] - 4))) : 1.3;
+    await camTo(P() ? 0 : 390, 280, zPant, 900); // 가로: 바람이 화면 안에
     SND.pant(T);
     sfx('whistle_down', .7);
     await say('바람은 숨이 차서 헉헉, 볼이 쭈글쭈글해졌어요.');
     await say('"에이, 안 되네!"'); // 헉헉 합성음은 목소리와 겹쳐서 뺌
-    await camWide(800);
+    if (P()) await see([N], [W], 1000); else await camWide(800);   // 세로: 모자가 떨어질 나그네 쪽으로
     // 웃음 컷: 날아간 모자가 팔랑팔랑 다시 떨어져 머리에 쏙
     const [hx, hy] = hatHead();
     if (flying) flying.remove();
@@ -1022,7 +1147,7 @@
     await T.anim(back, [{ transform: `translate(${hx + 260}px,-60px) scale(${N.scale}) rotate(-40deg)` }, { transform: `translate(${hx - 120}px,${hy - 150}px) scale(${N.scale}) rotate(30deg)`, offset: .45 },
       { transform: `translate(${hx + 60}px,${hy - 70}px) scale(${N.scale}) rotate(-20deg)`, offset: .75 }, { transform: `translate(${hx}px,${hy}px) scale(${N.scale}) rotate(0deg)` }], { duration: 2200, easing: 'ease-in-out' });
     back.remove(); N.P.hat.dataset.gone = ''; N.P.hat.style.opacity = 1; N.P.face('o'); refreshPose(N.P);
-    AudioFX.sfx('pop') || AudioFX.pop(); T.pop(hx + 130, hy - 90, '쏙!', C.persimmon); N.hop(18); // 모자·얼굴 옆 위
+    AudioFX.sfx('pop') || AudioFX.pop(); T.pop(popX(hx + 130), hy - 90, '쏙!', C.persimmon); N.hop(18); // 모자·얼굴 옆 위
     await say('어? 날아간 모자가 나그네 머리에 쏙 떨어졌어요!');
     pant.cancel();
 
@@ -1036,7 +1161,7 @@
       N.__shiver = shiver(N);
       W = aimWind(wind(T, 150, 200, .6), N); W.p.wrinkles.setAttribute('opacity', 1); W.p.setMouth('smile'); W.p.puffCheeks(.8);
       SN = F.light ? sun(T, 680, 80, .8) : sun(T, 820, 190, .85); // 라이트박스 들길 그림에 해가 그려져 있다(무대 약 680,80) → 그 자리에 겹쳐 해가 하나로 보이게
-      if (T.portrait()) camSnap(672, 280, Math.min(1, T.viewWidth() / 2 / 270)); // 세로 화면: 나그네와 해님이 함께 보이게
+      ALL = [N, W, SN]; see([SN, N], [W], 0);   // 세로 화면: 나그네와 해님이 함께(가로 자리 그대로, 물러서지 않음)
     }, N.pos);
     const ring = el('circle', { cx: SN.x, cy: SN.y, r: 104, fill: 'none', stroke: C.gold, 'stroke-width': 10, 'stroke-dasharray': 654, 'stroke-dashoffset': 654, transform: `rotate(-90 ${SN.x} ${SN.y})`, class: 'hold-ring', opacity: 0 }, T.fx);
     classical('morning_mood_flute'); // 포근해지는 해님 차례: 그리그 〈아침 기분〉(제목에 플루트라고 적힌 녹음) 18초
@@ -1073,7 +1198,7 @@
     await say('"아, 따뜻하다~" 나그네가 단추를 풀었어요.');
     await holdOnce(1, null);
     setOutfit(N.P, 'coat', 'fan'); N.P.sweat.setAttribute('opacity', 1); N.P.face('o');
-    T.pop(N.x + 20, N.y - 350, '팔랑팔랑', C.bark); // 부채질하는 모자 위 (세로 화면은 카메라가 오른쪽에 있어 왼쪽은 잘린다)
+    T.pop(popX(N.x + 20), N.y - 350, '팔랑팔랑', C.bark); // 부채질하는 모자 위
     await say('"아이, 더워!" 모자로 부채질을 해요.');
     await holdOnce(2, null);
     vo('cut_off'); // 컷 속 나그네 한숨 (말풍선 없음)
@@ -1086,6 +1211,7 @@
     setOutfit(N.P, 'shoulder', 'down'); N.P.sweat.setAttribute('opacity', 0); N.P.face('big');
     N.hop(22); T.confetti(); AudioFX.jingle();
     await say('훌러덩! 나그네가 외투를 벗었어요!');
+    await see([W], [N], 1200);   // 세로: 이제 말하는 바람(왼쪽) 쪽으로
     W.hop(10);
     await say('바람이 깜짝 놀랐어요. "우와, 해님이 해냈네!"');
 
@@ -1103,6 +1229,8 @@
       }
       T.paper(T.bg, [['rect', { x: 494, y: -10, width: 12, height: 600, fill: C.cream }], ['rect', { x: 498, y: -10, width: 4, height: 600, fill: C.gold }]]);
       // 세로 화면(양옆이 잘림): 양쪽 그림을 가운데 쪽으로 모으고 살짝 물러선다. 가로는 그대로
+      // 2026-12-08: 이 고르기 장면은 세로 전용 배치를 남긴다(양쪽 반을 한 화면에 나란히 봐야 고를 수 있다)
+      ALL = []; lastSee = null;
       const pt = T.portrait(), X = pt ? { L: 375, R: 625, W: 370, S: 630 } : { L: 290, R: 720, W: 130, S: 880 };
       const L = traveler(T, X.L, 510, 1.2, 'coatShut', 'cross'); L.P.face('cold'); shiver(L);
       const R = traveler(T, X.R, 510, 1.2, 'shoulder', 'down'); R.P.face('big');
@@ -1140,6 +1268,7 @@
         fxG = fx();
         M = traveler(T, 500, 510, 1.15, 'shirt', 'down'); M.P.face('smile');
         const left = Math.random() < .5;
+        ALL = []; lastSee = null;   // 2026-12-08: 옷 고르기는 세로 전용 배치를 남긴다(배지 둘과 나그네를 한 화면에)
         const bx = T.portrait() ? 165 : 300; // 세로 화면: 배지를 나그네 가까이 두고 살짝 물러선다
         bs = { [okKey]: badge(T, left ? 500 - bx : 500 + bx, 330, g => ICON[okKey](T, g)), [noKey]: badge(T, left ? 500 + bx : 500 - bx, 330, g => ICON[noKey](T, g)) };
         if (T.portrait()) camSnap(500, 280, Math.min(1, T.viewWidth() / 2 / (bx + 100)));
@@ -1168,15 +1297,16 @@
     await T.sceneCard('개울가', () => {
       amb('stream_1', .25, 4);
       T.clear(); ST = streamBG(T);
-      if (T.portrait()) camSnap(ST.art ? 330 : 440, 280, 1); // 앞 장면에서 물러선 카메라를 제자리로 (세로 화면만). 그림은 바위가 왼쪽
+      camSnap(500, 280, 1); // 앞 장면에서 물러선 카메라를 제자리로. 그림은 바위가 왼쪽
       N = traveler(T, ST.seat[0], ST.seat[1], 1.2, 'shirt', 'down', { sit: true }); N.P.face('smile');
       // 그림: 나그네가 왼쪽 바위에 앉으니 바람은 가운데 위에서 시작
       WW = ST.art ? wind(T, 520, 165, .7) : wind(T, 170, 190, .7); SS = ST.art ? sun(T, 771, 62, .65) : sun(T, 830, 170, .7); // 그림: 개울 그림에 해가 그려져 있다(무대 약 771,55) → 겹쳐 하나로
       aimWind(WW, N); // 나그네 쪽으로 분다 (그림: 나그네가 왼쪽 바위)
+      ALL = [N, WW, SS]; see([N, WW], [SS], 0);   // 세로: 앉은 나그네와 바람이 함께(예전엔 바람이 반쯤 잘렸다)
     }, null);
     babble = SND.babble(T);
     await say('나그네는 개울가에서 쉬어요.');
-    AudioFX.splash(); T.pop(N.x + 150, N.y + 30, '퐁당!', C.indigo); // 발 옆 물 위 (다리를 가리지 않게)
+    AudioFX.splash(); T.pop(popX(N.x + 150), N.y + 30, '퐁당!', C.indigo); // 발 옆 물 위 (다리를 가리지 않게)
     await say('시원한 물에 발을 퐁당 담갔어요.');
     const blowStep = i => {
       WW.p.setMouth('blow'); WW.p.puffCheeks(1.1); SND.breeze(T);
@@ -1184,7 +1314,7 @@
       windGust(T, WW, 2, { y0: 220, y1: 400, w: 4, alpha: .55, dur: 1800, dist: ST.art ? 520 : 600 });
       ST.tufts.childNodes.forEach(t => t.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(8deg)' }, { transform: 'rotate(0)' }], 1400));
       // 바람과 나그네 사이, 개울 위 (바람 구름·나그네 얼굴을 가리지 않게)
-      if (ST.art) T.pop(N.x + 240 + i * 100, N.y - 100 + (i % 2) * 50, '살랑~', C.pine);
+      if (ST.art) T.pop(popX(N.x + 240 + i * 100), N.y - 100 + (i % 2) * 50, '살랑~', C.pine);
       else T.pop(N.x + 30 + i * 130, N.y - 360 + (i % 2) * 40, '살랑~', C.pine);
       N.P.face('big');
       setTimeout(() => WW.p.setMouth('smile'), 600);
@@ -1192,9 +1322,11 @@
     // 한 번 톡 하면 세 번의 산들바람이 저절로 이어진다 (2026-11-24 아스트라)
     await T.ask('바람을 톡 눌러 봐요. 이번엔 살살 불어요.', () => T.tap(WW.pos, { prompt: '바람을 살살 톡 눌러 봐요!' }));
     for (let i = 1; i <= 3; i++) { blowStep(i); AudioFX.countBeat && AudioFX.countBeat(i); await sleep(700); }
+    see([N], [WW], 900);   // 세로: 말하는 나그네(바람은 되도록)
     await say('"아, 시원해. 고마워, 바람아!"');
     WW.hop(20);
     aimWind(WW, ST.art ? 771 : 600); // 이제 오른쪽 해님을 마주 본다 (악수 컷과 같은 자리: 바람 왼쪽, 해 오른쪽)
+    if (ST.art) see([[590 - 132, 590 + 86], SS], [N], 1300); else see([[400 - 86, 400 + 132], [600 - 80, 600 + 80]], [N], 1300);   // 세로: 바람이 가는 자리와 해님(도착 자리)
     await Promise.all(ST.art ? [WW.move(590, 110, 1200)] : // 그림: 해는 그려진 해 자리에 두고 바람이 해 곁으로 간다
       [WW.move(400, 180, 1200), SS.move(600, 170, 1200)]);
     await say('해님과 바람이 마주 보고 웃었어요.');
@@ -1223,13 +1355,10 @@
       btns.wind = wind(T, 630, 200, .5);
       btns.snowc = T.actor(T.world, 870, 200, g => pic(T, g, 'cloud_snow', -72, -66, 144, 144 * 281 / 300) || T.paper(g, [['circle', { cx: -34, cy: 4, r: 34, fill: '#E6EEF4' }], ['circle', { cx: 6, cy: -18, r: 42, fill: '#E6EEF4' }], ['circle', { cx: 44, cy: 6, r: 32, fill: '#E6EEF4' }], ['rect', { x: -60, y: 0, width: 130, height: 36, rx: 18, fill: '#E6EEF4' }],
         ...[-30, 0, 30].map(x => ['circle', { cx: x, cy: 58, r: 7, fill: C.snow, stroke: C.cloudBack, 'stroke-width': 3 }])]));
-      // 세로 화면: 날씨 단추 넷을 가운데로 모으고 살짝 물러서서 모두 보이게 (가로는 그대로)
-      if (T.portrait()) {
-        const k = .62;
-        Object.values(btns).forEach(b => b.place(Math.round(500 + (b.x - 500) * k), b.y));
-        camSnap(500, 280, Math.min(1, T.viewWidth() / 2 / (370 * k + 95)));
-      }
+      // 세로 화면(2026-12-08): 날씨 단추 넷은 가로와 같은 자리. 모아서 물러서던 것을 없애고, 누를 차례의 단추와 나그네 쪽으로 시점을 옮긴다
       aimWind(btns.wind, M8); // 나그네 쪽으로 분다
+      ['rain', 'snowc'].forEach(k => { btns[k].sp = () => { const h = 72 * (btns[k].scale || 1); return [btns[k].x - h, btns[k].x + h]; }; });   // 구름 그림 폭 144
+      ALL = [M8, ...Object.values(btns)]; see([btns.sun, M8], null, 0);
     }, null);
     const WEATHER = {
       sun: { sky: SKY.hot, ground: C.grass, word: '쨍쨍!', cloth: '반팔', col: C.persimmon, wear: () => setOutfit(M8.P, 'shirt'),
@@ -1244,21 +1373,28 @@
     T.finale();
     for (const [wi, [k, w]] of Object.entries(WEATHER).entries()) {
       const tapW = () => T.tap(btns[k].pos);
+      if (wi > 0) await see([btns[k], M8], null, 1000);   // 세로: 누를 차례의 날씨 단추와 옷이 바뀔 나그네
       await (wi === 0 ? T.ask('하늘을 톡 눌러서 날씨를 바꿔 볼까요?', tapW) : tapW());
       btns[k].hop(20);
       if (wfx) { wfx.remove(); wfx = null; }
       w.fx();
-      T.pop(btns[k].x, 85, w.word, w.col);
+      T.pop(popX(btns[k].x), 85, w.word, w.col);
       PL.sky.setAttribute('fill', w.sky); PL.ground.setAttribute('fill', w.ground);
       w.wear(); M8.P.face('big'); M8.hop(16);
-      T.pop(M8.x + 185, 380, w.cloth, C.bean); // 몸 옆 (세로 화면 보이는 폭 안)
+      T.pop(popX(M8.x + (P() && btns[k].x > M8.x ? -185 : 185)), 380, w.cloth, C.bean); // 몸 옆(세로: 단추 반대쪽, 보이는 폭 안)
       if (wi === 0) await say('옷도 저절로 바뀐대요!');   // 첫 번째 눌렀을 때 옷이 바뀌는 걸 보며 안내
       await sleep(1200); // 바뀐 날씨를 잠깐 보여 준다 (2026-10-29: 1.8 → 1.2초)
     }
     if (wfx) { wfx.remove(); wfx = null; }
     PL.sky.setAttribute('fill', SKY.day); PL.ground.setAttribute('fill', C.grass); setOutfit(M8.P, 'shirt'); M8.P.face('big');
     [btns.sun, btns.wind].forEach(a => a.hop(24)); finaleMusic();
+    /* 세로: 해님과 바람이 한 화면에 다 안 들면(폰) 바람 → 해님 차례로 (아이패드는 둘 다) */
+    const twoFit = seeAt([btns.sun, btns.wind], null, {}, 1).bad === false && (() => { const u = union([btns.sun, btns.wind]); return u[1] - u[0] + 2 * VPAD <= T.viewWidth(); })();
+    let endT = 0;
+    if (twoFit) see([btns.sun, btns.wind], [M8], 1100); else { see([btns.wind], [M8], 900); endT = setTimeout(() => see([btns.sun], [M8], 1600), 1700); }
     await say('해님과 바람은 오늘도 사이좋게 하늘을 지켜요.');
+    clearTimeout(endT);
+    see([M8], [btns.sun, btns.wind], 1100);
     await say('다정한 마음이 제일 힘이 세답니다. 끝!');
     await finaleWait(); BGK.off(1.5);
     return '다정한 마음이 제일 힘이 세요!';
@@ -1268,6 +1404,7 @@
      세로 화면은 무대 양옆이 잘린다(보이는 폭 = T.viewWidth(), 폰에서 약 430).
      조작을 기다리기 전에 누를 대상(카메라 안의 그림)이 화면 밖이면 카메라를 옆으로 옮기고,
      그래도 다 안 들어가면 살짝 물러서서(줌아웃) 모두 보이게 한다.
+     2026-12-08: fitTo 는 run() 안에서 see(확대 1 그대로 옆으로만)로 바꿔 끼운다 — 아래 기본 fitTo(물러서기)는 쓰지 않는다.
      장면이 바뀌면 이 도우미가 옮긴 카메라는 제자리로 돌려놓는다.
      가로 화면(보이는 폭 1000)에서는 아무것도 하지 않는다. */
   function portraitGuard(api) {
