@@ -40,7 +40,7 @@
       Object.entries(poses).forEach(([k, [f, h, nat]]) => {
         const hh = h * (RS[f] || 1), w = hh * ASP[f], wrap = T.el('g', { filter: 'url(#pp)' }, g);
         T.el('image', { href: AS + 'rh_' + f + (NF.has(f) ? 'nf' : '') + '.webp', x: -w / 2, y: -hh, width: w, height: hh, preserveAspectRatio: 'none' }, wrap);
-        wrap.style.display = 'none'; looks[k] = { wrap, h, nat };
+        wrap.style.display = 'none'; looks[k] = { wrap, h, nat, w };
       });
     });
     a.want = 'left';
@@ -48,7 +48,7 @@
     a.turn = d => { a.want = d; a.face(looks[a.cur].nat === d ? 'left' : 'right'); };
     a.look = (k, d) => {
       Object.entries(looks).forEach(([n, l]) => { l.wrap.style.display = n === k ? '' : 'none'; });
-      a.cur = k; a.h = looks[k].h; a.turn(d || a.want);
+      a.cur = k; a.h = looks[k].h; a.w = looks[k].w; a.turn(d || a.want);   // a.w: 세로 시점(see)이 재는 그림 폭
     };
     a.look(Object.keys(poses)[0]);
     return a;
@@ -123,6 +123,8 @@
   }
   /* 작은 소품도 손가락이 닿게: 투명한 누르는 자리를 깐다(발끝 가운데가 0,0). 화면 짧은 변 80px 이상 (2026-10-22) */
   function widen(T, a, w = 100, h = 100) {
+    /* 2026-12-08: 무대 1단위가 화면 몇 px 인지 재서 짧은 변이 화면 86px 이상이 되게 키운다(세로 폰에서 96 단위가 78px 이었다). 보이지 않는 영역이라 그림은 그대로 */
+    try { const sv = T.world.ownerSVGElement, b = sv.getBoundingClientRect(); if (b.width) { const u = /meet/.test(sv.getAttribute('preserveAspectRatio') || '') ? Math.min(b.width / 1000, b.height / 560) : Math.max(b.width / 1000, b.height / 560); w = Math.max(w, 86 / u); h = Math.max(h, 86 / u); } } catch (e) { /* 그대로 */ }
     const r = T.el('rect', { x: -w / 2, y: -h, width: w, height: h, fill: '#000', 'fill-opacity': 0 }, a.pos);
     a.pos.insertBefore(r, a.pos.firstChild); return a;
   }
@@ -257,7 +259,7 @@
     { const sc0 = T.sceneCard; if (sc0) T.sceneCard = function (...a) { stopAmb(.5); return sc0.apply(this, a); }; } // 장면이 바뀌면 배경 소리를 끈다
     if (T.fx) T.fx.style.pointerEvents = 'none'; // 효과 글자(pop)가 누르는 대상을 덮어 누름을 가로채지 않게 (2026-10-22)
     const pan = (cx = 500) => camSnap(T.viewWidth() < 990 ? cx : 500, 280, 1);
-    const scene = (key, cx) => { T.clear(); bgImage(T, key); dress(T, key, T.viewWidth() < 990); pan(cx); quiet(); };
+    const scene = (key, cx) => { T.clear(); bgImage(T, key); dress(T, key, T.viewWidth() < 990); pan(cx); quiet(); lastSee = null; };
 
     let runDots = [];
     /* 지름길 빛 점 둘이 늑대 뒤를 따라 오른쪽으로 흘러간다(늑대와 같은 2400ms) */
@@ -278,6 +280,63 @@
     const basket = prop(T, 'basket', 100), bread = prop(T, 'bread', 62), milk = prop(T, 'milk', 105), apple = prop(T, 'apple', 62);
     const frame = prop(T, 'frame', 200);
     widen(T, bread, 96, 96); widen(T, milk, 96, 110); widen(T, apple, 96, 96);
+    widen(T, hood, 180, 180);   // 2026-12-08: 끝 장면 다시 약속(세로 .8 배)에서 375 폭 폰 누르는 영역이 79px 이었다 → 발 쪽에 투명 영역(누를 때만 열린다)
+
+    /* 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동', 본보기 elves_shoemaker.js):
+       세로에서는 무대 1000×560 의 가운데 폭(viewWidth: 폰 약 430~500)만 보인다. 사건이 바뀔 때 see() 로 카메라를 그쪽으로 옆으로만 옮긴다(확대 1, 무대 끝에 막힐 때만 1.02~1.08).
+       가로(meet)에서는 아무것도 하지 않는다 */
+    const PV = () => T.viewWidth() < 990;
+    const ALL = [hood, mama, granny, wolf, hunter, frame];   // 할머니 사진 액자도 반만 걸리지 않게
+    const VPAD = 6;
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.look && it.pos && it.pos.isConnected && it.pos.style.display !== 'none' && (!other || +getComputedStyle(it.pos).opacity > .05)) { const hw = (it.w || 80) * (it.scale || 1) / 2; return [it.x - hw, it.x + hw]; }
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    let lastSee = null;
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      const others = ALL.filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      lastSee = [must, want, o];
+      if (!PV()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      try { if (new URLSearchParams(location.search).get('camlog')) (window.__esCam = window.__esCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want) }); } catch (e) { /* 무시 */ }
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) T.camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || document.hidden) { T.camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로(확대 장면은 그 장면 코드가 다시 잡는다) */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (PV()) { if (lastSee) { const v = seeCZ(...lastSee); T.camSnap(v.c, 280, v.z); } } else if (lastSee) T.camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
 
     /* ================= 읽어 주기 (docs/READ_MODE.md): 대본 read_script_el.json 의 동사 → 놀이판 연출을 감싼 얇은 함수 =================
        장면 자리·자세·크기는 놀이판 그 장면 그대로(FIX). 대본 좌표는 놀이판 그림과 맞지 않는 곳이 있어 FIX 가 우선한다. */
@@ -298,7 +357,7 @@
         split: { hood: [500, 268, { look: 'pick', to: 'right', s: .62 }], wolf: [-200, 535, { look: 'run', to: 'right' }] },
         cottage: { hood: [470, 366, { look: 'knock', to: 'left', s: .34 }] },
         wardrobe: { hood: [RP ? 500 : 560, 510, { look: 'surprise', to: 'left' }] },
-        table: { granny: [RP ? 625 : 650, 510, { look: 'tea', to: 'left', s: RP ? .8 : 1 }], hood: [RP ? 385 : 400, 510, { look: 'joy', to: 'right', s: RP ? .8 : 1 }], hunter: [RP ? 695 : 770, 510, { look: 'laugh', to: 'left', s: RP ? .72 : 1 }] },
+        table: { granny: [RP ? 625 : 650, 510, { look: 'tea', to: 'left', s: RP ? .8 : 1 }], hood: [RP ? 385 : 400, 510, { look: 'joy', to: 'right', s: RP ? .8 : 1 }], hunter: [RP ? 712 : 770, 510, { look: 'laugh', to: 'left', s: RP ? .8 : 1 }] },   // 2026-12-08 세로 사냥꾼도 .8(크기 일관성), 커진 만큼 오른쪽으로(할머니와 덜 겹치게)
       };
       const ROOM_WOLF = { jump: [800, 450], sleep: [815, 430], hiccup: [760, 510], flee: [760, 520], _: [815, 440] };
       let key = '', vases = [], packing = null, splitDots = [];
@@ -347,7 +406,7 @@
         if (op === 'look') {
           const k = (LOOKMAP[n] && LOOKMAP[n][spec]) || spec;
           if (n === 'hood' && spec === 'spin') { a.look('joy'); return a.hop(40, 500); }
-          if (n === 'wolf' && isRoom()) { a.look(k); placeRoomWolf(k, a); return; }
+          if (n === 'wolf' && isRoom()) { a.look(k); placeRoomWolf(k, a); if (RP && key === 'wardrobe') see([a], k === 'jump' ? [hood] : null, rI() ? 0 : 1100); return; }   // 세로(2026-12-08): 옷장 장면의 벌떡·쿨쿨 늑대 쪽으로(기다리지 않음)
           if (n === 'wolf' && key === 'hunter' && k === 'flee') { a.look('flee', 'right'); return; }
           if (n === 'wolf' && k === 'flee') { a.look('flee', 'right'); return; }
           a.look(k); return;
@@ -358,7 +417,7 @@
         if (op === 'walk') {
           let [x, y = a.y] = nums(spec);
           if (rI()) { a.place(x, y); return; }
-          if (n === 'hood' && isRoom()) { x = 145; y = 495; } // 옷장은 놀이판 그림에서 왼쪽 벽에 있다
+          if (n === 'hood' && isRoom()) { x = 145; y = 495; if (RP && key === 'wardrobe') see([[75, 215]], null, 900); } // 옷장은 놀이판 그림에서 왼쪽 벽에 있다. 세로: 옷장 쪽으로(기다리지 않음)
           if (n === 'hunter' && isRoom()) x = 600;
           if (n === 'wolf') { AudioFX.sfx('whoosh', .6); if (key === 'split') followDots(splitDots); return a.move(x, y === 480 || y === 470 ? 535 - (key === 'split' ? 0 : 15) : y, key === 'split' ? 2400 : 1300, 'ease-in'); }
           const dx = x - a.x;
@@ -415,6 +474,7 @@
           if (op === 'in') { // 옷장 속으로 쏙
             hood.look('hide'); AudioFX.sfx('door') || AudioFX.sfx('creak');
             hood.pos.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' });
+            if (RP) sleep(400).then(() => { if (key === 'wardrobe') see([wolf], null, rI() ? 0 : 1100); });   // 세로(2026-12-08): '늑대는 두리번두리번' 쪽으로(기다리지 않음)
             return sleep(400);
           }
           if (op === 'out') { // 옷장에서 살그머니
@@ -466,7 +526,8 @@
       acts.cam = (a, spec) => {
         if (a === 'snap') { const [x, y, z] = nums(spec); camSnap(x, !(T.viewWidth() < 990) && z > 1.3 ? 300 : y, (T.viewWidth() < 990) ? z : Math.min(z, 1.3)); return; }
         if (a === 'wide') { if (key === 'cottage') return; camSnap(RP ? (CX[key] || 500) : 500, 280, 1); return; }
-        const x = +a; if (!isNaN(x)) camSnap(RP ? x : 500, 280, 1);
+        const x = +a; if (RP && key === 'hunter' && here(wolf)) { see([[428, 580], wolf], null, 0); return; }   // 세로(2026-12-08): 창문과 코 고는 늑대를 한 화면에
+        if (!isNaN(x)) camSnap(RP ? x : 500, 280, 1);
       };
       acts.vases = () => { };
       acts.pinky = acts.pinky;
@@ -616,7 +677,7 @@
       panel(T, 'flowers', 0, 272, 40); panel(T, 'shortcut', 288, 560, -20);
       T.el('rect', { x: -40, y: 270, width: 1080, height: 20, fill: '#F6ECD8' }, T.bg);
       T.el('rect', { x: -40, y: 290, width: 1080, height: 5, fill: '#000', 'fill-opacity': .18 }, T.bg);
-      pan();
+      pan(); lastSee = null;
       put(T, hood, 500, 268, { look: 'pick', to: 'right', s: .62 });
       put(T, wolf, -200, 535, { look: 'run', to: 'right' });
       runDots = splitDress(T);
@@ -625,16 +686,16 @@
     sfx('zip_away', .6); followDots(runDots); // 늑대가 지름길로 쌩 (2026-11-02 싱크: 대사와 함께 달린다)
     await Promise.all([say('위에서는 빨간 모자가 꽃을 따요. 아래에서는 늑대가 지름길로 달려가요!'), wolf.move(1200, 535, 2400, 'ease-in')]);
     await T.cutImage([{ src: cutSrc('dash'), sfx: 'zip_away', hold: 2400 }], { hold: 2400 });
-    await T.sceneCard('', () => { T.clear(); bgImage(T, 'cottage'); dress(T, 'cottage', P); camSnap(480, (T.viewWidth() < 990) ? 310 : 300, (T.viewWidth() < 990) ? 2.2 : 1.3); hide(hood); hide(wolf); }, wolf.pos); // 꿀꺽: 새는 놀라 날아간 뒤라 없다
+    await T.sceneCard('', () => { T.clear(); bgImage(T, 'cottage'); dress(T, 'cottage', P); lastSee = null; camSnap(480, (T.viewWidth() < 990) ? 310 : 300, (T.viewWidth() < 990) ? 2.2 : 1.3); hide(hood); hide(wolf); }, wolf.pos); // 꿀꺽: 새는 놀라 날아간 뒤라 없다
     knock(T); setTimeout(() => sfx('whistle_down', .5), 1300); // 똑똑똑, 꿀꺽은 만화 소리로
     await Promise.all([say('똑똑똑… 문이 닫히고… 꿀꺽!'), T.cutImage([{ src: cutSrc('gulp'), hold: 2600 }], { hold: 2600 })]);   // 2026-11-02 싱크: 꿀꺽 컷이 대사 동안
-    await T.sceneCard('', () => { scene('bed', 590); put(T, frame, FRAME[0], FRAME[1], { s: FRAME[2] }); put(T, wolf, 430, 470, { look: 'granny', to: 'left' }); }, wolf.pos);   // 빈 액자 안에 할머니 사진(뒤 장면과 같게)
+    await T.sceneCard('', () => { scene('bed', 590); put(T, frame, FRAME[0], FRAME[1], { s: FRAME[2] }); put(T, wolf, 430, 470, { look: 'granny', to: 'left' }); see([wolf], null, 0); }, wolf.pos);   // 빈 액자 안에 할머니 사진(뒤 장면과 같게). 세로: 침대 속 늑대가 온전히(액자는 반만 걸리지 않게 화면 밖으로)
     await say('늑대는 할머니의 잠옷을 입고 침대에 누웠어요.');
 
     /* --- 7. 할머니 집 --- */
     await T.sceneCard('', () => {
       /* 가로: 이 장면은 안에서 확대 전환이 없어 1.5까지 허용(2026-10-24 사용자 판단) — 작은 빨간 모자가 묻히지 않게 */
-      T.clear(); bgImage(T, 'cottage'); dress(T, 'cottage', P, { bird: true }); camSnap(480, (T.viewWidth() < 990) ? 310 : 320, (T.viewWidth() < 990) ? 2.2 : 1.5);
+      T.clear(); bgImage(T, 'cottage'); dress(T, 'cottage', P, { bird: true }); lastSee = null; camSnap(480, (T.viewWidth() < 990) ? 310 : 320, (T.viewWidth() < 990) ? 2.2 : 1.5);
       put(T, hood, 470, 366, { look: 'knock', to: 'left', s: .34 });
     }, wolf.pos);
     /* 누르는 영역(2026-11-24 아스트라 A): 눈에 보이는 문짝 전체와 빨간 모자를 함께 덮는 투명 영역 하나. 문을 눌러도, 빨간 모자를 눌러도 노크가 난다 (세로 휴대폰에서도 짧은 변 80px 이상) */
@@ -651,6 +712,7 @@
       put(T, wolf, 335, 400, { look: 'granny', to: 'left' }); /* 침대 매트리스 위로(2026-11-24 아스트라 C: 양탄자 앞이 아니라 침대 속 할머니로 읽히게) */
       put(T, frame, FRAME[0], FRAME[1], { s: FRAME[2] }); // 그림 속 빈 액자 안에 진짜 할머니 사진
       put(T, hood, 640, 510, { look: 'wonderL', to: 'left' }); // 왼쪽 침대 속 늑대를 본다
+      see([wolf, hood], null, 0);   // 세로: 침대 속 늑대와 빨간 모자를 한 화면에(2026-12-08)
     }, wolf.pos);
     await say('"할머니, 저 왔어요!" 그런데 침대에 누운 할머니가 어딘가 이상해요.');
     const WX = 335, WHt = 405 * RS.wolf_granny, WW = WHt * ASP.wolf_granny, WG = 400; // 2026-10-20 새 늑대 그림(오른쪽을 봄)에 맞춰 귀·눈·입 자리를 다시 잡음
@@ -666,15 +728,24 @@
     sfx('question', .6);
     let askG4 = '벽에 걸린 진짜 할머니 사진과 비교해서 다른 곳을 찾아봐요!'; // 안내는 첫 번째 찾기에만 (T.ask)
     const askOnce4 = f => { const g = askG4; askG4 = null; return g ? T.ask(g, f) : f(); };
+    /* 세로(2026-12-08): 벽 사진은 늑대·빨간 모자와 한 화면에 들어가지 않으므로, 안내가 '벽에 걸린 진짜 할머니 사진'을 말할 때 사진 쪽으로 옮겼다가 늑대로 돌아온다.
+       찾기를 먼저 누르면 바로 멈춘다 */
+    let photoTour = PV();
+    if (photoTour) (async () => {
+      await sleep(250); if (!photoTour) return; await see([frame], [hood], 900);
+      await sleep(1300); if (!photoTour) return; await see([wolf, hood], null, 900); photoTour = false;
+    })();
+    const endTour = () => { if (photoTour) { photoTour = false; return see([wolf, hood], null, 500); } return Promise.resolve(); };
     while (left.length) {
       const p = parts[await askOnce4(() => findSpot(T, left.map(k => ({ key: k, ...parts[k] })), PROMPT, () => wolf.wiggle(4, 400)))];
       const got = { key: left.find(k => parts[k] === p) };
       left.splice(left.indexOf(got.key), 1);
       ring(T, p.at[0], p.at[1], p.r + 8);
-      await T.camTo(P ? p.at[0] : 500, P ? p.at[1] : 300, P ? 2 : 1.3, 600);
+      /* 세로(2026-12-08): 부위로 2배 당기면 빨간 모자가 화면 밖으로 나가 묻는 사람이 안 보였다 → 세로는 확대 없이 늑대와 빨간 모자를 함께 둔다. 가로는 그대로 */
+      if (P) await endTour(); else await T.camTo(500, 300, 1.3, 600);
       popSfx(T); T.pop(p.at[0], p.at[1] - 70, p.w);
       await say(p.q); await say(p.a);
-      await T.camTo(P ? 470 : 590, 280, 1, 500);
+      if (P) await see([wolf, hood], null, 500); else await T.camTo(590, 280, 1, 500);
       if (!left.length) break;
       await say('빨간 모자는 고개를 갸웃했어요. 또 이상한 곳이 있나 봐요.');
     }
@@ -689,25 +760,28 @@
       scene('room', P ? 330 : 380);   // 세로: 옷장(40~255)이 화면 안에 온전히 들어오게 (2026-10-22)
       put(T, hood, P ? 500 : 560, 510, { look: 'surprise', to: 'left' });
       put(T, wolf, 800, 450, { look: 'jump', to: 'left' });
+      see([wolf], [hood], 0);   // 세로(2026-12-08): '늑대가 벌떡 일어났어요!' 때 늑대가 보이게 늑대 쪽에서 시작
     }, hood.pos);
     const wardrobeHot = hotRect(T, 40, 125, 215, 345);
+    if (P) { await sleep(600); sleep(400).then(() => see([[90, 255], hood], null, 1200)); }   // 벌떡 일어난 늑대를 잠깐 보이고, 안내 '늑대가 벌떡 일어났어요!' 첫 마디 동안 옷장 쪽으로 옮긴다(누르는 옷장은 안내 1.6초 안에 화면에 들어온다)
     await T.ask('늑대가 벌떡 일어났어요! 빨간 모자야, 어서 숨어요! 옷장을 톡!', () => T.tap(wardrobeHot, { prompt: '옷장을 톡! 쏙 숨어요.' }));
     wardrobeHot.remove();
     await hood.move(145, 495, 650); hood.look('hide'); await sleep(250);
     AudioFX.sfx('door') || AudioFX.sfx('creak');
     hood.pos.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' });
     await sleep(450);
+    if (P) see([wolf], null, 1100);   // 세로: 두리번거리는 늑대 쪽으로
     await say('빨간 모자는 옷장 속으로 쏙! 늑대는 두리번두리번 찾았지만 보이지 않았어요.');
     wolf.look('peek', 'left'); wolf.wiggle(8, 500); await sleep(900);
     put(T, wolf, 815, 430, { look: 'sleep', to: 'left' }); // 침대 위
-    await T.camTo(640, 280, 1, 700);
+    await (P ? see([wolf], null, 700) : T.camTo(640, 280, 1, 700));   // 세로: 침대 위 늑대가 오른쪽 끝에 잘리지 않게(가로는 그대로)
     sfx('sleepy_tuba', .5);
     await say('할머니를 먹어서 배가 불렀던 늑대는 스르르 눈이 감겼어요. 쿨쿨…');
     T.pop(760, 300, '쿨쿨…', '#5C6BC0');
 
     /* --- 10. 사냥꾼 --- */
-    await T.sceneCard('사냥꾼', () => { pan(620); }, wolf.pos);
-    const windowHot = hotRect(T, 420, 140, 160, 170);
+    await T.sceneCard('사냥꾼', () => { pan(620); see([[428, 580], wolf], null, 0); }, wolf.pos);   // 세로(2026-12-08): 창문과 코 고는 늑대를 한 화면에(620 은 늑대 오른쪽이 잘렸다)
+    const windowHot = P ? hotRect(T, 428, 140, 152, 170) : hotRect(T, 420, 140, 160, 170);   // 세로: 코 고는 늑대와 함께 볼 때 왼쪽 끝 2단위가 화면 밖이라 8 좁힘(화면 약 124px)
     await T.ask('창밖으로 지나가던 사냥꾼이 코 고는 소리를 들었어요. 창문을 톡톡 두드려 봐요!', () => T.tap(windowHot, { prompt: '창문을 톡!' }));
     windowHot.remove();
     knock(T); T.pop(500, 120, '똑똑!');
@@ -750,7 +824,7 @@
     let askG3 = '할머니 집 식탁에서 모두 함께 차를 마셔요. 바구니 속 간식을 한 가지씩 나눠 줘요!'; // 안내는 첫 번째 누름에만 (T.ask)
     const askOnce3 = f => { const g = askG3; askG3 = null; return g ? T.ask(g, f) : f(); };
     const share = [[bread, granny, '할머니!', '빵은 할머니께 톡!'], [milk, hood, '빨간 모자!', '우유는 빨간 모자 톡!'], [apple, hunter, '아저씨!', '사과는 사냥꾼 아저씨 톡!']];
-    put(T, hunter, P ? 695 : 770, 510, { look: 'laugh', to: 'left', s: P ? .72 : 1 });
+    put(T, hunter, P ? 712 : 770, 510, { look: 'laugh', to: 'left', s: P ? .8 : 1 });   // 2026-12-08 크기 일관성: 세로에서 사냥꾼만 .72 라 빨간 모자·할머니(.8)보다 10% 작았다 → 같은 .8, 커진 만큼 오른쪽(695→712)으로 할머니와 덜 겹치게
     for (const [it, who, word, pr] of share) {
       await askOnce3(() => T.tap(live(it), { prompt: pr }));
       it.pos.style.pointerEvents = 'none'; // 옮겨 놓은 간식이 뒤에 눌러야 할 빨간 모자를 덮지 않게
