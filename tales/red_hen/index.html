@@ -9,6 +9,12 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png?v=moon1">
 <link rel="stylesheet" href="../../engine/tale.css?v=20261122face1">
 <script src="../../engine/book4.js?v=20261122b9"></script>
+<style>
+/* 이 동화만(2026-12-08): 좁은 세로 휴대폰(375 폭)에서 8장 순서 카드·9장 재료 칸처럼 고르기 카드가 넷이면 한 장 폭이 79px 로 80px 아래가 되어 간격·옆 여백을 줄인다(375 폭 약 85px) */
+@media (orientation: portrait) and (max-width: 420px) {
+  #choiceTray:has(.ct-b:nth-child(4)) { left: 8px; right: 8px; gap: 6px; }
+}
+</style>
 </head>
 <body>
 <!-- 대사표: narration.js(한국어)·narration_en.js(영어 화면 글자). 녹음은 ElevenLabs 전용 — narration_el.js?v=20261124astra2·narration_el_en.js?v=20261124astra2·chorus_el.js?v=20261102vx 는 녹음 뒤 생긴다.
@@ -19,6 +25,6 @@
 <script src="../../entitlements.js?v=20261126store4"></script>
 <script src="../../audio.js?v=20261125en1"></script>
 <script src="../../engine/tale.js?v=20261124cov1"></script>
-<script src="red_hen.js?v=20261124astra1"></script>
+<script src="red_hen.js?v=20261208pv2"></script>
 </body>
 </html>

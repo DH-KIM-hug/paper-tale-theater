@@ -5,7 +5,9 @@
    낱말: 한국어 모드는 한국어 이름만, 영어 모드는 영어 이름만(대사표 narration.js / narration_en.js). 낱말 꼬리표(hen_prop_tag + 글자)는 자막 끄기와 상관없이 보인다.
    녹음 전: narration_el.js 가 없으면 말풍선만 읽을 만큼 띄우고 소리 없이 넘어간다(TTS 없음).
    배경 음악: 1장 바흐 첼로 피치카토 · 8장 아침의 기분 · 10장 빈 행진곡(sounds/sfx/classical_*.mp3, 배움 장면에서는 끈다). 끝 = finale_fairy.
-   세로 화면: 보이는 폭이 좁아(약 390) 장면마다 보는 가운데(lx)를 옮기고 배경·무대를 함께 옮긴다(setView). */
+   세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동'): 인물·소품은 가로와 같은 좌표·크기에 두고(예전 세로 전용 좌표 X(가로, 세로)와
+   층 밀기 setView(lx)는 없앴다), 세로에서 보이는 무대 폭(폰 약 500~630, 아이패드 약 780) 안에서 장면 안 사건이 바뀔 때마다 카메라를 그쪽으로 옮긴다(see).
+   세로 전용으로 남긴 것: 5·9장 재료 칸 자리, 8장 순서 카드 자리(암탉과 함께 한 화면에 들어오게). */
 (() => {
   const AS = '../../assets/v3w/';
   const src = k => AS + k + '.webp';
@@ -156,19 +158,104 @@
     T.cardSpeed(.6);
     const GAP = 600;
     const line = k => L[k] || k;
-    const say = async k => { await T.say(line(k)); await sleep(GAP); };
-    const P = T.viewWidth() < 990;
-    const VW = T.viewWidth();
-    const PS = P ? Math.min(1, VW / 400) : 1;
-    const X = (l, p) => (P ? p : l);
-    const H = n => (P ? n / PS : n);
-    let LX = 500;
-    const setView = (lx = 500) => {
-      T.fx.style.pointerEvents = 'none'; LX = P ? lx : 500;
-      const t = P ? `translate(500 ${FL}) scale(${PS}) translate(${-lx} ${-FL})` : '';
-      [T.bg, T.world, T.fx].forEach(g => (t ? g.setAttribute('transform', t) : g.removeAttribute('transform')));
-      T.camSnap(500, 280, 1);
+    const say = async k => { spkSee(line(k)); await T.say(line(k)); await sleep(GAP); };
+    const RD = T.reading();
+    const isP = () => T.viewWidth() < 990;
+    let P = isP();                                  // 장면을 차릴 때마다 다시 잰다
+    let NARROW = P && T.viewWidth() < 700;          // 좁은 세로(폰): 세로 전용으로 남긴 재료 칸·카드 자리를 쓴다(아이패드 세로는 가로 자리로도 한 화면에 들어온다)
+    /* 누르는 영역: 세로 화면에서 짧은 변 86px 이상(무대 1단위가 화면 몇 px 인지 재서 키운다, §2). 가로는 그대로. 칸 간격(104)보다 크게는 키우지 않는다 */
+    const UPX = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; return Math.max(r.width / 1000, r.height / 560); } catch (e) { return 1; } };
+    const H = (n, cap = 104) => (P ? Math.max(n, Math.min(cap, 86 / UPX())) : n);
+    const setView = () => {
+      P = isP(); NARROW = P && T.viewWidth() < 700;
+      T.fx.style.pointerEvents = 'none';
+      [T.bg, T.world, T.fx].forEach(g => g.removeAttribute('transform'));
+      T.camSnap(500, 280, 1); camC = 500; camZ = 1;
     };
+    /* 세로 시점 see(꼭, 되도록, 시간): '꼭'(인물·[왼, 오] 범위·x 숫자)이 모두 화면 안에 들어오게 하고, 남는 폭은 '되도록' 쪽으로 기울인다(본보기 elves_shoemaker·byeoljubu).
+       확대 1 그대로 옆으로만 옮긴다(전체 축소 없음). 다른 인물이 반만 걸리면 다 넣거나 다 빼도록 조금 밀고, 무대 끝에 막히면 1.02~1.08 배까지만 당긴다.
+       가로(meet)에서는 아무것도 하지 않는다. 읽어 주기에서 화면이 꺼져 있으면 바로 옮긴다(낭독을 막지 않음) */
+    const VPAD = 6;
+    let camC = 500, camZ = 1;                      // 카메라가 가는 곳(움직이는 중이어도 도착 자리)
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.look && it.pos && it.pos.isConnected && it.pos.style.display !== 'none' && (!other || +getComputedStyle(it.pos).opacity > .05)) { const hw = (it.w || 80) * (it.scale || 1) / 2; return [it.x - hw, it.x + hw]; }
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    let lastSee = null;
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M0 = union(must);
+      if (!M0) return { c: 500, bad: false };
+      const M = [Math.max(VPAD, M0[0]), Math.min(1000 - VPAD, M0[1])];   // 무대 끝 밖으로 나간 그림 끝은 가로에서도 안 보이므로 무대 안까지만
+      const others = ALL.filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean).map(([l, r]) => [Math.max(0, l), Math.min(1000, r)]).filter(([l, r]) => r - l > 1);   // 무대 밖(0·1000 너머)은 가로에서도 안 보이므로 무대 안까지만
+      const isPart = ([l, r], cc) => { const Lx = cc - hw, Rx = cc + hw; return ((l < Lx + 2 && r > Lx + 1) || (r > Rx - 2 && l < Rx - 1)) && !(l >= Lx && r <= Rx); };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) { const c0 = Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw); return { c: c0, bad: true, part: others.some(s => isPart(s, c0)) }; }
+      const U = want ? union([...must, ...want]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= Math.max(hw, lo - VPAD) && v <= Math.min(1000 - hw, hi + VPAD));   // 걸린 인물을 다 빼거나 넣을 수 있으면 여백(VPAD)은 양보한다
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      const pt = others.some(s => isPart(s, c));
+      return { c, bad: pt, part: pt };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      if (r1.part) for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.part) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      lastSee = [must, want, o];
+      if (!isP()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      camC = c; camZ = z;
+      if (QS.get('camlog')) (window.__rhCam = window.__rhCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want), sc: (window.__rh || {}).scene, o: ALL.filter(x => !must.includes(x)).map(x => spanOf(x, true)).filter(Boolean).map(v => v.map(Math.round)) });   // 검수용(?camlog=1)
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(엔진 camTo 는 마지막으로 끝난 자리에서 출발하므로 겹치면 화면이 튄다) */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) T.camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (RD && (document.hidden || T.readInstant()))) { T.camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    const camNow = () => { try { const m = new DOMMatrix(getComputedStyle(document.getElementById('cam')).transform); if (m.a > 0) return { x: (500 - m.e) / m.a, z: m.a }; } catch (e) { /* 무시 */ } return null; };
+    const camView = () => { const n = camNow(); if (!n) return [0, 1000]; const hw = T.viewWidth() / 2 / n.z; return [n.x - hw, n.x + hw]; };
+    /* 말하는 인물이 화면 밖이면 그쪽으로(놀이·읽어 주기 공통 안전망). 녹음 파일 이름 앞 배역(hen_…, cat_…)으로 말하는 인물을 안다 */
+    let ROLE = {};
+    const REV = {}; Object.entries(L).forEach(([k, v]) => { if (!(v in REV)) REV[v] = k; });
+    const roleOf = t => {
+      try {
+        if (REV[t] && typeof RH_ROLES !== 'undefined' && RH_ROLES[REV[t]]) return RH_ROLES[REV[t]];   // 대사표 배역(narration.js RH_ROLES)
+        let u = (typeof NARRATION_CLIPS !== 'undefined' && NARRATION_CLIPS[t]) || '';
+        if (typeof u !== 'string') u = (u && u.c) || '';
+        if (!u && typeof NARRATION_CLIPS_EN !== 'undefined' && NARRATION_CLIPS_EN[t]) u = NARRATION_CLIPS_EN[t].c || '';
+        const m = /\/([a-z]+)_[0-9a-f]{6,}\.mp3/.exec(u); return m ? m[1] : null;
+      } catch (e) { return null; }
+    };
+    const spkSee = text => {
+      if (!isP()) return;
+      const who = ROLE[roleOf(text)];
+      const list = [].concat(who || []).filter(a => a.pos.isConnected && a.pos.style.display !== 'none' && +getComputedStyle(a.pos).opacity > .05);
+      if (!list.length) return;
+      const hwT = T.viewWidth() / 2 / camZ, s = union(list), Lx = camC - hwT, Rx = camC + hwT;   // 지금 옮겨 가는 중이면 도착 자리로 따진다
+      const tol = s ? Math.max(2, (s[1] - s[0]) * .08) : 2;   // 말하는 인물이 8% 안쪽으로만 걸리면 그대로(꼬리 끝 정도)
+      if (s && s[0] >= Lx - tol && s[1] <= Rx + tol) return;
+      const prev = lastSee ? [...(lastSee[0] || []), ...(lastSee[1] || [])].filter(x => !list.includes(x)) : null;
+      see(list, prev && prev.length ? prev : null, 900);
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (isP()) { if (lastSee) { const v = seeCZ(...lastSee); camC = v.c; T.camSnap(v.c, 280, v.z); } } else { camC = 500; T.camSnap(500, 280, 1); } }, 120)); } catch (e) { /* 무시 */ }
     const bgImage = key => { curBg = key; return T.el('image', { href: src(key), x: BGBOX.x, y: BGBOX.y, width: BGBOX.w, height: BGBOX.h, preserveAspectRatio: 'none' }, T.bg); };
     const fg = (f, x, by, h, flip) => { const g = stand(T, T.fx, f, x, by, h); if (flip) g.setAttribute('transform', `translate(${2 * x} 0) scale(-1 1)`); return g; };
 
@@ -196,6 +283,7 @@
     const pig = mk(T, pz('pig', ['stand', 'mud', 'peek', 'sniff', 'raise', 'run', 'stand_help', 'eat']));
     const FRS = [cat, dog, pig];
     const ALL = [hen, ...chicks, ...FRS];
+    ROLE = { hen, cat, dog, pig, chick: chicks, chorus3: FRS };   // chorus3 = 친구 셋 합창 '난 싫어!'
     T.faceArt({ dog: '../../assets/v3w/hen_dog_face.webp', hen: '../../assets/v3w/hen_hen_face.webp', pig: '../../assets/v3w/hen_pig_face.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
     T.faces({ hen, chick: chicks[0], cat, dog, pig }); // 말하는 인물 얼굴(세로 휴대폰 대사 상자). 병아리는 셋이 같은 그림이라 첫째
     ALL.forEach(hide);
@@ -211,10 +299,10 @@
     const cont = async (fn, ms = 800) => {
       const was = new Map(ALL.map(a => [a, { vis: shown(a), x: a.x, y: a.y, s: a.scale, f: a.flip, par: a.pos.parentNode }]));
       const snap = Ly => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('pointer-events', 'none'); [...Ly.children].forEach(n => { if (!ACT.has(n)) g.appendChild(n.cloneNode(true)); }); g.querySelectorAll('.tap-target').forEach(n => n.classList.remove('tap-target')); return g; };
-      const tb = T.bg.getAttribute('transform') || '';
       const sb = snap(T.bg), sw = snap(T.world), sf = snap(T.fx);
+      const c0 = isP() ? camNow() : null;
       fn();
-      if ((T.bg.getAttribute('transform') || '') !== tb) { await T.sceneCard('', null); return; }   // 보는 자리가 바뀌면(세로) 넘김으로
+      if (c0 && lastSee) { T.camSnap(c0.x, 280, c0.z); see(lastSee[0], lastSee[1], Math.max(ms, 1000), lastSee[2]); }   // 세로: 앞 장면 시점에서 새 장면 시점으로 부드럽게
       T.bg.appendChild(sb); T.world.insertBefore(sw, [...T.world.children].find(n => ACT.has(n)) || null); T.fx.appendChild(sf);
       const jobs = [sb, sw, sf].map(g => g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' }).finished.then(() => g.remove()));
       for (const a of ALL) {
@@ -234,7 +322,7 @@
     async function word(k, x, y) {
       const g = T.el('g', { 'pointer-events': 'none' }, T.fx), label = tr(WORDKO[k]);
       const w = Math.max(118, 34 + label.length * (/[a-z]/.test(label) ? 15 : 26)), h = 52;
-      const half = P ? 185 / PS : 490, xx = Math.max(LX - half + w / 2, Math.min(LX + half - w / 2, x));
+      const half = isP() ? T.viewWidth() / 2 - 12 : 490, cc = isP() ? camC : 500, xx = Math.max(cc - half + w / 2, Math.min(cc + half - w / 2, x));   // 세로: 카메라가 가는 곳 안에
       const inner = T.el('g', { filter: 'url(#pp)' }, g);
       sprite(T, inner, 'hen_prop_tag', xx - w / 2, y - h / 2, w, h);
       T.el('text', { x: xx + w * .05, y: y + 9, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: INK, 'font-family': FONT, 'letter-spacing': '1px', text: label }, g);
@@ -267,7 +355,7 @@
     async function find(cells, id, wrongSay) {
       const ask = line('ASK_' + id);
       const opts = cells.map(c => ({ el: c.el, ok: c.id === id, c,
-        onWrong: async () => { cue('doop', .4) || cue('pop', .3); await wiggle(c.el); if (wrongSay && wrongSay[c.id]) await say(wrongSay[c.id]); else { await say('NO_' + c.id); await say('HINT_' + id); } } }));
+        onWrong: async () => { cue('doop', .4) || cue('pop', .3); await wiggle(c.el); if (wrongSay && wrongSay[c.id]) { await say(wrongSay[c.id]); see([hen, cellSpan(cells)], null, 800); } else { await say('NO_' + c.id); await say('HINT_' + id); } } }));   // 친구가 말하느라 카메라가 옮겨 갔으면 칸으로 돌아온다
       const r = await T.ask(ask, () => T.choose(opts, { prompt: ask }));
       cue('ding', .5);
       return r.c;
@@ -342,13 +430,14 @@
     /* ================= 1. 누가 심어 줄래? ================= */
     async function s1() {
       const set = () => {
-        yard(); setView(X(500, 500));
-        fg('hen_fg_flower_bush', X(30, 230), 590, 150); fg('hen_fg_grass_tuft', X(985, 760), 585, 90);
-        put(T, cat, X(330, 378), 308, { look: 'lie_fence', to: 'left' });
-        put(T, dog, X(705, 625), X(394, 372), { look: 'lie', to: 'left' });
-        put(T, pig, X(870, 620), X(530, 582), { look: 'mud', to: 'left' });
-        put(T, hen, X(530, 490), X(482, 470), { look: 'hold_sack', to: 'left' });
-        chicksAt(X([430, 382, 334], [350, 412, 474]), X(505, 550), { to: 'right' });
+        yard(); setView();
+        fg('hen_fg_flower_bush', 30, 590, 150); fg('hen_fg_grass_tuft', 985, 585, 90);
+        put(T, cat, 330, 308, { look: 'lie_fence', to: 'left' });
+        put(T, dog, 705, 394, { look: 'lie', to: 'left' });
+        put(T, pig, 870, 530, { look: 'mud', to: 'left' });
+        put(T, hen, 530, 482, { look: 'hold_sack', to: 'left' });
+        chicksAt([430, 382, 334], 505, { to: 'right' });
+        see([hen, ...chicks], null, 0);
       };
       return set;
     }
@@ -360,18 +449,22 @@
       hen.look('hold_sack', 'left');
       await say('A3');
       hen.look('stand', 'left'); cue('yawn', .4) || cue('slide_down', .4); cat.look('lie_fence', 'left');
+      see([cat], [hen], 1000);
       await say('A4'); cue('toot_kazoo', .35);
       hen.look('stand', 'right'); cue('animals/dog', .3);
+      see([dog], [hen], 1000);
       await say('A5'); cue('toot_kazoo', .35);
       cue('animals/pig', .3);
+      see([pig], [hen], 1000);
       await say('A6'); cue('toot_kazoo', .35);
       bgm(null);   // 배움(감정 고르기) 동안은 음악을 끈다
       /* 감정 고르기: 암탉 머리 위 얼굴 카드 둘(자리는 판마다 바뀜) */
       const ord = Math.random() < .5 ? ['sad', 'happy'] : ['happy', 'sad'];
       const cw = 84, ch = 112, cy = hen.y - hen.h - 72;
+      see([hen, [hen.x - 64 - cw / 2 - 4, hen.x + 64 + cw / 2 + 4]], chicks, 900);   // 누르기 직전: 얼굴 카드 둘과 암탉
       cue('ding_glock_2', .45);
       const cards = ord.map((k, i) => {
-        const cx = hen.x + (i ? 1 : -1) * X(64, 62), g = hitZone(T, T.fx, cx, cy, H(cw + 6), H(ch + 6));
+        const cx = hen.x + (i ? 1 : -1) * 64, g = hitZone(T, T.fx, cx, cy, H(cw + 6), H(ch + 6));
         const pg = T.el('g', { filter: 'url(#pp)', 'pointer-events': 'none' }, g); pic(T, pg, 'hen_prop_face_' + k, cx, cy, cw, ch);
         g.style.transformBox = 'fill-box'; g.style.transformOrigin = 'center';
         g.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 380, easing: 'ease-out' });
@@ -384,6 +477,7 @@
       T.fx.style.pointerEvents = 'none';
       cards.forEach(c => c.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).finished.then(() => c.el.remove()));
       hen.look('sad', 'left'); cue('whistle_down', .35);
+      see([hen, ...chicks], null, 900);
       await say('A8');
       hen.look('determined'); hen.hop(10, 300); cue('xylo_up', .5);
       await say('A9');
@@ -394,18 +488,18 @@
     }
 
     /* ================= 2. 씨를 심고 물을 줘요 ================= */
-    const ROW = () => (P ? [340, 420, 500, 580, 660] : [360, 460, 560, 660, 760, 860]);
+    const ROW = () => [360, 460, 560, 660, 760, 860];
     const ROWY = 452;
     function s2() {
       return () => {
-        T.clear(); bgImage('hen_bg_field'); S = {}; setView(X(500, 500));
+        T.clear(); bgImage('hen_bg_field'); S = {}; setView();
         S.plants = T.el('g', {}, T.world);
-        fg('hen_fg_grass_tuft', X(990, 715), 585, 90);
-        S.sack = hitZone(T, T.world, X(330, 430), FL - 40, H(96), H(96));
-        stand(T, S.sack, 'hen_prop_seed_sack', X(330, 430), FL + 4);
-        put(T, hen, X(230, 368), FL + 8, { look: 'stand', to: 'right' });
-        chicksAt([X(140, 330), X(100, 375), X(60, 420)], FL + 40, { to: 'right' });
-        if (P) chicksAt([335, 378, 421], FL + 50, { to: 'right' });
+        fg('hen_fg_grass_tuft', 990, 585, 90);
+        S.sack = hitZone(T, T.world, 330, FL - 40, H(96, 150), H(96, 150));   // 혼자 있는 대상이라 작은 세로 화면(375)에서도 86px 까지 키운다
+        stand(T, S.sack, 'hen_prop_seed_sack', 330, FL + 4);
+        put(T, hen, 230, FL + 8, { look: 'stand', to: 'right' });
+        chicksAt([140, 100, 60], FL + 40, { to: 'right' });
+        see([hen, ...chicks, [282, 378]], null, 0);
       };
     }
     const sunPatch = () => {   // 배경에 그려진 해를 하늘색 종이로 덮고(같은 하늘 한 장), 움직이는 해 소품을 그 자리에 놓는다
@@ -422,6 +516,7 @@
       hen.look('sow', 'right');
       const xs = ROW(), plants = [];
       const walk = hen.move(xs[xs.length - 1] + 40, hen.y, 3600, 'linear');
+      see([[xs[xs.length - 1] - 50, xs[xs.length - 1] + 130]], null, 3600);   // 걸어가는 암탉을 따라(도착 자리)
       const sayP = say('B2');
       for (const x of xs) {
         await sleep(3600 / xs.length);
@@ -433,9 +528,10 @@
       await walk;
       /* 물 주기: 물뿌리개 자세로 돌아오며 쪼르르 */
       hen.look('water', 'left'); cue(['water_pour_1', 'water_drip'], .45);
-      const back = hen.move(X(260, 368), hen.y, 3000, 'linear');
+      const back = hen.move(260, hen.y, 3000, 'linear');
+      see([[150, 370]], null, 3000);
       await sayP;
-      const wp = word('water', hen.x - X(70, 40), hen.y - 210);
+      const wp = word('water', hen.x - 70, hen.y - 210);
       await back; await wp; await sleep(300);
       hen.look('stand', 'right');
       /* 해가 하늘을 건너가며(저녁 한 번) 싹 → 작은 밀 → 황금 밀 */
@@ -443,6 +539,7 @@
       const sun = T.el('g', { 'pointer-events': 'none' }, T.bg); stand(T, sun, 'hen_prop_sun', 0, 0, 96);
       const dusk = T.el('rect', { x: -60, y: -40, width: 1120, height: 650, fill: '#F4A261', opacity: 0, 'pointer-events': 'none' }, T.bg);
       const sayB3 = say('B3');
+      see([[ROW()[0] - 64, ROW()[ROW().length - 1] + 64]], null, 1400);   // 자라는 밀밭
       cue(['shimmer', 'chime_up'], .35);
       sun.animate([{ transform: 'translate(74px,77px)' }, { transform: 'translate(500px,30px)', offset: .5 }, { transform: 'translate(1010px,160px)' }], { duration: 3600, easing: 'ease-in-out', fill: 'forwards' });
       dusk.animate([{ opacity: 0 }, { opacity: 0 }, { opacity: .38 }, { opacity: 0 }], { duration: 4200, fill: 'forwards' });
@@ -453,38 +550,44 @@
       await sayB3;
       await cutPic('hen_cut_grow');
       hen.look('look_up', 'right'); chicksLook('look_up', 'right');
+      see([hen, ...chicks], [[360, 560]], 0);   // 컷 뒤
       chicksHop(); await say('B4');
       await say('B5');
       await sleep(400);
     }
 
     /* ================= 3. 누가 베어 줄래? ================= */
-    const ROW3 = () => (P ? [510, 570] : [600, 700, 800, 900]);
+    const ROW3 = () => [600, 700, 800, 900];
     function s3() {
       return () => {
-        T.clear(); bgImage('hen_bg_field_gold'); S = {}; setView(X(500, 410));
+        T.clear(); bgImage('hen_bg_field_gold'); S = {}; setView();
         S.plants = ROW3().map(x => ({ x, g: stand(T, T.world, 'hen_prop_wheat_gold', x, ROWY) }));
         /* 울타리 뒤 친구 셋(앉거나 서서 넘겨다봄): 오른쪽(암탉)을 본다. 배경에서 오린 울타리 나무를 앞에 다시 얹어 가로대 사이로 몸이 보이게 */
-        [[pig, X(390, 425)], [dog, X(240, 300)], [cat, X(140, 240)]].forEach(([a, x]) => put(T, a, x, 293, { look: a === pig ? 'stand' : 'sit', to: 'right', s: .9 }));
+        [[pig, 390], [dog, 240], [cat, 140]].forEach(([a, x]) => put(T, a, x, 293, { look: a === pig ? 'stand' : 'sit', to: 'right', s: .9 }));
         T.el('image', { href: src('hen_layer_fence_gold'), x: BGBOX.x + 212 * BGBOX.w / 1600, y: BGBOX.y + 365 * BGBOX.w / 1600, width: 498 * BGBOX.w / 1600, height: 113 * BGBOX.w / 1600, 'pointer-events': 'none' }, T.world);
-        put(T, hen, X(520, 470), FL + 8, { look: 'stand', to: 'left' });
-        chicksAt([X(440, 380), X(400, 335), X(360, 425)], FL + 40, { to: 'right' });
-        fg('hen_fg_wheat_ears', X(975, 640), 590, 170);
+        put(T, hen, 520, FL + 8, { look: 'stand', to: 'left' });
+        chicksAt([440, 400, 360], FL + 40, { to: 'right' });
+        fg('hen_fg_wheat_ears', 975, 590, 170);
+        see([hen, ...FRS], null, 0);
       };
     }
     async function p3() {
       hen.look('stand', 'left');
+      see([hen, ...FRS], null, 900);   // 묻는 암탉과 울타리 뒤 친구 셋(폰 세로는 양끝이 몇 단위 걸릴 수 있다)
       await say('C1');
       FRS.forEach(f => f.hop(6, 260));
+      see(FRS, [hen], 900);
       await say('C2'); cue('toot_kazoo', .4);
       FRS.forEach(f => f.turn('left'));
       hen.look('determined');
+      see([hen, ...chicks], null, 900);
       await say('C3');
       /* 베기: 밀 포기마다 다가가 싹둑 → 누운 밀 → 밀단 */
       const sayC4 = say('C4');
       hen.look('cut', 'right');
       for (const p of S.plants) {
-        await hen.move(p.x - X(70, 80), hen.y, 600, 'ease-in-out');
+        see([[p.x - 165, p.x + 70]], null, 600, { skip: [hen] });   // 다음 밀 포기와 그 앞으로 가는 암탉(지금 자리의 암탉은 반 걸림 검사에서 뺀다)
+        await hen.move(p.x - 70, hen.y, 600, 'ease-in-out');
         cue(['chop', 'swish'], .45);
         p.g.remove(); p.g = stand(T, T.world, 'hen_prop_wheat_cut', p.x + 10, FL - 12);
         T.world.appendChild(hen.pos);
@@ -492,12 +595,13 @@
       }
       await sayC4;
       S.plants.forEach(p => p.g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }));
-      const bx = S.plants[0].x + X(40, 0);
+      const bx = S.plants[0].x + 40;
       const bundle = stand(T, T.world, 'hen_prop_wheat_bundle', bx, FL - 4);
       bundle.animate([{ transform: 'translateY(-30px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], 400);
       T.world.appendChild(hen.pos); chicks.forEach(c => T.world.appendChild(c.pos));
       cue('rattle', .4);
       hen.look('happy'); chicksLook('hop'); chicksHop();
+      see([...chicks, [bx - 70, bx + 70]], [hen], 1000);   // 병아리가 말한다(밀단과 함께)
       await say('C5');
       setTimeout(() => chicksHop(), 400);
       await sleep(900);
@@ -509,36 +613,39 @@
     const MILL = { hx: 215, hy: 88, door: [214, 214] };
     function s4() {
       return () => {
-        T.clear(); bgImage('hen_bg_mill'); S = {}; setView(X(500, 400));
+        T.clear(); bgImage('hen_bg_mill'); S = {}; setView();
         const sh = HT.hen_prop_mill_sails, sw = sh * ASP.hen_prop_mill_sails;
         S.sails = T.el('g', { filter: 'url(#pp)', 'pointer-events': 'none' }, T.bg);
         sprite(T, S.sails, 'hen_prop_mill_sails', MILL.hx - sw / 2, MILL.hy - sh / 2, sw, sh);
         S.sails.style.transformBox = 'view-box'; S.sails.style.transformOrigin = `${MILL.hx}px ${MILL.hy}px`;
         S.spin = S.sails.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 9000, iterations: Infinity });
-        put(T, cat, X(250, 280), 548, { look: 'lie_fence', to: 'left' });
-        put(T, dog, X(430, 375), 552, { look: 'lie', to: 'left' });
-        put(T, pig, X(610, 465), 560, { look: 'mud', to: 'left' });
-        put(T, hen, X(830, 495), X(472, 440), { look: 'carry', to: 'left' });
-        chicksAt([X(900, 600), X(935, 630), X(968, 660)], X(480, 448), { to: 'left' }); /* 2026-11-02: 오른쪽 끝 병아리가 화면 밖으로 잘리지 않게 */
-        if (P) chicks.forEach(hide);
-        fg('hen_fg_grass_tuft', X(1000, 600), 600, 80);
+        put(T, cat, 250, 548, { look: 'lie_fence', to: 'left' });
+        put(T, dog, 430, 552, { look: 'lie', to: 'left' });
+        put(T, pig, 610, 560, { look: 'mud', to: 'left' });
+        put(T, hen, 830, 472, { look: 'carry', to: 'left' });
+        chicksAt([900, 935, 968], 480, { to: 'left' }); /* 2026-11-02: 오른쪽 끝 병아리가 화면 밖으로 잘리지 않게 */
+        fg('hen_fg_grass_tuft', 1000, 600, 80);
+        see([hen], [pig], 0);
       };
     }
     async function p4() {
       hen.look('carry', 'left');
       await say('D1');
       FRS.forEach(f => f.hop(6, 260));
+      see(FRS, null, 1000);
       await say('C2'); cue('toot_kazoo', .4);
+      see([hen], [pig], 1000);
       await say('D2');
       /* 길을 따라 풍차로(멀어질수록 작게 — 원근에 따른 크기만) */
       const steps = setInterval(() => cue('step_grass', .25), 420);
-      const path = X([[760, 400, .85], [560, 335, .68], [380, 280, .55], [255, 222, .42]], [[510, 345, .8], [350, 290, .62], [255, 222, .42]]);
-      for (const [x, y, s] of path) { const sc = hen.scale; const a = hen.pos.animate([{ transform: tfm(hen.x, hen.y, hen.flip, sc) }, { transform: tfm(x, y, hen.flip, s) }], { duration: 1100, easing: 'linear' }); await a.finished; hen.setScale(s); hen.place(x, y); }
+      const path = [[760, 400, .85], [560, 335, .68], [380, 280, .55], [255, 222, .42]];
+      for (const [x, y, s] of path) { see([[x - 130, x + 130]], null, 1100, { skip: [hen] }); const sc = hen.scale; const a = hen.pos.animate([{ transform: tfm(hen.x, hen.y, hen.flip, sc) }, { transform: tfm(x, y, hen.flip, s) }], { duration: 1100, easing: 'linear' }); await a.finished; hen.setScale(s); hen.place(x, y); }
       clearInterval(steps);
       /* 방앗간: 날개가 빨라지고 덜컹덜컹 */
       S.spin.updatePlaybackRate(4); cue(['el_mill_grind', 'drum'], .75);
       const thud = setInterval(() => cue(['knock', 'drum'], .3), 600), grind = setInterval(() => cue('el_mill_grind', .6), 2300); // 맷돌 가는 소리(2026-11-21 녹음)
       hen.look('stand', 'right');
+      see([[110, 330], hen], null, 800);   // 방앗간
       const bin = T.el('g', { 'pointer-events': 'none' }, T.world);
       stand(T, bin, 'hen_prop_flour_bin_empty', MILL.door[0] + 46, MILL.door[1] + 6, 46);
       await say('D3');
@@ -553,50 +660,50 @@
     }
 
     /* ================= 5·6·7·9장 부엌 ================= */
-    const KS = X(1.12, 1);                    // 부엌은 가까이(인물·소품 같은 비율로 크게)
+    const KS = 1.12;                          // 부엌은 가까이(인물·소품 같은 비율로 크게)
     const KP = KS * G;                        // 부엌 소품 높이 배율
-    const FK = X(500, 520);                   // 부엌 바닥
+    const FK = 500;                           // 부엌 바닥
     /* 탁자: 판 윗면 y(그림 높이의 17% 아래) */
     function table(cx, w, by = FK) { const h = w / ASP.hen_prop_table_kitchen; stand(T, S.mid, 'hen_prop_table_kitchen', cx, by, h); return by - h * .83; }
     function oven(cx, by = FK, open = false, s = KS) { if (S.oven) S.oven.remove(); S.oven = stand(T, S.mid, open ? 'hen_prop_oven_open' : 'hen_prop_oven_closed', cx, by, HT.hen_prop_oven_closed * s); S.ovenAt = [cx, by, s]; return S.oven; }
     const ovenWin = () => { const [cx, by, s] = S.ovenAt, h = HT.hen_prop_oven_closed * s; return [cx, by - h * .6]; };
     /* 암탉은 탁자 뒤에 선다(발이 탁자에 가려, 반죽하는 손이 탁자 윗면에 온다) */
     const behind = top => top + 12 * KS;   // 발끝이 탁자 윗판 뒤에 숨는 높이(판 아래는 다리 사이가 비어 있다)
-    const BOWLX = () => X(500, 530);
+    const BOWLX = () => 500;
 
     function s5() {
       return () => {
-        kitchen('hen_bg_kitchen'); setView(X(500, 560));
-        if (!P) {
-          stand(T, S.mid, 'hen_prop_shelf', 255, 212 + 119, 119);   // 벽 선반(판 윗면 y 212, 세 칸이 판 위에)
-          S.top = table(600, 380);
-          oven(880);
-        } else {
-          S.top = table(620, 300);
-        }
+        kitchen('hen_bg_kitchen'); setView();
+        stand(T, S.mid, 'hen_prop_shelf', 255, 212 + 119, 119);   // 벽 선반(판 윗면 y 212, 세 칸이 판 위에)
+        S.top = table(600, 380);
+        oven(880);
         S.bowl = stand(T, S.mid, 'hen_prop_bowl_flour', BOWLX(), S.top + 6, 70 * KP); S.bowl.style.display = 'none';
         S.bowl0 = T.el('g', {}, S.mid); stand(T, S.bowl0, 'hen_prop_bowl_flour', BOWLX(), S.top + 6, 70 * KP);
         S.bowl0.querySelector('image').style.clipPath = 'inset(28% 0 0 0)';   // 빈 그릇: 밀가루 더미 윗부분을 잘라 낸다
-        put(T, hen, X(655, 655), behind(S.top), { look: 'stand', to: 'left', s: KS });
+        put(T, hen, 655, behind(S.top), { look: 'stand', to: 'left', s: KS });
         T.world.appendChild(S.mid);   // 탁자가 암탉 앞
-        chicksAt(X([720, 757, 794], [700, 740, 590]), S.top + 4, { to: 'left', s: KS });
-        if (!P) fg('hen_fg_pot_plant', -10, 590, 130);
-        /* 선반 칸(누르는 대상): 가로 = 선반 판 위 세 칸, 세로 = 왼쪽 세로 한 줄 */
+        chicksAt([720, 757, 794], S.top + 4, { to: 'left', s: KS });
+        fg('hen_fg_pot_plant', -10, 590, 130);
+        /* 선반 칸(누르는 대상): 가로 = 선반 판 위 세 칸(120~390). 세로 = 같은 선반 판 위에서 오른쪽(암탉 쪽)으로 모아(298~506, 밀가루가 암탉 쪽) 묻는 암탉과 한 화면에 */
         S.cellsG = T.el('g', {}, T.world);
-        const pos = P ? [[405, 115], [405, 225], [405, 335]] : [[120, 164], [255, 164], [390, 164]];
+        const pos = NARROW ? [[506, 164], [402, 164], [298, 164]] : [[120, 164], [255, 164], [390, 164]];   // 세로: 마지막까지 남는 버터 칸을 왼쪽 끝에(반죽하는 암탉과 겹치지 않게)
         const ids = ['flour', 'water', 'butter'];
         S.cells = ids.map((id, i) => cell(S.cellsG, id, pos[i][0], pos[i][1], 104, 100));
+        see([hen], [[WIN.x0, WIN.x1]], 0);
       };
     }
+    const cellSpan = cells => [Math.min(...cells.map(c => c.cx)) - 56, Math.max(...cells.map(c => c.cx)) + 56];
     async function p5() {
       hen.look('stand', 'right');
       /* 창밖으로 친구 셋이 지나가며 거절(부엌 안을 한 번 본다) */
       [[pig, 470], [dog, 360], [cat, 260]].forEach(([a, x]) => winPut(a, x + 150, 'run', 'right', .68));
-      const pass = Promise.all(FRS.map((a, i) => a.move(a.x + X(420, 420), a.y, 5200, 'linear')));
+      const pass = Promise.all(FRS.map((a, i) => a.move(a.x + 420, a.y, 5200, 'linear')));
       await say('E1');
       FRS.forEach(f => f.turn('left'));
+      see([[WIN.x0, WIN.x1]], [hen], 900);   // 창밖 친구들
       await say('C2'); cue('toot_kazoo', .4);
       FRS.forEach(f => f.turn('right'));
+      see([hen, ...chicks], null, 900);
       await say('E2');
       chicksLook('hop'); chicksHop();
       await say('E3');
@@ -604,6 +711,7 @@
       chicksLook('stand', 'left');
       /* 찾기 1·2: 밀가루 → 물 (찾은 칸은 비운다) */
       hen.look('ask', 'left');
+      see([hen, cellSpan(S.cells)], null, 1000);   // 누르기 직전: 묻는 암탉과 선반 칸
       const into = async (c, after) => { c.el.style.visibility = 'hidden'; await fly(ING(c.id), c.cx, c.cy, BOWLX(), S.top - 20, 74); after(); };
       let c = await find(S.cells, 'flour');
       await into(c, () => { cue('rattle', .5); S.bowl0.style.display = 'none'; S.bowl.style.display = ''; });
@@ -613,7 +721,7 @@
       await word('water', BOWLX(), S.top - 120);
       /* 반죽(저절로): 그릇을 치우고 반죽하는 자세(그림 속 반죽이 탁자 위에 온다) */
       S.cells.forEach(x => { x.el.style.pointerEvents = 'none'; });
-      hen.move(BOWLX() + X(40, 40), hen.y, 500); S.bowl.style.display = 'none';
+      hen.move(BOWLX() + 40, hen.y, 500); S.bowl.style.display = 'none';
       hen.look('knead', 'left'); hen.place(hen.x, S.top + 6 + hen.h * hen.scale * .08);   // 그림 속 반죽이 탁자 윗면에 오게
       const kn = setInterval(() => { hen.body.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.03,.97)' }, { transform: 'scale(1,1)' }], 400); cue('marimba_1', .3); }, 520);
       await say('E6');
@@ -626,6 +734,7 @@
       await word('butter', hen.x - 60, S.top - 150);
       hen.look('stand', 'right');
       await say('E8');
+      see([[760, 1000]], [hen], 900);   // 오븐에 쏙
       if (S.oven) { const [ox, oy] = ovenWin(); tin.remove(); await fly('hen_prop_tin', BOWLX() - 70, S.top - 10, ox, oy, 60); cue('door', .5) || cue('knock', .5); cue('fire_crackle', .4); }
       else { tin.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }); cue('door', .5); }
       await sleep(500);
@@ -634,12 +743,13 @@
     /* ================= 6. 빵이 구워져요 (늦은 오후, 오븐 빛) ================= */
     function s6() {
       return () => {
-        kitchen('hen_bg_kitchen_lb'); setView(X(500, 630));
-        oven(X(870, 740), FK, false, X(KS, .92));
-        if (!P) stand(T, S.mid, 'hen_prop_shelf', 255, 212 + 119, 119);
-        put(T, hen, X(630, 530), FK + 4, { look: 'sit_wait', to: 'right', s: KS });
-        chicksAt(X([540, 495, 450], [460, 500, 545]), FK + X(30, 40), { look: 'look_up', to: 'right', s: KS });
-        if (!P) fg('hen_fg_pot_plant', -10, 590, 130);
+        kitchen('hen_bg_kitchen_lb'); setView();
+        oven(870, FK, false, KS);
+        stand(T, S.mid, 'hen_prop_shelf', 255, 212 + 119, 119);
+        put(T, hen, 630, FK + 4, { look: 'sit_wait', to: 'right', s: KS });
+        chicksAt([540, 495, 450], FK + 30, { look: 'look_up', to: 'right', s: KS });
+        fg('hen_fg_pot_plant', -10, 590, 130);
+        see([hen, ...chicks], [[750, 990]], 0);
       };
     }
     async function p6() {
@@ -648,25 +758,30 @@
       gl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1200, fill: 'forwards' });
       const gl2 = glow(T, T.fx, ox, oy, 60, '#FBF3D5', .75); gl2.animate([{ opacity: .6 }, { opacity: 1 }, { opacity: .6 }], { duration: 1600, iterations: Infinity });
       cue('fire_crackle', .3); cue('shimmer', .35);
+      see([[750, 990]], [hen], 1000);   // 빛나는 오븐과 기다리는 암탉
       await say('F1');
+      see([hen, ...chicks], null, 900);
       peep(); chicks.forEach(c => c.hop(8, 260));
       await say('F2');
       await say('F3');
+      see([[750, 990]], [hen], 700);
       await sleep(700);
       cue('bell', .6) || cue('ding', .6);
       oven(...S.ovenAt.slice(0, 2), true, S.ovenAt[2]); T.world.appendChild(hen.pos); chicks.forEach(c => T.world.appendChild(c.pos));
       await cutPic('hen_cut_oven');
       gl2.remove();
-      hen.look('bread'); hen.move(hen.x - X(30, 0), FK + 4, 400); cue('harp_gliss', .5); cue('chime_up', .4);
+      hen.look('bread'); hen.move(hen.x - 30, FK + 4, 400); cue('harp_gliss', .5); cue('chime_up', .4);
       chicksLook('hop', 'right'); chicksHop();
+      see([[hen.x - 30 - 90, hen.x - 30 + 90]], chicks, 0);   // 컷 뒤: 빵을 든 암탉(도착 자리)
       await say('F4');
       await word('bread', hen.x, hen.y - 230);
       /* 냄새 선이 창으로, 창밖 친구들이 코를 킁킁 */
       const sm = T.el('g', { 'pointer-events': 'none' }, T.fx);
       [0, 1, 2].forEach(i => { const g = T.el('g', {}, sm); stand(T, g, 'hen_prop_smell', 0, 0, 100); g.animate([{ transform: `translate(${hen.x - 20 + i * 30}px,${hen.y - 170}px)`, opacity: 0 }, { opacity: .95, offset: .3 }, { transform: `translate(${720 + i * 50}px,${120}px)`, opacity: 0 }], { duration: 2600, delay: i * 500, iterations: 2 }); });
       cue('harp_gliss_2', .35);
-      winPut(cat, X(670, 650), 'sniff', 'left', X(.78, .66)); winPut(dog, X(790, 715), 'sniff', 'left', X(.72, .6)); winPut(pig, X(895, 772), 'sniff', 'left', X(.6, .48));
+      winPut(cat, 670, 'sniff', 'left', .78); winPut(dog, 790, 'sniff', 'left', .72); winPut(pig, 895, 'sniff', 'left', .6);
       FRS.forEach(f => { f.pos.animate([{ opacity: 0 }, { opacity: 1 }], 600); });
+      see(FRS, [hen], 1200);   // 냄새 선을 따라 창밖 친구들
       const sn = setInterval(() => { FRS.forEach((f, i) => setTimeout(() => f.hop(6, 240), i * 120)); cue('toot_kazoo', .2); }, 900);
       await say('F5');
       clearInterval(sn); sm.remove();
@@ -676,32 +791,35 @@
     /* ================= 7. 누가 먹어 줄래? ================= */
     function s7() {
       return () => {
-        kitchen('hen_bg_kitchen_lb'); setView(X(500, 630));
-        oven(X(1010, 1010), FK, false, KS);
-        S.top = table(X(580, 640), X(420, 330));
+        kitchen('hen_bg_kitchen_lb'); setView();
+        oven(1010, FK, false, KS);
+        S.top = table(580, 420);
         S.food = T.el('g', {}, S.mid);
-        stand(T, S.food, 'hen_prop_plate', X(580, 640), S.top + 8, 30 * KP);
-        S.bread = stand(T, S.food, 'hen_prop_bread', X(580, 640), S.top - 2, 64 * KP);
-        put(T, hen, X(290, 505), FK + 6, { look: 'speak_calm', to: 'right', s: KS });
-        chicksAt(X([470, 690, 735], [550, 720, 765]), S.top + 6, { look: 'stand', to: 'right', s: KS });
+        stand(T, S.food, 'hen_prop_plate', 580, S.top + 8, 30 * KP);
+        S.bread = stand(T, S.food, 'hen_prop_bread', 580, S.top - 2, 64 * KP);
+        put(T, hen, 290, FK + 6, { look: 'speak_calm', to: 'right', s: KS });
+        chicksAt([470, 690, 735], S.top + 6, { look: 'stand', to: 'right', s: KS });
         chicks[1].turn('left'); chicks[2].turn('left');
         T.world.appendChild(S.mid); chicks.forEach(c => T.world.appendChild(c.pos)); T.world.appendChild(hen.pos);
-        if (!P) fg('hen_fg_pot_plant', -10, 590, 130);
-        winPut(cat, X(675, 655), 'raise', 'left', X(.85, .7)); winPut(dog, X(800, 722), 'raise', 'left', X(.78, .64)); winPut(pig, X(900, 765), 'raise', 'left', X(.64, .5));
+        fg('hen_fg_pot_plant', -10, 590, 130);
+        winPut(cat, 675, 'raise', 'left', .85); winPut(dog, 800, 'raise', 'left', .78); winPut(pig, 900, 'raise', 'left', .64);
+        see([[hen.x - hen.w * hen.scale / 2 + 12, 620]], [cat, chicks[1]], 0, { skip: [hen, ...FRS, ...chicks] });   // 묻는 암탉·빵과 창밖 고양이를 함께(폰 세로는 암탉 꼬리 끝·창밖 친구가 몇 단위 걸려도 둘 다 보이게)
       };
     }
     async function p7() {
       hen.look('speak_calm', 'right');
       await say('G1');
-      cat.hop(10, 260); cue('pop', .4); await say('G2');
-      dog.hop(10, 260); cue('pop', .45); await say('G3');
-      pig.hop(10, 260); cue('pop', .5); await say('G4');
+      see([cat], [hen], 800, { skip: [hen] }); cat.hop(10, 260); cue('pop', .4); await say('G2');   // 대답하는 친구 쪽으로 차례로
+      see([dog], [cat], 700); dog.hop(10, 260); cue('pop', .45); await say('G3');
+      see([pig], [dog], 700); pig.hop(10, 260); cue('pop', .5); await say('G4');
+      see([hen], [[540, 620]], 1000);
       await say('G5');
       await say('G6');
       /* 먹기: 빵 조각을 들고 냠냠(조각은 코드로 붙임) */
-      S.bread.remove(); S.bread = stand(T, S.food, 'hen_prop_bread', X(580, 640), S.top - 2, 48 * KP);
+      S.bread.remove(); S.bread = stand(T, S.food, 'hen_prop_bread', 580, S.top - 2, 48 * KP);
       hen.look('eat', 'right'); hen.hold('hen_prop_bread', 40);
       chicksLook('eat'); chicks[0].turn('right'); chicks[1].turn('left'); chicks[2].turn('left');
+      see([hen, chicks[0], [540, 620]], [chicks[1], chicks[2]], 900);
       const nom = setInterval(() => cue(['chomp', 'marimba_2'], .3), 700);
       await say('G7');
       clearInterval(nom);
@@ -709,6 +827,7 @@
       /* 친구들은 머쓱하게 고개를 숙인다(앉은 자세로 조금 내려앉음) */
       [[cat, 'sit'], [dog, 'sit'], [pig, 'stand']].forEach(([a, k]) => { a.look(k, 'left'); a.place(a.x, a.y + 14); });
       cue('whistle_down', .3);
+      see(FRS, null, 0);   // 컷 뒤: 창밖 친구들
       await say('G8');
       hen.hold(null);
       await sleep(700);
@@ -717,12 +836,12 @@
     /* ================= 8. 다음 날 아침 — 우리도 할게! ================= */
     function s8() {
       return () => {
-        yard('hen_bg_yard_morning'); setView(X(500, 480));
-        if (!P) fg('hen_fg_flower_bush', -30, 590, 150);
-        put(T, hen, X(250, 385), FL, { look: 'bread' });
-        chicksAt(X([170, 130, 90], [300, 335, 420]), FL + 20, { to: 'right' });
-        if (P) chicksAt([310, 345, 420], FL + 50, { to: 'right' });
+        yard('hen_bg_yard_morning'); setView();
+        fg('hen_fg_flower_bush', -30, 590, 150);
+        put(T, hen, 250, FL, { look: 'bread' });
+        chicksAt([170, 130, 90], FL + 20, { to: 'right' });
         FRS.forEach(hide);
+        see([hen, ...chicks], null, 0);
       };
     }
     async function p8() {
@@ -732,37 +851,43 @@
       await say('H2');
       bgm(null);
       /* 셋이 재료를 들고 달려온다(재료 그림은 앞발에 코드로 붙임) */
-      const stops = X([500, 655, 825], [450, 520, 575]);
+      const stops = [500, 655, 825];
       const runners = [[dog, D.bring[0]], [cat, D.bring[1]], [pig, D.bring[2]]];
-      runners.forEach(([a, ing], i) => { put(T, a, X(1100, 800) + i * 120, FL, { look: 'run', to: 'left', s: P ? .85 : 1 }); a.hold(ING(ing), P ? 50 : 54); });
+      runners.forEach(([a, ing], i) => { put(T, a, 1100 + i * 120, FL, { look: 'run', to: 'left' }); a.hold(ING(ing), 54); });
       const steps = setInterval(() => cue('step_grass', .3), 260);
+      see([[stops[0] - 80, stops[0] + 80]], [hen, [stops[1], stops[2] + 100]], 1700);   // 달려오는 친구들(도착 자리)
       await Promise.all(runners.map(([a], i) => sleep(i * 300).then(() => a.move(stops[i], FL, 1700, 'ease-out'))));
       clearInterval(steps);
       const bringLine = { 0: 'H3_' + D.bring[0], 1: 'H4_' + D.bring[1], 2: 'H5_' + D.bring[2] };
       hen.look('stand', 'right');
       for (let i = 0; i < 3; i++) {
         const [a, ing] = runners[i];
+        see([a], [i ? runners[i - 1][0] : hen], 800);   // 재료를 내미는 친구
         a.hop(10, 280);
         await say(bringLine[i]);
         const [ix, iy] = a.holdAt();
         await word(ing, ix, iy - 70);
       }
       hen.look('happy'); cue('xylo_up', .5); chicksHop();
+      see([hen], [dog], 1000);
       await say('H6_' + DISH);
       /* 재료는 내려놓고 앉아서 본다 */
       runners.forEach(([a]) => a.hold(null));
       dog.look('sit', 'left'); cat.look('sit', 'left'); pig.look('stand', 'left');
+      see([dog], [hen], 900);
       await say('H7');
       hen.look('point', 'right');
+      see([hen], [dog], 900);
       await say('H8');
       /* 순서 카드: 빈 칸 넷(위) + 섞인 카드 넷(아래) */
       const order = ['hen_prop_card_seed', 'hen_prop_card_wheat', 'hen_prop_card_flour', D.card];
       let mix; do { mix = [0, 1, 2, 3].sort(() => Math.random() - .5); } while (mix.every((v, i) => v === i));
       const CW = 84, CH = 112;
-      const slotXY = i => X([290 + i * 112, 205], [356 + i * 96, 150]);
-      const cardXY = j => X([290 + j * 112, 405], [[450, 570][j % 2], [300, 425][j >> 1]]);
-      if (!P) { cast([[dog, 750, FL, { look: 'sit', to: 'left' }], [pig, 950, FL + 14, { look: 'mud', to: 'left' }], [cat, 850, FL + 4, { look: 'sit', to: 'left' }]]); put(T, hen, 175, FL, { look: 'point', to: 'right' }); chicksAt([235, 120, 75], FL + 30, { to: 'right' }); }
-      else { FRS.forEach(hide); put(T, hen, 345, FL + 40, { look: 'point', to: 'right', s: .9 }); chicksAt([400, 315, null], FL + 60, { to: 'right' }); }
+      const slotXY = i => (NARROW ? [200 + i * 96, 150] : [290 + i * 112, 205]);   // 좁은 세로: 빈 칸 줄과 카드 2×2 를 암탉 옆으로 모아 한 화면에
+      const cardXY = j => (NARROW ? [[330, 450][j % 2], [300, 425][j >> 1]] : [290 + j * 112, 405]);
+      cast([[dog, 750, FL, { look: 'sit', to: 'left' }], [pig, 950, FL + 14, { look: 'mud', to: 'left' }], [cat, 850, FL + 4, { look: 'sit', to: 'left' }]]); put(T, hen, 175, FL, { look: 'point', to: 'right' }); chicksAt([235, 120, 75], FL + 30, { to: 'right' });
+      const cardSpan = () => { const xs = [0, 1, 2, 3].flatMap(i => [slotXY(i)[0], cardXY(i)[0]]); return [Math.min(...xs) - CW / 2 - 4, Math.max(...xs) + CW / 2 + 4]; };
+      see([hen, ...chicks, cardSpan()], null, 700);
       const slots = T.el('g', { 'pointer-events': 'none' }, T.fx);
       [0, 1, 2, 3].forEach(i => { const [x, y] = slotXY(i); pic(T, T.el('g', { filter: 'url(#pp)' }, slots), 'hen_prop_card_slot', x, y, CW + 4, CH + 4); });
       cue('paper_turn', .5);
@@ -801,33 +926,31 @@
     const standWH = (parent, f, cx, by, w, h) => { const g = T.el('g', { filter: 'url(#pp)', 'pointer-events': 'none' }, parent); sprite(T, g, f, cx - w / 2, by - h, w, h); return g; };
     const SLH = 74;                           // 샌드위치 빵 조각 높이(폭 ≈ 158)
     const PZH = 120, PKH = 110;               // 피자 반죽·팬케이크 높이
-    const PLATE = () => X([700, S.top], [555, S.top]);
+    const PLATE = () => [700, S.top];
     function s9() {
       return () => {
-        kitchen('hen_bg_kitchen'); setView(X(500, 500));
-        if (!P) { table(250, 400); S.top = table(650, 400); }
-        else S.top = table(520, 360);
+        kitchen('hen_bg_kitchen'); setView();
+        table(250, 400); S.top = table(650, 400);
         const [px] = PLATE();
         S.dish = T.el('g', {}, S.mid);
         S.base = T.el('g', {}, S.dish);
-        put(T, hen, X(830, 612), behind(S.top), { look: 'stand', to: 'left', s: KS });
-        if (!P) {
-          put(T, cat, 75, FK, { look: 'stand_help', to: 'right', s: KS });
-          put(T, dog, 575, behind(S.top) - 6, { look: 'stand_help', to: 'right', s: KS });
-          put(T, pig, 968, behind(S.top) + 10, { look: 'stand_help', to: 'left', s: KS });
-        } else { FRS.forEach(hide); }
+        put(T, hen, 830, behind(S.top), { look: 'stand', to: 'left', s: KS });
+        put(T, cat, 75, FK, { look: 'stand_help', to: 'right', s: KS });
+        put(T, dog, 575, behind(S.top) - 6, { look: 'stand_help', to: 'right', s: KS });
+        put(T, pig, 968, behind(S.top) + 10, { look: 'stand_help', to: 'left', s: KS });
         T.world.appendChild(S.mid);
-        chicksAt(X([560, 600, 790], [400, 440, 480]), S.top + 6, { to: 'right', s: KS }); chicks[2].turn('left');
-        if (!P) T.world.appendChild(cat.pos);
-        /* 재료 칸: 가로 = 왼쪽 탁자 위 네 칸, 세로 = 위쪽 2×2 */
+        chicksAt([560, 600, 790], S.top + 6, { to: 'right', s: KS }); chicks[2].turn('left');
+        T.world.appendChild(cat.pos);
+        /* 재료 칸: 가로 = 왼쪽 탁자 위 네 칸. 세로 = 묻는 암탉·접시와 한 화면에 들어오게 오른쪽 위 한 줄(인물 머리 위, 2026-12-08) */
         S.cellsG = T.el('g', {}, T.world);
-        const pos = P ? [[360, 75], [475, 75], [360, 182], [475, 182]] :   // 세로: 아래 줄이 병아리·팬케이크에 겹쳐서(2026-10-31 사용자) 위로·왼쪽으로
+        const pos = P ? [[560, 53], [665, 53], [770, 53], [875, 53]] :
            [[115, S.top - 50], [235, S.top - 50], [355, S.top - 50], [475, S.top - 50]];
         S.cells = D.cells.map((id, i) => cell(S.cellsG, id, pos[i][0], pos[i][1], 104, 100));
         if (DISH !== 'pancake') stand(T, S.base, 'hen_prop_plate', px, S.top + 10, 30 * KP);
         if (DISH === 'sandwich') stand(T, S.base, 'hen_prop_bread_slice', px, S.top - 2, SLH);
         if (DISH === 'pizza') stand(T, S.base, 'hen_prop_pizza_dough', px, S.top - 2, PZH);
         if (DISH === 'pancake') { S.bowlD = stand(T, S.base, 'hen_prop_bowl_dough', px, S.top + 6, 70 * KP); }
+        see([hen, [px - 80, px + 80]], [dog], 0);
       };
     }
     async function p9() {
@@ -859,12 +982,15 @@
       }
       if (DISH === 'pizza') { hen.look('knead', 'left'); await say('I0_pizza'); }
       hen.look('ask', 'left');
+      see([hen], [dog, pig], 900);
       await say('I1_' + DISH);
       FRS.forEach(f => f.look('stand_help'));
+      if (isP() && !RD) { await see([cat], [dog], 1100); await sleep(500); }   // 세로: '얘들아' 하고 부른 친구들(왼쪽 끝 고양이까지) 차례로 보여 준다
       const wrongSay = DISH === 'pizza' ? { strawberry: 'I_nostraw' } : DISH === 'pancake' ? { tomato: 'I_notomato' } : null;
       let left = S.cells.slice();
       for (const id of D.ask) {
         hen.look('ask', 'left');
+        see([hen, cellSpan(left)], null, 1000);   // 누르기 직전: 묻는 암탉과 재료 칸
         const c = await find(left, id, wrongSay);
         left = left.filter(x => x !== c);
         c.el.style.visibility = 'hidden';
@@ -888,13 +1014,14 @@
         await word('bread', px, S.top - 170);
       } else {
         const who = DISH === 'pizza' ? cat : dog;
-        if (!P) { who.hop(12, 300); }
+        see([who], null, 1000); who.hop(12, 300);
         rest.el.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(30px)' }], { duration: 500, fill: 'forwards' });
         cue('giggle_xylo', .4) || cue('pop', .4);
         await say(DISH === 'pizza' ? 'I_nextstraw' : 'I_nexttomato');
       }
       if (DISH === 'pizza') {   // 오븐에 넣고 띵
         hen.look('stand', 'right');
+        see([hen, [px - 80, px + 80]], null, 1000);
         await say('E8');
         S.dish.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' });
         cue('door', .4); await sleep(1300); cue('bell', .6) || cue('ding', .6);
@@ -904,6 +1031,7 @@
       }
       hen.look('happy'); chicksLook('hop'); chicksHop(); FRS.forEach(f => f.hop(12, 300));
       cue('cymbal', .3); cue('chime_up', .5);
+      see([hen, [px - 80, px + 80]], [dog, pig, ...chicks], 1000);
       await say('I_done_' + DISH);
       await cutPic(D.cut);
       await word(DISH, px, S.top - 170);
@@ -914,37 +1042,40 @@
     /* ================= 10. 다 같이 냠냠 ================= */
     function s10() {
       return () => {
-        yard(); setView(X(500, 540));
-        const tw = X(520, 400), tx = X(730, 590), th = tw / ASP.hen_prop_table_long;
+        yard(); setView();
+        const tw = 520, tx = 730, th = tw / ASP.hen_prop_table_long;
         S.tableTop = FL + 6 - th * .92;
         /* 2026-11-02 그림-대사 맞춤: 암탉도 식탁 왼쪽 끝에 둘러앉는다(식탁 뒤, 접시·우유 컵), 병아리는 식탁 왼쪽 옆. 친구들은 그만큼 오른쪽으로 */
-        put(T, hen, X(525, 405), S.tableTop + 30, { look: 'stand', to: 'right' });
-        put(T, cat, X(650, 495), S.tableTop + 34, { look: 'eat', to: 'left' }); cat.hold(D.piece, 48);
-        put(T, dog, X(780, 585), S.tableTop + 40, { look: 'eat', to: 'left' }); dog.hold(D.piece, 48);
-        put(T, pig, X(905, 665), S.tableTop + 52, { look: 'eat', to: 'left' }); pig.hold(D.piece, 48);
+        put(T, hen, 525, S.tableTop + 30, { look: 'stand', to: 'right' });
+        put(T, cat, 650, S.tableTop + 34, { look: 'eat', to: 'left' }); cat.hold(D.piece, 48);
+        put(T, dog, 780, S.tableTop + 40, { look: 'eat', to: 'left' }); dog.hold(D.piece, 48);
+        put(T, pig, 905, S.tableTop + 52, { look: 'eat', to: 'left' }); pig.hold(D.piece, 48);
         S.tab = stand(T, T.world, 'hen_prop_table_long', tx, FL + 6, th);
         S.onTab = T.el('g', {}, T.world);
-        X([665, 785, 900], [495, 585, 665]).forEach(x => { stand(T, S.onTab, 'hen_prop_plate', x, S.tableTop + 14, 24); stand(T, S.onTab, 'hen_prop_cup', x + 38, S.tableTop + 10, 34); });
-        stand(T, S.onTab, 'hen_prop_plate', hen.x + X(10, 5), S.tableTop + 14, 24); /* 암탉 접시 — 컵은 우유를 따를 때 놓는다 */
-        chicksAt(X([440, 400, 360], [260, 215, 300]), FL + 36, { look: 'stand', to: 'right' });
-        if (P) chicksAt([380, 415, 455], FL + 62, { look: 'stand', to: 'right' });
-        if (!P) fg('hen_fg_flower_bush', 0, 590, 150);
+        [665, 785, 900].forEach(x => { stand(T, S.onTab, 'hen_prop_plate', x, S.tableTop + 14, 24); stand(T, S.onTab, 'hen_prop_cup', x + 38, S.tableTop + 10, 34); });
+        stand(T, S.onTab, 'hen_prop_plate', hen.x + 10, S.tableTop + 14, 24); /* 암탉 접시 — 컵은 우유를 따를 때 놓는다 */
+        chicksAt([440, 400, 360], FL + 36, { look: 'stand', to: 'right' });
+        fg('hen_fg_flower_bush', 0, 590, 150);
+        see([hen, ...chicks], [cat], 0);
       };
     }
     async function p10() {
       await say('J1');
       /* 우유: 따르는 자세(우유병 그림 포함) + 컵 */
       hen.look('pour', 'right'); cue(['water_pour_1', 'water_drip'], .4);
+      see([hen, [hen.x, hen.x + hen.w * .45 + 30]], [cat], 800);
       stand(T, T.world, 'hen_prop_cup', hen.x + hen.w * .45, S.tableTop + 10, 34); /* 식탁 위 암탉 컵에 따른다(식탁 앞에 놓여 줄기 끝을 받는다) */
       await say('J2');
       await word('milk', hen.x + 20, hen.y - 230);
       hen.look('stand', 'right');
-      const nom = (a, k) => { a.hop(8, 260); cue(['chomp', 'chomp_2'], .35); return say(k); };
-      await nom(cat, 'J3'); await nom(dog, 'J4'); await nom(pig, 'J5');
+      const nom = (a, k, prev) => { see([a], [prev], 900); a.hop(8, 260); cue(['chomp', 'chomp_2'], .35); return say(k); };   // 말하는 친구 쪽으로 차례로
+      await nom(cat, 'J3', hen); await nom(dog, 'J4', cat); await nom(pig, 'J5', dog);
+      see([hen, cat], [dog, ...chicks], 1300);
       await say('J6');
       bgm('feast');   // 교훈 줄 뒤 ~ 인사 톡
       /* 인사 톡: 암탉(투명 상자) */
       const hz = hitZone(T, T.world, hen.x, hen.y - 85, H(140), H(190)); hz.style.pointerEvents = 'all';
+      see([hen], [cat], 700);   // 누르기 직전
       const hb = bob(hz);
       T.world.appendChild(hz);
       await T.ask(line('J7'), () => T.tap(hz, { prompt: line('J7') }));
@@ -952,6 +1083,7 @@
       hen.look('wave'); cue('animals/rooster', .5);
       T.confetti(); finaleMusic();
       ALL.forEach((a, i) => { if (shown(a)) setTimeout(() => a.hop(20, 380), i * 70); });
+      see([hen, cat], [dog, pig], 1000);
       await say('J8');
       await sleep(1500);
       await finaleWait();
@@ -1003,6 +1135,7 @@
             hen.look('sow', 'right');
             const xs = ROW(); rs.plants = [];
             const walk = hen.move(xs[xs.length - 1] + 40, hen.y, 3600, 'linear');
+            see([[xs[xs.length - 1] - 50, xs[xs.length - 1] + 130]], null, 3600);
             rs.sowP = (async () => {
               for (const x of xs) {
                 await sleep(3600 / xs.length); if (t !== tok) return;
@@ -1017,14 +1150,16 @@
             return (async () => {
               await rs.sowP; if (t !== tok) return;
               hen.look('water', 'left'); cue(['water_pour_1', 'water_drip'], .45);
-              await hen.move(X(260, 368), hen.y, 2400, 'linear'); if (t !== tok) return;
-              await word('water', hen.x - X(70, 40), hen.y - 210);
+              see([[150, 370]], null, 2400);
+              await hen.move(260, hen.y, 2400, 'linear'); if (t !== tok) return;
+              await word('water', hen.x - 70, hen.y - 210);
               hen.look('stand', 'right');
             })();
           } else if (cmd === 'grow') {
             sunPatch();
             const sun = T.el('g', { 'pointer-events': 'none' }, T.bg); stand(T, sun, 'hen_prop_sun', 0, 0, 96);
             const dusk = T.el('rect', { x: -60, y: -40, width: 1120, height: 650, fill: '#F4A261', opacity: 0, 'pointer-events': 'none' }, T.bg);
+            see([[ROW()[0] - 64, ROW()[ROW().length - 1] + 64]], null, 1400);
             cue(['shimmer', 'chime_up'], .35);
             sun.animate([{ transform: 'translate(74px,77px)' }, { transform: 'translate(500px,30px)', offset: .5 }, { transform: 'translate(1010px,160px)' }], { duration: 3600, easing: 'ease-in-out', fill: 'forwards' });
             dusk.animate([{ opacity: 0 }, { opacity: 0 }, { opacity: .38 }, { opacity: 0 }], { duration: 4200, fill: 'forwards' });
@@ -1045,7 +1180,8 @@
             hen.look('cut', 'right');
             rs.reapP = (async () => {
               for (const p of S.plants) {
-                await hen.move(p.x - X(70, 80), hen.y, 600, 'ease-in-out'); if (t !== tok) return;
+                see([[p.x - 165, p.x + 70]], null, 600, { skip: [hen] });
+                await hen.move(p.x - 70, hen.y, 600, 'ease-in-out'); if (t !== tok) return;
                 cue(['chop', 'swish'], .45);
                 p.g.remove(); p.g = stand(T, T.world, 'hen_prop_wheat_cut', p.x + 10, FL - 12);
                 T.world.appendChild(hen.pos);
@@ -1057,23 +1193,25 @@
           return (async () => {
             await rs.reapP; if (t !== tok) return;
             S.plants.forEach(p => p.g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }));
-            const bx = S.plants[0].x + X(40, 0);
+            const bx = S.plants[0].x + 40;
             const bundle = stand(T, T.world, 'hen_prop_wheat_bundle', bx, FL - 4);
             bundle.animate([{ transform: 'translateY(-30px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], 400);
             T.world.appendChild(hen.pos); chicks.forEach(c => T.world.appendChild(c.pos));
             cue('rattle', .4); hen.look('happy'); chicksLook('hop'); chicksHop();
+            see([...chicks, [bx - 70, bx + 70]], [hen], 1000);
           })();
         },
         /* 4장 방앗간 */
         mill(cmd) {
           if (cmd === 'walk') {
-            const path = X([[760, 400, .85], [560, 335, .68], [380, 280, .55], [255, 222, .42]], [[510, 345, .8], [350, 290, .62], [255, 222, .42]]);
-            if (inst()) { const [x, y, s] = path[path.length - 1]; hen.setScale(s); hen.place(x, y); return null; }
+            const path = [[760, 400, .85], [560, 335, .68], [380, 280, .55], [255, 222, .42]];
+            if (inst()) { const [x, y, s] = path[path.length - 1]; hen.setScale(s); hen.place(x, y); see([[110, 330], hen], null, 0); return null; }
             const t = tok;
             return (async () => {
               const steps = every(() => cue('step_grass', .25), 420);
               for (const [x, y, s] of path) {
                 if (t !== tok) return;
+                see([[x - 130, x + 130]], null, 1000, { skip: [hen] });
                 const sc = hen.scale;
                 await hen.pos.animate([{ transform: tfm(hen.x, hen.y, hen.flip, sc) }, { transform: tfm(x, y, hen.flip, s) }], { duration: 1000, easing: 'linear' }).finished;
                 hen.setScale(s); hen.place(x, y);
@@ -1086,6 +1224,7 @@
             S.spin.updatePlaybackRate(4); cue(['el_mill_grind', 'drum'], .6);
             every(() => cue(['knock', 'drum'], .3), 600); every(() => cue('el_mill_grind', .5), 2300); // 맷돌 가는 소리(2026-11-21 녹음)
             hen.look('stand', 'right');
+            see([[110, 330], hen], null, 800);
             S.bin = T.el('g', { 'pointer-events': 'none' }, T.world);
             stand(T, S.bin, 'hen_prop_flour_bin_empty', MILL.door[0] + 46, MILL.door[1] + 6, 46);
           } else if (cmd === 'flour') {
@@ -1102,9 +1241,10 @@
           const t = tok;
           if (cmd === 'pass') {
             [[pig, 470], [dog, 360], [cat, 260]].forEach(([a, x]) => winPut(a, x + 150, 'run', 'right', .68));
-            rs.passP = Promise.all(FRS.map(a => a.move(a.x + X(420, 420), a.y, 5200, 'linear')));
+            rs.passP = Promise.all(FRS.map(a => a.move(a.x + 420, a.y, 5200, 'linear')));
+            see([hen], [[WIN.x0, WIN.x1]], 900);
           } else if (cmd === 'passEnd') {
-            return (async () => { await rs.passP; if (t !== tok) return; FRS.forEach(hide); chicksLook('stand', 'left'); hen.look('ask', 'left'); })();
+            return (async () => { await rs.passP; if (t !== tok) return; FRS.forEach(hide); chicksLook('stand', 'left'); hen.look('ask', 'left'); see([hen, cellSpan(S.cells)], null, 900); })();
           } else if (cmd === 'bring') {
             return (async () => {
               hen.look('ask', 'left');
@@ -1116,7 +1256,7 @@
               }
             })();
           } else if (cmd === 'knead') {
-            hen.move(BOWLX() + X(40, 40), hen.y, 500); S.bowl.style.display = 'none';
+            hen.move(BOWLX() + 40, hen.y, 500); S.bowl.style.display = 'none';
             hen.look('knead', 'left'); hen.place(hen.x, S.top + 6 + hen.h * hen.scale * .08);
             every(() => { hen.body.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.03,.97)' }, { transform: 'scale(1,1)' }], 400); cue('marimba_1', .3); }, 520);
           } else if (cmd === 'butter') {
@@ -1127,6 +1267,7 @@
           } else if (cmd === 'butterWord') {
             return word('butter', hen.x - 60, S.top - 150).then(() => hen.look('stand', 'right'));
           } else if (cmd === 'oven') {
+            see([[760, 1000]], [hen], 900);
             return (async () => {
               if (S.oven) { const [ox, oy] = ovenWin(); S.tin.remove(); await fly('hen_prop_tin', BOWLX() - 70, S.top - 10, ox, oy, 60); cue('door', .5) || cue('knock', .5); cue('fire_crackle', .4); }
               else { S.tin.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }); cue('door', .5); }
@@ -1144,21 +1285,24 @@
             gl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1200, fill: 'forwards' });
             rs.gl2 = glow(T, T.fx, ox, oy, 60, '#FBF3D5', .75); rs.gl2.animate([{ opacity: .6 }, { opacity: 1 }, { opacity: .6 }], { duration: 1600, iterations: Infinity });
             cue('fire_crackle', .3); cue('shimmer', .35);
+            see([[750, 990]], [hen], 1000);
           } else if (cmd === 'open') {
             return (async () => {
               cue('bell', .6) || cue('ding', .6);
               oven(...S.ovenAt.slice(0, 2), true, S.ovenAt[2]); T.world.appendChild(hen.pos); chicks.forEach(c => T.world.appendChild(c.pos));
               await cutPic('hen_cut_oven'); if (t !== tok) return;
               if (rs.gl2) rs.gl2.remove();
-              hen.look('bread'); hen.move(hen.x - X(30, 0), FK + 4, 400); cue('harp_gliss', .5); cue('chime_up', .4);
+              see([[hen.x - 30 - 90, hen.x - 30 + 90]], chicks, 0);
+              hen.look('bread'); hen.move(hen.x - 30, FK + 4, 400); cue('harp_gliss', .5); cue('chime_up', .4);
               chicksLook('hop', 'right'); chicksHop();
             })();
           } else if (cmd === 'smell') {
             const sm = rs.sm = T.el('g', { 'pointer-events': 'none' }, T.fx);
             [0, 1, 2].forEach(i => { const g = T.el('g', {}, sm); stand(T, g, 'hen_prop_smell', 0, 0, 100); g.animate([{ transform: `translate(${hen.x - 20 + i * 30}px,${hen.y - 170}px)`, opacity: 0 }, { opacity: .95, offset: .3 }, { transform: `translate(${720 + i * 50}px,${120}px)`, opacity: 0 }], { duration: 2600, delay: i * 500, iterations: 2 }); });
             cue('harp_gliss_2', .35);
-            winPut(cat, X(670, 650), 'sniff', 'left', X(.78, .66)); winPut(dog, X(790, 715), 'sniff', 'left', X(.72, .6)); winPut(pig, X(895, 772), 'sniff', 'left', X(.6, .48));
+            winPut(cat, 670, 'sniff', 'left', .78); winPut(dog, 790, 'sniff', 'left', .72); winPut(pig, 895, 'sniff', 'left', .6);
             FRS.forEach(f => { f.pos.animate([{ opacity: 0 }, { opacity: 1 }], 600); });
+            see(FRS, [hen], 1200);
             every(() => { FRS.forEach((f, i) => setTimeout(() => f.hop(6, 240), i * 120)); cue('toot_kazoo', .2); }, 900);
           } else if (cmd === 'smellEnd') { rs.iv.forEach(clearInterval); rs.iv = []; if (rs.sm) rs.sm.remove(); }
           return null;
@@ -1167,14 +1311,16 @@
         k7(cmd) {
           if (inst()) return null;
           if (cmd === 'eat') {
-            S.bread.remove(); S.bread = stand(T, S.food, 'hen_prop_bread', X(580, 640), S.top - 2, 48 * KP);
+            S.bread.remove(); S.bread = stand(T, S.food, 'hen_prop_bread', 580, S.top - 2, 48 * KP);
             hen.look('eat', 'right'); hen.hold('hen_prop_bread', 40);
             chicksLook('eat'); chicks[0].turn('right'); chicks[1].turn('left'); chicks[2].turn('left');
+            see([hen, chicks[0], [540, 620]], [chicks[1], chicks[2]], 900);
             every(() => cue(['chomp', 'marimba_2'], .3), 700);
           } else if (cmd === 'eatEnd') { rs.iv.forEach(clearInterval); rs.iv = []; return cutPic('hen_cut_eat'); }
           else if (cmd === 'shy') {
             [[cat, 'sit'], [dog, 'sit'], [pig, 'stand']].forEach(([a, k]) => { a.look(k, 'left'); a.place(a.x, a.y + 14); });
             cue('whistle_down', .3);
+            see(FRS, null, 900);
           } else if (cmd === 'shyEnd') hen.hold(null);
           return null;
         },
@@ -1184,14 +1330,16 @@
           const t = tok;
           if (cmd === 'run') {
             cue('animals/rooster', .45); cue('birds_chirp_1', .3);
-            const stops = X([500, 655, 825], [450, 520, 575]);
+            const stops = [500, 655, 825];
             const runners = rs.runners = [[dog, D.bring[0]], [cat, D.bring[1]], [pig, D.bring[2]]];
-            runners.forEach(([a, ing], i) => { put(T, a, X(1100, 800) + i * 120, FL, { look: 'run', to: 'left', s: P ? .85 : 1 }); a.hold(ING(ing), P ? 50 : 54); });
+            runners.forEach(([a, ing], i) => { put(T, a, 1100 + i * 120, FL, { look: 'run', to: 'left' }); a.hold(ING(ing), 54); });
             const steps = setInterval(() => cue('step_grass', .3), 260);
+            see([[stops[0] - 80, stops[0] + 80]], [hen, [stops[1], stops[2] + 100]], 1700);
             return Promise.all(runners.map(([a], i) => sleep(i * 300).then(() => a.move(stops[i], FL, 1700, 'ease-out')))).then(() => { clearInterval(steps); hen.look('stand', 'right'); });
           }
           if (cmd === 'hopWord') {
             const [a, ing] = rs.runners[+a1];
+            see([a], [+a1 ? rs.runners[+a1 - 1][0] : hen], 800);
             a.hop(10, 280);
             const [ix, iy] = a.holdAt();
             return word(ing, ix, iy - 70);
@@ -1200,9 +1348,9 @@
           else if (cmd === 'cards') {
             const order = ['hen_prop_card_seed', 'hen_prop_card_wheat', 'hen_prop_card_flour', D.card];
             const CW = 84, CH = 112;
-            const slotXY = i => X([290 + i * 112, 205], [356 + i * 96, 150]);
-            if (!P) { cast([[dog, 750, FL, { look: 'sit', to: 'left' }], [pig, 950, FL + 14, { look: 'mud', to: 'left' }], [cat, 850, FL + 4, { look: 'sit', to: 'left' }]]); put(T, hen, 175, FL, { look: 'point', to: 'right' }); chicksAt([235, 120, 75], FL + 30, { to: 'right' }); }
-            else { FRS.forEach(hide); put(T, hen, 345, FL + 40, { look: 'point', to: 'right', s: .9 }); chicksAt([400, 315, null], FL + 60, { to: 'right' }); }
+            const slotXY = i => (NARROW ? [200 + i * 96, 150] : [290 + i * 112, 205]);
+            cast([[dog, 750, FL, { look: 'sit', to: 'left' }], [pig, 950, FL + 14, { look: 'mud', to: 'left' }], [cat, 850, FL + 4, { look: 'sit', to: 'left' }]]); put(T, hen, 175, FL, { look: 'point', to: 'right' }); chicksAt([235, 120, 75], FL + 30, { to: 'right' });
+            see([hen, ...chicks, [slotXY(0)[0] - CW / 2 - 4, slotXY(3)[0] + CW / 2 + 4]], null, 700);
             const slots = T.el('g', { 'pointer-events': 'none' }, T.fx);
             [0, 1, 2, 3].forEach(i => { const [x, y] = slotXY(i); pic(T, T.el('g', { filter: 'url(#pp)' }, slots), 'hen_prop_card_slot', x, y, CW + 4, CH + 4); });
             cue('paper_turn', .5);
@@ -1242,6 +1390,7 @@
           if (cmd === 'add') {
             return (async () => {
               const c = S.cells.find(x => x.id === id); if (c) c.el.style.visibility = 'hidden';
+              see([hen, [px - 80, px + 80]], null, 800);
               chicks.forEach((k, i) => setTimeout(() => k.hop(8, 240), i * 80));
               await fly(ING(id), c ? c.cx : hen.x, c ? c.cy : hen.y - 100, px, S.top - 30, 70); if (t !== tok) return;
               hen.look('place', 'left'); cue('pop', .5); addLayer(id);
@@ -1260,10 +1409,11 @@
             })();
           } else if (cmd === 'rest') {
             const rest = S.cells.find(x => x.el.style.visibility !== 'hidden' && !D.ask.includes(x.id));
-            (DISH === 'pizza' ? cat : dog).hop(12, 300);
+            see([DISH === 'pizza' ? cat : dog], null, 1000); (DISH === 'pizza' ? cat : dog).hop(12, 300);
             if (rest) rest.el.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(30px)' }], { duration: 500, fill: 'forwards' });
             cue('giggle_xylo', .4) || cue('pop', .4);
           } else if (cmd === 'oven') {
+            see([hen, [px - 80, px + 80]], null, 1000);
             return (async () => {
               S.dish.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' });
               cue('door', .4); await sleep(1300); if (t !== tok) return; cue('bell', .6) || cue('ding', .6);
@@ -1274,20 +1424,22 @@
           } else if (cmd === 'done') {
             hen.look('happy'); chicksLook('hop'); chicksHop(); FRS.forEach(f => f.hop(12, 300));
             cue('cymbal', .3); cue('chime_up', .5);
+            see([hen, [px - 80, px + 80]], [dog, pig, ...chicks], 1000);
           }
           return null;
         },
         /* 10장 */
         k10(cmd, a1) {
           if (inst()) return null;
-          if (cmd === 'pour') { hen.look('pour', 'right'); cue(['water_pour_1', 'water_drip'], .4); rs.cup = stand(T, T.world, 'hen_prop_cup', hen.x + hen.w * .45, S.tableTop ? S.tableTop + 10 : FL + 10, 34); }
+          if (cmd === 'pour') { see([hen, [hen.x, hen.x + hen.w * .45 + 30]], [cat], 800); hen.look('pour', 'right'); cue(['water_pour_1', 'water_drip'], .4); rs.cup = stand(T, T.world, 'hen_prop_cup', hen.x + hen.w * .45, S.tableTop ? S.tableTop + 10 : FL + 10, 34); }
           else if (cmd === 'pourEnd') { hen.look('stand', 'right'); } /* 컵은 식탁 위에 그대로 */
-          else if (cmd === 'nom') { const a = { cat, dog, pig }[a1]; a.hop(8, 260); cue(['chomp', 'chomp_2'], .35); }
+          else if (cmd === 'nom') { const a = { cat, dog, pig }[a1]; see([a], [{ cat: hen, dog: cat, pig: dog }[a1]], 900); a.hop(8, 260); cue(['chomp', 'chomp_2'], .35); }
           else if (cmd === 'finale') {
             bgm(null);
             hen.look('wave'); cue('animals/rooster', .5);
             T.confetti(); finaleMusic();
             ALL.forEach((a, i) => { if (shown(a)) setTimeout(() => a.hop(20, 380), i * 70); });
+            see([hen, cat], [dog, pig], 1000);
           }
           return null;
         },
@@ -1298,6 +1450,7 @@
       const sc = (en && await getJ('read_script_en.json')) || await getJ('read_script_el.json');
       let list = null, idx = 0;
       const RW = Object.create(T);
+      RW.say = (t, o) => { spkSee(t); return T.say(t, o); };   // 세로: 말하는 인물이 화면 밖이면 그쪽으로(엔진 readPlay 는 this 의 say 를 쓴다)
       /* 부엌이 이어지는 장면(5·6·7)은 책장을 넘기지 않고 같은 배경 위에서 잇는다 */
       RW.sceneCard = (label, change, focus) => {
         idx++;
