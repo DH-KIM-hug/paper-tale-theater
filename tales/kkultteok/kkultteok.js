@@ -86,7 +86,7 @@
         const w = h * (ASP[f] || .7), wrap = T.el('g', {}, g);
         if (shadow) T.el('ellipse', { cx: 0, cy: -3, rx: w * .32, ry: Math.max(4, w * .05), fill: 'rgba(46,36,28,.22)' }, wrap);
         T.el('image', { href: src(f), x: -w / 2, y: -h, width: w, height: h, preserveAspectRatio: 'none' }, wrap);
-        wrap.style.display = 'none'; looks[k] = { wrap, h, nat: nat || 'right' };
+        wrap.style.display = 'none'; looks[k] = { wrap, h, w, nat: nat || 'right' };   // w: 그림 상자 폭(세로 시점 see 가 잰다)
       });
     });
     a.want = 'right'; a.looks = looks;
@@ -170,7 +170,7 @@
     const BED = { wide: src('bed_wide'), tall: src('bed_tall'), tallY: .4, focus: { w: [.42, .52], t: [.5, .6] }, moon: { w: [.879, .126], t: [.633, .104] } };
     let bedB = null;
     const bed = {
-      open() { bgmOff(2); BED.wide = jsrc('bed_wide'); BED.tall = jsrc('bed_tall'); bedB = Bedtime.open(T, BED); },   // 모습 조합이 원래와 다르면 합성 그림
+      open() { bedOn = true; bgmOff(2); BED.wide = jsrc('bed_wide'); BED.tall = jsrc('bed_tall'); bedB = Bedtime.open(T, BED); },   // 모습 조합이 원래와 다르면 합성 그림
       cloud() {
         const B = bedB; if (!B) return;
         const h = B.ih * .15, n = B.img(src('baby_sleep'), { w: [BED.moon.w[0], BED.moon.w[1] + .03], t: [BED.moon.t[0], BED.moon.t[1] + .03] }, h, 1.4968);
@@ -184,14 +184,106 @@
     { const sc0 = T.sceneCard; if (sc0) T.sceneCard = function (...a) { stopAmb(.5); return sc0.apply(this, a); }; } // 장면이 바뀌면 배경 소리를 끈다
     if (T.fx) T.fx.style.pointerEvents = 'none'; // 효과 글자(pop)가 누르는 대상을 덮어 누름을 가로채지 않게 (2026-10-22)
     const tr = T.tr, el = T.el;
-    const P = T.viewWidth() < 990; /* 세로 화면은 가운데 약 430만 보인다 */
-    const X = (l, p) => P ? p : l;
-    let sceneTok = 0;
-    const scene = (key, cx = 500) => {
-      sceneTok++; T.clear(); stopRain();
+    /* 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동'): 인물·소품은 가로와 같은 좌표에 둔다(예전 세로 전용 좌표 X(가로, 세로)·꽃 모으기 PX·구름 0.7배는 없앴다).
+       세로에서는 무대 1000 중 보이는 폭(T.viewWidth: 폰 약 430~500, 아이패드 약 780)만 보이므로, 장면 시작과 사건이 바뀔 때마다 카메라를 그쪽으로 옆으로만 부드럽게 옮긴다(see 아래) */
+    const P = () => T.viewWidth() < 990;
+    let sceneTok = 0, SEEX = [];   // SEEX: 그 장면에서 '반만 걸림' 검사에 더 넣을 배우(먹구름들)
+    const scene = key => {
+      sceneTok++; T.clear(); stopRain(); SEEX = []; lastSee = null;
       el('image', { href: bgSrc(key), x: -40, y: -24, width: 1080, height: 608, preserveAspectRatio: 'xMidYMid slice' }, T.bg);
-      camSnap(P ? cx : 500, 280, 1);
+      camSnap(500, 280, 1);
     };
+    /* 누르는 영역: 세로 화면에서 짧은 변 86px 이상(무대 1단위가 화면 몇 px 인지 잰다, §2) */
+    const UPX = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; return /meet/.test(sv.getAttribute('preserveAspectRatio') || '') ? Math.min(r.width / 1000, r.height / 560) : Math.max(r.width / 1000, r.height / 560); } catch (e) { return 1; } };
+    const HP = n => (P() ? Math.max(n, 86 / UPX()) : n);   // 가로는 그대로
+    /* ---- 세로 시점 see(꼭, 되도록, 시간) (본보기: tales/elves_shoemaker) ----
+       '꼭'(배우·[왼, 오] 범위·x 숫자)이 모두 화면 안에 들어오게 하고, 남는 폭은 '되도록' 쪽으로 기울인다. 확대 1 로 옆으로만(전체 축소 없음).
+       그 자리에 다른 인물이 반만 걸리면 다 넣거나 다 빼도록 조금 민다. 무대 끝에 막혀 안 될 때만 1.02~1.08 배로 아주 조금 당긴다.
+       가로(meet)에서는 아무것도 하지 않는다. 읽어 주기에서 장면을 차리는 중(readInstant)이거나 화면이 꺼져 있으면 바로 옮긴다(낭독은 카메라를 기다리지 않는다) */
+    const RDm = () => { try { return !!T.reading(); } catch (e) { return false; } };
+    const instNow = () => { try { return RDm() && !!T.readInstant(); } catch (e) { return false; } };
+    const VPAD = 6;
+    const shown = a => a && a.pos && a.pos.isConnected && a.pos.style.display !== 'none';
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.looks && shown(it) && (!other || +getComputedStyle(it.pos).opacity > .05)) { const l = it.looks[it.cur], hw = ((l && l.w) || 80) * (it.scale || 1) / 2; return [it.x - hw, it.x + hw]; }
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    const at = (a, x) => { const l = a.looks[a.cur], hw = ((l && l.w) || 80) * (a.scale || 1) / 2; return [x - hw, x + hw]; };   // 이동 중인 배우의 도착 자리
+    let lastSee = null, CAST = [];
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) || M : M;
+      const ideal = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      /* 반만 걸린 인물: 다 넣거나 다 빼는 자리를 고른다(꼭 보일 것은 지킨다). 그림 상자 끝이 10 이하만 가려지는 것은 걸림으로 치지 않는다.
+         후보 자리(인물 가장자리에 화면 끝을 맞춘 자리들)를 모두 재서: 반 걸림 수 → '되도록'이 빠진 수 → 처음 자리에서 먼 정도 순으로 고른다(본보기: tales/ugly_duckling) */
+      const TOL = 10;
+      const others = [...CAST, ...SEEX].filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const wants = (want || []).map(it => spanOf(it)).filter(Boolean);
+      const visOf = ([l, r], cc) => Math.min(r, cc + hw) - Math.max(l, cc - hw);
+      const isPart = ([l, r], cc) => { const v = visOf([l, r], cc); return v > 2 && (r - l) - v > TOL; };
+      const cand = [ideal, lo, hi];
+      [...others, ...wants].forEach(([l, r]) => cand.push(r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2));
+      let best = null;
+      for (const cc of cand) {
+        if (cc < lo - .01 || cc > hi + .01) continue;
+        /* 반 걸림 벌점: 걸린 것 하나에 500 + 덜 보이는 쪽 비율 × 1000(꼬리 끝만 살짝 걸린 것보다 몸 절반이 잘린 것을 더 피한다) */
+        const pl = others.filter(sp => isPart(sp, cc)), parts = pl.length, miss = wants.filter(([l, r]) => (r - l) - visOf([l, r], cc) > TOL).length;
+        const pen = pl.reduce((t, [l, r]) => { const v = Math.max(0, visOf([l, r], cc)); return t + 500 + 1000 * Math.min(v, (r - l) - v) / (r - l); }, 0);
+        const sc = pen + miss * 50 + Math.abs(cc - ideal) * .05;
+        if (!best || sc < best.sc) best = { c: cc, sc, parts };
+      }
+      return { c: best.c, bad: best.parts > 0 };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    /* 지금 카메라가 향하는 곳(움직이는 중이면 도착 자리) */
+    const camAim = () => {
+      try {
+        const cam = document.getElementById('cam'); let m = new DOMMatrix(getComputedStyle(cam).transform);
+        const an = cam.getAnimations().find(a => a.playState === 'running');
+        if (an) { const kf = an.effect.getKeyframes(); const t = kf.length && kf[kf.length - 1].transform; if (t) { const d = document.createElement('div'); d.style.transform = t; document.body.appendChild(d); m = new DOMMatrix(getComputedStyle(d).transform); d.remove(); } }
+        return m.a > 0 ? { c: (500 - m.e) / m.a, z: m.a } : { c: 500, z: 1 };
+      } catch (e) { return { c: 500, z: 1 }; }
+    };
+    let camBusy = 0;
+    const camQS = (() => { try { return !!new URLSearchParams(location.search).get('camlog'); } catch (e) { return false; } })();
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      lastSee = [must, want, o];
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      const now = camAim();
+      if (camQS) (window.__esCam = window.__esCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want), dur, from: Math.round(now.c) });   // 검수용(?camlog=1)
+      if (Math.abs(c - now.c) < 2 && Math.abs(z - now.z) < .005) return Promise.resolve();
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(엔진 camTo 는 마지막으로 끝난 자리에서 출발하므로 겹치면 화면이 튄다) */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) T.camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || instNow() || (RDm() && document.hidden)) { T.camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 세로에서 지금 보이는 무대 x 범위 안으로 x 를 당긴다(효과 글자가 화면 밖에 뜨지 않게). 가로는 그대로 */
+    const inViewX = (x, m = 70) => { if (!P()) return x; const v = camAim(), hw = T.viewWidth() / v.z / 2; return Math.max(v.c - hw + m, Math.min(v.c + hw - m, x)); };
+    const inView = list => { const U = union(list); if (!U) return true; const v = camAim(), hw = T.viewWidth() / v.z / 2; return U[0] >= v.c - hw - 1 && U[1] <= v.c + hw + 1; };
+    /* 말하는 인물이 화면 밖이면(2026-12-08 지시) 대사가 시작될 때 그쪽으로. 직전 시점의 '꼭'은 되도록 함께 */
+    let bedOn = false;
+    const speakSee = a => {
+      try {
+        const cp = document.getElementById('cutPanel');
+        if (!P() || bedOn || !a || !shown(a) || (cp && !cp.hidden) || inView([a])) return;
+        see([a], lastSee ? lastSee[0].filter(x => x !== a) : null, 900);
+      } catch (e) { /* 무시 */ }
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (P()) { if (lastSee) { const v = seeCZ(...lastSee); T.camSnap(v.c, 280, v.z); } } else T.camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
     const hitC = (cx, cy, r) => el('circle', { cx, cy, r, fill: 'transparent' }, T.world);
     const hitR = (x, y, w, h) => el('rect', { x, y, width: w, height: h, rx: 18, fill: 'transparent' }, T.world);
     /* 종이 조각이 튀는 모양 (퐁!) */
@@ -291,7 +383,9 @@
     const dog = mk(T, Object.fromEntries(Object.entries(DOGH).map(([k, h]) => [k, ['dog_' + k, h]])), true);
     const baby = mk(T, { huddle: ['baby_huddle', 130], wide: ['baby_wide', 140], up: ['baby_up', 150], sorry: ['baby_sorry', 140], white: ['baby_white', 140] }, false);
     const kids = [nuna, oppa, agi];
-    T.faces({ nuna, oppa, agi, dark: baby }); // 말하는 인물 얼굴(세로 휴대폰 대사 상자). dark = 아기 먹구름
+    CAST = [nuna, oppa, agi, dog, baby];
+    /* 말하는 인물 얼굴(세로 휴대폰 대사 상자). dark = 아기 먹구름. 세로(2026-12-08): 배역 대사가 시작될 때 그 인물이 화면 밖이면 시점을 옮긴다(speakSee). 가로는 아무것도 안 한다 */
+    T.faces({ nuna: () => (speakSee(nuna), nuna), oppa: () => (speakSee(oppa), oppa), agi: () => (speakSee(agi), agi), dark: () => (speakSee(baby), baby) });
     const allHide = () => [nuna, oppa, agi, dog, baby].forEach(hide);
 
     /* ================= 읽어 주기 (docs/READ_MODE.md): read_script_el.json 의 동사 → 아래 놀이판 연출을 누르기 없이 감싼 얇은 함수 =================
@@ -299,107 +393,127 @@
        대본 y=470 은 바닥선이 아니라서 사람·강아지는 바닥(G)에 둔다. */
     const RK = { nuna, oppa, agi };
     const inst = () => T.readInstant();
-    const RCX = { '01_road': 500, '02_hill': 420, '03_chimney': 520, '04_door': 700, '05_belt_v2': 400, '06_press_v2': 470, '07_button_v2': 300, '08_tank_room': 560, '09_bell_room': 610, '10_corner_close': 480, '12_storm': 520, '13_rain': 500, '14_soil_v2': 500, '15_rainbow_v2': 500 };
     const rSeen = {}; let rTag = '', RS = {};
+    /* 세로 읽어 주기 시점(2026-12-08): 장면마다 첫 시점(놀이판과 같은 자리). cam:wide 가 다시 부른다. 동사들은 사건 쪽으로 see 를 부르되 기다리지 않는다(낭독을 막지 않게) */
+    let rView = null;
+    const rv = (must, want = null) => () => see(must, want, 0);
+    const RVIEW = {
+      '01_road': () => rv([nuna, agi], [dog]),
+      '02_hill': () => rv([nuna, dog]),
+      '03_chimney': () => rv([nuna, agi], [dog]),
+      '04_door': () => rv([agi, dog], [nuna]),
+      '05_belt_v2': () => rv([dog, oppa], [nuna]),
+      '06_press_v2': () => rv([oppa], [nuna, [328, 428]]),
+      '07_button_v2': n => (n === 1 ? rv([agi, [84, 224]], [nuna]) : rv([baby], [agi, oppa])),
+      '08_tank_room': () => { SEEX = RS.darks || []; return rv([nuna, dog]); },
+      '09_bell_room': n => (n === 1 ? (SEEX = RS.march || [], rv([[732, 852]], [agi])) : rv([baby], [dog])),
+      '10_corner_close': () => rv([agi, baby]),
+      '12_storm': () => rv([nuna, dog], [baby]),
+      '13_rain': () => rv([nuna, agi]),
+      '14_soil_v2': () => rv([nuna, agi], [[300, 560]]),
+      '15_rainbow_v2': () => rv([nuna, dog], [baby]),
+    };
+    const rSee = (must, want = null, dur = 900, o = {}) => { see(must, want, dur, o); return undefined; };   // 기다리지 않는다
+    const keepIn = a => { if (P() && shown(a) && !inView([a])) rSee([a], lastSee ? lastSee[0].filter(x => x !== a) : null, 800); };   // 대사가 말하는 인물이 화면 밖이면
     const live = () => { const t = sceneTok; return () => t === sceneTok; };   // 장면이 바뀌면 늦게 도는 연출은 멈춘다
     const onS = a => a.pos.isConnected && a.pos.style.display !== 'none';
     const C0R = [657, 124];
-    const SKYR = [[X(570, 610), 92, 'rabbit', '토끼!'], [X(355, 480), 140, 'fish', '물고기!'], [X(140, 350), 96, 'car', '자동차!']];
-    const CSR = P ? .7 : 1;
+    const SKYR = [[570, 92, 'rabbit', '토끼!'], [355, 140, 'fish', '물고기!'], [140, 96, 'car', '자동차!']];
+    const CSR = 1;   // 세로도 가로와 같은 크기(2026-12-08)
     const ctlR = ([, ty]) => [C0R[0] + 10, Math.min(ty, C0R[1]) - 30];
-    const FARR = [X(120, 300), 60];
+    const FARR = [120, 60];
     const RLAY = {
       '01_road'(n) {
         if (n === 1) {
           skyDrift([[70, 150, 90, .15], [130, 110, 70, .55], [55, 90, 110, .8, .85]]);
-          put(T, nuna, X(300, 330), G, { look: 'walk', to: 'right' }); put(T, oppa, X(400, 420), G, { look: 'walk', to: 'right' });
-          put(T, agi, X(490, 500), G, { look: 'walk', to: 'right' }); put(T, dog, X(640, 600), G, { look: 'sniff', to: 'right' });
+          put(T, nuna, 300, G, { look: 'walk', to: 'right' }); put(T, oppa, 400, G, { look: 'walk', to: 'right' });
+          put(T, agi, 490, G, { look: 'walk', to: 'right' }); put(T, dog, 640, G, { look: 'sniff', to: 'right' });
           return;
         }
         skyDrift([[60, 170, 120, .1], [120, 120, 95, .45], [45, 100, 140, .7, .9], [150, 90, 110, .9, .85]]);
-        const ch = one(T, 'prop_chimney_far', 130); put(T, ch, X(880, 640), 330); RS.ch = ch;
+        const ch = one(T, 'prop_chimney_far', 130); put(T, ch, 880, 330); RS.ch = ch;
         RS.c2 = [0, 1].map(() => { const c = one(T, 'cloud_white', 110); hide(c); return c; });
-        put(T, dog, X(150, 360), G, { look: 'run', to: 'left' }); put(T, nuna, X(300, 420), G, { look: 'walk', to: 'left' });
-        put(T, oppa, X(400, 480), G, { look: 'walk', to: 'left' }); put(T, agi, X(540, 560), G, { look: 'wave', to: 'right' });
+        put(T, dog, 150, G, { look: 'run', to: 'left' }); put(T, nuna, 300, G, { look: 'walk', to: 'left' });
+        put(T, oppa, 400, G, { look: 'walk', to: 'left' }); put(T, agi, 540, G, { look: 'wave', to: 'right' });
         const C0 = [ch.x + 6, ch.y - 124]; RS.C0 = C0;
         chimneyLoop(C0, [C0[0], C0[1] - 40], [C0[0] - 160, C0[1] - 70], { s0: .25, s1: .9 });
       },
       '02_hill'() {
         skyDrift([[60, 120, 95, .35], [120, 90, 75, .75, .9]]);
-        put(T, nuna, X(180, 330), G, { look: 'run', to: 'right' }); put(T, oppa, X(280, 410), G, { look: 'run', to: 'right' });
-        put(T, agi, X(370, 480), G, { look: 'run', to: 'right' }); put(T, dog, X(500, 560), G, { look: 'nose', to: 'right' });
+        put(T, nuna, 180, G, { look: 'run', to: 'right' }); put(T, oppa, 280, G, { look: 'run', to: 'right' });
+        put(T, agi, 370, G, { look: 'run', to: 'right' }); put(T, dog, 500, G, { look: 'nose', to: 'right' });
         const trail = el('path', { d: 'M520 410 C600 360 640 300 720 260 S860 170 920 150', fill: 'none', stroke: '#E87FA8', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-dasharray': '2 16', opacity: .85 }, T.bg);
         trail.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -72 }], { duration: 1200, iterations: Infinity });
       },
       '03_chimney'() {
         RS.cl = SKYR.map(([, , shape]) => mk(T, { c: ['cloud_white', 140], s: ['cloud_' + shape, 150] }, false));
-        put(T, nuna, X(250, 390), G, { look: 'lookup', to: 'right' }); put(T, oppa, X(345, 455), G, { look: 'lookup', to: 'right' });
-        put(T, agi, X(430, 525), G, { look: 'point', to: 'right' }); put(T, dog, X(160, 600), G, { look: 'lookup', to: 'right' });
+        put(T, nuna, 250, G, { look: 'lookup', to: 'right' }); put(T, oppa, 345, G, { look: 'lookup', to: 'right' });
+        put(T, agi, 430, G, { look: 'point', to: 'right' }); put(T, dog, 160, G, { look: 'lookup', to: 'right' });
         RS.cl.forEach(hide);
       },
       '04_door'() {
-        put(T, nuna, X(330, 520), G, { look: 'lookup', to: 'right' }); put(T, oppa, X(430, 590), G, { look: 'lookup', to: 'right' });
-        put(T, agi, X(520, 650), G, { look: 'lookup', to: 'right' }); put(T, dog, X(700, 760), G, { look: 'nose', to: 'right' });
+        put(T, nuna, 330, G, { look: 'lookup', to: 'right' }); put(T, oppa, 430, G, { look: 'lookup', to: 'right' });
+        put(T, agi, 520, G, { look: 'lookup', to: 'right' }); put(T, dog, 700, G, { look: 'nose', to: 'right' });
       },
       '05_belt_v2'() {
-        put(T, oppa, X(240, 300), G, { look: 'reach', to: 'right' }); put(T, nuna, X(400, 420), G, { look: 'lookup', to: 'right' });
-        put(T, agi, X(520, 500), G, { look: 'clap', to: 'right' }); put(T, dog, X(130, 230), G, { look: 'sniff', to: 'right' });
+        put(T, oppa, 240, G, { look: 'reach', to: 'right' }); put(T, nuna, 400, G, { look: 'lookup', to: 'right' });
+        put(T, agi, 520, G, { look: 'clap', to: 'right' }); put(T, dog, 130, G, { look: 'sniff', to: 'right' });
         RS.drops = [];
       },
       '06_press_v2'() {
-        put(T, oppa, X(205, 330), G, { look: 'press', to: 'right' }); put(T, nuna, X(110, 270), G, { look: 'clap', to: 'right' });
-        put(T, agi, X(820, 650), G, { look: 'point', to: 'left' }); put(T, dog, X(730, 600), G, { look: 'lookup', to: 'left' });
+        put(T, oppa, 205, G, { look: 'press', to: 'right' }); put(T, nuna, 110, G, { look: 'clap', to: 'right' });
+        put(T, agi, 820, G, { look: 'point', to: 'left' }); put(T, dog, 730, G, { look: 'lookup', to: 'left' });
         RS.shapes = ['rabbit', 'whale', 'dog'].map(sh => { const c = one(T, 'cloud_' + sh, 110); hide(c); return c; });
       },
       '07_button_v2'(n) {
         if (n === 1) {
-          put(T, agi, X(250, 260), G, { look: 'lookup', to: 'left' }); put(T, nuna, X(370, 360), G, { look: 'lookup', to: 'left' });
-          put(T, oppa, X(460, 430), G, { look: 'lookup', to: 'left' }); put(T, dog, X(600, 500), G, { look: 'wag', to: 'right' });
-          RS.dc = one(T, 'cloud_dog', 120); put(T, RS.dc, X(660, 560), 360);
+          put(T, agi, 250, G, { look: 'lookup', to: 'left' }); put(T, nuna, 370, G, { look: 'lookup', to: 'left' });
+          put(T, oppa, 460, G, { look: 'lookup', to: 'left' }); put(T, dog, 600, G, { look: 'wag', to: 'right' });
+          RS.dc = one(T, 'cloud_dog', 120); put(T, RS.dc, 660, 360);
           return;
         }
         put(T, baby, 520, 330, { look: 'wide', to: 'right', s: 1 });
-        put(T, nuna, X(250, 390), G, { look: 'wave', to: 'right' }); put(T, agi, X(340, 445), G, { look: 'wave', to: 'right' });
-        put(T, oppa, X(430, 505), G, { look: 'lookup', to: 'right' }); put(T, dog, X(600, 620), G, { look: 'bark', to: 'right' });
+        put(T, nuna, 250, G, { look: 'wave', to: 'right' }); put(T, agi, 340, G, { look: 'wave', to: 'right' });
+        put(T, oppa, 430, G, { look: 'lookup', to: 'right' }); put(T, dog, 600, G, { look: 'bark', to: 'right' });
       },
       '08_tank_room'() {
-        put(T, nuna, X(110, 400), G, { look: 'tiptoe', to: 'right' }); put(T, oppa, X(200, 455), G, { look: 'tiptoe', to: 'right' });
-        put(T, agi, X(280, 505), G, { look: 'lookup', to: 'right' }); put(T, dog, X(380, 380), G, { look: 'sniff', to: 'right' });
+        put(T, nuna, 110, G, { look: 'tiptoe', to: 'right' }); put(T, oppa, 200, G, { look: 'tiptoe', to: 'right' });
+        put(T, agi, 280, G, { look: 'lookup', to: 'right' }); put(T, dog, 380, G, { look: 'sniff', to: 'right' });
         RS.darks = [650, 760, 870].map((x, i) => { const d = one(T, ['dark_drink', 'dark_drink2', 'dark_drink3'][i], [150, 130, 115][i]); put(T, d, x, 222, { s: .85 }); return d; });
       },
       '09_bell_room'(n) {
-        put(T, nuna, X(430, 500), G, { look: 'lookup', to: 'right' }); put(T, oppa, X(520, 560), G, { look: 'lookup', to: 'right' });
-        put(T, agi, X(600, 620), G, { look: 'lookup', to: 'right' }); put(T, dog, X(330, 440), G, { look: 'lookup', to: 'left' });
+        put(T, nuna, 430, G, { look: 'lookup', to: 'right' }); put(T, oppa, 520, G, { look: 'lookup', to: 'right' });
+        put(T, agi, 600, G, { look: 'lookup', to: 'right' }); put(T, dog, 330, G, { look: 'lookup', to: 'left' });
         if (n === 1) RS.march = [0, 1, 2].map(i => { const d = one(T, ['dark_march', 'dark_march2', 'dark_march3'][i], [140, 120, 105][i]); put(T, d, 640 + i * 110, 300, { s: .8 }); return d; });
-        else put(T, baby, X(110, 300), G - 10, { look: 'huddle', to: 'right' });
+        else put(T, baby, 110, G - 10, { look: 'huddle', to: 'right' });
       },
       '10_corner_close'() {
-        put(T, baby, 470, 405, { look: 'huddle', to: 'right', s: 1.2 }); /* 2026-11-02 싱크: 손·혀가 닿게 낮춤 */ put(T, agi, X(330, 360), G, { look: 'pet', to: 'right' });
-        put(T, nuna, X(680, 600), G, { look: 'lookup', to: 'left' }); put(T, oppa, X(800, 640), G, { look: 'lookup', to: 'left' });
+        put(T, baby, 470, 405, { look: 'huddle', to: 'right', s: 1.2 }); /* 2026-11-02 싱크: 손·혀가 닿게 낮춤 */ put(T, agi, 330, G, { look: 'pet', to: 'right' });
+        put(T, nuna, 680, G, { look: 'lookup', to: 'left' }); put(T, oppa, 800, G, { look: 'lookup', to: 'left' });
       },
       '12_storm'() {
         const big = one(T, 'dark_bump', 150); put(T, big, 760, 210);
         put(T, baby, 420, 170, { look: 'up', to: 'right' });
-        put(T, nuna, X(380, 430), G, { look: 'lookup', to: 'right' }); put(T, oppa, X(470, 490), G, { look: 'lookup', to: 'right' });
-        put(T, agi, X(550, 545), G, { look: 'lookup', to: 'right' }); put(T, dog, X(680, 600), G, { look: 'wag', to: 'left' });
+        put(T, nuna, 380, G, { look: 'lookup', to: 'right' }); put(T, oppa, 470, G, { look: 'lookup', to: 'right' });
+        put(T, agi, 550, G, { look: 'lookup', to: 'right' }); put(T, dog, 680, G, { look: 'wag', to: 'left' });
         startRain(0, 1000, -20, 14);
       },
       '13_rain'() {
-        put(T, nuna, X(250, 380), G, { look: 'lookup', to: 'right' }); put(T, oppa, X(420, 450), G, { look: 'lookup', to: 'right' });
-        put(T, agi, X(580, 520), G, { look: 'lookup', to: 'right' }); put(T, dog, X(740, 610), G, { look: 'lookup', to: 'left' });
+        put(T, nuna, 250, G, { look: 'lookup', to: 'right' }); put(T, oppa, 420, G, { look: 'lookup', to: 'right' });
+        put(T, agi, 580, G, { look: 'lookup', to: 'right' }); put(T, dog, 740, G, { look: 'lookup', to: 'left' });
         RS.rd = 0;
       },
       '14_soil_v2'() {
-        put(T, baby, X(780, 620), 120, { look: 'sorry', to: 'left' });
-        put(T, dog, X(720, 640), G + 20, { look: 'sniff', to: 'left' }); /* 2026-11-02 싱크: 이현이와 겹치지 않게 */
-        put(T, nuna, X(175, 300), G + 20, { look: 'crouch', to: 'right' }); put(T, agi, X(250, 330), G + 30, { look: 'crouch', to: 'right' }); put(T, oppa, X(830, 700), G + 20, { look: 'crouch', to: 'left' }); /* 2026-11-02 싱크: 화면 끝에 잘리던 삼남매를 안쪽으로 */
+        put(T, baby, 780, 120, { look: 'sorry', to: 'left' });
+        put(T, dog, 720, G + 20, { look: 'sniff', to: 'left' }); /* 2026-11-02 싱크: 이현이와 겹치지 않게 */
+        put(T, nuna, 175, G + 20, { look: 'crouch', to: 'right' }); put(T, agi, 250, G + 30, { look: 'crouch', to: 'right' }); put(T, oppa, 830, G + 20, { look: 'crouch', to: 'left' }); /* 2026-11-02 싱크: 화면 끝에 잘리던 삼남매를 안쪽으로 */
         startRain(0, 1000, -20, 6);
       },
       '15_rainbow_v2'() {
         skyDrift([[90, 110, 120, .2, .9], [60, 80, 150, .75, .85]]);
-        put(T, baby, X(820, 640), 150, { look: 'sorry', to: 'left' });
-        put(T, nuna, X(330, 380), G, { look: 'point', to: 'right' }); put(T, oppa, X(420, 440), G, { look: 'clap', to: 'right' });
-        put(T, agi, X(500, 500), G, { look: 'jump', to: 'right' }); put(T, dog, X(620, 580), G, { look: 'sniff', to: 'right' });
+        put(T, baby, 820, 150, { look: 'sorry', to: 'left' });
+        put(T, nuna, 330, G, { look: 'point', to: 'right' }); put(T, oppa, 420, G, { look: 'clap', to: 'right' });
+        put(T, agi, 500, G, { look: 'jump', to: 'right' }); put(T, dog, 620, G, { look: 'sniff', to: 'right' });
       },
     };
     const RA = {
@@ -409,16 +523,14 @@
         stopAmb(.6);
         { const ra = { '01_road': ['birds_chirp_1', .15], '03_chimney': ['steam_hiss', .12], '05_belt_v2': ['water_drip', .12], '13_rain': ['rain_1', .18], '15_rainbow_v2': ['birds_chirp_2', .15] }[key]; if (ra) { const kk = rTag; if (!amb(ra[0], { vol: ra[1], dur: 4, fadeIn: 1 })) setTimeout(() => { if (rTag === kk) amb(ra[0], { vol: ra[1], dur: 3, fadeIn: 1 }); }, 1500); } } // 장소 소리는 작게, 잠깐만
         allHide();
-        let cx = RCX[key] || 500;
-        if (key === '09_bell_room' && n === 2 && P) cx = 500;
-        if (key === '07_button_v2' && n === 2) cx = 560;
-        scene(key === '01_road' && n === 2 ? '16_road_bloom' : key, cx);
+        scene(key === '01_road' && n === 2 ? '16_road_bloom' : key);
         (RLAY[key] || (() => {}))(n);
+        rView = (RVIEW[key] || (() => null))(n); if (rView) rView();   // 세로: 그 장면 첫 시점
       },
-      cam(a) { if (a === 'wide') { if (inst()) camSnap(P ? (RCX[rTag.replace(/\d$/, '')] || 500) : 500, 280, 1); } else { const [x, y, z] = String(a).split(',').map(Number); inst() ? camSnap(x, y, z || 1) : T.camTo(x, y, z || 1, 800); } },
+      cam(a) { if (a === 'wide') { if (inst()) { camSnap(500, 280, 1); if (rView) rView(); } } else { const [x, y, z] = String(a).split(',').map(Number); inst() ? camSnap(x, y, z || 1) : T.camTo(x, y, z || 1, 800); } },
       kid(id, verb, a1, a2) {
         const k = RK[id]; if (!k) return console.warn('[read] kid 모름', id);
-        if (verb === 'look') return k.look(k.looks[a1] ? a1 : 'lookup', a2);
+        if (verb === 'look') { k.look(k.looks[a1] ? a1 : 'lookup', a2); keepIn(k); return; }
         if (verb === 'hop') return k.hop(id === 'agi' ? 24 : 18, 340);
         console.warn('[read] kid 동사 모름', verb);
       },
@@ -426,7 +538,7 @@
         if (verb === 'look') { kids.forEach(k => k.look(k.looks[a1] ? a1 : (a1 === 'wave' ? 'clap' : 'lookup'), a2)); return; }   // 이현이는 손 흔들기 그림이 없어 손뼉으로
         if (verb !== 'walk') return console.warn('[read] kids 동사 모름', verb);
         const [x, ms] = String(a1).split(',').map(Number);
-        if (rTag === '02_hill1') { return Promise.all(kids.map(k => k.move(k.x + 200, G - 40, ms || 2000, 'linear'))); }
+        if (rTag === '02_hill1') { rSee([at(nuna, nuna.x + 200), at(agi, agi.x + 200)], null, ms || 2000, { skip: kids }); return Promise.all(kids.map(k => k.move(k.x + 200, G - 40, ms || 2000, 'linear'))); }
         if (rTag === '04_door1') {   // 열린 문 틈으로 걸어 들어가 어둠 속으로 사라진다 (개는 먼저)
           const DX = 723, DOORY = 428, my = live();
           const enter = async (k, xx, wait) => {
@@ -436,6 +548,7 @@
               { transform: `translate(${DX}px,${DOORY}px) scale(${f * s0 * .5},${s0 * .5})`, opacity: 0 }], { duration: 1300, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => { /* 장면이 넘어가 취소됨 */ });
             hide(k);
           };
+          rSee([[DX - 110, DX + 70]], [agi], 1500, { skip: [...kids, dog] });
           enter(dog, DX - 10, 0); kids.forEach((k, i) => enter(k, DX - 25 + i * 22, 900 + i * 450));
           return;
         }
@@ -443,27 +556,29 @@
           const my = live(); kids.forEach((k, i) => k.move(1100 + i * 60, G, 1500 + i * 150, 'ease-in').then(() => { if (my()) hide(k); })); return;
         }
         if (rTag === '01_road2') {   // 왔던 길로 집에: 꿀떡이는 앞서 달리고 다현·이현이 뒤따른다 (은우는 손 흔들며 서 있다)
-          dog.move(X(105, 300), G, 3800, 'linear'); nuna.move(X(225, 370), G, ms || 2500, 'linear'); oppa.move(X(325, 430), G, ms || 2500, 'linear'); return;
+          rSee([at(nuna, 225), agi], [at(dog, 105)], 2500, { skip: [dog, nuna, oppa] });
+          dog.move(105, G, 3800, 'linear'); nuna.move(225, G, ms || 2500, 'linear'); oppa.move(325, G, ms || 2500, 'linear'); return;
         }
         kids.forEach(k => k.move(x, G, ms || 1500));
       },
       dog(verb, a1, a2) {
-        if (!onS(dog) && verb === 'look') { put(T, dog, X(580, 520), G, { look: a1, to: a2 || 'left' }); if (!inst()) fadeIn(dog, 300); return; }
-        if (verb === 'look') return dog.look(a1, a2);
+        if (!onS(dog) && verb === 'look') { put(T, dog, 580, G, { look: a1, to: a2 || 'left' }); if (!inst()) fadeIn(dog, 300); return; }
+        if (verb === 'look') { dog.look(a1, a2); if (rTag === '01_road2' && a1 === 'nose') rSee([dog], [nuna], 1000); else keepIn(dog); return; }
         if (verb === 'hop') return dog.hop(10, 260);
         if (verb === 'sneeze') { const hx = RS.HOLE3 || 700, hy = RS.HOLEY || 303; for (let k = 0; k < 5; k++) puff(hx + 20 - k * 10, hy - k * 8); T.pop(dog.x + 20, dog.y - 280, tr('에취!')); return; }
         if (verb === 'walk') {
           const [x, , ms] = String(a1).split(',').map(Number);
-          if (rTag === '02_hill1') { const my = live(); dog.move(X(1180, 780), 330, ms + 400, 'ease-in').then(() => { if (my()) hide(dog); }); return; }
+          if (rTag === '02_hill1') { const my = live(); rSee([[560, 1000]], null, 2000); dog.move(1180, 330, ms + 400, 'ease-in').then(() => { if (my()) hide(dog); }); return; }
           if (rTag === '06_press_v21') {   // 강아지 구름이 바닥으로 내려와 꿀떡이와 코끝을 맞댄다 (2026-11-02 싱크, 놀이판과 같게)
             const dcl = RS.shapes && RS.shapes[2];
             if (!dcl || !onS(dcl)) { RS.HOLE3 = 628; return dog.move(628 + 85, G, ms || 900); }
-            const DCX = X(560, 470), dcw = 110 * (ASP.cloud_dog || 1.2), dw = DOGH.nose * (ASP.dog_nose || 1.3);
+            const DCX = 560, dcw = 110 * (ASP.cloud_dog || 1.2), dw = DOGH.nose * (ASP.dog_nose || 1.3);
             dcl.pos.getAnimations().forEach(an => an.cancel()); dcl.flip = -1; dcl.place(dcl.x, dcl.y); RS.HOLE3 = DCX; RS.HOLEY = G - 68;
             if (dog.cur !== 'nose') dog.look('nose', 'left');
+            rSee([[DCX - dcw / 2, DCX + dcw / 2], at(dog, DCX + dcw / 2 + dw / 2 - 26)], null, 900, { skip: [dog] });
             return Promise.all([dcl.move(DCX, G - 8, ms || 900, 'ease-in-out'), dog.move(DCX + dcw / 2 + dw / 2 - 26, G, ms || 900)]);
           }
-          if (rTag === '09_bell_room2') return dog.move(baby.x + 120, G, ms || 1600, 'linear');
+          if (rTag === '09_bell_room2') { rSee([baby, at(dog, baby.x + 120)], null, 1200, { skip: [dog] }); return dog.move(baby.x + 120, G, ms || 1600, 'linear'); }
           return dog.move(x, G, ms || 1000);
         }
         console.warn('[read] dog 동사 모름', verb);
@@ -471,13 +586,15 @@
       sky() { /* 하늘 구름은 장면을 차릴 때 이미 떠다닌다 */ },
       chimney(verb) {
         if (verb === 'steam') {
+          if (!inst()) rSee([[C0R[0] - 60, C0R[0] + 60]], [agi], 1300);   // 세로: 김이 나는 굴뚝 쪽으로(장면을 차리는 동안 부른 첫 번째는 cam:wide 가 아이들 쪽으로 되돌린다)
           if (RS.steam) return; RS.steam = 1;
           chimneyLoop(C0R, ctlR(FARR), FARR, { s1: 2.4 }); return;
         }
         if (verb === 'cloud') {   // 김 덩이가 줄지어 올라 하늘 세 곳에서 구름이 된다 (한 번 눌러 둔 것처럼 저절로)
           if (!RS.cl) return;
           const my = live();
-          (async () => { for (let i = 1; i <= 3 && my(); i++) { T.pop(C0R[0] + 70, C0R[1] + 60, tr(['폴폴', '뭉게', '퐁!'][i - 1])); const [tx, ty] = SKYR[i - 1]; smokeToCloud(RS.cl[i - 1], C0R, ctlR([tx, ty]), [tx, ty], 3200 + i * 300, CSR, i === 1); await sleep(600); } })();
+          const SW = 140 * (ASP.cloud_white || 1.58) / 2;
+          (async () => { for (let i = 1; i <= 3 && my(); i++) { T.pop(C0R[0] + 70, C0R[1] + 60, tr(['폴폴', '뭉게', '퐁!'][i - 1])); const [tx, ty] = SKYR[i - 1]; rSee([[tx - SW, tx + SW]], i === 1 ? [[C0R[0] - 30, C0R[0] + 30]] : null, 1500); smokeToCloud(RS.cl[i - 1], C0R, ctlR([tx, ty]), [tx, ty], 3200 + i * 300, CSR, i === 1); await sleep(600); } })();
           return;
         }
       },
@@ -487,7 +604,7 @@
         (async () => {
           for (let i = 0; i < 3 && my(); i++) {
             if (i > 0) await sleep(400);
-            const c = RS.cl[i]; morph(c, 's'); c.hop(14, 360); popSfx(T); puff(c.x, c.y - 70 * CSR); T.pop(c.x, c.y + 30, tr(SKYR[i][3]));
+            const c = RS.cl[i]; rSee([c], [kids[i]], 600); morph(c, 's'); c.hop(14, 360); popSfx(T); puff(c.x, c.y - 70 * CSR); T.pop(c.x, c.y + 30, tr(SKYR[i][3]));
             kids[i].look('jump'); kids[i].hop(16, 320); await sleep(500); kids[i].look('lookup');
           }
         })();
@@ -495,7 +612,8 @@
       door() { AudioFX.sfx('creak') || popSfx(T); },
       belt(verb) {
         if (verb !== 'drops') return;
-        const my = live(), FX = 198, FY = 222, BY = 300, DX0 = X(FX, 250), DH = 100;
+        const my = live(), FX = 198, FY = 222, BY = 300, DX0 = FX, DH = 100;
+        rSee([[DX0 - 80, DX0 + 80]], [oppa], 900);
         (async () => {
           for (let i = 1; i <= 3 && my(); i++) {
             const d = one(T, 'prop_drop', DH); put(T, d, DX0, FY + 62); fadeIn(d, 300); RS.drops.push(d);
@@ -510,6 +628,7 @@
         if (verb !== 'blow') return;
         (RS.drops || []).forEach(d => d.pos.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }));
         const cloud = one(T, 'cloud_white', 40); put(T, cloud, 680, 310); hide(cloud); RS.cloud = cloud;
+        rSee([nuna, [360, 560]], null, 1000);
         AudioFX.sfx('blow') || T.tone([300, 200], .3, { vol: .08 });
       },
       cloud(verb, n) {
@@ -522,6 +641,7 @@
           T.pop(680, BY - sizes[i - 1] - 30, tr(['뭉게', '뭉게뭉게', '뭉게뭉게뭉게!'][i - 1]));
         };
         if (+n === 1) {   // 한 줄을 읽는 동안 세 단계로 커진다 (2·3 은 시간 맞춰 저절로)
+          { const cw = 160 * (ASP.cloud_white || 1.58) / 2; rSee([[680 - cw, 680 + cw]], [nuna], 1000); }
           const my = live(); step(1);
           setTimeout(() => { if (my()) step(2); }, 1100); setTimeout(() => { if (my()) step(3); }, 2200);
           setTimeout(() => { if (my()) { popSfx(T); puff(680, 230); T.pop(680, 90, tr('퐁!')); } }, 3200);
@@ -530,6 +650,7 @@
       press(shape) {
         const i = { rabbit: 1, whale: 2, puppy: 3 }[shape]; if (!i || !RS.shapes) return;
         const HOLES = [[378, 206], [500, 219], [628, 219]], BELT = 343, c = RS.shapes[i - 1], [hx, hy] = HOLES[i - 1], my = live();
+        if (i === 1) rSee([[318, 708]], [oppa], 1000);
         oppa.hop(8, 220); elfx('el_cloud_press', .9, () => AudioFX.sfx('bonk') || popSfx(T)); T.shake();
         put(T, c, hx, hy + 40, { s: .35 });
         c.pos.animate([{ transform: `translate(${hx}px,${hy + 40}px) scale(.35)`, opacity: .4 }, { transform: `translate(${hx}px,${hy + 95}px) scale(.8)`, opacity: 1, offset: .55 },
@@ -539,17 +660,17 @@
           T.pop(hx, BELT - 150, tr(['토끼!', '고래!', '강아지!'][i - 1]));
         }).catch(() => {});
       },
-      button() { agi.look('press', 'left'); elfx('el_cloud_press', .9, () => AudioFX.sfx('bonk') || popSfx(T)); T.shake(); },
+      button() { rSee([agi, [84, 224]], null, 800); agi.look('press', 'left'); elfx('el_cloud_press', .9, () => AudioFX.sfx('bonk') || popSfx(T)); T.shake(); },
       flue(verb, who) {
         const FLX = 771, FLY = 400, my = live();
         if (verb !== 'up') return;
         if (who === 'puppy' && RS.dc) {
-          const dc = RS.dc, sx = dc.x, sy = dc.y; AudioFX.sfx('whoosh') || popSfx(T);
+          const dc = RS.dc, sx = dc.x, sy = dc.y; AudioFX.sfx('whoosh') || popSfx(T); rSee([dc, [FLX - 50, FLX + 50]], null, 1400);
           dc.pos.animate([{ transform: `translate(${sx}px,${sy}px) scale(1)`, opacity: 1 }, { transform: `translate(${(sx + FLX) / 2}px,${sy + 10}px) scale(.8) rotate(-8deg)`, opacity: 1, offset: .45 },
             { transform: `translate(${FLX}px,${FLY + 10}px) scale(.15)`, opacity: 0 }], { duration: 1600, easing: 'ease-in', fill: 'forwards' }).finished.then(() => { if (my()) { hide(dc); T.pop(FLX, 120, tr('퐁!')); } }, () => {});
         }
         if (who === 'baby') {
-          baby.look('up', 'right'); AudioFX.sfx('whoosh') || popSfx(T);
+          baby.look('up', 'right'); AudioFX.sfx('whoosh') || popSfx(T); rSee([baby, [FLX - 50, FLX + 50]], null, 1400);
           const sx = baby.x, sy = baby.y;
           baby.pos.animate([{ transform: `translate(${sx}px,${sy}px) scale(1)`, opacity: 1 }, { transform: `translate(${(sx + FLX) / 2}px,${sy - 20}px) scale(.8)`, opacity: 1, offset: .45 },
             { transform: `translate(${FLX}px,${FLY + 10}px) scale(.15)`, opacity: 0 }], { duration: 1600, easing: 'ease-in', fill: 'forwards' }).finished.then(() => { if (my()) hide(baby); }, () => {});
@@ -557,11 +678,11 @@
       },
       tank(verb) {
         if (verb !== 'drink' || !RS.darks) return;
-        const my = live();
+        const my = live(); rSee([RS.darks[0], RS.darks[2]], null, 1300);
         (async () => { for (let i = 0; i < 3 && my(); i++) { const d = RS.darks[i]; d.setScale(1.05); d.place(d.x, d.y); d.hop(6, 300); AudioFX.sfx('gulp') || popSfx(T); await sleep(600); } })();
       },
       bell() {
-        const my = live();
+        const my = live(); rSee([[732, 852]], [agi], 900);
         (async () => { for (let k = 0; k < 3 && my(); k++) { AudioFX.sfx('bell') || T.tone([880], .3, { vol: .1 }); await sleep(380); } })();
       },
       darks(verb) {
@@ -570,16 +691,17 @@
         RS.march.forEach((d, i) => d.move(1060 + i * 60, 300, 2200 + i * 200, 'ease-in').then(() => { if (my()) hide(d); }));
       },
       baby(verb) {
-        if (verb === 'curl') { if (!onS(baby)) { put(T, baby, X(110, 300), G - 10, { look: 'huddle', to: 'right' }); } else baby.look('huddle'); return; }
+        if (verb === 'curl') { if (!onS(baby)) { put(T, baby, 110, G - 10, { look: 'huddle', to: 'right' }); } else baby.look('huddle'); rSee([baby], [dog], 0); return; }
         if (verb === 'eyes') { morph(baby, 'wide'); baby.hop(12, 360); return; }
         if (verb === 'up') { baby.look('up', 'right'); return; }
         if (verb === 'pet') {
           const my = live();
+          rSee([agi, baby], null, 800);
           (async () => { for (let i = 1; i <= 3 && my(); i++) { baby.hop(6, 260); agi.hop(8, 260); popSfx(T); T.pop(baby.x + 30, baby.y - 230, tr(['살살', '쓰담', '토닥'][i - 1])); await sleep(600); } })();
           return;
         }
         if (verb === 'white') {   // 남은 비를 톡톡 내리며 조금씩 작아지고 옅어져 하얀 아기 구름만 남는다
-          const my = live();
+          const my = live(); rSee([baby], [dog], 900);
           startRain(baby.x - 50, baby.x + 50, baby.y - 10, 8);
           const bx = baby.x, by = baby.y, s0 = baby.scale || 1;
           baby.pos.animate([{ transform: `translate(${bx}px,${by}px) scale(${s0})`, opacity: 1 }, { transform: `translate(${bx}px,${by - 10}px) scale(${s0 * .55})`, opacity: .85 }], { duration: 3200, easing: 'ease-in-out', fill: 'forwards' });
@@ -589,20 +711,21 @@
       },
       storm(verb) {
         if (verb === 'bump') {
-          baby.move(620, 190, 900, 'ease-in'); const my = live();
+          rSee([at(baby, 620), [649, 871]], null, 900, { skip: [baby] }); baby.move(620, 190, 900, 'ease-in'); const my = live();
           setTimeout(() => { if (my()) { T.shake(); AudioFX.sfx('bonk') || popSfx(T); morph(baby, 'sorry'); } }, 900);
           return;
         }
         if (verb === 'flash') {
           const fl = el('rect', { x: -40, y: -24, width: 1080, height: 620, fill: '#fff', opacity: 0 }, T.fx);
           fl.animate([{ opacity: 0 }, { opacity: .85 }, { opacity: 0 }, { opacity: .5 }, { opacity: 0 }], { duration: 700 }).onfinish = () => fl.remove();
-          T.shake(); T.pop(500, 150, tr('번쩍!'), '#E8A317');
+          T.shake(); T.pop(inViewX(500), 150, tr('번쩍!'), '#E8A317');
         }
       },
       async cut(k) {
         if (k === 'hug') {
           await T.cutImage([{ src: jsrc('cut_hug'), sfx: 'swish', hold: 3000 }], { hold: 3000 });
-          put(T, nuna, X(440, 450), G, { look: 'hug', to: 'right' }); put(T, oppa, X(520, 510), G, { look: 'hug', to: 'left' }); put(T, agi, X(480, 480), G + 6, { look: 'hug', to: 'right' });
+          put(T, nuna, 440, G, { look: 'hug', to: 'right' }); put(T, oppa, 520, G, { look: 'hug', to: 'left' }); put(T, agi, 480, G + 6, { look: 'hug', to: 'right' });
+          rSee([nuna, oppa], [dog], 0);
           return;
         }
         if (k === 'rainbow') await T.cutImage([{ src: jsrc('cut_rainbow'), sfx: 'sparkle', hold: 2600 }], { hold: 2600 });
@@ -610,8 +733,8 @@
       rain(verb) {
         if (verb === 'start') { RS.rd = 0; return; }
         if (verb !== 'drops') return;
-        const i = RS.rd = (RS.rd || 0) + 1, d = one(T, 'prop_drop', 46), x = X(330 + (i - 1) * 170, 400 + (i - 1) * 50);
-        put(T, d, x, 160); fadeIn(d, 300);
+        const i = RS.rd = (RS.rd || 0) + 1, d = one(T, 'prop_drop', 46), x = 330 + (i - 1) * 170;
+        put(T, d, x, 160); fadeIn(d, 300); rSee([[x - 30, x + 30]], [oppa], 600);
         setTimeout(() => { d.pos.animate([{ transform: `translate(${x}px,160px)` }, { transform: `translate(${x}px,${G}px)`, opacity: 0 }], { duration: 600, easing: 'ease-in', fill: 'forwards' }); }, 300);
         AudioFX.sfx('ding') || popSfx(T); startRain(0, 1000, -20, [4, 10, 24][Math.min(i, 3) - 1]);
       },
@@ -621,7 +744,7 @@
       },
       soil(verb) {
         const my = live();
-        const PX = x => P ? Math.round(500 + (x - 500) * .44) : x;
+        const PX = x => x;   // 세로도 가로 자리 그대로(2026-12-08)
         const HOLE = 492, BACK = 452, FRONT = 546;
         const behind = baby.pos;
         const sprout = (key, x, y, s = 1, ms = 600) => {
@@ -630,6 +753,7 @@
           return p;
         };
         const plant = (k, x, y, s) => sprout(one(T, 'prop_' + (FLW.includes(k) ? 'flower_' + k : k), PH[k]), x, y, s);
+        if (verb === 'sprout' || verb === 'flower') rSee([[300, 710]], null, 900);
         if (verb === 'sprout') {
           const ORDER = [[505, 'sunflower'], [354, 'tulip_red'], [657, 'tulip_yellow'], [203, 'daisy_white'], [809, 'cosmos_pink']];
           const buds = RS.buds = ORDER.map(([, k], i) => mk(T, { s0: ['prop_sprout', 90], s1: [i ? 'prop_flower_bud_mix' : 'prop_bud', i ? PH.bud_mix : 120], s2: ['prop_flower_' + k, PH[k]] }, false));
@@ -650,9 +774,10 @@
           const BUSH = [[300, 'berry_bush_b'], [700, 'berry_bush'], [880, 'berry_bush']];
           const bushes = BUSH.map(([x, k]) => { const b = mk(T, { s0: ['prop_berry_green', 110], s1: ['prop_' + k, PH[k]] }, false); sprout(b, x, FRONT + 4, 1); b.look('s0'); return b; });
           setTimeout(() => { if (my()) bushes.forEach(b => morph(b, 's1')); }, 500);
+          rSee([[620, 940]], [oppa], 1000);
           const BITS = [[240, 'berry_single'], [370, 'berry_flower'], [470, 'berry_single'], [560, 'berry_flower'], [640, 'berry_single'], [770, 'berry_single']];
           (async () => { await sleep(300); for (const [x, k] of BITS) { if (!my()) return; plant(k, x, FRONT + 6, 1); await sleep(100); } })();
-          dog.move(X(745, 610), G + 20, 900);
+          dog.move(745, G + 20, 900);
           setTimeout(() => { if (my()) morph(baby, 'wide'); }, 2600);
         }
       },
@@ -662,7 +787,7 @@
         (async () => {
           for (let i = 1; i <= 7 && my(); i++) {
             const t = Math.PI * (1 - (i - .5) / 7), x = 540 + 470 * Math.cos(t), y = 380 - 320 * Math.sin(t);
-            popSfx(T); T.pop(X(x, Math.max(320, Math.min(680, x))), Math.max(70, y), tr(NAME[i - 1]), COL[i - 1]); await sleep(520);
+            rSee([[x - 70, x + 70]], null, 450); popSfx(T); T.pop(inViewX(x), Math.max(70, y), tr(NAME[i - 1]), COL[i - 1]); await sleep(520);
           }
         })();
       },
@@ -670,7 +795,7 @@
         if (n === 'pong') {
           popSfx(T, true);
           if (rTag === '15_rainbow_v21' && RS.white) { baby.hop(16, 400); T.pop(baby.x, baby.y - 140, tr('퐁!')); }
-          if (rTag === '01_road2' && RS.c2) { const my = live(); (async () => { for (let k = 0; k < 2 && my(); k++) { const C0 = RS.C0; smokeToCloud(RS.c2[k], C0, [C0[0], C0[1] - 50], [[X(720, 600), 150], [X(600, 520), 120]][k], 2400, P ? .75 : 1); await sleep(700); } })(); }
+          if (rTag === '01_road2' && RS.c2) { rSee([RS.ch, [513, 807]], [agi], 1100); const my = live(); (async () => { for (let k = 0; k < 2 && my(); k++) { const C0 = RS.C0; smokeToCloud(RS.c2[k], C0, [C0[0], C0[1] - 50], [[720, 150], [600, 120]][k], 2400, 1); await sleep(700); } })(); }
           return;
         }
         if (n === 'ding') return AudioFX.sfx('ding') || popSfx(T);
@@ -678,11 +803,11 @@
         if (n === 'whoosh') return AudioFX.sfx('whoosh') || popSfx(T);
         if (n === 'thunder') return sfx('thunder', .3) || AudioFX.sfx('boom', .35) || T.tone([110, 55], .6, { type: 'sawtooth', vol: .08 }); // 잠자리용: 천둥은 작게
         if (n === 'sneeze') return AudioFX.sfx('cork') || popSfx(T);
-        if (n === 'woof') { dog.hop(10, 260); T.pop(dog.x, dog.y - 260, tr('멍!')); return; }
-        if (n === 'sniff') { popSfx(T); dog.hop(10, 260); T.pop(dog.x + 30, dog.y - 250, tr('킁킁!')); return; }
+        if (n === 'woof') { keepIn(dog); dog.hop(10, 260); T.pop(dog.x, dog.y - 260, tr('멍!')); return; }
+        if (n === 'sniff') { keepIn(dog); popSfx(T); dog.hop(10, 260); T.pop(dog.x + 30, dog.y - 250, tr('킁킁!')); return; }
         console.warn('[read] fx 모름', n);
       },
-      pop(spec) { const [x, y, ...w] = String(spec).split(','); const px = P ? Math.max(RCX[rTag.replace(/\d$/, '')] - 170 || 330, Math.min((RCX[rTag.replace(/\d$/, '')] || 500) + 170, +x)) : +x; T.pop(px, +y, tr(w.join(','))); },
+      pop(spec) { const [x, y, ...w] = String(spec).split(','); T.pop(inViewX(+x), +y, tr(w.join(','))); },   // 세로: 지금 보이는 곳 안으로(가로는 그대로)
     };
     const READ_ACTS = RA;
     /* 읽어 주기 효과음 동사 (2026-10-28 사용자 결정: 놀이판과 같은 효과음). 대본 before/after 에 sfx:이름:음량, sfxs:이름들:간격ms:음량 으로 넣는다.
@@ -706,10 +831,11 @@
     S(async first => {
       const go = () => {
         scene('01_road'); skyDrift([[70, 150, 90, .15], [130, 110, 70, .55], [55, 90, 110, .8, .85]]);
-        put(T, nuna, X(300, 330), G, { look: 'walk', to: 'right' });
-        put(T, oppa, X(400, 420), G, { look: 'walk', to: 'right' });
-        put(T, agi, X(490, 500), G, { look: 'walk', to: 'right' });
-        put(T, dog, X(640, 600), G, { look: 'sniff', to: 'right' });
+        put(T, nuna, 300, G, { look: 'walk', to: 'right' });
+        put(T, oppa, 400, G, { look: 'walk', to: 'right' });
+        put(T, agi, 490, G, { look: 'walk', to: 'right' });
+        put(T, dog, 640, G, { look: 'sniff', to: 'right' });
+        see([nuna, agi], [dog], 0);   // 세로: 세 아이 + 되도록 꿀떡이
       };
       if (first) { go(); await T.curtain(true); } else await T.sceneCard('', go);
       amb('birds_chirp_1', { vol: .25, dur: 4 }); // 햇살 언덕 새소리
@@ -718,6 +844,7 @@
       await say('하늘에 구름이 둥실둥실.');
       nuna.look('point'); oppa.look('lookup'); agi.look('lookup');
       await say('"구름은 어디서 올까?"');
+      see([dog], [agi], 900);   // 세로: 킁킁 하는 꿀떡이
       await sleep(600); // 저절로 (2026-10-20 톡 조작 정리)
       popSfx(T); dog.hop(10, 260); T.pop(dog.x + 30, dog.y - 250, tr('킁킁!'));
       await say('꿀떡이는 땅에 코를 대고 킁킁.');
@@ -727,10 +854,11 @@
       let trail;
       await T.sceneCard('', () => {
         scene('02_hill', 420); skyDrift([[60, 120, 95, .35], [120, 90, 75, .75, .9]]);
-        put(T, nuna, X(180, 330), G, { look: 'run', to: 'right' });
-        put(T, oppa, X(280, 410), G, { look: 'run', to: 'right' });
-        put(T, agi, X(370, 480), G, { look: 'run', to: 'right' });
-        put(T, dog, X(500, 560), G, { look: 'nose', to: 'right' });
+        put(T, nuna, 180, G, { look: 'run', to: 'right' });
+        put(T, oppa, 280, G, { look: 'run', to: 'right' });
+        put(T, agi, 370, G, { look: 'run', to: 'right' });
+        put(T, dog, 500, G, { look: 'nose', to: 'right' });
+        see([nuna, dog], null, 0);
         trail = el('path', { d: 'M520 410 C600 360 640 300 720 260 S860 170 920 150', fill: 'none', stroke: '#E87FA8', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-dasharray': '2 16', opacity: .85 }, T.bg);
       });
       trail.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -72 }], { duration: 1200, iterations: Infinity });
@@ -738,10 +866,13 @@
       await sleep(600); // 저절로 (2026-10-20 톡 조작 정리)
       popSfx(T); dog.look('run', 'right');
       // 냄새 길을 따라 언덕 위까지 달려가 멈추고, 뒤돌아 꼬리를 흔들며 기다린다 (사라지지 않는다)
-      const run1 = dog.move(X(1180, 780), 330, 2600, 'ease-in').then(() => hide(dog)); // 언덕 너머로 달려 나가 보이지 않는다
+      const run1 = dog.move(1180, 330, 2600, 'ease-in').then(() => hide(dog)); // 언덕 너머로 달려 나가 보이지 않는다
+      see([[560, 1000]], null, 2400);   // 세로: 냄새 길을 따라 달려가는 꿀떡이 쪽으로
       await say('냄새를 따라 쪼르르 달려가요.');
       await run1;
+      see([nuna, agi], null, 900);   // 세로: 아이들에게 돌아온다
       await say('"같이 가자!"');
+      see([at(nuna, nuna.x + 200), at(agi, agi.x + 200)], null, 2600, { skip: kids });   // 세로: 언덕을 오르는 아이들을 따라간다(도착 자리)
       const climb = Promise.all(kids.map(k => k.move(k.x + 200, G - 40, 2600, 'linear')));
       await say('아이들은 영차, 영차 언덕을 올라요.');
       await climb;
@@ -750,20 +881,22 @@
            그 구름 셋을 톡 하면 토끼·물고기·자동차 --- */
     S(async () => {
       const C0 = [657, 124]; // 굴뚝 꼭대기 (그림에서 잰 자리)
-      const SKY = [[X(570, 610), 92, 'rabbit', '토끼!'], [X(355, 480), 140, 'fish', '물고기!'], [X(140, 350), 96, 'car', '자동차!']];
-      const CS = P ? .7 : 1; // 세로 화면은 폭이 좁아 조금 작게
+      const SKY = [[570, 92, 'rabbit', '토끼!'], [355, 140, 'fish', '물고기!'], [140, 96, 'car', '자동차!']];
+      const CS = 1; // 세로도 가로와 같은 크기(2026-12-08: 예전 세로 0.7배)
       const ctl = ([tx, ty]) => [C0[0] + 10, Math.min(ty, C0[1]) - 30]; // 곧게 솟다가 왼쪽으로 눕는다
       const cl = SKY.map(([, , shape]) => mk(T, { c: ['cloud_white', 140], s: ['cloud_' + shape, 150] }, false));
       await T.sceneCard('', () => {
         scene('03_chimney', 520);
-        put(T, nuna, X(250, 390), G, { look: 'lookup', to: 'right' });
-        put(T, oppa, X(345, 455), G, { look: 'lookup', to: 'right' });
-        put(T, agi, X(430, 525), G, { look: 'point', to: 'right' });
-        put(T, dog, X(160, 600), G, { look: 'lookup', to: 'right' });
+        put(T, nuna, 250, G, { look: 'lookup', to: 'right' });
+        put(T, oppa, 345, G, { look: 'lookup', to: 'right' });
+        put(T, agi, 430, G, { look: 'point', to: 'right' });
+        put(T, dog, 160, G, { look: 'lookup', to: 'right' });
         cl.forEach(hide);
+        see([nuna, agi], [dog], 0);
       });
-      const far = [X(120, 300), 60];
+      const far = [120, 60];
       chimneyLoop(C0, ctl(far), far, { s1: 2.4 });
+      see([[C0[0] - 60, C0[0] + 60]], [agi], 1300);   // 세로: 언덕 너머 굴뚝 쪽으로
       await say('언덕 너머에 커다란 굴뚝 하나.');
       amb('steam_hiss', { vol: .25, dur: 3 }); // 김 폴폴
       await say('굴뚝에서 하얀 김이 폴폴.');
@@ -772,8 +905,10 @@
         T.pop(C0[0] + 70, C0[1] + 60, tr(['폴폴', '뭉게', '퐁!'][i - 1]));
         const [tx, ty] = SKY[i - 1]; outs.push(smokeToCloud(cl[i - 1], C0, ctl([tx, ty]), [tx, ty], 3200 + i * 300, CS, i === 1));
       };
-      await T.ask('굴뚝을 톡!', () => T.tap(hitR(C0[0] - 45, C0[1] - 20, 90, 280), { prompt: '톡!' })); // 한 번 누르면 나머지는 저절로 (2026-10-20)
-      for (let i = 1; i <= 3; i++) { puffUp(i); await sleep(600); }
+      { const hw = HP(90); await T.ask('굴뚝을 톡!', () => T.tap(hitR(C0[0] - hw / 2, C0[1] - 20, hw, 280), { prompt: '톡!' })); } // 한 번 누르면 나머지는 저절로 (2026-10-20). 세로는 폭 86px 이상
+      /* 세로: 구름이 생기는 차례대로 굴뚝 → 토끼 자리 → 물고기 자리 → 자동차 자리로 따라간다(셋이 한 화면에 다 안 들어감) */
+      const SKYW = 140 * (ASP.cloud_white || 1.58) / 2;
+      for (let i = 1; i <= 3; i++) { puffUp(i); see([[SKY[i - 1][0] - SKYW, SKY[i - 1][0] + SKYW]], i === 1 ? [[C0[0] - 30, C0[0] + 30]] : null, 1500); await sleep(600); }
       await Promise.all(outs);
       oppa.look('clap'); agi.look('lookup');
       sfx('pop_appear', .6);
@@ -785,7 +920,10 @@
       agi.look('lookup');
       /* 세 구름 중 아무거나 하나를 누르면 된다: 구름 셋 위에 투명한 누르는 자리를 한 판으로 덮는다 (2026-10-20: 오른쪽 구름만 눌렸음) */
       const anyCloud = el('g', {}, T.world);
-      const cx = cl.slice(0, 3).map(c => c.x), cy = cl.slice(0, 3).map(c => c.y - 50 * CS), R = 95 * CS;
+      /* 세로: 지금 화면에 보이는 구름만 덮는다(화면 밖까지 이어진 누름판이 되지 않게). 가로는 셋 모두 */
+      const vis = P() ? cl.slice(0, 3).filter(c => inView([c])) : [];
+      const cs3 = vis.length ? vis : cl.slice(0, 3);
+      const cx = cs3.map(c => c.x), cy = cs3.map(c => c.y - 50 * CS), R = 95 * CS;
       el('rect', { x: Math.min(...cx) - R, y: Math.min(...cy) - R, width: Math.max(...cx) - Math.min(...cx) + 2 * R, height: Math.max(...cy) - Math.min(...cy) + 2 * R, rx: 40, fill: 'transparent' }, anyCloud); // 구름 사이 빈 곳도 눌리게 (손 힌트가 가운데를 가리킨다)
       await T.ask('하늘의 구름을 톡! 무엇이 될까요?', () => T.tap(anyCloud, { prompt: '하늘의 구름을 톡! 무엇이 될까요?' })); // 한 번 누르면 나머지는 저절로
       anyCloud.remove();
@@ -793,6 +931,7 @@
       const morphLine = say('구름이 쏙! 토끼, 물고기, 자동차로 바뀌어요.'); // 구름이 모양으로 바뀌는 첫 순간의 내레이션 (2026-10-21) — 말하는 동안 구름이 바뀐다 (2026-11-02 싱크)
       for (let i = 0; i < 3; i++) {
         if (i > 0) await sleep(400);
+        if (P() && !inView([cl[i]])) await see([cl[i]], [kids[i]], 600); else see([cl[i]], [kids[i]], 700);   // 세로: 바뀌는 구름과 그 구름을 보고 뛰는 아이
         morph(cl[i], 's'); cl[i].hop(14, 360); popSfx(T); puff(cl[i].x, cl[i].y - 70 * CS); T.pop(cl[i].x, cl[i].y + 30, tr(SKY[i][3]));
         kids[i].look('jump'); kids[i].hop(16, 320); await sleep(500); kids[i].look('lookup');
       }
@@ -801,16 +940,18 @@
     });
     /* --- 4. 커다란 문 --- */
     S(async () => {
-      const DX = X(723, 723), DOORY = 428; // 열린 문 안쪽 (어두운 틈) 가운데 · 문 안쪽 바닥
+      const DX = 723, DOORY = 428; // 열린 문 안쪽 (어두운 틈) 가운데 · 문 안쪽 바닥
       await T.sceneCard('', () => {
         scene('04_door', 700);
-        put(T, nuna, X(330, 520), G, { look: 'lookup', to: 'right' });
-        put(T, oppa, X(430, 590), G, { look: 'lookup', to: 'right' });
-        put(T, agi, X(520, 650), G, { look: 'lookup', to: 'right' });
-        put(T, dog, X(700, 760), G, { look: 'nose', to: 'right' });
+        put(T, nuna, 330, G, { look: 'lookup', to: 'right' });
+        put(T, oppa, 430, G, { look: 'lookup', to: 'right' });
+        put(T, agi, 520, G, { look: 'lookup', to: 'right' });
+        put(T, dog, 700, G, { look: 'nose', to: 'right' });
+        see([agi, dog], [nuna], 0);
       });
       await say('굴뚝 아래 커다란 문.');
       await say('여기는… 어떤 공장일까요?');
+      see([dog], [[DX - 40, DX + 40]], 900);   // 세로: 문틈에 코를 넣는 꿀떡이
       await say('꿀떡이가 문틈에 코를 쏙 밀어 넣어요.');
       await sleep(600); // 저절로 (2026-10-20 톡 조작 정리)
       AudioFX.sfx('creak') || popSfx(T);
@@ -825,6 +966,7 @@
           { transform: `translate(${DX}px,${DOORY}px) scale(${f * s0 * .5},${s0 * .5})`, opacity: 0 }], { duration: 1300, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => { /* 장면이 넘어가 취소됨 */ });
         hide(k);
       };
+      see([[DX - 110, DX + 70]], [agi], 1500, { skip: [...kids, dog] });   // 세로: 아이들이 들어가는 문
       const inn = Promise.all([enter(dog, DX - 10, 0), ...kids.map((k, i) => enter(k, DX - 25 + i * 22, 900 + i * 450))]);
       await say('아이들은 살금살금 따라 들어가요.');
       await inn;
@@ -834,12 +976,13 @@
       const FX = 198, FY = 222, HX = 540, HY = 165, BY = 300; // 깔때기 끝 · 나팔 입 · 벨트 위
       await T.sceneCard('', () => {
         scene('05_belt_v2', 400);
-        put(T, oppa, X(240, 300), G, { look: 'reach', to: 'right' });
-        put(T, nuna, X(400, 420), G, { look: 'lookup', to: 'right' });
-        put(T, agi, X(520, 500), G, { look: 'clap', to: 'right' });
-        put(T, dog, X(130, 230), G, { look: 'sniff', to: 'right' });
+        put(T, oppa, 240, G, { look: 'reach', to: 'right' });
+        put(T, nuna, 400, G, { look: 'lookup', to: 'right' });
+        put(T, agi, 520, G, { look: 'clap', to: 'right' });
+        put(T, dog, 130, G, { look: 'sniff', to: 'right' });
+        see([dog, oppa], [nuna], 0);   // 세로: 깔때기 아래 물방울과 꿀떡이·둘째
       });
-      const drops = [], DX0 = X(FX, 250), DH = 100; // 세로 화면은 왼쪽이 잘려 깔때기 아래쪽으로 당겨 보인다
+      const drops = [], DX0 = FX, DH = 100; // 세로 화면은 왼쪽이 잘려 깔때기 아래쪽으로 당겨 보인다
       // 물방울은 말하기 전에 깔때기 끝에 큼직하게 맺혀 흔들린다
       const first = one(T, 'prop_drop', DH); put(T, first, DX0, FY + 62); fadeIn(first, 400); drops.push(first);
       first.body.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(8px)' }, { transform: 'translateY(0)' }], { duration: 900, iterations: Infinity, easing: 'ease-in-out' });
@@ -862,6 +1005,7 @@
       nuna.look('blow');
       drops.forEach(d => d.pos.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }));
       const cloud = one(T, 'cloud_white', 40); put(T, cloud, 680, BY + 10); hide(cloud);
+      see([nuna, [HX - 180, HX + 20]], null, 1000);   // 세로: 바람을 부는 첫째와 바람 나팔
       await say('다현이는 후우— 바람을 불어 줘요.');
       const sizes = [70, 110, 160];
       const blowStep = i => {
@@ -871,6 +1015,7 @@
         T.pop(680, BY - sizes[i - 1] - 30, tr(['뭉게', '뭉게뭉게', '뭉게뭉게뭉게!'][i - 1]));
       };
       await T.ask('바람 나팔을 톡!', () => T.tap(hitR(HX - 180, HY - 80, 200, 160), { prompt: '톡!' })); // 한 번 누르면 나머지는 저절로 (2026-10-20)
+      { const cw = 160 * (ASP.cloud_white || 1.58) / 2; see([[680 - cw, 680 + cw]], [nuna], 1100); }   // 세로: 커지는 구름(가장 클 때 자리)
       for (let i = 1; i <= 3; i++) { blowStep(i); await sleep(600); }
       popSfx(T); puff(680, BY - 70); T.pop(680, BY - 210, tr('퐁!'));
       await say('뭉게, 뭉게뭉게, 뭉게뭉게뭉게! 퐁!');
@@ -883,11 +1028,12 @@
       let shapes;
       await T.sceneCard('', () => {
         scene('06_press_v2', 470);
-        put(T, oppa, X(205, 330), G, { look: 'press', to: 'right' });
-        put(T, nuna, X(110, 270), G, { look: 'clap', to: 'right' });
-        put(T, agi, X(820, 650), G, { look: 'point', to: 'left' });
-        put(T, dog, X(730, 600), G, { look: 'lookup', to: 'left' });
+        put(T, oppa, 205, G, { look: 'press', to: 'right' });
+        put(T, nuna, 110, G, { look: 'clap', to: 'right' });
+        put(T, agi, 820, G, { look: 'point', to: 'left' });
+        put(T, dog, 730, G, { look: 'lookup', to: 'left' });
         shapes = ['rabbit', 'whale', 'dog'].map(sh => { const c = one(T, 'cloud_' + sh, 110); hide(c); return c; });
+        see([oppa], [nuna, [HOLES[0][0] - 50, HOLES[0][0] + 50]], 0);   // 세로: 모양 틀을 누르는 둘째
       });
       await say('이현이가 모양 틀을 꾹! 눌러요.');
       const outs = [];
@@ -902,17 +1048,19 @@
           T.pop(hx, BELT - 150, tr(['토끼!', '고래!', '강아지!'][i - 1]));
         }).catch(() => {}));
       };
+      see([[HOLES[0][0] - 60, HOLES[2][0] + 80]], [oppa], 1000);   // 세로: 틀의 구멍 셋(토끼·고래·강아지)
       await sleep(500); // 저절로 (2026-10-20 톡 조작 정리)
       for (let i = 1; i <= 3; i++) { pressStep(i); await sleep(700); }
       await Promise.all(outs);
       await say('퐁! 토끼 구름. 퐁! 고래 구름.');
       await say('퐁! 이번엔 강아지 구름.');
       // 강아지 구름이 벨트에서 바닥으로 사뿐 내려와 꿀떡이 쪽을 보고, 꿀떡이가 다가가 코끝을 맞댄다 (2026-11-02 싱크: 벨트 위 구름과 바닥의 개가 멀리 떨어져 있었음)
-      const dcl = shapes[2], DCX = X(560, 470), DCY = G - 8, dcw = 110 * (ASP.cloud_dog || 1.2);
+      const dcl = shapes[2], DCX = 560, DCY = G - 8, dcw = 110 * (ASP.cloud_dog || 1.2);
       dcl.flip = -1; dcl.place(dcl.x, dcl.y);   // 그림은 왼쪽을 본다 → 뒤집어 오른쪽(꿀떡이 쪽)을 보게
       const dcDown = dcl.move(DCX, DCY, 900, 'ease-in-out');
       dog.look('nose', 'left');
       const dw = DOGH.nose * (ASP.dog_nose || 1.3);
+      see([[DCX - dcw / 2, DCX + dcw / 2], at(dog, DCX + dcw / 2 + dw / 2 - 26)], null, 900, { skip: [dog] });   // 세로: 바닥으로 내려온 강아지 구름과 다가가는 꿀떡이
       await Promise.all([dcDown, dog.move(DCX + dcw / 2 + dw / 2 - 26, G, 900)]);
       await say('꿀떡이가 강아지 구름과 코를 맞대요.');
       dog.look('sneeze', 'left'); AudioFX.sfx('cork') || popSfx(T);
@@ -926,20 +1074,22 @@
       let dc;
       await T.sceneCard('', () => {
         scene('07_button_v2', 300);
-        put(T, agi, X(250, 260), G, { look: 'lookup', to: 'left' });
-        put(T, nuna, X(370, 360), G, { look: 'lookup', to: 'left' });
-        put(T, oppa, X(460, 430), G, { look: 'lookup', to: 'left' });
-        put(T, dog, X(600, 500), G, { look: 'wag', to: 'right' });
-        dc = one(T, 'cloud_dog', 120); put(T, dc, X(660, 560), 360);
+        put(T, agi, 250, G, { look: 'lookup', to: 'left' });
+        put(T, nuna, 370, G, { look: 'lookup', to: 'left' });
+        put(T, oppa, 460, G, { look: 'lookup', to: 'left' });
+        put(T, dog, 600, G, { look: 'wag', to: 'right' });
+        dc = one(T, 'cloud_dog', 120); put(T, dc, 660, 360);
+        see([agi, [BX - 70, BX + 70]], [nuna], 0);   // 세로: 빨간 단추와 셋째
       });
       await say('구석에 커다란 빨간 단추가 있어요.');
       await say('"눌러 봐도 돼?"');
-      await T.ask('빨간 단추를 톡!', () => T.tap(hitC(BX, BYY, 70), { prompt: '빨간 단추를 톡!' }));
+      await T.ask('빨간 단추를 톡!', () => T.tap(hitC(BX, BYY, HP(140) / 2), { prompt: '빨간 단추를 톡!' }));
       agi.look('press', 'left'); elfx('el_cloud_press', .9, () => AudioFX.sfx('bonk') || popSfx(T)); T.shake();
       await say('은우가 꾹! 눌렀어요.');
       dog.look('lookup', 'right'); kids.forEach(k => k.look('lookup', 'right'));
       // 굴뚝 관 아래 입구로 빨려 들어가며 작아져 사라진다
       sfx('zip_away', .6) || popSfx(T);
+      see([dc, [FLX - 50, FLX + 50]], null, 1400);   // 세로: 굴뚝 관으로 빨려 가는 강아지 구름
       const sx = dc.x, sy = dc.y;
       const up = dc.pos.animate([{ transform: `translate(${sx}px,${sy}px) scale(1)`, opacity: 1 }, { transform: `translate(${(sx + FLX) / 2}px,${sy + 10}px) scale(.8) rotate(-8deg)`, opacity: 1, offset: .45 },
         { transform: `translate(${FLX}px,${FLY + 10}px) scale(.15)`, opacity: 0 }], { duration: 1600, easing: 'ease-in', fill: 'forwards' });
@@ -954,13 +1104,15 @@
       let darks;
       await T.sceneCard('', () => {
         scene('08_tank_room', 560);
-        put(T, nuna, X(110, 400), G, { look: 'tiptoe', to: 'right' });
-        put(T, oppa, X(200, 455), G, { look: 'tiptoe', to: 'right' });
-        put(T, agi, X(280, 505), G, { look: 'lookup', to: 'right' });
-        put(T, dog, X(380, 380), G, { look: 'sniff', to: 'right' });
+        put(T, nuna, 110, G, { look: 'tiptoe', to: 'right' });
+        put(T, oppa, 200, G, { look: 'tiptoe', to: 'right' });
+        put(T, agi, 280, G, { look: 'lookup', to: 'right' });
+        put(T, dog, 380, G, { look: 'sniff', to: 'right' });
         darks = DXS.map((x, i) => { const d = one(T, ['dark_drink', 'dark_drink2', 'dark_drink3'][i], [150, 130, 115][i]); put(T, d, x, DYY, { s: .85 }); return d; });
+        SEEX = darks; see([nuna, dog], null, 0);
       });
       await say('옆방은 어두컴컴한 먹구름 방.');
+      see([darks[0], darks[2]], null, 1300);   // 세로: 물통의 먹구름 셋
       await say('먹구름들이 커다란 물통에서 물을 마셔요.');
       const drinkStep = i => {
         const d = darks[i - 1]; d.setScale(1.05); d.place(d.x, d.y); d.hop(6, 300);
@@ -969,8 +1121,10 @@
       await sleep(500); // 저절로 (2026-10-20 톡 조작 정리)
       for (let i = 1; i <= 3; i++) { drinkStep(i); await sleep(600); }
       await say('꿀꺽, 꿀꺽, 꿀꺽. 배가 빵빵해졌어요.');
+      see([nuna], [dog], 900);   // 세로: 소곤소곤 말하는 첫째(먹구름 쪽에서 돌아온다)
       nuna.look('whisper', 'right');
       await say('"비를 만들려나 봐."');
+      see([dog], [nuna], 900);
       await say('꿀떡이는 축축한 바닥을 킁킁.');
     });
     /* --- 9. 종 · 아기 먹구름 --- */
@@ -978,31 +1132,34 @@
       const BX = 792, BYY = 100, EXIT = 1060;
       let march;
       await T.sceneCard('', () => {
-        scene('09_bell_room', 610);   // 세로: 종(792)이 화면 안에 오게 카메라를 오른쪽으로 (2026-10-22)
-        put(T, nuna, X(430, 500), G, { look: 'lookup', to: 'right' });
-        put(T, oppa, X(520, 560), G, { look: 'lookup', to: 'right' });
-        put(T, agi, X(600, 620), G, { look: 'lookup', to: 'right' });
-        put(T, dog, X(330, 440), G, { look: 'lookup', to: 'left' });
+        scene('09_bell_room');
+        put(T, nuna, 430, G, { look: 'lookup', to: 'right' });
+        put(T, oppa, 520, G, { look: 'lookup', to: 'right' });
+        put(T, agi, 600, G, { look: 'lookup', to: 'right' });
+        put(T, dog, 330, G, { look: 'lookup', to: 'left' });
         march = [0, 1, 2].map(i => { const d = one(T, ['dark_march', 'dark_march2', 'dark_march3'][i], [140, 120, 105][i]); put(T, d, 640 + i * 110, 300, { s: .8 }); return d; });
         hide(baby);
+        SEEX = march; see([[BX - 60, BX + 60]], [agi], 0);   // 세로: 종과 아이들(종이 화면 안에)
       });
-      await T.ask('종을 톡!', () => T.tap(hitC(BX, BYY, 60), { prompt: '종을 톡!' }));
+      await T.ask('종을 톡!', () => T.tap(hitC(BX, BYY, HP(120) / 2), { prompt: '종을 톡!' }));
       for (let k = 0; k < 3; k++) { AudioFX.sfx('bell') || T.tone([880], .3, { vol: .1 }); T.pop(BX - 40 + k * 30, BYY + 70 + k * 10, tr('땡!'), '#C98A2B'); await sleep(380); }
       await say('땡, 땡, 땡! 종이 울려요.');
       const out = Promise.all(march.map((d, i) => d.move(EXIT + i * 60, 300, 2200 + i * 200, 'ease-in')));
       await say('먹구름들이 줄을 서서 밖으로 나가요.');
       await out; march.forEach(hide);
-      if (P) await T.camTo(500, 280, 1, 600);   // 세로: 종 쪽에서 가운데로 되돌린다
-      put(T, baby, X(110, 300), G - 10, { look: 'huddle', to: 'right' }); fadeIn(baby, 600);
+      put(T, baby, 110, G - 10, { look: 'huddle', to: 'right' }); fadeIn(baby, 600);
+      await see([baby], [dog], 1200);   // 세로: 종 쪽에서 구석의 아기 먹구름 쪽으로
       nuna.look('crouch', 'left'); oppa.look('lookup', 'left'); agi.look('crouch', 'left');
       await say('구석에 아기 먹구름 하나가 혼자 웅크리고 있어요.');
       await say('"나는 안 나갈래. 다들 비를 싫어하잖아."');
-      const cSad = feelCard(X(330, 380), 140, 'sad', '슬퍼요'), cHappy = feelCard(X(670, 620), 140, 'happy', '기뻐요');
+      /* 마음 카드: 가로는 330·670 그대로. 세로는 지금 보이는 화면(아기 먹구름 쪽) 가운데에서 양옆으로 — 두 장이 다 화면 안에 */
+      const cv = camAim(), cOff = P() ? Math.min(170, T.viewWidth() / cv.z * .24) : 170, cC = P() ? cv.c : 500;
+      const cSad = feelCard(cC - cOff, 140, 'sad', '슬퍼요'), cHappy = feelCard(cC + cOff, 140, 'happy', '기뻐요');
       sfx('question', .6);
       await T.ask('아기 먹구름은 지금 어떤 마음일까요?', () => T.choose([{ key: 'sad', el: cSad, ok: true }, { key: 'happy', el: cHappy, ok: false }],
         { prompt: '아기 먹구름은 지금 어떤 마음일까요?', where: '혼자 웅크리고 있어요. 슬픈 것 같아요.', who: '슬퍼요를 톡!' }));
       cSad.remove(); cHappy.remove();
-      dog.look('sniff', 'left'); const near = dog.move(baby.x + 120, G, 1600, 'linear');
+      dog.look('sniff', 'left'); see([baby, at(dog, baby.x + 120)], null, 1200, { skip: [dog] }); const near = dog.move(baby.x + 120, G, 1600, 'linear');
       await say('꿀떡이가 살금살금 다가가요.');
       await near;
     });
@@ -1011,10 +1168,11 @@
       await T.sceneCard('', () => {
         scene('10_corner_close', 480);
         put(T, baby, 470, 405, { look: 'huddle', to: 'right', s: 1.2 }); // 2026-11-02 싱크: 은우 손·꿀떡이 혀가 닿게 낮춤 (옛 330 은 손 위로 멀었다)
-        put(T, agi, X(330, 360), G, { look: 'pet', to: 'right' });
-        put(T, nuna, X(680, 600), G, { look: 'lookup', to: 'left' });
-        put(T, oppa, X(800, 640), G, { look: 'lookup', to: 'left' });
-        put(T, dog, X(580, 520), G, { look: 'lick', to: 'left' }); hide(dog);
+        put(T, agi, 330, G, { look: 'pet', to: 'right' });
+        put(T, nuna, 680, G, { look: 'lookup', to: 'left' });
+        put(T, oppa, 800, G, { look: 'lookup', to: 'left' });
+        put(T, dog, 580, G, { look: 'lick', to: 'left' }); hide(dog);
+        see([agi, baby], null, 0);   // 세로: 쓰다듬는 셋째와 아기 먹구름
       });
       await say('은우가 아기 먹구름을 살살 쓰다듬어요.');
       const petStep = i => {
@@ -1022,11 +1180,14 @@
       };
       await sleep(400); // 저절로 (2026-10-20 톡 조작 정리)
       for (let i = 1; i <= 3; i++) { petStep(i); await sleep(600); }
+      see([nuna], [baby], 900);   // 세로: 말하는 첫째
       nuna.look('splash', 'left'); nuna.hop(18, 360);
       await say('"비 좋아! 장화 신고 첨벙첨벙!"');
+      see([oppa], [nuna], 700);   // 세로: 따라 뛰는 둘째
       oppa.look('splash', 'left'); oppa.hop(28, 420); ring(oppa.x, G + 4);
       await say('"첨벙첨벙!" 이현이도 폴짝 뛰어요.');
-      put(T, dog, X(580, 520), G, { look: 'lick', to: 'left' }); fadeIn(dog, 300);
+      put(T, dog, 580, G, { look: 'lick', to: 'left' }); fadeIn(dog, 300);
+      see([dog, baby], null, 900);   // 세로: 할짝 하는 꿀떡이와 아기 먹구름
       T.pop(dog.x - 40, dog.y - 290, tr('할짝!'));
       await say('꿀떡이는 아기 먹구름 볼을 할짝.');
       morph(baby, 'wide'); baby.hop(12, 360);
@@ -1038,21 +1199,25 @@
       await T.sceneCard('', () => {
         scene('07_button_v2', 560);
         put(T, baby, 520, 330, { look: 'wide', to: 'right', s: 1 });
-        put(T, nuna, X(250, 390), G, { look: 'wave', to: 'right' });
-        put(T, agi, X(340, 445), G, { look: 'wave', to: 'right' });
-        put(T, oppa, X(430, 505), G, { look: 'lookup', to: 'right' });
-        put(T, dog, X(600, 620), G, { look: 'bark', to: 'right' });
+        put(T, nuna, 250, G, { look: 'wave', to: 'right' });
+        put(T, agi, 340, G, { look: 'wave', to: 'right' });
+        put(T, oppa, 430, G, { look: 'lookup', to: 'right' });
+        put(T, dog, 600, G, { look: 'bark', to: 'right' });
+        see([baby], [agi, oppa], 0);   // 세로: 말하는 아기 먹구름
       });
       await say('"정말? 그럼 나, 갈게!"');
       await sleep(500); // 저절로 (2026-10-20 톡 조작 정리)
       baby.look('up', 'right'); sfx('zip_away', .6) || popSfx(T);
+      see([baby, [FLX - 50, FLX + 50]], null, 1400);   // 세로: 굴뚝 관으로 올라가는 아기 먹구름
       const sx = baby.x, sy = baby.y;
       const up = baby.pos.animate([{ transform: `translate(${sx}px,${sy}px) scale(1)`, opacity: 1 }, { transform: `translate(${(sx + FLX) / 2}px,${sy - 20}px) scale(.8)`, opacity: 1, offset: .45 },
         { transform: `translate(${FLX}px,${FLY + 10}px) scale(.15)`, opacity: 0 }], { duration: 1600, easing: 'ease-in', fill: 'forwards' });
       await say('슈웅— 아기 먹구름이 굴뚝으로 올라가요. 퐁!');
       await up.finished.catch(() => {}); hide(baby); popSfx(T); T.pop(FLX, 110, tr('퐁!'));
       nuna.look('run'); agi.look('run'); oppa.look('run');
+      see([nuna, oppa], [dog], 1000);   // 세로: 손 흔들며 달려 나가는 아이들
       await say('아이들도 손을 흔들며 밖으로 달려 나가요.');
+      if (P() && !inView([dog])) await see([dog], [oppa], 700);   // 세로: 멍멍 하는 꿀떡이
       for (let k = 0; k < 2; k++) { dog.hop(10, 260); T.pop(dog.x, dog.y - 260, tr('멍!')); await sleep(420); }
       await say('꿀떡이는 하늘을 보고 멍! 멍!');
     });
@@ -1063,14 +1228,16 @@
         scene('12_storm', 520);
         big = one(T, 'dark_bump', 150); put(T, big, 760, 210);
         put(T, baby, 420, 170, { look: 'up', to: 'right' });
-        put(T, nuna, X(380, 430), G, { look: 'lookup', to: 'right' });
-        put(T, oppa, X(470, 490), G, { look: 'lookup', to: 'right' });
-        put(T, agi, X(550, 545), G, { look: 'lookup', to: 'right' });
-        put(T, dog, X(680, 600), G, { look: 'wag', to: 'left' });
+        put(T, nuna, 380, G, { look: 'lookup', to: 'right' });
+        put(T, oppa, 470, G, { look: 'lookup', to: 'right' });
+        put(T, agi, 550, G, { look: 'lookup', to: 'right' });
+        put(T, dog, 680, G, { look: 'wag', to: 'left' });
         startRain(0, 1000, -20, 14);
+        see([nuna, dog], [baby], 0);
       });
       /* 2026-11-24 흐름 수정: 아기 먹구름이 큰 먹구름 곁으로 다가오면 아이가 아기 먹구름을 톡 → 쿵 → 번쩍 → 천둥 → 아이들이 껴안기까지 저절로.
          예전에는 부딪힌 뒤 번개 그림이 나와서 번개를 누를 때까지 번쩍임과 천둥이 기다렸다 */
+      see([at(baby, 540), big], null, 900, { skip: [baby] });   // 세로: 큰 먹구름 곁으로 오는 아기 먹구름(누를 대상)
       await baby.move(540, 185, 900, 'ease-out');
       await T.ask('아기 먹구름을 톡!', () => T.tap(baby.pos, { prompt: '아기 먹구름을 톡!' }));
       await baby.move(620, 190, 380, 'ease-in'); T.shake(); AudioFX.sfx('bonk') || popSfx(T); morph(baby, 'sorry'); T.pop(690, 120, tr('쿵!'));
@@ -1079,11 +1246,14 @@
       fl.animate([{ opacity: 0 }, { opacity: .85 }, { opacity: 0 }, { opacity: .5 }, { opacity: 0 }], { duration: 700 }).onfinish = () => fl.remove();
       T.shake(); sfx('thunder', .4) || AudioFX.sfx('boom', .5) || T.tone([110, 55], .6, { type: 'sawtooth', vol: .08 }); T.pop(500, 150, tr('번쩍!'), '#E8A317'); // 천둥은 부드럽게
       kids.forEach(k => k.look('eek'));
+      see([nuna, agi], null, 800);   // 세로: 놀란 아이들
       await say('번쩍! 우르릉 쾅!');
       await T.cutImage([{ src: jsrc('cut_hug'), sfx: 'swish', hold: 3000 }], { hold: 3000 });
-      put(T, nuna, X(440, 450), G, { look: 'hug', to: 'right' }); put(T, oppa, X(520, 510), G, { look: 'hug', to: 'left' }); put(T, agi, X(480, 480), G + 6, { look: 'hug', to: 'right' });
+      put(T, nuna, 440, G, { look: 'hug', to: 'right' }); put(T, oppa, 520, G, { look: 'hug', to: 'left' }); put(T, agi, 480, G + 6, { look: 'hug', to: 'right' });
+      see([nuna, oppa], [dog], 0);   // 세로: 껴안은 아이들(컷 뒤라 바로)
       await say('"으악!" 아이들은 서로 꼭 껴안아요.');
       await say('"미안, 미안! 인사한 거야!"');
+      see([dog], [oppa], 900);   // 세로: 꼬리 흔드는 꿀떡이
       dog.wiggle && dog.wiggle(8, 700);
       await say('꿀떡이는 꼬리를 살랑살랑 흔들어요.');
     });
@@ -1092,14 +1262,16 @@
       const PUD = [[180, 500], [500, 495], [800, 500]];
       await T.sceneCard('', () => {
         scene('13_rain', 500);
-        put(T, nuna, X(250, 380), G, { look: 'lookup', to: 'right' });
-        put(T, oppa, X(420, 450), G, { look: 'lookup', to: 'right' });
-        put(T, agi, X(580, 520), G, { look: 'lookup', to: 'right' });
-        put(T, dog, X(740, 610), G, { look: 'lookup', to: 'left' });
+        put(T, nuna, 250, G, { look: 'lookup', to: 'right' });
+        put(T, oppa, 420, G, { look: 'lookup', to: 'right' });
+        put(T, agi, 580, G, { look: 'lookup', to: 'right' });
+        put(T, dog, 740, G, { look: 'lookup', to: 'left' });
+        see([nuna, agi], null, 0);
       });
       const words = ['톡.', '토독.', '토도독.'];
       for (let i = 0; i < 3; i++) {
-        const d = one(T, 'prop_drop', 46), x = X(330 + i * 170, 400 + i * 50); put(T, d, x, 160); fadeIn(d, 300);
+        const d = one(T, 'prop_drop', 46), x = 330 + i * 170; put(T, d, x, 160); fadeIn(d, 300);
+        see([[x - 30, x + 30]], [oppa], 600);   // 세로: 떨어지는 빗방울
         await sleep(700); // 저절로 (2026-10-20 톡 조작 정리)
         d.pos.animate([{ transform: `translate(${x}px,160px)` }, { transform: `translate(${x}px,${G}px)`, opacity: 0 }], { duration: 600, easing: 'ease-in', fill: 'forwards' });
         AudioFX.sfx('ding') || popSfx(T); startRain(0, 1000, -20, [4, 10, 24][i]);
@@ -1112,23 +1284,26 @@
         const k = kids[i - 1]; k.hop(30, 420); ring(k.x, G + 4); ring(k.x + 30, G + 8); AudioFX.sfx('splash') || popSfx(T); T.pop(k.x, k.y - 290, tr('첨벙!'), '#4A90D9');
       };
       await sleep(400); // 저절로 (2026-10-20 톡 조작 정리)
-      for (let i = 1; i <= 3; i++) { splashStep(i); await sleep(600); }
+      for (let i = 1; i <= 3; i++) { see([kids[i - 1]], null, 500); splashStep(i); await sleep(600); }   // 세로: 첨벙 하는 아이를 차례로
+      see([oppa, dog], [agi], 900);   // 세로: 꿀떡이도 함께
       await say('아이들은 꿀떡이랑 물웅덩이에서 첨벙첨벙!');
+      see([agi], [oppa], 600);   // 세로: 제일 높이 뛰는 셋째
       agi.hop(46, 520); ring(agi.x, G + 4); AudioFX.sfx('splash_big') || popSfx(T);
       await say('"첨벙!" 은우가 제일 높이 뛰어요.');
     });
     /* --- 14. 쑥! 활짝! 빨갛게! (2026-10-22 VISUAL_PLAN §3: 새싹 1→5, 꽃 1→5→15송이, 딸기 포기 3 + 조각 6) ---
        흙 그림(14_soil_v2)의 심을 자리 7곳 중 가운데 5곳에서 새싹이 나고, 꽃은 인물 뒤(z)·양옆·발 아래 띠에만 핀다 */
     S(async () => {
-      const PX = x => P ? Math.round(500 + (x - 500) * .44) : x; // 세로 화면은 가운데 430만 보여 안쪽으로 모은다
+      const PX = x => x; // 세로도 가로 자리 그대로(2026-12-08, 예전엔 가운데로 모아 꽃이 아이들 위에 겹쳤다)
       const HOLE = 492, BACK = 452, FRONT = 546; // 심을 자리 발끝 · 뒷줄(0.85배) · 발 아래 띠
       await T.sceneCard('', () => {
         scene('14_soil_v2', 500);
-        put(T, baby, X(780, 620), 120, { look: 'sorry', to: 'left' });
+        put(T, baby, 780, 120, { look: 'sorry', to: 'left' });
         // 2026-10-20 크기 일관성: 앞쪽(기준선이 더 아래)인데 0.8~0.9로 줄여져 있던 것을 1로 (다른 장면과 같은 크기)
-        put(T, dog, X(720, 640), G + 20, { look: 'sniff', to: 'left' }); /* 2026-11-02 싱크: 이현이와 겹치지 않게 */
-        put(T, nuna, X(175, 300), G + 20, { look: 'crouch', to: 'right' }); put(T, agi, X(250, 330), G + 30, { look: 'crouch', to: 'right' }); put(T, oppa, X(830, 700), G + 20, { look: 'crouch', to: 'left' }); /* 2026-11-02 싱크: 화면 끝에 잘리던 삼남매를 안쪽으로 */
+        put(T, dog, 720, G + 20, { look: 'sniff', to: 'left' }); /* 2026-11-02 싱크: 이현이와 겹치지 않게 */
+        put(T, nuna, 175, G + 20, { look: 'crouch', to: 'right' }); put(T, agi, 250, G + 30, { look: 'crouch', to: 'right' }); put(T, oppa, 830, G + 20, { look: 'crouch', to: 'left' }); /* 2026-11-02 싱크: 화면 끝에 잘리던 삼남매를 안쪽으로 */
         startRain(0, 1000, -20, 6);
+        see([nuna, agi], [[300, 560]], 0);   // 세로: 쪼그려 앉은 첫째·셋째와 심을 자리
       });
       const behind = baby.pos; // 꽃·딸기는 땅에서 자라 나오니 인물·강아지·구름보다 뒤에 둔다
       const sprout = (key, x, y, s = 1, ms = 600) => {
@@ -1140,6 +1315,7 @@
       // 1) 새싹 다섯: 가운데 → 양옆 → 바깥. 새싹 → 꽃봉오리 → 꽃 세 겹을 한 배우에 담아 morph
       const ORDER = [[505, 'sunflower'], [354, 'tulip_red'], [657, 'tulip_yellow'], [203, 'daisy_white'], [809, 'cosmos_pink']];
       const buds = ORDER.map(([x, k], i) => mk(T, { s0: ['prop_sprout', 90], s1: [i ? 'prop_flower_bud_mix' : 'prop_bud', i ? PH.bud_mix : 120], s2: ['prop_flower_' + k, PH[k]] }, false));
+      see([[300, 710]], null, 900);   // 세로: 가운데 새싹 셋(해바라기 자리가 가운데)
       await sleep(600);
       buds.forEach((b, i) => setTimeout(() => { sprout(b, ORDER[i][0], HOLE, 1); b.look('s0'); }, i * 120));
       popSfx(T); T.pop(PX(505), HOLE - 150, tr('쑥!'), '#5B9A4A');
@@ -1164,13 +1340,16 @@
       const bushes = BUSH.map(([x, k]) => { const b = mk(T, { s0: ['prop_berry_green', 110], s1: ['prop_' + k, PH[k]] }, false); sprout(b, x, FRONT + 4, 1); b.look('s0'); return b; });
       await sleep(500);
       bushes.forEach(b => morph(b, 's1'));
+      see([[620, 940]], [oppa], 1000);   // 세로: 빨갛게 익는 딸기 포기 쪽(둘째 곁)
       const BITS = [[240, 'berry_single'], [370, 'berry_flower'], [470, 'berry_single'], [560, 'berry_flower'], [640, 'berry_single'], [770, 'berry_single']];
       (async () => { await sleep(300); for (const [x, k] of BITS) { plant(k, x, FRONT + 6, 1); await sleep(100); } })();
       T.pop(PX(700), FRONT - 170, tr('빨갛게!'), '#A93B32');
       sfx('ding_glock', .5);
       await say('딸기가 빨갛게!');
-      dog.move(X(745, 610), G + 20, 900);
+      see([at(dog, 745), oppa], null, 900, { skip: [dog] });
+      dog.move(745, G + 20, 900);
       await say('꿀떡이는 딸기 냄새를 킁킁.');
+      see([baby], [oppa, dog], 900);   // 세로: 내려다보는 아기 먹구름
       morph(baby, 'wide');
       await say('아기 먹구름이 내려다봐요. "어? 다들 웃고 있네!"');
     });
@@ -1179,24 +1358,29 @@
       const COL = ['#E4573D', '#F29A38', '#F6C945', '#6FAE5A', '#4A90D9', '#3F4FA0', '#8B5CB8'], NAME = ['빨강!', '주황!', '노랑!', '초록!', '파랑!', '남색!', '보라!'];
       await T.sceneCard('', () => {
         scene('15_rainbow_v2', 500); skyDrift([[90, 110, 120, .2, .9], [60, 80, 150, .75, .85]]);
-        put(T, baby, X(820, 640), 150, { look: 'sorry', to: 'left' });
-        put(T, nuna, X(330, 380), G, { look: 'point', to: 'right' });
-        put(T, oppa, X(420, 440), G, { look: 'clap', to: 'right' });
-        put(T, agi, X(500, 500), G, { look: 'jump', to: 'right' });
-        put(T, dog, X(620, 580), G, { look: 'sniff', to: 'right' });
+        put(T, baby, 820, 150, { look: 'sorry', to: 'left' });
+        put(T, nuna, 330, G, { look: 'point', to: 'right' });
+        put(T, oppa, 420, G, { look: 'clap', to: 'right' });
+        put(T, agi, 500, G, { look: 'jump', to: 'right' });
+        put(T, dog, 620, G, { look: 'sniff', to: 'right' });
+        see([nuna, dog], [baby], 0);
       });
       amb('birds_chirp_2', { vol: .25, dur: 4 }); // 비 갠 뒤 새소리
       await say('하늘에 커다란 무지개! "우와!"');
       // 그림 속 무지개 띠를 따라 누를 자리 (타원 호)
-      const arc = el('path', { d: 'M75 400 A465 330 0 0 1 1005 400', fill: 'none', stroke: 'transparent', 'stroke-width': 250 }, T.world); // 일곱 띠 전체를 덮는다
+      let arc;
+      if (P()) { const v = camAim(), hw = T.viewWidth() / v.z / 2; arc = hitR(v.c - hw + 16, 40, 2 * hw - 32, 330); }   // 세로: 지금 화면에 보이는 무지개 하늘(호 전체는 화면 밖까지 이어진다)
+      else arc = el('path', { d: 'M75 400 A465 330 0 0 1 1005 400', fill: 'none', stroke: 'transparent', 'stroke-width': 250 }, T.world); // 일곱 띠 전체를 덮는다
       await askSteps('무지개를 톡 눌러 봐요. 일곱 색이 차례로 빛나요.', arc, 7, '무지개를 톡! 일곱 색이 빛나요.', async i => {
         const t = Math.PI * (1 - (i - .5) / 7), x = 540 + 470 * Math.cos(t), y = 380 - 320 * Math.sin(t);
-        sfx('marimba_' + i, .6) || popSfx(T); T.pop(X(x, Math.max(320, Math.min(680, x))), Math.max(70, y), tr(NAME[i - 1]), COL[i - 1]); // 한 색에 한 음
+        see([[x - 70, x + 70]], null, 450);   // 세로: 빛나는 색 띠를 따라 왼쪽에서 오른쪽으로 훑는다
+        sfx('marimba_' + i, .6) || popSfx(T); T.pop(inViewX(x), Math.max(70, y), tr(NAME[i - 1]), COL[i - 1]); // 한 색에 한 음
       try { await Narrator.speak(NAME[i - 1]); } catch (e) { /* 소리 없이도 진행 */ } // 색 이름을 끝까지 듣고 다음 띠 (2026-11-24 아스트라 B)
     });
       arc.remove();
       await sleep(500); // 저절로 (2026-10-20 톡 조작 정리)
       // 남은 비를 톡톡 다 내리면서 조금씩 작아지고 옅어져, 작은 하얀 구름만 남는다 (갑자기 하얘지지 않게)
+      see([baby], [dog], 900);   // 세로: 하얗게 변하는 아기 먹구름
       startRain(baby.x - 50, baby.x + 50, baby.y - 10, 8);
       const bx = baby.x, by = baby.y, s0 = baby.scale || 1;
       baby.pos.animate([{ transform: `translate(${bx}px,${by}px) scale(${s0})`, opacity: 1 }, { transform: `translate(${bx}px,${by - 10}px) scale(${s0 * .55})`, opacity: .85 }],
@@ -1208,7 +1392,9 @@
       baby.hop(16, 400); popSfx(T, true); T.pop(baby.x, baby.y - 140, tr('퐁!'));
       await say('하얀 아기 구름이 방긋 웃어요. 퐁!');
       await T.cutImage([{ src: jsrc('cut_rainbow'), sfx: 'sparkle', hold: 2600 }], { hold: 2600 });
+      see([nuna], [dog], 0);   // 세로: 컷 뒤 말하는 첫째(컷이 덮고 있던 동안 옮겨 둔다)
       await say('"구름은 여기서 오는 거였어!"');
+      see([dog], [agi], 800);
       await say('꿀떡이는 젖은 흙에 코를 대고 킁킁.');
     });
     /* --- 16. 집으로: 하늘엔 종이 구름이 둥실, 먼 굴뚝 김이 바람 따라 흘러 구름이 된다 ---
@@ -1219,16 +1405,17 @@
         scene('01_road', 500);
         bloom = el('image', { href: bgSrc('16_road_bloom'), x: -40, y: -24, width: 1080, height: 608, preserveAspectRatio: 'xMidYMid slice', opacity: 0 }, T.bg);
         skyDrift([[60, 170, 120, .1], [120, 120, 95, .45], [45, 100, 140, .7, .9], [150, 90, 110, .9, .85]]);
-        ch = one(T, 'prop_chimney_far', 130); put(T, ch, X(880, 640), 330); el('rect', { x: -55, y: -130, width: 110, height: 130, fill: 'transparent' }, ch.pos);   // 누르는 자리 넓히기 (2026-10-22)
+        ch = one(T, 'prop_chimney_far', 130); put(T, ch, 880, 330); { const rw = HP(110), rh = HP(130); el('rect', { x: -rw / 2, y: -rh, width: rw, height: rh, fill: 'transparent' }, ch.pos); }   // 누르는 자리 넓히기 (2026-10-22). 세로는 짧은 변 86px 이상
         c2 = [0, 1].map(() => { const c = one(T, 'cloud_white', 110); hide(c); return c; });
-        put(T, dog, X(150, 360), G, { look: 'run', to: 'left' });
-        put(T, nuna, X(300, 420), G, { look: 'walk', to: 'left' });
-        put(T, oppa, X(400, 480), G, { look: 'walk', to: 'left' });
-        put(T, agi, X(540, 560), G, { look: 'wave', to: 'right' }); // 왼쪽으로 가는 길에 굴뚝(오른쪽)을 돌아보며 손 흔들기: 몸과 머리가 같은 쪽을 본다
+        put(T, dog, 150, G, { look: 'run', to: 'left' });
+        put(T, nuna, 300, G, { look: 'walk', to: 'left' });
+        put(T, oppa, 400, G, { look: 'walk', to: 'left' });
+        put(T, agi, 540, G, { look: 'wave', to: 'right' }); // 왼쪽으로 가는 길에 굴뚝(오른쪽)을 돌아보며 손 흔들기: 몸과 머리가 같은 쪽을 본다
+        see([nuna, agi], [dog], 0);
       });
       // 꽃밭으로 번지기: 배경 크로스페이드 2.4초 + 꽃 조각 3파(공장 쪽 오른쪽 → 집 쪽 왼쪽). 길(모래색) 위는 걷는 자리라 비운다
       (async () => {
-        const PX = x => P ? Math.round(500 + (x - 500) * .44) : x, UP = 414, LOW = 552, behind = dog.pos;
+        const PX = x => x, UP = 414, LOW = 552, behind = dog.pos;
         const plant = (k, x, y, s = 1) => {
           const p = put(T, one(T, 'prop_' + (FLW.includes(k) ? 'flower_' + k : k), PH[k]), PX(x), y, { s }); T.world.insertBefore(p.pos, behind);
           p.body.animate([{ transform: 'scale(.2)' }, { transform: 'scale(1)' }], { duration: 600, easing: 'cubic-bezier(.3,1.6,.5,1)' });
@@ -1242,16 +1429,19 @@
         const BERRY = [[60, 'berry_bush_b'], [950, 'berry_bush'], [140, 'berry_single'], [870, 'berry_single'], [200, 'berry_flower'], [820, 'berry_flower'], [25, 'berry_single']];
         for (const [x, k] of BERRY) { plant(k, x, LOW + 4); await sleep(100); }
       })();
-      const C0 = [ch.x + 6, ch.y - 124], tgt = [[X(720, 600), 150], [X(600, 520), 120]];
+      const C0 = [ch.x + 6, ch.y - 124], tgt = [[720, 150], [600, 120]];
       chimneyLoop(C0, [C0[0], C0[1] - 40], [C0[0] - 160, C0[1] - 70], { s0: .25, s1: .9 });
-      const home = Promise.all([dog.move(X(105, 300), G, 3800, 'linear'), nuna.move(X(225, 370), G, 4200, 'linear'), oppa.move(X(325, 430), G, 4200, 'linear')]); // 2026-11-02 싱크: 꿀떡이가 화면 밖(-60)으로 나가 버려 마지막 킁킁 대사 때 없던 것 → 화면 안에서 멈춘다
+      const home = Promise.all([dog.move(105, G, 3800, 'linear'), nuna.move(225, G, 4200, 'linear'), oppa.move(325, G, 4200, 'linear')]); // 2026-11-02 싱크: 꿀떡이가 화면 밖(-60)으로 나가 버려 마지막 킁킁 대사 때 없던 것 → 화면 안에서 멈춘다
+      see([at(nuna, 225), agi], [at(dog, 105)], 3200, { skip: [dog, nuna, oppa] });   // 세로: 집 쪽으로 걸어가는 아이들(도착 자리)
       await say('아이들은 꿀떡이랑 왔던 길로 집에 가요.');
+      if (P() && !inView([ch])) await see([ch], [agi], 1000);   // 세로: 누를 굴뚝 쪽으로
       await T.ask('굴뚝을 톡! 안녕!', () => T.tap(ch.pos, { prompt: '굴뚝을 톡! 안녕!' }));
-      for (let k = 0; k < 2; k++) { smokeToCloud(c2[k], C0, [C0[0], C0[1] - 50], tgt[k], 2400, P ? .75 : 1); T.pop(C0[0] + 40, C0[1] - 30, tr('퐁!')); await sleep(700); }
+      for (let k = 0; k < 2; k++) { smokeToCloud(c2[k], C0, [C0[0], C0[1] - 50], tgt[k], 2400, 1); T.pop(C0[0] + 40, C0[1] - 30, tr('퐁!')); await sleep(700); }
       await say('멀리 굴뚝에서 작은 구름이 퐁! 퐁!');
       agi.look('wave', 'right'); agi.hop(10, 300);
       await say('은우가 뒤를 돌아보며 손을 흔들어요. "퐁!"');
       finaleMusic();
+      see([at(dog, 105)], [at(nuna, 225)], 1200, { skip: [dog, nuna] });   // 세로: 앞서 간 꿀떡이 쪽으로
       await home; dog.look('nose', 'right');   // 멈춰 서서 굴뚝(오른쪽) 쪽으로 코를 든다 (2026-11-02 싱크)
       await say('꿀떡이는 굴뚝 쪽 바람을 마지막으로 킁킁.');
       await finaleWait();
