@@ -234,17 +234,20 @@
         if (cc < lo - .01 || cc > hi + .01) continue;
         /* 반 걸림 벌점: 걸린 것 하나에 500 + 덜 보이는 쪽 비율 × 1000(꼬리 끝만 살짝 걸린 것보다 몸 절반이 잘린 것을 더 피한다) */
         const pl = others.filter(sp => isPart(sp, cc)), parts = pl.length, miss = wants.filter(([l, r]) => (r - l) - visOf([l, r], cc) > TOL).length;
-        const pen = pl.reduce((t, [l, r]) => { const v = Math.max(0, visOf([l, r], cc)); return t + 500 + 1000 * Math.min(v, (r - l) - v) / (r - l); }, 0);
+        /* 2026-12-09 재점검: 화면 끝에 몸 절반 넘게 빠지고 조각만 남은 것(얼굴만 걸린 아이 등)은 조금 잘린 것보다 더 피한다 */
+        const pen = pl.reduce((t, [l, r]) => { const v = Math.max(0, visOf([l, r], cc)); return t + 500 + 1000 * Math.min(v, (r - l) - v) / (r - l) + (v / (r - l) < .5 ? 250 : 0); }, 0);
         const sc = pen + miss * 50 + Math.abs(cc - ideal) * .05;
         if (!best || sc < best.sc) best = { c: cc, sc, parts };
       }
-      return { c: best.c, bad: best.parts > 0 };
+      return { c: best.c, bad: best.parts > 0, sc: best.sc };
     }
     function seeCZ(must, want, o = {}) {
       const r1 = seeAt(must, want, o, 1);
       if (!r1.bad) return { c: r1.c, z: 1 };
-      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
-      return { c: r1.c, z: 1 };
+      /* 어느 배율로도 걸림이 남으면(2026-12-09 재점검): 덜 보이는 쪽이 가장 작은(가장 덜 걸린) 배율·자리를 고른다. 예전엔 늘 확대 1 자리로 돌아갔다 */
+      let pick = { c: r1.c, z: 1, sc: r1.sc };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; if (r.sc + 40 < pick.sc) pick = { c: r.c, z, sc: r.sc }; }
+      return { c: pick.c, z: pick.z };
     }
     /* 지금 카메라가 향하는 곳(움직이는 중이면 도착 자리) */
     const camAim = () => {
@@ -1048,11 +1051,14 @@
           T.pop(hx, BELT - 150, tr(['토끼!', '고래!', '강아지!'][i - 1]));
         }).catch(() => {}));
       };
-      see([[HOLES[0][0] - 60, HOLES[2][0] + 80]], [oppa], 1000);   // 세로: 틀의 구멍 셋(토끼·고래·강아지)
+      /* 세로(2026-12-09 재점검): 구멍 셋과 아이 넷·꿀떡이가 한 화면(폰 약 500)보다 넓어 어디를 잡아도 아이가 반만 걸렸다.
+         대사 순서대로 — 틀을 누르는 둘째·첫째와 토끼·고래 구멍 → '이번엔 강아지 구름' 때 강아지 구멍과 꿀떡이·셋째 */
+      see([nuna, oppa, [HOLES[0][0] - 45, HOLES[0][0] + 45]], [[HOLES[1][0] - 76, HOLES[1][0] + 76]], 1000);
       await sleep(500); // 저절로 (2026-10-20 톡 조작 정리)
       for (let i = 1; i <= 3; i++) { pressStep(i); await sleep(700); }
       await Promise.all(outs);
       await say('퐁! 토끼 구름. 퐁! 고래 구름.');
+      see([[HOLES[2][0] - 70, HOLES[2][0] + 70]], [[HOLES[1][0] - 76, HOLES[1][0] + 76], agi], 1000);   // 세로: 강아지 구름 쪽으로(꿀떡이·셋째까지)
       await say('퐁! 이번엔 강아지 구름.');
       // 강아지 구름이 벨트에서 바닥으로 사뿐 내려와 꿀떡이 쪽을 보고, 꿀떡이가 다가가 코끝을 맞댄다 (2026-11-02 싱크: 벨트 위 구름과 바닥의 개가 멀리 떨어져 있었음)
       const dcl = shapes[2], DCX = 560, DCY = G - 8, dcw = 110 * (ASP.cloud_dog || 1.2);
@@ -1148,8 +1154,8 @@
       await say('먹구름들이 줄을 서서 밖으로 나가요.');
       await out; march.forEach(hide);
       put(T, baby, 110, G - 10, { look: 'huddle', to: 'right' }); fadeIn(baby, 600);
-      await see([baby], [dog], 1200);   // 세로: 종 쪽에서 구석의 아기 먹구름 쪽으로
-      nuna.look('crouch', 'left'); oppa.look('lookup', 'left'); agi.look('crouch', 'left');
+      nuna.look('crouch', 'left'); oppa.look('lookup', 'left'); agi.look('crouch', 'left');   // 아기 먹구름 쪽으로 돌아본다(세로 시점이 바뀐 자세 폭으로 재도록 시점보다 먼저, 가로는 같은 순간)
+      await see([baby], [dog], 1200);   // 세로: 종 쪽에서 구석의 아기 먹구름 쪽으로. 아이 셋이 붙어 서 있어 폰 세로 폭으로는 누구도 반만 걸리지 않는 자리가 없다 → 가장 덜 걸리는 자리(첫째 몸 끝이 조금 잘리고 둘째는 화면 밖)
       await say('구석에 아기 먹구름 하나가 혼자 웅크리고 있어요.');
       await say('"나는 안 나갈래. 다들 비를 싫어하잖아."');
       /* 마음 카드: 가로는 330·670 그대로. 세로는 지금 보이는 화면(아기 먹구름 쪽) 가운데에서 양옆으로 — 두 장이 다 화면 안에 */
@@ -1187,7 +1193,7 @@
       oppa.look('splash', 'left'); oppa.hop(28, 420); ring(oppa.x, G + 4);
       await say('"첨벙첨벙!" 이현이도 폴짝 뛰어요.');
       put(T, dog, 580, G, { look: 'lick', to: 'left' }); fadeIn(dog, 300);
-      see([dog, baby], null, 900);   // 세로: 할짝 하는 꿀떡이와 아기 먹구름
+      { const bs = spanOf(baby) || [baby.x - 114, baby.x + 114]; see([dog, [Math.max(bs[0], bs[1] - 184), bs[1]]], [nuna, oppa], 900, { skip: [baby] }); }   // 세로: 할짝 하는 꿀떡이와 아기 먹구름 볼(꿀떡이 쪽). 쓰다듬던 셋째는 화면 밖으로 다 빼고 지켜보는 첫째·둘째까지(2026-12-09 재점검: 첫째가 반만 걸렸다)
       T.pop(dog.x - 40, dog.y - 290, tr('할짝!'));
       await say('꿀떡이는 아기 먹구름 볼을 할짝.');
       morph(baby, 'wide'); baby.hop(12, 360);
@@ -1208,7 +1214,7 @@
       await say('"정말? 그럼 나, 갈게!"');
       await sleep(500); // 저절로 (2026-10-20 톡 조작 정리)
       baby.look('up', 'right'); sfx('zip_away', .6) || popSfx(T);
-      see([baby, [FLX - 50, FLX + 50]], null, 1400);   // 세로: 굴뚝 관으로 올라가는 아기 먹구름
+      see([[FLX - 50, FLX + 50]], [baby], 1400, { skip: [baby] });   // 세로: 아기 먹구름이 올라갈 굴뚝 관 쪽으로(먹구름은 관으로 날아 들어온다). 2026-12-09 재점검: 셋째가 반만 걸렸다
       const sx = baby.x, sy = baby.y;
       const up = baby.pos.animate([{ transform: `translate(${sx}px,${sy}px) scale(1)`, opacity: 1 }, { transform: `translate(${(sx + FLX) / 2}px,${sy - 20}px) scale(.8)`, opacity: 1, offset: .45 },
         { transform: `translate(${FLX}px,${FLY + 10}px) scale(.15)`, opacity: 0 }], { duration: 1600, easing: 'ease-in', fill: 'forwards' });
@@ -1237,7 +1243,7 @@
       });
       /* 2026-11-24 흐름 수정: 아기 먹구름이 큰 먹구름 곁으로 다가오면 아이가 아기 먹구름을 톡 → 쿵 → 번쩍 → 천둥 → 아이들이 껴안기까지 저절로.
          예전에는 부딪힌 뒤 번개 그림이 나와서 번개를 누를 때까지 번쩍임과 천둥이 기다렸다 */
-      see([at(baby, 540), big], null, 900, { skip: [baby] });   // 세로: 큰 먹구름 곁으로 오는 아기 먹구름(누를 대상)
+      see([at(baby, 540)], [big], 900, { skip: [baby] });   // 세로: 큰 먹구름 곁으로 오는 아기 먹구름(누를 대상). 2026-12-09 재점검: 큰 먹구름까지 '꼭'이면 첫째가 반만 걸려서 큰 먹구름은 '되도록'
       await baby.move(540, 185, 900, 'ease-out');
       await T.ask('아기 먹구름을 톡!', () => T.tap(baby.pos, { prompt: '아기 먹구름을 톡!' }));
       await baby.move(620, 190, 380, 'ease-in'); T.shake(); AudioFX.sfx('bonk') || popSfx(T); morph(baby, 'sorry'); T.pop(690, 120, tr('쿵!'));
@@ -1246,7 +1252,7 @@
       fl.animate([{ opacity: 0 }, { opacity: .85 }, { opacity: 0 }, { opacity: .5 }, { opacity: 0 }], { duration: 700 }).onfinish = () => fl.remove();
       T.shake(); sfx('thunder', .4) || AudioFX.sfx('boom', .5) || T.tone([110, 55], .6, { type: 'sawtooth', vol: .08 }); T.pop(500, 150, tr('번쩍!'), '#E8A317'); // 천둥은 부드럽게
       kids.forEach(k => k.look('eek'));
-      see([nuna, agi], null, 800);   // 세로: 놀란 아이들
+      see([nuna, agi], [big], 800);   // 세로: 놀란 아이들(큰 먹구름 쪽으로 기울여 앞 걸음과 같은 자리)
       await say('번쩍! 우르릉 쾅!');
       await T.cutImage([{ src: jsrc('cut_hug'), sfx: 'swish', hold: 3000 }], { hold: 3000 });
       put(T, nuna, 440, G, { look: 'hug', to: 'right' }); put(T, oppa, 520, G, { look: 'hug', to: 'left' }); put(T, agi, 480, G + 6, { look: 'hug', to: 'right' });
@@ -1315,7 +1321,7 @@
       // 1) 새싹 다섯: 가운데 → 양옆 → 바깥. 새싹 → 꽃봉오리 → 꽃 세 겹을 한 배우에 담아 morph
       const ORDER = [[505, 'sunflower'], [354, 'tulip_red'], [657, 'tulip_yellow'], [203, 'daisy_white'], [809, 'cosmos_pink']];
       const buds = ORDER.map(([x, k], i) => mk(T, { s0: ['prop_sprout', 90], s1: [i ? 'prop_flower_bud_mix' : 'prop_bud', i ? PH.bud_mix : 120], s2: ['prop_flower_' + k, PH[k]] }, false));
-      see([[300, 710]], null, 900);   // 세로: 가운데 새싹 셋(해바라기 자리가 가운데)
+      see([nuna, agi, [460, 550]], null, 900);   // 세로: 심은 첫째·셋째와 새싹(해바라기까지). 2026-12-09 재점검: [300, 710] 을 잡으면 셋째·둘째가 반만 걸렸다
       await sleep(600);
       buds.forEach((b, i) => setTimeout(() => { sprout(b, ORDER[i][0], HOLE, 1); b.look('s0'); }, i * 120));
       popSfx(T); T.pop(PX(505), HOLE - 150, tr('쑥!'), '#5B9A4A');

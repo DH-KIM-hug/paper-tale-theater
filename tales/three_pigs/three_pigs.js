@@ -115,6 +115,14 @@
     const snap0 = (must, want = null) => { if (P()) see(must, want, 0); else { T.camSnap(500, 280, 1); lastSee = [must, want, {}]; } };
     /* 다음 시점을 ms 뒤에. 그 사이 다른 시점 이동(see)이 있었으면 하지 않는다 */
     const later = (ms, fn) => { const t = seeTok; setTimeout(() => { if (t === seeTok) fn(); }, ms); };
+    /* 놀리는 형들 대사(배역 piga) 다음 내레이터 조각('그래도 셋째는…')이 시작될 때 fn. 소리가 안 나 조각 알림이 없으면 ms 뒤에(그 사이 다른 시점 이동이 있었으면 안 함) */
+    const teaseThen = (fn, ms, extra = 0) => {   // extra: 부른 뒤 곧바로 이어지는 시점 이동 수(읽어 주기는 줄 시점 rAim 이 하나 더 있다)
+      let heard = false, done = false; const t0 = seeTok;
+      const ok = () => seeTok >= t0 && seeTok <= t0 + extra;
+      const run = () => { if (done) return; done = true; if (ok()) fn(); };
+      segOn(role => { if (role === 'piga' || role === 'pigb') { heard = true; return false; } if (heard && role === 'nar') { run(); return true; } return false; });
+      setTimeout(() => { if (!done) { done = true; if (segHook) segHook = null; if (ok()) fn(); } }, ms);
+    };
     /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
     try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { try { document.getElementById('cam').getAnimations().forEach(a => a.cancel()); } catch (e) { /* 무시 */ } if (P()) { if (lastSee) { const v = seeCZ(...lastSee); T.camSnap(v.c, camY(v.z), v.z); camC = v.c; camZ = v.z; } } else { T.camSnap(500, 280, 1); camC = 500; camZ = 1; } }, 120)); } catch (e) { /* 무시 */ }
     /* 효과 글자: 세로에서 지금 보는 폭 밖에 뜨면 안 보이므로 보는 폭 안쪽으로 당긴다(가로는 그대로) */
@@ -167,7 +175,12 @@
       dress(key);
     }
     const latest = {}; // 그림 이름 앞머리(pig1·mama·wolf)마다 가장 최근에 만든 배우(장면마다 새로 만든다)
-    T.faces({ piga: () => latest.pig1, pigb: () => latest.pig2, pigc: () => latest.pig3, mom: () => latest.mama, wolf: () => latest.wolf }); // 말하는 인물 얼굴(세로 휴대폰 대사 상자)
+    /* 대사 조각이 바뀔 때(배역 → 내레이터) 시점을 옮기는 걸이(2026-12-09 재점검): 엔진은 조각마다 얼굴 표에서 배역을 찾으므로 그 찾기를 엿본다.
+       segOn(fn): fn(배역)이 true 를 돌려주면 끝. 놀리는 형들 대사 뒤 '그래도 셋째는…' 이 시작될 때 셋째로 옮기는 데 쓴다(시간으로 재면 한·영 길이가 달라 일찍 옮겨졌다) */
+    let segHook = null;
+    const segOn = fn => { segHook = fn; };
+    const FACES = { piga: () => latest.pig1, pigb: () => latest.pig2, pigc: () => latest.pig3, mom: () => latest.mama, wolf: () => latest.wolf };
+    T.faces(typeof Proxy === 'function' ? new Proxy(FACES, { get(t, k) { if (segHook && typeof k === 'string') { try { if (segHook(k)) segHook = null; } catch (e) { segHook = null; } } return t[k]; } }) : FACES); // 말하는 인물 얼굴(세로 휴대폰 대사 상자)
     function sprite(name, x, h, y = GROUND) {
       let im;
       const a = T.actor(T.world, x, y, b => { im = T.el('image', { filter: 'url(#pp)', preserveAspectRatio: 'none' }, b); });
@@ -251,7 +264,7 @@
         if (mode === 'build') {
           const me = A['pig' + KIND[kind].n];
           if (/도착했어요|날랐어요|짓기로 했어요/.test(t)) return F([me], [[hx - 100, hx + 100]]);
-          if (/형들이 놀렸어요/.test(t)) { later(2800, () => see([p3, pile], null, 1200)); return F([p1, p2]); }
+          if (/형들이 놀렸어요/.test(t)) { teaseThen(() => see([p3, pile], null, 1200), 5600, 1); return F([p1, p2]); }
           if (/튼튼하게 짓는 게/.test(t)) return F([p3], [pile], { talk: 1.15 });
           if (/완성됐어요/.test(t)) { if (kind !== 'brick') later(2400, () => see([me], [house], 1200)); return F([house], kind === 'brick' ? [me] : null); }
           return undefined;
@@ -706,11 +719,14 @@
         if (said) await Promise.race([said, sleep(2500)]); // 숫자 목소리가 끝나기 전에는 다음 톡이 안 받아진다 (2026-10-28, 사자와 생쥐 그물 세기와 같은 방식)
       };
       const PILE_PROMPT = '쌓을 것을 톡톡 눌러요.';
+      /* 세로(2026-12-09 재점검): 누를 때는 더미와 집 자리가 우선이라 짓는 돼지(왼쪽 끝)가 화면 밖이다. 첫 번째로 누른 뒤 '하나' 가 끝나면 짓는 돼지를 한 번 비춘다(놀리는 형들이 오는 벽돌 집은 그때 셋째를 비춘다) */
+      const showBuilder = async () => { await see([pig, pile], null, 800); pig.hop(22, 300); await sleep(650); };
       let bros = [];   // 놀리러 왔다 나가는 형들(나가는 중에는 시점 계산에서 뺀다)
       for (let i = 1; i <= taps; i++) {
         await see([pile, SPOT], [pig], i === 1 ? 900 : 700, { skip: bros });   // 세로: 누르는 더미와 조각이 쌓이는 집 자리가 함께(옮길 때만 기다린다, 형들이 놀린 뒤 등)
         await T.tap(pile.pos, { prompt: PILE_PROMPT });
         await step(i);
+        if (i === 1 && !tease && taps > 1 && P()) await showBuilder();
         if (tease && i === tease.at) {   // 2026-11-02 싱크: "형들이 놀렸어요" 때 형 둘이 오른쪽에서 들어와 놀리고 나간다(짓는 집 뒤쪽 땅)
           const bx = [845, 925], by = L.pigY - 60;
           bros = [['pig1_play', 245], ['pig2_play', 214]].map(([k, h], j) => {
@@ -719,8 +735,8 @@
           });
           bros.forEach((b, j) => b.move(bx[j], by, 900));
           see(bros.map((b, j) => at(b, bx[j])), [house], 900, { skip: bros });   // 세로: 놀리러 온 형들 쪽으로, 뒤에 '그래도 셋째는' 때 셋째와 더미로
-          later(3300, () => see([pig, pile], null, 1100));
-          await sleep(700);
+          teaseThen(() => see([pig, pile], null, 1100), 6400);
+          await sleep(P() ? 950 : 700);   // 세로: 형들이 다 들어와 선 뒤에 말한다(2026-12-09 재점검: 들어오는 중이라 화면 끝에 걸려 있었다). 가로는 예전 그대로
           bros.forEach((b, j) => setTimeout(() => b.hop(20, 300), j * 150));
           await say(tease.line);
           bros.forEach((b, j) => b.move(1350 + j * 120, by, 1000));
