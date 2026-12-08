@@ -148,7 +148,7 @@
        내레이션 동안 엔진이 낮추고(DUCK), 읽어 주기는 더 작게. 다른 음악(클래식·대금·노래) 동안은 dip 으로 비켜 주고, 끝 음악에서 끈다 */
     const bgmRd = () => { try { return !!T.reading(); } catch (e) { return false; } };
     try { AudioFX.preloadMusic(['el_magic_jar_bgm']); AudioFX.preloadSfx(['el_jar_copy', 'el_tiger_sneak']); } catch (e) { /* 무시 */ }
-    const BGM_VOL = () => (bgmRd() ? 0.15 : 0.26);
+    const BGM_VOL = () => (bgmRd() ? 0.21 : 0.26);
     let bgmTok = 0, bgmName = '', bgmDone = false, introDone = false;
     const bgm = (n = 'el_magic_jar_bgm') => { if (bgmDone) return; try { bgmName = n; const tok = ++bgmTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번)
       const go = () => { if (tok !== bgmTok) return; try { if (AudioFX.bgm(n, { vol: BGM_VOL(), fadeIn: 2.5, xfade: 2 })) return; } catch (e) { return; } if (++k < 12) setTimeout(go, 1000); }; go(); } catch (e) { /* 무시 */ } };
@@ -771,7 +771,6 @@
     await sleep(600);   /* 마지막 톡 없음: 만세는 저절로 */
     T.confetti(); finaleMusic(); feastSee(900);
     await Promise.all([farmer.hop(40, 500), wife.hop(30, 500), rich.hop(30, 500), father.hop(24, 500)]);
-    await say('나누면 기쁨이 커져요.');
     await finaleWait();
     try { AudioFX.stopAmbient(.5); } catch (e) { /* */ }
     T.finale();

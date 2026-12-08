@@ -16,7 +16,7 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/rabbit/nar_19bbba6642.mp3",
   "audio/el/rabbit/turtle_457d440d71.mp3"
  ],
- "\"느려도 괜찮아. 나는 끝까지 갈 거야.\"": "audio/el/rabbit/turtle_f65aae8891.mp3",
+ "\"나는 느리지만, 끝까지 갈 거야.\"": "audio/el/rabbit/turtle_857b2f1a9c.mp3",
  "거북이는 느릿느릿 걸어도 한 번 마음먹으면 끝까지 하는 친구였거든요.": "audio/el/rabbit/nar_b3a4c93746.mp3",
  "\"숲속 친구들한테 응원해 달라고 하자!\"": "audio/el/rabbit/rabbit_1a44e2d194.mp3",
  "경주 소식을 전하려고 부엉이가 마을 집집마다 날아갔어요.": "audio/el/rabbit/nar_27c3c6d650.mp3",
@@ -42,7 +42,7 @@ Object.assign(NARRATION_CLIPS, {
  "금세 언덕 위 나무 그늘까지 왔어요.": "audio/el/rabbit/nar_43cb9ddb94.mp3",
  "뒤를 돌아보니… 거북이는 안 보여요!": "audio/el/rabbit/nar_be0769fee0.mp3",
  "\"거북이는 아직 한참 멀었겠지? 히히.\"": "audio/el/rabbit/rabbit_e71f38cddf.mp3",
- "\"하암~ 한숨 자고 가도 되겠다~\"": "audio/el/rabbit/rabbit_c632babeff.mp3",
+ "\"하암~ 한숨 자고 가도 되겠다~\"": "audio/el/rabbit/rabbit_c632babeff_t1.mp3",
  "토끼는 나무 아래에 벌렁 드러누워 하암~ 하품을 했어요.": "audio/el/rabbit/nar_365bd0771c.mp3",
  "포근포근~ 이불을 덮어 줬어요.": "audio/el/rabbit/nar_3df0d67137.mp3",
  "부엉이가 자장가를 불러 줘요.": "audio/el/rabbit/nar_1d360614ba.mp3",
@@ -78,7 +78,7 @@ Object.assign(NARRATION_CLIPS, {
  "그때 닭이 큰 소리로 울었어요. 꼬끼오!": "audio/el/rabbit/nar_6040c6cc2d.mp3",
  "토끼가 벌떡 일어났어요! \"앗, 내가 잠들었네!\"": [
   "audio/el/rabbit/nar_35dcdb7f27.mp3",
-  "audio/el/rabbit/rabbit_315bc64a75.mp3"
+  "audio/el/rabbit/rabbit_315bc64a75_t1.mp3"
  ],
  "거북이가 결승선 가까이 오자 친구들이 몸을 쭉 내밀었어요.": "audio/el/rabbit/nar_626182556f.mp3",
  "응원하던 친구들이 모두 일어났어요!": "audio/el/rabbit/nar_128373154c.mp3",

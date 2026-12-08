@@ -13,7 +13,7 @@ Object.assign(NARRATION_CLIPS, {
  "사자가 커다란 앞발로 생쥐 꼬리를 탁! 눌렀어요.": "audio/el/lion_mouse/nar_bda2a6962b.mp3",
  "사자가 하품하며 말했어요. \"하암~ 한입에 꿀꺽 해 버릴까?\"": [
   "audio/el/lion_mouse/nar_e392d07dfd.mp3",
-  "audio/el/lion_mouse/lion_d6bf43d07b.mp3"
+  "audio/el/lion_mouse/lion_d6bf43d07b_t1.mp3"
  ],
  "생쥐가 말했어요. \"살려 주시면 꼭 은혜 갚을게요!\"": [
   "audio/el/lion_mouse/nar_0db3e6f63d.mp3",
@@ -85,7 +85,7 @@ Object.assign(NARRATION_CLIPS, {
  "생쥐가 작은 이빨로 그물을 갉아요. 사각사각, 한 줄씩 끊어요!": "audio/el/lion_mouse/nar_428c90aef3.mp3"
 });
 Object.assign(VOICE_LINES, {
- "cut_paw": "audio/el/lion_mouse/mouse_8c610f2bbe.mp3",
+ "cut_paw": "audio/el/lion_mouse/mouse_8c610f2bbe_t1.mp3",
  "cut_laugh": "audio/el/lion_mouse/lion_7af45425e8.mp3",
  "cut_net": "audio/el/lion_mouse/lion_fcc68d3468.mp3",
  "hi_mouse": "audio/el/lion_mouse/mouse_10ed379975.mp3",

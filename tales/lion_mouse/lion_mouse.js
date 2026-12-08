@@ -352,7 +352,7 @@
        내레이션 동안 엔진이 낮추고(DUCK), 읽어 주기는 더 작게. 다른 음악(클래식·대금·노래) 동안은 dip 으로 비켜 주고, 끝 음악에서 끈다 */
     const bgmRd = () => { try { return !!T.reading(); } catch (e) { return false; } };
     try { AudioFX.preloadMusic(['el_lion_mouse_bgm']); AudioFX.preloadSfx(['el_snore', 'el_gnaw', 'el_net_drop', 'mouse_squeak_1', 'mouse_squeak_2']); } catch (e) { /* 무시 */ }
-    const BGM_VOL = () => (bgmRd() ? 0.15 : 0.26);
+    const BGM_VOL = () => (bgmRd() ? 0.21 : 0.26);
     let bgmTok = 0, bgmName = '', bgmDone = false, introDone = false;
     const bgm = (n = 'el_lion_mouse_bgm') => { if (bgmDone) return; try { bgmName = n; const tok = ++bgmTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번)
       const go = () => { if (tok !== bgmTok) return; try { if (AudioFX.bgm(n, { vol: BGM_VOL(), fadeIn: 2.5, xfade: 2 })) return; } catch (e) { return; } if (++k < 12) setTimeout(go, 1000); }; go(); } catch (e) { /* 무시 */ } };

@@ -31,7 +31,7 @@ Object.assign(NARRATION_CLIPS, {
  "배가 너무 고파요. 한 접시에서 다 먹으면 미안하니까, 조금씩만 먹을게요.": "audio/el/snow_white/snow_aafaf4aeab.mp3",
  "백설공주는 접시마다 한 입씩, 컵마다 한 모금씩 먹었어요.": "audio/el/snow_white/nar_325e670591.mp3",
  "의자가 정말 작네. 조금 작지만… 영차, 앉았다!": "audio/el/snow_white/snow_0eb6abc56d.mp3",
- "하아암, 너무 졸려요.": "audio/el/snow_white/snow_f0f0b33e26.mp3",
+ "하아암, 너무 졸려요.": "audio/el/snow_white/snow_f0f0b33e26_t1.mp3",
  "백설공주는 눈을 비비며 꾸벅꾸벅 졸았어요.": "audio/el/snow_white/nar_a8ae7b59fa.mp3",
  "졸린 백설공주는 식탁을 떠나 침대가 있는 방으로 갔어요.": "audio/el/snow_white/nar_919ecbdec1.mp3",
  "방에는 작은 침대가 나란히 놓여 있었어요.": "audio/el/snow_white/nar_16501de366.mp3",

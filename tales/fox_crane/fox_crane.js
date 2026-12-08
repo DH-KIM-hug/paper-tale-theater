@@ -582,7 +582,7 @@
        배경 음악은 시작 음악(12초) 뒤에 깔려 끝까지 되풀이한다(장면이 바뀌어도 이어짐). 내레이션 동안 엔진이 낮추고(DUCK), 읽어 주기는 더 작게.
        숲속 저녁 초대: 바순·오보에·피치카토·마림바의 장난스러운 곡. 끝 축하 음악 전에 끈다. 합성음이던 핥기·쪽쪽·두루미 울음·킁킁·킥킥·꼬르륵을 녹음으로. */
     try { AudioFX.preloadMusic(['el_fox_crane_bgm']); AudioFX.preloadSfx(['el_lick', 'el_sip', 'el_crane_call', 'el_sniff', 'el_sly_laugh', 'stomach_growl', 'xylo_down', 'sparkle', 'spring']); } catch (e) { /* 무시 */ }
-    const BGM_VOL = () => (T.reading() ? 0.15 : 0.26);
+    const BGM_VOL = () => (T.reading() ? 0.21 : 0.26);
     let bgmTok = 0, bgmName = '';
     const bgm = (n = 'el_fox_crane_bgm') => { try { bgmName = n; const tok = ++bgmTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번)
       const go = () => { if (tok !== bgmTok) return; try { if (AudioFX.bgm(n, { vol: BGM_VOL(), fadeIn: 2.5, xfade: 2 })) return; } catch (e) { return; } if (++k < 12) setTimeout(go, 1000); }; go(); } catch (e) { /* 무시 */ } };

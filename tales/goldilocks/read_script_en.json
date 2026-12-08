@@ -1281,20 +1281,8 @@
        "Goldilocks and the bear family became good friends.",
        "happy:1.3"
       ]
-     ]
-    },
-    {
-     "text": "\"미안해요\" 하면 다시 친구가 될 수 있답니다.",
-     "src": "new",
-     "en": "Say \"I'm sorry,\" and you can be friends again.",
-     "segs": [
-      [
-       "nar",
-       "Say \"I'm sorry,\" and you can be friends again.",
-       "happy:1.1"
-      ]
      ],
-     "before": [
+     "after": [
       "finale"
      ]
     }

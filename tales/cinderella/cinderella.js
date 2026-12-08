@@ -225,7 +225,7 @@
        배경 음악은 시작 음악(12초) 뒤에 깔려 끝까지 되풀이한다(장면이 바뀌어도 이어짐). 내레이션 동안 엔진이 낮추고(DUCK), 읽어 주기는 더 작게.
        오르골·첼레스타·하프 왈츠. 무도회 클래식 한 토막(푸른 도나우) 동안은 dip, 열두 시 종(el_clock_midnight)이 울릴 때도 잠깐 낮추고, 끝 축하 음악 전에 끈다. */
     try { AudioFX.preloadMusic(['el_cinderella_bgm']); AudioFX.preloadSfx(['el_clock_midnight']); } catch (e) { /* 무시 */ }
-    const BGM_VOL = () => (T.reading() ? 0.14 : 0.24);
+    const BGM_VOL = () => (T.reading() ? 0.19 : 0.24);
     let bgmTok = 0, bgmName = '';
     const bgm = (n = 'el_cinderella_bgm') => { try { bgmName = n; const tok = ++bgmTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번)
       const go = () => { if (tok !== bgmTok) return; try { if (AudioFX.bgm(n, { vol: BGM_VOL(), fadeIn: 2.5, xfade: 2 })) return; } catch (e) { return; } if (++k < 12) setTimeout(go, 1000); }; go(); } catch (e) { /* 무시 */ } };
@@ -1304,8 +1304,6 @@
     see([prince, cind], [sis1], 900);   // 세로: 함께 웃는 왕자 쪽도
     await Promise.all([cind.hop(20, 460), sis1.hop(16, 460), sis2.hop(16, 460), prince.hop(12, 460)]);
     await say('모두 함께 웃었어요.');
-    see([cind, sis1], [sis2], 900);
-    await say('착한 마음은 나를 괴롭힌 사람도 용서할 수 있어요.');
     await finaleWait(); bgmOff(2); T.finale(); stopAmb(.8);
     await sleep(1500);
     return '착한 마음은 나를 괴롭힌 사람도 용서할 수 있어요.';

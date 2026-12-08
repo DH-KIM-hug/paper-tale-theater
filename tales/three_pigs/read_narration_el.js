@@ -97,7 +97,7 @@ Object.assign(NARRATION_CLIPS, {
  "장작을 넣자 불이 활활 타올랐어요.": "audio/el/three_pigs/nar_a981e9827d.mp3",
  "보글보글 물이 끓어요! 그때 굴뚝에서 늑대가 쑥 내려왔어요.": "audio/el/three_pigs/nar_ed7a174e07.mp3",
  "늑대 엉덩이가 뜨거운 솥에 닿았어요.": "audio/el/three_pigs/nar_59b9c24be5.mp3",
- "\"앗, 뜨거워!\"": "audio/el/three_pigs/wolf_4584505897.mp3",
+ "\"앗, 뜨거워!\"": "audio/el/three_pigs/wolf_4584505897_t1.mp3",
  "늑대는 굴뚝으로 휙! 날아가서 멀리멀리 도망쳤어요. 다시는 오지 않았어요.": "audio/el/three_pigs/nar_dbe3a96560.mp3",
  "늑대가 떠난 뒤, 삼 형제는 집 밖으로 나왔어요.": "audio/el/three_pigs/nar_b6bfef55d5.mp3",
  "이제 늑대는 오지 않아요. 아기 돼지들은 벽돌 집을 더 지었어요.": "audio/el/three_pigs/nar_90958a5726.mp3",

@@ -682,12 +682,17 @@
        배경 음악은 시작 음악(intro_playful 12초) 뒤에 깔려 끝까지 되풀이한다. 내레이션 동안 엔진이 낮추고(DUCK), 읽어 주기는 더 작게.
        다른 음악(캉캉·잔치 연주) 동안은 dip 으로 비켜 준다. 결승 장면만 짧은 변주(el_rabbit_finish) */
     try { AudioFX.preloadMusic(['el_rabbit_bgm', 'el_rabbit_finish']); AudioFX.preloadSfx(['el_turtle_step', 'el_carrot_crunch', 'el_run_patter', 'el_start_drum', 'el_ribbon_snap', 'el_fanfare', 'el_jingle', 'el_camera_click', 'applause_1']); } catch (e) { /* 무시 */ }
-    const BGM_VOL = () => (isRead() ? .16 : .28);
+    const BGM_VOL = () => (isRead() ? .22 : .28);
     let bgmTok = 0;
     const bgm = (n = 'el_rabbit_bgm') => { try { const tok = ++bgmTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번)
       const go = () => { if (tok !== bgmTok) return; try { if (AudioFX.bgm(n, { vol: BGM_VOL(), fadeIn: 2.5 })) return; } catch (e) { return; } if (++k < 12) setTimeout(go, 1000); }; go(); } catch (e) { /* 무시 */ } };
     const bgmDip = (sec, level = 0) => { try { const h = AudioFX.bgmNow && AudioFX.bgmNow(); if (h) h.dip(sec, level); } catch (e) { /* 무시 */ } };
     const bgmOff = (f = 2) => { bgmTok++; try { AudioFX.stopBgm(f); } catch (e) { /* 무시 */ } };
+    /* 맨 끝 축하 음악(2026-12-08 사용자 결정): 다른 동화와 같은 finale_happy(9.5초, sounds/CREDITS.md). 배경 음악은 끄고, 내레이션 동안은 엔진이 낮춘다(ambient 덕킹). 곡 끝 무렵까지 기다렸다 끝 화면 */
+    try { AudioFX.preloadSfx(['finale_happy']); } catch (e) { /* 무시 */ }
+    let finaleEnd = 0;
+    const finaleMusic = () => { try { bgmOff(1.5); const o = { vol: isRead() ? .3 : .5, loop: false, fadeIn: .2, dur: 9.5 }; finaleEnd = Date.now() + 9500; if (!AudioFX.ambient('finale_happy', o)) setTimeout(() => { try { AudioFX.ambient('finale_happy', o); } catch (e) { /* 무시 */ } }, 900); } catch (e) { /* 무시 */ } };
+    const finaleWait = () => (finaleEnd ? sleep(Math.max(0, Math.min(6000, finaleEnd - Date.now() - 600))) : Promise.resolve());
     const elfx = (n, v, alt) => { try { if (isRead()) v *= .8; if (AudioFX.sfx(n, v)) return true; } catch (e) { /* 무시 */ } if (alt) try { alt(); } catch (e) { /* 무시 */ } return false; };
     { // 합성음뿐이던 팡파르·반짝 소리를 녹음으로 (이 동화 페이지에서만)
       const fan0 = AudioFX.fanfare, jin0 = AudioFX.jingle;
@@ -1161,7 +1166,8 @@
     { const at0 = READ_ACTS.rabbit; READ_ACTS.rabbit = (a, b) => (a === 'at' && R.set === 'dream' ? put(rabbit, 502, 314, .9) : at0(a, b)); }
     if (T.reading()) intro.go(300); // 시작 음악 (읽어 주기)
     if (READ_ACTS && typeof READ_ACTS === 'object') READ_ACTS.classical = n => { try { if (!T.readInstant()) classical(n); } catch (e) { /* 무시 */ } return null; }; // 클래식 읽기 동사 classical:<곡>
-    if (T.reading()) { const rr = await T.readPlay(READ_ACTS); stopAmb(); bgmOff(3); return rr; }
+    if (READ_ACTS && typeof READ_ACTS === 'object') READ_ACTS.finale = () => { try { if (!T.readInstant()) finaleMusic(); } catch (e) { /* 무시 */ } return null; }; // 읽어 주기 맨 끝 축하 음악(대본 마지막 줄 before: finale)
+    if (T.reading()) { const rr = await T.readPlay(READ_ACTS); await finaleWait(); stopAmb(); bgmOff(3); return rr; }
 
     /* ===== 1막 — 경주를 열자 ===== */
     /* --- 1. 숲속 마을 아침 --- */
@@ -1968,8 +1974,9 @@
     AudioFX.sfx('cheer', .6);
     T.confetti();
     stopLoops(); stopAmb();
+    finaleMusic(); // 맨 끝 축하 음악(stopAmb 뒤에 켠다)
     await say('모두 함께 신나는 잔치를 했답니다.');
-    await say('천천히 가도 끝까지 하면 해낼 수 있어요!');
+    await finaleWait();
     KINDS.forEach(k => show(aud[k].parts.instr, 0));
     bar.remove();
     bgmOff(3);

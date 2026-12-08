@@ -487,7 +487,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"아이코 내 엉덩이! 아이코 내 머리!\" 호랑이 머리에 동그란 혹이 났어요.": {
   "t": "\"Ouch, my bottom! Ouch, my head!\" A round bump popped up on the tiger's head.",
   "c": [
-   "audio/el/sunmoon/en/tiger_c5d501ab30.mp3",
+   "audio/el/sunmoon/en/tiger_c5d501ab30_t1.mp3",
    "audio/el/sunmoon/en/nar_7be7d35be4.mp3"
   ]
  },
@@ -633,7 +633,7 @@ Object.assign(NARRATION_CLIPS_EN, {
 Object.assign(VOICE_LINES_EN, {
  "cut_roar": "audio/el/sunmoon/en/tiger_1298cbc64e.mp3",
  "cut_mimic": "audio/el/sunmoon/en/tiger_5c8cc9fd58.mp3",
- "cut_creak": "audio/el/sunmoon/en/tiger_212f7e3154.mp3",
+ "cut_creak": "audio/el/sunmoon/en/tiger_212f7e3154_t1.mp3",
  "cut_snap": "audio/el/sunmoon/en/tiger_25b2ea0144.mp3",
  "cut_bump": "audio/el/sunmoon/en/tiger_919e4346cf.mp3",
  "call_mom": "audio/el/sunmoon/en/mom_a9a729f7cc.mp3",

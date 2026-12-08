@@ -55,7 +55,7 @@ Object.assign(NARRATION_CLIPS, {
  "그 순간 팡! 눈부신 빛이 방 안을 가득 채웠어요.": "audio/el/frog_prince/nar_55adc96e7a.mp3",
  "빛이 걷히자 개구리 대신 왕자가 서 있었어요.": "audio/el/frog_prince/nar_64c97eb988.mp3",
  "고마워요. 나는 마법에 걸린 왕자였어요. 약속을 지켜 줘서 마법이 풀렸어요.": "audio/el/frog_prince/prince_12589b63b4.mp3",
- "어머, 개구리가… 왕자님이었구나!": "audio/el/frog_prince/prin_a1193f73d8.mp3",
+ "어머, 개구리가… 왕자님이었구나!": "audio/el/frog_prince/prin_a1193f73d8_t1.mp3",
  "다음 날, 공주와 왕자는 성 뜰에서 함께 놀았어요.": "audio/el/frog_prince/nar_923614bf3c.mp3",
  "이제 우리는 진짜 친구예요.": "audio/el/frog_prince/prince_186fa753bd.mp3",
  "응! 우리 같이 공놀이하자!": "audio/el/frog_prince/prin_0541a5ae89.mp3",

@@ -1075,19 +1075,8 @@
      "before": [
       "pinky:hook",
       "fx:ding"
-     ]
-    },
-    {
-     "text": "엄마와 한 약속은 꼭 지켜야 한답니다.",
-     "src": "new",
-     "en": "A promise to Mother is a promise to keep.",
-     "segs": [
-      [
-       "nar",
-       "A promise to Mother is a promise to keep."
-      ]
      ],
-     "before": [
+     "after": [
       "finale"
      ]
     }

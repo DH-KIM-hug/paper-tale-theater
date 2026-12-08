@@ -357,14 +357,14 @@ ElevenLabs Creator 요금제(유료 구독 중 생성)로 만든 소리. 유료 
 | 파일 | 만든 곳 | 설명(프롬프트 요지) | 쓰는 곳 |
 |---|---|---|---|
 | `music/el_magpie_bgm.mp3` | Eleven Music, 42초 중 0~30초 → 27.5초 반복 | 산골, 가야금·대금·해금·먼 북, 72BPM 고요하게 | 까치의 보은 배경 음악(놀이 .22·읽어 주기 .13) |
-| `music/el_patjuk_bgm.mp3` | Eleven Music, 42초 → 39.5초 반복 | 눈 오는 겨울 잔치, 가야금 피치카토·해금·장구, 96BPM 장난스럽게 | 팥죽 할멈과 호랑이(.26·.15) |
-| `music/el_princess_pea_bgm.mp3` | Eleven Music, 42초 중 0~35.5초 → 32.9초 반복 | 성, 하프·플루트·첼레스타·피치카토 왈츠 84BPM | 완두콩 공주(.24·.14) |
-| `music/el_rapunzel_bgm.mp3` | Eleven Music, 42초 중 0~37초 → 34.5초 반복 | 숲속 탑, 류트·하프·리코더·현악, 76BPM | 라푼젤(.24·.14) |
-| `music/el_red_car_bgm.mp3` | Eleven Music, 42초 중 0~38초 → 35.5초 반복 | 장난감 세상, 토이 피아노·글로켄·기타·셰이커, 104BPM | 나의 빨간 자동차(.26·.15) |
+| `music/el_patjuk_bgm.mp3` | Eleven Music, 42초 → 39.5초 반복 | 눈 오는 겨울 잔치, 가야금 피치카토·해금·장구, 96BPM 장난스럽게 | 팥죽 할멈과 호랑이(.26·.21) |
+| `music/el_princess_pea_bgm.mp3` | Eleven Music, 42초 중 0~35.5초 → 32.9초 반복 | 성, 하프·플루트·첼레스타·피치카토 왈츠 84BPM | 완두콩 공주(.24·.19) |
+| `music/el_rapunzel_bgm.mp3` | Eleven Music, 42초 중 0~37초 → 34.5초 반복 | 숲속 탑, 류트·하프·리코더·현악, 76BPM | 라푼젤(.24·.19) |
+| `music/el_red_car_bgm.mp3` | Eleven Music, 42초 중 0~38초 → 35.5초 반복 | 장난감 세상, 토이 피아노·글로켄·기타·셰이커, 104BPM | 나의 빨간 자동차(.26·.21) |
 | `music/el_red_hen_bgm.mp3` | Eleven Music, 42초 중 0~36초 → 33.4초 반복 | 시골 농장, 핑거피킹 기타·피들·틴 휘슬·베이스, 92BPM | 빨간 암탉(.24·.14, 클래식 세 곡 동안은 0) |
-| `music/el_red_hood_bgm.mp3` | Eleven Music, 42초 → 39.5초 반복 | 숲길, 바순·오보에·클라리넷·피치카토·우드블록, 88BPM | 빨간 모자(.26·.15) |
+| `music/el_red_hood_bgm.mp3` | Eleven Music, 42초 → 39.5초 반복 | 숲길, 바순·오보에·클라리넷·피치카토·우드블록, 88BPM | 빨간 모자(.26·.21) |
 | `music/el_red_hood_tense.mp3` | Eleven Music, 26초 → 22.9초 반복(-26 LUFS) | 살금살금 늑대, 피치카토·바순·약음 트롬본(악당)·팀파니 심장 박동, 무섭지 않게 | 빨간 모자 '늑대가 먼저'~'옷장으로!' |
-| `music/el_sleeping_beauty_bgm.mp3` | Eleven Music, 42초 중 0~39.5초 → 36.9초 반복 | 궁전, 하프·첼레스타·현악·플루트 느린 왈츠 72BPM | 잠자는 숲속의 공주(.22·.13) |
+| `music/el_sleeping_beauty_bgm.mp3` | Eleven Music, 42초 중 0~39.5초 → 36.9초 반복 | 궁전, 하프·첼레스타·현악·플루트 느린 왈츠 72BPM | 잠자는 숲속의 공주(.22·.18) |
 | `sfx/el_big_bonk.mp3` | Sound Effects | 만화식 머리 콩(나무 콩·작게 톡), 저음 EQ·리미터로 또렷하게 | 팥죽 할멈 알밤 톡·쿵 |
 | `sfx/el_mat_roll.mp3` | Sound Effects | 짚 멍석이 돌돌 말리는 바스락 + 우드블록 굴림 | 팥죽 할멈 멍석 돌돌(합성음 대신) |
 | `sfx/el_scissor_snip.mp3` | Sound Effects | 큰 가위 싹둑싹둑 | 라푼젤 싹둑 |
@@ -384,8 +384,8 @@ ElevenLabs Creator 요금제(유료 구독 중 생성)로 만든 소리. 유료 
 | `music/el_byeoljubu_bgm.mp3` | Eleven Music, 50초 중 0~46초 → 43.3초 반복 | 용궁·바닷가, 가야금·해금·장구·풍경, 84BPM 밝게 | 별주부전(.26·.15, 대금 동안 0) |
 | `music/el_byeoljubu_palace.mp3` | Eleven Music, 30초 → 27.3초 반복(-26 LUFS) | 용왕 앞 토끼의 꾀, 거문고·해금·장구 심장 박동, 무섭지 않게 | 별주부전 '간을 다오'·'토끼의 꾀' |
 | `music/el_cinderella_bgm.mp3` | Eleven Music, 50초 중 0~48초 → 45.4초 반복 | 오르골·첼레스타·하프·플루트 왈츠 88BPM | 신데렐라(.24·.14, 푸른 도나우 동안 0) |
-| `music/el_fox_crane_bgm.mp3` | Eleven Music, 50초 중 0~48초 → 45.5초 반복 | 숲속 저녁 초대, 바순·오보에·피치카토·마림바, 96BPM 장난스럽게 | 여우와 두루미(.26·.15) |
-| `music/el_frog_prince_bgm.mp3` | Eleven Music, 50초 중 0~48초 → 45.4초 반복 | 성 정원 샘가, 류트·하프·리코더·글로켄슈필, 80BPM | 개구리 왕자(.24·.14) |
+| `music/el_fox_crane_bgm.mp3` | Eleven Music, 50초 중 0~48초 → 45.5초 반복 | 숲속 저녁 초대, 바순·오보에·피치카토·마림바, 96BPM 장난스럽게 | 여우와 두루미(.26·.21) |
+| `music/el_frog_prince_bgm.mp3` | Eleven Music, 50초 중 0~48초 → 45.4초 반복 | 성 정원 샘가, 류트·하프·리코더·글로켄슈필, 80BPM | 개구리 왕자(.24·.19) |
 | `music/el_frog_bgm.mp3` | Eleven Music, 50초 → 47.5초 반복 | 햇살 연못, 마림바·칼림바·피치카토·클라리넷, 100BPM | 황소와 개구리(.26·.15, 하이든 동안 0, 밤 연못 합창부터 끔) |
 | `sfx/el_shiver.mp3` | Sound Effects | 덜덜 떨기(실로폰 트레몰로·우드블록 딱딱) | 개미와 베짱이 추운 베짱이(합성음 대신) |
 | `sfx/el_fiddle_tune.mp3` | Sound Effects | 바이올린 다섯 음 즐거운 한 소절 | 개미와 베짱이 베짱이 연주(합성음 대신) |
@@ -403,13 +403,13 @@ ElevenLabs Creator 요금제(유료 구독 중 생성)로 만든 소리. 유료 
 
 | 파일 | 만든 곳 | 설명(프롬프트 요지) | 쓰는 곳 |
 |---|---|---|---|
-| `music/el_snow_white_bgm.mp3` | Eleven Music, 46초 → 43.5초 반복 | 독일 숲속 오두막 동화 왈츠, 첼레스타·하프·나무 플루트·피치카토·바순 3/4 84BPM | 백설공주(.26·.15) |
-| `music/el_sun_wind_bgm.mp3` | Eleven Music, 46초 → 43.5초 반복 | 그리스 들판, 작은 리라 하프·팬플루트·피치카토·프레임 드럼 92BPM | 해님과 바람(.26·.15) |
+| `music/el_snow_white_bgm.mp3` | Eleven Music, 46초 → 43.5초 반복 | 독일 숲속 오두막 동화 왈츠, 첼레스타·하프·나무 플루트·피치카토·바순 3/4 84BPM | 백설공주(.26·.21) |
+| `music/el_sun_wind_bgm.mp3` | Eleven Music, 46초 → 43.5초 반복 | 그리스 들판, 작은 리라 하프·팬플루트·피치카토·프레임 드럼 92BPM | 해님과 바람(.26·.21) |
 | `music/el_three_pigs_bgm.mp3` | Eleven Music, 46초 → 43.5초 반복 | 영국 시골 민요, 틴 휘슬·피들 피치카토·우쿨렐레·바순 100BPM | 아기 돼지 삼형제(.26·.15, 끝 돼지 악단 음악에서 끔) |
 | `music/el_turnip_bgm.mp3` | Eleven Music, 46초 → 43.3초 반복 | 러시아 시골 민요, 발랄라이카·버튼 아코디언·돔라·탬버린 96BPM | 커다란 순무(.24·.14) |
-| `music/el_ugly_duckling_bgm.mp3` | Eleven Music, 46초 → 43.5초 반복 | 덴마크 농장 연못, 하프·클라리넷·현악·플루트 72BPM, 조금 쓸쓸하지만 따뜻하게 | 미운 아기 오리(.24·.14) |
+| `music/el_ugly_duckling_bgm.mp3` | Eleven Music, 46초 → 43.5초 반복 | 덴마크 농장 연못, 하프·클라리넷·현악·플루트 72BPM, 조금 쓸쓸하지만 따뜻하게 | 미운 아기 오리(.24·.19) |
 | `music/el_unicorn_bgm.mp3` | Eleven Music, 46초 → 43.5초 반복 | 무지개 언덕 꿈 같은 모험, 어쿠스틱 기타·첼레스타·하프·글로켄슈필 80BPM | 유니콘을 찾아서(.22·.13, 잠자리 장면 전 끝 음악에서 끔) |
-| `music/el_wolf_goats_bgm.mp3` | Eleven Music, 46초 → 43.1초 반복 | 독일 산골 오두막 민요, 아코디언·클라리넷·피치카토·글로켄슈필 92BPM | 늑대와 일곱 마리 아기 염소(.26·.15) |
+| `music/el_wolf_goats_bgm.mp3` | Eleven Music, 46초 → 43.1초 반복 | 독일 산골 오두막 민요, 아코디언·클라리넷·피치카토·글로켄슈필 92BPM | 늑대와 일곱 마리 아기 염소(.26·.21) |
 | `music/el_wolf_goats_tense.mp3` | Eleven Music, 26초 → 23.5초 반복 | 살금살금 만화 늑대, 약음 트롬본(악당)·바순·피치카토 베이스·팀파니 88BPM, 무섭지 않게 | 늑대와 일곱 마리 아기 염소 '똑똑똑!'~'숨바꼭질', 아기 돼지 삼형제 늑대 장면 |
 | `sfx/el_mirror_magic.mp3` | Sound Effects | 마법 거울이 깨어나는 첼레스타·벨트리 반짝 + 바람 | 백설공주 거울 |
 | `sfx/el_sun_warm.mp3` | Sound Effects | 햇살: 하프 아르페지오·비브라폰 장화음이 부풀어 오름 | 해님과 바람 해님 비춤(합성 화음 대신) |
@@ -430,14 +430,14 @@ ElevenLabs Creator 요금제(유료 구독 중 생성)로 만든 소리. 유료 
 | 파일 | 만든 곳 | 설명(프롬프트 요지) | 쓰는 곳 |
 |---|---|---|---|
 | `music/el_goldilocks_bgm.mp3` | Eleven Music, 44초 → 41.5초 반복 | 햇살 숲 통나무집, 핑거피킹 기타·나무 리코더·바순·피치카토·글로켄슈필 88BPM | 골디락스와 곰 세 마리(.26·.15, 자장가 가락 동안 비킴, 끝 노래 〈곰 세 마리〉 앞에서 끔) |
-| `music/el_hansel_bgm.mp3` | Eleven Music, 44초 → 41.5초 반복 | 검은 숲, 오르골·첼레스타·오보에·약음 현·클라리넷 76BPM, 조금 신비롭지만 포근하게 | 헨젤과 그레텔(.24·.14) |
+| `music/el_hansel_bgm.mp3` | Eleven Music, 44초 → 41.5초 반복 | 검은 숲, 오르골·첼레스타·오보에·약음 현·클라리넷 76BPM, 조금 신비롭지만 포근하게 | 헨젤과 그레텔(.24·.19) |
 | `music/el_hansel_tense.mp3` | Eleven Music, 28초 → 26초 반복 | 마녀의 과자 집 살금살금, 피치카토·바순·클라리넷·첼레스타·작은 팀파니 80BPM, 무섭지 않게 | 헨젤과 그레텔 '마녀'·'새장'·'화덕' |
-| `music/el_heungbu_bgm.mp3` | Eleven Music, 44초 → 41.5초 반복 | 초가 마을 봄, 가야금·해금·장구·나무 타악 90BPM | 흥부와 놀부(.26·.15) |
+| `music/el_heungbu_bgm.mp3` | Eleven Music, 44초 → 41.5초 반복 | 초가 마을 봄, 가야금·해금·장구·나무 타악 90BPM | 흥부와 놀부(.26·.21) |
 | `music/el_kkultteok_bgm.mp3` | Eleven Music, 44초 → 41.4초 반복 | 하늘 구름 공장, 마림바·칼림바·우쿨렐레·글로켄슈필·업라이트 베이스 90BPM | 구름 공장(.24·.14, 끝 음악·잠자리 자장가 앞에서 끔) |
 | `music/el_kongjwi_bgm.mp3` | Eleven Music, 44초 → 41.2초 반복 | 옛 마을, 가야금 아르페지오·대금·해금·작은 북 72BPM, 희망차고 조금 애틋하게 | 콩쥐 팥쥐(.24·.14, 잔치 북 칠 때 낮춤) |
-| `music/el_lion_mouse_bgm.mp3` | Eleven Music, 44초 → 41.2초 반복 | 햇살 초원, 칼림바·마림바·셰이커·핸드 드럼·피치카토 더블베이스 92BPM | 사자와 생쥐(.26·.15) |
+| `music/el_lion_mouse_bgm.mp3` | Eleven Music, 44초 → 41.2초 반복 | 햇살 초원, 칼림바·마림바·셰이커·핸드 드럼·피치카토 더블베이스 92BPM | 사자와 생쥐(.26·.21) |
 | `music/el_little_mermaid_bgm.mp3` | Eleven Music, 44초 → 41.5초 반복 | 바닷속, 하프 아르페지오·첼레스타·비브라폰·낮은 현 70BPM | 인어공주(.24·.14, 폭풍 장면에서 낮춤) |
-| `music/el_magic_jar_bgm.mp3` | Eleven Music, 44초 → 41.5초 반복 | 익살스러운 옛 마을, 가야금·단소(피리)·소고·나무 딱딱이 96BPM | 요술 항아리(.26·.15) |
+| `music/el_magic_jar_bgm.mp3` | Eleven Music, 44초 → 41.5초 반복 | 익살스러운 옛 마을, 가야금·단소(피리)·소고·나무 딱딱이 96BPM | 요술 항아리(.26·.21) |
 | `sfx/el_snore.mp3` | Sound Effects | 만화식 코 골기: 바순 들숨 + 슬라이드 휘슬 날숨(악기, 사람 소리 없음) | 골디락스 쿨쿨·사자 낮잠(합성음 대신) |
 | `sfx/el_hot.mp3` | Sound Effects | 앗 뜨거: 올라가는 슬라이드 휘슬 + 작은 지글 + 실로폰 딸꾹 | 골디락스 뜨거운 죽(합성음 대신) |
 | `sfx/el_shiver.mp3` | Sound Effects | 으 차가워: 실로폰 트레몰로 + 덜덜 우드블록 | 골디락스 차가운 죽(합성음 대신) |
@@ -464,7 +464,7 @@ ElevenLabs Creator 요금제(유료 구독 중 생성)로 만들었다. 상업 �
 | `music/el_nb_silent_box.mp3` | Silent Night(Stille Nacht, 1818) | 48.5초 | 크리스마스 전날 밤 1~3장: 오르골·첼레스타 자장가 |
 | `music/el_nb_silent_harp.mp3` | Silent Night(1818) | 49.2초 | 크리스마스 전날 밤 10~12장: 첼레스타·부드러운 현 |
 | `music/el_es_wish_workshop.mp3` | We Wish You a Merry Christmas(영국 전통, 16세기) | 43.7초 | 구두장이와 요정 1장: 첼레스타·오르골·피치카토 |
-| `music/el_es_wish_xmas.mp3` | We Wish You a Merry Christmas | 43.9초 | 구두장이와 요정 12장: 글로켄슈필·첼레스타·방울 |
+| `music/el_es_wish_xmas.mp3` | We Wish You a Merry Christmas | 43.9초 | 구두장이와 요정 12장: 글로켄슈필·첼레스타·방울, 크리스마스 전날 밤 맨 끝 축하 음악(앞 9.5초, 2026-12-08) |
 | `music/el_gb_jingle_bake.mp3` | Jingle Bells(1857) | 37.6초 | 진저브레드맨 1~3장 부엌: 마림바·오르골·기타 |
 | `music/el_gb_jingle_chase.mp3` | Jingle Bells(1857) | 42.6초 | 진저브레드맨 4~8장 쫓기: 실로폰·피치카토·우드블록 |
 | `music/el_gb_jingle_snow.mp3` | Jingle Bells(1857) | 49.2초 | 진저브레드맨 11장 눈 내리는 저녁: 느린 오르골·첼레스타 |
@@ -664,8 +664,8 @@ ElevenLabs Creator 요금제(유료 구독 중 생성)로 만들었다. 상업 �
 | `music/el_es_noel_candle_orch.mp3` | The First Noel | 54.3초 | 구두장이 5장, 9장(화려하되 부드럽게) | 0.82/0.62 |
 | `music/el_es_wenceslas_tiptoe_orch.mp3` | Good King Wenceslas | 47.0초 | 구두장이 6장(화려하되 부드럽게) | 0.92/0.60 |
 | `music/el_es_deck_dance_orch.mp3` | Deck the Halls | 50.4초 | 구두장이 10~11장 | 0.99/0.57 |
-| `music/el_es_wish_xmas_orch.mp3` | We Wish You a Merry Christmas | 43.2초 | 구두장이 12장 | 0.81/0.65 |
-| `music/el_gb_jingle_bake_orch.mp3` | Jingle Bells | 37.7초 | 진저브레드맨 1~3장 | 0.97/0.65 |
+| `music/el_es_wish_xmas_orch.mp3` | We Wish You a Merry Christmas | 43.2초 | 구두장이 12장, 호두까기 인형 맨 끝 축하 음악(앞 9.5초, 2026-12-08) | 0.81/0.65 |
+| `music/el_gb_jingle_bake_orch.mp3` | Jingle Bells | 37.7초 | 진저브레드맨 1~3장, 진저브레드맨 맨 끝 축하 음악(앞 9.5초, 2026-12-08) | 0.97/0.65 |
 | `music/el_gb_jingle_chase_orch.mp3` | Jingle Bells | 41.3초 | 진저브레드맨 4~5장 | 0.81/0.61 |
 | `music/el_gb_deck_chase_orch.mp3` | Deck the Halls | 45.4초 | 진저브레드맨 6~8장 | 0.87/0.58 |
 | `music/el_gb_godrest_fox_orch.mp3` | God Rest Ye Merry, Gentlemen | 39.2초 | 진저브레드맨 9~10장 | 1.00/0.63 |

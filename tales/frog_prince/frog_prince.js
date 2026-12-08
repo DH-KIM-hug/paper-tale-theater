@@ -338,7 +338,7 @@
        배경 음악은 시작 음악(12초) 뒤에 깔려 끝까지 되풀이한다(장면이 바뀌어도 이어짐). 내레이션 동안 엔진이 낮추고(DUCK), 읽어 주기는 더 작게.
        성 정원의 류트·하프·리코더 곡. 왕자로 바뀌는 '팡!'에는 녹음 반짝(el_jingle)을 더하고 배경 음악을 잠깐 낮춘다. 끝 축하 음악 전에 끈다. */
     try { AudioFX.preloadMusic(['el_frog_prince_bgm']); AudioFX.preloadSfx(['el_jingle']); } catch (e) { /* 무시 */ }
-    const BGM_VOL = () => (T.reading() ? 0.14 : 0.24);
+    const BGM_VOL = () => (T.reading() ? 0.19 : 0.24);
     let bgmTok = 0, bgmName = '';
     const bgm = (n = 'el_frog_prince_bgm') => { try { bgmName = n; const tok = ++bgmTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번)
       const go = () => { if (tok !== bgmTok) return; try { if (AudioFX.bgm(n, { vol: BGM_VOL(), fadeIn: 2.5, xfade: 2 })) return; } catch (e) { return; } if (++k < 12) setTimeout(go, 1000); }; go(); } catch (e) { /* 무시 */ } };

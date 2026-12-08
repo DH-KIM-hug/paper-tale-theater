@@ -50,7 +50,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "아이코! 할아버지가 엉덩방아를 찧었어요.": {
   "t": "Oof! Grandpa plopped down on the ground.",
   "c": [
-   "audio/el/turnip/en/grandpa_8bce65cb2d.mp3",
+   "audio/el/turnip/en/grandpa_8bce65cb2d_t1.mp3",
    "audio/el/turnip/en/nar_33cdac40fa.mp3"
   ]
  },
@@ -284,7 +284,7 @@ Object.assign(VOICE_LINES_EN, {
  "squeak_mouse": "audio/el/turnip/en/mouse_7c0bf6c6c5.mp3",
  "cut_heave": "audio/el/turnip/en/grandpa_ee39b685e3.mp3",
  "flop": [
-  "audio/el/turnip/en/mouse_dd19220a81.mp3",
-  "audio/el/turnip/en/grandpa_ad8cf9d629.mp3"
+  "audio/el/turnip/en/mouse_dd19220a81_t1.mp3",
+  "audio/el/turnip/en/grandpa_ad8cf9d629_t1.mp3"
  ]
 });

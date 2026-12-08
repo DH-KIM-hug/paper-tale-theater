@@ -1129,20 +1129,8 @@
      "before": [
       "pinky:hook",
       "fx:ding"
-     ]
-    },
-    {
-     "text": "엄마와 한 약속은 꼭 지켜야 한답니다.",
-     "src": "new",
-     "segs": [
-      [
-       "nar",
-       "엄마와 한 약속은 꼭 지켜야 한답니다.",
-       null,
-       "[warm, gentle, slow, closing]"
-      ]
      ],
-     "before": [
+     "after": [
       "finale"
      ]
     }

@@ -220,7 +220,7 @@ def main():
             if r.startswith('chorus:'): ln['src'] = 'chorus'; ln['segs'] = [[w, ko if lang == 'ko' else en, None] for w in CHORUS[r.split(':')[1]]]
             else: ln['segs'] = [[r, ko if lang == 'ko' else en, emo if lang == 'ko' else None]]
             if m == 'b': ln['src'] = 'reuse' if not r.startswith('chorus:') else 'chorus'
-            if i == len(ks) - 1: ln['after'] = [f'tail:{n}']
+            if i == len(ks) - 1: ln['after'] = [f'tail:{n}'] + (['finale'] if n == len(SCENES) else [])   # finale: 맨 끝 캐럴 축하 음악(2026-12-08)
             out.append(ln)
         return out
     for lang in ('ko', 'en'):

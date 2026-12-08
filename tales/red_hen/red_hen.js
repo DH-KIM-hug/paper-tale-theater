@@ -372,7 +372,7 @@
         if (bgmH) { bgmH.stop(1.2); bgmH = null; }
         elHold(!!k); if (afterIntro) afterIntro(); // ElevenLabs 배경 음악: 클래식이 나오는 동안은 비켜 준다
         if (!k) return;
-        const o = { vol: T.reading() ? .12 : .16, loop: true, fadeIn: 1 };
+        const o = { vol: T.reading() ? .13 : .16, loop: true, fadeIn: 1 };
         bgmH = AudioFX.ambient(BGM[k], o);
         if (!bgmH) setTimeout(() => { if (!bgmH) try { bgmH = AudioFX.ambient(BGM[k], o); } catch (e) { /* */ } }, 900);
       } catch (e) { /* 음악 없이 */ }
@@ -384,11 +384,11 @@
     let afterIntro = null;
     /* ---------- 배경 음악·새 효과음 (2026-11-21 ElevenLabs, sounds/CREDITS.md 'ElevenLabs') ----------
        기타·피들·틴 휘슬 시골 농장 곡(el_red_hen_bgm). 시작 음악이 따로 없어 첫 bgm 부름(1장 바흐 첼로)과 함께 켜고, 클래식 세 곡(bach_cello_pizz·morning_mood_flute·vienna_march)이 나오는 동안은 0까지 낮췄다가(elHold) 그 곡이 꺼지면 다시 올린다. 방앗간은 맷돌 가는 소리(el_mill_grind).
-       끝까지 되풀이한다. 내레이션 동안은 엔진이 낮추고(DUCK), 읽어 주기는 더 작게(놀이 .24·읽어 주기 .14).
+       끝까지 되풀이한다. 내레이션 동안은 엔진이 낮추고(DUCK), 읽어 주기는 더 작게(놀이 .24·읽어 주기 .19).
        클래식 한 토막·대금 같은 다른 음악 동안은 비켜 주고(elDip), 크게 치는 소리 때 잠깐 낮추고(elHit), 끝 음악이 나오면 끈다(elOff) */
     const EL_MAIN = 'el_red_hen_bgm';
     try { AudioFX.preloadMusic(['el_red_hen_bgm']); AudioFX.preloadSfx(['el_mill_grind']); } catch (e) { /* 무시 */ }
-    const elVol = () => (T.reading() ? .14 : .24);
+    const elVol = () => (T.reading() ? .19 : .24);
     let elTok = 0, elName = '', elWant = EL_MAIN, elIntro = false, elDone = false, elDipTo = 0, elHeld = false;
     const elNow = () => { try { return AudioFX.bgmNow && AudioFX.bgmNow(); } catch (e) { return null; } };
     const elBgm = n => { try { elName = n; const tok = ++elTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번). 켜질 때 비켜 주는 중이면 그대로 낮춘다
@@ -1071,8 +1071,7 @@
       const nom = (a, k, prev) => { see([a], [prev], 900); a.hop(8, 260); cue(['chomp', 'chomp_2'], .35); return say(k); };   // 말하는 친구 쪽으로 차례로
       await nom(cat, 'J3', hen); await nom(dog, 'J4', cat); await nom(pig, 'J5', dog);
       see([hen, cat], [dog, ...chicks], 1300);
-      await say('J6');
-      bgm('feast');   // 교훈 줄 뒤 ~ 인사 톡
+      bgm('feast');   // 냠냠 뒤 ~ 인사 톡 (끝 교훈 줄 J6 은 2026-12-08 뺌, 사용자: 교훈 줄 어색)
       /* 인사 톡: 암탉(투명 상자) */
       const hz = hitZone(T, T.world, hen.x, hen.y - 85, H(140), H(190)); hz.style.pointerEvents = 'all';
       see([hen], [cat], 700);   // 누르기 직전

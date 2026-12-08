@@ -188,7 +188,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"하암~ 한숨 자고 가도 되겠다~\"": {
   "t": "\"Yaaawn~ I can take a little nap~\"",
-  "c": "audio/el/rabbit/en/rabbit_28f6c8f207.mp3"
+  "c": "audio/el/rabbit/en/rabbit_28f6c8f207_t1.mp3"
  },
  "토끼를 푹 재워 줄까요?": {
   "t": "Shall we help the rabbit sleep tight?",
@@ -344,7 +344,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The rabbit jumped right up! \"Oh no, I fell asleep!\"",
   "c": [
    "audio/el/rabbit/en/nar_b43ed78504.mp3",
-   "audio/el/rabbit/en/rabbit_de3146ada0.mp3"
+   "audio/el/rabbit/en/rabbit_de3146ada0_t1.mp3"
   ]
  },
  "막대를 봐요! 거북이가 결승선 코앞이에요!": {

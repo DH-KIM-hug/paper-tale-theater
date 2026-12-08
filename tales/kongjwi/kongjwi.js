@@ -91,7 +91,7 @@
        내레이션 동안 엔진이 낮추고(DUCK), 읽어 주기는 더 작게. 다른 음악(클래식·대금·노래) 동안은 dip 으로 비켜 주고, 끝 음악에서 끈다 */
     const bgmRd = () => { try { return !!T.reading(); } catch (e) { return false; } };
     try { AudioFX.preloadMusic(['el_kongjwi_bgm']); AudioFX.preloadSfx(['el_tiger_sneak']); } catch (e) { /* 무시 */ }
-    const BGM_VOL = () => (bgmRd() ? 0.14 : 0.24);
+    const BGM_VOL = () => (bgmRd() ? 0.19 : 0.24);
     let bgmTok = 0, bgmName = '', bgmDone = false, introDone = false;
     const bgm = (n = 'el_kongjwi_bgm') => { if (bgmDone) return; try { bgmName = n; const tok = ++bgmTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번)
       const go = () => { if (tok !== bgmTok) return; try { if (AudioFX.bgm(n, { vol: BGM_VOL(), fadeIn: 2.5, xfade: 2 })) return; } catch (e) { return; } if (++k < 12) setTimeout(go, 1000); }; go(); } catch (e) { /* 무시 */ } };
@@ -575,7 +575,6 @@
     await T.ask('모두 둘러앉아 맛있게 먹었어요. 콩쥐를 톡! 모두 함께 만세!', () => T.tap(kong.pos, { prompt: '콩쥐를 톡! 모두 함께 만세!' }));
     T.confetti(); finaleMusic();
     await Promise.all([kong.hop(40, 500), won.hop(30, 500), step.hop(24, 500), pat.hop(24, 500)]);
-    await say('착한 마음은 도움을 불러와요.');
     await finaleWait();
 
     T.finale(); stopAmb(.8);

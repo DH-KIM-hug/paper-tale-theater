@@ -723,10 +723,10 @@
     const stopAmb = () => { ambTok++; try { AudioFX.stopAmbient(.5); } catch (e) { /* 무시 */ } };
     /* ---------- 배경 음악·새 효과음 (2026-11-21 ElevenLabs 시범, sounds/CREDITS.md 'ElevenLabs') ----------
        가야금·대금 밤 곡(el_sunmoon_bgm)이 시작 음악(intro_night) 뒤에 깔려 되풀이한다. 호랑이가 문 앞에 온 때부터 나무 아래까지는
-       조심조심 변주(el_sunmoon_tense), 하늘 동아줄부터 다시 본 곡. 밤 동화라 놀이 .24·읽어 주기 .14 로 토끼보다 작게, 내레이션 동안은 엔진이 더 낮춘다.
+       조심조심 변주(el_sunmoon_tense), 하늘 동아줄부터 다시 본 곡. 밤 동화라 놀이 .24·읽어 주기 .19 로 토끼보다 작게, 내레이션 동안은 엔진이 더 낮춘다.
        대금 한 소절·끝 음악(finale_korean) 동안은 비켜 주고, 끝 음악이 나오면 끈다 */
     try { AudioFX.preloadMusic(['el_sunmoon_bgm', 'el_sunmoon_tense']); AudioFX.preloadSfx(['el_tiger_sneak', 'el_paper_poke', 'el_rope_snap', 'el_rope_descend', 'el_tree_climb', 'el_jingle']); } catch (e) { /* 무시 */ }
-    const BGM_VOL = () => (isRead() ? .14 : .24);
+    const BGM_VOL = () => (isRead() ? .19 : .24);
     let bgmTok = 0, bgmName = '';
     const bgm = (n = 'el_sunmoon_bgm') => { try { bgmName = n; const tok = ++bgmTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번)
       const go = () => { if (tok !== bgmTok) return; try { if (AudioFX.bgm(n, { vol: BGM_VOL(), fadeIn: 2.5, xfade: 2 })) return; } catch (e) { return; } if (++k < 12) setTimeout(go, 1000); }; go(); } catch (e) { /* 무시 */ } };

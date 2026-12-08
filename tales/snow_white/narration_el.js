@@ -19,7 +19,7 @@ Object.assign(NARRATION_CLIPS, {
  "배가 너무 고파요. 한 접시에서 다 먹으면 미안하니까, 조금씩만 먹을게요.": "audio/el/snow_white/snow_aafaf4aeab.mp3",
  "백설공주는 접시마다 한 입씩, 컵마다 한 모금씩 먹었어요.": "audio/el/snow_white/nar_325e670591.mp3",
  "의자가 정말 작네. 조금 작지만… 영차, 앉았다!": "audio/el/snow_white/snow_0eb6abc56d.mp3",
- "하아암, 너무 졸려요.": "audio/el/snow_white/snow_f0f0b33e26.mp3",
+ "하아암, 너무 졸려요.": "audio/el/snow_white/snow_f0f0b33e26_t1.mp3",
  "방에는 작은 침대가 나란히 놓여 있었어요.": "audio/el/snow_white/nar_16501de366.mp3",
  "이 침대는 너무 짧아요. 다리가 안 펴져요.": "audio/el/snow_white/snow_8bdcb335f5.mp3",
  "이 침대는 불편해요. 발끝이 쿵 닿아요.": "audio/el/snow_white/snow_ff8abd8c3e.mp3",

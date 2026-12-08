@@ -733,7 +733,7 @@
        시골길 아코디언·클라리넷·튜바 곡(el_bremen_bgm), 캄캄한 숲부터 도둑 집·캄캄한 밤까지는 살금살금 변주(el_bremen_night), 우리 집에서 다시 본 곡.
        빅밴드 녹음(음악 대폭발) 동안은 dip 으로 비켜 주고, 마지막 행진곡 전에 끈다. 놀이는 장면 카드 이름, 읽어 주기는 set 키로 고른다(읽어 주기 장면 카드는 이름이 없다). */
     try { AudioFX.preloadMusic(['el_bremen_bgm', 'el_bremen_night']); AudioFX.preloadSfx(['el_tiger_sneak']); } catch (e) { /* 무시 */ }
-    const BGM_VOL = () => (T.reading() ? 0.15 : 0.26);
+    const BGM_VOL = () => (T.reading() ? 0.21 : 0.26);
     let bgmTok = 0, bgmName = '';
     const bgm = (n = 'el_bremen_bgm') => { try { bgmName = n; const tok = ++bgmTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번)
       const go = () => { if (tok !== bgmTok) return; try { if (AudioFX.bgm(n, { vol: BGM_VOL(), fadeIn: 2.5, xfade: 2 })) return; } catch (e) { return; } if (++k < 12) setTimeout(go, 1000); }; go(); } catch (e) { /* 무시 */ } };

@@ -1319,20 +1319,8 @@
        "happy:1.3",
        "[warm, tender, gentle, conclusive]"
       ]
-     ]
-    },
-    {
-     "text": "달라도 괜찮아요. 모두 저마다 멋지게 자란답니다.",
-     "src": "new",
-     "segs": [
-      [
-       "nar",
-       "달라도 괜찮아요. 모두 저마다 멋지게 자란답니다.",
-       "happy:1.2",
-       "[warm, tender, gentle, closing]"
-      ]
      ],
-     "before": [
+     "after": [
       "finale"
      ]
     }

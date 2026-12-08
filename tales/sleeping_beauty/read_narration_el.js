@@ -49,7 +49,7 @@ Object.assign(NARRATION_CLIPS, {
  "공주님이 손을 쑥 내민 순간, 바늘 끝이 손가락을 콕!": "audio/el/sleeping_beauty/nar_d5d9270fcc.mp3",
  "아야… 졸려요…": "audio/el/sleeping_beauty/princess_a5ab8b7b45.mp3",
  "공주님은 눈을 감고 스르르 잠이 들었어요.": "audio/el/sleeping_beauty/nar_a71a8cf358.mp3",
- "어머나, 큰일 났네! 누구 없어요?": "audio/el/sleeping_beauty/granny_1db728b4bb.mp3",
+ "어머나, 큰일 났네! 누구 없어요?": "audio/el/sleeping_beauty/granny_1db728b4bb_t1.mp3",
  "왕과 왕비가 허둥지둥 달려왔어요.": "audio/el/sleeping_beauty/nar_cb7d6b091f.mp3",
  "왕과 왕비는 잠든 공주님을 침실 침대에 눕혔어요.": "audio/el/sleeping_beauty/nar_4ede98b3a7.mp3",
  "우리 아가, 막내 요정 말대로 백 년을 자는구나.": "audio/el/sleeping_beauty/queen_6b42743c3e.mp3",

@@ -17,7 +17,7 @@ Object.assign(NARRATION_CLIPS, {
  "흥부네 초가집 처마에는 제비 가족이 살았어요.": "audio/el/heungbu/nar_dccc093b91.mp3",
  "둥지를 톡 눌러 봐요. 아기 제비를 함께 세어요!": "audio/el/heungbu/nar_b1ebec2917.mp3",
  "아기 제비가 하나, 둘, 셋! 세 마리예요.": "audio/el/heungbu/nar_8903edf50a.mp3",
- "앗! 아기 제비 한 마리가 둥지에서 떨어졌어요!": "audio/el/heungbu/nar_1a513d0bde.mp3",
+ "앗! 아기 제비 한 마리가 둥지에서 떨어졌어요!": "audio/el/heungbu/nar_1a513d0bde_t1.mp3",
  "흥부를 톡! 눌러서 아기 제비를 받아 줘요.": "audio/el/heungbu/nar_ecbc252924.mp3",
  "흥부를 톡! 제비를 받아 줘요.": "audio/el/heungbu/nar_b5dfce2c4f.mp3",
  "흥부는 아기 제비의 다친 다리에 천을 감아 주었어요. 아기 제비는 금방 나았어요.": "audio/el/heungbu/nar_20c41a832a.mp3",

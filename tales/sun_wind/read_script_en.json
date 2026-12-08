@@ -1009,20 +1009,8 @@
        "nar",
        "The Sun and the Wind watch over the sky together again today."
       ]
-     ]
-    },
-    {
-     "text": "다정한 마음이 제일 힘이 세답니다. 끝!",
-     "src": "reuse",
-     "en": "Kindness is the strongest power of all. The end!",
-     "segs": [
-      [
-       "nar",
-       "Kindness is the strongest power of all. The end!",
-       "happy:1.2"
-      ]
      ],
-     "before": [
+     "after": [
       "finale"
      ]
     }

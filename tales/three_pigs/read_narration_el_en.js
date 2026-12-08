@@ -276,7 +276,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"앗, 뜨거워!\"": {
   "t": "Ouch, it's hot!",
-  "c": "audio/el/three_pigs/en/wolf_659dde1518.mp3"
+  "c": "audio/el/three_pigs/en/wolf_659dde1518_t1.mp3"
  },
  "늑대는 굴뚝으로 휙! 날아가서 멀리멀리 도망쳤어요. 다시는 오지 않았어요.": {
   "t": "The wolf whooshed up the chimney and ran far, far away. He never came back.",

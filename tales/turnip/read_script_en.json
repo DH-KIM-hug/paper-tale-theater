@@ -1048,18 +1048,6 @@
       "feast:eat",
       "pop:500,260,냠냠!"
      ]
-    },
-    {
-     "text": "작은 힘도 모이면 커다란 힘이 된답니다.",
-     "src": "new",
-     "en": "Even the smallest strength becomes great big strength when everyone joins together.",
-     "segs": [
-      [
-       "nar",
-       "Even the smallest strength becomes great big strength when everyone joins together.",
-       "happy:1.2"
-      ]
-     ]
     }
    ]
   }

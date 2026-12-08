@@ -56,7 +56,7 @@ Object.assign(NARRATION_CLIPS, {
  ],
  "헨젤은 눈물이 글썽했지만 그레텔의 손을 꼭 잡고 걸었어요.": "audio/el/hansel/nar_c573a566e9.mp3",
  "둘은 숲을 헤매다가 작은 집 앞에 다다랐어요.": "audio/el/hansel/nar_e9c446f1c5.mp3",
- "그때 달콤한 냄새가 솔솔 났어요. 앗, 과자 집이에요!": "audio/el/hansel/nar_61cb63310a.mp3",
+ "그때 달콤한 냄새가 솔솔 났어요. 앗, 과자 집이에요!": "audio/el/hansel/nar_61cb63310a_t1.mp3",
  "벽은 쿠키, 지붕은 사탕이에요.": "audio/el/hansel/nar_736b14e8ec.mp3",
  "헨젤은 쿠키 벽을 와삭, 그레텔은 사탕 지붕을 오도독 깨물었어요.": "audio/el/hansel/nar_c1fcc6966b.mp3",
  "너무 맛있어서 둘은 배가 빵빵해졌어요.": "audio/el/hansel/nar_6ca303fdf8.mp3",

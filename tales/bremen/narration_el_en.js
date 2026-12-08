@@ -197,11 +197,11 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "강아지: \"아이고, 무거워! 나는 위로 갈래~\"": {
   "t": "Dog: \"Oof, so heavy! I'll go up on top instead~\"",
-  "c": "audio/el/bremen/en/dog_aa30892326.mp3"
+  "c": "audio/el/bremen/en/dog_aa30892326_t1.mp3"
  },
  "고양이: \"아이고, 무거워! 나는 위로 갈래~\"": {
   "t": "Cat: \"Oof, so heavy! I'll go up on top instead~\"",
-  "c": "audio/el/bremen/en/cat_eaf7a0ef8e.mp3"
+  "c": "audio/el/bremen/en/cat_eaf7a0ef8e_t1.mp3"
  },
  "닭: \"아이고, 무거워! 나는 위로 갈래~\"": {
   "t": "Rooster: \"Oof, so heavy! I'll go up on top instead~\"",

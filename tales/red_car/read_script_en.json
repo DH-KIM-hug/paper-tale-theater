@@ -1284,19 +1284,8 @@
      ],
      "before": [
       "vo:vroom"
-     ]
-    },
-    {
-     "text": "서로 도우면 혼자서는 못 가는 길도 함께 갈 수 있답니다.",
-     "src": "new",
-     "en": "When we help each other, we can travel together down roads we could never travel alone.",
-     "segs": [
-      [
-       "nar",
-       "When we help each other, we can travel together down roads we could never travel alone."
-      ]
      ],
-     "before": [
+     "after": [
       "finale"
      ]
     }

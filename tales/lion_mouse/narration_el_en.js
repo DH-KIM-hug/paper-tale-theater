@@ -36,7 +36,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The lion yawned and said, \"Haaah... shall I gobble you up in one bite?\"",
   "c": [
    "audio/el/lion_mouse/en/nar_1bcf0c6257.mp3",
-   "audio/el/lion_mouse/en/lion_2d1109934b.mp3"
+   "audio/el/lion_mouse/en/lion_2d1109934b_t1.mp3"
   ]
  },
  "생쥐가 말했어요. \"살려 주시면 꼭 은혜 갚을게요!\"": {
@@ -259,7 +259,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  }
 });
 Object.assign(VOICE_LINES_EN, {
- "cut_paw": "audio/el/lion_mouse/en/mouse_6dbe1e7435.mp3",
+ "cut_paw": "audio/el/lion_mouse/en/mouse_6dbe1e7435_t1.mp3",
  "cut_laugh": "audio/el/lion_mouse/en/lion_e70f87f667.mp3",
  "cut_net": "audio/el/lion_mouse/en/lion_72e6b94083.mp3",
  "hi_mouse": "audio/el/lion_mouse/en/mouse_b1cec9bab4.mp3",

@@ -827,7 +827,7 @@
         stopBgm(.8); stopAmb(.6);
       };
       const RAMB = { summer: ['birds_chirp_1', .15], storm: ['rain_1', .18], winter_high: ['winter_wind_1', .15], spring: ['birds_chirp_2', .15] };
-      const bgm = k => { const b = BGMS[k]; if (b) playBgm(b[0], .22, b[1], 2); const a = RAMB[k]; if (a) amb(a[0], { vol: a[1], dur: 4, fadeIn: 1 }); };
+      const bgm = k => { const b = BGMS[k]; if (b) playBgm(b[0], .24, b[1], 2); const a = RAMB[k]; if (a) amb(a[0], { vol: a[1], dur: 4, fadeIn: 1 }); };
       /* 장면 첫 화면: 가로는 무대 전체 그대로, 세로는 장면 주인공 쪽으로(놀이판과 같은 시점) */
       const camW = () => {
         if (!P()) { camSnap(500, 280, 1); return; }
@@ -1567,7 +1567,6 @@
     cards.forEach(c => c.g.remove()); veil.remove();
     see([hop, ...workers], null, 900); // 세로: 카드를 걷으면 베짱이와 일개미들
     workers.forEach((a, i) => setTimeout(() => a.hop(20), i * 90)); hop.hop(26);
-    await say('미리 준비하고 함께 나누니, 겨울도 따뜻했답니다.');
     await finaleWait();
     stopAmb(.8);
     return '미리 준비하고, 함께 나누면 모두 따뜻해요!';

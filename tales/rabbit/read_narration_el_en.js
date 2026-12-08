@@ -46,9 +46,9 @@ Object.assign(NARRATION_CLIPS_EN, {
    "audio/el/rabbit/en/turtle_d30b9ad317.mp3"
   ]
  },
- "\"느려도 괜찮아. 나는 끝까지 갈 거야.\"": {
-  "t": "Slow is fine. I will go all the way to the end.",
-  "c": "audio/el/rabbit/en/turtle_01d6bf9c92.mp3"
+ "\"나는 느리지만, 끝까지 갈 거야.\"": {
+  "t": "I'm slow, but I'll go all the way to the end.",
+  "c": "audio/el/rabbit/en/turtle_2b7dd90e7e.mp3"
  },
  "거북이는 느릿느릿 걸어도 한 번 마음먹으면 끝까지 하는 친구였거든요.": {
   "t": "The turtle walked very slowly. But once he set his mind to something, he never gave up.",
@@ -152,7 +152,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"하암~ 한숨 자고 가도 되겠다~\"": {
   "t": "\"Yaaawn~ I can take a little nap~\"",
-  "c": "audio/el/rabbit/en/rabbit_28f6c8f207.mp3"
+  "c": "audio/el/rabbit/en/rabbit_28f6c8f207_t1.mp3"
  },
  "토끼는 나무 아래에 벌렁 드러누워 하암~ 하품을 했어요.": {
   "t": "The rabbit flopped down under the tree and let out a big yaaawn.",
@@ -272,7 +272,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The rabbit jumped right up! \"Oh no, I fell asleep!\"",
   "c": [
    "audio/el/rabbit/en/nar_b43ed78504.mp3",
-   "audio/el/rabbit/en/rabbit_de3146ada0.mp3"
+   "audio/el/rabbit/en/rabbit_de3146ada0_t1.mp3"
   ]
  },
  "거북이가 결승선 가까이 오자 친구들이 몸을 쭉 내밀었어요.": {

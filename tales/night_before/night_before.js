@@ -272,7 +272,7 @@
     const TRACK = { 1: 'el_nb_silent_box', 2: 'el_nb_silent_box', 3: 'el_nb_silent_box', 4: 'el_nb_noel_moon', 5: 'el_nb_noel_moon', 6: 'el_nb_deck_sleigh', 7: 'el_nb_deck_sleigh',
       8: 'el_nb_wenceslas_jolly', 9: 'el_nb_wenceslas_jolly', 10: 'el_nb_silent_harp', 11: 'el_nb_silent_harp', 12: 'el_nb_silent_harp' };
     try { AudioFX.preloadMusic([...new Set(Object.values(TRACK))]); } catch (e) { /* 음악 없이 */ }
-    const mVol = () => (T.reading() ? .13 : .2);
+    const mVol = () => (T.reading() ? .16 : .2);
     let mTok = 0, mDone = false;
     const music = n => {
       if (mDone) return; const tok = ++mTok; let k = 0;
@@ -282,6 +282,13 @@
     const mNow = () => { try { return AudioFX.bgmNow && AudioFX.bgmNow(); } catch (e) { return null; } };
     const mDip = (sec, level = .25) => { const h = mNow(); if (h) try { h.dip(sec, level, .3); } catch (e) { /* 무시 */ } };
     const mOff = (f = 3) => { mDone = true; mTok++; try { AudioFX.stopBgm(f); } catch (e) { /* 무시 */ } };
+    /* 맨 끝 축하 음악(2026-12-08 사용자 결정): 캐럴 「We Wish You a Merry Christmas」 잔잔한 판(el_es_wish_xmas, 글로켄슈필·첼레스타·방울, sounds/CREDITS.md) 앞 9.5초.
+       "모두 모두 메리 크리스마스!"로 끝나는 시에 맞춤. 잠자리 동화라 다른 두 편보다 작게. 배경 음악은 끄고 마지막 줄 뒤(대사와 겹치지 않음)에 틀며, 곡 끝 무렵까지 기다렸다 끝 화면 */
+    const FIN = 'el_es_wish_xmas';
+    try { AudioFX.preloadMusic([FIN]); } catch (e) { /* 음악 없이 */ }
+    let finaleEnd = 0;
+    const finaleMusic = () => { try { mOff(2); const o = { vol: T.reading() ? .45 : .7, dur: 9.5, fade: 2 }; finaleEnd = Date.now() + 9500; if (!AudioFX.music(FIN, o)) setTimeout(() => { try { AudioFX.music(FIN, o); } catch (e) { /* 무시 */ } }, 900); } catch (e) { /* 무시 */ } };
+    const finaleWait = () => (finaleEnd ? sleep(Math.max(0, Math.min(9000, finaleEnd - Date.now() - 1200))) : Promise.resolve());
 
     /* ---- 그림 불러오기 ---- */
     const BGS = ['nb_bg_living', 'nb_bg_living_tall', 'nb_bg_kids', 'nb_bg_parents', 'nb_bg_parents_open', BG_YARD, BG_SKY, ...Object.keys(QBOX)];
@@ -890,12 +897,13 @@
           return null;
         },
         settle() { return null; },
+        finale() { finaleMusic(); return null; },   // 맨 끝 축하 음악(대본 마지막 줄 after)
       };
       const RW = Object.create(T);
       /* 녹음 없는 줄: 엔진 읽어 주기는 바로 건너뛰지만(recordedOnly), 녹음 전에는 글자만 읽을 만큼 띄우고 넘어간다(소리 없음, TTS 없음) */
       const hasClip = t => { try { const en = typeof englishOn === 'function' && englishOn(); return en ? !!(NARRATION_CLIPS_EN[t] && NARRATION_CLIPS_EN[t].c) : !!(typeof NARRATION_CLIPS !== 'undefined' && NARRATION_CLIPS[t]); } catch (e) { return false; } };
       RW.say = (text, o = {}) => (cue(KEY[text]), T.say(text, hasClip(text) ? o : { ...o, recordedOnly: false }));
-      try { await T.readPlay.call(RW, READ_ACTS); } finally { mOff(3); }
+      try { await T.readPlay.call(RW, READ_ACTS); await finaleWait(); } finally { mOff(3); }
       window.__nb.scene = 13;
       return MORAL;
     }
@@ -911,6 +919,7 @@
       await PLAY[n]();
     }
     window.__nb.scene = 13;
+    finaleMusic(); await finaleWait();   // 맨 끝 축하 음악(배경 음악은 finaleMusic 이 끈다)
     mOff(3);
     T.finale(); await sleep(1200);
     return MORAL;

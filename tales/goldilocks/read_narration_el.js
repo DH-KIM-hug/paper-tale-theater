@@ -49,7 +49,7 @@ Object.assign(NARRATION_CLIPS, {
  ],
  "뿌지직! 작은 의자가 부서져서 엉덩방아를 찧었어요.": "audio/el/goldilocks/nar_721cf0d4a4.mp3",
  "하암, 졸려요. 위층에 침대가 세 개 있어요.": [
-  "audio/el/goldilocks/goldi_85ce1fa9df.mp3",
+  "audio/el/goldilocks/goldi_85ce1fa9df_t1.mp3",
   "audio/el/goldilocks/nar_31395fae99.mp3"
  ],
  "골디락스는 계단을 올라가 침대 곁에 섰어요.": "audio/el/goldilocks/nar_80f17bd1a9.mp3",

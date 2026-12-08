@@ -860,18 +860,6 @@
        "happy:1.2"
       ]
      ]
-    },
-    {
-     "text": "친구 입장이 되어 보면 모두 즐겁답니다.",
-     "src": "new",
-     "en": "When you think about how your friend feels, everyone has a good time.",
-     "segs": [
-      [
-       "nar",
-       "When you think about how your friend feels, everyone has a good time.",
-       "happy:1.1"
-      ]
-     ]
     }
    ]
   }

@@ -1357,20 +1357,8 @@
        null,
        "[gentle, sleepy, warm, closing]"
       ]
-     ]
-    },
-    {
-     "text": "우리 집이 제일 포근해요.",
-     "src": "reuse",
-     "segs": [
-      [
-       "nar",
-       "우리 집이 제일 포근해요.",
-       null,
-       "[gentle, warm, slow, closing storytelling]"
-      ]
      ],
-     "before": [
+     "after": [
       "finale"
      ]
     }

@@ -235,11 +235,11 @@
     const finaleWait = () => (finaleEnd ? sleep(Math.max(0, Math.min(6000, finaleEnd - Date.now() - 600))) : Promise.resolve());
     /* ---------- 배경 음악·새 효과음 (2026-11-21 ElevenLabs, sounds/CREDITS.md 'ElevenLabs') ----------
        바순·오보에·클라리넷·피치카토 숲길 곡(el_red_hood_bgm). 늑대가 할머니 집에 먼저 간 때부터 옷장에 숨을 때까지는 살금살금 변주(el_red_hood_tense, 악당 약음 트롬본), 사냥꾼부터 다시 본 곡.
-       시작 음악이 끝나면(첫 장면 넘김 또는 11초 뒤) 깔려 끝까지 되풀이한다. 내레이션 동안은 엔진이 낮추고(DUCK), 읽어 주기는 더 작게(놀이 .26·읽어 주기 .15).
+       시작 음악이 끝나면(첫 장면 넘김 또는 11초 뒤) 깔려 끝까지 되풀이한다. 내레이션 동안은 엔진이 낮추고(DUCK), 읽어 주기는 더 작게(놀이 .26·읽어 주기 .21).
        클래식 한 토막·대금 같은 다른 음악 동안은 비켜 주고(elDip), 크게 치는 소리 때 잠깐 낮추고(elHit), 끝 음악이 나오면 끈다(elOff) */
     const EL_MAIN = 'el_red_hood_bgm';
     try { AudioFX.preloadMusic(['el_red_hood_bgm', 'el_red_hood_tense']); AudioFX.preloadSfx(['el_tiger_sneak']); } catch (e) { /* 무시 */ }
-    const elVol = () => (T.reading() ? .15 : .26);
+    const elVol = () => (T.reading() ? .21 : .26);
     let elTok = 0, elName = '', elWant = EL_MAIN, elIntro = false, elDone = false, elDipTo = 0, elHeld = false;
     const elNow = () => { try { return AudioFX.bgmNow && AudioFX.bgmNow(); } catch (e) { return null; } };
     const elBgm = n => { try { elName = n; const tok = ++elTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번). 켜질 때 비켜 주는 중이면 그대로 낮춘다

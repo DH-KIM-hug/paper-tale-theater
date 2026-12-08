@@ -17,7 +17,7 @@ Object.assign(NARRATION_CLIPS, {
  "영차! 할아버지가 잎을 힘껏 당겼어요.": "audio/el/turnip/nar_46d6fe0772.mp3",
  "순무는 꿈쩍도 안 해요.": "audio/el/turnip/nar_ad6379c47e.mp3",
  "아이코! 할아버지가 엉덩방아를 찧었어요.": [
-  "audio/el/turnip/grandpa_19ce1315cb.mp3",
+  "audio/el/turnip/grandpa_19ce1315cb_t1.mp3",
   "audio/el/turnip/nar_91554e1ea4.mp3"
  ],
  "혼자서는 안 되겠어요. 할아버지가 할머니를 불러요!": "audio/el/turnip/nar_8992ec1f04.mp3",

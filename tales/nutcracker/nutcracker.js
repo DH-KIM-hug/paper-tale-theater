@@ -231,13 +231,20 @@
     const musFile = n => 'el_nc_' + n + '_orch';
     try { AudioFX.preloadMusic(MUS.map(musFile)); } catch (e) { /* 음악 없이 */ }
     let musTok = 0;
-    const musVol = n => (T.reading() ? .13 : (/waltz_box|waltz_morning|sugarplum_night/.test(n) ? .17 : .21));
+    const musVol = n => (T.reading() ? .8 : 1) * (/waltz_box|waltz_morning|sugarplum_night/.test(n) ? .17 : .21);   // 읽어 주기는 놀이의 0.8배(2026-12-08 사용자 결정, 전에는 .13 고정)
     const musOn = n => {
       const tok = ++musTok; let k = 0;
       const go = () => { if (tok !== musTok) return; let h = null; try { h = AudioFX.bgm(musFile(n), { vol: musVol(n), fadeIn: 1.5, xfade: 1.5 }); } catch (e) { return; } if (!h && ++k < 12) setTimeout(go, 800); };
       go();
     };
     const musOff = (f = 1.5) => { musTok++; try { AudioFX.stopBgm(f); } catch (e) { /* 무시 */ } };
+    /* 맨 끝 축하 음악(2026-12-08 사용자 결정): 캐럴 「We Wish You a Merry Christmas」 화려판(el_es_wish_xmas_orch, sounds/CREDITS.md 크리스마스 3편) 앞 9.5초.
+       배경 음악 통(bgm)과 따로 울려 bgm:off·musOff 에 꺼지지 않는다. 마지막 줄 뒤(대사와 겹치지 않음)에 틀고, 곡 끝 무렵까지 기다렸다 끝 화면 */
+    const FIN = 'el_es_wish_xmas_orch';
+    try { AudioFX.preloadMusic([FIN]); } catch (e) { /* 음악 없이 */ }
+    let finaleEnd = 0;
+    const finaleMusic = () => { try { const o = { vol: T.reading() ? .5 : .8, dur: 9.5, fade: 2 }; finaleEnd = Date.now() + 9500; if (!AudioFX.music(FIN, o)) setTimeout(() => { try { AudioFX.music(FIN, o); } catch (e) { /* 무시 */ } }, 900); } catch (e) { /* 무시 */ } };
+    const finaleWait = () => (finaleEnd ? sleep(Math.max(0, Math.min(9000, finaleEnd - Date.now() - 1200))) : Promise.resolve());
 
     /* ---- 그림 불러오기 ---- */
     const ALLF = new Set();
@@ -520,6 +527,7 @@
       face(who, d) { const a = C[who]; if (a) a.turn(d); return null; },
       hop(who, h = 12) { const a = C[who]; if (!a || document.hidden) return null; return a.hop(+h, 360); },
       wait(ms) { return document.hidden ? null : sleep(+ms); },
+      finale() { finaleMusic(); return null; },   // 맨 끝 축하 음악(11장 마지막 동사)
       sfx(n, v) { sfx(n, v ? +v : .6); return null; },
       bgm(n, a1) {
         if (n === 'off') { musOff(a1 ? +a1 : 1.5); return null; }
@@ -939,6 +947,7 @@
       RW.say = (text, o = {}) => (cue(KEY[text]), hasClip(text) ? T.say(text, o) : T.say(text, { ...o, recordedOnly: false }));
       try {
         const r = await T.readPlay.call(RW, RA);
+        await finaleWait();   // 끝 음악이 끝날 무렵까지(화면을 꺼도 타이머로 넘어간다)
         await sleep(400);
         return r;
       } finally { musOff(2); A.settle(); }
@@ -957,6 +966,7 @@
     }
     window.__nc.scene = 12;
     musOff(2.5);
+    await finaleWait();
     T.finale(); await sleep(1200);
     return '친구가 곤란할 때 곁에서 도와줄 수 있어요.';
   }

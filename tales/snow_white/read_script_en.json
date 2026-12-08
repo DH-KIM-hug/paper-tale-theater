@@ -1784,20 +1784,8 @@
        "The queen went far, far away.",
        null
       ]
-     ]
-    },
-    {
-     "text": "낯선 사람이 주는 것은 꼭 어른에게 먼저 물어봐요.",
-     "src": "reuse",
-     "en": "Always ask a grown-up first before taking anything from a stranger.",
-     "segs": [
-      [
-       "nar",
-       "Always ask a grown-up first before taking anything from a stranger.",
-       "happy"
-      ]
      ],
-     "before": [
+     "after": [
       "confetti",
       "finale"
      ]

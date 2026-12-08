@@ -234,7 +234,7 @@
        가야금·해금·장구의 밝은 국악 곡(el_byeoljubu_bgm), 용왕 앞에서 간을 내놓으라는 대목과 토끼의 꾀(throne·throneClose)는 거문고·장구 조심 변주(el_byeoljubu_palace).
        장면 카드 이름은 영어 모드에서 바뀌므로 놀이·읽어 주기 모두 lay 키로 고른다. 대금 한숨 동안 dip, 끝 축하 음악 전에 끈다. */
     try { AudioFX.preloadMusic(['el_byeoljubu_bgm', 'el_byeoljubu_palace']); AudioFX.preloadSfx([]); } catch (e) { /* 무시 */ }
-    const BGM_VOL = () => (T.reading() ? 0.15 : 0.26);
+    const BGM_VOL = () => (T.reading() ? 0.21 : 0.26);
     let bgmTok = 0, bgmName = '';
     const bgm = (n = 'el_byeoljubu_bgm') => { try { bgmName = n; const tok = ++bgmTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번)
       const go = () => { if (tok !== bgmTok) return; try { if (AudioFX.bgm(n, { vol: BGM_VOL(), fadeIn: 2.5, xfade: 2 })) return; } catch (e) { return; } if (++k < 12) setTimeout(go, 1000); }; go(); } catch (e) { /* 무시 */ } };

@@ -1797,20 +1797,8 @@
        null,
        "[calm, quiet, gentle, storytelling]"
       ]
-     ]
-    },
-    {
-     "text": "낯선 사람이 주는 것은 꼭 어른에게 먼저 물어봐요.",
-     "src": "reuse",
-     "segs": [
-      [
-       "nar",
-       "낯선 사람이 주는 것은 꼭 어른에게 먼저 물어봐요.",
-       "happy",
-       "[calm, warm, gentle, wise, storytelling]"
-      ]
      ],
-     "before": [
+     "after": [
       "confetti",
       "finale"
      ]

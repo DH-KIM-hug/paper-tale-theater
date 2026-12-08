@@ -24,7 +24,7 @@ Object.assign(NARRATION_CLIPS, {
  "더 세게, 톡!": "audio/el/sun_wind/nar_536fed7d82.mp3",
  "휘잉~ 나뭇잎이 날아가요!": "audio/el/sun_wind/nar_7d48a914fa.mp3",
  "\"앗, 내 모자!\" 모자가 훨훨 날아갔어요.": [
-  "audio/el/sun_wind/man_14bc1668c9.mp3",
+  "audio/el/sun_wind/man_14bc1668c9_t1.mp3",
   "audio/el/sun_wind/nar_113bd78933.mp3"
  ],
  "외투 자락이 펄럭펄럭!": "audio/el/sun_wind/nar_9a41773a1b.mp3",

@@ -205,7 +205,7 @@ Object.assign(VOICE_LINES, {
  "cut_roar": "audio/el/sunmoon/tiger_e3398d85cd.mp3",
  "cut_mimic": "audio/el/sunmoon/tiger_bd370b806a.mp3",
  "cut_creak": "audio/el/sunmoon/tiger_05fc061427.mp3",
- "cut_snap": "audio/el/sunmoon/tiger_fcc5c706cc.mp3",
+ "cut_snap": "audio/el/sunmoon/tiger_fcc5c706cc_t1.mp3",
  "cut_bump": "audio/el/sunmoon/tiger_9bd915a490.mp3",
  "call_mom": "audio/el/sunmoon/mom_da89e8d830.mp3",
  "call_tiger": "audio/el/sunmoon/tiger_753b84bce2.mp3"

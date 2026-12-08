@@ -41,7 +41,7 @@ Object.assign(NARRATION_CLIPS, {
  "맞아요. 이 실이 제일 짧아요.": "audio/el/sleeping_beauty/nar_2de609a052.mp3",
  "저도 해 볼래요!": "audio/el/sleeping_beauty/princess_6339ec2ddd.mp3",
  "아야… 졸려요…": "audio/el/sleeping_beauty/princess_a5ab8b7b45.mp3",
- "어머나, 큰일 났네! 누구 없어요?": "audio/el/sleeping_beauty/granny_1db728b4bb.mp3",
+ "어머나, 큰일 났네! 누구 없어요?": "audio/el/sleeping_beauty/granny_1db728b4bb_t1.mp3",
  "우리 아가, 막내 요정 말대로 백 년을 자는구나.": "audio/el/sleeping_beauty/queen_6b42743c3e.mp3",
  "공주님이 혼자 깨면 외로울 거야. 모두 함께 자요.": "audio/el/sleeping_beauty/young_dafcced70e.mp3",
  "촛불도 잠들고, 성 둘레에는 가시덤불이 높이높이 자랐어요.": "audio/el/sleeping_beauty/nar_9dd5ef7674.mp3",

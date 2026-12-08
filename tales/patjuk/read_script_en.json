@@ -1148,23 +1148,9 @@
      ],
      "before": [
       "friends:all:hop"
-     ]
-    },
-    {
-     "text": "작은 친구들이 힘을 모으면 커다란 호랑이도 물리칠 수 있답니다.",
-     "src": "new",
-     "en": "When little friends work together, they can even send a great big tiger away.",
-     "segs": [
-      [
-       "nar",
-       "When little friends work together, they can even send a great big tiger away.",
-       "smart"
-      ]
-     ],
-     "before": [
-      "fx:finale"
      ],
      "after": [
+      "fx:finale",
       "cam:wide"
      ]
     }

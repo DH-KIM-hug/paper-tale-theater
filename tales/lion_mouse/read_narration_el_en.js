@@ -60,7 +60,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The lion yawned and said, \"Haaah... shall I gobble you up in one bite?\"",
   "c": [
    "audio/el/lion_mouse/en/nar_1bcf0c6257.mp3",
-   "audio/el/lion_mouse/en/lion_2d1109934b.mp3"
+   "audio/el/lion_mouse/en/lion_2d1109934b_t1.mp3"
   ]
  },
  "생쥐가 말했어요. \"살려 주시면 꼭 은혜 갚을게요!\"": {

@@ -1701,26 +1701,12 @@
      ]
     },
     {
-     "text": "일할 때 같이 하면 먹을 때도 같이 먹어요. 같이 만들면 더 맛있어요.",
-     "segs": [
-      [
-       "nar",
-       "일할 때 같이 하면 먹을 때도 같이 먹어요. 같이 만들면 더 맛있어요.",
-       null
-      ]
-     ],
-     "src": "reuse",
-     "from": "J6",
-     "after": [
-      "bgm:feast"
-     ]
-    },
-    {
      "text": "잘 먹겠습니다!",
      "segs": [],
      "src": "chorus",
      "from": "ch_J8",
      "before": [
+      "bgm:feast",
       "k10:finale"
      ]
     }

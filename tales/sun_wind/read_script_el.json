@@ -1037,20 +1037,8 @@
        null,
        "[warm, content, calm, storytelling]"
       ]
-     ]
-    },
-    {
-     "text": "다정한 마음이 제일 힘이 세답니다. 끝!",
-     "src": "reuse",
-     "segs": [
-      [
-       "nar",
-       "다정한 마음이 제일 힘이 세답니다. 끝!",
-       "happy:1.2",
-       "[gentle, warm, loving, slow, closing]"
-      ]
      ],
-     "before": [
+     "after": [
       "finale"
      ]
     }

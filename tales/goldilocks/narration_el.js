@@ -49,7 +49,7 @@ Object.assign(NARRATION_CLIPS, {
  ],
  "뿌지직! 작은 의자가 부서져서 엉덩방아를 찧었어요.": "audio/el/goldilocks/nar_721cf0d4a4.mp3",
  "하암, 졸려요. 위층에 침대가 세 개 있어요.": [
-  "audio/el/goldilocks/goldi_85ce1fa9df.mp3",
+  "audio/el/goldilocks/goldi_85ce1fa9df_t1.mp3",
   "audio/el/goldilocks/nar_31395fae99.mp3"
  ],
  "딱 좋은 침대는 어느 걸까요?": "audio/el/goldilocks/nar_c4bca33fbd.mp3",
@@ -137,8 +137,8 @@ Object.assign(VOICE_LINES, {
  "cut_cold": "audio/el/goldilocks/goldi_71684e76b0.mp3",
  "cut_crack": "audio/el/goldilocks/goldi_980206ea47.mp3",
  "cut_eyes": [
-  "audio/el/goldilocks/goldi_457da9d548.mp3",
-  "audio/el/goldilocks/baby_88458fd541.mp3"
+  "audio/el/goldilocks/goldi_457da9d548_t1.mp3",
+  "audio/el/goldilocks/baby_88458fd541_t1.mp3"
  ],
  "cut_skirt": "audio/el/goldilocks/goldi_8143a38d3f.mp3"
 });

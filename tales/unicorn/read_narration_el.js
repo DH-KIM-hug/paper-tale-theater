@@ -24,7 +24,7 @@ Object.assign(NARRATION_CLIPS, {
  "밤이 되자, 다현이는 별빛 숲으로 들어갔어요.": "audio/el/unicorn/name/31bc719ed4.mp3",
  "별빛이 반짝반짝, 나뭇잎 사이로 쏟아져 내렸어요.": "audio/el/unicorn/nar_17e636e395.mp3",
  "다현이는 숲속에서 아픈 사슴을 만났어요.": "audio/el/unicorn/name/3b38f22ed6.mp3",
- "아야, 아야…": "audio/el/unicorn/deer_f1503b0f99.mp3",
+ "아야, 아야…": "audio/el/unicorn/deer_f1503b0f99_t1.mp3",
  "사슴 다리에 가시가 박혔어요.": "audio/el/unicorn/nar_ce4adc4a6a.mp3",
  "다현이는 살살, 조심조심 가시를 하나씩 뽑았어요. 쏙, 쏙, 쏙!": "audio/el/unicorn/name/7b63551f36.mp3",
  "가시 세 개를 모두 뺐어요!": "audio/el/unicorn/nar_b943b91a5a.mp3",

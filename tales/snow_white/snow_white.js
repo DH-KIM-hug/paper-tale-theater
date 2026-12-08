@@ -513,7 +513,7 @@
        BGK.to(이름): 변주로 바꾸기(시작 음악 전이면 기다렸다가 그 곡으로), BGK.dip(초, 배율): 큰 타격음 동안 잠깐 낮추기, BGK.off(): 끄기 */
     const BGK = (() => {
       const rd = () => { try { return !!T.reading(); } catch (e) { return false; } };
-      const VOL = () => (rd() ? 0.15 : 0.26);
+      const VOL = () => (rd() ? 0.21 : 0.26);
       const INTRO = /^intro_/, END_MUSIC = null;
       let tok = 0, cur = '', want = 'el_snow_white_bgm', held = 0, started = false, ended = false;
       const now = () => { try { return AudioFX.bgmNow && AudioFX.bgmNow(); } catch (e) { return null; } };
@@ -1401,7 +1401,6 @@
     crewE.hopAll(18, 420);
     cheerSee(crewE);
     await say('만세! 백설공주가 깨어났다!');
-    await say('낯선 사람이 주는 것은 꼭 어른에게 먼저 물어봐요.');
     await sleep(300);
     see([snow, prince], [crewE], 1300);   // 세로: 깨어난 백설과 왕자 (곁의 난쟁이까지)
     await say('왕비는 멀리 떠났어요');

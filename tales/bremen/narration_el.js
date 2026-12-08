@@ -52,7 +52,7 @@ Object.assign(NARRATION_CLIPS, {
  "당나귀 등에는 누가 올라갈까요?": "audio/el/bremen/nar_507d2694ba.mp3",
  "강아지 등에는 누가 올라갈까요?": "audio/el/bremen/nar_4f4941342d.mp3",
  "강아지: \"아이고, 무거워! 나는 위로 갈래~\"": "audio/el/bremen/dog_6cf37a8deb.mp3",
- "고양이: \"아이고, 무거워! 나는 위로 갈래~\"": "audio/el/bremen/cat_c71565345f.mp3",
+ "고양이: \"아이고, 무거워! 나는 위로 갈래~\"": "audio/el/bremen/cat_c71565345f_t1.mp3",
  "닭: \"아이고, 무거워! 나는 위로 갈래~\"": "audio/el/bremen/rooster_dfb01c2f70.mp3",
  "흔들흔들! 더 크고 무거운 친구가 먼저예요.": "audio/el/bremen/nar_3216e3d2e0.mp3",
  "당나귀가 맨 아래! 튼튼해요.": "audio/el/bremen/nar_d4db9fa677.mp3",

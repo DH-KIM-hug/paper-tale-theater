@@ -960,7 +960,7 @@
        BGK.to(이름): 변주로 바꾸기(시작 음악 전이면 기다렸다가 그 곡으로), BGK.dip(초, 배율): 큰 타격음 동안 잠깐 낮추기, BGK.off(): 끄기 */
     const BGK = (() => {
       const rd = () => { try { return !!T.reading(); } catch (e) { return false; } };
-      const VOL = () => (rd() ? 0.15 : 0.26);
+      const VOL = () => (rd() ? 0.21 : 0.26);
       const INTRO = /^intro_/, END_MUSIC = null;
       let tok = 0, cur = '', want = 'el_sun_wind_bgm', held = 0, started = false, ended = false;
       const now = () => { try { return AudioFX.bgmNow && AudioFX.bgmNow(); } catch (e) { return null; } };
@@ -1393,7 +1393,6 @@
     PL.sky.setAttribute('fill', SKY.day); PL.ground.setAttribute('fill', C.grass); setOutfit(M8.P, 'shirt'); M8.P.face('big');
     [btns.sun, btns.wind].forEach(a => a.hop(24)); finaleMusic();
     await say('해님과 바람은 오늘도 사이좋게 하늘을 지켜요.');
-    await say('다정한 마음이 제일 힘이 세답니다. 끝!');
     await finaleWait(); BGK.off(1.5);
     return '다정한 마음이 제일 힘이 세요!';
   }

@@ -150,7 +150,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "하암, 졸려요. 위층에 침대가 세 개 있어요.": {
   "t": "Yaaawn, I'm sleepy. There are three beds upstairs.",
   "c": [
-   "audio/el/goldilocks/en/goldi_d0e6ac69b5.mp3",
+   "audio/el/goldilocks/en/goldi_d0e6ac69b5_t1.mp3",
    "audio/el/goldilocks/en/nar_97cdd9a446.mp3"
   ]
  },
@@ -437,7 +437,7 @@ Object.assign(VOICE_LINES_EN, {
  "cut_cold": "audio/el/goldilocks/en/goldi_437d0ed9ed.mp3",
  "cut_crack": "audio/el/goldilocks/en/goldi_c6768a2127.mp3",
  "cut_eyes": [
-  "audio/el/goldilocks/en/goldi_8707ba0eac.mp3",
+  "audio/el/goldilocks/en/goldi_8707ba0eac_t1.mp3",
   "audio/el/goldilocks/en/baby_87dec99fcd.mp3"
  ],
  "cut_skirt": "audio/el/goldilocks/en/goldi_375b670559.mp3"

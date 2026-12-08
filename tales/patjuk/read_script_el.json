@@ -1159,23 +1159,9 @@
      ],
      "before": [
       "friends:all:hop"
-     ]
-    },
-    {
-     "text": "작은 친구들이 힘을 모으면 커다란 호랑이도 물리칠 수 있답니다.",
-     "src": "new",
-     "segs": [
-      [
-       "nar",
-       "작은 친구들이 힘을 모으면 커다란 호랑이도 물리칠 수 있답니다.",
-       "smart",
-       "[gentle, slow, bedtime storytelling]"
-      ]
-     ],
-     "before": [
-      "fx:finale"
      ],
      "after": [
+      "fx:finale",
       "cam:wide"
      ]
     }

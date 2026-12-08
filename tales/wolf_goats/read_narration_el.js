@@ -13,7 +13,7 @@ Object.assign(NARRATION_CLIPS, {
  "엄마가 가고 얼마 뒤, 문밖에서 소리가 났어요.": "audio/el/wolf_goats/nar_99e9bad4bb.mp3",
  "문밖에 서 있는 건 늑대였어요.": "audio/el/wolf_goats/nar_20ae782764.mp3",
  "\"얘들아, 엄마야. 문 열어 줘!\" 굵고 거친 목소리였어요.": [
-  "audio/el/wolf_goats/wolf_4467a84fcc.mp3",
+  "audio/el/wolf_goats/wolf_4467a84fcc_t1.mp3",
   "audio/el/wolf_goats/nar_c3352fc353.mp3"
  ],
  "아기 염소들이 서로 쳐다보았어요.": "audio/el/wolf_goats/nar_731fa4cd0a.mp3",
@@ -44,7 +44,7 @@ Object.assign(NARRATION_CLIPS, {
  "늑대는 다시 염소네 집 문 앞으로 돌아왔어요.": "audio/el/wolf_goats/nar_e12d0006ef.mp3",
  "늑대는 밀가루를 발에 묻혀서, 하얀 발을 쑥 내밀었어요.": "audio/el/wolf_goats/nar_035cfda688.mp3",
  "\"에취!\" 늑대가 밀가루 재채기를 했어요.": [
-  "audio/el/wolf_goats/wolf_46b742a20c.mp3",
+  "audio/el/wolf_goats/wolf_46b742a20c_t1.mp3",
   "audio/el/wolf_goats/nar_2846efcff7.mp3"
  ],
  "밀가루가 폴폴 날려 늑대 코가 간질간질했거든요.": "audio/el/wolf_goats/nar_4132faf3e8.mp3",
@@ -110,7 +110,7 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/wolf_goats/nar_9840e0cf7a.mp3"
  ],
  "풍덩! 늑대가 우물에 빠졌어요.": "audio/el/wolf_goats/nar_2389d6901f.mp3",
- "\"으악, 차가워! 다시는 안 올 거야!\"": "audio/el/wolf_goats/wolf_dadfddafd7.mp3",
+ "\"으악, 차가워! 다시는 안 올 거야!\"": "audio/el/wolf_goats/wolf_dadfddafd7_t1.mp3",
  "늑대는 흠뻑 젖은 채 멀리멀리 도망갔어요.": "audio/el/wolf_goats/nar_4c583ba1ca.mp3",
  "늑대가 달아난 우물가에 염소 가족이 모였어요.": "audio/el/wolf_goats/nar_a64d6fb013.mp3",
  "엄마와 일곱 아기 염소는 손을 잡고 신나게 춤을 추었어요.": "audio/el/wolf_goats/nar_5e0b86f07f.mp3",

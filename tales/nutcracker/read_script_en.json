@@ -794,7 +794,8 @@
      ],
      "after": [
       "wait:1800",
-      "bgm:off:2.5"
+      "bgm:off:2.5",
+      "finale"
      ],
      "en": "There you are. Good morning, Nutcracker."
     }

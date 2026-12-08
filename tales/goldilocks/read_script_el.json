@@ -1299,20 +1299,8 @@
        "happy:1.3",
        "[tender, happy ending, gently triumphant]"
       ]
-     ]
-    },
-    {
-     "text": "\"미안해요\" 하면 다시 친구가 될 수 있답니다.",
-     "src": "new",
-     "segs": [
-      [
-       "nar",
-       "\"미안해요\" 하면 다시 친구가 될 수 있답니다.",
-       "happy:1.1",
-       "[gentle, warm, slow, closing]"
-      ]
      ],
-     "before": [
+     "after": [
       "finale"
      ]
     }

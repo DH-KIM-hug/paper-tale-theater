@@ -105,7 +105,7 @@ SC = [
    'look:fairy:bud', 'wait:600', 'bloom', 'look:clara:clap', 'look:prince:listen', 'look:fairy:listen', 'say:J3', 'cut:nc_cut_garden:4000',
    'look:fairy:finish', 'look:prince:petal', 'petal_fold', 'say:J4', 'wait:700']),
  (11, '좋은 아침', 'Good Morning', [
-   '&sfx:morning_birds', '&bgm:waltz_morning', 'say:K1', 'lift_doll', 'say:K2', 'wait:1800', 'bgm:off:2.5']),
+   '&sfx:morning_birds', '&bgm:waltz_morning', 'say:K1', 'lift_doll', 'say:K2', 'wait:1800', 'bgm:off:2.5', 'finale']),   # finale: 맨 끝 캐럴 축하 음악(2026-12-08)
 ]
 # 놀이 조작 → 읽어 주기에서 대신하는 순서(조작은 엔진이 하지 않고 연출만, 그 뒤 이야기꾼 한 줄)
 READ_ALT = {

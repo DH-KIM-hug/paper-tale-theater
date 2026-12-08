@@ -14,7 +14,9 @@
   const BG = {
     /* 화려한 다층 재기획(VISUAL_PLAN.md, 2026-10-23): v2 7장. 흙선·문·헛간 지붕선·쥐구멍은 옛 그림과 겹쳐 같은 자리라 좌표 그대로.
        울타리 v2 는 가운데 빈 벽판을 울타리로 이었다(덤불이 그 앞을 가린다) */
-    garden: 'v3w/tn_bg_garden_v2.webp', lowangle: 'v3w/tn_bg_lowangle_v2.webp', door: 'v3w/tn_bg_door_v2.webp', fence: 'v3w/tn_bg_fence_v2.webp',
+    /* 2026-12-08 사용자 "할아버지 혼자 뽑는 배경 이상해": 벌레 눈높이 그림(tn_bg_lowangle_v2, 거대한 콩 넝쿨·달팽이)은 쓰지 않는다.
+       혼자 영차도 뒤 장면과 같은 옆모습 텃밭(sideView)에서 한다. 그림 파일은 assets 에 그대로 둔다 */
+    garden: 'v3w/tn_bg_garden_v2.webp', door: 'v3w/tn_bg_door_v2.webp', fence: 'v3w/tn_bg_fence_v2.webp',
     barn: 'v3w/tn_bg_barn_v3.webp', mouse: 'v3w/tn_bg_mouse_v2.webp', feast: 'v3w/tn_bg_feast_v2.webp',
   };
   /* 라이트박스(해 질 녘 텃밭 = 여섯이 다 함께 마지막 당기기, 잔치 밤 = 다 함께 먹는 끝): 같은 자리의 그림을 위에 겹쳐 1.2초 크로스페이드 */
@@ -23,7 +25,6 @@
      세로 화면 가운데(285~715) 밖. 깃발줄은 그림에 이미 가운데 줄이 있어 양 위 모서리에 */
   const LAYERS = {
     garden: [['sunflowers', 950, 470, 260, 1.005, false, false, true], ['grass_front', 30, 590, 90, 1.4033]],
-    lowangle: [['bean_vine_top', 60, -24, 240, .5683, true]],
     door: [['grass_front', 980, 590, 90, 1.4033, false, true]],
     fence: [['fence_flowers', 120, 430, 150, 1.1683, false, false, true]],
     barn: [['pumpkins', 40, 590, 110, 1.2417], ['bunting', 160, -24, 80, 3.629, true], ['bunting', 840, -24, 80, 3.629, true, true]],
@@ -96,7 +97,7 @@
   const FLIP = {};
   const LOOKS = { grandpa: ['stand', 'pull', 'fall', 'cheer'], grandma: ['stand', 'pull', 'fall', 'cheer'], girl: ['stand', 'pull', 'fall', 'cheer'], dog: ['stand', 'pull', 'fall', 'cheer', 'jump'], cat: ['stand', 'pull', 'fall', 'cheer', 'sit', 'jump'], mouse: ['stand', 'pull', 'fall', 'cheer'] };
   /* 배경 그림: 무대 1000×560을 덮고 가장자리를 조금 더 덮는다 (그림 비율 1760:992) */
-  const BG_EDGE = { garden: ['#93c4e1', '#754937'], lowangle: ['#76be5a', '#5d3e2d'], door: ['#6cb0e4', '#7d8a42'], fence: ['#7ebce3', '#90a444'],
+  const BG_EDGE = { garden: ['#93c4e1', '#754937'], door: ['#6cb0e4', '#7d8a42'], fence: ['#7ebce3', '#90a444'],
     barn: ['#69b5e0', '#53793c'], mouse: ['#fad070', '#d19462'], feast: ['#fb8450', '#d1832c'] };
   const BGBOX = { x: -40, y: -24, w: 1080, h: 1080 * 992 / 1760 };
   function bgImage(T, key) {
@@ -335,14 +336,6 @@
     const art = bgFront(T, 'garden', y - 2); if (art) return art;
     return T.paper(T.world, [['path', { d: `M-300 ${y - 2} Q205 ${y - 16} 700 ${y - 2} L1300 ${y - 2} V900 H-300 Z`, fill: C.soil }],
       ['rect', { x: -300, y: y + 30, width: 1600, height: 6, fill: C.soilDark, opacity: .5 }]]);
-  }
-  function lowAngleBG(T) {
-    const { paper, el } = T;
-    if (bgImage(T, 'lowangle')) return true;
-    sky(T, '#CFE0E6');
-    el('circle', { cx: 860, cy: 90, r: 40, fill: '#F6D98A' }, T.bg);
-    [[200, 120], [620, 70]].forEach(([x, y]) => paper(T.bg, [['ellipse', { cx: x, cy: y, rx: 70, ry: 24, fill: C.snow }], ['ellipse', { cx: x + 40, cy: y - 12, rx: 40, ry: 22, fill: C.snow }]]));
-    paper(T.bg, [['rect', { x: -300, y: 500, width: 1600, height: 300, fill: C.soil }]]);
   }
   /* 문 그림: 그림 속 문짝(무대 x 298~371, y 249~370, 손잡이가 왼쪽 → 경첩은 오른쪽)을 같은 그림에서 오려 따로 두고,
      뒤에 어두운 문간을 깐다. 열면 문짝이 오른쪽 경첩 쪽으로 접힌다 */
@@ -732,10 +725,10 @@
     }
 
     /* ================= 읽어 주기 (docs/READ_MODE.md): 대본 read_script_el.json 의 동사 → 놀이판 연출을 감싼 얇은 함수 =================
-       장면 '모양(view)' 은 놀이판의 장면 그림을 그대로 쓴다: spring(씨 뿌리기·무럭무럭 텃밭) · garden(옆모습 텃밭 sideView) · lowangle(할아버지 혼자 영차)
+       장면 '모양(view)' 은 놀이판의 장면 그림을 그대로 쓴다: spring(씨 뿌리기·무럭무럭 텃밭) · garden(옆모습 텃밭 sideView, 할아버지 혼자 영차도 여기)
        · fence(덤불 강아지) · barn(헛간 지붕 고양이) · mouse(쥐구멍) · feast(잔치). 대본 set 은 spring/summer/feast 뿐이라
-       cast:grandpa:at:…,pull(로우앵글)·cast:dog:hide·cast:cat:at:…,sit·cast:mouse:hide 가 놀이판의 그 장면 그림을 차린다.
-       텃밭(옆모습)에서는 인물 크기 1·발끝 GROUND 로 맞춘다(대본 좌표의 .7 은 로우앵글 크기). */
+       cast:grandpa:at:…,pull(옆모습 텃밭 줄 첫 자리)·cast:dog:hide·cast:cat:at:…,sit·cast:mouse:hide 가 놀이판의 그 장면 그림을 차린다.
+       텃밭(옆모습)에서는 인물 크기 1·발끝 GROUND 로 맞춘다(대본 좌표의 .7 은 옛 로우앵글 크기). */
     const R = { view: '', bgp: null, hole: null, seed: null, step: 0, can: null, bush: null, steam: null, ui: null, flopped: false, pot: null };
     const rInstant = () => T.readInstant();
     const rNum = s => String(s).split(',').map(v => (v === '' || isNaN(+v) ? v : +v));
@@ -746,7 +739,6 @@
       const on = k => (cast[k].pos.isConnected && cast[k].x > -40 && cast[k].x < 1040 ? [cast[k]] : []);
       if (R.view === 'garden') { const n = onLine().length; return see(lineEnd(n), [BULB()], dur, LN); }
       if (R.view === 'spring') return see([...on('grandpa'), [384, 520]], null, dur);
-      if (R.view === 'lowangle') return see([...on('grandpa'), [268, 572]], null, dur);
       if (R.view === 'fence') return see([...on('dog'), 520], [[270, 770]], dur);
       if (R.view === 'barn') return see([...on('cat'), [596, 700]], null, dur);
       if (R.view === 'mouse') return see([[440, 560]], [[600, 690]], dur);
@@ -769,11 +761,7 @@
       see(n > 1 ? [boxOf(line[n - 1], LINE_X[n - 1]), boxOf(line[n - 2], LINE_X[n - 2])] : [boxOf(line[0], LINE_X[0])], [BULB()], 700, { skip: line.slice(0, n), raw: true }); // 세로: 줄 끝에 붙는 인물의 도착 자리가 보이게(기다리지 않는다)
       await Promise.all(moves.filter(Boolean));
     };
-    const pullRead = async n => {
-      if (R.view === 'lowangle') { // 놀이판 pullGrandpa: 할아버지 혼자 다섯 번
-        for (let i = 1; i <= 5; i++) { chorus(T, 1); wobble(); cast.grandpa.pose(POSE.pull(18)); setTimeout(() => cast.grandpa.pose(POSE.stand()), 260); T.pop(vx(i % 2 ? 700 : 560), 300, '영차!', C.bean); await sleep(420); }
-        return;
-      }
+    const pullRead = async n => { // n = 1 이면 할아버지 혼자(놀이판 pullGrandpa 와 같은 옆모습 텃밭)
       /* 세로: 줄이 화면보다 길면 순무에서 줄 끝까지 훑고 순무로 돌아온다. 다 들어오면 순무와 줄이 함께 보이는 자리 그대로 */
       if (lineWide(n)) tour([[BULB()], line.slice(0, n), 500, 100, LN], [lineEnd(n), line.slice(0, n), 1200, 100, LN], [[BULB()], line.slice(0, n), 700, 0, LN]);
       else see([BULB()], line.slice(0, n), 600, LN);
@@ -826,11 +814,11 @@
       at(a, spec) {
         let [x, y = GROUND, s = 1, look] = rNum(spec);
         if (typeof s === 'string') { look = s; s = 1; }
-        if (a.key === 'grandpa' && look === 'pull' && R.view !== 'lowangle') { // 놀이판 3장: 순무 로우앵글
-          resetMisc(); T.clear(); lowAngleBG(T);
-          putTurnip(420, 480, 1.6);
-          if (!bgFront(T, 'lowangle', 484)) T.paper(T.world, [['rect', { x: -300, y: 498, width: 1600, height: 300, fill: C.soil }]]);
-          R.view = 'lowangle';
+        if (a.key === 'grandpa' && look === 'pull') { // 놀이판 3장: 할아버지 혼자 영차 — 뒤 장면(함께 당기기)과 같은 옆모습 텃밭, 줄 첫 자리 (2026-12-08 로우앵글 대신)
+          if (R.view !== 'garden') toGarden(0);
+          put(a, LINE_X[0], GROUND, 1, 'pull'); a.pose(POSE.pull(4));
+          see(lineEnd(1), [BULB()], 0, LN);
+          return;
         }
         if (a.key === 'cat' && look === 'sit') { // 놀이판 7장: 헛간 지붕 위 고양이 (그림자처럼 어둡게 → 내려오며 밝아진다)
           resetMisc(); T.clear(); barnBG(T); R.view = 'barn';
@@ -940,17 +928,17 @@
         return CAST_OP[op](a, ...args);
       },
       line: n => lineUp(+n),
-      pull: n => { if (+n === 6 && R.view !== 'lowangle') lbFade(T, 'garden', rInstant() ? 0 : 1200); return pullRead(+n); },
+      pull: n => { if (+n === 6) lbFade(T, 'garden', rInstant() ? 0 : 1200); return pullRead(+n); },
       async grandpa(a) {
         if (a !== 'fall') return;
         if (!rInstant()) sfx('whistle_down', .7);
         const g = cast.grandpa;
         g.sitDown();
-        see([boxOf(g, g.x + 80)], R.view === 'lowangle' ? [[268, 572]] : [BULB()], 500, { skip: [g] }); // 세로: 엉덩방아 찧는 자리가 보이게
+        see([boxOf(g, g.x + 80)], [BULB()], 500, { skip: [g] }); // 세로: 엉덩방아 찧는 자리가 보이게
         await g.move(g.x + 80, g.y, 350, 'ease-out');
         await sleep(300);
-        thud(T); T.shake(); T.pop(vx(g.x - 90), R.view === 'lowangle' ? 340 : g.y - 160, '쿵!');
-        const st = stars(T, g.x, g.y - (R.view === 'lowangle' ? 105 : 150));
+        thud(T); T.shake(); T.pop(vx(g.x - 90), g.y - 160, '쿵!');
+        const st = stars(T, g.x, g.y - 150);
         setTimeout(() => st.remove(), 2600);
       },
       async flop(a) { // 생쥐부터 할아버지까지 벌렁 도미노
@@ -1100,7 +1088,7 @@
        BGK.to(이름): 변주로 바꾸기(시작 음악 전이면 기다렸다가 그 곡으로), BGK.dip(초, 배율): 큰 타격음 동안 잠깐 낮추기, BGK.off(): 끄기 */
     const BGK = (() => {
       const rd = () => { try { return !!T.reading(); } catch (e) { return false; } };
-      const VOL = () => (rd() ? 0.14 : 0.24);
+      const VOL = () => (rd() ? 0.19 : 0.24);
       const INTRO = /^intro_/, END_MUSIC = null;
       let tok = 0, cur = '', want = 'el_turnip_bgm', held = 0, started = false, ended = false;
       const now = () => { try { return AudioFX.bgmNow && AudioFX.bgmNow(); } catch (e) { return null; } };
@@ -1210,18 +1198,14 @@
     turnip.body.style.transition = ''; turnip.body.style.transform = ''; turnip.setScale(1);
     await say('여름이 되었어요. 순무 잎이 할아버지 키만큼 자랐어요!');
 
-    /* --- 3. 영차! 혼자서 (순무 로우앵글) --- */
-    await T.sceneCard('영차!', () => {
-      T.clear(); lowAngleBG(T);
-      putTurnip(420, 480, 1.6);
-      if (!bgFront(T, 'lowangle', 484)) T.paper(T.world, [['rect', { x: -300, y: 498, width: 1600, height: 300, fill: C.soil }]]);
-      camSnap(500, 280, 1); see([[580, 736], [268, 572]], null, 0); // 세로: 순무 알뿌리(268~572)와 할아버지(580~736)
-      put(cast.grandpa, 665, 500, 1, 'pull'); // 순무 잎을 꽉 잡은 그림 — 앞 장면(텃밭, 크기 1)과 같은 크기, 두 손이 오른쪽 잎 끝에 닿게 (2026-11-02 그림·대사 맞춤: 옛 .7 은 작아 보이고 손이 잎에 안 닿았다)
-    }, cast.grandpa.pos);
+    /* --- 3. 영차! 혼자서 (옆모습 텃밭) ---
+       2026-12-08 사용자 "할아버지 혼자 순무 뽑는 배경 이상해": 벌레 눈높이 로우앵글(거대한 콩 넝쿨·달팽이 앞에서 할아버지가 벌레처럼 작아 보임) 대신
+       뒤 장면(할머니와 함께 당기기)과 같은 텃밭·같은 자리(순무 TX, 할아버지 줄 첫 자리 LINE_X[0])·같은 크기 1 → 장면이 이어져 보인다 */
+    await T.sceneCard('영차!', () => sideView(1), cast.grandpa.pos);
     const pullGrandpa = i => {
       chorus(T, 1); wobble();
-      cast.grandpa.pose(POSE.pull(18)); setTimeout(() => cast.grandpa.pose(POSE.stand()), 260);
-      T.pop(vx(i % 2 ? 700 : 560), 300, '영차!', C.bean);
+      cast.grandpa.pose(POSE.pull(PULL_DEG[0])); setTimeout(() => cast.grandpa.pose(POSE.pull(4)), 260); // 함께 당기기(pullRound)와 같은 젖힘
+      T.pop(vx(i % 2 ? 640 : 360), 180, '영차!', C.bean);
     };
     await ask('할아버지가 순무 잎을 꽉 잡았어요. 톡 눌러서 영차!', () => T.tap(cast.grandpa.pos, { prompt: '할아버지를 톡 눌러서 영차!' })); // 한 번 누르면 나머지는 저절로 (2026-10-19)
     for (let i = 1; i <= 5; i++) { await pullGrandpa(i); await sleep(420); }
@@ -1229,12 +1213,13 @@
     await say('순무는 꿈쩍도 안 해요.');
     sfx('whistle_down', .7); // 넘어지는 동안 휘리릭, 쿵은 그 뒤
     cast.grandpa.sitDown();
-    see([boxOf(cast.grandpa, 770)], [[268, 572]], 700, { skip: [cast.grandpa] }); // 세로: 엉덩방아 찧는 자리(오른쪽)로 따라간다
-    await cast.grandpa.move(770, 500, 350, 'ease-out'); await sleep(500);
+    const FALLX = LINE_X[0] + 80; // 엉덩방아: 뒤로 한 걸음(읽어 주기 grandpa:fall 과 같은 거리)
+    see([boxOf(cast.grandpa, FALLX)], [BULB()], 700, { skip: [cast.grandpa] }); // 세로: 엉덩방아 찧는 자리(오른쪽)로 따라간다
+    await cast.grandpa.move(FALLX, GROUND, 350, 'ease-out'); await sleep(500);
     await sleep(P() ? 300 : 0); // 세로: 시점이 다 온 뒤에 쿵 (예전 화면 맞추기 0.3초와 같은 박자)
     stopAmb();
-    thud(T); T.shake(); T.pop(cast.grandpa.x - 90, 340, '쿵!'); // 머리 왼쪽 위
-    const st1 = stars(T, 770, 350); // (킥킥 기계음은 뺐다: 할아버지 "아이코!"와 겹침)
+    thud(T); T.shake(); T.pop(vx(cast.grandpa.x - 90), GROUND - 160, '쿵!'); // 머리 왼쪽 위
+    const st1 = stars(T, FALLX, GROUND - 150); // (킥킥 기계음은 뺐다: 할아버지 "아이코!"와 겹침)
     await say('아이코! 할아버지가 엉덩방아를 찧었어요.');
     st1.remove();
 

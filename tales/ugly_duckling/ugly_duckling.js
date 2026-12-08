@@ -1350,7 +1350,7 @@
        BGK.to(이름): 변주로 바꾸기(시작 음악 전이면 기다렸다가 그 곡으로), BGK.dip(초, 배율): 큰 타격음 동안 잠깐 낮추기, BGK.off(): 끄기 */
     const BGK = (() => {
       const rd = () => { try { return !!T.reading(); } catch (e) { return false; } };
-      const VOL = () => (rd() ? 0.14 : 0.24);
+      const VOL = () => (rd() ? 0.19 : 0.24);
       const INTRO = /^intro_/, END_MUSIC = null;
       let tok = 0, cur = '', want = 'el_ugly_duckling_bgm', held = 0, started = false, ended = false;
       const now = () => { try { return AudioFX.bgmNow && AudioFX.bgmNow(); } catch (e) { return null; } };

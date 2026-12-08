@@ -47,7 +47,7 @@ Object.assign(NARRATION_CLIPS, {
  "라푼젤, 라푼젤, 머리를 내려 줘요!": "audio/el/rapunzel/prince_778d486be2.mp3",
  "라푼젤이 내린 머리를 붙잡고 왕자가 영차영차 올라갔어요.": "audio/el/rapunzel/nar_db8dd754f1.mp3",
  "왕자가 창문으로 쑥 들어오자, 라푼젤은 깜짝 놀랐어요.": "audio/el/rapunzel/nar_a83c8ee8d3.mp3",
- "어머, 할머니가 아니네?": "audio/el/rapunzel/rap_0433eb0505.mp3",
+ "어머, 할머니가 아니네?": "audio/el/rapunzel/rap_0433eb0505_t1.mp3",
  "놀라게 해서 미안해요. 노래가 너무 고와서 왔어요. 저와 함께 성으로 가요.": "audio/el/rapunzel/prince_f080baa503.mp3",
  "좋아요. 비단실을 가져오면 사다리를 엮을게요.": "audio/el/rapunzel/rap_85d3ba32ee.mp3",
  "왕자는 바깥세상 이야기를 조잘조잘 들려주었어요.": "audio/el/rapunzel/nar_f63013e3b9.mp3",

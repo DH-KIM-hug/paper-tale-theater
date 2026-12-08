@@ -51,7 +51,7 @@ Object.assign(NARRATION_CLIPS, {
  "화면을 톡톡 눌러 봐요!": "audio/el/rabbit/nar_44dea921e9.mp3",
  "금세 언덕 위 나무 그늘까지 왔어요.": "audio/el/rabbit/nar_43cb9ddb94.mp3",
  "뒤를 돌아보니… 거북이는 안 보여요!": "audio/el/rabbit/nar_be0769fee0.mp3",
- "\"하암~ 한숨 자고 가도 되겠다~\"": "audio/el/rabbit/rabbit_c632babeff.mp3",
+ "\"하암~ 한숨 자고 가도 되겠다~\"": "audio/el/rabbit/rabbit_c632babeff_t1.mp3",
  "토끼를 푹 재워 줄까요?": "audio/el/rabbit/nar_91bb974ce2.mp3",
  "먼저 나뭇잎 이불을 톡!": "audio/el/rabbit/nar_0f7e72b522.mp3",
  "나뭇잎 이불을 톡 눌러 봐요!": "audio/el/rabbit/nar_5c03ebb3f9.mp3",
@@ -99,7 +99,7 @@ Object.assign(NARRATION_CLIPS, {
  "닭을 톡 눌러 봐요!": "audio/el/rabbit/nar_008ce616c4.mp3",
  "토끼가 벌떡 일어났어요! \"앗, 내가 잠들었네!\"": [
   "audio/el/rabbit/nar_35dcdb7f27.mp3",
-  "audio/el/rabbit/rabbit_315bc64a75.mp3"
+  "audio/el/rabbit/rabbit_315bc64a75_t1.mp3"
  ],
  "막대를 봐요! 거북이가 결승선 코앞이에요!": "audio/el/rabbit/nar_dbfcd4c30a.mp3",
  "응원하던 친구들이 모두 일어났어요!": "audio/el/rabbit/nar_128373154c.mp3",

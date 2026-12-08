@@ -27,7 +27,7 @@ Object.assign(NARRATION_CLIPS, {
  "고마워! 이제 집이 보여!": "audio/el/unicorn/sheep_707d1a66ba.mp3",
  "양은 집으로 돌아갔어요. 유니콘은 아직 보이지 않아요.": "audio/el/unicorn/nar_086a2c3ae5.mp3",
  "밤이 되자, 다현이는 별빛 숲으로 들어갔어요.": "audio/el/unicorn/name/31bc719ed4.mp3",
- "아야, 아야…": "audio/el/unicorn/deer_f1503b0f99.mp3",
+ "아야, 아야…": "audio/el/unicorn/deer_f1503b0f99_t1.mp3",
  "사슴 다리에 가시가 박혔어요. 가시를 톡, 눌러 봐요. 살살 빼 줄게요.": "audio/el/unicorn/nar_66fd2ec154.mp3",
  "가시 세 개를 모두 뺐어요!": "audio/el/unicorn/nar_b943b91a5a.mp3",
  "고마워! 이제 하나도 안 아파.": "audio/el/unicorn/deer_8076c51b68.mp3",

@@ -268,11 +268,11 @@
     const finaleWait = () => (finaleEnd ? sleep(Math.max(0, Math.min(6000, finaleEnd - Date.now() - 600))) : Promise.resolve());
     /* ---------- 배경 음악·새 효과음 (2026-11-21 ElevenLabs, sounds/CREDITS.md 'ElevenLabs') ----------
        가야금·대금 산골 곡(el_magpie_bgm). 대금 한 소절·끝 음악(finale_korean) 동안은 비켜 주고, 종을 칠 때·활을 쏠 때 잠깐 낮춘다.
-       시작 음악이 끝나면(첫 장면 넘김 또는 11초 뒤) 깔려 끝까지 되풀이한다. 내레이션 동안은 엔진이 낮추고(DUCK), 읽어 주기는 더 작게(놀이 .22·읽어 주기 .13).
+       시작 음악이 끝나면(첫 장면 넘김 또는 11초 뒤) 깔려 끝까지 되풀이한다. 내레이션 동안은 엔진이 낮추고(DUCK), 읽어 주기는 더 작게(놀이 .22·읽어 주기 .18).
        클래식 한 토막·대금 같은 다른 음악 동안은 비켜 주고(elDip), 크게 치는 소리 때 잠깐 낮추고(elHit), 끝 음악이 나오면 끈다(elOff) */
     const EL_MAIN = 'el_magpie_bgm';
     try { AudioFX.preloadMusic(['el_magpie_bgm']); AudioFX.preloadSfx([]); } catch (e) { /* 무시 */ }
-    const elVol = () => (T.reading() ? .13 : .22);
+    const elVol = () => (T.reading() ? .18 : .22);
     let elTok = 0, elName = '', elWant = EL_MAIN, elIntro = false, elDone = false, elDipTo = 0, elHeld = false;
     const elNow = () => { try { return AudioFX.bgmNow && AudioFX.bgmNow(); } catch (e) { return null; } };
     const elBgm = n => { try { elName = n; const tok = ++elTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번). 켜질 때 비켜 주는 중이면 그대로 낮춘다
@@ -1009,9 +1009,8 @@
     T.confetti(); finaleMusic();
     sch.hop(30, 480); chicks.slice(0, N).forEach(c => c.hop(18, 460)); mom.hop(8, 460); dad.hop(8, 460);
     await say(S.L55);
-    /* 세로: 마지막 줄은 다시 만난 까치 가족(아기들·아빠·엄마) 쪽으로 천천히 */
+    /* 세로: 끝으로 다시 만난 까치 가족(아기들·아빠·엄마) 쪽으로 천천히. 끝 교훈 줄(L56)은 2026-12-08 뺌(사용자: 교훈 줄 어색) */
     seeFam(1500);
-    await say(S.L56);
     await finaleWait();
     elOff(2); try { AudioFX.stopAmbient(.5); } catch (e) { /* */ }
     T.finale(); await sleep(1500);

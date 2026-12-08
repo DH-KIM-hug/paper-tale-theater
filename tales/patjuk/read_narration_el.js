@@ -73,13 +73,13 @@ Object.assign(NARRATION_CLIPS, {
  "할멈은 부엌 구석으로 살금살금 물러났어요.": "audio/el/patjuk/nar_2dd9436806.mp3",
  "알밤이 아궁이에서 톡! 튀어나와 호랑이 눈을 딱 때렸어요!": "audio/el/patjuk/nar_bd46e77507.mp3",
  "\"앗, 뜨거워! 눈이야!\" 호랑이가 눈을 씻으려고 물독에 얼굴을 쏙 넣었어요.": [
-  "audio/el/patjuk/tiger_9e6547f8d5.mp3",
+  "audio/el/patjuk/tiger_9e6547f8d5_t1.mp3",
   "audio/el/patjuk/nar_241f915035.mp3"
  ],
  "물독 속 자라가 호랑이 입을 앙! 물었어요!": "audio/el/patjuk/nar_47f141b75e.mp3",
  "물독에 입을 넣었던 호랑이가 부엌에서 몸을 부르르 떨었어요.": "audio/el/patjuk/nar_d1fb3e83a5.mp3",
  "\"아야야!\" 호랑이가 깜짝 놀라 뒷걸음질을 쳤어요.": [
-  "audio/el/patjuk/tiger_4f5b1a7d1f.mp3",
+  "audio/el/patjuk/tiger_4f5b1a7d1f_t1.mp3",
   "audio/el/patjuk/nar_d724e22d3e.mp3"
  ],
  "호랑이가 쇠똥을 밟고 쭈르륵~ 미끄러졌어요!": "audio/el/patjuk/nar_99cec42239.mp3",

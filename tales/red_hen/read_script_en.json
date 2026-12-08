@@ -1798,28 +1798,13 @@
      ]
     },
     {
-     "text": "일할 때 같이 하면 먹을 때도 같이 먹어요. 같이 만들면 더 맛있어요.",
-     "en": "When we work together, we eat together. And food tastes better when we make it together.",
-     "segs": [
-      [
-       "nar",
-       "When we work together, we eat together. And food tastes better when we make it together.",
-       null
-      ]
-     ],
-     "src": "reuse",
-     "from": "J6",
-     "after": [
-      "bgm:feast"
-     ]
-    },
-    {
      "text": "잘 먹겠습니다!",
      "en": "Let's eat!",
      "segs": [],
      "src": "chorus",
      "from": "ch_J8",
      "before": [
+      "bgm:feast",
       "k10:finale"
      ]
     }

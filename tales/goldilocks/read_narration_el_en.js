@@ -159,7 +159,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "하암, 졸려요. 위층에 침대가 세 개 있어요.": {
   "t": "Yaaawn, I'm sleepy. There are three beds upstairs.",
   "c": [
-   "audio/el/goldilocks/en/goldi_d0e6ac69b5.mp3",
+   "audio/el/goldilocks/en/goldi_d0e6ac69b5_t1.mp3",
    "audio/el/goldilocks/en/nar_97cdd9a446.mp3"
   ]
  },

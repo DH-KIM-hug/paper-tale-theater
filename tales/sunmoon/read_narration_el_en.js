@@ -374,7 +374,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"아이코 내 엉덩이! 아이코 내 머리!\" 호랑이 머리에 동그란 혹이 났어요.": {
   "t": "\"Ouch, my bottom! Ouch, my head!\" A round bump popped up on the tiger's head.",
   "c": [
-   "audio/el/sunmoon/en/tiger_c5d501ab30.mp3",
+   "audio/el/sunmoon/en/tiger_c5d501ab30_t1.mp3",
    "audio/el/sunmoon/en/nar_7be7d35be4.mp3"
   ]
  },

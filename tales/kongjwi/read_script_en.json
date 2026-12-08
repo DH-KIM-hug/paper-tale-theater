@@ -1033,19 +1033,8 @@
        "nar",
        "Everyone sat around and ate happily."
       ]
-     ]
-    },
-    {
-     "text": "착한 마음은 도움을 불러와요.",
-     "src": "reuse",
-     "en": "A kind heart brings help.",
-     "segs": [
-      [
-       "nar",
-       "A kind heart brings help."
-      ]
      ],
-     "before": [
+     "after": [
       "finale"
      ]
     }

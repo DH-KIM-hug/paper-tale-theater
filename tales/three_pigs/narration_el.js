@@ -81,7 +81,7 @@ Object.assign(NARRATION_CLIPS, {
  "아기 돼지들은 큰 솥에 물을 팔팔 끓였어요.": "audio/el/three_pigs/nar_2fba6d1646.mp3",
  "불을 톡 눌러 봐요. 물이 보글보글 끓어요.": "audio/el/three_pigs/nar_ace059a264.mp3",
  "보글보글 물이 끓어요! 그때 굴뚝에서 늑대가 쑥 내려왔어요.": "audio/el/three_pigs/nar_ed7a174e07.mp3",
- "\"앗, 뜨거워!\"": "audio/el/three_pigs/wolf_4584505897.mp3",
+ "\"앗, 뜨거워!\"": "audio/el/three_pigs/wolf_4584505897_t1.mp3",
  "늑대는 굴뚝으로 휙! 날아가서 멀리멀리 도망쳤어요. 다시는 오지 않았어요.": "audio/el/three_pigs/nar_dbe3a96560.mp3",
  "이제 늑대는 오지 않아요. 아기 돼지들은 벽돌 집을 더 지었어요.": "audio/el/three_pigs/nar_90958a5726.mp3",
  "집을 톡 눌러서 새 집을 지어요.": "audio/el/three_pigs/nar_f68f46f841.mp3",

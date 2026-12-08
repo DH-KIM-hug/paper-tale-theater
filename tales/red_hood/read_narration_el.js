@@ -78,7 +78,7 @@ Object.assign(NARRATION_CLIPS, {
  "늑대가 딸꾹! 하자 할머니가 퐁! 하고 튀어나왔어요. 할머니는 다치지 않고 멀쩡했어요!": "audio/el/red_hood/nar_3c36605a8d.mp3",
  "늑대는 깜짝 놀라서 \"걸음아 날 살려라~\" 하고 창밖으로 달아났어요.": [
   "audio/el/red_hood/nar_90a09f1f71.mp3",
-  "audio/el/red_hood/wolf_67ce554513.mp3",
+  "audio/el/red_hood/wolf_67ce554513_t1.mp3",
   "audio/el/red_hood/nar_2bd79dd791.mp3"
  ],
  "빨간 모자도 옷장에서 살그머니 나왔어요. \"할머니!\"": [

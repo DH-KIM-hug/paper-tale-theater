@@ -130,7 +130,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"에취!\" 늑대가 밀가루 재채기를 했어요.": {
   "t": "Achoo! The wolf sneezed flour.",
   "c": [
-   "audio/el/wolf_goats/en/wolf_35e0641737.mp3",
+   "audio/el/wolf_goats/en/wolf_35e0641737_t1.mp3",
    "audio/el/wolf_goats/en/nar_88fbff451a.mp3"
   ]
  },
@@ -306,7 +306,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"으으, 돌멩이가 왜 이리 무겁지?\" 늑대는 우물 안을 기웃기웃 들여다봤어요.": {
   "t": "\"Ugh, why are these stones so heavy?\" The wolf leaned over and peeked into the well.",
   "c": [
-   "audio/el/wolf_goats/en/wolf_e28f2a77d9.mp3",
+   "audio/el/wolf_goats/en/wolf_e28f2a77d9_t1.mp3",
    "audio/el/wolf_goats/en/nar_5ab8c1db7b.mp3"
   ]
  },
@@ -316,7 +316,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"으악, 차가워! 다시는 안 올 거야!\"": {
   "t": "Yikes, it's cold! I'm never coming back!",
-  "c": "audio/el/wolf_goats/en/wolf_eb6dc365d7.mp3"
+  "c": "audio/el/wolf_goats/en/wolf_eb6dc365d7_t1.mp3"
  },
  "늑대는 흠뻑 젖은 채 멀리멀리 도망갔어요.": {
   "t": "The wolf ran far, far away, dripping wet.",

@@ -66,7 +66,7 @@ Object.assign(NARRATION_CLIPS, {
  ],
  "하하, 수영복은 여름에 입어요~ 앗, 차가워!": [
   "audio/el/ant_grasshopper/nar_b30a0eac28.mp3",
-  "audio/el/ant_grasshopper/ant_459766730a.mp3"
+  "audio/el/ant_grasshopper/ant_459766730a_t1.mp3"
  ],
  "겨울엔 무엇을 입을까? 옷을 골라 봐요!": "audio/el/ant_grasshopper/nar_ae1de33ef4.mp3",
  "눈이 오면 머리랑 목을 따뜻하게!": "audio/el/ant_grasshopper/nar_14f9b411ef.mp3",

@@ -228,12 +228,12 @@
     let musTok = 0, musName = '';
     const music = (k, vol = .2) => {
       const n = MUS[k]; musName = n; const tok = ++musTok; let tries = 0;
-      const v = RD ? vol * .7 : vol;
+      const v = RD ? vol * .8 : vol;
       const go = () => { if (tok !== musTok) return; let h = null; try { h = AudioFX.bgm(n, { vol: v, fadeIn: 2, xfade: 2 }); } catch (e) { return; } if (!h && ++tries < 12) setTimeout(go, 900); };
       go();
     };
     const musDip = (sec, level = 0) => { try { const h = AudioFX.bgmNow(); if (h) h.dip(sec, level, .4); } catch (e) { /* 무시 */ } };
-    const musVol = v => { try { const h = AudioFX.bgmNow(); if (h) h.setVol(RD ? v * .7 : v, 1.2); } catch (e) { /* 무시 */ } };
+    const musVol = v => { try { const h = AudioFX.bgmNow(); if (h) h.setVol(RD ? v * .8 : v, 1.2); } catch (e) { /* 무시 */ } };
     const musOff = (f = 2) => { musTok++; try { AudioFX.stopBgm(f); } catch (e) { /* 무시 */ } };
 
     /* ---- 그림 불러오기 ---- */

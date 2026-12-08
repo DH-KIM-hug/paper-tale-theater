@@ -106,7 +106,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"에이, 안 되네!\"": {
   "t": "\"Aw, it's not working!\"",
-  "c": "audio/el/sun_wind/en/wind_6609033d01.mp3"
+  "c": "audio/el/sun_wind/en/wind_6609033d01_t1.mp3"
  },
  "어? 날아간 모자가 나그네 머리에 쏙 떨어졌어요!": {
   "t": "Oh? The hat that blew away fell, plop, right onto the traveler's head!",
@@ -154,7 +154,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The Wind was so surprised. \"Wow, the Sun did it!\"",
   "c": [
    "audio/el/sun_wind/en/nar_df5bb59a42.mp3",
-   "audio/el/sun_wind/en/wind_b2457fa067.mp3"
+   "audio/el/sun_wind/en/wind_b2457fa067_t1.mp3"
   ]
  },
  "바람이 불 때, 나그네는 외투를 꽉 여몄어요.": {
@@ -272,7 +272,7 @@ Object.assign(NARRATION_CLIPS_EN, {
 });
 Object.assign(VOICE_LINES_EN, {
  "cut_pant": "audio/el/sun_wind/en/wind_a931f7611f.mp3",
- "cut_off": "audio/el/sun_wind/en/man_3e0a47cf03.mp3",
+ "cut_off": "audio/el/sun_wind/en/man_3e0a47cf03_t1.mp3",
  "wrong_cold": "audio/el/sun_wind/en/man_46baab3e5b.mp3",
- "wrong_hot": "audio/el/sun_wind/en/man_161944e66e.mp3"
+ "wrong_hot": "audio/el/sun_wind/en/man_161944e66e_t1.mp3"
 });

@@ -1056,18 +1056,6 @@
       "feast:eat",
       "pop:500,260,냠냠!"
      ]
-    },
-    {
-     "text": "작은 힘도 모이면 커다란 힘이 된답니다.",
-     "src": "new",
-     "segs": [
-      [
-       "nar",
-       "작은 힘도 모이면 커다란 힘이 된답니다.",
-       "happy:1.2",
-       "[gentle, warm, wise, slow, closing]"
-      ]
-     ]
     }
    ]
   }

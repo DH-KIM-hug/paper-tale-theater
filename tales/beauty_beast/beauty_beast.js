@@ -314,7 +314,7 @@
        배경 음악은 시작 음악(12초) 뒤에 깔려 끝까지 되풀이한다(장면이 바뀌어도 이어짐). 내레이션 동안 엔진이 낮추고(DUCK), 읽어 주기는 더 작게.
        장미 정원·궁전의 은은한 왈츠(하프·첼레스타·바이올린). 클래식 한 토막(캐논)과 변신 음악(magic_awaken) 동안은 dip 으로 비켜 주고, 끝 축하 음악 전에 끈다. 야수 발소리 쿵은 또렷한 북소리(el_big_steps). */
     try { AudioFX.preloadMusic(['el_beauty_beast_bgm']); AudioFX.preloadSfx(['el_big_steps']); } catch (e) { /* 무시 */ }
-    const BGM_VOL = () => (T.reading() ? 0.15 : 0.26);
+    const BGM_VOL = () => (T.reading() ? 0.21 : 0.26);
     let bgmTok = 0, bgmName = '';
     const bgm = (n = 'el_beauty_beast_bgm') => { try { bgmName = n; const tok = ++bgmTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번)
       const go = () => { if (tok !== bgmTok) return; try { if (AudioFX.bgm(n, { vol: BGM_VOL(), fadeIn: 2.5, xfade: 2 })) return; } catch (e) { return; } if (++k < 12) setTimeout(go, 1000); }; go(); } catch (e) { /* 무시 */ } };
@@ -1130,7 +1130,6 @@
     T.confetti();
     [belle, prince, father, sisa, sisb].forEach((a, i) => setTimeout(() => a.hop(16 + (i % 3) * 2, 460), i * 120));
     await say('모두 함께 궁전에서 행복하게 살았어요.');
-    await say('겉모습이 아니라 마음을 봐요.');
     await finaleWait(); bgmOff(2); try { AudioFX.stopAmbient(.5); } catch (e) { /* */ }
     T.finale(); await sleep(1500);
     return '겉모습이 아니라 마음을 봐요.';

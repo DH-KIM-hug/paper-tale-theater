@@ -206,12 +206,12 @@
      ]
     },
     {
-     "text": "\"느려도 괜찮아. 나는 끝까지 갈 거야.\"",
+     "text": "\"나는 느리지만, 끝까지 갈 거야.\"",
      "src": "new",
      "segs": [
       [
        "turtle",
-       "느려도 괜찮아. 나는 끝까지 갈 거야.",
+       "나는 느리지만, 끝까지 갈 거야.",
        "happy",
        "[calm, unbothered, smiling, slow, friendly]"
       ]
@@ -1487,19 +1487,8 @@
       ]
      ],
      "before": [
-      "confetti"
-     ]
-    },
-    {
-     "text": "천천히 가도 끝까지 하면 해낼 수 있어요!",
-     "src": "reuse",
-     "segs": [
-      [
-       "nar",
-       "천천히 가도 끝까지 하면 해낼 수 있어요!",
-       "happy:1.2",
-       "[warm, gentle, wise, reassuring, slow, closing]"
-      ]
+      "confetti",
+      "finale"
      ]
     }
    ]

@@ -19,7 +19,7 @@ Object.assign(NARRATION_CLIPS, {
  "사자가 커다란 앞발로 생쥐 꼬리를 탁! 눌렀어요.": "audio/el/lion_mouse/nar_bda2a6962b.mp3",
  "사자가 하품하며 말했어요. \"하암~ 한입에 꿀꺽 해 버릴까?\"": [
   "audio/el/lion_mouse/nar_e392d07dfd.mp3",
-  "audio/el/lion_mouse/lion_d6bf43d07b.mp3"
+  "audio/el/lion_mouse/lion_d6bf43d07b_t1.mp3"
  ],
  "생쥐가 말했어요. \"살려 주시면 꼭 은혜 갚을게요!\"": [
   "audio/el/lion_mouse/nar_0db3e6f63d.mp3",

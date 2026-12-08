@@ -67,7 +67,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "아이코! 할아버지가 엉덩방아를 찧었어요.": {
   "t": "Oof! Grandpa plopped down on the ground.",
   "c": [
-   "audio/el/turnip/en/grandpa_8bce65cb2d.mp3",
+   "audio/el/turnip/en/grandpa_8bce65cb2d_t1.mp3",
    "audio/el/turnip/en/nar_33cdac40fa.mp3"
   ]
  },

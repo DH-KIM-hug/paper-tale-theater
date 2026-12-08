@@ -1446,18 +1446,6 @@
      "after": [
       "beat:cheer"
      ]
-    },
-    {
-     "text": "달콤한 말에 덥석 따라가지 않고, 어려울 땐 차분히 생각하면 돼요.",
-     "src": "new",
-     "en": "Do not follow sweet words right away, and when things are hard, stay calm and think.",
-     "segs": [
-      [
-       "nar",
-       "Do not follow sweet words right away, and when things are hard, stay calm and think.",
-       null
-      ]
-     ]
     }
    ]
   }

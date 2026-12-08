@@ -290,7 +290,7 @@
     const MUS = { 1: 'el_gb_jingle_bake_orch', 2: 'el_gb_jingle_bake_orch', 3: 'el_gb_jingle_bake_orch', 4: 'el_gb_jingle_chase_orch', 5: 'el_gb_jingle_chase_orch',
       6: 'el_gb_deck_chase_orch', 7: 'el_gb_deck_chase_orch', 8: 'el_gb_deck_chase_orch', 9: 'el_gb_godrest_fox_orch', 10: 'el_gb_godrest_fox_orch', 11: 'el_gb_jingle_snow_orch' };
     try { AudioFX.preloadMusic([...new Set(Object.values(MUS))]); } catch (e) { /* 음악 없이 */ }
-    const mVol = () => (RD ? .14 : .22);
+    const mVol = () => (RD ? .18 : .22);
     let mTok = 0, mName = '', mOff = false;
     const music = n => {
       if (mOff || !n || n === mName) return; mName = n; const t = ++mTok; let k = 0;
@@ -298,6 +298,12 @@
       go();
     };
     const musicStop = (f = 1.5) => { mTok++; mName = ''; try { AudioFX.stopBgm(f); } catch (e) { /* */ } };
+    /* 맨 끝 축하 음악(2026-12-08 사용자 결정): 이 동화의 캐럴 「Jingle Bells」 부엌 화려판(el_gb_jingle_bake_orch, sounds/CREDITS.md) 앞 9.5초.
+       배경 음악은 끄고 마지막 줄 뒤(대사와 겹치지 않음)에 틀며, 곡 끝 무렵까지 기다렸다 끝 화면 */
+    const FIN = 'el_gb_jingle_bake_orch';
+    let finaleEnd = 0;
+    const finaleMusic = () => { try { mOff = true; musicStop(1.5); const o = { vol: RD ? .5 : .8, dur: 9.5, fade: 2 }; finaleEnd = Date.now() + 9500; if (!AudioFX.music(FIN, o)) setTimeout(() => { try { AudioFX.music(FIN, o); } catch (e) { /* */ } }, 900); } catch (e) { /* */ } };
+    const finaleWait = () => (finaleEnd ? sleep(Math.max(0, Math.min(9000, finaleEnd - Date.now() - 1200))) : Promise.resolve());
     const musicDip = (sec = 1.4) => { try { const h = AudioFX.bgmNow && AudioFX.bgmNow(); if (h) h.dip(sec, .3, .1); } catch (e) { /* */ } };
 
     /* ---- 그림 불러오기 ---- */
@@ -1051,6 +1057,7 @@
         },
         tail() { const t = tok; chain = chain.then(() => runItems(Infinity, t)); return chain; },
         settle() { ALL.forEach(stopRun); return null; },
+        finale() { finaleMusic(); return null; },   // 맨 끝 축하 음악(대본 마지막 줄 after)
       };
       /* 녹음이 없는 줄: readPlay 는 바로 건너뛰므로(recordedOnly) 말풍선만 읽을 만큼 띄운다(TTS 없음). 녹음이 있으면 엔진 그대로 */
       const RW = Object.create(T);
@@ -1059,6 +1066,7 @@
       /* RUN 줄은 효과 글자도 함께 */
       try {
         const rr = await T.readPlay.call(RW, R);
+        await finaleWait();   // 끝 음악이 끝날 무렵까지(화면을 꺼도 타이머로 넘어간다)
         return rr;
       } finally { musicStop(2); ALL.forEach(stopRun); small(0); }
     }
@@ -1078,6 +1086,7 @@
       }
     }
     window.__gb.scene = 12;
+    finaleMusic(); await finaleWait();   // 맨 끝 축하 음악(배경 음악은 finaleMusic 이 끈다)
     musicStop(2);
     T.finale(); await sleep(1200);
     return GB_MORAL;

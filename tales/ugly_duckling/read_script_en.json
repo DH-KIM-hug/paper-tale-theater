@@ -1281,20 +1281,8 @@
        "The duckling that looked different grew into a wonderful swan.",
        "happy:1.3"
       ]
-     ]
-    },
-    {
-     "text": "달라도 괜찮아요. 모두 저마다 멋지게 자란답니다.",
-     "src": "new",
-     "en": "It's okay to be different. Everyone grows up wonderful in their own way.",
-     "segs": [
-      [
-       "nar",
-       "It's okay to be different. Everyone grows up wonderful in their own way.",
-       "happy:1.2"
-      ]
      ],
-     "before": [
+     "after": [
       "finale"
      ]
     }

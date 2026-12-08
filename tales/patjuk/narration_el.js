@@ -69,11 +69,11 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/patjuk/nar_8b75195af4.mp3"
  ],
  "\"앗, 뜨거워! 눈이야!\" 호랑이가 눈을 씻으려고 물독에 얼굴을 쏙 넣었어요. 다음은 누구일까요?": [
-  "audio/el/patjuk/tiger_9e6547f8d5.mp3",
+  "audio/el/patjuk/tiger_9e6547f8d5_t1.mp3",
   "audio/el/patjuk/nar_01cb3e4b50.mp3"
  ],
  "\"아야야!\" 호랑이가 깜짝 놀라 뒷걸음질을 쳤어요. 다음은 누구죠?": [
-  "audio/el/patjuk/tiger_4f5b1a7d1f.mp3",
+  "audio/el/patjuk/tiger_4f5b1a7d1f_t1.mp3",
   "audio/el/patjuk/nar_db8705e88a.mp3"
  ],
  "미끌! 호랑이가 꽈당 넘어졌어요. 이번엔 누구일까요?": "audio/el/patjuk/nar_5e5ce1d3f5.mp3",
@@ -111,7 +111,7 @@ Object.assign(VOICE_LINES, {
  ],
  "cut_ddong": [
   "audio/tc/ddong_7b15139659.mp3",
-  "audio/el/patjuk/tiger_6451c72411.mp3"
+  "audio/el/patjuk/tiger_6451c72411_t1.mp3"
  ],
  "cut_songgot": [
   "audio/tc/songgot_a06818e4dd.mp3",

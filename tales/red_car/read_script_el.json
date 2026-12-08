@@ -1285,20 +1285,8 @@
      ],
      "before": [
       "vo:vroom"
-     ]
-    },
-    {
-     "text": "서로 도우면 혼자서는 못 가는 길도 함께 갈 수 있답니다.",
-     "src": "new",
-     "segs": [
-      [
-       "nar",
-       "서로 도우면 혼자서는 못 가는 길도 함께 갈 수 있답니다.",
-       null,
-       "[warm, gentle, slow, storybook ending tone]"
-      ]
      ],
-     "before": [
+     "after": [
       "finale"
      ]
     }
