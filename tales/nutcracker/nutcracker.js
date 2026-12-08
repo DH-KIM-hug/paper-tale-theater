@@ -6,7 +6,7 @@
    이동은 걷기 그림 없이 미끄러지며 통통 튀기·작은 기울기(glide). 병정 행진은 행진 그림 한 장(march_a)만 쓰고 통통 이동, 멈추면 차렷.
    음악: 차이콥스키 선율 ElevenLabs 관현악 판 sounds/music/el_nc_*_orch.mp3(2026-11-28 사용자 확정), 효과음 sounds/sfx/el_nc_*.mp3. 출처 sounds/CREDITS.md.
    녹음 전: narration_el.js 가 없으면 말풍선만 읽을 만큼 띄우고 소리 없이 넘어간다(TTS 없음). 읽어 주기도 녹음이 없는 줄은 글자만 띄우고 끝까지 간다.
-   세로 화면: 보이는 폭이 좁아(폰 약 517, 아이패드 약 778) 장면마다 보는 가운데(lx)를 옮기고, 멀리 떨어진 곳은 pan 으로 옮겨 간다.
+   세로 화면(2026-12-08): 가로 좌표 그대로 두고, 보이는 폭(폰 약 450~500, 아이패드 약 780)에 맞춰 장면 시작·대사·사건마다 카메라를 부드럽게 옮긴다(see, CUE 표).
    개발용: ?from=N (그 장면부터), ?snow=lb|plain (9장 배경 비교). */
 (() => {
   const AS = '../../assets/v3w/';
@@ -141,41 +141,85 @@
   async function run(T) {
     const { sleep, tr } = T;
     T.cardSpeed(.6);
-    const P = T.viewWidth() < 990;
-    const X = (l, p) => (P ? p : l);
+    const RD = T.reading();
+    /* 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동'): 인물·소품은 가로와 같은 좌표에 두고(예전 세로 전용 좌표 X(가로, 세로)와
+       층을 통째로 미는 pan 은 없앴다), 세로에서 보이는 무대 폭(viewWidth: 폰 약 450~500, 아이패드 약 780)만큼만 보이므로
+       장면 시작과 사건이 바뀔 때마다 카메라를 그쪽으로 부드럽게 옮긴다(see 아래, 본보기 elves_shoemaker.js). 가로는 예전 그대로 */
+    const P = () => T.viewWidth() < 990;
     const line = k => LINES[k] || k;
     /* 화면 1px 이 무대 몇 칸인지(누르는 판 80px 이상 맞추기) */
     /* 가로(meet)는 무대가 화면 높이에 맞춰 줄고 좌우가 비므로(폰 가로 915x412 등) 폭이 아니라 작은 쪽 배율을 쓴다. 세로(slice)는 그대로 */
     const ppu = () => { try { const st = document.getElementById('stage'), r = st.getBoundingClientRect(); if (/meet/.test(st.getAttribute('preserveAspectRatio') || '') && r.width && r.height) return Math.min(r.width / 1000, r.height / 560); return (r.width || 1000) / T.viewWidth(); } catch (e) { return 1; } };
     const minZ = n => Math.max(n, 88 / ppu());
 
-    /* ---- 보는 자리(세로): bg·world·fx 를 함께 옮긴다. pan 은 부드럽게(화면이 안 보이거나 바로 놓을 때는 바로) ---- */
-    let LX = 500, panTok = 0;
-    const viewT = lx => `translate(${500 - lx} 0)`;
-    /* 가로 화면 확대(PLAN §6 카메라, 상한 1.15): 탁자 근경 2장 1.08·3장 1.10, 마루 6·7장 1.12(배경이 마루 높이 세트가 아니라 작은 인물이 잘 보이게), 8·11장 1.05 */
-    const setView = (lx = 500, z = 1, cx = 500, cy = 280) => {
-      T.fx.style.pointerEvents = 'none'; panTok++;
-      LX = P ? lx : 500;
-      [T.bg, T.world, T.fx].forEach(g => (P ? g.setAttribute('transform', viewT(LX)) : g.removeAttribute('transform')));
-      if (P) T.camSnap(500, 280, 1); else T.camSnap(cx, cy, z);
+    /* ---- 보는 자리 ---- */
+    /* 가로 화면 확대(PLAN §6 카메라, 상한 1.15): 탁자 근경 2장 1.08·3장 1.10, 마루 6·7장 1.12(배경이 마루 높이 세트가 아니라 작은 인물이 잘 보이게), 8·11장 1.05.
+       세로는 여기서 무대 가운데에 두고, 장면 차리기 끝에서 see(..., 0) 로 바로 놓는다 */
+    let LVIEW = [500, 280, 1];
+    const setView = (z = 1, cx = 500, cy = 280) => {
+      T.fx.style.pointerEvents = 'none';
+      [T.bg, T.world, T.fx].forEach(g => g.removeAttribute('transform'));
+      LVIEW = [cx, cy, z];
+      if (P()) T.camSnap(500, 280, 1); else T.camSnap(cx, cy, z);
     };
-    const pan = (lx, ms = 1100) => {
-      if (!P || Math.abs(lx - LX) < 2) return null;
-      const from = LX, tok = ++panTok; LX = lx;
-      const set = v => [T.bg, T.world, T.fx].forEach(g => g.setAttribute('transform', viewT(v)));
-      if (document.hidden || T.readInstant()) { set(lx); return null; }
-      return new Promise(res => {
-        const t0 = performance.now();
-        const step = () => {
-          if (tok !== panTok) return res();
-          const p = Math.min(1, (performance.now() - t0) / ms), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-          set(from + (lx - from) * e);
-          if (p < 1 && !document.hidden) requestAnimationFrame(step); else { set(lx); res(); }
-        };
-        requestAnimationFrame(step);
-        setTimeout(() => { if (tok === panTok) { set(lx); res(); } }, ms + 600);   // 화면이 멈춰도 끝난다
-      });
+    /* 세로 시점 see(꼭, 되도록, 시간): '꼭'(인물·[왼, 오] 범위·x 숫자 목록)이 모두 화면 안에 들어오게 하고, 남는 폭은 '되도록' 쪽으로 기울인다.
+       확대 1 그대로 옆으로만 옮긴다(전체 축소 없음). 그 자리에 다른 인물이 반만 걸리면 다 넣거나 다 빼도록 조금 민다(반 잘림 방지).
+       가로(meet)에서는 아무것도 하지 않는다(가로 모습 그대로). 이동 중인 인물은 도착 자리를 [왼, 오] 로 넘긴다.
+       읽어 주기에서 화면이 꺼져 있거나 책장이 덮인 동안(readInstant)은 바로 옮긴다(기다리지 않음) */
+    const VPAD = 6;
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.look && it.pos && it.pos.isConnected && it.pos.style.display !== 'none' && it.pos.parentNode && !it.pos.parentNode.closest('[data-nc-local]') && (!other || +getComputedStyle(it.pos).opacity > .05)) { const hw = (it.w || 80) * (it.scale || 1) / 2; return [it.x - hw, it.x + hw]; }   // 상자 속 인형처럼 다른 그룹 안 좌표인 인물(data-nc-local)은 뺀다
+      return null;
     };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    let lastSee = null;
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      /* 반만 걸린 인물: 다 넣을 수 있으면 넣고, 아니면 다 뺀다(꼭 보일 것은 지킨다) */
+      const others = ALL.filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      lastSee = [must, want, o];
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      if (QS.get('camlog')) (window.__ncCam = window.__ncCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want), sc: (window.__nc || {}).scene });   // 검수용(?camlog=1)
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다 */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) T.camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || document.hidden || T.readInstant()) { T.camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 지금 카메라가 보는 가운데 x(장면 넘김 디졸브에서 앞 장면 사진을 제자리에 두려고) */
+    const camX = () => { try { const m = new DOMMatrix(getComputedStyle(document.getElementById('cam')).transform); return m.a > 0 ? [(500 - m.e) / m.a, m.a] : [500, 1]; } catch (e) { return [500, 1]; } };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 그 장면의 가로 화면으로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (P()) { if (lastSee) { const v = seeCZ(...lastSee); T.camSnap(v.c, 280, v.z); } } else T.camSnap(...LVIEW); }, 120)); } catch (e) { /* 무시 */ }
 
     /* ---- 소리 ---- */
     const SFX = ['door_knock', 'door_bell', 'box_rustle', 'lid_ding', 'jaw_crack', 'nut_roll', 'cloth_swish', 'knot_pluck', 'basket_set', 'clock_bong', 'tree_grow', 'wink_ting',
@@ -300,7 +344,7 @@
     /* 상자는 세 겹: 뒤(속·테두리) → 안에 선 인형 → 앞판(앞 그림을 앞판 윗선 아래만 오려 다시 얹음). 인형은 앞판 뒤에 서서 머리·어깨만 테두리 위로 보인다 */
     const BOX_FRONT = 105 / 600;                             // 상자 그림에서 앞판 윗선의 높이 비율(위에서부터)
     const boxGroup = (parent, withLid = true) => {
-      const g = T.el('g', { 'pointer-events': 'none' }, parent);
+      const g = T.el('g', { 'pointer-events': 'none', 'data-nc-local': '1' }, parent);   // 상자 속 인형은 상자 기준 좌표(see 가 무대 좌표로 재지 않게)
       const bh = BOXW / asp('nc_prop_box');
       S.boxImg = standW(T, g, 'nc_prop_box', 0, 0, BOXW);
       S.boxInner = T.el('g', {}, g);                         // 상자 속(인형)
@@ -314,86 +358,97 @@
     };
     const SET = {
       1() {
-        reset(); bgImage('nc_bg_party'); setView(X(500, 720));
-        stand(T, S.back, 'nc_prop_tree', X(150, 470), 498, 330);
+        reset(); bgImage('nc_bg_party'); setView();
+        stand(T, S.back, 'nc_prop_tree', 150, 498, 330);
         /* 문: 문 안(밤)에 대부가 서 있고 문짝이 열린다 */
         put(T, C.godfather, doorAt.x, 466, { look: 'arrive', to: 'left', parent: S.back, s: .96 }); C.godfather.pos.style.opacity = '0';
         const box = boxGroup(T.el('g', {}, T.world), true); box.parentNode.remove();
         C.godfather.hold({ draw: (g, x, y) => { g.appendChild(box); box.setAttribute('transform', `translate(${x - 40} ${y + 66})`); } });
         S.door = T.el('g', { 'pointer-events': 'none' }, S.back); standW(T, S.door, 'nc_prop_door', doorAt.x, doorAt.by, doorAt.h * asp('nc_prop_door'));
         S.door.style.transformBox = 'view-box'; S.door.style.transformOrigin = `${doorAt.x + doorAt.h * asp('nc_prop_door') / 2}px ${doorAt.by}px`;
-        put(T, C.clara, X(330, 540), 528, { look: 'laugh', to: 'right', parent: S.act });
-        put(T, C.fritz, X(470, 645), 524, { look: 'wait', to: 'right', parent: S.act });
-        fg('nc_fg_pine', X(70, 500), 150, 120, false);
+        put(T, C.clara, 330, 528, { look: 'laugh', to: 'right', parent: S.act });
+        put(T, C.fritz, 470, 524, { look: 'wait', to: 'right', parent: S.act });
+        fg('nc_fg_pine', 70, 150, 120, false);
+        S.treeSpan = [150 - 165 * asp('nc_prop_tree'), 150 + 165 * asp('nc_prop_tree')];
+        see([C.clara, C.fritz], [S.treeSpan], 0);
       },
       2() {
-        reset(); bgImage('nc_bg_table'); setView(X(500, 500), 1.08, 500, 330);
-        put(T, C.clara, X(240, 320), KIDS_Y, { look: 'worry', to: 'right', parent: S.act });
-        put(T, C.fritz, X(830, 590), KIDS_Y, { look: 'wait', to: 'left', parent: S.act });
-        put(T, C.godfather, X(690, 665), KIDS_Y + 6, { look: 'arrive', to: 'left', parent: S.act });
+        reset(); bgImage('nc_bg_table'); setView(1.08, 500, 330);
+        put(T, C.clara, 240, KIDS_Y, { look: 'worry', to: 'right', parent: S.act });
+        put(T, C.fritz, 830, KIDS_Y, { look: 'wait', to: 'left', parent: S.act });
+        put(T, C.godfather, 690, KIDS_Y + 6, { look: 'arrive', to: 'left', parent: S.act });
         tableFront();
         const box = boxGroup(T.el('g', {}, T.world), true); box.parentNode.remove();
-        S.boxAt = [X(480, 470), TABLE_Y];
+        S.boxAt = [480, TABLE_Y];
         C.godfather.hold({ draw: (g, x, y) => { g.appendChild(box); box.setAttribute('transform', `translate(${x + 34} ${y + 8})`); } });
         S.boxG = box;
         /* 상자 속 인형: 뚜껑이 덮인 동안은 뚜껑 밑에 숨고(발 -20), 열리면 위로 올라와 머리·어깨가 앞판 위로 보인다 */
         put(T, C.doll, 0, -20, { look: 'rest', to: 'left', parent: S.boxInner });
-        fg('nc_fg_table', X(900, 700), 590, 60);
+        fg('nc_fg_table', 900, 590, 60);
+        S.boxSpan = [S.boxAt[0] - BOXW / 2 - 4, S.boxAt[0] + BOXW / 2 + 4];
+        see([C.godfather, S.boxSpan], [C.clara], 0);
       },
       3() {
-        reset(); bgImage('nc_bg_table'); setView(X(500, 500), 1.1, 510, 330);
-        put(T, C.clara, X(300, 330), KIDS_Y, { look: 'laugh', to: 'right', parent: S.act });
-        put(T, C.fritz, X(720, 660), KIDS_Y, { look: 'show', to: 'left', parent: S.act });
+        reset(); bgImage('nc_bg_table'); setView(1.1, 510, 330);
+        put(T, C.clara, 300, KIDS_Y, { look: 'laugh', to: 'right', parent: S.act });
+        put(T, C.fritz, 720, KIDS_Y, { look: 'show', to: 'left', parent: S.act });
         tableFront();
-        S.standX = X(520, 500);
+        S.standX = 520;
         stand(T, S.top, 'nc_prop_stand', S.standX, TABLE_Y, 100);
         put(T, C.doll, S.standX, TABLE_Y - 8, { look: 'rest', to: 'left', parent: S.top });
         C.fritz.hold({ f: 'nc_prop_nut', w: 26, dy: -12 });
-        fg('nc_fg_table', X(900, 700), 590, 60);
+        fg('nc_fg_table', 900, 590, 60);
+        see([C.doll, C.fritz], [C.clara], 0);
       },
       4() {
-        reset(); bgImage('nc_bg_table'); setView(X(500, 500));
-        put(T, C.clara, X(430, 400), KIDS_Y, { look: 'worry', to: 'right', parent: S.act });
-        put(T, C.fritz, X(730, 660), KIDS_Y, { look: 'sorry', to: 'left', parent: S.act });
+        reset(); bgImage('nc_bg_table'); setView();
+        put(T, C.clara, 430, KIDS_Y, { look: 'worry', to: 'right', parent: S.act });
+        put(T, C.fritz, 730, KIDS_Y, { look: 'sorry', to: 'left', parent: S.act });
         tableFront();
-        S.standX = X(540, 520);
+        S.standX = 540;
         stand(T, S.top, 'nc_prop_stand', S.standX, TABLE_Y, 100);
         put(T, C.doll, S.standX, TABLE_Y - 8, { look: 'loose', to: 'left', parent: S.top });
-        fg('nc_fg_table', X(900, 700), 590, 60);
+        fg('nc_fg_table', 900, 590, 60);
+        see([C.clara, C.doll], [C.fritz], 0);
       },
       /* 4장 뒤(의자): 손수건을 맨 뒤 */
       chair() {
-        reset(); bgImage('nc_bg_chair_evening'); setView(X(500, 680));
+        reset(); bgImage('nc_bg_chair_evening'); setView();
         basketAt('chair');
-        put(T, C.clara, X(650, 650), 530, { look: 'kneel_hug', to: 'right', parent: S.act });
+        put(T, C.clara, 650, 530, { look: 'kneel_hug', to: 'right', parent: S.act });
         put(T, C.doll, 0, 0, { look: 'tucked', to: 'left', parent: S.top }); C.doll.setKnot(true);
         const [hx, hy] = C.clara.hand(); C.doll.place(hx + 6, hy + 34);
+        S.basketSpan = [BASKETS.chair.poly[0][0] - 4, BASKETS.chair.poly[1][0] + 4];
+        see([C.clara, S.basketSpan], null, 0);
       },
       5() {
-        reset(); bgImage('nc_bg_parlor_night'); setView(X(500, 300));
-        S.home = X(500, 300); S.basketLx = 770;
+        reset(); bgImage('nc_bg_parlor_night'); setView();
         S.tree = T.el('g', { 'pointer-events': 'none' }, S.back); stand(T, S.tree, 'nc_prop_tree', 742, 474, 440);
         S.tree.style.transformBox = 'view-box'; S.tree.style.transformOrigin = '742px 474px';
         basketAt('parlor');
         put(T, C.clara, 222, 508, { look: 'doze', to: 'right', parent: S.act });
         put(T, C.doll, S.basket[0], S.nestY, { look: 'tucked', to: 'left', parent: S.basketG }); C.doll.setKnot(true);
-        fg('nc_fg_pine', X(60, 120), 120, 110, false);
+        fg('nc_fg_pine', 60, 120, 110, false);
+        const tw = 220 * asp('nc_prop_tree'); S.treeSpan = [742 - tw, 742 + tw];
+        S.basketSpan = [BASKETS.parlor.poly[0][0] - 4, BASKETS.parlor.poly[1][0] + 4];
+        see([C.clara], [S.treeSpan], 0);
       },
       6() { floorSet(); },
       7() {
         floorSet(true);
       },
       8() {
-        reset(); bgImage('nc_bg_parlor_night'); setView(X(500, 490), 1.05, 490, 300);
-        put(T, C.clara, X(400, 410), 528, { look: 'worry', to: 'right', parent: S.act });
-        put(T, C.doll, X(565, 560), 526, { look: 'relax', to: 'left', parent: S.act }); C.doll.setKnot(true);
-        S.slip = loose('nc_prop_slipper', 50); S.slip.setAttribute('transform', `translate(${X(355, 365)} 520)`);
-        fg('nc_fg_pine', X(60, 290), 120, 110, false); fg('nc_fg_pine', X(940, 700), 120, 110, true);
+        reset(); bgImage('nc_bg_parlor_night'); setView(1.05, 490, 300);
+        put(T, C.clara, 400, 528, { look: 'worry', to: 'right', parent: S.act });
+        put(T, C.doll, 565, 526, { look: 'relax', to: 'left', parent: S.act }); C.doll.setKnot(true);
+        S.slip = loose('nc_prop_slipper', 50); S.slip.setAttribute('transform', `translate(${355} 520)`);
+        fg('nc_fg_pine', 60, 120, 110, false); fg('nc_fg_pine', 940, 120, 110, true);
+        see([C.clara, C.doll], [[330, 380]], 0);
       },
       9() {
         reset();
         const lb = QS.get('snow') !== 'plain';
-        bgImage(lb ? 'nc_bg_snow_lb' : 'nc_bg_snow'); setView(X(500, 540));
+        bgImage(lb ? 'nc_bg_snow_lb' : 'nc_bg_snow'); setView();
         S.bridgeY = 540;
         standW(T, S.back, 'nc_prop_bridge', 500, S.bridgeY, 620);
         S.deck = S.bridgeY - 620 / asp('nc_prop_bridge') * .43;   // 상판 윗면
@@ -403,32 +458,39 @@
         S.flUp = [450, S.deck - 128]; S.flDn = [470, 478];
         S.flakeUp = loose('nc_prop_flake', 46); S.flakeUp.setAttribute('transform', `translate(${S.flUp[0]} ${S.flUp[1]})`);
         S.flakeDn = loose('nc_prop_flake', 46); S.flakeDn.setAttribute('transform', `translate(${S.flDn[0]} ${S.flDn[1]})`); S.mid.appendChild(S.flakeDn);
-        put(T, C.clara, X(650, 595), S.deck + 6, { look: 'reach', to: 'right', parent: S.act });
-        put(T, C.prince, X(745, 675), S.deck + 6, { look: 'guide', to: 'left', parent: S.act }); C.prince.setKnot(true);
-        fg('nc_fg_snow', X(60, 300), 130, 120, false);
+        put(T, C.clara, 650, S.deck + 6, { look: 'reach', to: 'right', parent: S.act });
+        put(T, C.prince, 745, S.deck + 6, { look: 'guide', to: 'left', parent: S.act }); C.prince.setKnot(true);
+        fg('nc_fg_snow', 60, 130, 120, false);
+        S.flSpan = [S.flUp[0] - 34, S.flDn[0] + 34];
+        see([C.clara, C.prince], [S.flSpan], 0);
       },
       10() {
-        reset(); bgImage('nc_bg_sweets'); setView(X(500, 470));
+        reset(); bgImage('nc_bg_sweets'); setView();
         const gh = 270, gw = gh * asp('nc_prop_wafer_gate');
         S.gateL = T.el('g', { 'pointer-events': 'none' }, S.back); stand(T, S.gateL, 'nc_prop_wafer_gate', 520 - gw / 2, 420, gh);
         S.gateR = T.el('g', { 'pointer-events': 'none' }, S.back); stand(T, S.gateR, 'nc_prop_wafer_gate', 520 + gw / 2, 420, gh, { transform: `translate(${2 * (520 + gw / 2)} 0) scale(-1 1)` });
-        put(T, C.clara, X(230, 305), 526, { look: 'laugh', to: 'right', parent: S.act });
-        put(T, C.prince, X(345, 395), 526, { look: 'gate', to: 'right', parent: S.act }); C.prince.setKnot(true);
-        put(T, C.fairy, X(720, 600), 522, { look: 'welcome', parent: S.act }); C.fairy.pos.style.opacity = '0';
-        S.flowers = X([620, 715, 810, 900], [520, 595, 670]).map((x, i) => { const g = T.el('g', { 'pointer-events': 'none' }, S.top); stand(T, g, 'nc_prop_flower_bud', x, 560 - (i % 2) * 6, 92); g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 100%'; return { g, x, by: 560 - (i % 2) * 6 }; });
-        fg('nc_fg_petals', X(40, 240), 600, 130, false); fg('nc_fg_petals', X(960, 740), 600, 130, true);
+        put(T, C.clara, 230, 526, { look: 'laugh', to: 'right', parent: S.act });
+        put(T, C.prince, 345, 526, { look: 'gate', to: 'right', parent: S.act }); C.prince.setKnot(true);
+        put(T, C.fairy, 720, 522, { look: 'welcome', parent: S.act }); C.fairy.pos.style.opacity = '0';
+        S.flowerSpan = [574, 946];
+        S.flowers = [620, 715, 810, 900].map((x, i) => { const g = T.el('g', { 'pointer-events': 'none' }, S.top); stand(T, g, 'nc_prop_flower_bud', x, 560 - (i % 2) * 6, 92); g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 100%'; return { g, x, by: 560 - (i % 2) * 6 }; });
+        fg('nc_fg_petals', 40, 600, 130, false); fg('nc_fg_petals', 960, 600, 130, true);
+        S.gateSpan = [520 - gw, 520 + gw];
+        see([C.clara, C.prince], [S.gateSpan], 0);
       },
       11() {
-        reset(); bgImage('nc_bg_morning'); setView(X(500, 330), 1.05, 420, 300);
+        reset(); bgImage('nc_bg_morning'); setView(1.05, 420, 300);
         basketAt('morning');
         put(T, C.clara, 185, 528, { look: 'stretch', parent: S.act });
         put(T, C.doll, S.basket[0], S.nestY, { look: 'tucked', to: 'left', parent: S.basketG }); C.doll.setKnot(true);
+        S.basketSpan = [BASKETS.morning.poly[0][0] - 4, BASKETS.morning.poly[1][0] + 4];
+        see([C.clara], [S.basketSpan], 0);
       },
     };
     /* 6·7장 마루(의자 왼쪽, 오른쪽 벽구멍, 가운데 깔개) */
     const HOLE = [893, 412];
     function floorSet(seven) {
-      reset(); bgImage('nc_bg_floor_night'); S.home = X(500, 420); S.holeLx = 700; setView(S.home, 1.12, 560, 330);
+      reset(); bgImage('nc_bg_floor_night'); setView(1.12, 560, 330);
       S.rug = [470, 528];
       put(T, C.clara, 222, 508, { look: 'turn', to: 'right', parent: S.act });
       if (!seven) {
@@ -446,6 +508,9 @@
       }
       S.act.appendChild(C.clara.pos);
       fg('nc_fg_floor', 500, 602, 52);
+      S.holeSpan = [HOLE[0] - 70, HOLE[0] + 40];
+      S.miceSpan = [515, 670];                               // 생쥐 셋이 모인 자리(왕 545·회색 610·밤색 640)
+      if (seven) see([C.clara, C.doll], [S.miceSpan], 0); else see([C.clara, C.doll], null, 0);
     }
     const setScene = n => { (SET[n] || SET[1])(); };
 
@@ -463,7 +528,16 @@
         musOn(n); return null;
       },
       cut(id, ms) { return cutPic(id, ms); },
-      pan(where) { const lx = where === 'home' ? (S.home || LX) : where === 'basket' ? (S.basketLx || LX) : where === 'hole' ? (S.holeLx || LX) : +where; return pan(lx); },
+      /* steps 의 pan:곳 — 세로에서만 카메라가 그쪽으로 간다(가로는 그대로) */
+      pan(where) {
+        const sc = (window.__nc || {}).scene;
+        if (where === 'basket') return see([S.basketSpan || C.doll], [S.treeSpan].filter(Boolean));
+        if (where === 'hole') return see([S.holeSpan]);
+        if (sc === 5) return see([C.clara], [S.treeSpan]);
+        if (sc === 6) return C.king.x < 700 ? see([C.doll, S.miceSpan], [C.clara]) : see([C.clara, C.doll]);   // 생쥐가 모인 뒤면 인형과 생쥐, 아니면 클라라와 인형
+        if (sc === 7) return see([C.clara, C.doll]);
+        return see([C.clara]);
+      },
 
       /* 1장: 문이 열리고 대부가 상자를 받쳐 들고 들어온다 */
       async door_open() {
@@ -474,7 +548,8 @@
         g.pos.style.opacity = '1';
         await sleep(450); if (!live(t)) return;
         S.act.appendChild(g.pos);
-        await glide(g, X(770, 820), 532, 1500);
+        see([[690, 850]], [C.fritz], 1500);                  // 대부가 들어서는 자리(770)
+        await glide(g, 770, 532, 1500);
       },
       /* 2장: 대부가 상자를 탁자에 내려놓는다 */
       async box_down() {
@@ -527,7 +602,7 @@
       /* 4장 */
       cloth_show() {
         S.cloths = {};
-        [['blue', X(360, 400)], ['yellow', X(660, 610)]].forEach(([k, x]) => {
+        [['blue', 360], ['yellow', 660]].forEach(([k, x]) => {
           const g = T.el('g', { 'pointer-events': 'none' }, S.top);
           const pg = T.el('g', { filter: 'url(#pp)' }, g); picW(T, pg, 'nc_prop_cloth_' + k, x, TABLE_Y - 18, 92);
           if (!document.hidden && !T.readInstant()) g.animate([{ opacity: 0, translate: '0 -20px' }, { opacity: 1, translate: '0 0' }], { duration: 400, easing: 'ease-out' });
@@ -555,10 +630,12 @@
       async to_chair() {
         const snap = Ly => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('pointer-events', 'none'); [...Ly.children].forEach(n => g.appendChild(n.cloneNode(true))); return g; };
         const old = document.hidden ? null : [snap(T.bg), snap(T.world), snap(T.fx)];
-        const lx0 = LX;
+        const [x0, z0] = camX();
         SET.chair();
         if (!old) return null;
-        old.forEach((g, i) => { [T.bg, T.world, T.fx][i].appendChild(g); if (LX !== lx0) g.setAttribute('transform', `translate(${LX - lx0} 0)`); });
+        /* 앞 장면 사진은 앞 장면 카메라로 보던 자리에 그대로 보이게(새 카메라 x1·확대 z1 기준으로 옮기고 키운다) */
+        const [x1, z1] = camX(), k = z0 / z1, t = `translate(${x1} 280) scale(${k}) translate(${-x0} -280)`;
+        old.forEach((g, i) => { [T.bg, T.world, T.fx][i].appendChild(g); if (Math.abs(x1 - x0) > .5 || Math.abs(k - 1) > .001) g.setAttribute('transform', t); });
         await Promise.all(old.map(g => g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-in-out', fill: 'forwards' }).finished.catch(() => {})));
         old.forEach(g => g.remove());
         return null;
@@ -576,7 +653,7 @@
       async clara_sit() {
         const t = tok, c = C.clara;
         c.look('laugh', 'left');
-        const pp = pan(330, 1300);
+        const pp = see([[140, 230]], [S.basketSpan], 1300);      // 의자 쪽(도착 자리), 남는 폭은 바구니 쪽
         await glide(c, 185, 528, 1300);
         await pp; if (!live(t)) return;
         c.look('yawn'); sfx('yawn', .35);
@@ -585,6 +662,7 @@
       /* 5장 */
       async tree_grow() {
         sfx('tree_grow', .6);
+        see([S.treeSpan], [C.clara], 1400);
         if (document.hidden) { S.tree.style.transform = 'scale(1.06,1.22)'; return; }
         await S.tree.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.06,1.22)' }], { duration: 1800, easing: 'ease-out', fill: 'forwards' }).finished.catch(() => {});
       },
@@ -598,7 +676,7 @@
       /* 6장 */
       async king_peek() {
         const t = tok, k = C.king;
-        const pp = pan(S.holeLx);
+        const pp = see([S.holeSpan, [750, 830]], null, 900);   // 쥐구멍과 왕이 멈출 자리(790)
         k.place(HOLE[0] - 10, 470); k.pos.style.opacity = '1';
         sfx('mouse_pizz', .45);
         await glide(k, 790, 486, 900, { hopH: .06 });
@@ -607,13 +685,13 @@
       async mice_peek() {
         const t = tok;
         sfx('mice_scurry', .4);
+        see([[750, 910]], [S.holeSpan], 800);
         [[C.grey, 850, 472], [C.brown, 880, 506]].forEach(([m, x, y], i) => { m.place(HOLE[0], 470); m.pos.style.opacity = '1'; setTimeout(() => { if (live(t)) glide(m, x, y, 700, { hopH: .07 }); }, i * 250); });
         await sleep(900);
       },
       async march() {
         const t = tok, gr = C.guard_round, gf = C.guard_flat;
-        const pp = pan(S.home);
-        await pp;
+        await see([C.clara, C.doll], [[250, 330]]);           // 병정이 들어와 멈출 자리(250·305)
         gr.look('march_a', 'right'); gf.look('march_a', 'right');
         const beat = setInterval(() => { if (live(t)) sfx('snare_march', .4); }, 900);
         await Promise.all([glide(gr, 305, 532, 2600, { hopH: .07, n: 6 }), sleep(250).then(() => glide(gf, 250, 530, 2400, { hopH: .07, n: 6 }))]);
@@ -625,7 +703,7 @@
       async mice_gather() {
         const t = tok;
         sfx('mice_scurry', .45);
-        const pp = pan(S.home);
+        const pp = see([C.doll, S.miceSpan], null, 1400);   // 생쥐들이 모일 자리
         await Promise.all([glide(C.king, 545, 512, 1500, { hopH: .06 }), sleep(150).then(() => glide(C.grey, 610, 498, 1400, { hopH: .06 })), sleep(300).then(() => glide(C.brown, 640, 532, 1300, { hopH: .05 })), pp]);
         if (!live(t)) return;
         C.king.look('call');
@@ -651,7 +729,7 @@
       },
       async mice_out() {
         const t = tok;
-        const pp = pan(S.holeLx, 1500);
+        const pp = see([S.holeSpan], [S.miceSpan], 1500);
         sfx('mice_scurry', .55);
         const run1 = (m, d) => sleep(d).then(async () => {
           if (!live(t)) return;
@@ -666,7 +744,7 @@
       /* 8장 */
       async slipper_on() {
         const t = tok, c = C.clara;
-        if (S.slip) { await arc(S.slip, X(355, 365), 520, c.x - 10, 524, 450, 10); if (!live(t)) return; await fade(S.slip, 1, 0, 250); }
+        if (S.slip) { await arc(S.slip, 355, 520, c.x - 10, 524, 450, 10); if (!live(t)) return; await fade(S.slip, 1, 0, 250); }
         sfx('pop', .35); c.look('laugh', 'right');
         await sleep(300);
       },
@@ -696,7 +774,8 @@
         const t = tok, c = C.clara, p = C.prince;
         p.look('cross', 'left'); c.look('snow', 'left');
         fade(S.flakeUp, 1, 0, 600);
-        await Promise.all([glide(c, X(300, 330), S.deck + 6, 2600, { hopH: .04 }), glide(p, X(395, 425), S.deck + 6, 2600, { hopH: .04 })]);
+        see([[250, 445]], null, 2200);                       // 건너간 자리(클라라 300·왕자 395)
+        await Promise.all([glide(c, 300, S.deck + 6, 2600, { hopH: .04 }), glide(p, 395, S.deck + 6, 2600, { hopH: .04 })]);
       },
       /* 10장 */
       async gate_open() {
@@ -706,6 +785,7 @@
           S.gateR.animate([{ translate: '0 0', opacity: 1 }, { translate: '130px 0', opacity: 0 }], { duration: 1100, easing: 'ease-in-out', fill: 'forwards' }).finished]).catch(() => {});
         else { S.gateL.style.display = S.gateR.style.display = 'none'; }
         if (!live(t)) return;
+        see([C.fairy], [C.prince], 1000);
         C.fairy.look('welcome'); await fade(C.fairy.pos, 0, 1, 600);
         if (!live(t)) return;
         sfx('harp_gliss', .35);
@@ -714,6 +794,7 @@
       async bloom() {
         const t = tok, f = C.fairy;
         f.look('turn', 'right');
+        await see([S.flowerSpan], [C.fairy], 900);
         for (const fl of S.flowers) {
           if (!live(t)) return;
           fl.g.innerHTML = ''; stand(T, fl.g, 'nc_prop_flower_open', fl.x, fl.by, 92);
@@ -724,6 +805,7 @@
       },
       async petal_fold() {
         const fl = S.flowers[S.flowers.length - 1];
+        see([[fl.x - 50, fl.x + 50]], [C.fairy], 700);
         sfx('petal_fold', .55);
         if (!document.hidden) await fl.g.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(.85,.95)' }], { duration: 500, fill: 'forwards' }).finished.catch(() => {});
         fl.g.getAnimations().forEach(a => a.cancel());
@@ -733,6 +815,7 @@
       async lift_doll() {
         const t = tok, c = C.clara, d = C.doll;
         c.look('cradle', 'right');
+        see([S.basketSpan], [C.clara], 900);
         const [hx, hy] = c.hand();
         sfx('chime_up', .35);
         if (S.basketG && d.pos.parentNode === S.basketG) {   // 바구니 안에서 먼저 일어나 천 위로 나온 뒤 앞으로 옮겨 간다(갑자기 앞에 튀어나오지 않게)
@@ -741,11 +824,12 @@
           if (!live(t)) return;
         }
         S.top.appendChild(d.pos); d.look('nestle', 'left');
+        see([C.clara], null, 1300);
         await glide(d, hx + 4, hy + 46, 1300, { n: 1, hopH: .4 });
         if (!live(t)) return;
         sfx('warm_chord', .4);
       },
-      settle() { tok++; panTok++; return null; },
+      settle() { tok++; return null; },
     };
     /* 안 기다리는 동사(&이름) */
     Object.keys(A).forEach(k => { A['&' + k] = (...a) => { try { const r = A[k](...a); if (r && r.catch) r.catch(e => console.warn('[nc]', k, e)); } catch (e) { console.warn('[nc]', k, e); } return null; }; });
@@ -753,6 +837,7 @@
     /* 놀이 조작 */
     const ASK = {
       async box() {
+        await see([S.boxSpan], [C.clara, C.godfather], 700);
         S.boxZ.setAttribute('pointer-events', 'all');
         const b = bob(S.boxG.firstChild ? S.boxG : S.boxG);
         await T.ask(line('B_ASK'), () => T.tap(S.boxZ, { prompt: line('B_ASK') }));
@@ -760,7 +845,7 @@
         await A.box_open();
       },
       async cloth() {
-        await A.cloth_show();
+        await Promise.all([A.cloth_show(), see([[314, 406], [614, 706]], [C.doll], 800)]);   // 두 손수건(360·660)
         const mkOpt = k => { const c = S.cloths[k]; const z = zone(S.ui, c.x, c.y, 96, 80, ag => picW(T, ag, 'nc_prop_cloth_' + k, c.x, c.y, 92)); return { k, el: z, ok: k === 'blue', c }; };
         const opts = ['blue', 'yellow'].map(mkOpt).map(o => ({ ...o, onWrong: async () => { sfx('doop', .4); await wiggle(o.c.g); await say('D_NO'); } }));
         const r = await T.ask(line('D_ASK'), () => T.choose(opts, { prompt: line('D_ASK') }));
@@ -770,6 +855,7 @@
         return r;
       },
       async slipper() {
+        await see([C.clara, [S.rug[0] - 40, S.rug[0] + 40]], [C.doll], 700);   // 손에 든 슬리퍼와 떨어질 깔개
         const c = C.clara, [hx, hy] = c.hand();
         S.slipZ = zone(S.ui, hx, hy + 4, 92, 88);
         const b = c.body.animate([{ translate: '0 0' }, { translate: '0 -4px' }, { translate: '0 0' }], { duration: 900, iterations: Infinity });
@@ -786,6 +872,7 @@
           T.el('circle', { cx: fx, cy: fy + (up ? -14 : 14), r: 31, fill: '#8EA7C8' }, ag);   // 흰 눈송이가 흰 카드에 묻히지 않게 밤하늘색 둥근 종이
           picW(T, ag, 'nc_prop_flake', fx, fy + (up ? -14 : 14), 54);
         };
+        await see([S.flSpan], [C.clara], 800);
         const zu = zone(S.ui, S.flUp[0], S.flUp[1], 88, 88, flakeArt(S.flUp, true)), zd = zone(S.ui, S.flDn[0], S.flDn[1], 88, 88, flakeArt(S.flDn, false));
         const opts = [{ el: zu, ok: true }, { el: zd, ok: false, onWrong: async () => {
           sfx('doop', .4);
@@ -799,7 +886,40 @@
       },
     };
 
-    const say = async k => { await T.say(line(k)); await sleep(350); };
+    /* 대사마다 세로 시점(말하는 인물·사건 쪽). 기다리지 않는다(카메라가 도는 동안 말이 같이 나온다). 읽어 주기도 같은 표(글자 → 열쇠) */
+    const CUE = {
+      A1: () => see([C.clara, C.fritz], [S.treeSpan]),
+      A2: () => see([C.godfather], [C.clara, C.fritz]),
+      A3: () => see([C.godfather, C.fritz], [C.clara]),
+      B1: () => see([C.godfather, S.boxSpan], [C.clara]),
+      B_READ: () => see([S.boxSpan], [C.clara]),
+      B2: () => see([C.godfather, S.boxSpan]),
+      B3: () => see([C.clara, S.boxSpan]),
+      C1: () => see([C.fritz, C.doll]),
+      C2: () => see([C.clara, C.doll]),
+      C3: () => see([C.fritz, C.doll], [C.clara]),
+      D1: () => see([C.clara, C.doll]),
+      D_OK: () => see([C.clara, C.doll]),
+      D_READ: () => see([C.clara, C.doll]),
+      E1: () => see([C.clara], [S.treeSpan]),
+      E2: () => see([S.treeSpan], [C.clara]),
+      F2: () => see([C.king], [C.grey, C.brown]),
+      F3: () => see([C.doll], [C.clara]),
+      G1: () => see([C.clara, C.doll], [S.miceSpan]),
+      G_READ: () => see([C.clara, [S.rug[0] - 40, S.rug[0] + 40]]),
+      G2: () => see([C.king, C.grey, C.brown], [C.doll]),
+      H1: () => see([C.clara, C.doll]),
+      I1: () => see([C.clara, C.prince], [S.flSpan]),
+      I_READ: () => see([C.clara, S.flSpan]),
+      J1: () => see([C.clara, C.prince], [S.gateSpan]),
+      J2: () => see([C.fairy, C.prince]),
+      J3: () => { const both = union([C.clara, [S.flowerSpan[0], S.flowerSpan[0] + 70]]); return see(both && both[1] - both[0] < T.viewWidth() - 8 ? [C.clara, C.prince, [S.flowerSpan[0], S.flowerSpan[0] + 70]] : [C.clara, C.prince], [S.flowerSpan]); },   // 꽃을 보고 말하는 클라라와 왕자, 폭이 되면 첫 꽃까지(남는 폭은 꽃 쪽. 꽃 끝을 다 넣으면 요정이 화면 끝에 반쯤 걸려 꽃 끝 10 남짓은 양보)
+      K1: () => see([C.clara], [S.basketSpan]),
+      K2: () => see([C.clara]),
+    };
+    const cue = k => { const f = CUE[k]; if (f && P()) { try { f(); } catch (e) { console.warn('[nc] cue', k, e); } } };
+    const KEY = {}; Object.entries(LINES).forEach(([k, v]) => { KEY[v] = k; });
+    const say = async k => { cue(k); await T.say(line(k)); await sleep(350); };
     const runStep = async s => {
       if (s.startsWith('say:')) return say(s.slice(4));
       if (s.startsWith('ask:')) return ASK[s.slice(4)]();
@@ -816,7 +936,7 @@
       const RW = Object.create(T);
       /* 녹음이 없는 줄도 글자는 보인다(엔진은 읽어 주기에서 녹음 없는 줄을 바로 건너뛴다 → 이 동화는 말풍선을 읽을 만큼 띄운다, 소리는 없음) */
       const hasClip = t => { try { const en = typeof englishOn === 'function' && englishOn(); if (en) return !!(NARRATION_CLIPS_EN[t] && NARRATION_CLIPS_EN[t].c); return typeof NARRATION_CLIPS !== 'undefined' && !!NARRATION_CLIPS[t]; } catch (e) { return false; } };
-      RW.say = (text, o = {}) => (hasClip(text) ? T.say(text, o) : T.say(text, { ...o, recordedOnly: false }));
+      RW.say = (text, o = {}) => (cue(KEY[text]), hasClip(text) ? T.say(text, o) : T.say(text, { ...o, recordedOnly: false }));
       try {
         const r = await T.readPlay.call(RW, RA);
         await sleep(400);
