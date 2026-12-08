@@ -8,8 +8,8 @@
    · 8 용왕→왼쪽 아래(토끼), 토끼→오른쪽 위, 자라→바닥 · 9 같은 자리, 자라→왼쪽(토끼) · 10 토끼(바위)→왼쪽 아래(자라)→오른쪽(숲), 자라→오른쪽 위→바닥
    · 11 자라→바닥→왼쪽(산신령), 산신령→오른쪽(자라), 약을 받은 뒤 산신령은 빛과 함께 사라짐 / 용궁: 용왕→왼쪽, 모두→오른쪽(용왕).
    그림이 보는 쪽(NAT)은 그림을 눈으로 보고 적었다. 길 안내 자세(갈매기·다람쥐·멧돼지 가리키기)는 'fixed' — 코드에서 절대 뒤집지 않는다(PLAN §방향 고르기).
-   화면 방향(가로 1000×560 월드, 바닥 FL=490). 세로 화면은 보이는 폭이 약 430(폰)~640(아이패드)이라 장면마다 꼭 보여야 할 폭(nw)에 맞춰 월드·효과 층을 줄이고(원근) 가운데 lx 를 화면 가운데에 둔다.
-   배경 층(T.bg)은 줄이지 않고 lx 만큼 옆으로 민다(이어 그린 긴 숲 한 장·바다 속 세로 세트에서 카메라가 따라감).
+   화면 방향(가로 1000×560 월드, 바닥 FL=490). 세로 화면(2026-12-08 사용자 결정): 가로 좌표·크기 그대로 두고, 보이는 폭(폰 약 500~630, 아이패드 약 780) 안에서
+   사건 쪽으로 카메라를 부드럽게 옮긴다(see). 층 밀기(view: 배경·월드·효과 층을 함께 lx·vy 만큼 민다)는 이어 그린 긴 숲 한 장과 바다 속 세로 세트에만 쓰고 가로·세로가 같다.
    그림이 없으면(아직 생성 전) 같은 크기의 종이 자리표시(색 네모 + 이름표)를 그린다. */
 (() => {
   const AS = '../../assets/v3w/';
@@ -197,12 +197,12 @@
     const { sleep, tr } = T;
     T.cardSpeed(.6);
     const GAP = 600, SCENE_END = 1400;
-    const say = async text => { await T.say(text); await sleep(GAP); };
+    const say = async text => { spkSee(text); await T.say(text); await sleep(GAP); };
+    const tsay = text => { spkSee(text); return T.say(text); };   // 틀렸을 때 말 등(쉼 없이)
     const rd = () => T.reading();
     const inst = () => T.readInstant();
     let P = T.viewWidth() < 990;
     const refreshP = () => { P = T.viewWidth() < 990; };
-    const X = (l, p) => (P ? p : l);
     T.faceArt({ king: '../../assets/v3w/bj_king_face.webp', doctor: '../../assets/v3w/bj_doctor_face.webp', octo: '../../assets/v3w/bj_octo_face.webp', jara: '../../assets/v3w/bj_jara_face.webp', gull: '../../assets/v3w/bj_gull_face.webp', squirrel: '../../assets/v3w/bj_squirrel_face.webp', boar: '../../assets/v3w/bj_boar_face.webp', rabbit: '../../assets/v3w/bj_rabbit_face.webp', crab: '../../assets/v3w/bj_crab_face.webp', sage: '../../assets/v3w/bj_sage_face.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
     T.director(null);
     T.world.style.pointerEvents = 'none';   // 누르는 대상(hitBox)만 누름을 받는다 — 인물 그림·말풍선·효과 글자는 받지 않는다
@@ -245,14 +245,15 @@
     const bgmFor = n => { if (!introDone) return; if (n !== bgmName) bgm(n); }; // 시작 음악 전에는 바꾸지 않는다(끝나면 본 곡부터)
     const PALACE_K = ['throne', 'throneClose'];
     const bgmLay = k => { try { if (k !== 'chamber' && afterIntro) afterIntro(); bgmFor(PALACE_K.includes(k) ? 'el_byeoljubu_palace' : 'el_byeoljubu_bgm'); } catch (e) { /* 무시 */ } }; // 첫 장면(침전)을 떠나면 시작 음악도 꺼지므로 바로 배경 음악
-    /* ---------- 화면(view): lx = 화면 가운데에 올 월드 x, nw = 세로 화면에 보여야 할 월드 폭, vy = 아래로 내려간 양(바다 속) ---------- */
+    /* ---------- 화면(view): lx = 화면 가운데에 올 월드 x, vy = 아래로 내려간 양(바다 속) ----------
+       2026-12-08 세로 화면: 가로 좌표 그대로 + 부드러운 시점 이동. 예전 세로는 월드만 nw 폭에 맞춰 줄이고(배경은 그대로) lx 로 층을 밀어
+       인물이 배경과 어긋나고 작아졌다. 이제 층 밀기(view)는 가로와 똑같이 이어 그린 긴 숲(lx 500 → 1580)과 바다 속(vy)에만 쓰고,
+       세로에서 보이는 폭(폰 약 500~630, 아이패드 약 780) 안의 시점은 엔진 카메라로 옮긴다(아래 see). nw 는 옛 기록용으로만 남는다 */
     let V = { lx: 500, nw: 1000, vy: 0 }, bgKey = null;
-    /* nw = 세로 화면에 꼭 보여야 할 월드 폭. 보이는 폭(폰 세로 약 430, 아이패드 세로 약 640)에 맞춰 줄인다(최대 1) */
-    const ES = nw => Math.min(1, T.viewWidth() / nw);
-    const wT = (v, css) => { const s = P ? ES(v.nw) : 1; return css ? `translate(500px, ${FL - v.vy}px) scale(${s}) translate(${-v.lx}px, ${-FL}px)` : `translate(500 ${FL - v.vy}) scale(${s}) translate(${-v.lx} ${-FL})`; };
+    const wT = (v, css) => (css ? `translate(500px, ${FL - v.vy}px) scale(1) translate(${-v.lx}px, ${-FL}px)` : `translate(500 ${FL - v.vy}) scale(1) translate(${-v.lx} ${-FL})`);
     const bT = (v, css) => (css ? `translate(${500 - v.lx}px, ${-v.vy}px)` : `translate(${500 - v.lx} ${-v.vy})`);
     const view = (nv, ms = 0) => {
-      const old = V; V = { ...V, ...nv }; if (!P && bgKey !== 'forest' && 'lx' in nv) V.lx = 500;
+      const old = V; V = { ...V, ...nv }; if (bgKey !== 'forest' && 'lx' in nv) V.lx = 500;
       [T.world, T.fx, glowEl].forEach(g => g && g.setAttribute('transform', wT(V)));
       T.bg.setAttribute('transform', bT(V));
       if (!ms || inst() || document.hidden) return Promise.resolve();
@@ -260,7 +261,92 @@
       a.push(T.anim(T.bg, [{ transform: bT(old, true) }, { transform: bT(V, true) }], { duration: ms, easing: 'ease-in-out' }));
       return Promise.all(a).then(() => { [T.world, T.fx, T.bg].forEach(g => { g.style.transform = ''; }); });
     };
-    const H = n => (P ? n / ES(V.nw) : n);    // 화면 크기를 지키는 누르는 자리(세로는 월드가 줄어든 만큼 키운다)
+    /* 누르는 자리: 세로는 화면에서 짧은 변 86px 이상(무대 1단위가 화면 몇 px 인지 재서 키운다, §2). 가로는 그대로 */
+    const UPX = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; return /meet/.test(sv.getAttribute('preserveAspectRatio') || '') ? Math.min(r.width / 1000, r.height / 560) : Math.max(r.width / 1000, r.height / 560); } catch (e) { return 1; } };
+    const H = n => (P ? Math.max(n, 86 / UPX()) : n);
+
+    /* ---------- 세로 시점 see(꼭, 되도록, 시간) — 구두장이와 요정(elves_shoemaker.js)의 도우미를 가져와 이 동화의 층 밀기(숲 lx)에 맞췄다 ----------
+       '꼭'(인물·[왼, 오] 월드 범위·x 숫자)이 모두 화면 안에 들어오게 하고, 남는 폭은 '되도록' 쪽으로 기울인다. 확대 1 그대로 옆으로만(전체 축소 없음),
+       반 걸린 인물은 다 넣거나 다 빼도록 조금 민다. 무대 끝에 막혀 그래도 걸리면 1.02~1.08 배까지만. 가로(meet)에서는 아무것도 안 한다.
+       좌표는 월드 x 로 받고, 이어 그린 숲에서는 층이 민 만큼(V.lx - 500) 빼서 무대(카메라) x 로 바꾼다. 읽어 주기에서 화면이 꺼져 있으면 바로 옮긴다 */
+    const isP = () => T.viewWidth() < 990;
+    const QS = new URLSearchParams(location.search);
+    const VPAD = 6;
+    const offX = () => (bgKey === 'forest' ? V.lx - 500 : 0);
+    const spanOf = (it, other = false) => {
+      const o = offX();
+      if (Array.isArray(it)) return [it[0] - o, it[1] - o];
+      if (typeof it === 'number') return [it - o - 14, it - o + 14];
+      if (it && it.look && it.pos && it.pos.isConnected && it.pos.style.display !== 'none' && (!other || +getComputedStyle(it.pos).opacity > .05)) { const hw = (it.w || 80) * (it.scale || 1) / 2; return [it.x - o - hw, it.x - o + hw]; }
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    let lastSee = null, OTH = [];   // OTH: 반 걸림을 따지는 인물(배우를 만든 뒤 채운다)
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M0 = union(must);
+      if (!M0) return { c: 500, bad: false };
+      const M = [Math.max(VPAD, M0[0]), Math.min(1000 - VPAD, M0[1])];   // 무대 끝(0·1000) 밖으로 나간 그림 끝(옥좌의 용왕 등)은 가로에서도 안 보이므로 무대 안까지만
+      const others = OTH.filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) { const c0 = Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw); return { c: c0, bad: true, part: others.some(s => isPart(s, c0)) }; }
+      const U = want ? union([...must, ...want]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      const pt = others.some(s => isPart(s, c));
+      return { c, bad: pt, part: pt };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      /* '꼭'이 화면보다 넓으면(lo > hi) 가운데에 두되, 다른 인물이 반만 걸리면 조금 당겨 그 인물을 다 빼 본다(2장 용왕 말할 때 왼쪽 끝 자라 조각) */
+      if (r1.part) for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.part) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      lastSee = [must, want, o];
+      if (!isP()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      if (QS.get('camlog')) (window.__bjCam = window.__bjCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want), lay: curLay });   // 검수용(?camlog=1)
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) T.camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || inst() || (rd() && document.hidden)) { T.camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 말하는 인물이 화면 밖이면 그쪽으로(놀이·읽어 주기 공통 안전망). 녹음 파일 이름 앞 배역(king_…, jara_…)으로 말하는 인물을 안다 */
+    let ROLE = {};
+    const roleOf = t => {
+      try {
+        let u = (typeof NARRATION_CLIPS !== 'undefined' && NARRATION_CLIPS[t]) || '';
+        if (typeof u !== 'string') u = (u && u.c) || '';
+        if (!u && typeof NARRATION_CLIPS_EN !== 'undefined' && NARRATION_CLIPS_EN[t]) u = NARRATION_CLIPS_EN[t].c || '';
+        const m = /\/([a-z]+)_[0-9a-f]{6,}\.mp3/.exec(u); return m ? m[1] : null;
+      } catch (e) { return null; }
+    };
+    const camView = () => { try { const m = new DOMMatrix(getComputedStyle(document.getElementById('cam')).transform); if (m.a > 0) { const hw = T.viewWidth() / 2 / m.a; const c = (500 - m.e) / m.a; return [c - hw, c + hw]; } } catch (e) { /* 무시 */ } return [0, 1000]; };
+    const spkSee = text => {
+      if (!isP()) return;
+      const a = ROLE[roleOf(text)];
+      if (!a || !shown(a) || +getComputedStyle(a.pos).opacity < .05) return;
+      const s = spanOf(a), [L, R] = camView();
+      if (s && s[0] >= L - 2 && s[1] <= R + 2) return;
+      const prev = lastSee ? [...(lastSee[0] || []), ...(lastSee[1] || [])].filter(x => x !== a) : null;
+      see([a], prev && prev.length ? prev : null, 900);
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로(가로 장면이 따로 잡은 확대는 다음 장면부터) */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { refreshP(); if (isP()) { if (lastSee) { const v = seeCZ(...lastSee); T.camSnap(v.c, 280, v.z); } } else T.camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
 
     /* ---------- 배경 ---------- */
     const bgImg = (key, box, dx = 0) => {
@@ -326,6 +412,8 @@
     const CAST = [rabbit, jara, king, octo, doctor, shrimp, crab1, crab2, gull, squirrel, boar, sage, fish];
     ALL.push(...CAST, bed, pot, throne, scroll, desk, ink, acorn, rolled, feast, thought, rock, splash, bag, ...Object.values(paths), ...Object.values(faces), ...doors, ...Object.values(FG));
     ALL.forEach(hide);
+    OTH = [rabbit, jara, king, octo, doctor, shrimp, crab1, crab2, gull, squirrel, boar, sage];
+    ROLE = { king, doctor, octo, jara, rabbit, crab: crab1, gull, squirrel, boar, sage };
 
     /* ---------- 누르는 자리 ---------- */
     /* 화면 크기 w×h(가로 월드 px) 투명 사각. (dx, dy) = 발끝 기준 가운데 위치. 세로는 월드가 줄어든 만큼 키운다 */
@@ -374,13 +462,11 @@
     const PS = () => (P ? .9 : 1.3);   // 길 크기(가로 1.3배, 세로는 모아서 .9배)
     const pathEnd = (k, cx) => { const s = PS(); return [cx + (k === 'left' ? -1 : k === 'right' ? 1 : 0) * 190 * s, FL + 30 - (paths[k].h - 20) * s]; };
     const layPaths = cx => { const s = PS(); ['left', 'mid', 'right'].forEach(k => put(T, paths[k], cx + PATH[k][0] * s * (k === 'mid' ? 0 : 1) * .78, FL + 30, { look: 'a', s })); };
-    /* 7장 대문: 문 가운데 x(왼쪽·가운데·오른쪽), 문 크기, 게 병사·자라 자리. 세로 화면은 고를 때 문 셋이 다 보이게 GATE_VIEW 로 넓힌다 */
+    /* 7장 대문: 문 가운데 x(왼쪽·가운데·오른쪽), 문 크기, 게 병사·자라 자리.
+       세로(2026-12-08): 예전에는 고를 때 월드만 0.5배쯤 줄여 문 셋을 한 화면에 모았다(배경은 그대로라 어긋남). 이제 가로 자리 그대로 두고,
+       문 고르기는 엔진의 세로 고르기 카드(#choiceTray: 왼쪽·가운데·오른쪽 문 그림 셋)로 하며 무대는 문 셋 가운데(670)를 보여 준다(폰은 양쪽 문이 조금 잘림) */
     const GATE_X = [455, 670, 885], GATE_S = .7, GATE_CRAB = 362, GATE_DUO = 140, DOOR_K = ['left', 'mid', 'right'];
-    /* 세로 고르기 화면(2026-10-30 사용자 지적: 자라·토끼가 왼쪽 끝에 반쯤 잘림): 보이는 월드 폭 950(x 50~1000) — 문 셋 + 왼쪽 문 앞 자라·토끼 한 마리 자리(폭 294).
-       폰 세로에서 문 칸 짧은 변 약 82px. 자라·토끼는 문 앞 돌바닥 띠 안쪽(배경 기준 FL 아래 GATE_FRONT)으로 한 걸음 나와 서서 문 칸을 가리지 않는다.
-       게 병사는 왼쪽 문 앞 아래(돌바닥)에서 손님(왼쪽)을 본다. 세로 월드 배율이 화면마다 달라 바닥 깊이는 배경 단위로 정하고 월드로 바꾼다 */
-    const GATE_VIEW = { lx: 525, nw: 950 }, GATE_DUO_P0 = 168, GATE_DUO_P = 205, GATE_CRAB_P = 412, GATE_FRONT = 52, GATE_CRAB_FRONT = 60;
-    const gateFloorY = d => FL + d / ES(GATE_VIEW.nw);
+    const JW = 147;   // 자라 서기 그림 반폭(294/2) — 아직 그 자리에 없는 자라의 도착 자리 [왼, 오]
     const LAY = {
       chamber() {   // 1장: 용궁 침전. 용왕은 누워서 오른쪽(의원·문어·게)을 본다 — 옛 배치는 머리가 오른쪽이라 신하들을 등졌다(2026-10-31 사용자). 의원·문어·게는 왼쪽(용왕)을 본다
         scene('bj_bg_chamber', { lx: 560, nw: 800 });
@@ -397,7 +483,7 @@
         put(T, throne, 860, FL + 6, { look: 'a' });
         put(T, king, 860, FL - 18, { look: 'sit', to: 'left' });
         put(T, desk, 330, FL - 92, { look: 'a', s: .85 }); put(T, shrimp, 285, FL - 100, { to: 'left', s: .9 });
-        put(T, doctor, X(115, 150), FL, { to: 'right' });
+        put(T, doctor, 115, FL, { to: 'right' });
         put(T, jara, 380, FL, { look: 'stand', to: 'right' });
         put(T, octo, 640, FL, { look: 'stand', to: 'right' });
         put(T, fish, 300, 120, { s: .8 }); put(T, FG.shell_big, -30, 610, { s: .8 });
@@ -405,7 +491,7 @@
       shore() {     // 3장: 바닷가 낮. 자라는 길이 갈라지는 가운데 아래, 갈매기는 오른쪽 바위 위
         scene('bj_bg_shore_day', { lx: 600, nw: 580 });
         layPaths(600);
-        put(T, rock, X(880, 760), FL + 4, { look: 'a' });
+        put(T, rock, 880, FL + 4, { look: 'a' });
         put(T, gull, rock.x + 10, FL - rock.h * .82, { look: 'sit', to: 'left' });
         put(T, jara, 600, FL + 50, { look: 'stand', to: 'right' }); putRolled();
         put(T, FG.wave_front, 120, 615);
@@ -413,22 +499,22 @@
       fork1() {     // 4장 ①: 숲 입구, 다람쥐는 오른쪽 나무 밑동
         scene('forest', { lx: 500, nw: 580 });
         layPaths(500);
-        put(T, squirrel, X(800, 700), FL - 10, { look: 'sit', to: 'left' });
+        put(T, squirrel, 800, FL - 10, { look: 'sit', to: 'left' });
         put(T, jara, 500, FL + 50, { look: 'stand', to: 'right' }); putRolled();
-        put(T, FG.fern_mushroom, X(60, 300), 600);
+        put(T, FG.fern_mushroom, 60, 600);
       },
       fork2() {     // 4장 ②: 숲 속(두 번째 장), 멧돼지는 오른쪽 바위 옆
         scene('forest', { lx: 1580, nw: 580 });
         layPaths(1580);
-        put(T, boar, X(1920, 1790), FL - 20, { look: 'stand', to: 'left' });
+        put(T, boar, 1920, FL - 20, { look: 'stand', to: 'left' });
         put(T, jara, 1580, FL + 50, { look: 'stand', to: 'right' }); putRolled();
       },
       meet() {      // 4장 ③·5장: 토끼 바위. 자라 왼쪽, 토끼 오른쪽(마주 봄)
         scene('forest', { lx: 1570, nw: 580 });
-        put(T, rock, X(1840, 1740), FL + 4, { look: 'a' });
-        put(T, jara, X(1400, 1460), FL, { look: 'stand', to: 'right' }); putRolled();
-        put(T, rabbit, X(1660, 1630), FL, { look: 'stand', to: 'left' });
-        put(T, FG.maple_branch, X(2060, 1760), 200);
+        put(T, rock, 1840, FL + 4, { look: 'a' });
+        put(T, jara, 1400, FL, { look: 'stand', to: 'right' }); putRolled();
+        put(T, rabbit, 1660, FL, { look: 'stand', to: 'left' });
+        put(T, FG.maple_branch, 2060, 200);
       },
       dusk() {      // 6장 앞: 바닷가 저녁, 자라는 물가에서 바다(왼쪽)를 본다
         scene('bj_bg_shore_dusk', { lx: 470, nw: 540 });
@@ -439,13 +525,13 @@
       dive() {      // 6장 바다 속(세로 긴 배경): 자라·토끼가 가운데 물길로 내려간다
         scene('dive', { lx: 500, nw: 520, vy: 0 });
         put(T, jara, 520, 300, { look: 'swim', to: 'left' }); seatRabbit('swim');
-        put(T, FG.kelp_curtain, X(960, 700), 300);
+        put(T, FG.kelp_curtain, 960, 300);
       },
       gate() {      // 7장: 용궁 대문. 문 셋(왼쪽·가운데·오른쪽) 중 게 병사가 말한 문 하나만 열린다. 토끼는 자라 등에 탄 채(겹쳐 가려지지 않게)
         scene('bj_bg_gate', { lx: 315, nw: 600 });   // 세로: 배경 왼쪽 끝(-40)이 비지 않는 가장 왼쪽 근처
         GATE_X.forEach((x, i) => put(T, doors[i], x, FL + 4, { look: 'closed', s: GATE_S }));   // 문 높이 0.7배(문 셋이 한 화면에)
         put(T, crab1, GATE_CRAB, FL, { to: 'left' });   // 게 병사: 첫 문 앞 왼쪽, 손님(왼쪽)을 본다
-        put(T, jara, X(GATE_DUO, GATE_DUO_P0), FL, { look: 'stand', to: 'right' }); seatRabbit('stand');   // 자라·토끼: 둘 다 오른쪽(게·문)을 본다
+        put(T, jara, GATE_DUO, FL, { look: 'stand', to: 'right' }); seatRabbit('stand');   // 자라·토끼: 둘 다 오른쪽(게·문)을 본다
         put(T, FG.coral_left, -10, 600);
       },
       throne() {    // 8·9장: 옥좌 앞. 용왕이 위에서 왼쪽 아래(토끼)를 본다
@@ -458,7 +544,7 @@
       },
       morning() {   // 10장: 바닷가 아침. 토끼는 바위 위
         scene('bj_bg_shore_morning', { lx: 500, nw: 640 });
-        put(T, rock, X(730, 660), FL + 4, { look: 'a' });
+        put(T, rock, 730, FL + 4, { look: 'a' });
         put(T, jara, 330, FL, { look: 'stand', to: 'right' });
         put(T, rabbit, rock.x, FL - rock.h * .8, { look: 'stand', to: 'left' });
         put(T, FG.wave_front, 120, 615);
@@ -467,9 +553,9 @@
         /* 10장과 같은 바닷가·같은 화면(lx 500, nw 640): 토끼가 올라섰던 바위와 자라 자리를 그대로 둔다 — 넘김 없이 이어 가므로 바위가 사라지거나
            자라가 순간 이동하지 않게(2026-10-30 사용자 지적). 산신령은 자라 왼쪽(바다 쪽)에 나타난다 */
         scene('bj_bg_shore_morning', { lx: 500, nw: 640 });
-        put(T, rock, X(730, 660), FL + 4, { look: 'a' });
+        put(T, rock, 730, FL + 4, { look: 'a' });
         put(T, jara, 330, FL, { look: 'sad', to: 'left' });
-        put(T, sage, X(110, 120), FL, { look: 'stand', to: 'right' }); hide(sage);
+        put(T, sage, 110, FL, { look: 'stand', to: 'right' }); hide(sage);
         put(T, FG.wave_front, 120, 615);
       },
       healed() {    // 11장 끝: 밝아진 용궁 침전. 용왕은 오른쪽 침상에서 일어나 앉고, 모두 오른쪽(용왕)을 본다
@@ -482,12 +568,31 @@
         put(T, doctor, 545, FL, { to: 'right' });
       },
     };
-    LAY.meetClose = () => { LAY.meet(); T.camSnap(P ? 500 : 520, 300, P ? 1 : 1.12); };
-    LAY.throneClose = () => { LAY.throne(); jara.look('stand', 'left'); T.camSnap(P ? 500 : 560, 300, P ? 1 : 1.1); };
+    LAY.meetClose = () => { LAY.meet(); if (!P) T.camSnap(520, 300, 1.12); };
+    LAY.throneClose = () => { LAY.throne(); jara.look('stand', 'left'); if (!P) T.camSnap(560, 300, 1.1); };
+    /* 세로 장면 첫 시점(가로는 아무 일 없음). 그 장면 첫 사건의 인물을 꼭, 함께 있는 인물을 되도록 */
+    const START = {
+      chamber: (d = 0) => see([king], [pot, crab1], d),
+      hall: (d = 0) => see([jara], [doctor, octo], d),
+      shore: (d = 0) => see([[150 - JW, 150 + JW]], null, d),          // 자라는 물결 뒤 150 에서 기어 나온다(crawlUp)
+      fork1: (d = 0) => see([jara], [squirrel], d),
+      fork2: (d = 0) => see([jara], [boar], d),
+      meet: (d = 0) => see([jara, [1622, 1698]], [rock], d),
+      meetClose: (d = 0) => see([jara, rabbit], null, d),
+      dusk: (d = 0) => see([jara, rabbit], null, d),
+      dive: (d = 0) => see([jara], null, d),
+      gate: (d = 0) => see([[GATE_DUO - JW, GATE_DUO + JW], crab1], null, d),
+      throne: (d = 0) => see([rabbit], [king, jara], d),
+      throneClose: (d = 0) => see([rabbit], [king], d),
+      morning: (d = 0) => see([[330 - JW, 330 + JW]], [rock], d),
+      sage: (d = 0) => see([jara], [[13, 207]], d),                     // 산신령(아직 숨김) 자리까지
+      healed: (d = 0) => see([king], [doctor], d),
+    };
     let curLay = null;
-    const lay = k => { curLay = k; LAY[k](); bgmLay(k); };
-    /* 세로 화면에서 말하는 쪽으로 화면 가운데를 옮긴다(가로는 그대로) */
-    const look = (lx, ms = 700) => (P ? view({ lx }, ms) : Promise.resolve());
+    const lay = k => { curLay = k; LAY[k](); if (START[k]) START[k](0); bgmLay(k); };
+    /* 넘김 없이 같은 곳에서 이어 가는 장면(숲 ①→②→토끼 바위, 10장→11장 바닷가): 세로 시점을 끊지 않고 지금 자리에서 부드럽게 옮긴다 */
+    const camNow = () => { try { const m = new DOMMatrix(getComputedStyle(document.getElementById('cam')).transform); return m.a > 0 ? { x: (500 - m.e) / m.a, z: m.a } : null; } catch (e) { return null; } };
+    const layKeep = (k, ms) => { const c0 = camNow(); lay(k); if (isP() && c0) { T.camSnap(c0.x, 280, c0.z); if (ms && START[k]) START[k](ms); } };
 
     /* ================= 장면 연출 조각(beat) — 놀이판과 읽어 주기가 같이 쓴다 ================= */
     const B = {
@@ -501,14 +606,14 @@
       cough() { king.wiggle(3, 400); popAt(king.x + 200, headY(king) + 40, '콜록, 콜록', '#2A7A8C'); sfx('xylo_down', .35); },
       async doctorBow() { await doctor.hop(8, 360); },
       /* 2장 */
-      async ask() { sfx('question', .55); await look(700); king.look('point', 'left'); },
+      async ask() { sfx('question', .55); king.look('point', 'left'); await see([king], [octo, jara], 900); },
       async boast() {   // 문어가 다리를 번쩍 들고 나선다(오른쪽 위 용왕을 본다)
         octo.look('boast', 'right'); sfx('slide_up', .5); sfx('party_horn', .35, 250); popAt(octo.x, headY(octo), '짠!', '#E8703A');
-        await look(520); await octo.hop(18, 420);
+        await see([octo], [king], 800); await octo.hop(18, 420);
       },
-      async argue() { octo.look('stand', 'left'); jara.look('argue', 'right'); await look(510); },
+      async argue() { octo.look('stand', 'left'); jara.look('argue', 'right'); await see([jara], [octo], 800); },
       async huff() {    // 볼 부풀리기 → 다리 휘젓기(두 장 번갈아) → 먹물 퐁. 때리지 않고, 다리는 자라에게 닿지 않는다(거리 220)
-        octo.look('huff', 'left'); sfx('toot_kazoo', .6); popAt(octo.x + 10, headY(octo), '뿌웅!', '#2A2A2A');
+        octo.look('huff', 'left'); see([octo], [jara], 700); sfx('toot_kazoo', .6); popAt(octo.x + 10, headY(octo), '뿌웅!', '#2A2A2A');
         for (let i = 0; i < 4; i++) { await sleep(220); octo.look(i % 2 ? 'huff' : 'huff2', 'left'); }
         put(T, ink, octo.x, FL + 6, { look: 'a' }); sfx('cork', .7); popAt(octo.x + 40, headY(octo) - 30, '퐁!', '#2A2A2A');
         await T.anim(ink.pos, [{ opacity: 0, transform: `translate(${ink.x}px,${ink.y}px) scale(.3)` }, { opacity: 1, transform: `translate(${ink.x}px,${ink.y}px) scale(1)` }], 300);
@@ -518,11 +623,12 @@
       async chosen() {  // 용왕이 자라를 고른다: 문어는 머쓱하게 다리를 내리고 뒤로 물러선다
         glow(jara, 1200); sfx('ding_glock', .7);
         jara.look('bow', 'right'); octo.look('sheepish', 'left'); sfx('whistle_down', .35, 300);
+        see([jara], [king], 900);
         await octo.move(octo.x + 50, FL - 14, 600, 'ease-out');
       },
-      async kingSends() { king.look('point', 'left'); await look(640); },
+      async kingSends() { king.look('point', 'left'); await see([king], [jara], 900); },
       async paint() {   // 화공이 족자에 토끼를 그린다(붓 쓱쓱) → 족자가 자라에게
-        await look(330);
+        await see([shrimp, desk], [jara], 900);
         put(T, scroll, desk.x + 20, FL - 70, { look: 'a', s: .6 }); fadeIn(T, scroll, 400);
         sfx('broom_1', .45); popAt(shrimp.x, headY(shrimp), '쓱쓱', '#6B4A32');
         for (let i = 0; i < 3; i++) await shrimp.wiggle(6, 300);
@@ -530,23 +636,26 @@
       },
       async takeScroll() {
         await scroll.move(jara.x, FL - 120, 700, 'ease-in-out'); hide(scroll);
-        jara.look('scroll', 'right'); sfx('paper_up', .5); await look(450);
+        jara.look('scroll', 'right'); sfx('paper_up', .5); await see([jara], [king], 800);
       },
       /* 3장 */
       async crawlUp() { // 물방울 톡톡: 자라가 물결 뒤에서 모래톱으로 기어오른다
         jara.look('walk', 'right'); jara.place(150, FL + 30); T.world.insertBefore(jara.pos, FG.wave_front.pos); hide(rolled);
         sfx('water_drip', .45); sfx('splash', .3, 200);
-        if (P) view({ lx: 420 }); await walk(jara, 600, FL + 50, 2200, 'ease-out', 3);
-        jara.look('stand', 'right'); putRolled(); T.world.appendChild(jara.pos); T.world.appendChild(rolled.pos); look(600, 900);
+        see([jara], null, 0); see([[600 - JW, 600 + JW]], null, 2200);   // 세로: 기어오르는 자라를 따라간다
+        await walk(jara, 600, FL + 50, 2200, 'ease-out', 3);
+        jara.look('stand', 'right'); putRolled(); T.world.appendChild(jara.pos); T.world.appendChild(rolled.pos); see([jara], [gull], 900);
       },
-      async show(who) { // 족자를 촤락 펼쳐 보인다
+      async show(who) { // 족자를 촤락 펼쳐 보인다(자라가 길 안내하는 동물에게 묻는다)
+        const guide = curLay === 'shore' ? gull : curLay === 'fork1' ? squirrel : curLay === 'fork2' ? boar : null;
+        see([jara], guide ? [guide] : null, 800);
         hide(rolled); jara.look('scroll', 'right'); sfx('swish', .5); sfx('paper_up', .45, 120); popAt(jara.x + 40, headY(jara), '촤락!', '#A93B32');
         await jara.hop(6, 300);
       },
-      async gullPoint() { sfx('seagull_1', .35); popAt(gull.x, headY(gull), '끼룩!'); gull.look('point', 'left'); await gull.hop(8, 360); },
-      async squirrelPoint() { squirrel.look('point', 'left'); put(T, acorn, squirrel.x - 20, FL - 40, { look: 'a' }); sfx('knock', .5); popAt(squirrel.x, headY(squirrel), '통!');
+      async gullPoint() { see([gull], [jara], 800); sfx('seagull_1', .35); popAt(gull.x, headY(gull), '끼룩!'); gull.look('point', 'left'); await gull.hop(8, 360); },
+      async squirrelPoint() { see([squirrel], [jara], 800); squirrel.look('point', 'left'); put(T, acorn, squirrel.x - 20, FL - 40, { look: 'a' }); sfx('knock', .5); popAt(squirrel.x, headY(squirrel), '통!');
         await acorn.move(squirrel.x - 30, FL + 2, 300, 'ease-in'); await squirrel.hop(6, 300); },
-      async boarPoint() { animal('pig', .35); sfx('squeak', .4, 400); popAt(boar.x, headY(boar), '킁킁'); boar.look('up', 'left'); await boar.hop(6, 360); },
+      async boarPoint() { see([boar], [jara], 800); animal('pig', .35); sfx('squeak', .4, 400); popAt(boar.x, headY(boar), '킁킁'); boar.look('up', 'left'); await boar.hop(6, 360); },
       /* 길 가기: 정답 길을 따라 걸어 올라가며 작아진다(멀어짐) → 사라진다 */
       async goPath(k, cx) {
         const [ex, ey] = pathEnd(k, cx);
@@ -557,24 +666,25 @@
         await fadeOut(T, jara, 400); jara.setScale(1);
       },
       async toFork2() {   // 숲 ① → ② : 카메라가 오른쪽으로 옮겨 간다(이어 그린 긴 숲 한 장)
-        lay('fork2'); view({ lx: 500 }); hide(jara); hide(rolled);
+        layKeep('fork2', 0); view({ lx: 500 }); hide(jara); hide(rolled);
         const pre = [paths.left, paths.mid, paths.right, boar]; pre.forEach(a => { a.pos.style.opacity = 0; });
-        await B.pan(1580, rd() ? 1500 : 1800);
+        const pn = B.pan(1580, rd() ? 1500 : 1800); see([[1580 - JW, 1580 + JW]], [boar], rd() ? 1500 : 1800); await pn;   // 세로: 층이 밀리는 동안 카메라도 자라 자리로
         await Promise.all(pre.map(a => fadeIn(T, a, 500).then(() => { a.pos.style.opacity = ''; })));
         jara.pos.style.display = ''; rolled.pos.style.display = ''; await fadeIn(T, jara, 500); jara.pos.style.opacity = '';
       },
-      async toMeet() { lay('meet'); hide(rabbit); await sleep(300); rabbit.pos.style.display = ''; },
+      async toMeet() { layKeep('meet', 700); hide(rabbit); await sleep(300); rabbit.pos.style.display = ''; },
       toDive() { lay('dive'); },
       async pathsOut() { await Promise.all(Object.values(paths).map(p => fadeOut(T, p, 400))); },
       async pan(lx, ms = 1800) { await view({ lx }, ms); },
       async rabbitPops() {   // 바위 뒤에서 토끼가 깡충 나온다(통통)
         rabbit.look('hop', 'left'); rabbit.place(rock.x + 30, FL - 40); T.world.insertBefore(rabbit.pos, rock.pos);
-        sfx('boing_steps', .5); popAt(rabbit.x - 40, headY(rabbit) - 40, '통통');
+        sfx('boing_steps', .5); popAt(rabbit.x - 40, headY(rabbit) - 40, '통통'); see([[1622, 1698], jara], null, 700);
         await rabbit.move(rock.x + 20, FL - 150, 350, 'ease-out'); T.world.appendChild(rabbit.pos);
-        await rabbit.move(X(1660, 1630), FL, 450, 'ease-in'); rabbit.look('stand', 'left'); await rabbit.hop(8, 260);
+        await rabbit.move(1660, FL, 450, 'ease-in'); rabbit.look('stand', 'left'); await rabbit.hop(8, 260);
       },
       async compare() {      // 자라가 족자를 토끼 옆에 나란히: 작은 반짝 한 번(자동 연출)
         hide(rolled); jara.look('compare', 'right'); sfx('paper_up', .45);
+        see([[rabbit.x - 210 - jara.w / 2, rabbit.x - 210 + jara.w / 2], rabbit], null, 700, { skip: [jara] });
         await walk(jara, rabbit.x - 210, FL, 600, 'ease-out', 2);
         await sleep(700); glow(jara, 900); glow(rabbit, 900); sfx('sparkle', .55); popAt((jara.x + rabbit.x) / 2, headY(rabbit) - 20, '똑같다!', '#D9A94E');
       },
@@ -582,11 +692,11 @@
       async perk() { rabbit.look('stand', 'left'); sfx('spring', .45); popAt(rabbit.x, headY(rabbit) - 10, '쫑긋!'); await rabbit.hop(6, 260); },
       async tempted() {
         rabbit.look('tempted', 'right'); sfx('harp_gliss', .45);
-        put(T, thought, rabbit.x + 150, FL - rabbit.h - 60, { look: 'a' }); await fadeIn(T, thought, 500);
+        put(T, thought, rabbit.x + 150, FL - rabbit.h - 60, { look: 'a' }); see([rabbit, thought], [jara], 800); await fadeIn(T, thought, 500);
       },
       async grab() { await fadeOut(T, thought, 400); rabbit.look('hop', 'left'); sfx('cork', .6); popAt(rabbit.x, headY(rabbit), '덥석!'); await rabbit.hop(14, 360); rabbit.look('stand', 'left'); },
       /* 6장 */
-      async hopOn() { rabbit.look('hop', 'left'); sfx('boing', .5); await rabbit.move(jara.x + 40, FL - 90, 450, 'ease-out'); seatRabbit('stand'); },
+      async hopOn() { rabbit.look('hop', 'left'); sfx('boing', .5); see([jara], null, 700); await rabbit.move(jara.x + 40, FL - 90, 450, 'ease-out'); seatRabbit('stand'); },
       async splash() {
         sting('splash'); sfx('splash_big', .7);
         put(T, splash, jara.x - 40, FL + 10, { look: 'a' }); popAt(jara.x - 40, FL - 200, '풍덩!', '#3E7CB1');
@@ -594,31 +704,32 @@
       },
       async descend() {      // 카메라가 아래로 따라 내려간다. 물고기 떼가 지나간다
         sfx('bubbles', .5); sfx('slide_down', .35, 300);
-        const dy = P ? 760 : 960, s = P ? ES(V.nw) : 1, ms = rd() ? 3500 : 4200;
-        put(T, fish, X(1150, 900), 300 + dy / s * .55, { look: 'a' });
+        const dy = 960, s = 1, ms = rd() ? 3500 : 4200;   // 세로도 가로와 같은 깊이(예전 세로 760·월드 축소는 없앴다)
+        put(T, fish, 1150, 300 + dy / s * .55, { look: 'a' });
+        see([[500 - 144, 500 + 144]], null, ms);   // 세로: 자라가 물길 가운데(500)로 내려가는 동안 카메라도 그 자리로
         await Promise.all([view({ vy: dy }, ms), moveDuo(500, 300 + dy / s, ms, 'ease-in-out', 'swim'),
-          fish.move(X(-150, 200), fish.y, ms + 800, 'linear')]);
+          fish.move(-150, fish.y, ms + 800, 'linear')]);
       },
-      async fishLook() { rabbit.look('ride', 'right'); sfx('marimba_5', .45); popAt(rabbit.x + 60, headY(rabbit), '보글보글', '#4FB3C9'); await rabbit.hop(6, 300); },
+      async fishLook() { see([jara], [fish], 700); rabbit.look('ride', 'right'); sfx('marimba_5', .45); popAt(rabbit.x + 60, headY(rabbit), '보글보글', '#4FB3C9'); await rabbit.hop(6, 300); },
       /* 7장 */
       /* 문 고르기: k = left·mid·right(화면 기준). 고른 문만 열리고, 그 문 뒤에 잔칫상이 보인다 */
       async gateArrive() {   // 자라가 토끼를 태우고 왼쪽에서 들어와 게 병사 앞에 선다
         jara.look('stand', 'right'); jara.place(-220, FL); seatRabbit('stand'); sfx('tiptoe_pizz', .35);
-        await moveDuo(X(GATE_DUO, GATE_DUO_P0), FL, 1800, 'ease-out', 'stand');   // 세로는 꼬리가 화면 왼쪽 끝에 잘리지 않게 조금 오른쪽
+        see([[GATE_DUO - JW, GATE_DUO + JW], crab1], null, 0);
+        await moveDuo(GATE_DUO, FL, 1800, 'ease-out', 'stand');
+        B.doorsView(1100);   // 세로: '커다란 문이 세 개' — 도착하면 문 셋 쪽으로 한 번 훑는다(다음 게 병사 인사 때 돌아온다)
       },
-      async crabHello() { crab1.hop(10, 300); sfx('drum', .4); },
-      async crabSays() {    // 게 병사가 문을 말한다. 세로 화면은 문 셋이 다 보이게 넓힌다
+      async crabHello() { see([crab1], [jara], 700); crab1.hop(10, 300); sfx('drum', .4); },
+      async crabSays() {    // 게 병사가 문을 말한다(세로: 게 병사를 보며 문 쪽으로 기울인다. 고르기 직전에는 doorsView)
         crab1.hop(12, 320); sfx('knock', .4);
-        if (P) {   // 넓히면서 자라·토끼는 문 앞 돌바닥 왼쪽으로, 게 병사는 왼쪽 문 앞 아래로 한 걸음 나온다(둘 다 문 칸을 가리지 않음)
-          await sleep(340);
-          await Promise.all([view(GATE_VIEW, 900), moveDuo(GATE_DUO_P, gateFloorY(GATE_FRONT), 900, 'ease-in-out', 'stand'),
-            walk(crab1, GATE_CRAB_P, gateFloorY(GATE_CRAB_FRONT), 900, 'ease-in-out', 5),
-            FG.coral_left.move(-75, FG.coral_left.y, 900, 'ease-in-out')]);   // 앞 산호는 자라 꼬리를 덮지 않게 왼쪽 끝으로 비켜 남긴다
-          T.world.appendChild(crab1.pos);   // 게 병사가 자라 머리 앞(더 앞 바닥)
-        }
+        await see([crab1], [doors[0], doors[1]], 800);
       },
+      /* 세로 문 고르기 시점: 문 셋 가운데(670). 폰은 보이는 폭(약 500)이 문 셋(약 650)보다 좁아 양쪽 문이 조금 잘리지만 왼쪽·가운데·오른쪽 차례는 그대로 보이고,
+         고르기는 화면 아래 카드(엔진 #choiceTray)로도 한다 */
+      doorsView(ms = 900) { return see([[GATE_X[0] - 110, GATE_X[2] + 110]], null, ms); },
       async doorOpen(k) {
         const i = typeof k === 'number' ? k : DOOR_K.indexOf(k), d = doors[i];
+        see([d], null, 800);
         put(T, feast, GATE_X[i], FL - 20, { look: 'a', s: .7 }); T.world.insertBefore(feast.pos, d.pos);   // 열린 문 사이로 잔칫상
         sfx(i % 2 ? 'door_heavy_2' : 'door_heavy_1', .5); sfx('xylo_up', .35, 400);
         await T.anim(d.pos, [{ opacity: 1 }, { opacity: .3 }], 250); d.look('open'); await T.anim(d.pos, [{ opacity: .3 }, { opacity: 1 }], 300); d.pos.style.opacity = '';
@@ -626,7 +737,7 @@
       },
       async goDoor(k) {     // 자라(토끼를 태운 채)가 고른 문 왼쪽 앞까지 간다(열린 문이 가려지지 않게). 게 병사는 길을 비켜 그 문 오른쪽 옆에 선다
         const i = DOOR_K.indexOf(k), x = GATE_X[i]; T.world.appendChild(jara.pos); T.world.appendChild(rabbit.pos);
-        if (P) view({ lx: Math.min(Math.max(x - 110, 330), 760, BGBOX.x + BGBOX.w - T.viewWidth() / 2 - 2), nw: 640 }, 1400);   // 배경 오른쪽 끝이 비지 않게(아이패드 세로 오른쪽 문)
+        see([[x - 200 - JW, x + 110]], null, 1400);   // 세로: 자라·토끼가 설 자리와 열린 문
         sfx('tiptoe_pizz', .35);
         const ms = rd() ? 1500 : 1700;
         await Promise.all([moveDuo(x - 200, FL, ms, 'ease-in-out', 'stand'),
@@ -640,38 +751,38 @@
         await Promise.all([fadeOut(T, jara, 500), fadeOut(T, rabbit, 500)]);
       },
       /* 8장 */
-      async kingAsks() { king.look('point', 'left'); await look(640); },
+      async kingAsks() { king.look('point', 'left'); await see([king], [rabbit], 900); },
       async cards() {
-        await look(470);
+        await see([rabbit, [rabbit.x - 85 - 48, rabbit.x + 85 + 48]], null, 900);
         const sw = Math.random() < .5;
         put(T, faces.shock, rabbit.x + (sw ? -85 : 85), FL - rabbit.h - 95, { look: 'a' });
         put(T, faces.happy, rabbit.x + (sw ? 85 : -85), FL - rabbit.h - 95, { look: 'a' });
         sfx('question', .55); await Promise.all([fadeIn(T, faces.shock, 400), fadeIn(T, faces.happy, 400)]);
       },
       async cardsOut() { await Promise.all([fadeOut(T, faces.shock, 300), fadeOut(T, faces.happy, 300)]); },
-      async fall() { rabbit.look('shock', 'right'); sting('slip'); popAt(rabbit.x, headY(rabbit) - 20, '깜짝!', '#A93B32'); await rabbit.wiggle(4, 400); },
+      async fall() { see([rabbit], [jara], 0); rabbit.look('shock', 'right'); sting('slip'); popAt(rabbit.x, headY(rabbit) - 20, '깜짝!', '#A93B32'); await rabbit.wiggle(4, 400); },
       async think() { rabbit.look('stand', 'right'); sfx('tiptoe_pizz', .25); await sleep(300); },
       /* 9장 */
-      async clever() { rabbit.look('clever', 'right'); sfx('magic_wand', .4); sfx('ding', .35, 300); await rabbit.hop(8, 300); },
-      async nod() { king.look('nod', 'left'); sfx('doop', .45); popAt(king.x - 60, headY(king) + 30, '끄덕끄덕'); await king.hop(4, 400); },
-      async jaraDoubt() { jara.look('stand', 'left'); await jara.wiggle(2, 400); },
+      async clever() { see([rabbit], [king], 700); rabbit.look('clever', 'right'); sfx('magic_wand', .4); sfx('ding', .35, 300); await rabbit.hop(8, 300); },
+      async nod() { see([king], [rabbit], 800); king.look('nod', 'left'); sfx('doop', .45); popAt(king.x - 60, headY(king) + 30, '끄덕끄덕'); await king.hop(4, 400); },
+      async jaraDoubt() { jara.look('stand', 'left'); see([jara], [rabbit], 800); await jara.wiggle(2, 400); },
       async jaraBow() { jara.look('bow', 'right'); await sleep(300); },
       /* 10장 */
       async arrive() {   // 자라가 토끼를 업고 바다에서 나와 물가에 닿는다 → 토끼가 바위 위로 폴짝
         jara.look('swim', 'right'); jara.place(-120, FL + 10); seatRabbit('swim'); T.world.appendChild(FG.wave_front.pos);
-        sfx('splash', .4);
+        sfx('splash', .4); see([[330 - JW, 330 + JW]], [rock], 0);
         await moveDuo(330, FL, 1800, 'ease-out', 'swim');
         jara.look('stand', 'right'); seatRabbit('stand');
-        rabbit.look('hop', 'right'); sfx('boing', .55); popAt(rabbit.x + 120, FL - 260, '폴짝!');
+        rabbit.look('hop', 'right'); sfx('boing', .55); popAt(rabbit.x + 120, FL - 260, '폴짝!'); see([[rock.x - 45, rock.x + 45]], [jara], 760);
         await rabbit.move((rabbit.x + rock.x) / 2, FL - 260, 380, 'ease-out');
         await rabbit.move(rock.x, FL - rock.h * .8, 380, 'ease-in'); rabbit.setScale(1);
         rabbit.look('stand', 'left'); riding.on = false;
       },
       async laugh() { sfx('giggle_xylo', .5); popAt(rabbit.x, headY(rabbit), '하하!'); await rabbit.hop(8, 300); },
-      async tricked() { jara.look('sad', 'right'); sfx('whistle_down', .4); popAt(jara.x, headY(jara), '휴…', '#6B4A32'); },
-      async wave() { rabbit.look('wave'); sfx('ding_glock', .5); await rabbit.hop(10, 300); },
+      async tricked() { see([jara], [rabbit], 800); jara.look('sad', 'right'); sfx('whistle_down', .4); popAt(jara.x, headY(jara), '휴…', '#6B4A32'); },
+      async wave() { see([rabbit], [jara], 700); rabbit.look('wave'); sfx('ding_glock', .5); await rabbit.hop(10, 300); },
       async runAway() {
-        rabbit.look('hop', 'right'); sfx('zip_away', .45); sfx('boing_steps', .4, 200);
+        rabbit.look('hop', 'right'); sfx('zip_away', .45); sfx('boing_steps', .4, 200); see([[rabbit.x + 200, rabbit.x + 360]], null, 900);
         await rabbit.move(rabbit.x + 160, FL - 120, 400, 'ease-out'); await rabbit.move(rabbit.x + 160, FL, 400, 'ease-in');
         await walk(rabbit, 1250, FL, 900, 'linear', 14); hide(rabbit);
       },
@@ -689,7 +800,7 @@
         if (!inst()) await T.anim(c, [{ opacity: 0 }, { opacity: 1 }], 900);
         sage.pos.style.display = ''; sage.look('stand', 'right'); T.world.appendChild(sage.pos);
         if (!inst()) await fadeIn(T, sage, 900);
-        jara.look('receive', 'left'); look(250);
+        jara.look('receive', 'left'); see([sage, jara], null, 700);
       },
       /* 약 주머니는 늘 하나만 보인다(2026-10-30 사용자 지적: 약이 두 개). 산신령 서기 그림은 허리에, 건네기 그림은 손에 주머니가 그려져 있으므로
          따로 소품(bag)을 띄우지 않는다. 건네기(컷) 뒤에는 자라 그림이 등에 진 주머니(carry)로 바뀌고, 산신령은 빛과 함께 사라진다 */
@@ -701,11 +812,11 @@
       },
       async swimHome() {
         jara.look('carry', 'left'); sfx('splash', .45, 600);
-        if (P) view({ lx: 260 }, 1400);
+        see([[10, 470]], null, 1400);   // 세로: 바다(왼쪽)로 가는 자라
         await walk(jara, 120, FL + 20, 1600, 'ease-in', 2); await fadeOut(T, jara, 400);
       },
-      async well() { king.look('well', 'left'); finaleMusic(); T.confetti(); popAt(king.x - 40, headY(king) + 20, '반짝!', '#D9A94E'); await king.hop(14, 420); },
-      async cheer() { for (const a of [octo, jara, doctor, crab1]) { a.hop(12, 360); await sleep(120); } },
+      async well() { see([king], [doctor], 0); king.look('well', 'left'); finaleMusic(); T.confetti(); popAt(king.x - 40, headY(king) + 20, '반짝!', '#D9A94E'); await king.hop(14, 420); },
+      async cheer() { see([jara, doctor], [king], 900); for (const a of [octo, jara, doctor, crab1]) { a.hop(12, 360); await sleep(120); } },
     };
 
     /* ================= 읽어 주기 (docs/READ_MODE.md): set = 장면 배치(LAY), beat:<이름>[:인자] = 위 연출 조각, 그 밖 cut·snd·pop ================= */
@@ -723,7 +834,9 @@
         look(who, pose, dir) { const a = { rabbit, jara, king, octo, gull, squirrel, boar, sage }[who]; if (a) a.look(pose, dir); },
         view(lx, ms) { return view({ lx: +lx }, +ms || 800); },
       };
-      return T.readPlay(R).then(async r => { await finaleWait(); return r; }).finally(() => { bgmOff(2); try { AudioFX.stopAmbient(.5); } catch (e) { /* */ } });
+      /* 세로: 말하는 인물이 화면 밖이면 그쪽으로(spkSee). 엔진 readPlay 는 this 의 say 를 쓴다 */
+      const TR = Object.assign(Object.create(T), { say: (t, o) => { spkSee(t); return T.say(t, o); } });
+      return T.readPlay.call(TR, R).then(async r => { await finaleWait(); return r; }).finally(() => { bgmOff(2); try { AudioFX.stopAmbient(.5); } catch (e) { /* */ } });
     }
 
     /* ===== 1. 아픈 용왕님 — 용궁 침전, 가까이 눈높이 ===== */
@@ -733,9 +846,9 @@
     await say(S.L1);
     B.cough();
     await say(S.L2);
-    await look(450);
+    await see([king], [pot], 800);       // 세로: 말하는 용왕
     await say(S.L3);
-    await look(700);
+    await see([doctor], [king], 900);    // 세로: 말하는 잉어 의원(용왕 쪽으로 기울여)
     B.doctorBow();
     await say(S.L4);
     await sleep(SCENE_END);
@@ -752,11 +865,11 @@
     await say(S.L8);
     await B.inkClear();
     await say(S.L9);
-    await look(400);
+    await see([jara, [octo.x - 100, octo.x + 100]], [doctor], 800);   // 세로: 자라·문어(누르는 칸까지)를 꼭, 의원은 되도록. 셋이 다 안 들어오면(폰) 고르기는 화면 아래 카드(엔진 #choiceTray)로도 한다
     const opts = [[doctor, false, S.W_DOC], [jara, true, null], [octo, false, S.W_OCTO]].map(([a, ok, w]) => {
       const el = hitBox(a, a === octo ? (P ? 140 : 170) : P ? 140 : 200, a === octo ? 210 : 150, a === octo ? -100 : -60);
       bob(a.pos);
-      return { el, ok, onWrong: async () => { await a.wiggle(5, 360); sfx('pop_out', .4); if (w) await T.say(w); } };
+      return { el, ok, onWrong: async () => { await a.wiggle(5, 360); sfx('pop_out', .4); if (w) await tsay(w); } };
     });
     await T.ask(S.ASK1, () => T.choose(opts, { prompt: S.ASK1 }));
     [doctor, jara, octo].forEach(unhit);
@@ -786,12 +899,13 @@
             sfx('peek_pop', .5); popAt(ex, ey - 20, '뿅');
             hide(rolled); jara.look('walk', ex < jara.x ? 'left' : 'right'); const x0 = jara.x, y0 = jara.y;
             await jara.move(x0 + (ex - x0) * .18, y0 - 20, 400, 'ease-out');
-            await T.say(S.WRONG);
+            await tsay(S.WRONG);
             await jara.move(x0, y0, 400, 'ease-in'); jara.look('stand', 'right'); putRolled();
           },
         };
       });
       Object.values(paths).forEach(p => bob(p.pos, 2));
+      { const [lx] = pathEnd('left', cx), [rx] = pathEnd('right', cx), m = Math.max(0, gapW / 2 - 35); await see([[lx - m, rx + m]], [jara], 800); }   // 세로: 길 끝 셋(누르는 칸)이 화면 안에(칸 바깥 35 는 잘려도 칸은 화면에서 80px 넘게 남는다)
       jara.look('stand', 'right'); putRolled(); T.world.appendChild(jara.pos); T.world.appendChild(rolled.pos);   // 길(누르는 대상)은 자라 뒤 — 자라 몸은 누름을 받지 않는다
       await T.ask(ask, () => T.choose(os, { prompt: ask }));
       Object.values(paths).forEach(unhit);
@@ -848,6 +962,7 @@
     await T.sceneCard(tr('풍덩!'), () => lay('dusk'), jara.pos);
     await say(S.L30);
     await B.hopOn();
+    see([jara], [rabbit], 600);
     hitBox(jara, 240, 170, -70); bob(jara.pos, 3);
     await T.ask(S.ASK_DIVE, () => T.tap(jara.pos, { prompt: S.ASK_DIVE }));
     unhit(jara);
@@ -880,12 +995,14 @@
             sfx('peek_pop', .5); popAt(GATE_X[i], FL - dh - 10, '뿅');
             const x0 = jara.x, y0 = jara.y;   // 세로에서는 문 앞 돌바닥 자리(y0)에서 그대로 움찔
             await moveDuo(x0 + 40, y0, 350, 'ease-out', 'stand');
-            await T.say(S.WRONG);
+            await tsay(S.WRONG);
+            B.doorsView(700);   // 세로: 말한 자라 쪽으로 갔던 시점을 문 셋으로 되돌린다
             await moveDuo(x0, y0, 350, 'ease-in', 'stand');
           },
         };
       });
       doors.forEach(d => bob(d.pos, 2));
+      await B.doorsView(900);
       await T.ask(S.ASK_DOOR[dk], () => T.choose(os, { prompt: S.ASK_DOOR[dk] }));
       doors.forEach(unhit);
     }
@@ -905,7 +1022,7 @@
     await B.kingAsks();
     await say(S.L37);
     await B.cards();
-    const fo = ['shock', 'happy'].map(k => ({ el: hitBox(faces[k], 120, 120), ok: k === 'shock', onWrong: async () => { sfx('pop_out', .4); await T.say(S.W_FACE); } }));
+    const fo = ['shock', 'happy'].map(k => ({ el: hitBox(faces[k], 120, 120), ok: k === 'shock', onWrong: async () => { sfx('pop_out', .4); await tsay(S.W_FACE); } }));
     await T.ask(S.ASK_FACE, () => T.choose(fo, { prompt: S.ASK_FACE }));
     Object.values(faces).forEach(unhit);
     glow(faces.shock, 700); await sleep(500);
@@ -923,10 +1040,8 @@
     await B.clever();
     await say(S.L41);
     await say(S.L42);
-    await look(640);
     await B.nod();
     await say(S.L43);
-    await look(500);
     await say(S.L44);
     await B.jaraDoubt();
     await B.jaraBow();
@@ -942,6 +1057,7 @@
     await say(S.L48);
     await B.tricked();
     await say(S.L49);
+    see([[rabbit.x - H(150) / 2, rabbit.x + H(150) / 2]], [jara], 700);   // 세로: 누를 토끼(누르는 칸 폭까지)
     hitBox(rabbit, 150, 200, -95); bob(rabbit.pos, 3);
     await T.ask(S.ASK_BYE, () => T.tap(rabbit.pos, { prompt: S.ASK_BYE }));
     unhit(rabbit);
@@ -952,7 +1068,7 @@
     await sleep(SCENE_END);
 
     /* ===== 11. 산신령의 약 → 밝아진 용궁 ===== */
-    lay('sage');                       // 같은 바닷가: 넘김 없이 이어 간다
+    layKeep('sage', 900);              // 같은 바닷가: 넘김 없이 이어 간다(세로 시점도 끊지 않고)
     await B.sigh();
     await say(S.L51);
     await say(S.L52);
