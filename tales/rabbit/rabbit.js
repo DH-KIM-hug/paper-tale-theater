@@ -716,6 +716,9 @@
       cast: { rabbit: mirror(rabbit), turtle: mirror(turtle), duck: aud.duck, cow: aud.cow, pig: aud.pig, dog: aud.dog, sheep: aud.sheep },
       listener: r => (r === 'rabbit' ? 'turtle' : r === 'turtle' ? 'rabbit' : null),
       noFace: ['duck', 'cow', 'pig', 'dog', 'sheep'],
+      /* 2026-12-08 세로 화면: 말하는 인물 확대(카메라)는 시점 이동(see)과 싸워 인물이 잘리므로 카메라만 뺀다(서로 마주 보기·얼굴은 그대로).
+         가로에서는 원래도 카메라를 움직이지 않았다 */
+      camTo: () => Promise.resolve(),
     });
     const vo = k => { const u = Narrator.voiceLine(k); return u && AudioFX.voice(u); }; // 말풍선 없는 소리 대사
     const put = (a, x, y, s = a.scale, parent = T.world) => { parent.appendChild(a.pos); a.setScale(s); a.place(x, y); return a; };
@@ -724,10 +727,81 @@
     const turtleReset = () => { tp.step(0); tp.neck(1); tp.tilt(0); tp.swim(false); faceR(turtle); };
     const walk = (ms, gap = 260) => { let k = 0; const h = setInterval(() => { tp.step(k++ % 2); footstep(T); }, gap); setTimeout(() => { clearInterval(h); tp.step(0); }, ms); };
     const scene = (label, fn) => T.sceneCard(label, () => { stopLoops(); T.clear(); camSnap(500, 280, 1); const sa = SCENE_AMB[label]; if (sa) amb(...sa); else stopAmb(); if (label === '마지막 한 발') bgm('el_rabbit_finish'); else if (label === '시상식') bgm(); fn(); });
-    /* 세로 화면(양옆이 잘림)용: 카메라가 x를 따라가고, 넓게 벌려 선 자리는 가운데로 모은다. 가로 화면에서는 아무 일도 안 한다 */
-    const follow = (x, dur = 500) => T.portrait() ? camTo(x, 280, 1, dur) : Promise.resolve();
-    const PX = (x, k) => T.portrait() ? Math.round(500 + (x - 500) * k) : x;
-    const fitZ = half => T.portrait() ? Math.min(1, T.viewWidth() / 2 / half) : 1;
+    /* ================= 세로 화면 시점 (2026-12-08 사용자 결정: 가로 자리 그대로 + 부드러운 시점 이동) =================
+       세로 화면은 무대 양옆이 잘려 보이는 폭(T.viewWidth)이 폰 약 500~630, 아이패드 약 780 이다.
+       인물·소품은 가로와 같은 좌표에 두고(예전 세로 전용 좌표 PX·전체 축소 fitZ 는 없앴다), 사건이 바뀔 때마다 카메라를 그쪽으로 옆으로만 부드럽게 옮긴다(확대 1).
+       see(꼭, 되도록, 시간): '꼭'(배우·[왼, 오] 범위·x 숫자)이 모두 화면 안에 들어오게 하고, 남는 폭은 '되도록' 쪽으로 기울인다.
+       그 자리에 다른 배우가 반만 걸리면 다 넣거나 다 빼도록 조금 민다. 무대 끝에 막혀 안 될 때만 1.02~1.08 배로 아주 조금 당긴다.
+       가로에서는 아무것도 하지 않는다. 읽어 주기에서 화면이 꺼져 있거나 장면을 차리는 중이면 바로 옮긴다(낭독은 카메라를 기다리지 않는다).
+       (본보기: tales/elves_shoemaker/elves_shoemaker.js 의 see) */
+    const P = () => T.viewWidth() < 990;
+    const QS = new URLSearchParams(location.search);
+    const VPAD = 6;
+    let raccA = null; // 너구리 심판 배우(장면마다 새로 만든다)
+    const ALL = () => [rabbit, turtle, ...Object.values(aud), raccA].filter(Boolean);
+    const isActor = it => !!(it && it.pos && it.body && typeof it.place === 'function');
+    /* 배우의 지금 그림 상자(무대 x 범위): 배우 틀 안 그림 상자 × 크기 × 방향 (폭 값이 따로 없는 배우라 그림 상자를 잰다) */
+    const boxA = a => {
+      let b = null; try { b = a.body.getBBox(); } catch (e) { b = null; }
+      if (!b || !b.width) b = { x: -60, width: 120 };
+      const s = a.scale || 1, f = a.flip || 1, l = a.x + f * s * b.x, r = a.x + f * s * (b.x + b.width);
+      return [Math.min(l, r), Math.max(l, r)];
+    };
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (isActor(it) && it.pos.isConnected && it.x > -60 && it.x < 1060 && (!other || +getComputedStyle(it.pos).opacity > .05)) return boxA(it);
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    let lastSee = null;
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? (union([...must, ...want]) || M) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      /* 반만 걸린 배우: 다 넣을 수 있으면 넣고, 아니면 다 뺀다(꼭 보일 것은 지킨다) */
+      const others = ALL().filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      lastSee = [must, want, o];
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      if (QS.get('camlog')) (window.__esCam = window.__esCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want) });   // 검수용(?camlog=1)
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(엔진 camTo 는 마지막으로 끝난 자리에서 출발하므로 겹치면 화면이 튄다) */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (isRead() && (document.hidden || T.readInstant()))) { camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (P()) { if (lastSee) { const v = seeCZ(...lastSee); camSnap(v.c, 280, v.z); } } else camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
+    /* 걷기·헤엄·오르기에서 거북이를 따라가는 시점 (세로만) */
+    const follow = (x, dur = 500) => see([x], null, dur);
+    /* 무대 1단위가 화면 몇 px 인지 (누르는 자리 크기 재기, §2) */
+    const UPX = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; return /meet/.test(sv.getAttribute('preserveAspectRatio') || '') ? Math.min(r.width / 1000, r.height / 560) : Math.max(r.width / 1000, r.height / 560); } catch (e) { return 1; } };
 
     /* ================= 읽어 주기 (docs/READ_MODE.md): 대본 read_script_el.json 의 동사 → 놀이판 그림·배우·관객·막대를 감싼 얇은 함수 =================
        조작(톡·고르기)은 없다. 장면 세트(set)는 놀이판 scene() 처럼 무대를 비우고 배경을 새로 깐다. 관객은 세트마다 놀이판 자리(RSEAT)에 앉는다 */
@@ -739,12 +813,12 @@
       ['duck', 140, 488, .95], ['cow', 270, 488, .95], ['pig', 730, 488, .95], ['dog', 860, 488, .95]];
     const RSEAT = { // 세트별 관객 자리 [x, y, s] — 놀이판 장면과 같은 자리
       stands: Object.fromEntries([['rooster', 185, 330, .95], ['sheep', 315, 330, .95], ['cat', 700, 330, .95], ['owl', 830, 330, .95],
-        ['duck', 170, 505, 1.2], ['cow', 390, 505, 1.2], ['pig', 610, 505, 1.2], ['dog', 830, 505, 1.2]].map(([k, x, y, s]) => [k, [PX(x, .72), y, s]])),
+        ['duck', 170, 505, 1.2], ['cow', 390, 505, 1.2], ['pig', 610, 505, 1.2], ['dog', 830, 505, 1.2]].map(([k, x, y, s]) => [k, [x, y, s]])),
       start: { duck: [45, 408, .55], cow: [120, 392, .55], pig: [195, 400, .55], cat: [868, 400, .55], dog: [925, 395, .55], rooster: [985, 415, .55] },
       shade: { owl: [640, 244, .8] }, // 자장가 부엉이만 (중간 응원 동물은 뺐다, 2026-10-23)
       dusk: { rooster: [300, 474, 1.5] },
       finish: Object.fromEntries(KINDS.map((k, i) => [k, [[50, 125, 200, 275, 655, 725, 875, 945][i], 408, .5]])),
-      party: Object.fromEntries(PART.map(([k, x, y, s]) => [k, [PX(x, .72), y, s]])),
+      party: Object.fromEntries(PART.map(([k, x, y, s]) => [k, [x, y, s]])),
     };
     const audHere = k => aud[k].pos.isConnected;
     const seatOne = k => { // 이 세트의 자리에 앉힌다 (이미 있으면 그대로)
@@ -780,7 +854,7 @@
       start: () => {
         startBG(T);
         let dr = null;
-        actor(T.world, ART.raccoon ? 745 : 900, ART.raccoon ? 492 : 474, g => { dr = drawRaccoon(T, g); }, { scale: ART.raccoon ? 1 : .95 });
+        raccA = actor(T.world, ART.raccoon ? 745 : 900, ART.raccoon ? 492 : 474, g => { dr = drawRaccoon(T, g); }, { scale: ART.raccoon ? 1 : .95 });
         RD.drumAt = dr ? [745 + dr[0], 492 + dr[1] - dr[2] - 20] : [730, 300];
       },
       map: () => { artBG(T, 'bg_map'); },
@@ -929,6 +1003,7 @@
           return (async () => {
             for (let i = 0; i < 5; i++) {
               tp.step(i % 2); T.tone(880 + (i % 2) * 110, .08, { type: 'triangle', vol: .12 });
+              see([[turtle.x + 100 - 110, turtle.x + 100 + 120]], [rabbit], 700, { skip: [turtle] }); // 세로: 살금살금 거북이를 따라간다
               await turtle.move(turtle.x + 100, turtle.y, 700, 'ease-in-out');
               await sleep(150);
             }
@@ -966,6 +1041,7 @@
         return (async () => {
           for (let i = 0; i < 4; i++) {
             const h = RD.houses[i], an = aud[['duck', 'cow', 'pig', 'dog'][i]];
+            see([[h.x - 190, h.x + 62]], null, 500); // 세로: 부엉이가 찾아가는 집마다
             await o.move(h.x - 120, 283, 500);
             if (!AudioFX.sfx('knock')) T.tone([200, 130], .08, { type: 'square', vol: .25 });
             T.pop(h.x, h.ky, '똑똑!', C.bark);
@@ -1048,6 +1124,37 @@
       confetti: () => T.confetti(),
     };
     const st0 = () => (rp.root.getAttribute('transform') === 'rotate(12)' ? 'run' : 'stand');
+    /* 읽어 주기 세로 시점 (2026-12-08): 대본의 cam(가로용 좌표)은 세로에서 쓰지 않고, 줄마다 읽기 직전에 지금 볼 것(rFoc, 없으면 무대 위 토끼·거북이)으로 옆으로 옮긴다.
+       동사(걷기·북·메달·당근 등)가 rFoc 를 바꾼다. 낭독은 카메라를 기다리지 않는다(화면이 꺼져 있으면 see 가 바로 옮긴다) */
+    let rFoc = null;
+    const rCast = () => [rabbit, turtle].filter(a => a.pos.isConnected && a.x > -60 && a.x < 1060);
+    const rAim = (dur = 900) => { if (!P()) return null; const c = rCast(), must = rFoc || c; return see(must.length ? must : [500], rFoc ? c : null, instant() ? 0 : dur); };
+    {
+      const after = (name, fn) => { const o = READ_ACTS[name]; READ_ACTS[name] = (...a) => { const r = o(...a); try { if (P()) fn(...a); } catch (e) { /* 무시 */ } return r; }; };
+      const cam0 = READ_ACTS.cam; READ_ACTS.cam = a => { if (!P()) return cam0(a); rFoc = null; return rAim(); };
+      after('set', () => { rFoc = null; });
+      after('rabbit', (a, b) => {
+        if (a === 'walk') { const [x, , ms] = nums(b); if (x > -60 && x < 1060) { rFoc = [[x - 80, x + 80]]; see(rFoc, rCast().filter(q => q !== rabbit), instant() ? 0 : ms, { skip: [rabbit] }); } else rFoc = null; }
+        else if (a === 'at' || a === 'pose') rFoc = null;
+      });
+      after('turtle', (a, b) => {
+        if (a === 'walk') { const [x, , ms] = nums(b); rFoc = [turtle]; see([[x - 120, x + 130]], rCast().filter(q => q !== turtle), instant() ? 0 : ms, { skip: [turtle] }); }
+        else if (['steps', 'rock', 'swimacross', 'climb', 'tiptoe'].includes(a)) rFoc = [turtle];
+        else if (a === 'at') rFoc = null;
+      });
+      after('aud', k => { if (k !== 'all' && aud[k] && aud[k].pos.isConnected) rFoc = [...rCast(), aud[k]]; });
+      after('owl', a => { rFoc = a === 'post' ? [[0, 200]] : [aud.owl, ...rCast()]; });
+      after('doors', () => { rFoc = null; });
+      after('drum', () => { if (raccA && raccA.pos.isConnected) rFoc = [raccA]; });
+      after('medal', () => { rFoc = null; }); // 메달은 거북이에게 날아가니 토끼·거북이(시상대 둘레) 그대로
+      after('dream', a => { if (a === 'carrot') rFoc = [rabbit, [708, 872]]; });
+      after('cloud', () => { rFoc = [[180, 300], ...rCast()]; });
+      after('tape', () => { rFoc = [[510, 830]]; });
+    }
+    if (T.reading()) { const say0 = T.say; T.say = function (t, o) {
+      if (P() && R.set === 'start' && raccA && raccA.pos.isConnected && /너구리|raccoon/i.test(String(t))) rFoc = [raccA]; // 출발선: '너구리 심판이 북을 가져왔어요' 줄에는 심판 쪽으로(대본에 동사가 없는 줄)
+      rAim(); return say0.call(this, t, o);
+    }; } // 줄마다 읽기 직전에 시점
     /* 시상대가 있으면 거북이는 시상대 위 (놀이판 자리) */
     { const at0 = READ_ACTS.turtle; READ_ACTS.turtle = (a, b) => (a === 'at' && R.podium ? put(turtle, 490, 402, 1.25) : at0(a, b)); }
     /* 꿈속 토끼는 시상대 1등 자리 (놀이판 자리) */
@@ -1061,13 +1168,14 @@
     villageBG(T);
     const gy1 = ART.bg_village ? 500 : 470; // 그림 마을: 앞쪽 풀밭 길
     turtleReset(); rabbitReset();
-    put(turtle, PX(200, .7), gy1, 1.25);
-    put(rabbit, T.portrait() ? 1060 : 1150, gy1, 1);
+    put(turtle, 200, gy1, 1.25);
+    put(rabbit, 1150, gy1, 1);
+    see([turtle, [turtle.x + 10, 330 + 125]], null, 0); // 세로: 거북이가 걸어갈 길(200→330)까지
     await T.curtain(true);
     amb('birds_chirp_1');
     intro.go(); // 시작 음악 (놀이)
     walk(2600);
-    turtle.move(T.portrait() ? 400 : 330, gy1, 2600, 'linear');
+    turtle.move(330, gy1, 2600, 'linear');
     await say('숲속 마을에 아침이 왔어요.');
     await say('거북이가 엉금엉금 산책해요.');
     turtle.hop(16, 400);
@@ -1075,6 +1183,7 @@
     await say('"안녕! 나는 거북이야."');
     tp.neck(1);
     faceL(rabbit);
+    see([[700 - 80, 700 + 80], turtle], null, 1140); // 세로: 토끼가 깡충깡충 들어올 자리(700)와 거북이
     for (let i = 0; i < 3; i++) { AudioFX.hop(); rabbit.hop(60, 380); await rabbit.move(rabbit.x - 150, gy1, 380); }
     await say('깡충깡충 토끼도 왔어요.');
     AudioFX.hop(); rabbit.hop(50, 400);
@@ -1105,6 +1214,7 @@
       }
       owl.reset(); owl.stand(); show(owl.parts.bag, 1);
       put(owl, -80, ART.bg_alley ? 283 : 340, .85);
+      see([[0, 300]], null, 0); // 세로: 부엉이가 날아 들어오는 왼쪽
     });
     await Promise.all([say('부엉이 우체부가 초대장을 가져왔어요.'), owl.move(70, ART.bg_alley ? 283 : 340, 1400)]); // 대사와 함께 날아 들어온다
     const guests = ['duck', 'cow', 'pig', 'dog'];
@@ -1112,7 +1222,9 @@
     const cryAt = (h, a) => { a.cry(); T.anim(h.g, [{ translate: '0 0' }, { translate: '-4px 0' }, { translate: '4px 0' }, { translate: '0 0' }], 400); };
     for (let i = 0; i < 4; i++) {
       const h = houses[i], k = guests[i], a = aud[k];
-      camTo(h.x - 40, T.portrait() ? (h.ay ? 293 : 310) : 300, T.portrait() ? 1.6 : 1.3, 900);
+      if (P()) see([[h.x - 190, h.x + 62]], null, 900); // 세로: 부엉이(문 왼쪽)·문·나올 동물 자리를 확대 없이 한 화면에
+      else camTo(h.x - 40, 300, 1.3, 900);
+      if (P() && h.hit) { const r = Math.max(50, 46 / UPX()); h.hit.setAttribute('rx', r.toFixed(1)); h.hit.setAttribute('ry', Math.max(56, r).toFixed(1)); } // 세로(확대 없음): 문 누르는 자리를 화면에서 짧은 변 90px 넘게
       await owl.move(h.x - 120, h.ay ? 283 : 340, 900);
       await T.ask(i === 0 ? '문을 톡 두드려 봐요. 누가 나올까?' : '이번 집도 문을 톡!', () => T.tap(h.hit || h.door, { prompt: '문을 톡 두드려 봐요!' }));
       if (!AudioFX.sfx('knock')) { T.tone([200, 130], .08, { type: 'square', vol: .25 }); T.tone([200, 130], .08, { type: 'square', vol: .25, when: .2 }); }
@@ -1146,7 +1258,7 @@
       await T.anim(env, [{ transform: `translate(${owl.x}px,${owl.y - 60}px)` }, { transform: `translate(${a.x + 30}px,${a.y - 60}px) rotate(360deg)` }], 700);
       AudioFX.ding(); env.remove();
     }
-    await camWide(900);
+    if (P()) see([[300 - 60, 700 + 60]], null, 900); else await camWide(900); // 세로: 닭·양·고양이가 설 자리(300~700)
     /* 닭·양·고양이도 앞마당으로 깡충 들어와 봉투를 받는다 (대사와 함께, 2026-11-02) */
     const late = [['rooster', 300, 540, -140], ['sheep', 500, 548, -140], ['cat', 700, 540, 1140]];
     late.forEach(([k, x, y, x0]) => { const a = aud[k]; a.reset(); put(a, x0, y, .95); a.hop(20, 400); a.move(x, y, 900); });
@@ -1167,17 +1279,20 @@
       ? [['rooster', 185, 330, .95], ['sheep', 315, 330, .95], ['cat', 700, 330, .95], ['owl', 830, 330, .95],
         ['duck', 170, 505, 1.2], ['cow', 390, 505, 1.2], ['pig', 610, 505, 1.2], ['dog', 830, 505, 1.2]]
       : [['rooster', 200, 330, 1.05], ['sheep', 400, 330, 1.05], ['cat', 600, 330, 1.05], ['owl', 800, 330, 1.05],
-        ['duck', 170, 480, 1.3], ['cow', 390, 480, 1.3], ['pig', 610, 480, 1.3], ['dog', 830, 480, 1.3]]).map(([k, x, y, s]) => [k, PX(x, .72), y, s]);
+        ['duck', 170, 480, 1.3], ['cow', 390, 480, 1.3], ['pig', 610, 480, 1.3], ['dog', 830, 480, 1.3]]);
     await scene('응원석', () => {
       standsBG(T);
       seat(SEATS.map(([k, x, y, s], i) => [k, i % 2 ? 1150 : -150, y, s]));
-      camSnap(500, 280, fitZ(330 * .72 + 80));
+      see([[315 - 60, 700 + 60]], null, 0); // 세로: 가운데 자리부터 (전체 축소 없이)
     });
     await Promise.all(SEATS.map(async ([k, x, y], i) => { await sleep(i * 180); aud[k].hop(20, 400); await aud[k].move(x, y, 1100); }));
     await say('동물 친구들이 응원하러 모였어요!');
     await say('친구들이 벌떡 일어나 응원해요!');
-    for (const k of KINDS) { aud[k].done(); await sleep(900); } // 여덟 친구가 차례로 벌떡 (저절로) — 울음소리가 겹치지 않게 하나씩 천천히 (260→900ms, 2026-10-19)
+    /* 세로: 화면에 다 안 들어오니 왼쪽 자리부터 오른쪽으로 차례로 일어나고 시점이 따라간다(가로는 예전 차례 그대로) */
+    const cheerOrder = P() ? [...KINDS].sort((a, b) => aud[a].x - aud[b].x) : KINDS;
+    for (const k of cheerOrder) { see([aud[k]], null, 800); aud[k].done(); await sleep(900); } // 여덟 친구가 차례로 벌떡 (저절로) — 울음소리가 겹치지 않게 하나씩 천천히 (260→900ms, 2026-10-19)
     await sleep(700);
+    see([[315 - 60, 700 + 60]], null, 1100); // 세로: 다시 가운데로
     await say('와, 신나는 응원 소리!');
     KINDS.forEach(k => { aud[k].undone(); aud[k].sit(); });
 
@@ -1188,12 +1303,14 @@
         : [['pig', 260, 318, .55], ['sheep', 420, 318, .55], ['cat', 740, 318, .55]]);
       rabbitReset(); turtleReset();
       put(rabbit, 370, ART.bg_start ? 490 : 478, 1); put(turtle, 560, ART.bg_start ? 492 : 480, 1.3);
+      see([rabbit, turtle], null, 0);
     });
     await say('달리기 전에 준비 운동을 해요.');
     const stretchR = async () => { AudioFX.sfx('slide_up', .45); rabbit.hop(20, 400); await tween(300, t => rp.ears(1 + .35 * t)); T.pop(rabbit.x, 250, '쭉!', C.persimmon); await sleep(500); await tween(300, t => rp.ears(1.35 - .35 * t)); };
     const stretchT = async () => { T.tone([180, 700], .5, { type: 'triangle', vol: .2 }); await tween(500, t => tp.neck(1 + 2.4 * easeOut(t))); T.pop(turtle.x + 200, 340, '쭈욱~', C.pine); await sleep(700); };
     await say('토끼가 귀를 쭉~');
     await stretchR();
+    see([turtle, [turtle.x, turtle.x + 250]], [rabbit], 900); // 세로: 늘어날 목과 '쭈욱~' 글자 쪽
     await say('거북이는 목을 쭉~');
     await stretchT(); // 목은 늘인 채로 다음 대사까지 (대사가 끝나고 돌아온다)
     aud.pig.cheer('하하!'); vo('laugh_pig'); await say('와, 거북이 목이 쭈욱~ 길어졌어요!');
@@ -1208,7 +1325,8 @@
       rabbitReset(); turtleReset();
       put(rabbit, 230, ART.bg_start ? 488 : 470, .95); put(turtle, 440, ART.bg_start ? 490 : 472, 1.2);
       let dr = null;
-      const racc = actor(T.world, ART.raccoon ? 745 : 900, ART.raccoon ? 492 : 474, g => { dr = drawRaccoon(T, g); }, { scale: ART.raccoon ? 1 : .95 });
+      const racc = raccA = actor(T.world, ART.raccoon ? 745 : 900, ART.raccoon ? 492 : 474, g => { dr = drawRaccoon(T, g); }, { scale: ART.raccoon ? 1 : .95 });
+      see([rabbit, turtle], null, 0);
       if (dr) { // 그림 속 북만 오려 겹친 조각이 톡 대상 (반짝임이 북에 생긴다)
         const [cx, cy, r] = [racc.x + dr[0], racc.y + dr[1], dr[2]], id = 'drumClip';
         drum = el('g', {}, T.world); drumAt = [cx, cy - r - 20];
@@ -1218,15 +1336,16 @@
         ['rect', { x: 660, y: 360, width: 140, height: 112, rx: 12, fill: C.bean }], ['path', { d: 'M660 400 L683 440 L706 400 L729 440 L752 400 L775 440 L800 400', stroke: C.gold, 'stroke-width': 5, fill: 'none' }],
         ['ellipse', { cx: 730, cy: 360, rx: 70, ry: 18, fill: C.cream, stroke: C.bark, 'stroke-width': 3 }]]);
     });
+    see([raccA], [turtle], 1100); // 세로: 북을 든 너구리 심판 쪽으로
     await say('너구리 심판이 커다란 북을 가져왔어요.');
     await T.ask('준비~ 북을 톡 치면 출발해요!', () => T.tap(drum, { prompt: '큰 북을 톡 쳐 봐요!' }));
     bgmDip(1.6, .25); elfx('el_start_drum', 1, () => AudioFX.boom()); T.shake(); T.pop(...drumAt, '땅!', C.bean); // 큰 북 둥! (배경 음악 잠깐 낮춤)
     ['duck', 'cow', 'dog', 'rooster'].forEach((k, i) => setTimeout(() => aud[k].cheer('', true), i * 150)); // 응원 글자는 없이 소리·몸짓만 ('땅!'을 가리지 않게)
     rp.pose('run'); AudioFX.whoosh(); setTimeout(() => elfx('el_run_patter', .7), 150); speedLines(T, 14, 450); puff(T, rabbit.x - 30, 460);
-    camTo(360, 330, 1.12, 250);
+    if (P()) see([[470 - 120, 470 + 130]], [[620, 1000]], 700); else camTo(360, 330, 1.12, 250); // 세로: 쌩 달려 나가는 오른쪽 길과 엉금 한 발 거북이
     walk(700);
     await Promise.all([rabbit.move(1250, rabbit.y, 450, 'ease-in'), turtle.move(470, turtle.y, 700)]);
-    await camWide(400);
+    if (!P()) await camWide(400);
     await say('토끼는 쌩~ 거북이는 엉금 한 발!');
     ['duck', 'cow', 'dog', 'rooster'].forEach(k => aud[k].sit());
 
@@ -1238,7 +1357,7 @@
     const total = segL.reduce((a, b) => a + b, 0);
     const at = f => { let d = f * total; for (let i = 0; i < segL.length; i++) { if (d <= segL[i]) { const u = d / segL[i]; return [PATH[i][0] + (PATH[i + 1][0] - PATH[i][0]) * u, PATH[i][1] + (PATH[i + 1][1] - PATH[i][1]) * u]; } d -= segL[i]; } return PATH[PATH.length - 1]; };
     let tokR, tokT;
-    const TOK = !ART.icon_rabbit ? { s: 2.2, r: -22, t: 18 } : T.portrait() ? { s: 2.8, r: -56, t: 53 } : { s: 1.8, r: -36, t: 34 }; // 세로 화면은 지도 전체를 담느라 물러서므로 말을 더 크게 (토끼는 길 위, 거북이는 길 아래)
+    const TOK = !ART.icon_rabbit ? { s: 2.2, r: -22, t: 18 } : { s: 1.8, r: -36, t: 34 }; // 토끼는 길 위, 거북이는 길 아래 (2026-12-08: 세로도 물러서지 않으니 같은 크기)
     await scene('경주 지도', () => {
       if (!artBG(T, 'bg_map')) {
       sky(T, '#e9d3a8');
@@ -1255,11 +1374,14 @@
       const [rx, ry] = at(.08), [tx, ty] = at(.02);
       tokR.style.transform = `translate(${rx}px,${ry + TOK.r}px) scale(${TOK.s})`; tokT.style.transform = `translate(${tx}px,${ty + TOK.t}px) scale(${TOK.s})`;
       setRace(.08, .02, 0); bar.show(true);
-      if (ART.bg_map) camSnap(500, T.portrait() ? 245 : 280, fitZ(500)); // 그림 지도: 길이 위쪽에 있다
-      else camSnap(500, 280, fitZ(470)); // 세로 화면: 지도 전체가 보이게 물러선다
+      see([[20, 200]], null, 0); // 세로: 지도 전체를 줄여 담지 않고 출발 깃발(왼쪽)부터. 대사에 맞춰 결승 깃발까지 훑어 본다
     });
     const moveTok = (tok, f, dy, ms) => { const [x, y] = at(f); tok.style.transition = `transform ${ms}ms ease-in-out`; tok.style.transform = `translate(${x}px,${y + dy}px) scale(${TOK.s})`; };
+    let tourOn = true;
+    if (P()) (async () => { await sleep(1300); if (tourOn) see([[680, 1000]], null, 2600); })(); // 세로: 돌멩이·개울·언덕을 지나 결승 깃발까지 천천히
     await say('여기는 경주 지도예요. 돌멩이, 개울, 언덕을 지나 깃발까지!');
+    tourOn = false;
+    see([[20, 360]], null, 1300); // 세로: 다시 출발 쪽 말 둘에게
     moveTok(tokR, .3, TOK.r, 1200); setRace(.3, null, 1200); AudioFX.whoosh();
     await sleep(1300);
     moveTok(tokT, .04, TOK.t, 1200); setRace(null, .04, 1200);
@@ -1343,7 +1465,7 @@
       if (ART.leaf_blanket) el('image', { href: A(ART.leaf_blanket), x: -110, y: -70, width: 220, height: 129, filter: 'url(#pp)' }, blanket); // 그림 나뭇잎 이불
       else paper(blanket, [['path', { d: 'M-100 0 Q-40 -70 100 -10 Q40 60 -100 0 Z', fill: C.leaf }], ['path', { d: 'M-100 0 Q0 -10 100 -10 M-40 -4 L-10 -30 M0 -6 L30 -30 M-40 -4 L-10 20 M0 -6 L34 18', stroke: C.pine, 'stroke-width': 4, fill: 'none' }]]);
       dim = el('rect', { x: -300, y: -300, width: 1600, height: 1200, fill: '#2E2440', opacity: 0, 'pointer-events': 'none' }, T.fx);
-      if (T.portrait()) camSnap(390, 280, fitZ(290)); // 세로 화면: 이불과 토끼가 함께 보이게
+      see([[110, 330], rabbit], null, 0); // 세로: 나뭇잎 이불과 토끼가 함께
     });
     bar.show(true);
     await say('토끼를 푹 재워 줄까요?');
@@ -1357,6 +1479,7 @@
     const LULL1 = T.parseSong(LULL_SRC.a), LULL2 = T.parseSong(LULL_SRC.b);
     const lullVer = lullPick(); // 이번 판은 마림바나 피아노 (두 소절 같은 악기)
     const lullNote = i => { noteShape(T, aud.owl.x - 60 - (i % 6) * 30, aud.owl.y - 50, C.indigo); if (i % 3 === 0) aud.owl.wiggle(8, 500); };
+    see([aud.owl, rabbit], [[aud.owl.x - 240, aud.owl.x]], 1100); // 세로: 자장가 부르는 부엉이(음표는 왼쪽으로 퍼진다)와 토끼
     await say('부엉이가 자장가를 불러 줘요. 잘 들어 봐요.');
     await T.playMelody(LULL1, { beat: LULL_BEAT, voice: lullVoice(T, 'a', lullVer), onNote: lullNote });
     await sleep(400);
@@ -1367,6 +1490,7 @@
     // 자장가를 들으면 눈이 스르르 감긴다: 선 그림에는 감은 눈꺼풀이 없어(RABBIT_LIDS 끔) 눈 감은 잠 그림으로 바꾼다 (2026-11-02)
     rp.setEyes('closed');
     await say('부엉 부엉~ 토끼 눈이 스르르 감겨요.');
+    see([[180, 300], rabbit], null, 1100); // 세로: 하늘 왼쪽의 해님과 토끼
     await T.ask('마지막으로 해님을 톡! 구름이 해를 가려 줘요.', () => T.tap(sunG, { prompt: '해님을 톡 눌러 봐요!' }));
     AudioFX.swish();
     await tween(1200, t => { cloud.setAttribute('transform', `translate(${-420 + 420 * t} 0)`); dim.setAttribute('opacity', .22 * t); }, easeInOut);
@@ -1405,6 +1529,7 @@
         [[-38, -186, 17], [-33, -164, 12], [-40, -205, 11]].forEach(([cx, cy, r]) => el('circle', { cx, cy, r, fill: '#000' }, bite));
         sprite(T, el('g', { mask: 'url(#biteMask)' }, carrot), 'carrot_trophy', 164, 404);
         biteAt = [600, 190];
+        see([rabbit, [708, 872]], null, 0); // 세로: 1등 자리 토끼와 당근 트로피(790)를 한 화면에
         return;
       }
       const defs = el('defs', {}, T.world);
@@ -1442,6 +1567,7 @@
       el('rect', { x: -1200, y: -1200, width: 3400, height: 3000, fill: '#2E2440', opacity: .22 }, real);
       await T.anim(real, [{ opacity: 0 }, { opacity: 1 }], 700);
       real.setAttribute('opacity', 1);
+      see([[350, 690]], null, 1000); // 세로: 나무 아래 잠든 진짜 토끼(520) 쪽으로
       every(1000, () => floatText(T, 460, 230, 'Z', C.indigo, 34 + Math.random() * 14));
     }
     let sk2 = 0; every(1800, () => snore(T, sk2++ % 2));
@@ -1456,7 +1582,7 @@
         artBG(T, 'bg_grass_low');
         rock = artPiece(T, 'bg_grass_low', ['ellipse', { cx: 515, cy: 322, rx: 158, ry: 82 }]);
         turtleReset(); put(turtle, R9.x0, R9.y, R9.s);
-        if (T.portrait()) camSnap(300, 280, 1);
+        see([turtle], [[357, 673]], 0); // 세로: 거북이와 앞쪽 돌멩이
         bar.show(true); setRace(race.r, race.t, 0);
         return;
       }
@@ -1468,7 +1594,7 @@
       paper(T.world, [['ellipse', { cx: 300, cy: 420, rx: 26, ry: 14, fill: '#b3aca0' }], ['ellipse', { cx: 520, cy: 400, rx: 18, ry: 10, fill: '#b3aca0' }]]);
       rock = paper(T.world, [['path', { d: 'M580 482 Q570 380 660 350 Q760 330 810 400 Q840 450 820 482 Z', fill: '#9a948a' }], ['path', { d: 'M620 380 Q660 360 700 366', stroke: '#c9c2b6', 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round' }]]);
       turtleReset(); put(turtle, 150, 480, 1.6);
-      if (T.portrait()) camSnap(300, 280, 1);
+      see([turtle], null, 0);
       // 거북이 눈높이 전경: 커다란 풀잎·꽃·조약돌
       for (let i = 0; i < 5; i++) paper(T.fx, [['path', { d: `M${-40 + i * 34} 560 Q${-10 + i * 30} 300 ${30 + i * 26} ${120 + i * 30} Q${30 + i * 34} 330 ${10 + i * 34} 560 Z`, fill: i % 2 ? C.pine : C.leaf }]]);
       for (let i = 0; i < 4; i++) paper(T.fx, [['path', { d: `M${930 + i * 30} 560 Q${940 + i * 20} 320 ${900 + i * 28} ${140 + i * 36} Q${960 + i * 28} 330 ${960 + i * 30} 560 Z`, fill: i % 2 ? C.leaf : C.pine }]]);
@@ -1485,6 +1611,7 @@
     await T.ask('화면을 톡! 한 발 한 발 걸어요.', () => T.tap(wrap, { prompt: '화면을 톡 눌러 봐요!' })); // 한 번 누르면 나머지는 저절로 (2026-10-19)
     for (let i = 1; i <= 6; i++) { stepWalk(i); await sleep(420); }
     await sleep(500); tp.step(0);
+    see([turtle, [R9.top[0] - 180, R9.top[0] + 130]], null, 700); // 세로: 거북이와 돌멩이 전체
     await T.ask('어? 커다란 돌멩이예요! 돌멩이를 톡 해서 넘어가요!', () => T.tap(rock, { prompt: '돌멩이를 톡 눌러 봐요!' }));
     T.pop(...R9.pop, '영차!', C.pine);
     tp.tilt(-22); walk(1800, 200);
@@ -1517,7 +1644,7 @@
         fish.push(f);
       });
       turtleReset(); tp.swim(true); put(turtle, R10.x0, R10.y, 1.35);
-      if (T.portrait()) camSnap(270, 280, 1);
+      see([turtle], null, 0);
       bar.show(true);
     });
     let sw = every(160, () => tp.step(Math.random() < .5 ? 1 : 0));
@@ -1551,7 +1678,7 @@
       tree(T, T.bg, 960, 205, .7);
       }
       turtleReset(); tp.tilt(hill ? HILL.tilt : -18.6); put(turtle, ...hillAt(0));
-      if (T.portrait()) camSnap(290, 280, 1);
+      see([turtle], null, 0);
       if (!hill) paper(T.fx, [['path', { d: 'M-20 560 Q0 420 30 330 Q40 440 60 560 Z', fill: C.pine }], ['path', { d: 'M40 560 Q70 450 110 400 Q90 480 100 560 Z', fill: C.leaf }]]);
       bar.show(true);
     });
@@ -1611,16 +1738,19 @@
       paper(T.world, [['rect', { x: -10, y: 274, width: 1020, height: 12, fill: C.cream, stroke: C.gold, 'stroke-width': 3 }]]);
       /* 토끼 바로 아래를 가리키는 점선: 거북이가 이 줄을 지나는 순간이 '앞질렀다'는 뜻 */
       guide = el('path', { d: 'M500 292 V520', stroke: C.cream, 'stroke-width': 6, 'stroke-dasharray': '1 14', 'stroke-linecap': 'round', fill: 'none', opacity: .75 }, T.world);
-      if (T.portrait()) camSnap(500, 280, fitZ(480)); // 세로 화면: 토끼와 거북이가 함께 보이게 물러서 있는다 (거북이만 따라가면 토끼가 화면 밖으로 나간다)
+      see([rabbit], [turtle], 0); // 세로: 물러서지 않고 위 칸의 잠든 토끼부터. 대사에 맞춰 아래 칸 거북이로 옮긴다
       bar.show(true);
     });
     const zzz2 = () => every(1100, () => floatText(T, rabbit.x - 40, rabbit.y - 150, 'Z', C.indigo, 28));
     zzz2(); let sk3 = 0; every(1800, () => snore(T, sk3++ % 2));
+    let tipGo = false; // 살금살금이 시작되면 아래 '거북이로 옮기기'는 하지 않는다(그 사이 시점은 걸음마다 따라간다)
+    if (P()) setTimeout(() => { if (!tipGo) see([turtle], [rabbit], 1200); }, 1500); // 세로: '아래에는 거북이!'에 맞춰
     await say('위에는 쿨쿨 자는 토끼, 아래에는 거북이!');
     await say('쉿, 조용히 지나가요~ 살금살금.');
-    sfx('tiptoe_pizz', .8);
+    sfx('tiptoe_pizz', .8); tipGo = true;
     for (let i = 0; i < 5; i++) {
       tp.step(i % 2); T.tone(880 + (i % 2) * 110, .08, { type: 'triangle', vol: .12 });
+      see([[110 + (i + 1) * 150 - 110, 110 + (i + 1) * 150 + 120]], [rabbit], 700, { skip: [turtle] }); // 세로: 살금살금 거북이를 따라가며 토끼 아래를 지나는 순간을 함께
       if (i === 2) setTimeout(() => { guide.animate([{ opacity: .75, strokeWidth: 6 }, { opacity: 1, strokeWidth: 16 }, { opacity: .75, strokeWidth: 6 }], { duration: 700 }); }, 380); // 거북이가 토끼 바로 아래를 지나는 순간
       await turtle.move(110 + (i + 1) * 150, 472, 700, 'ease-in-out');
       setRace(null, .55 + (i + 1) * .04, 600);
@@ -1641,6 +1771,7 @@
         paper(T.bg, [['rect', { x: -300, y: 490, width: 1600, height: 100, fill: C.grass }]]);
       }
       seat([['rooster', 500, 474, 2.1]]);
+      see([aud.rooster], null, 0);
       bar.show(true); setRace(race.r, .9, 0);
     });
     await say('해가 뉘엿뉘엿 지고 있어요.');
@@ -1655,8 +1786,10 @@
       el('text', { x: 310, y: 110, 'text-anchor': 'middle', 'font-size': 80, fill: C.bean, stroke: '#fff', 'stroke-width': 10, 'paint-order': 'stroke', 'font-family': "'Pretendard Variable', Pretendard, sans-serif", text: T.tr('앗!') }, svg);
     }, { sfx: 'hop', hold: 2200 }));
     // 컷이 끝나면 무대에도 깬 토끼가 있다: 닭은 왼쪽으로 비켜서고, 토끼는 놀란 얼굴로 닭 쪽을 본다 (2026-11-02)
-    aud.rooster.move(330, 474, 600);
+    const roosterAside = aud.rooster.move(330, 474, 600);
     rabbitReset(); rp.setEyes('wide'); faceL(rabbit); put(rabbit, 720, 486, 1.3); rabbit.hop(40, 400);
+    see([rabbit], null, 600, { skip: [aud.rooster] }); // 세로: 벌떡 일어난 토끼(720) 쪽으로
+    roosterAside.then(() => see([rabbit], null, 500)); // 비켜선 닭(330)이 화면 끝에 반만 걸리지 않게 다 넣거나 다 뺀다
     await say('토끼가 벌떡 일어났어요! "앗, 내가 잠들었네!"');
     bar.pulse('t');
     await say('막대를 봐요! 거북이가 결승선 코앞이에요!');
@@ -1687,6 +1820,7 @@
       turtleReset(); put(turtle, 540, 476, 1.5);
       rabbitReset(); rp.pose('run'); put(rabbit, -200, 472, 1);
       ({ top: tapeTop, bot: tapeBot, snap: tapeSnap } = tapeArt(T));
+      see([turtle], [[760, 820]], 0); // 세로: 거북이와 결승 테이프
       bar.show(true); setRace(.6, .92, 0);
     });
     KINDS.forEach((k, i) => setTimeout(() => aud[k].cheer(i % 3 ? '' : null, true), i * 120));
@@ -1710,6 +1844,7 @@
     // 대사와 함께 토끼가 왼쪽 밖에서 달려 들어온다 (거북이 뒤까지, 2026-11-02)
     AudioFX.whoosh(); speedLines(T, 8, 600);
     const rIn = rabbit.move(250, 472, 1600, 'ease-out');
+    see([[250 - 80, 250 + 80], turtle], null, 1400); // 세로: 달려 들어오는 토끼와 한 발 남은 거북이
     await say('토끼가 쌩쌩 달려와요! 거북이는 딱 한 발 남았어요.');
     await rIn;
     await T.ask('거북이를 톡! 마지막 한 발!', () => T.tap(turtle.pos, { prompt: '거북이를 톡 눌러서 마지막 한 발!' }));
@@ -1719,7 +1854,7 @@
       elfx('el_ribbon_snap', .9); AudioFX.pop(); T.pop(790, 330, '골인!', C.bean); tapeSnap();
       tween(500, t => { tapeTop.setAttribute('transform', `rotate(${-70 * t} 790 376)`); tapeBot.setAttribute('transform', `rotate(${70 * t} 790 476)`); });
     }, 1150);
-    follow(640, 2000); // 세로 화면: 결승선 쪽으로
+    see([[650 - 140, 650 + 140], [760, 820]], [[430 - 80, 430 + 80]], 2000); // 세로: 결승선으로 가는 거북이·끊어지는 테이프, 뒤따르는 토끼
     await Promise.all([turtle.move(650, 476, 2000, 'ease-out'), rabbit.move(430, 472, 2100, 'ease-out')]);
     setRace(.95, 1, 500);
     rp.pose('stand');
@@ -1751,14 +1886,17 @@
       } else paper(T.world, [['rect', { x: 410, y: 400, width: 180, height: 100, fill: C.gold }], ['text', { x: 500, y: 470, 'text-anchor': 'middle', 'font-size': 56, fill: C.cream, 'font-family': "'Pretendard Variable', Pretendard, sans-serif", text: '1' }]]);
       turtleReset(); put(turtle, 490, 402, 1.25);
       rabbitReset(); put(rabbit, 150, 500, 1);
-      racc = actor(T.world, 860, 500, g => drawRaccoon(T, g), { scale: ART.raccoon ? .9 : .95 });
+      racc = raccA = actor(T.world, 860, 500, g => drawRaccoon(T, g), { scale: ART.raccoon ? .9 : .95 });
+      see([rabbit, turtle], null, 0); // 세로: 2등 자리로 올 토끼와 1등 자리 거북이부터
       if (ART.medal) { medal = el('g', { transform: 'translate(730 420)' }, T.world); sprite(T, medal, 'medal', 100, 130, { dy: 56 }); return; } // 그림 메달 (리본 위끝~메달 아래끝이 임시 도형과 같은 자리)
       medal = paper(T.world, [['path', { d: 'M-30 -70 L0 -10 L30 -70', stroke: C.persimmon, 'stroke-width': 12, fill: 'none' }], ['circle', { cx: 0, cy: 10, r: 44, fill: C.gold, stroke: '#b98f4a', 'stroke-width': 6 }],
         ['text', { x: 0, y: 28, 'text-anchor': 'middle', 'font-size': 48, fill: C.bean, 'font-family': "'Pretendard Variable', Pretendard, sans-serif", text: '1' }]], { transform: 'translate(730 420)' });
     });
     await say('시상식이에요! 응원하던 친구들이 파도타기를 해요.');
+    if (P()) setTimeout(() => see([[640, 900]], null, 1400), 1100); // 세로: 파도타기가 오른쪽 자리로 넘어갈 때 따라간다
     for (let w = 0; w < 2; w++) for (const k of KINDS) { const a = aud[k]; a.stand(); T.tone(400 + KINDS.indexOf(k) * 60, .12, { type: 'triangle', vol: .12 }); setTimeout(() => a.sit(), 350); await sleep(140); }
     await sleep(400);
+    see([turtle, [680, 780]], [racc], 1100); // 세로: 메달과 거북이, 너구리 심판은 되도록
     await T.ask('메달을 톡! 거북이 목에 걸어 줘요.', () => T.tap(medal, { prompt: '반짝반짝 메달을 톡 눌러 봐요!' }));
     AudioFX.jingle();
     await tween(900, t => medal.setAttribute('transform', `translate(${730 + (563 - 730) * t} ${420 + (374 - 420) * t - Math.sin(t * Math.PI) * 120}) scale(${1 - .65 * t})`), easeInOut);
@@ -1766,6 +1904,7 @@
     AudioFX.ding(); T.confetti();
     await say('반짝반짝, 금메달이에요!');
     rabbit.hop(10, 300);
+    see([[330 - 80, 330 + 80], turtle], null, 1200, { skip: [rabbit] }); // 세로: 다가오는 토끼와 거북이
     await rabbit.move(330, 500, 1200);
     rp.congrats && rp.congrats(true); // 손을 내밀어 축하하는 그림
     await say('토끼가 다가와 말했어요.');
@@ -1780,7 +1919,7 @@
     await scene('숲속 잔치', () => {
       if (artBG(T, 'bg_party')) { // 그림: 초롱·깃발·작은 무대가 있는 저녁 숲 잔치 — 모두 모래빛 마당(y 380~500) 위에
         seat([['rooster', 190, 388, .75], ['sheep', 320, 388, .75], ['cat', 680, 388, .75], ['owl', 810, 388, .75],
-          ['duck', 140, 488, .95], ['cow', 270, 488, .95], ['pig', 730, 488, .95], ['dog', 860, 488, .95]].map(([k, x, y, s]) => [k, PX(x, .72), y, s]));
+          ['duck', 140, 488, .95], ['cow', 270, 488, .95], ['pig', 730, 488, .95], ['dog', 860, 488, .95]]);
       } else {
       sky(T, '#1c2550');
       el('circle', { cx: 880, cy: 90, r: 40, fill: C.cream }, T.bg);
@@ -1792,12 +1931,12 @@
           el('circle', { cx: x, cy: y + 14, r: 22, fill: C.amber, opacity: .25 }, T.bg); paper(T.bg, [['rect', { x: x - 10, y: y, width: 20, height: 28, rx: 9, fill: [C.amber, C.persimmon, C.gold][i % 3] }]]); }
       });
       seat([['rooster', 150, 340, .75], ['sheep', 320, 340, .75], ['cat', 680, 340, .75], ['owl', 850, 340, .75],
-        ['duck', 100, 520, .95], ['cow', 260, 520, .95], ['pig', 740, 520, .95], ['dog', 900, 520, .95]].map(([k, x, y, s]) => [k, PX(x, .72), y, s]));
+        ['duck', 100, 520, .95], ['cow', 260, 520, .95], ['pig', 740, 520, .95], ['dog', 900, 520, .95]]);
       }
-      camSnap(500, 280, fitZ(400 * .72 + 70)); // 세로 화면: 모두 보이게
       KINDS.forEach(k => show(aud[k].parts.instr, 1));
       rabbitReset(); put(rabbit, 420, 480, .95);
       turtleReset(); tp.wearMedal(true); put(turtle, 580, 486, 1.15);
+      see([rabbit, turtle], null, 0); // 세로: 물러서지 않고 가운데 주인공 둘부터
     });
     T.finale();
     await say('밤이 되었어요. 숲속 잔치가 열렸어요!');
@@ -1819,11 +1958,13 @@
     await T.playMelody(MARCH, { beat: .17, voice: marchVoice, onNote: marchHop });
     await sleep(500);
     // 한 번 톡 하면 나머지는 저절로 함께 연주 (음마다 누르던 followMelody 는 너무 힘들어서 뺌 — 2026-11-01)
+    see([cast.pig], [rabbit, turtle], 1000); // 세로: 누를 돼지와 주인공 둘
     await T.ask('이번에는 친구들을 톡톡 눌러서 같이 연주해요!', () => T.tap(cast.pig.pos, { prompt: '이번에는 친구들을 톡톡 눌러서 같이 연주해요!' }));
     await sleep(300);
     bgmDip(7); // 친구들 연주 동안 배경 음악은 비켜 준다
     T.playMelody(MARCH, { beat: .17, voice: marchVoice, onNote: i => { marchHop(i); if (MARCH[i][1] >= 4) ['pig', 'dog', 'rooster', 'turtle', 'owl', 'cat'].forEach(k => cast[k].hop(30, 380)); } });
-    await sleep(5800);
+    if (P()) { await sleep(2400); see([[90, 380]], null, 1400); await sleep(3400); } else await sleep(5800); // 세로: 함께 연주하는 왼쪽 친구들도 보여 준다
+    see([rabbit, turtle], null, 1100);
     AudioFX.sfx('cheer', .6);
     T.confetti();
     stopLoops(); stopAmb();
@@ -1879,12 +2020,13 @@
       });
     };
     /* nodes가 모두 보이게 카메라를 옮긴다 (세로 화면에서만) */
-    T.fitTo = async (nodes, { dur = 600, pad = 22, minZ = .5 } = {}) => {
+    T.fitTo = async (nodes, { dur = 600, pad = 22, minZ = 1 } = {}) => { // 2026-12-08: 물러서지(전체 축소) 않고 옆으로만
       if (!portrait()) return;
       nodes = [].concat(nodes).filter(inCam); if (!nodes.length) return;
       const b = worldBox(nodes); if (!b) return;
       const vw = api.viewWidth(), c = api.camera, vert = c.z > 1.001; // z ≤ 1이면 세로는 늘 무대 전체가 보인다
       const hx = vw / 2 / c.z, hy = 280 / c.z;
+      if (b.x1 - b.x0 + 2 * pad > 2 * hx) return; // 2026-12-08: 화면보다 넓은 상자(배경 그림을 오려 낸 돌멩이처럼 잘림 상자가 무대 전체인 조각)는 옮기지 않는다 — 누르기 전 시점은 동화가 see 로 맞춘다
       if (b.x0 - pad >= c.x - hx && b.x1 + pad <= c.x + hx && (!vert || (b.y0 - pad >= c.y - hy && b.y1 + pad <= c.y + hy))) return;
       const z = Math.max(minZ, Math.min(c.z, vw / 2 / ((b.x1 - b.x0) / 2 + pad), vert ? 280 / ((b.y1 - b.y0) / 2 + pad) : 9));
       const nx = vw / 2 / z, ny = 280 / z;
