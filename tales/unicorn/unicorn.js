@@ -5,7 +5,8 @@
    그래서 아이는 왼쪽, 동물은 오른쪽에 두고 서로 마주 본다. 도망·이동하는 인물은 가는 쪽을 본다(뒤집기).
    시안(목업) 모드: 그림 파일이 없으면 같은 크기·자리에 종이 자리표시(색 도형 + 한글 이름표)를 그린다. 파일(assets/v3w/uc_*.webp)이 생기면 코드를 고치지 않아도 그림으로 바뀐다
    (ASP 는 preload 가 실제 비율로 덮어쓴다; HT 는 같은 부위 폭으로 다시 잰다 — 아래 '그림 도착 뒤 맞출 것').
-   세로(390x844): 보이는 폭이 약 260 이라 장면 전체를 PS 배로 줄여(원근) 한 화면에 담는다. 월드와 효과 층에 같은 변환을 건다(setView).
+   세로(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동'): 옛 세로 전용 좌표 X(가로, 세로)와 월드 축소(PS 배)는 없앴다.
+   인물·소품은 가로와 같은 자리·크기에 두고, 세로에서 보이는 무대 폭(폰 약 500~630, 아이패드 약 780)만큼 카메라를 사건 쪽으로 옮긴다(see, 본보기 tales/elves_shoemaker).
    2026-10-22 연출 재기획 그림 반영: 배경 uc_bg2_* · 다현이 공주 옷 uc_kid2_* · 컷 uc_cut2_* · 숨은 유니콘은 장소별 전신 자세 + 가리는 물체(z 순서, 반투명 없음)
    · 중간 소품 uc_mid_* · 앞 가림 조각 uc_fg_*. 옛 uc_hint_*·uc_prop_waterfall·uc_bg_*·uc_kid_*·uc_cut_* 는 쓰지 않는다(파일만 둠, 자리표시 함수에 이름이 남아 있음).
    z 순서: 배경 → 중간 소품 → 숨은 유니콘 → 가림 → 인물 → 앞 가림. 남은 확인: 사슴 가시 자리 THORN, 말 입·간식 자리 */
@@ -292,38 +293,79 @@
     const say = async text => { await T.say(text); await sleep(GAP); };
     const vo = k => { const u = Narrator.voiceLine(k); return u && AudioFX.voice(u); };
     const voWait = async k => { const p = vo(k); if (p) await Promise.race([p, sleep(4000)]); };
-    let P = T.viewWidth() < 990;                   // 세로 화면(보이는 폭 약 260)
-    /* 화면을 돌리면 다음 장면부터 그 방향 배치로 그린다(2026-10-28: 세로로 시작해 가로로 돌린 폰에서 세로 배치가 남아 폭포·가지·덤불이 어긋남) */
+    let P = T.viewWidth() < 990;                   // 세로 화면(고르기 꽃 자리만 세로용 두 줄을 쓴다)
     const refreshP = () => { P = T.viewWidth() < 990; };
-    const card = (t, fn, f) => T.sceneCard(t, () => { refreshP(); fn(); }, f);
-    const X = (l, p) => (P ? p : l);
-    let VX = { lx: 500, ps: 1 };
+    /* 장면 시작 시점(home): 장면 배치 함수가 home(꼭, 되도록) 으로 적어 두면, 책장 넘김 안(시간 0)이나 이어 가기(cont) 뒤에 그 시점으로 옮긴다 */
+    let HOME = null;
+    const home = (must, want = null, o = {}) => { HOME = [must, want, o]; };
+    const card = (t, fn, f) => T.sceneCard(t, () => { refreshP(); HOME = null; fn(); if (HOME) see(HOME[0], HOME[1], 0, HOME[2]); }, f);
     /* 같은 배경 이어 가기(2026-10-29 사용자: '같은 배경인데 왜 책장이 넘어가지?'): CONT 동안 scene() 은 배경을 지우지 않고,
-       화면 틀·카메라는 CONT_MS 동안 부드럽게 옮긴다. curKey = 지금 깔린 배경 */
+       카메라는 CONT_MS 동안 부드럽게 옮긴다(cont 가 home 시점으로). curKey = 지금 깔린 배경 */
     let CONT = false, CONT_MS = 700, curKey = null;
-    /* 장면 시작: 세로에서는 월드·효과 층을 ps 배로 줄여 landscape 좌표 lx 가 화면 가운데에 오게 한다 */
-    const setView = (lx, ps = .75) => {
+    /* 장면 시작: 월드·효과 층은 변환 없이(가로와 같은 자리·크기), 카메라는 무대 전체(세로는 home 이 곧 사건 쪽으로 옮긴다) */
+    const setView = () => {
       T.fx.style.pointerEvents = 'none';
-      const old = VX; VX = { lx, ps };
-      const t = P ? `translate(500 ${FL}) scale(${ps}) translate(${-lx} ${-FL})` : '';
-      [T.world, T.fx].forEach(g => (t ? g.setAttribute('transform', t) : g.removeAttribute('transform')));
-      if (CONT && P && (old.lx !== lx || old.ps !== ps)) {
-        const css = v => `translate(500px, ${FL}px) scale(${v.ps}) translate(${-v.lx}px, ${-FL}px)`;
-        [T.world, T.fx].forEach(g => g.animate([{ transform: css(old) }, { transform: css(VX) }], { duration: CONT_MS, easing: 'ease-in-out' }));
+      [T.world, T.fx].forEach(g => g.removeAttribute('transform'));
+      T.bg.style.transform = '';
+      if (!CONT) camSnap(500, 280, 1);
+    };
+    /* ---- 세로 시점 see(꼭, 되도록, 시간) — 본보기 tales/elves_shoemaker 의 P·spanOf·union·seeAt·seeCZ·see 를 옮겨 왔다 ----
+       '꼭'(인물·[왼, 오] 범위·x 숫자)이 모두 화면 안에 들어오게 하고, 남는 폭은 '되도록' 쪽으로 기울인다. 확대 1 그대로 옆으로만(전체 축소 없음).
+       다른 인물이 화면 끝에 반만 걸리면 다 넣거나 다 뺀다(SEEALL: 인물만. 숨은 유니콘·구름·가림 조각 같은 큰 소품은 반 걸림을 따지지 않는다).
+       가로(meet)에서는 아무것도 하지 않는다. 읽어 주기에서 화면이 꺼져 있으면 바로 옮긴다(기다리지 않음) */
+    const Pnow = () => T.viewWidth() < 990;
+    const VPAD = 6;
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.look && it.pos && it.pos.isConnected && it.pos.style.display !== 'none' && (!other || +getComputedStyle(it.pos).opacity > .05)) { const hw = (it.w || 80) * (it.scale || 1) / 2; return [it.x - hw, it.x + hw]; }
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    let lastSee = null, SEEALL = () => [];
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? (union([...must, ...want]) || M) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      const others = SEEALL().filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
       }
-      camAt(500, 280, 1);
-      bgZoom(0);
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      lastSee = [must, want, o];
+      if (!Pnow()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      if (/camlog/.test(location.search)) (window.__ucCam = window.__ucCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want), t: Date.now() });   // 검수용(?camlog=1)
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (T.reading() && document.hidden)) { camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, 280, z, dur).finally(() => { camBusy--; });
     };
-    /* 세로 '진짜 유니콘'(2026-10-29 사용자: 크림색 여백 삭제): 카메라를 .6 배로 물려 달까지 보이면 배경 그림 위아래 밖(크림)이 보인다.
-       배경 층만 달(878, 280) 기준으로 1.6 배 키워 보이는 높이(약 -187~747)를 덮고, 달·무리가 오른쪽 끝에 잘리지 않게 770 으로 옮긴다. 달 무리(halo)도 배경 층이라 같이 커진다 */
-    let bgZ = 0;
-    const bgZoom = z => {
-      z = P ? z : 0; if (z === bgZ) return;
-      const css = v => (v ? `translate(770px, 280px) scale(${v}) translate(-878px, -280px)` : 'none');
-      if (CONT) T.bg.animate([{ transform: css(bgZ) }, { transform: css(z) }], { duration: CONT_MS, easing: 'ease-in-out' });
-      T.bg.style.transform = css(z); bgZ = z;
-    };
-    const camAt = (x, y, z) => (CONT ? T.camTo(x, y, z, CONT_MS) : camSnap(x, y, z));
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (Pnow()) { if (lastSee) { const v = seeCZ(...lastSee); camSnap(v.c, 280, v.z); } } else camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
+    /* 누르는 영역: 세로 화면에서 짧은 변 86px 이상(무대 1단위가 화면 몇 px 인지 잰다). 가로는 예전 값 그대로 */
+    const UPX = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; return /meet/.test(sv.getAttribute('preserveAspectRatio') || '') ? Math.min(r.width / 1000, r.height / 560) : Math.max(r.width / 1000, r.height / 560); } catch (e) { return 1; } };
     /* 소리 큐: 놀이에서만 만화 소리, 읽어 주기에서는 장면 시작 배경 소리(낮은 볼륨·4초 이내)만 */
     const amb = (name, v = .28, d = 4) => { try { const rd = T.reading(); AudioFX.ambient(name, { vol: rd ? Math.min(v, .18) : v, dur: rd ? Math.min(d, 4) : d }); } catch (e) { /* 소리 없이 */ } };
     /* 맨 끝 축하 음악(2026-10-31 사용자 지시): Pixabay 녹음 finale_fairy(9.5초, sounds/CREDITS.md). 내레이션 동안은 엔진이 자동으로 낮춘다(ambient 덕킹). 곡 끝까지 기다렸다가 끝 처리 */
@@ -361,24 +403,16 @@
     };
     const SCENE_AMB = { uc_bg2_hill: 'birds_chirp_1', uc_bg2_night_forest: 'crickets_night_1', uc_bg2_waterfall: 'waterfall', uc_bg2_moon_night: 'crickets_night_2' };
     /* 돌려주는 값: 같은 배경을 이어 가면 true (배경·폭포 물보라·배경 소리를 그대로 둔다) */
-    const scene = (key, lx, ps) => {
-      if (CONT && key === curKey) { setView(lx, ps); return true; }
+    const scene = key => {
+      if (CONT && key === curKey) { setView(); return true; }
       curKey = key;
-      try { AudioFX.stopAmbient(.5); } catch (e) { /* */ } T.clear(); bgImage(T, key); setView(lx, ps); if (SCENE_AMB[key]) amb(SCENE_AMB[key], key === 'uc_bg2_waterfall' ? .22 : .28);
+      try { AudioFX.stopAmbient(.5); } catch (e) { /* */ } T.clear(); bgImage(T, key); setView(); if (SCENE_AMB[key]) amb(SCENE_AMB[key], key === 'uc_bg2_waterfall' ? .22 : .28);
       return false;
     };
-    /* 세로 화면: 가지처럼 화면 밖에서 들어오는 조각을 보이는 가장자리 너머(over 화면 px)에 붙인다(기기마다 보이는 폭이 달라 계산). 가로는 그대로 x */
-    const edgeX = (a, side, x, over = 24) => {
-      if (!P) return x;
-      const vw = T.viewWidth(), sw = a.w * a.scale * VX.ps;
-      const sx = side === 'left' ? 500 - vw / 2 - over + sw / 2 : 500 + vw / 2 + over - sw / 2;
-      return VX.lx + (sx - 500) / VX.ps;
-    };
-    /* 별빛 숲 큰 나무: 그림 위끝이 잘린 둥치라 화면 위로 넘어가야 한다. 세로는 월드가 .65 배라 위끝이 하늘에 보였다(2026-10-28 '나무 잘려있음') → 화면에서 가로와 같은 크기(1/.65)로 */
-    const trunkAt = () => { if (P) { put(T, FG.tree_trunk, 278, FL + 40, { s: 1 / VX.ps }); } else put(T, FG.tree_trunk, 70, FL + 40); };
-    const pineAt = () => { put(T, FG.pine_branch, 900, 210); if (P) FG.pine_branch.place(edgeX(FG.pine_branch, 'right', 900), 210); };   // 가지 밑동(그림 오른쪽 위)이 화면 오른쪽 밖
-    const follow = (x, ms = 800) => (P ? T.camTo(500 + (x - VX.lx) * VX.ps, 280, 1, ms) : Promise.resolve());
-    const H = n => (P ? n / VX.ps : n);               // 화면 크기를 지키는 누르는 자리
+    /* 별빛 숲 큰 나무(위끝이 잘린 둥치)·솔가지: 가로와 같은 자리·크기(세로도 월드를 줄이지 않으므로 둥치 위끝은 화면 위 밖, 가지 밑동은 무대 오른쪽 밖) */
+    const trunkAt = () => put(T, FG.tree_trunk, 70, FL + 40);
+    const pineAt = () => put(T, FG.pine_branch, 900, 210);
+    const H = n => (P ? Math.max(n, 86 / UPX()) : n);   // 세로에서 화면 86px 이상(가로는 예전 값 그대로)
     AudioFX.preloadSfx(['finale_fairy', 'paper_down', 'paper_up', 'swish', 'whoosh', 'knock', 'sparkle', 'tada', 'step_grass', 'pop', 'cushion', 'ding', 'birds_chirp_1', 'crickets_night_1', 'crickets_night_2', 'waterfall', 'question', 'ding_glock', 'boing', 'stomach_growl', 'horse_neigh_1', 'harp_gliss', 'shimmer', 'intro_unicorn_guitar', 'party_horn', 'pull_pop', 'chime_up', 'classical_brahms_lullaby_box']);
     /* 클래식 한 토막(2026-10-31 사용자 지시): sounds/sfx/classical_<곡>.mp3 18초, CREDITS.md. 내레이션 동안 엔진이 자동으로 낮춘다(ambient 덕킹). 장면이 바뀌면 이 동화의 배경 소리 정리가 같이 끈다 */
     const classical = n => { try { const o = { vol: T.reading() ? .2 : .27, loop: false, fadeIn: .6, dur: 18 }; if (!AudioFX.ambient('classical_' + n, o)) setTimeout(() => { try { AudioFX.ambient('classical_' + n, o); } catch (e) { /* 무시 */ } }, 900); } catch (e) { /* 무시 */ } };
@@ -403,10 +437,14 @@
     const thorns = [0, 1, 2].map(() => prop(T, 'uc_prop_thorn'));
     /* 중간 소품(P1)·앞 가림 조각(P2b·P4): 누름을 받지 않는다 */
     const deco = k => { const a = prop(T, 'uc_' + k); a.pos.style.pointerEvents = 'none'; return a; };
-    const home = deco('mid_sheep_home'), cbush = deco('mid_bush_corner'), halo = deco('mid_moon_halo');
+    const sheepHome = deco('mid_sheep_home'), cbush = deco('mid_bush_corner'), halo = deco('mid_moon_halo');
     const FG = Object.fromEntries(['grass_flowers', 'cloud_hill', 'cloud_bank', 'cloud_wisp', 'tree_trunk', 'pine_branch', 'spray2', 'bare_branch', 'fern_night'].map(k => [k, deco('fg_' + k)]));
-    const ALL = [kid, uni, sheep, deer, horse, ...Object.values(flowers), cloud, bush, rainbow, basket, bands, ...thorns, home, cbush, halo, ...Object.values(FG)];
+    const ALL = [kid, uni, sheep, deer, horse, ...Object.values(flowers), cloud, bush, rainbow, basket, bands, ...thorns, sheepHome, cbush, halo, ...Object.values(FG)];
     ALL.forEach(hide);
+    /* 반 걸림을 따지는 인물: 숨은 유니콘(가림 뒤 뿔·꼬리만 보임)은 빼고, 서 있는 유니콘만 넣는다 */
+    SEEALL = () => [kid, sheep, deer, horse, ...(uni.cur === 'stand' || uni.cur === 'back' ? [uni] : [])];
+    /* 숨은 유니콘의 보이는 조각 자리(월드 x 범위, 가로 그림에서 잰 값) */
+    const PEEK = { tree: [88, 182], cloudHill: [640, 950] };
     T.faceArt({ sheep: '../../assets/v3w/uc_sheep_face.webp', deer: '../../assets/v3w/uc_deer_face.webp', horse: '../../assets/v3w/uc_horse_face.webp', uni: '../../assets/v3w/uc_uni_face.webp', kid: '../../assets/v3w/' + art('uc_kid2_face') + '.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
     T.director(null);
     /* 같은 배경에서 다음 장면으로 이어 가기 (책장 넘김 없음). fn = 그 장면의 배치(scene() 포함).
@@ -417,9 +455,12 @@
     const cont = async (fn, { keep = [], walk = [], ms = 700 } = {}) => {
       const was = new Map(ALL.map(a => [a, { vis: a.pos.isConnected && a.pos.style.display !== 'none' && a.pos.style.opacity !== '0', x: a.x, y: a.y }]));
       ALL.forEach(hide);
-      CONT = true; CONT_MS = ms;
+      CONT = true; CONT_MS = ms; HOME = null;
       try { fn(); } finally { CONT = false; }
       const now = a => a.pos.isConnected && a.pos.style.display !== 'none';
+      /* 세로 시점: 자리를 지킬 인물은 지금 자리로 되돌린 뒤, 걸어갈 인물은 도착 자리로 재서 home 시점으로 같이 옮긴다 */
+      keep.forEach(a => { const w = was.get(a); if (w && w.vis && now(a)) a.place(w.x, w.y); });
+      if (HOME) see(HOME[0], HOME[1], Math.max(ms, 900), HOME[2]);
       const ph1 = [], swap = [];
       for (const a of ALL) {
         const w = was.get(a), n = now(a);
@@ -453,13 +494,14 @@
 
     /* ================= 읽어 주기 (docs/READ_MODE.md): read_script_el.json 의 동사 → 아래 놀이판 연출을 감싼 얇은 함수 =================
        set 은 놀이판의 그 장면 자리·자세·가림 조각을 그대로 놓는다(같은 배경이 두 번 나오면 나온 순서로 구분: hill1·hill2 …).
-       그래서 set 직후(T.readInstant()) enter 의 at·look·fg 동사는 놓여 있는 것을 건드리지 않는다. 세로 화면 x 는 놀이판 값(PMAP)으로 바꾼다. */
+       그래서 set 직후(T.readInstant()) enter 의 at·look·fg 동사는 놓여 있는 것을 건드리지 않는다. 세로도 가로와 같은 x 를 쓰고(옛 PMAP 없앰, 2026-12-08), 시점만 옮긴다(home·follow·걷기). */
     const inst = () => T.readInstant();
     const rGift = flowers.red, RCLOUD_TOP = FL - 170, RMANE = () => [-uni.w * .14, -uni.h * .64];
     /* 11장 꽃 꽂기 (2026-11-02 싱크): 다현이가 유니콘 코앞까지 걸어가 바구니를 내려놓고, 바구니에서 꽃을 꺼내 손을 뻗어 갈기에 꽂는다
        (옛: 멀리 선 채 허공에서 꽃이 날아가고 바구니가 없었다). alive() 가 거짓이면(장면이 넘어감) 멈춘다 */
     const giveFlower = async (g, alive = () => true) => {
       kid.look('walk', 'right'); sfx('paper_up', .4);
+      see([[uni.x - 315, uni.x - 115], uni], null, 900);   // 세로: 걸어갈 자리·바구니 놓을 자리·유니콘
       await kid.move(uni.x - 185, FL, 900, 'ease-in-out'); if (!alive()) return false;
       kid.look('stand');
       put(T, basket, kid.x - 95, FL, { look: 'a' }); fadeIn(basket, 300);
@@ -471,12 +513,27 @@
       return alive();
     };
     const SHORT = { uc_bg2_hill: 'hill', uc_bg2_cloudland: 'cloudland', uc_bg2_night_forest: 'forest', uc_bg2_waterfall: 'waterfall', uc_bg2_dusk_road: 'dusk', uc_bg2_moon_night: 'moon' };
-    const PMAP = {
-      hill1: { 520: 400 }, cloudland1: { 470: 400 }, cloudland2: { 560: 420, 660: 520, 700: 560, 790: 640, 880: 700 }, forest1: { 400: 455 },
-      waterfall2: { 310: 290 }, dusk1: { 430: 380 }, moon1: { 500: 440, 430: 500, 830: 690, 700: 640, 930: 760, 760: 640 }, moon2: { 585: 705 },
-    };
     let rTag = '', rTok = 0, rPicked = false; const rSeen = {};
-    const px = x => (P && PMAP[rTag] && PMAP[rTag][x] != null ? PMAP[rTag][x] : x);
+    const px = x => x;   // 옛 세로 좌표 바꾸기(PMAP)는 없앴다: 가로 x 그대로
+    /* 장면마다 같은 시점 잡기(놀이·읽어 주기 같이 씀) */
+    const VIEW = {
+      hill: () => home([kid, basket], [470]),
+      cloudland1: () => home([cloud, sheep], [kid]),
+      cloudland2: () => home([kid, sheep]),
+      forest: kidX => home([PEEK.tree, [kidX - 71, kidX + 71]], [deer]),
+      forest2: () => home([kid, deer], [PEEK.tree]),
+      waterfall: kidX => (kidX < 150 ? home([horse], [[kidX - 71, kidX + 71]]) : home([[kidX - 71, kidX + 71]], [horse])),   // 6장 첫머리: 말을 온전히(아이는 곧 왼쪽에서 걸어 들어온다), 그 뒤 아이·말
+      dusk: () => home([kid]),
+      moon1: () => home([kid, [607, 883]]),
+      moon2: () => home([kid, uni], [[699, 1000]]),
+      hill2: () => home([kid, uni]),
+    };
+    /* 읽어 주기 follow:x,ms (대본의 옛 세로 카메라 동사) → 그 순간 봐야 할 것으로 */
+    const RFOL = {
+      'cloudland2:660': () => [[[489, 780]], [sheepHome]], 'waterfall1:840': () => [[[517, 925]]], 'waterfall1:420': () => [[kid, horse]],
+      'waterfall2:840': () => [[[700, 960]]], 'waterfall2:420': () => [[kid], [horse]], 'dusk1:430': () => [[[364, 496]]],
+      'moon1:430': () => [[[434, 566], [607, 900]]], 'moon1:545': () => [[[434, 566], [607, 900]]],
+    };
     const num = s => { s = String(s).trim(); const m = /^FL([+-]\d+)?$/.exec(s); return m ? FL + (m[1] ? +m[1] : 0) : +s; };
     const aft = (a, fn) => { const p = a._mv; return p ? p.then(fn) : fn(); };
     const rwalk = (a, x, y, ms, ease = 'linear') => {   /* 걷기는 기다리지 않는다(말하는 동안 걷는다). 같은 배우의 다음 동사가 끝나기를 기다린다 */
@@ -485,6 +542,8 @@
       const p = (async () => { await (ease === 'linear' ? drive(a, x, y, ms, 'linear', 4) : a.move(x, y, ms, ease)); st(); })().finally(() => { if (a._mv === p) a._mv = null; });
       a._mv = p; return null;
     };
+    let rDeerSeen = 0;
+    const rDeer = () => { if (rDeerSeen === rTok) return; rDeerSeen = rTok; see([kid, deer], [PEEK.tree], 1100); };   // 읽어 주기 세로: 아픈 사슴과 아이(한 번만)
     const rPick = async () => {   /* 떨어진 꽃을 주워 바구니에 쏙 */
       kid.hop(8, 300); sfx('pop', .4);
       await rGift.move(basket.x, FL - 150, 600, 'ease-out');
@@ -493,17 +552,18 @@
       T.pop(basket.x, FL - 120, tr('쏙!')); sfx('paper_down', .4);
     };
     const forestL = (kidLook, kidX) => {
-      scene('uc_bg2_night_forest', 590, .65);
-      put(T, uni, X(30, 292), FL - 10, { look: 'peek_tree', to: 'right' });
+      scene('uc_bg2_night_forest');
+      put(T, uni, 30, FL - 10, { look: 'peek_tree', to: 'right' });
       trunkAt();
-      put(T, bush, X(840, 745), FL - 6, { look: 'a' });
-      put(T, deer, X(690, 650), FL, { look: kidLook === 'walk' ? 'hurt' : 'relief', to: 'left' });
+      put(T, bush, 840, FL - 6, { look: 'a' });
+      put(T, deer, 690, FL, { look: kidLook === 'walk' ? 'hurt' : 'relief', to: 'left' });
       put(T, kid, kidX, FL, { look: kidLook, to: 'right' });
-      pineAt(); put(T, FG.fern_night, X(70, 290), 600);
+      pineAt(); put(T, FG.fern_night, 70, 600);
+      if (kidLook === 'walk') VIEW.forest(400); else VIEW.forest2();   // 세로: 둥치 뒤에서 엿보는 유니콘 얼굴과 아이(걸어 들어갈 자리), 되도록 사슴
     };
     let sprayBox = null; const UNI_SINK = 88;   // 물보라 속 유니콘을 거품 속으로 내리는 깊이(월드 px)
     const fallsL = (kidX, withBasket) => {
-      const same = scene('uc_bg2_waterfall', 420, .55);
+      const same = scene('uc_bg2_waterfall');
       /* 폭포에 붙은 것(물보라 퐁퐁·무지개·물보라 속 유니콘·물보라 조각)은 배경 층에 둔다(세로 화면에서도 배경 폭포 발과 맞게) */
       put(T, rainbow, 690, 400, { look: 'a' });
       /* 숨은 유니콘(2026-10-29 사용자: 물보라를 고친 뒤 '너무 잘 보임'): 물보라 거품 속에 몸을 묻고 뿔 끝과 갈기 한 가닥만 거품 위로 살짝.
@@ -514,66 +574,73 @@
       put(T, FG.spray2, FALL.x, FALL.lake + 24);                                              // 아래가 둥근 거품 줄(네모 아님) — 폭포 떨어지는 자리 수면 위
       T.bg.appendChild(rainbow.pos); T.bg.appendChild(sprayBox); sprayBox.appendChild(uni.pos); T.bg.appendChild(FG.spray2.pos);
       if (!same) fallsAnim(T);   // 이어 가면 물보라 퐁퐁은 이미 돈다
-      put(T, horse, X(470, 450), FL, { look: 'hungry', to: 'left' });
+      put(T, horse, 470, FL, { look: 'hungry', to: 'left' });
       put(T, kid, kidX, FL, { look: 'walk', to: 'right' });
       put(T, basket, kid.x + 85, FL, { look: 'a' }); if (!withBasket) hide(basket);
-      put(T, FG.grass_flowers, X(30, 60), 600);   // 아이(250)와 겹치지 않게 왼쪽 모서리
+      put(T, FG.grass_flowers, 30, 600);   // 아이(250)와 겹치지 않게 왼쪽 모서리
+      VIEW.waterfall(kidX);   // 세로: 아이(들어오는 자리)와 되도록 말
     };
     const LAYOUT = {
       hill1() {
-        scene('uc_bg2_hill', X(400, 430));
-        put(T, uni, X(800, 535), 188, { look: 'hide_cloud', to: 'left', s: .6 });
-        put(T, FG.cloud_hill, X(790, 525), 195);
-        put(T, kid, X(300, 260), FL, { look: 'stand' });
-        put(T, basket, kid.x + X(85, 80), FL, { look: 'a' });
-        put(T, rGift, X(470, 420), FL + 6, { look: 'a' });   /* 바람에 떨어진 꽃 (대본에 동사가 없어 첫 kid:hop 뒤 저절로 주워 넣는다) */
-        put(T, FG.grass_flowers, X(110, 90), 600);
+        scene('uc_bg2_hill');
+        put(T, uni, 800, 188, { look: 'hide_cloud', to: 'left', s: .6 });
+        put(T, FG.cloud_hill, 790, 195);
+        put(T, kid, 300, FL, { look: 'stand' });
+        put(T, basket, kid.x + 85, FL, { look: 'a' });
+        put(T, rGift, 470, FL + 6, { look: 'a' });   /* 바람에 떨어진 꽃 (대본에 동사가 없어 첫 kid:hop 뒤 저절로 주워 넣는다) */
+        put(T, FG.grass_flowers, 110, 600);
+        VIEW.hill();
       },
       cloudland1() {
-        scene('uc_bg2_cloudland', 470, .7);
-        put(T, uni, X(1060, 860), FL + 30, { look: 'peek_cloud_horn', to: 'left' });
-        put(T, FG.cloud_bank, X(985, 785), FL + 60);
-        put(T, cloud, X(620, 550), FL - 50, { look: 'a' });
+        scene('uc_bg2_cloudland');
+        put(T, uni, 1060, FL + 30, { look: 'peek_cloud_horn', to: 'left' });
+        put(T, FG.cloud_bank, 985, FL + 60);
+        put(T, cloud, 620, FL - 50, { look: 'a' });
         put(T, sheep, cloud.x, RCLOUD_TOP + 18, { look: 'cry', to: 'left' });
-        put(T, kid, X(280, 345), FL, { look: 'walk', to: 'right' });
-        put(T, FG.cloud_wisp, X(110, 250), 600);
+        put(T, kid, 280, FL, { look: 'walk', to: 'right' });
+        put(T, FG.cloud_wisp, 110, 600);
+        VIEW.cloudland1();
       },
       cloudland2() {
-        scene('uc_bg2_cloudland', 480, .7);
-        put(T, uni, X(935, 755), FL + 2, { look: 'peek_cloud_horn', to: 'left' });
-        put(T, home, X(880, 700), FL + 6);
-        put(T, kid, X(150, 330), FL, { look: 'walk', to: 'right' });
+        scene('uc_bg2_cloudland');
+        put(T, uni, 935, FL + 2, { look: 'peek_cloud_horn', to: 'left' });
+        put(T, sheepHome, 880, FL + 6);
+        put(T, kid, 150, FL, { look: 'walk', to: 'right' });
         put(T, sheep, kid.x + 150, FL, { look: 'happy', to: 'right' });
-        put(T, FG.cloud_wisp, X(110, 250), 600);
+        put(T, FG.cloud_wisp, 110, 600);
+        VIEW.cloudland2();
       },
-      forest1() { forestL('walk', X(200, 360)); },
-      forest2() { forestL('sad', X(400, 455)); },
-      waterfall1() { fallsL(X(60, 150), false); },
-      waterfall2() { fallsL(X(250, 250), true); },
+      forest1() { forestL('walk', 200); },
+      forest2() { forestL('sad', 400); },
+      waterfall1() { fallsL(60, false); },
+      waterfall2() { fallsL(250, true); },
       dusk1() {
-        scene('uc_bg2_dusk_road', 500);
-        put(T, FG.bare_branch, 150, 236); FG.bare_branch.place(edgeX(FG.bare_branch, 'left', 150, 130), 236);   // 가지 밑동(그림 왼쪽 위)이 화면 왼쪽 밖(세로는 걸을 때 카메라가 왼쪽으로 90 가므로 넉넉히)
-        put(T, kid, X(760, 640), FL, { look: 'tired', to: 'left' });
+        scene('uc_bg2_dusk_road');
+        put(T, FG.bare_branch, 150, 236);   // 가지 밑동(그림 왼쪽 위)이 무대 왼쪽 밖
+        put(T, kid, 760, FL, { look: 'tired', to: 'left' });
+        VIEW.dusk();
       },
       moon1() {
-        scene('uc_bg2_moon_night', 540);
-        put(T, uni, X(745, 655), FL - 5, { look: 'hide_bush', to: 'right' });
-        put(T, cbush, X(930, 760), FL + 20);
-        put(T, kid, X(640, 600), FL, { look: 'tired', to: 'left' });
-        put(T, FG.fern_night, X(70, 400), 600);
+        scene('uc_bg2_moon_night');
+        put(T, uni, 745, FL - 5, { look: 'hide_bush', to: 'right' });
+        put(T, cbush, 930, FL + 20);
+        put(T, kid, 640, FL, { look: 'tired', to: 'left' });
+        put(T, FG.fern_night, 70, 600);
+        VIEW.moon1();
       },
       moon2() {
-        scene('uc_bg2_moon_night', 500, 1);
-        if (P) { camAt(790, 280, .6); bgZoom(1.6); }
+        scene('uc_bg2_moon_night');
         put(T, halo, 878, 86 + HT.uc_mid_moon_halo / 2); T.bg.appendChild(halo.pos); halo.pos.style.opacity = 0;
-        put(T, kid, X(420, 650), FL, { look: 'stand' });
-        put(T, uni, X(720, 840), FL, { look: 'stand', to: 'left' }); if (!CONT) uni.pos.style.opacity = 0;
+        put(T, kid, 420, FL, { look: 'stand' });
+        put(T, uni, 720, FL, { look: 'stand', to: 'left' }); if (!CONT) uni.pos.style.opacity = 0;
+        VIEW.moon2();
       },
       hill2() {
-        scene('uc_bg2_hill', X(400, 450));
-        put(T, kid, X(360, 300), FL, { look: 'walk', to: 'right' });
-        put(T, uni, X(640, 580), FL, { look: 'stand', to: 'left' });
-        put(T, FG.grass_flowers, X(110, 230), 600);
+        scene('uc_bg2_hill');
+        put(T, kid, 360, FL, { look: 'walk', to: 'right' });
+        put(T, uni, 640, FL, { look: 'stand', to: 'left' });
+        put(T, FG.grass_flowers, 110, 600);
+        VIEW.hill2();
         const tok = rTok;   /* 대본에 동사가 없어: 첫 줄을 읽는 동안 기다렸다가 바구니 속 빨간 꽃을 갈기에 꽂아 준다 */
         setTimeout(async () => {
           if (tok !== rTok || rTag !== 'hill2') return;
@@ -592,11 +659,16 @@
         return aft(a, () => { put(T, a, px(x), isNaN(y) ? FL : y); if (name === 'uni' && rTag === 'moon1') T.world.insertBefore(a.pos, cbush.pos); });   // 사박사박: 유니콘은 덤불 뒤에서 나온다
       }
       if (verb === 'turn') return aft(a, () => a.turn(a1));
-      if (verb === 'walk') { const [x, y, ms] = String(a1).split(',').map(num); if (name === 'uni' && !T.readInstant()) BGK.fx('el_hoof_trot', .45); return name === 'uni' ? rwalk(a, px(x), y, ms, 'ease-in-out') : rwalk(a, px(x), FL, y); }
+      if (verb === 'walk') {
+        const [x, y, ms] = String(a1).split(',').map(num); if (name === 'uni' && !T.readInstant()) BGK.fx('el_hoof_trot', .45);
+        if (name === 'kid' && !inst()) { const RW_ = { hill1: [], cloudland1: [cloud], waterfall1: [horse], moon2: [uni] }[rTag]; if (RW_) see([[x - 75, x + 75], ...RW_], null, Math.min(+y || 900, 1600)); }   // 세로: 아이가 걸어갈 자리 쪽으로
+        return name === 'uni' ? rwalk(a, px(x), y, ms, 'ease-in-out') : rwalk(a, px(x), FL, y);
+      }
       if (verb === 'hop') {
         if (inst()) return;
         if (name === 'sheep' && rTag === 'cloudland2' && !rSeen.baaHome) { rSeen.baaHome = 1; baa(.55, 300); }   // 집이 보여 신난 양
-        if (name === 'kid' && rTag === 'hill1' && !rPicked) { rPicked = true; setTimeout(() => { if (rTag === 'hill1') rPick(); }, 2300); }
+        if (name === 'kid' && rTag === 'hill1' && !rPicked) { rPicked = true; see([kid, basket], [470], 1000); setTimeout(() => { if (rTag === 'hill1') rPick(); }, 2300); }   // 세로: 하늘 구름에서 아이·바구니로 돌아온다
+        if (name === 'deer' && rTag === 'forest1') rDeer();
         if (name === 'horse' && a1) return aft(a, async () => { for (let i = 0; i < +a1; i++) await a.hop(8, 520); });
         return aft(a, () => a.hop(name === 'kid' ? 10 : 8, 380));
       }
@@ -611,23 +683,24 @@
         const p = (async () => { await a.move((sx + land) / 2 + 30, sy - 40, 250, 'ease-out'); await a.move(land, FL, 650, 'ease-in'); })().finally(() => { if (a._mv === p) a._mv = null; });
         a._mv = p; return;
       }
-      if (verb === 'behind') { baa(.5); return aft(a, () => T.world.insertBefore(a.pos, home.pos)); }   // 인사하고 집으로(메~)
+      if (verb === 'behind') { baa(.5); return aft(a, () => T.world.insertBefore(a.pos, sheepHome.pos)); }   // 인사하고 집으로(메~)
       console.warn('[read] 모르는 동사', name, verb);
     };
     const R = {
       set(key) {
         refreshP();
         const k = SHORT[key]; rSeen[k] = (rSeen[k] || 0) + 1; rTag = k + rSeen[k]; rTok++;
-        const lay = () => { ALL.forEach(a => { hide(a); a._mv = null; }); (LAYOUT[rTag] || (() => console.warn('[read] 장면 모름', rTag)))(); };
+        const lay = () => { HOME = null; ALL.forEach(a => { hide(a); a._mv = null; }); (LAYOUT[rTag] || (() => console.warn('[read] 장면 모름', rTag)))(); };
         if (rCont) { rCont = false; return cont(lay, RCONT_OPT[rTag] ? RCONT_OPT[rTag]() : {}); }   // 같은 배경: 넘김 없이 이어 감(아래 RW.sceneCard)
-        lay();
-        if (rTag === 'hill1') intro();
+        lay(); if (HOME) see(HOME[0], HOME[1], 0, HOME[2]);
+        if (rTag === 'hill1') { intro(); const tok = rTok; setTimeout(() => { if (tok === rTok && !rPicked) see([PEEK.cloudHill], null, 1500); }, 5200); }   // 세로: 둘째 줄(하늘의 구름) 동안 구름 속 꼬리 쪽으로
         if (rTag === 'cloudland1') baa(.45, 1500);   // 구름 섬에 혼자 앉은 양
+        if (rTag === 'forest1') { const tok = rTok; setTimeout(() => { if (tok === rTok) rDeer(); }, 8500); }   // 세로: 셋째 줄(아픈 사슴을 만났어요) 무렵 사슴 쪽으로
       },
       kid: actorVerb('kid'), uni: actorVerb('uni'), sheep: actorVerb('sheep'), deer: actorVerb('deer'), horse: actorVerb('horse'),
       finale() { finaleMusic(); },   // 맨 끝 축하 음악(2026-10-31 사용자 지시)
       cam() { /* 카메라는 set 이 정한다 (cam:wide = 장면 기본, cam:moon = moon2 레이아웃) */ },
-      follow(a) { if (inst()) return; const [x, ms] = String(a).split(',').map(Number); follow(px(x), ms || 800); },
+      follow(a) { if (inst()) return; const [x, ms] = String(a).split(',').map(Number); const f = RFOL[rTag + ':' + x]; const [m, w] = f ? f() : [[[x - 150, x + 150]]]; see(m, w || null, ms || 800); },   // 세로 시점(가로는 그대로)
       cloud() {}, bush() {}, rainbow() {}, home() {}, cbush() {},
       halo(verb) { if (verb === 'fade') { halo.pos.style.opacity = ''; fadeIn(halo, 2400); } },
       basket(verb, a1) {
@@ -637,6 +710,7 @@
       },
       async thorns(verb) {
         if (verb === 'show') {
+          rDeer();
           thorns.forEach((t, i) => { put(T, t, deer.x + THORN[i][0], FL + THORN[i][1], { look: 'a' }); fadeIn(t, 500); });
           return;
         }
@@ -660,7 +734,7 @@
           if (first === 'uni') return T.pop(a.x + 40, FL - HT.uc_unicorn_stand - 100, tr(txt), '#D9A94E');
           return T.pop(a.x, POPY(a), tr(txt));
         }
-        const x = rTag === 'moon1' ? X(830, 560) : +first;
+        const x = rTag === 'moon1' ? 830 : +first;
         T.pop(x, num(parts[1]), tr(parts.slice(2).join(',').trim()));
       },
       vo(k) { vo(k); },
@@ -683,7 +757,7 @@
        책장을 넘기지 않는다(2026-10-29 사용자). 엔진 readPlay 는 장면마다 this.sceneCard 를 부르므로, 동화 쪽에서 감싼 T(RW)를 넘겨
        다음 장면 배경(대본의 card → set)이 지금 배경과 같으면 넘김 없이 차리기(set → cont)만 한다 */
     let rCont = false;
-    const RCONT_OPT = { cloudland2: () => ({ keep: [kid, sheep] }), moon2: () => (P ? { ms: 1300 } : { keep: [kid, uni] }) };
+    const RCONT_OPT = { cloudland2: () => ({ keep: [kid, sheep] }), moon2: () => ({ keep: [kid, uni] }) };   // 세로도 가로처럼 둘 다 제자리(옛 세로 걷기는 축소 구도용)
     const CARDSET = {};
     if (T.reading()) await Promise.all(['read_script_el.json', 'read_script_en.json'].map(f => fetch(f, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null))
       .then(j => { if (j && Array.isArray(j.scenes)) j.scenes.forEach(s => { if (s.card) CARDSET[s.card] = s.set; }); }).catch(() => {})));
@@ -738,22 +812,28 @@
 
     /* ===== 1. 설렘 (배움 놀이: 꽃 선물 색 고르기 — 첫 조작) — 멀리서 넓게 ===== */
     const ANS = Object.keys(FLOWER)[Math.floor(Math.random() * 7)];   // 오늘 유니콘에게 줄 꽃 색(7색 중 하나)
-    scene('uc_bg2_hill', X(400, 430));
+    scene('uc_bg2_hill');
     /* 하늘의 구름 덩이(배경 구름 띠 아래, 지평선 위 y≈200): 다현이가 올려다보는 쪽. 유니콘은 그 구름 속에 숨어 꼬리 끝만 보인다 */
-    put(T, uni, X(800, 535), 188, { look: 'hide_cloud', to: 'left', s: .6 });    // 먼 하늘(원근으로만 작게): 꼬리 끝 7줄만 구름 위로
-    put(T, FG.cloud_hill, X(790, 525), 195);
-    put(T, kid, X(300, 260), FL, { look: 'stand' });
-    put(T, basket, kid.x + X(85, 80), FL, { look: 'a' });
-    /* 꽃: 정답 + 다른 색. 가로는 한 줄 5송이(누르는 자리 100×120 = 화면 137×164px), 세로는 2줄 4송이(누르는 자리 128 = 화면 약 82px) */
+    put(T, uni, 800, 188, { look: 'hide_cloud', to: 'left', s: .6 });    // 먼 하늘(원근으로만 작게): 꼬리 끝 7줄만 구름 위로
+    put(T, FG.cloud_hill, 790, 195);
+    put(T, kid, 300, FL, { look: 'stand' });
+    put(T, basket, kid.x + 85, FL, { look: 'a' });
+    /* 꽃: 정답 + 다른 색. 가로는 한 줄 5송이(누르는 자리 100×120 = 화면 137×164px).
+       세로는 아이 오른쪽에 2줄×2송이(한 화면에 아이·바구니와 같이 들어가게, 누르는 자리 128 이상 = 화면 86px 이상, 2026-12-08 가로 자리 그대로 시점 이동에 맞춤) */
     const others = Object.keys(FLOWER).filter(c => c !== ANS).sort(() => Math.random() - .5);
     const picks = [ANS, ...others.slice(0, P ? 3 : 4)].sort(() => Math.random() - .5);
-    const spots = P ? [[455, FL + 12], [585, FL + 12], [520, FL - 116], [650, FL - 116]] : [470, 575, 680, 785, 890].map(x => [x, FL + 6]);
-    picks.forEach((c, i) => { put(T, flowers[c], spots[i][0], spots[i][1], { look: 'a' }); hitBox(T, flowers[c], P ? 128 : 100, P ? 128 : 120); });
-    put(T, FG.grass_flowers, X(110, 90), 600);   // 세로: 왼쪽 끝으로 비켜 다현이·바구니가 묻히지 않게
+    const PHB = H(128), PCOL = Math.max(140, PHB + 4);
+    const spots = P ? [[505, FL + 16], [505 + PCOL, FL + 16], [505, FL - 130], [505 + PCOL, FL - 130]] : [470, 575, 680, 785, 890].map(x => [x, FL + 6]);
+    picks.forEach((c, i) => { put(T, flowers[c], spots[i][0], spots[i][1], { look: 'a' }); hitBox(T, flowers[c], P ? PHB : 100, P ? PHB : 120); });
+    const SPOTS = P ? [505 - PHB / 2, 505 + PCOL + PHB / 2] : [420, 940];
+    put(T, FG.grass_flowers, 110, 600);
+    see([kid, basket], [SPOTS], 0);   // 세로: 아이·바구니, 되도록 꽃
     await T.curtain(true);
     intro();
     await say(S.L0);
+    see([PEEK.cloudHill], null, 1500);   // 세로: 아이가 바라는 하늘 쪽(구름 속 꼬리)
     await say(S.L1);
+    see([kid, SPOTS], null, 1100);       // 세로: 꽃 고르기 — 아이와 꽃이 한 화면에
     picks.forEach(c => bob(flowers[c].pos));
     cue('question', .6);
     await T.ask(S['F_ASK_' + ANS], () => T.choose(picks.map(c => ({
@@ -766,6 +846,7 @@
     await say(S['F_OK_' + ANS]);
     /* 떨어진 꽃을 주워 바구니에 쏙: 꽃이 아이 앞을 지나 바구니로 날아가 반쯤 잠긴다(바구니가 꽃 줄기를 가린다) */
     kid.hop(8, 300); sfx('pop', .4);
+    see([kid, basket, gift], [SPOTS], 700);   // 세로: 꽃이 바구니로 날아가는 동안 아이·바구니(남은 꽃은 되도록)
     const pickSay = say(S.F_PICK);
     await gift.move(basket.x, FL - 150, 600, 'ease-out');
     gift.setScale(.7); T.world.appendChild(basket.pos);
@@ -779,19 +860,20 @@
     /* ===== 2. 구름 나라 (재미 톡 1: 구름) — 아이 눈높이, 가까이 ===== */
     const CLOUD_TOP = FL - 170;               // 양 구름 윗면(바닥보다 170 위, 떠 있음). 밑면은 FL-50
     await card(tr('구름 나라'), () => {
-      scene('uc_bg2_cloudland', 470, .7);
-      put(T, uni, X(1060, 860), FL + 30, { look: 'peek_cloud_horn', to: 'left' });   // 구름 둑(오른쪽이 높다) 위로 뿔·귀만, 발굽은 둑 밑에
-      put(T, FG.cloud_bank, X(985, 785), FL + 60);
-      put(T, cloud, X(620, 550), FL - 50, { look: 'a' });
+      scene('uc_bg2_cloudland');
+      put(T, uni, 1060, FL + 30, { look: 'peek_cloud_horn', to: 'left' });   // 구름 둑(오른쪽이 높다) 위로 뿔·귀만, 발굽은 둑 밑에
+      put(T, FG.cloud_bank, 985, FL + 60);
+      put(T, cloud, 620, FL - 50, { look: 'a' });
       put(T, sheep, cloud.x, CLOUD_TOP + 18, { look: 'cry', to: 'left' });
-      put(T, kid, X(280, 345), FL, { look: 'walk', to: 'right' });
-      put(T, FG.cloud_wisp, X(110, 250), 600);
+      put(T, kid, 280, FL, { look: 'walk', to: 'right' });
+      put(T, FG.cloud_wisp, 110, 600);
+      VIEW.cloudland1();   // 세로: 구름 섬의 양(아이는 화면이 넓으면 같이)
     }, kid.pos);
     await say(S.L4);
     baa(.45);
     T.pop(sheep.x, POPY(sheep) - 90, tr('훌쩍…'), '#3E7CB1');
     await say(S.L5);
-    hitBox(T, cloud, H(P ? 180 : 260), H(P ? 140 : 160));
+    hitBox(T, cloud, H(260), H(160));
     bob(cloud.pos);
     await T.ask(S.L6, () => T.tap(cloud.hit, { prompt: S.L6 }));
     unhit(cloud); AudioFX.sfx('cushion', .7);
@@ -799,6 +881,7 @@
     sheep.look('jump', 'left'); cue('boing', .6) || sfx('whoosh', .4);
     const land = kid.x + 150, sx = sheep.x, sy = sheep.y;     // 포물선: 위로 40(0.25초) → 아래로 210(0.65초)
     const sayJump = say(S.L7);
+    see([kid, [land - 85, land + 85]], [cloud], 900);   // 세로: 뛰어내려 아이 곁에 내려앉는 자리
     await sheep.move((sx + land) / 2 + 30, sy - 40, 250, 'ease-out');
     await sheep.move(land, FL, 650, 'ease-in');
     sheep.look('happy', 'left'); sheep.hop(14, 380); setTimeout(() => sheep.hop(14, 380), 420); T.pop(land, FL - 200, tr('폴짝!')); baa(.6, 300);
@@ -809,47 +892,41 @@
     /* ===== 3. 길 찾기 — 옆에서 트래킹, 양의 집에 닿아 헤어진다 ===== */
     /* 같은 구름 나라: 넘김 없이 이어 간다. 다현이·양은 선 자리에서 곧 함께 걸어간다 */
     await next(tr('길 찾기'), 'uc_bg2_cloudland', () => {
-      scene('uc_bg2_cloudland', 480, .7);
-      put(T, uni, X(935, 755), FL + 2, { look: 'peek_cloud_horn', to: 'left' });  // 양의 집 지붕 왼쪽 위로 뿔·귀만
-      put(T, home, X(880, 700), FL + 6);
-      put(T, kid, X(150, 330), FL, { look: 'walk', to: 'right' });
+      scene('uc_bg2_cloudland');
+      put(T, uni, 935, FL + 2, { look: 'peek_cloud_horn', to: 'left' });  // 양의 집 지붕 왼쪽 위로 뿔·귀만
+      put(T, sheepHome, 880, FL + 6);
+      put(T, kid, 150, FL, { look: 'walk', to: 'right' });
       put(T, sheep, kid.x + 150, FL, { look: 'happy', to: 'left' });
-      put(T, FG.cloud_wisp, X(110, 250), 600);
+      put(T, FG.cloud_wisp, 110, 600);
+      VIEW.cloudland2();
     }, kid.pos, { keep: [kid, sheep] });
     await say(S.L8);
     kid.hop(10, 300);
     sheep.turn('right');                                  // 둘 다 가는 쪽(오른쪽)을 본다 — 양이 앞서고 손을 잡는다
-    const endX = X(700, 560), stop3 = stepSfx(.2, 600);
+    const endX = 700, stop3 = stepSfx(.2, 600);
     const l9 = say(S.L9);
-    follow(endX - 40, 2500);
+    see([[endX - 140 - 71, endX + 80]], [sheepHome], 2500);   // 세로: 함께 걸어가는 둘을 따라 양의 집 쪽으로
     await Promise.all([drive(kid, endX - 140, FL, 2500, 'linear', 5), drive(sheep, endX, FL, 2500, 'linear', 5)]);
     stop3(); await l9;
     sheep.turn('left'); sheep.hop(18, 400); cue('ding_glock', .8) || sparkleSfx(T); baa(.55, 600);
     await say(S.L10);
-    sheep.look('happy', 'right'); await sheep.move(X(790, 640), FL, 600, 'ease-out');
+    sheep.look('happy', 'right'); await sheep.move(790, FL, 600, 'ease-out');
     sheep.turn('left'); sheep.hop(10, 320); baa(.5);       // 집 앞에서 아이 쪽을 보고 인사(메~)
     kid.look('wave'); kid.hop(10, 320);
     const l11 = say(S.L11);
     await sleep(900);
-    sheep.turn('right'); T.world.insertBefore(sheep.pos, home.pos);   // 집 뒤로 들어간다(사라지는 대신 z 로 숨김)
-    await sheep.move(X(880, 700), FL, 800, 'ease-in'); hide(sheep);
+    sheep.turn('right'); T.world.insertBefore(sheep.pos, sheepHome.pos);   // 집 뒤로 들어간다(사라지는 대신 z 로 숨김)
+    await sheep.move(880, FL, 800, 'ease-in'); hide(sheep);
     await l11;
     await sleep(SCENE_END);
 
     /* ===== 4. 별빛 숲 (배움 놀이 2: 세기 — 가시마다 톡 3회, 목소리만) — 낮게, 둥치 사이로 ===== */
-    const forest = (kidLook, kidX) => {
-      scene('uc_bg2_night_forest', 590, .65);
-      put(T, uni, X(30, 292), FL - 10, { look: 'peek_tree', to: 'right' });   // 둥치 뒤에서 얼굴 반쪽·눈 하나
-      trunkAt();
-      put(T, bush, X(840, 745), FL - 6, { look: 'a' });
-      put(T, deer, X(690, 650), FL, { look: kidLook === 'walk' ? 'hurt' : 'relief', to: 'left' });
-      put(T, kid, kidX, FL, { look: kidLook, to: 'right' });
-      pineAt(); put(T, FG.fern_night, X(70, 290), 600);
-    };
-    await card(tr('별빛 숲'), () => forest('walk', X(200, 360)), kid.pos);
+    const forest = forestL;   // 둥치 뒤에서 얼굴 반쪽·눈 하나(읽어 주기와 같은 배치)
+    await card(tr('별빛 숲'), () => forest('walk', 200), kid.pos);
     const l12 = say(S.L12);
-    await stepTo(kid, X(400, 455), 1200);
+    await stepTo(kid, 400, 1200);
     await l12;
+    see([kid, deer], [PEEK.tree], 900);   // 세로: 아파하는 사슴과 아이(가시를 뺄 자리)
     await say(S.L13);
     deer.hop(4, 500);
     thorns.forEach((t, i) => { put(T, t, deer.x + THORN[i][0], FL + THORN[i][1], { look: 'a' }); fadeIn(t, 500); });
@@ -858,7 +935,7 @@
     for (let i = 0; i < 3; i++) {
       const t = thorns[i];
       thorns.forEach((o, j) => { o.pos.style.pointerEvents = j === i ? '' : 'none'; });
-      hitBox(T, t, H(P ? 100 : 110), H(P ? 90 : 100));
+      hitBox(T, t, H(110), H(100));
       const b = t.pos.animate([{ translate: '0 0' }, { translate: '0 -5px' }, { translate: '0 0' }], { duration: 900, iterations: Infinity });
       if (i === 0) await T.ask(S.L14, () => T.tap(t.hit, { prompt: S.L14 }));
       else await T.tap(t.hit, { prompt: S.L14 });
@@ -881,7 +958,7 @@
     await sleep(SCENE_END);
 
     /* ===== 5. 사슴의 뿔 · 아쉬움 — 같은 세트, 가까이 ===== */
-    await next(tr('사슴의 뿔'), 'uc_bg2_night_forest', () => forest('sad', X(400, 455)), kid.pos);   // 같은 숲: 넘김 없이
+    await next(tr('사슴의 뿔'), 'uc_bg2_night_forest', () => forest('sad', 400), kid.pos);   // 같은 숲: 넘김 없이
     await say(S.L17);
     await sleep(500);   // 뿔을 가만히 보는 쉼
     await say(S.L18);
@@ -889,12 +966,13 @@
 
     /* ===== 6. 무지개 폭포 — 옆에서 넓게. 폭포는 배경 안(PLAN §5) ===== */
     const falls = fallsL;
-    await card(tr('무지개 폭포'), () => falls(X(60, 150), false), kid.pos);
+    await card(tr('무지개 폭포'), () => falls(60, false), kid.pos);
     await say(S.L19M);   // 밤이 지나 아침(폭포 그림은 낮, 뒤 '해가 지고'와 이어지게)
-    await stepTo(kid, X(250, 250), 800);
+    see([[179, 321]], [horse], 800);
+    await stepTo(kid, 250, 800);
     put(T, basket, kid.x + 85, FL, { look: 'a' }); fadeIn(basket, 400); T.world.appendChild(FG.grass_flowers.pos);
     const l19 = say(S.L19);
-    follow(840, 1600); setTimeout(() => follow(420, 1600), 3200);
+    see([[517, 925]], null, 1600); setTimeout(() => see([kid, horse], null, 1600), 3200);   // 세로: 폭포 위 무지개 → 말
     await l19;
     horse.hop(6, 500); cue('stomach_growl', .6); T.pop(horse.x - 20, POPY(horse) - 40, tr('꼬르륵…'));
     await say(S.L20);
@@ -902,7 +980,7 @@
     await sleep(SCENE_END);
 
     /* ===== 7. 간식 나누기 — 같은 세트 ===== */
-    await next(tr('간식 나누기'), 'uc_bg2_waterfall', () => falls(X(250, 250), true), kid.pos);   // 같은 폭포: 넘김 없이
+    await next(tr('간식 나누기'), 'uc_bg2_waterfall', () => falls(250, true), kid.pos);   // 같은 폭포: 넘김 없이
     kid.hop(10, 320);
     await say(S.L22);
     sfx('paper_up', .5);
@@ -916,16 +994,17 @@
     await say(S.L24);
     kid.look('sad', 'right');
     await say(S.L25);
-    follow(840, 1400);
-    await sleep(P ? 1900 : 600);   // 세로: 폭포 쪽으로 갔다가(1.4초) 잠깐 본다
-    follow(420, 1200);
+    see([[700, 960]], null, 1400);   // 세로: 폭포 쪽(물보라 속에 숨은 유니콘)으로 갔다가(1.4초) 잠깐 본다
+    await sleep(P ? 1900 : 600);
+    see([kid], [horse], 1200);
     await sleep(SCENE_END);
 
     /* ===== 8. 빈 길 (조용히) — 멀리서 넓게, 여백. 유니콘 없음 ===== */
     await card(tr('빈 길'), () => {
-      scene('uc_bg2_dusk_road', 500);
-      put(T, FG.bare_branch, 150, 236); FG.bare_branch.place(edgeX(FG.bare_branch, 'left', 150, 130), 236);   // 가지 밑동이 화면 왼쪽 밖(떠 있는 가지 고침 2026-10-28)
-      put(T, kid, X(760, 640), FL, { look: 'tired', to: 'left' });     // 아이는 땅을 보며 왼쪽으로 걷는다 (뒤돌아보지 않음)
+      scene('uc_bg2_dusk_road');
+      put(T, FG.bare_branch, 150, 236);   // 가지 밑동이 무대 왼쪽 밖(떠 있는 가지 고침 2026-10-28)
+      put(T, kid, 760, FL, { look: 'tired', to: 'left' });     // 아이는 땅을 보며 왼쪽으로 걷는다 (뒤돌아보지 않음)
+      VIEW.dusk();
     }, kid.pos);
     await sleep(1500);   // 조용한 빈 길(장면 박자)
     await say(S.L26);
@@ -933,32 +1012,33 @@
     await say(S.L27);
     await sleep(400);
     const l28 = say(S.L28), stop8 = stepSfx(.15, 1000);
-    follow(X(430, 380), 3000);
-    await drive(kid, X(430, 380), FL, 3000, 'linear', 2);       // 지친 걸음 110px/초(최대 3초)
+    see([[364, 496]], null, 3000);   // 세로: 터벅터벅 걷는 아이를 따라
+    await drive(kid, 430, FL, 3000, 'linear', 2);       // 지친 걸음 110px/초(최대 3초)
     stop8(); await l28;
     await sleep(SCENE_END + 500);
 
     /* ===== 9. 사박사박 — 아이 눈높이, 길모퉁이 ===== */
     await card(tr('사박사박'), () => {
-      scene('uc_bg2_moon_night', 540);
-      put(T, uni, X(745, 655), FL - 5, { look: 'hide_bush', to: 'right' });   // 머리는 덤불 속, 엉덩이·꼬리 7색만
-      put(T, cbush, X(930, 760), FL + 20);
-      put(T, kid, X(640, 600), FL, { look: 'tired', to: 'left' });
-      put(T, FG.fern_night, X(70, 400), 600);
+      scene('uc_bg2_moon_night');
+      put(T, uni, 745, FL - 5, { look: 'hide_bush', to: 'right' });   // 머리는 덤불 속, 엉덩이·꼬리 7색만
+      put(T, cbush, 930, FL + 20);
+      put(T, kid, 640, FL, { look: 'tired', to: 'left' });
+      put(T, FG.fern_night, 70, 600);
+      VIEW.moon1();   // 세로: 아이와 덤불 속 유니콘 꼬리
     }, kid.pos);
     const l29 = say(S.L29), stop9 = stepSfx(.15, 1000);
-    follow(X(430, 500), 1000);   // 세로: 카메라를 조금만 옮겨 뒤에서 나올 유니콘 자리(덤불 왼쪽)가 화면 안에 남게
-    await drive(kid, X(500, 440), FL, 1000, 'linear', 2);
+    see([[434, 566], [607, 900]], null, 1000);   // 세로: 아이가 걸어갈 자리와 뒤에서 나올 유니콘 자리(덤불 왼쪽)·'사박' 글자
+    await drive(kid, 500, FL, 1000, 'linear', 2);
     stop9(); await l29;
     await sleep(300);
     vo('steps');   // 녹음 한 조각에 '사박…' 세 번(0.2·1.6·3.0초) — 말풍선을 거기에 맞춘다(옛: 조각을 세 번 틀어 아홉 번)
-    for (let i = 0; i < 3; i++) { T.pop(X(830, 560), FL - 345, tr('사박, 사박')); await sleep(i < 2 ? 1400 : 1200); }
+    for (let i = 0; i < 3; i++) { T.pop(830, FL - 345, tr('사박, 사박')); await sleep(i < 2 ? 1400 : 1200); }
     /* 2026-10-29 구도 바꿈('뒷모습 여전히 이상'): 뒤돌아보는 그림을 쓰지 않는다. 다현이가 모르는 사이 유니콘이 덤불 뒤에서 먼저 나오고(아이들이 먼저 본다),
        "누가 왔을까요?" 뒤에 다현이가 옆모습으로 돌아서며 만남 컷. 유니콘은 덤불이 뒷다리를 가리게(z: 덤불 아래) 둘 사이를 띄워 선다 */
-    uni.look('stand', 'left'); uni.place(X(930, 760), FL); T.world.insertBefore(uni.pos, cbush.pos);   // 덤불 바로 뒤(뿔 끝만 보임)에서 시작
-    if (P) follow(545, 900);   // 세로: 덤불 왼쪽으로 나온 유니콘이 화면 안에
+    uni.look('stand', 'left'); uni.place(930, FL); T.world.insertBefore(uni.pos, cbush.pos);   // 덤불 바로 뒤(뿔 끝만 보임)에서 시작
+    see([kid, [607, 900]], null, 900, { skip: [uni] });   // 세로: 덤불 왼쪽으로 나올 유니콘 자리와 아이(지금 덤불 뒤의 유니콘은 반 걸림 검사에서 뺀다)
     BGK.fx('el_hoof_trot', .5); // 유니콘 걸음 따각(2026-11-21)
-    await uni.move(X(760, 640), FL, 1400, 'ease-in-out'); glow(uni, 1800);
+    await uni.move(760, FL, 1400, 'ease-in-out'); glow(uni, 1800);
     await say(S.L30);
     kid.look('walk', 'right'); kid.hop(10, 380); sfx('swish', .45);   // 휙 돌아선다(하프는 다음 장면 만남에)
     await sleep(700);
@@ -968,13 +1048,13 @@
     /* ===== 10. 진짜 유니콘 (인사 톡) — 가까이, 둘만 ===== */
     /* 같은 달밤: 넘김 없이 이어 간다. 가로는 둘 다 제자리, 세로는 카메라가 달 쪽으로 가며 다현이가 걸어가고 유니콘은 달빛 아래에 다시 나타난다 */
     await next(tr('진짜 유니콘'), 'uc_bg2_moon_night', () => {
-      scene('uc_bg2_moon_night', 500, 1);                              // 세로도 월드 확대 없이 카메라를 달 쪽으로 옮겨 달·고리·두 주인공이 함께 보이게 한다
-      if (P) { camAt(790, 280, .6); bgZoom(1.6); }                  // 세로: 보이는 폭 약 433(x 575~1000) — 배경 달(878)과 무리가 화면 안, 배경은 위아래 여백 없게 키움
+      scene('uc_bg2_moon_night');
       put(T, halo, 878, 86 + HT.uc_mid_moon_halo / 2); T.bg.appendChild(halo.pos);   // 배경 층에 붙여 배경 달 둘레에
       halo.pos.style.opacity = 0;   // 달 둘레 7색 무리
-      put(T, kid, X(420, 650), FL, { look: 'stand' });
-      put(T, uni, X(720, 840), FL, { look: 'stand', to: 'left' }); if (!CONT) uni.pos.style.opacity = 0;   // 이어 가면 이미 걸어 나와 있다
-    }, uni.pos, () => (P ? { ms: 1300 } : { keep: [kid, uni] }));
+      put(T, kid, 420, FL, { look: 'stand' });
+      put(T, uni, 720, FL, { look: 'stand', to: 'left' }); if (!CONT) uni.pos.style.opacity = 0;   // 이어 가면 이미 걸어 나와 있다
+      VIEW.moon2();   // 세로: 두 주인공(확대 1), 되도록 달 무리 쪽. 옛 세로 .6 배 축소·배경 1.6 배 확대는 없앴다(2026-12-08)
+    }, uni.pos, { keep: [kid, uni] });
     cue('harp_gliss', .6) || cue('shimmer', .6);   // 만나는 순간: 잔잔한 마법 하프(옛 북 굴림은 사용자가 '이상'하다고 함)
     if (uni.pos.style.opacity === '0') { uni.pos.style.opacity = ''; fadeIn(uni, 1400); }
     glow(uni, 1500);
@@ -986,7 +1066,7 @@
     await say(S.L33);
     kid.hop(18, 420); sfx('tada', .4);
     await say(S.L34);
-    hitBox(T, uni, P ? 190 / .6 : 260, P ? 230 / .6 : 300);   // 세로는 카메라 .6 배라 월드 크기를 키운다
+    hitBox(T, uni, H(260), H(300));
     bob(uni.pos);
     await T.ask(S.L35, () => T.tap(uni.hit, { prompt: S.L35 }));
     unhit(uni);
@@ -1006,10 +1086,11 @@
 
     /* ===== 11. 집으로 — 1장과 같은 집 앞 언덕. 바구니 속 꽃을 유니콘 갈기에 꽂아 준다 ===== */
     await card(tr('집으로'), () => {
-      scene('uc_bg2_hill', X(400, 450));
-      put(T, kid, X(360, 300), FL, { look: 'walk', to: 'right' });
-      put(T, uni, X(640, 580), FL, { look: 'stand', to: 'left' });          // 다현이를 마주 본다
-      put(T, FG.grass_flowers, X(110, 230), 600);
+      scene('uc_bg2_hill');
+      put(T, kid, 360, FL, { look: 'walk', to: 'right' });
+      put(T, uni, 640, FL, { look: 'stand', to: 'left' });          // 다현이를 마주 본다
+      put(T, FG.grass_flowers, 110, 600);
+      VIEW.hill2();
     }, kid.pos);
     await say(S.H1);
     /* 갈기 자리(유니콘 서기 그림, 왼쪽을 봄): 그림 폭의 36%·높이의 36% — 꽃 밑동을 여기에 */
