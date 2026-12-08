@@ -595,8 +595,113 @@
     const foxLaugh = () => elfx('el_sly_laugh', .8, () => AudioFX.laugh()); // 여우 킥킥(악기 웃음)
     const growlSnd = () => elfx('stomach_growl', .7, () => T.tone([500, 300], .5, { type: 'sine', vol: .14 })); // 배 꼬르륵
     const dizzySnd = () => { let ok = false; try { ok = !!(AudioFX.hasSting && AudioFX.hasSting('dizzy') && AudioFX.sting('dizzy') !== false); } catch (e) { /* 무시 */ } if (!ok) [0, .15, .3].forEach(w => T.tone([700, 500], .12, { type: 'triangle', vol: .14, when: w })); }; // 엉덩방아 뒤 빙글빙글(만화 스팅)
-    /* 대사 연출: 목소리 주인에게 카메라, 여우와 두루미가 서로 마주 봄 (장면마다 새 배우라 함수로) */
-    const direct = (getFox, getCrane) => T.director({ cast: { fox: getFox, crane: getCrane }, listener: r => (r === 'fox' ? 'crane' : 'fox') });
+    /* ---------- 세로 화면 시점 (2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동') ----------
+       인물·소품은 가로와 같은 좌표에 둔다(예전 세로 전용 좌표·전체 축소(.72~.85배)·T.fitTo 는 없앴다: 7장 여우가 병에 63% 겹치고,
+       2·3·5장에서 여우·두루미가 반만 걸리던 원인). 세로에서 보이는 무대 폭(T.viewWidth(): 폰 약 450~500, 아이패드 약 780)만큼만 보이므로
+       장면 시작과 사건이 바뀔 때마다 카메라를 그쪽으로 0.7~1.5초에 옮긴다(see). 가로(meet)에서는 아무것도 하지 않는다(가로 모습 그대로).
+       본보기: tales/elves_shoemaker 의 see. 배우 폭은 그림 상자(getBBox)로 잰다 */
+    const RD = T.reading();
+    const QS = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
+    const P = () => T.viewWidth() < 990;
+    const VPAD = 6;
+    let ALL = [];   // 반 걸림 검사 대상(장면마다 그 장면 인물로 채운다)
+    let aim = { c: 500, z: 1 };   // 세로에서 카메라가 향하는 곳(이동 중이어도 도착 자리)
+    const shown = a => !!(a && a.pos && a.pos.isConnected && a.pos.style.display !== 'none');
+    const actorSpan = a => {
+      let b = null; try { b = a.body.getBBox(); } catch (e) { b = null; }
+      if (!b || !b.width) return [a.x - 40, a.x + 40];
+      const s = a.scale || 1, f = a.flip || 1, x1 = a.x + f * s * b.x, x2 = a.x + f * s * (b.x + b.width);
+      return [Math.min(x1, x2), Math.max(x1, x2)];
+    };
+    const elSpan = n => {
+      try {
+        const b = n.getBBox(), m = T.world.getScreenCTM().inverse().multiply(n.getScreenCTM());
+        const xs = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => m.a * x + m.c * y + m.e);
+        return [Math.min(...xs), Math.max(...xs)];
+      } catch (e) { return null; }
+    };
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.body && it.pos) { if (!shown(it) || (other && +getComputedStyle(it.pos).opacity < .05)) return null; return actorSpan(it); }
+      if (it && it.getBBox && it.isConnected) return elSpan(it);
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    /* 배우 a 가 x 에 섰을 때의 폭(걸어가는 중인 인물은 도착 자리로 잰다) */
+    const at = (a, x) => { const s = a && a.body ? actorSpan(a) : null; return s ? [s[0] - a.x + x, s[1] - a.x + x] : [x - 60, x + 60]; };
+    let lastSee = null;
+    /* see(꼭, 되도록, 시간, o): '꼭'이 모두 화면 안에 들어오게 하고 남는 폭은 '되도록' 쪽으로 기울인다. 옆으로만 옮긴다(o.z 기본 1, 전체 축소 없음).
+       그 자리에 다른 인물이 반만 걸리면 다 넣거나 다 빼도록 조금 민다. 확대 그대로 밀어서는 안 될 때만 1.02~1.08 배로 아주 조금 당겨 본다.
+       o.skip: 반 걸림 검사에서 뺄 인물(마주 보는 상대의 얼굴만 걸쳐 보여도 되는 때) */
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      const others = ALL.filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      const z0 = o.z || 1, r1 = seeAt(must, want, o, z0);
+      if (!r1.bad) return { c: r1.c, z: z0 };
+      for (const k of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z0 * k); if (!r.bad) return { c: r.c, z: z0 * k }; }
+      return { c: r1.c, z: z0 };
+    }
+    let camBusy = 0;
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      if (!union(must)) return Promise.resolve();   // 잴 것이 없으면(장면이 바뀌어 무대에서 빠진 인물 등) 그대로 둔다
+      lastSee = [must, want, o];
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      aim = { c, z };
+      if (QS.get('camlog')) (window.__fcCam = window.__fcCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want) });   // 검수용(?camlog=1)
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다 */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (RD && document.hidden) || T.readInstant()) { camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (P()) { if (lastSee) { const v = seeCZ(...lastSee); aim = v; camSnap(v.c, 280, v.z); } } else camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
+    /* 지금 시점에서 list 가 보이는 몫(0~1) */
+    const seenPart = list => { const U = union(list); if (!U || U[1] <= U[0]) return 1; const hw = T.viewWidth() / aim.z / 2; return Math.max(0, Math.min(U[1], aim.c + hw) - Math.max(U[0], aim.c - hw)) / (U[1] - U[0]); };
+    /* 세로: 효과 글자(콕!, 꼬르륵 등)가 보이는 폭 밖에 뜨지 않게 x 를 안으로 당긴다. 가로는 그대로 */
+    const popX = (x, m = 64) => { if (!P()) return x; const hw = T.viewWidth() / aim.z / 2; return Math.max(aim.c - hw + m, Math.min(aim.c + hw - m, x)); };
+    /* 세로: 말하는 인물이 화면 밖이면(2026-12-08 지시) 대사가 시작될 때 그쪽으로. 직전 시점의 '꼭'은 되도록 함께 */
+    const speakSee = a => {
+      try {
+        const cp = document.getElementById('cutPanel');
+        if (!P() || !a || !shown(a) || (cp && !cp.hidden) || seenPart([a]) >= .7) return;   // 70% 넘게 보이면(꼬리 끝만 걸침) 그대로
+        see([a], lastSee ? lastSee[0].filter(x => x !== a) : null, 900, { skip: lastSee ? (lastSee[2].skip || []) : [] });
+      } catch (e) { /* 무시 */ }
+    };
+    /* 그릇의 무대 x 범위(그림 상자 BOX, 숨겨 둔 그릇도 잰다) · 3장 탁자 위 접시(HIGH_PLATE 497, 1.35배) */
+    const dspan = d => { const b = BOX[d.key] || [-50, 0, 100], s = d.scale || 1; return [d.x + b[0] * s, d.x + (b[0] + b[2]) * s]; };
+    const PLATE3 = [400, 595];
+    /* 세로: 잔치에서 마주 보는 여우(오른쪽 봄)·두루미(왼쪽 봄)의 두 얼굴이 한 화면에 들게(몸은 되도록. 둘 다 반 걸림 검사에서 뺀다 — 꼬리 끝만 걸친다) */
+    const twoShot = (f, c, dur = 1100) => { const sf = f.scale || 1, sc = c.scale || 1; return see([[f.x + 30 * sf, f.x + 132 * sf], [c.x - 122 * sc, c.x - 12 * sc]], [[f.x - 86 * sf, f.x + 102 * sf], [c.x - 120 * sc, c.x + 111 * sc]], dur, { skip: [f, c] }); };   // 되도록 = 둘의 그림 몸(누름 상자 빼고) → 양쪽 꼬리가 비슷하게 걸친다
+    /* 대사 연출: 여우와 두루미가 서로 마주 봄 (장면마다 새 배우라 함수로).
+       2026-12-08: 말하는 인물 확대(director 카메라)는 세로에서 시점 이동(see)과 싸워 인물이 잘리므로 끈다. 대신 말하는 인물이 화면 밖일 때만 see 로 옮긴다.
+       가로에서는 director 가 원래 카메라를 움직이지 않았으므로(얼굴 띄우기·마주 보기만) 그대로다 */
+    let spkRole = null;
+    const direct = (getFox, getCrane) => T.director({ cast: { fox: getFox, crane: getCrane },
+      listener: r => { spkRole = r; return r === 'fox' ? 'crane' : 'fox'; },
+      camTo: () => { const a = spkRole === 'fox' ? getFox() : spkRole === 'crane' ? getCrane() : null; setTimeout(() => speakSee(a), 0); } });
     direct(() => fox, () => crane);
     const vo = k => { const u = Narrator.voiceLine(k); return u && AudioFX.voice(u); }; // 말풍선 없는 소리 대사
     const cutVo = k => setTimeout(() => vo(k), 380);
@@ -612,7 +717,6 @@
 
     /* ================= 읽어 주기 (docs/READ_MODE.md): read_script_el.json 의 동사 → 아래 놀이판 연출을 누르기 없이 감싼 얇은 함수 =================
        장면 차리기(set)는 놀이판 그 장면의 자리·그림·카메라를 그대로 놓는다. 대본의 'kitchen' 은 두 번 나온다(부엌 → 납작 접시 탁자). */
-    const RP = T.portrait();
     const inst = () => T.readInstant();
     const fadeIn = d => d.pos.animate([{ opacity: 0 }, { opacity: 1 }], 400);
     const rs = { tag: '', kn: 0, cam: [500, 280, 1], pot: null, tbl: null, bottle: null, plateD: null, party: {}, plates: {}, inv: null, kick: null, wag: null, mouth: null };
@@ -622,11 +726,11 @@
     const rSets = {
       forest() {
         forestBG(T);
-        const FX = RP ? 380 : 300, CX = RP ? 640 : 740;
-        fox = guest(T, T.world, 'fox', FX, 480, 1.1); fox.face('right');
-        crane = guest(T, T.world, 'crane', CX, 480, 1.1);
-        rs.inv = actor(T.world, RP ? 505 : 520, 440, g => drawInvite(T, g), { scale: 1.3 });
-        rcam(500, 280, RP ? .78 : 1);
+        fox = guest(T, T.world, 'fox', 300, 480, 1.1); fox.face('right');
+        crane = guest(T, T.world, 'crane', 740, 480, 1.1);
+        rs.inv = actor(T.world, 520, 440, g => drawInvite(T, g), { scale: 1.3 });
+        rcam(500, 280, 1);
+        ALL = [fox, crane]; see([fox, rs.inv], [crane], 0);   // 세로: 초대장을 든 여우 쪽(두루미는 되도록)
       },
       kitchen() {
         kitchenBG(T);
@@ -640,37 +744,42 @@
           rs.pot = actor(T.world, 580, 470, g => { pp = drawPot(T, g); }, { scale: 1.05 }); rs.pot.parts = pp;
           rcam(480, 340, 1.3);
         }
+        ALL = [fox]; see([rs.pot, fox], null, 0);   // 세로: 확대 1 로 냄비와 여우를 한 화면에(1.3배면 둘 중 하나가 잘린다)
       },
       high() {
         rcam(500, 280, 1); highBG(T);
-        if (rHI()) { fox = guest(T, T.world, 'fox', RP ? 440 : 190, 398, 1.4); fox.face('right'); crane = guest(T, T.world, 'crane', 1150, 440, 1.3); }
+        if (rHI()) { fox = guest(T, T.world, 'fox', 190, 398, 1.4); fox.face('right'); crane = guest(T, T.world, 'crane', 1150, 440, 1.3); }
         else { fox = guest(T, T.world, 'fox', 190, 440, 1.1); fox.face('right'); crane = guest(T, T.world, 'crane', 1150, 450, 1.2); }
         rs.tbl = highTable(T, T.world);
+        ALL = [fox, crane]; see([fox], [PLATE3], 0);   // 세로: 여우와 탁자 위 접시(두루미는 걸어 들어올 때 따라간다)
       },
       pondhouse() {
         pondHouseBG(T);
         crane = guest(T, T.world, 'crane', 640, 500, 1.1);
         fox = guest(T, T.world, 'fox', -200, 510, 1.1); fox.face('right');
         rcam(500, 280, 1);
+        ALL = [crane, fox]; see([crane], null, 0);
       },
       crane_room() {
         lowBG(T);
-        fox = guest(T, T.world, 'fox', RP ? 400 : 300, 500, 1.0); fox.face('right');
-        if (bgUrl('crane_room') && ARTMODE()) { crane = guest(T, T.world, 'crane', RP ? 650 : 820, 505, 1.55); rs.bottle = dish(T, T.world, 'bottle', 506, 374, 1.3); }
+        fox = guest(T, T.world, 'fox', 300, 500, 1.0); fox.face('right');
+        if (bgUrl('crane_room') && ARTMODE()) { crane = guest(T, T.world, 'crane', 820, 505, 1.55); rs.bottle = dish(T, T.world, 'bottle', 506, 374, 1.3); }
         else { crane = guest(T, T.world, 'crane', 730, 500, 1.5); lowTable(T, T.world); rs.bottle = dish(T, T.world, 'bottle', 560, 432, 1.3); }
         rs.bottle.pos.style.display = 'none';
         rs.mouth = [rs.bottle.x, rs.bottle.y + DISH.bottle.top * 1.3];
         rcam(500, 280, 1);
+        ALL = [fox, crane]; see([fox, dspan(rs.bottle)], [crane], 0);   // 세로: 여우와 탁자 위 긴 병
       },
       split() {
         splitBG(T);
-        crane = guest(T, T.world, 'crane', RP ? 310 : 150, 480, .95); crane.face('right');
-        rs.plateD = dish(T, T.world, 'plate', RP ? 405 : 300, 480, .9);
-        fox = guest(T, T.world, 'fox', RP ? 700 : 870, 480, 1.0);
-        rs.bottle = dish(T, T.world, 'bottle', RP ? 600 : 700, 480, .95);
+        crane = guest(T, T.world, 'crane', 150, 480, .95); crane.face('right');
+        rs.plateD = dish(T, T.world, 'plate', 300, 480, .9);
+        fox = guest(T, T.world, 'fox', 870, 480, 1.0);
+        rs.bottle = dish(T, T.world, 'bottle', 700, 480, .95);
         rs.plateD.pos.style.display = 'none'; rs.bottle.pos.style.display = 'none';
-        rcam(500, 280, RP ? .85 : 1);
+        rcam(500, 280, 1);
         crane.parts.sadDeg = 15; mood(crane, 'sad'); mood(fox, 'sad');
+        ALL = [crane, fox]; see([crane], [[233, 367]], 0);   // 세로: 두루미와 납작 접시(왼쪽 방) → 줄마다 오른쪽 방(여우와 병)과 번갈아
       },
       feast(night) {
         feastBG(T, night);
@@ -685,8 +794,10 @@
         feastTable(T, tL);
         D.duck = dish(T, dL, 'bowl', 180, 404, .9); D.fox = dish(T, dL, 'plate', 505, 404, .9);
         D.crane = dish(T, dL, 'bottle', 612, 404, .95); D.butterfly = dish(T, dL, 'flower', 840, 404, 1);
-        if (RP) { [...Object.values(P), ...Object.values(D)].forEach(a => a.place(Math.round(500 + (a.x - 500) * .72), a.y)); rcam(500, 280, Math.min(1, T.viewWidth() / 2 / 350)); }
-        else rcam(500, 280, 1);
+        rcam(500, 280, 1);
+        ALL = Object.values(P);
+        if (night) see([P.duck], [P.fox], 0);   // 세로: 오리 쪽에서 시작해 첫 줄에 여우·두루미 쪽으로 옮긴다(아래 READ_LINE)
+        else twoShot(P.fox, P.crane, 0);
         rs.gone = [];
         if (!night) { /* 낮 장면은 손님이 하나씩 온다 → 오리·나비·그릇은 아직 없다 */
           ['duck', 'butterfly'].forEach(k => { P[k].pos.style.display = 'none'; });
@@ -697,7 +808,7 @@
     const rSet = key => {
       if (key === 'forest' && !rs.sawForest) { rs.sawForest = 1; amb('birds_chirp_1'); } else if (key === 'kitchen' && !rs.kn) amb('pot_boil', .25, 3); else if (key === 'feast_night') amb('crickets_night_1', .25, 4); else stopAmb();
       if (key === 'split') setTimeout(() => cue('question', .7), 4000);
-      T.clear(); rs.tag = key; rs.pot = rs.tbl = rs.bottle = rs.plateD = rs.inv = null; rs.party = {}; rs.plates = {};
+      T.clear(); rs.tag = key; rs.pot = rs.tbl = rs.bottle = rs.plateD = rs.inv = null; rs.party = {}; rs.plates = {}; rs.ln = 0; rs.sc = (rs.sc || 0) + 1;
       if (key === 'kitchen') { rs.kn++; if (rs.kn === 2) { rs.tag = 'high'; return rSets.high(); } return rSets.kitchen(); }
       if (key === 'feast_day') return rSets.feast(false);
       if (key === 'feast_night') { rSets.feast(true); direct(() => rs.party.fox, () => rs.party.crane); return; }
@@ -742,7 +853,8 @@
         }
       })();
       if (verb === 'lick') return (async () => {
-        if (!RP) await fox.move(rHI() ? 222 : 235, fox.y, 500);
+        const fx = rHI() ? 222 : 235;
+        await Promise.all([fox.move(fx, fox.y, 500), see([at(fox, fx)], [PLATE3], 700)]);   // 세로: 핥는 여우와 접시
         fox.parts.tongue.setAttribute('opacity', 1);
         const lickAt = rHI() ? [392, 288] : [390, 440], lickP = rHI() ? [360, 150] : [330, 300];
         const fdeg = aimP(fox, lickAt);
@@ -754,15 +866,19 @@
         clearInterval(lickT); licking.cancel();
         fox.parts.head.style.transform = ''; fox.parts.tongue.setAttribute('opacity', 0);
       })();
-      if (verb === 'sad') { mood(a, 'sad'); return; }
+      if (verb === 'sad') { mood(a, 'sad'); speakSee(a); return; }   // 세로: 속상한 인물이 화면 밖이면 그쪽으로
       if (verb === 'sorry') {
         if (k === 'fox') { if (a.parts.blush) a.parts.blush.setAttribute('opacity', 1); mood(a, 'sorry'); return; }
         mood(a, 'sorry'); return;
       }
       if (verb === 'walk') {
         let [x, ms] = String(a1).split(',').map(Number);
-        if (rs.tag === 'high' && k === 'crane' && x < 1000) x = RP ? 640 : rHI() ? 770 : 730;
+        if (rs.tag === 'high' && k === 'crane' && x < 1000) x = rHI() ? 770 : 730;
         if (rs.tag === 'pondhouse' && k === 'fox') x = Math.min(x, crane.x - 150);
+        /* 세로: 걸어가는 인물의 도착 자리로(3장 두루미는 탁자 위 접시를, 4장 여우는 두루미를 되도록 함께) */
+        if (rs.tag === 'high' && k === 'crane') see([at(a, x)], x < 1000 ? [PLATE3] : null, ms || 1500);
+        else if (rs.tag === 'pondhouse' && k === 'fox') see([at(a, x)], [crane], ms || 1500, { skip: [crane] });
+        else see([at(a, x)], null, ms || 1500);
         return (async () => {
           a.face(x > a.x ? 'right' : 'left');
           if (k === 'crane' && rs.tag === 'high' && x < 1000) a.face('left');
@@ -783,6 +899,7 @@
         T.pop(360, 250, '영차!', C.pine);
         const SN = fox.parts.art ? FOX_STUCK_NOSE : [-130, -94];
         const sx = mouth[0] + SN[0] * fox.scale + (fox.parts.art ? -6 : 0), sy = mouth[1] + (fox.parts.art ? 12 : 8) - SN[1] * fox.scale;
+        see([[sx - 30 * fox.scale, sx + 130 * fox.scale], dspan(rs.bottle)], [crane], 700);   // 세로: 코가 낀 여우와 병
         sfx(T, 'whoosh');
         await Promise.all([fox.move(sx - 30, sy - 70, 380, 'ease-out'), T.anim(fox.parts.all, [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-35deg)' }], 380)]);
         await fox.move(sx, sy, 200, 'ease-in');
@@ -806,6 +923,7 @@
       })();
       if (verb === 'sip') return (async () => {
         const mouth = rs.mouth;
+        see([crane], [dspan(rs.bottle)], 800);   // 세로: 병에 부리를 넣는 두루미
         const cdeg = aimP(crane, [mouth[0] + (crane.parts.art ? 4 : 0), mouth[1] + 20]);
         for (let q = 0; q < 2; q++) {
           await T.anim(crane.parts.head, [{ transform: 'rotate(0deg)' }, { transform: `rotate(${cdeg}deg)` }], 300);
@@ -815,7 +933,7 @@
         }
         fox.body.style.transform = ''; fox.face('right');
       })();
-      if (verb === 'eat') return eat(T, a, rs.plates[k]);
+      if (verb === 'eat') return (async () => { await see([a, dspan(rs.plates[k])], null, 700); return eat(T, a, rs.plates[k]); })();   // 세로: 먹는 친구와 그 그릇
       if (verb === 'enter') return;
       console.warn('[read] 배우 동사 모름', k, verb);
     };
@@ -828,6 +946,7 @@
         const x = g.x, y = g.y;
         g.pos.style.display = '';
         g.place(k === 'duck' ? -140 : 1150, y);
+        see([at(g, x)], k === 'duck' ? [P.fox] : null, 1500);   // 세로: 걸어(날아) 오는 손님의 도착 자리로
         return (async () => {
           const st = k === 'duck' ? stepsOn() : null;
           await g.move(x, y, 1500);
@@ -840,10 +959,15 @@
     const READ_ACTS = {
       set: rSet,
       fox: rActor('fox'), crane: rActor('crane'), duck: rGuest('duck'), butterfly: rGuest('butterfly'),
-      cam: a => { if (a === 'wide') { const [x, y, z] = rs.cam; return inst() ? camSnap(x, y, z) : T.camTo(x, y, z, 700); } },
+      cam: a => {
+        if (a !== 'wide') return;
+        if (P()) { if (lastSee) see(lastSee[0], lastSee[1], inst() ? 0 : 700, lastSee[2]); return; }   // 세로: 무대 전체 대신 장면 시점 그대로
+        const [x, y, z] = rs.cam; return inst() ? camSnap(x, y, z) : T.camTo(x, y, z, 700);
+      },
       letter: () => (async () => {
         sfx(T, 'whoosh');
         const inv = rs.inv, cx = crane.x;
+        see([crane, [cx - 150, cx - 30]], [fox], 800);   // 세로: 초대장이 날아가는 두루미 쪽
         await inv.move(cx - 90, 400, 700);
         sfx(T, 'ding'); craneCall(T);
       })(),
@@ -852,12 +976,13 @@
         if (v === 'stir') return (async () => { for (let i = 1; i <= 5; i++) { rStir(i); await sleep(450); } await sleep(300); })();
       },
       plate: () => {
-        if (rs.tag === 'kitchen') { const d = dish(T, T.world, 'plate', 700, 555, .9); rs.plateD = d; if (!inst()) fadeIn(d); return; }
+        if (rs.tag === 'kitchen') { const d = dish(T, T.world, 'plate', 700, 555, .9); rs.plateD = d; if (!inst()) fadeIn(d); see([fox, dspan(d)], [rs.pot], inst() ? 0 : 800); return; }   // 세로: 여우와 새 납작 접시
         if (rs.tag === 'split' && rs.plateD) { rs.plateD.pos.style.display = ''; return; }
       },
       bottle: () => {
         if (rs.tag === 'pondhouse') {
           const b = dish(T, T.world, 'bottle', 820, 510, 1.0); rs.bottle = b;
+          see([crane, dspan(b)], null, inst() ? 0 : 800);   // 세로: 두루미와 긴 병
           if (!inst()) amb('water_pour_1', .25, 3);
           if (!inst()) { b.pos.animate([{ opacity: 0 }, { opacity: 1 }], 400); sfx(T, 'pop'); }
           return;
@@ -867,6 +992,11 @@
       guests: () => {
         const D = rs.plates, order = ['crane', 'fox', 'duck', 'butterfly'];
         if (inst()) { Object.values(D).forEach(d => { d.pos.style.display = ''; }); return; }
+        /* 세로: 그릇 이름을 읽는 동안(두루미·여우 → 오리 → 나비 차례) 천천히 옮겨 간다. 장면이 바뀌었으면 하지 않는다 */
+        const P = rs.party, sc0 = rs.sc;
+        twoShot(P.fox, P.crane, 900);
+        setTimeout(() => { if (rs.sc === sc0) see([P.duck, dspan(D.duck)], [P.fox], 1300); }, 3200);
+        setTimeout(() => { if (rs.sc === sc0) see([P.butterfly, dspan(D.butterfly)], null, 1300); }, 5400);
         return (async () => { for (const k of order) { D[k].pos.style.display = ''; D[k].pos.animate([{ opacity: 0 }, { opacity: 1 }], 350); sfx(T, 'pop'); await sleep(350); } })();
       },
       lanterns: () => {},
@@ -881,21 +1011,32 @@
         if (n === 'thud') { sfx(T, 'thud'); T.shake(); return; }
         return sfx(T, n);
       },
-      pop: spec => { const [x, y, ...w] = String(spec).split(','); T.pop(+x, +y, w.join(','), C.bean); },
+      pop: spec => { const [x, y, ...w] = String(spec).split(','); T.pop(popX(+x), +y, w.join(','), C.bean); },   // 세로: 보이는 폭 안으로
       finale: () => { if (!inst()) finaleMusic(); return null; }, // 맨 끝 축하 음악(2026-10-31 사용자)
     };
     const rStirBubble = () => { if (rs.pot) bubbleSnd(T); };
     if (T.reading()) intro.go(300); // 시작 음악 (읽어 주기)
+    /* 세로: 줄 차례로 시점을 옮길 곳(대본 한·영 줄 수가 같다: 장면 시작 0부터). 분할 화면은 왼쪽 방(두루미)·오른쪽 방(여우)을 줄 내용에 맞춰 번갈아 */
+    const READ_LINE = {
+      split: { 1: () => see([fox], [dspan(rs.bottle)], 1500), 2: () => see([crane], [dspan(rs.plateD)], 1500), 3: () => see([fox], [dspan(rs.bottle)], 1500), 4: () => see([crane], [dspan(rs.plateD)], 1500) },
+      feast_day: { 1: () => twoShot(rs.party.fox, rs.party.crane, 900), 4: () => twoShot(rs.party.fox, rs.party.crane, 1300) },
+      feast_night: { 1: () => twoShot(rs.party.fox, rs.party.crane, 1800), 6: () => twoShot(rs.party.fox, rs.party.crane, 1300) },
+    };
+    if (T.reading()) {
+      const say0 = T.say;
+      T.say = function (...a) { try { const f = (READ_LINE[rs.tag] || {})[rs.ln]; rs.ln++; if (f && P()) f(); } catch (e) { /* 무시 */ } return say0.apply(this, a); };
+    }
     if (T.reading()) { const rr = await T.readPlay(READ_ACTS); await finaleWait(); bgmOff(2); stopAmb(); return rr; }
 
     /* --- 1. 초대장 (숲길 와이드) --- */
     forestBG(T);
-    // 세로 화면(보이는 폭 ≈260): 여우·두루미를 가운데로 모아 둘 다 보이게
-    const P1 = T.portrait(), FX1 = P1 ? 380 : 300, CX1 = P1 ? 640 : 740;
+    // 세로 화면: 가로와 같은 자리. 초대장을 든 여우 쪽에서 시작해, 초대장이 날아가면 두루미 쪽으로 옮긴다
+    const FX1 = 300, CX1 = 740;
     fox = guest(T, T.world, 'fox', FX1, 480, 1.1); fox.face('right');
     crane = guest(T, T.world, 'crane', CX1, 480, 1.1);
-    const inv = actor(T.world, P1 ? 505 : 520, 440, g => drawInvite(T, g), { scale: 1.3 });
-    if (P1) camSnap(500, 280, .78);
+    const inv = actor(T.world, 520, 440, g => drawInvite(T, g), { scale: 1.3 });
+    ALL = [fox, crane];
+    see([fox, inv], [crane], 0);
     await T.curtain(true);
     amb('birds_chirp_1');
     intro.go(); // 시작 음악 (놀이)
@@ -903,6 +1044,7 @@
     await say('여우가 초대장을 가져왔어요.'); // 초대장은 저절로 두루미에게 (2026-10-19)
     await sleep(300);
     sfx(T, 'whoosh');
+    see([crane, [CX1 - 150, CX1 - 30]], [fox], 800);   // 세로: 초대장이 가는 두루미 쪽
     await inv.move(CX1 - 90, 400, 700);
     sfx(T, 'ding');
     craneCall(T);
@@ -927,6 +1069,7 @@
         pot = actor(T.world, 580, 470, g => { pp = drawPot(T, g); }, { scale: 1.05 }); pot.parts = pp;
         camSnap(480, 340, 1.3);
       }
+      ALL = [fox]; see([pot, fox], null, 0);   // 세로: 확대 1 로 냄비와 여우를 한 화면에(가로의 1.3배로는 둘 중 하나가 잘린다)
     }, fox.pos);
     await say('여우가 맛있는 수프를 끓여요.');
     const stirStep = i => {
@@ -959,6 +1102,7 @@
         crane = guest(T, T.world, 'crane', 730, 450, 1.2);
       }
       tbl = highTable(T, T.world);
+      ALL = [fox, crane]; see([crane], [PLATE3], 0);   // 세로: 놀러 온 두루미와 탁자 위 납작 접시
     }, fox.pos);
     await say('두루미가 놀러 왔어요. 그런데 접시가 아주 납작해요!');
     const words = ['콕!', '딱!', '딱딱!'];
@@ -968,7 +1112,7 @@
     for (let i = 0; i < 3; i++) {
       const deg = aimP(crane, peckAt);
       await T.anim(crane.parts.head, [{ transform: 'rotate(0deg)' }, { transform: `rotate(${deg}deg)` }], 260);
-      peckSnd(T); T.pop(peckAt[0] - (HI ? (T.portrait() ? 30 : 150) : 0), peckAt[1] - (HI ? 110 : 88), words[i], C.bean);
+      peckSnd(T); T.pop(popX(peckAt[0] - (HI ? 150 : 0)), peckAt[1] - (HI ? 110 : 88), words[i], C.bean);
       await sleep(260);
       await T.anim(crane.parts.head, [{ transform: `rotate(${deg}deg)` }, { transform: 'rotate(0deg)' }], 320);
     }
@@ -983,8 +1127,7 @@
       el('text', { x: 110, y: 120, 'text-anchor': 'middle', 'font-size': 64, fill: C.bean, stroke: '#fff', 'stroke-width': 10, 'paint-order': 'stroke', 'font-family': "'Pretendard Variable', Pretendard, sans-serif", text: T.tr('딱딱!') }, svg);
     }, { sfx: 'poke' });
     await say('어머나, 부리 끝만 딱딱 닿아요. 수프를 먹을 수가 없어요.');
-    await fox.move(HI ? 222 : 235, fox.y, 500);
-    await T.fitTo([fox.pos, tbl.soup]); // 세로 화면: 핥는 여우와 접시가 함께 보이게
+    await Promise.all([fox.move(HI ? 222 : 235, fox.y, 500), see([at(fox, HI ? 222 : 235)], [PLATE3], 900)]); // 세로: 핥는 여우와 접시가 함께 보이게
     fox.parts.tongue.setAttribute('opacity', 1);
     const fdeg = aimP(fox, lickAt);
     fox.parts.head.style.transform = `rotate(${fdeg}deg)`;
@@ -1007,8 +1150,9 @@
       el('text', { x: 330, y: 80, 'text-anchor': 'middle', 'font-size': 56, fill: C.bean, stroke: '#fff', 'stroke-width': 10, 'paint-order': 'stroke', 'font-family': "'Pretendard Variable', Pretendard, sans-serif", text: T.tr('핥핥!') }, svg);
     }, { hold: 2200 });
     mood(crane, 'sad');
+    see([crane], [PLATE3], 900);   // 세로: 배가 꼬르륵, 속상한 두루미 쪽으로
     growlSnd();
-    T.pop(740, HI ? 150 : 120, '꼬르륵', C.indigo);
+    T.pop(popX(740), HI ? 150 : 120, '꼬르륵', C.indigo);
     await say('여우는 혀로 핥핥, 다 먹었어요. 두루미는 배가 꼬르륵, 속상했어요.');
 
     /* --- 4. 두루미 초대 (연못가 집 와이드) --- */
@@ -1016,6 +1160,7 @@
       T.clear(); pondHouseBG(T);
       crane = guest(T, T.world, 'crane', 640, 500, 1.1);
       fox = guest(T, T.world, 'fox', -140, 510, 1.1); fox.face('right');
+      ALL = [crane, fox]; see([crane], null, 0);
     }, crane.pos);
     craneCall(T);
     await say('며칠 뒤, 이번엔 두루미가 여우를 불렀어요.');
@@ -1023,6 +1168,7 @@
     if (dusk) { dusk.style.opacity = 0; T.bg.insertBefore(dusk, T.bg.querySelector('g') || null); dusk.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1600, fill: 'forwards' }); }
     await say('"여우야, 우리 집에도 놀러 와~"');
     const steps = setInterval(() => sfx(T, 'step_grass', () => T.tone([220, 160], .08, { type: 'triangle', vol: .1 }), .5), 380);
+    see([at(fox, 380)], [crane], 1600, { skip: [crane] });   // 세로: 걸어오는 여우의 도착 자리(두루미는 되도록)
     await fox.move(380, 510, 1800);
     clearInterval(steps);
     await fox.hop(40);
@@ -1042,6 +1188,7 @@
         lowTable(T, T.world);
         bottle = dish(T, T.world, 'bottle', 560, 432, 1.3);
       }
+      ALL = [fox, crane]; see([fox, dspan(bottle)], [crane], 0);   // 세로: 여우와 탁자 위 긴 병(두루미는 병 곁으로 올 때)
     }, fox.pos);
     await say('와, 병이 탑처럼 높아요! 목이 아주 길어요.');
     await say('여우 코를 톡 눌러서 먹게 해 줘요!');
@@ -1058,9 +1205,9 @@
     await sleep(300);
     // 3: 폴짝 → 코가 쏙
     await T.tap(fox.parts.head, { prompt: '여우 코를 톡! 폴짝 뛰어 봐요!' });
-    await T.fitTo([fox.pos, bottle.pos, crane.parts.head]); // 세로 화면: 여우·병·두루미가 함께 보이게
     const SN = fox.parts.art ? FOX_STUCK_NOSE : [-130, -94]; // 코 낀 자세의 코끝이 병 입구에
     const sx = mouth[0] + SN[0] * fox.scale + (fox.parts.art ? -6 : 0), sy = mouth[1] + (fox.parts.art ? 12 : 8) - SN[1] * fox.scale;
+    see([[sx - 30 * fox.scale, sx + 130 * fox.scale], dspan(bottle)], [crane], 700);   // 세로: 코가 낄 여우 자리와 병
     sfx(T, 'whoosh');
     await Promise.all([
       fox.move(sx - 30, sy - 70, 380, 'ease-out'),
@@ -1103,6 +1250,8 @@
     await say('뿅! 코가 빠졌어요. 엉덩방아 쿵!');
     stars.remove();
     // 두루미가 병 곁으로 다가가 부리를 병 입구에 넣고, 대사와 함께 쪽쪽 먹는다 (2026-11-02: 멀리 선 채 대사 전에 다 먹던 것)
+    const CX5 = crane.parts.art && bgUrl('crane_room') && ARTMODE() ? 625 : crane.x;
+    see([at(crane, CX5)], [dspan(bottle)], 800);   // 세로: 병 곁으로 오는 두루미(쪽쪽)
     if (crane.parts.art && bgUrl('crane_room') && ARTMODE()) await crane.move(625, 500, 700);
     const cdeg = aimP(crane, [mouth[0] + (crane.parts.art ? 4 : 0), mouth[1] + 20]);
     fox.body.style.transform = ''; fox.face('right'); // 다시 두루미 쪽
@@ -1117,35 +1266,42 @@
       }
     })();
     setTimeout(growlSnd, 1600);
+    const t5 = setTimeout(() => see([fox], [dspan(bottle)], 1200), 2400);   // 세로: '여우는 배가 꼬르륵' 쪽으로(두루미 머리는 병 위에 걸쳐 보인다)
     await say('두루미는 긴 부리로 쪽쪽 먹었어요. 여우는 배가 꼬르륵, 속상했어요.');
+    clearTimeout(t5);
     await sipping;
 
     /* --- 6. 왜 못 먹었을까? (분할 화면) --- */
     let plateL, bottleR;
     await T.sceneCard('왜 못 먹었을까?', () => {
       T.clear(); splitBG(T);
-      // 세로 화면: 양쪽을 가운데로 모으고 물러서서 두루미·접시·병·여우가 다 보이게
-      const SP = P1; // 장면 카드가 도는 중엔 T.portrait()가 무대 폭을 잘못 재서 가로에서도 참이 되므로, 처음에 잰 값을 쓴다
-      crane = guest(T, T.world, 'crane', SP ? 310 : 150, 480, .95); crane.face('right');
-      plateL = dish(T, T.world, 'plate', SP ? 405 : 300, 480, .9);
-      fox = guest(T, T.world, 'fox', SP ? 700 : 870, 480, 1.0);
-      bottleR = dish(T, T.world, 'bottle', SP ? 600 : 700, 480, .95);
-      camSnap(500, 280, SP ? .85 : 1);
+      // 세로 화면: 가로와 같은 자리. 오른쪽 방(여우·병)에서 시작해 '두루미도'에서 왼쪽 방(두루미·접시)으로, 여우 차례에 다시 오른쪽으로
+      crane = guest(T, T.world, 'crane', 150, 480, .95); crane.face('right');
+      plateL = dish(T, T.world, 'plate', 300, 480, .9);
+      fox = guest(T, T.world, 'fox', 870, 480, 1.0);
+      bottleR = dish(T, T.world, 'bottle', 700, 480, .95);
+      camSnap(500, 280, 1);
       crane.parts.sadDeg = 15; mood(crane, 'sad');
       mood(fox, 'sad');
+      ALL = [crane, fox]; see([fox], [dspan(bottleR)], 0);
     }, fox.pos);
     cue('question', .7);
+    const t6 = setTimeout(() => see([crane], [dspan(plateL)], 1600), 1400);   // 세로: 방 하나 폭을 건너는 긴 이동이라 1.6초로 천천히
     await say('여우도 두루미도 친구 집에 간 날은 배가 고팠어요. 왜 그랬을까요?');
+    clearTimeout(t6);
     const qs = [
       { who: crane, q: '두루미는 부리가 길쭉해요. 어떤 그릇이 좋을까요?', ok: 'bottle', no: 'plate',
-        where: '길쭉한 부리가 쏙 들어가는 그릇을 찾아봐요!', old: () => plateL, at: [T.portrait() ? 405 : 280, 480] },
+        where: '길쭉한 부리가 쏙 들어가는 그릇을 찾아봐요!', old: () => plateL, at: [280, 480], view: () => see([crane], [dspan(plateL)], 900), empty: 430 },
       { who: fox, q: '여우는 입이 짧아요. 혀로 핥아 먹어요. 어떤 그릇이 좋을까요?', ok: 'plate', no: 'bottle',
-        where: '혀로 핥기 좋은 납작한 그릇을 찾아봐요!', old: () => bottleR, at: [T.portrait() ? 600 : 720, 480] },
+        where: '혀로 핥기 좋은 납작한 그릇을 찾아봐요!', old: () => bottleR, at: [720, 480], view: () => see([fox], [dspan(bottleR)], 900), empty: 580 },
     ];
     for (const r of qs) {
+      r.view();   // 세로: 묻는 친구의 방으로(가로는 그대로)
       const up = Math.random() < .5;
-      const bOk = badge(T, 500, up ? 160 : 380, g => ICON[r.ok](T, g));
-      const bNo = badge(T, 500, up ? 380 : 160, g => ICON[r.no](T, g));
+      /* 세로: 화면에 붙는 그릇 카드는 그 방의 빈 곳(두루미 방은 접시 오른쪽, 여우 방은 병 왼쪽) 위에 둔다. 가로는 가운데(500) 그대로 */
+      const vw = T.viewWidth(), bx = P() ? Math.max(500 - vw / 2 + 86, Math.min(500 + vw / 2 - 86, 500 + (r.empty - aim.c) * aim.z)) : 500;
+      const bOk = badge(T, bx, up ? 160 : 380, g => ICON[r.ok](T, g));
+      const bNo = badge(T, bx, up ? 380 : 160, g => ICON[r.no](T, g));
       await T.ask(r.q, () => T.choose([{ el: bOk, ok: true }, { el: bNo, ok: false }], { prompt: r.q, where: r.where,
         who: `${josa(DISH[r.ok].name, '이에요/예요')}! 반짝이는 걸 눌러 봐요!` }));
       bOk.remove(); bNo.remove();
@@ -1168,9 +1324,9 @@
       feastTable(T, tL);
       // 잔치를 연 여우·두루미가 처음부터 식탁 뒤에 마주 서 있다 (2026-11-02: 빈 식탁에 대사만 나오던 것). 차례가 오면 이 둘이 자리로 간다
       const HF = bgUrl('feast_day') && ARTMODE() ? 440 : 400;
-      hosts.fox = guest(T, gL, 'fox', T.portrait() ? 430 : 400, HF); hosts.fox.face('right');
-      hosts.crane = guest(T, gL, 'crane', T.portrait() ? 640 : 680, HF);
-      if (P1) camSnap(557, 280, Math.min(1, T.viewWidth() / 2 / 375)); // 세로 화면: 손님과 그릇 셋이 다 보이게
+      hosts.fox = guest(T, gL, 'fox', 400, HF); hosts.fox.face('right');
+      hosts.crane = guest(T, gL, 'crane', 680, HF);
+      ALL = [hosts.fox, hosts.crane]; twoShot(hosts.fox, hosts.crane, 0);   // 세로: 마주 선 여우·두루미
     }, fox.pos);
     { const hc = hosts.crane; hosts.fox.hop(24); setTimeout(() => hc.hop(24), 300); } // hc: 대사가 빨리 끝나 차례가 hosts.crane 을 지운 뒤에도 뛰게
     await say('여우랑 두루미가 함께 잔치를 열었어요. 손님들도 와요!');
@@ -1181,20 +1337,23 @@
       { key: 'duck', ok: 'bowl', opts: ['bowl', 'bottle', 'flower'], q: '오리는 부리가 넓적해요. 어떤 그릇이 좋을까요?', where: '넓적한 부리로 푹 떠먹기 좋은 걸 찾아봐요!' },
       { key: 'butterfly', ok: 'flower', opts: ['flower', 'plate', 'bowl'], q: '나비는 입이 빨대 같아요. 무엇이 좋을까요?', where: '빨대 입으로 쪽 빨아 먹는 걸 찾아봐요!' },
     ];
-    const SLOTS = [440, 630, 820];
+    /* 세로 폰(보이는 폭 약 500)에서는 그릇 셋이 한 화면에 들도록 간격만 조금 좁힌다(고르기 판 배치, 그림끼리 겹치지 않음. 누르는 상자까지 화면 안). 가로·아이패드 세로·작은 폰(보이는 폭 630)은 그대로 */
+    const SLOTS = P() && T.viewWidth() < 570 ? [458, 605, 752] : [440, 630, 820];
     // 그림: 손님은 식탁 뒤에 선다(발이 식탁보 뒤로 숨는다 — 식탁 위에 올라선 것처럼 보이지 않게)
     const FEET = bgUrl('feast_day') && ARTMODE() ? 440 : 400;
-    // 세로 화면(양옆이 잘림): 손님을 조금 안쪽에 세우고, 손님과 그릇 셋이 다 보이게 살짝 물러선다. 가로는 그대로
-    const GX = T.portrait() ? 250 : 190;
-    // 두루미 차례가 먼저라 여우는 그릇 자리 밖(오른쪽 끝)으로 비켜서서 기다린다
-    if (hosts.fox) { const hf = hosts.fox; hf.face('right'); hf.move(T.portrait() ? 760 : 985, FEET, 900).then(() => { if (!hf.busy) hf.face('left'); }); }
+    const GX = 190;
+    // 두루미 차례가 먼저라 여우는 그릇 자리 밖(오른쪽 끝)으로 비켜서서 기다린다(세로도 같은 자리: 예전 세로 760 은 병과 63% 겹쳤다)
+    if (hosts.fox) { const hf = hosts.fox; hf.face('right'); hf.move(985, FEET, 900).then(() => { if (!hf.busy) hf.face('left'); }); }
     for (const r of ROUNDS) {
       const gy = r.key === 'butterfly' ? 350 : FEET;
       const g = hosts[r.key] || guest(T, gL, r.key, 1150, gy);
       if (hosts[r.key]) { delete hosts[r.key]; g.busy = true; g.face('left'); await sleep(200); }
       const name = GUESTS[r.key].name;
       const walk = setInterval(() => sfx(T, 'step_grass', () => T.tone([220, 160], .08, { type: 'triangle', vol: .1 }), .4), 400);
-      await g.move(GX, gy, Math.max(700, Math.abs(g.x - GX) * 1.6));
+      ALL = [g, ...Object.values(hosts)];
+      const wd = Math.max(700, Math.abs(g.x - GX) * 1.6);
+      see([at(g, GX)], null, Math.min(1500, wd));   // 세로: 손님이 서는 자리(식탁 왼쪽)로
+      await g.move(GX, gy, wd);
       clearInterval(walk);
       g.face('right');
       await g.hop(24);
@@ -1203,13 +1362,14 @@
       const card = badge(T, 500, 118, gg => MOUTH[r.key](T, gg), 84, true);
       sfx(T, 'ding');
       const opts = shuffle(r.opts).map((k, i) => dish(T, dL, k, SLOTS[i], 404, 1));
+      see(opts.map(d => elSpan(d.pos) || dspan(d)), [g], 900);   // 누르는 상자(그림보다 넓다)까지 재서 화면 안에   // 세로: 고를 그릇 셋이 한 화면에(손님은 되도록. 입 모양 카드는 화면 위에 붙어 있다)
       const res = await T.ask(r.q, () => T.choose(opts.map(d => ({ el: d.pos, ok: d.key === r.ok, onWrong: async () => {
         await Promise.all([T.anim(d.pos, [{ translate: '0 0' }, { translate: '-8px 0' }, { translate: '8px 0' }, { translate: '0 0' }], 400), g.wiggle(10, 400)]);
       } })), { prompt: r.q, where: r.where, who: `${josa(DISH[r.ok].name, '이에요/예요')}! 반짝이는 걸 눌러 봐요!` }));
       const good = opts.find(d => d.key === r.ok);
       await Promise.all(opts.filter(d => d !== good).map(d => T.anim(d.pos, [{ opacity: 1 }, { opacity: 0 }], 300)));
       opts.filter(d => d !== good).forEach(d => d.pos.remove());
-      await good.move(320, 404, 600);
+      await Promise.all([good.move(320, 404, 600), see([g, [320 - 80, 320 + 80]], null, 800)]);   // 세로: 손님 앞으로 온 그릇과 손님
       await eat(T, g, good);
       await say(`맞아요! ${josa(name, '은/는')} ${josa(DISH[r.ok].name, '이/가')} 좋아요.`);
       card.remove();
@@ -1236,12 +1396,11 @@
       plates.fox = dish(T, dL, 'plate', 505, 404, .9);
       plates.crane = dish(T, dL, 'bottle', 612, 404, .95);
       plates.butterfly = dish(T, dL, 'flower', 840, 404, 1);
-      if (P1) { // 세로 화면(양옆이 잘림): 손님과 그릇을 가운데로 모으고 살짝 물러서서 모두 보이게
-        [...Object.values(party), ...Object.values(plates)].forEach(a => a.place(Math.round(500 + (a.x - 500) * .72), a.y));
-        camSnap(500, 280, Math.min(1, T.viewWidth() / 2 / 350));
-      }
+      // 세로 화면: 가로와 같은 자리(예전 .72배로 모으고 물러서던 것은 없앴다). 오리 쪽에서 시작해 '모두 모여'에서 마주 선 여우·두루미로
+      ALL = Object.values(party); see([party.duck], [party.fox], 0);
     });
     direct(() => party.fox, () => party.crane);
+    twoShot(party.fox, party.crane, 1800);   // 세로: 미안해·괜찮아는 이 두 얼굴 화면 그대로
     await say('등불이 반짝, 모두 모여 잔치를 해요.');
     party.fox.parts.blush.setAttribute('opacity', 1);
     mood(party.fox, 'sorry');
@@ -1264,6 +1423,10 @@
     T.finale();
     let firstFriend = true, yumChain = Promise.resolve(); // 앞 친구의 목소리가 끝난 뒤에 다음 목소리를 낸다(먹는 동작은 바로)
     for (const k of Object.keys(party)) { // 한 친구씩 차례로 톡 → 냠냠
+      /* 세로: 누를 친구와 그 그릇으로 옮긴 뒤 안내·누름을 함께 연다(가로는 기다림 없음). 넷이 붙어 서 있어 옆 친구가 걸치는 것은 피할 수 없으므로,
+         누구를 걸칠지 정한다(여우·두루미는 마주 보는 상대의 얼굴 쪽, 오리·나비는 바로 옆 친구) */
+      const nb = { duck: party.fox, fox: party.crane, crane: party.fox, butterfly: party.crane }[k];
+      await see([party[k], dspan(plates[k])], null, 700, { skip: [nb] });
       const tapF = () => T.tap(party[k].pos);
       await (firstFriend ? T.ask('친구들을 톡톡 눌러 봐요. 냠냠 맛있게 먹어요!', tapF) : tapF()); firstFriend = false;
       yumChain = yumChain.then(() => vo('yum_' + k)).catch(() => {});
@@ -1276,70 +1439,15 @@
     return '친구 입장이 되어 보면 모두 즐거워요!';
   }
 
-  /* ================= 세로 화면 도우미 (이 동화 안에서만) =================
-     세로 화면은 무대 양옆이 잘린다(보이는 폭 = T.viewWidth(), 폰에서 약 430).
-     조작을 기다리기 전에 누를 대상(카메라 안의 그림)이 화면 밖이면 카메라를 옆으로 옮기고,
-     그래도 다 안 들어가면 살짝 물러서서(줌아웃) 모두 보이게 한다.
-     장면이 바뀌면 이 도우미가 옮긴 카메라는 제자리로 돌려놓는다.
-     가로 화면(보이는 폭 1000)에서는 아무것도 하지 않는다. */
+  /* ================= 누르는 대상 넓히기 도우미 (이 동화 안에서만) =================
+     조작(tap·choose 등)을 열기 전에 누를 대상이 화면에서 짧은 변 84px 보다 작으면 투명 판을 덧댄다(fatten, §2).
+     2026-12-08: 예전에는 세로 화면에서 누를 대상이 화면 밖이면 카메라를 옮기고 그래도 안 들어가면 물러섰다(T.fitTo, 최대 .5배 축소).
+     이것이 동화의 시점 이동(see)과 싸워 화면이 튀고 작아졌으므로 없앴다. 세로 시점은 run() 안의 see 가 맡는다(누르기 전에 대상 쪽으로 옮김) */
   function portraitGuard(api) {
     const T = Object.create(api);
-    const portrait = () => api.viewWidth() < 990;
-    let guardCam = null;
-    const inCam = n => n && n.closest && n.closest('#cam');
-    function worldBox(nodes) {
-      const w = document.getElementById('stageWrap').getBoundingClientRect();
-      const s = w.height / 560, c = api.camera; // 세로(slice): 무대 높이 560이 화면 높이에 맞는다
-      const wx = px => c.x + ((px - w.left - w.width / 2) / s) / c.z, wy = py => c.y + ((py - w.top - w.height / 2) / s) / c.z;
-      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-      nodes.forEach(n => {
-        const r = n.getBoundingClientRect(); if (!r.width && !r.height) return;
-        x0 = Math.min(x0, wx(r.left)); x1 = Math.max(x1, wx(r.right)); y0 = Math.min(y0, wy(r.top)); y1 = Math.max(y1, wy(r.bottom));
-      });
-      return x0 < x1 ? { x0, x1, y0, y1 } : null;
-    }
-    T.portrait = portrait;
-    /* 화면 고정 UI(#stage에 바로 붙은 카드·배지)를 보이는 폭 안에 한 줄로 다시 놓는다.
-       gs: translate(x,y)로 놓인 그룹들. 원래 왼쪽→오른쪽 순서를 지키고, 넘치면 함께 줄인다. 세로 화면에서만 */
-    T.fitRow = (gs, { gap = 16, margin = 12 } = {}) => {
-      if (!portrait()) return;
-      const vw = api.viewWidth();
-      const at = g => (g.getAttribute('transform') || '').match(/translate\(\s*([-\d.]+)[ ,]+([-\d.]+)/) || [0, 0, 0];
-      const items = gs.map(g => { const m = at(g), b = g.getBBox(); return { g, x: +m[1], y: +m[2], b }; }).sort((p, q) => p.x - q.x);
-      const total = items.reduce((s, it) => s + it.b.width, 0) + gap * (items.length - 1);
-      const k = Math.min(1, (vw - 2 * margin) / total);
-      let x = 500 - total * k / 2;
-      items.forEach(it => {
-        const cx = x + it.b.width * k / 2 - (it.b.x + it.b.width / 2) * k;
-        // 자리·크기는 바깥 틀(wrap)이 맡는다 → 카드 자신의 톡 커지는(scale) 애니메이션은 카드 가운데 기준 그대로
-        const wrap = it.g._fitWrap || T.el('g', {}, it.g.parentNode);
-        if (!it.g._fitWrap) { it.g.parentNode.insertBefore(wrap, it.g); wrap.appendChild(it.g); it.g._fitWrap = wrap; const rm = it.g.remove.bind(it.g); it.g.remove = () => { rm(); wrap.remove(); }; }
-        wrap.setAttribute('transform', `translate(${cx.toFixed(1)},${it.y}) scale(${k.toFixed(3)})`);
-        it.g.setAttribute('transform', 'translate(0,0)');
-        it.g._x = cx; x += (it.b.width + gap) * k;
-      });
-    };
-    /* nodes가 모두 보이게 카메라를 옮긴다 (세로 화면에서만) */
-    T.fitTo = async (nodes, { dur = 600, pad = 22, minZ = .5 } = {}) => {
-      if (!portrait()) return;
-      nodes = [].concat(nodes).filter(inCam); if (!nodes.length) return;
-      const b = worldBox(nodes); if (!b) return;
-      const vw = api.viewWidth(), c = api.camera, vert = c.z > 1.001; // z ≤ 1이면 세로는 늘 무대 전체가 보인다
-      const hx = vw / 2 / c.z, hy = 280 / c.z;
-      if (b.x0 - pad >= c.x - hx && b.x1 + pad <= c.x + hx && (!vert || (b.y0 - pad >= c.y - hy && b.y1 + pad <= c.y + hy))) return;
-      const z = Math.max(minZ, Math.min(c.z, vw / 2 / ((b.x1 - b.x0) / 2 + pad), vert ? 280 / ((b.y1 - b.y0) / 2 + pad) : 9));
-      const nx = vw / 2 / z, ny = 280 / z;
-      const x = Math.min(Math.max(c.x, b.x1 + pad - nx), b.x0 - pad + nx);
-      const y = Math.min(Math.max(c.y, b.y1 + pad - ny), b.y0 - pad + ny);
-      await api.camTo(x, y, z, dur);
-      guardCam = api.camera;
-    };
+    T.portrait = () => api.viewWidth() < 990;
     const targetsOf = { tap: a => a[0], mash: a => a[0], swipe: a => a[0], hold: a => a[0], choose: a => a[0].map(o => o.el), free: a => a[0].map(t => t.el) };
-    Object.keys(targetsOf).forEach(k => { T[k] = async (...a) => { await T.fitTo(targetsOf[k](a)); [].concat(targetsOf[k](a)).forEach(e => fatten(e)); return api[k](...a); }; });
-    T.sceneCard = (label, change, focus) => api.sceneCard(label, () => {
-      if (guardCam) { const c = api.camera; if (c.x === guardCam.x && c.y === guardCam.y && c.z === guardCam.z) api.camSnap(500, 280, 1); guardCam = null; }
-      change && change();
-    }, focus);
+    Object.keys(targetsOf).forEach(k => { T[k] = (...a) => { [].concat(targetsOf[k](a)).forEach(e => fatten(e)); return api[k](...a); }; });
     return T;
   }
 
