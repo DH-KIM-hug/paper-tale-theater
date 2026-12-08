@@ -379,6 +379,106 @@
     })();
     const { el, sleep, say, camTo, camWide, camSnap, josa } = T;
     const LION = '사자', MOUSE = '생쥐';
+    /* ---------- 세로 화면 시점 (2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동') ----------
+       세로(slice)는 무대 1000x560 을 높이에 맞추고 양옆을 잘라 보이는 폭(T.viewWidth(): 폰 약 430~500, 아이패드 약 780)만 보인다.
+       사자·생쥐는 가로와 같은 자리·같은 크기 그대로 두고(큰 사자와 작은 생쥐의 크기 관계가 이야기의 핵심), 사건이 바뀔 때 카메라만 옆으로 옮긴다(see).
+       사자가 화면 폭만큼 크므로 사자는 얼굴(갈기 둘레, lionHead)을 기준으로 잡고 생쥐가 묻히지 않게 생쥐 쪽으로 기울인다.
+       가로(meet)에서는 아무것도 하지 않는다. 본보기: tales/elves_shoemaker·fox_crane 의 see */
+    const QS = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
+    const P = () => T.viewWidth() < 990;
+    const VPAD = 6;
+    let ALL = [];   // 반 걸림 검사 대상(작은 생쥐만 넣는다. 사자는 화면 폭만큼 커서 늘 조금 걸린다)
+    let aim = { c: 500, z: 1 };   // 세로에서 카메라가 향하는 곳(이동 중이어도 도착 자리)
+    const NET_SPAN = [262, 715];  // 밤 숲 그물 그림 폭(pic 'net' 262~715)
+    const BOARD_SPAN = [288, 757]; // 비교 판 그림의 크림 판 폭(lm_bg_board)
+    /* 좁은 구멍 고르기(세로 전용으로 모아 둔 배치, 사자·그루터기·생쥐): 셋이 한 화면에 들게 물러서는 몫을 최소로(폰 세로 약 .9배, 아이패드 세로 1배).
+       예전 .5배는 그림이 너무 작았다. 누르기는 고르기 카드(#choiceTray)로 한다 */
+    const holeView = list => {
+      if (!P()) return;
+      const U = union([...list, [380, 620]]), z = Math.max(.8, Math.min(1, (T.viewWidth() - 40) / (U[1] - U[0])));
+      aim = { c: (U[0] + U[1]) / 2, z }; lastSee = [[U], null, {}];
+      camSnap(aim.c, 280, z);
+    };
+    const shown = a => !!(a && a.pos && a.pos.isConnected && a.pos.style.display !== 'none');
+    const actorSpan = a => {
+      let b = null; try { b = a.body.getBBox(); } catch (e) { b = null; }
+      if (!b || !b.width) return [a.x - 40, a.x + 40];
+      const s = a.scale || 1, f = a.flip || 1, x1 = a.x + f * s * b.x, x2 = a.x + f * s * (b.x + b.width);
+      return [Math.min(x1, x2), Math.max(x1, x2)];
+    };
+    /* 사자 얼굴(갈기 둘레) 폭: 누운 사자는 LIE 머리, 선 사자는 STAND 머리. r = 갈기 반지름 비율(얼굴만 볼 때 .5 정도) */
+    const lionHead = (a, r = 1) => { const s = a.scale || 1, hx = (a.parts && a.parts.back ? STAND.head[0] : LIE.lion_lie_awake.head[0]), cx = a.x + (a.flip || 1) * s * hx, w = 80 * s * r; return [cx - w, cx + w]; };
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.body && it.pos) { if (!shown(it) || (other && +getComputedStyle(it.pos).opacity < .05)) return null; return actorSpan(it); }
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    /* 배우 a 가 x 에 섰을 때의 폭(움직이는 중인 인물은 도착 자리로 잰다) */
+    const at = (a, x) => { const s = a && a.body ? actorSpan(a) : null; return s ? [s[0] - a.x + x, s[1] - a.x + x] : [x - 50, x + 50]; };
+    let lastSee = null;
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      const others = ALL.filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const k of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, k); if (!r.bad) return { c: r.c, z: k }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    /* see(꼭, 되도록, 시간, o): '꼭'(인물·[왼, 오] 범위)이 모두 화면 안에 들어오게 하고 남는 폭은 '되도록' 쪽으로 기울인다. 확대 1 로 옆으로만 옮긴다(전체 축소 없음).
+       읽어 주기에서 화면이 꺼져 있거나 바로 넘기는 중이면 기다리지 않고 바로 옮긴다 */
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      if (!union(must)) return Promise.resolve();
+      lastSee = [must, want, o];
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      aim = { c, z };
+      if (QS.get('camlog')) (window.__lmCam = window.__lmCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want) });   // 검수용(?camlog=1)
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (T.reading() && (document.hidden || T.readInstant()))) { camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (P()) { if (lastSee) { const v = seeCZ(...lastSee); aim = v; camSnap(v.c, 280, v.z); } } else camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
+    /* 지금 시점에서 list 가 보이는 몫(0~1) */
+    const seenPart = list => { const U = union(list); if (!U || U[1] <= U[0]) return 1; const c = T.camera, hw = T.viewWidth() / Math.max(c.z, .1) / 2; return Math.max(0, Math.min(U[1], c.x + hw) - Math.max(U[0], c.x - hw)) / (U[1] - U[0]); };
+    /* 세로: 효과 글자가 보이는 폭 밖에 뜨지 않게 x 를 안으로 당긴다. 가로는 그대로 */
+    const popX = (x, m = 64) => { if (!P()) return x; const hw = T.viewWidth() / aim.z / 2; return Math.max(aim.c - hw + m, Math.min(aim.c + hw - m, x)); };
+    /* 대사 연출(2026-12-08): 엔진의 말하는 인물 확대(director 카메라, 세로에서 1.25~1.7배)는 시점 이동과 싸워 생쥐가 잘렸다(점검 6장 '고마워, 작은 친구').
+       director 의 카메라를 넘겨받아, 말하는 인물이 화면 밖일 때만 see 로 옮긴다(사자는 얼굴, 생쥐는 몸 전체). 가로에서는 director 가 원래 카메라를 움직이지 않으므로 그대로 */
+    const speakSee = a => {
+      try {
+        const cp = document.getElementById('cutPanel');
+        if (!P() || !a || !shown(a) || (cp && !cp.hidden)) return;
+        const isLion = !!(a.parts && a.parts.hg);   // 사자 그림에는 머리 묶음(hg)이 있고 생쥐에는 없다
+        const must = isLion ? [lionHead(a, .6)] : [a];
+        if (seenPart(must) >= .85) return;
+        see(must, lastSee ? lastSee[0].filter(x => x !== a) : null, 900, lastSee ? lastSee[2] : {});
+      } catch (e) { /* 무시 */ }
+    };
     /* ---------- 효과음 (2026-10-28 SFX 배선): 놀이=만화 효과음, 읽어 주기=조용한 장소 소리만 ---------- */
     try { AudioFX.preloadSfx(['finale_happy', 'intro_playful', 'level_win', 'birds_chirp_1', 'birds_chirp_2', 'crickets_night_1', 'whistle_wobble', 'surprise_sting', 'marimba_1', 'marimba_2', 'marimba_3', 'marimba_4', 'marimba_5', 'marimba_6', 'marimba_7', 'marimba_8', 'party_horn']); } catch (e) { /* 소리 없이도 진행 */ }
     /* 클래식 한 토막(2026-10-31 사용자 지시): sounds/sfx/classical_<곡>.mp3 18초, CREDITS.md. 내레이션 동안 엔진이 자동으로 낮춘다(ambient 덕킹). 장면이 바뀌면 이 동화의 배경 소리 정리가 같이 끈다 */
@@ -436,7 +536,7 @@
           rLion = art ? mk(T, T.world, 620, 410, drawLionLie, 1.3) : null;
           if (!rLion) { acacia(T, T.bg, 640, 1); rLion = mk(T, T.world, 640, 492, drawLionLie, 1.3); }
           rLion.face('right'); rLion.parts.eyes('shut'); startBreathe();
-          if (rPt()) camSnap(610, 280, 1);
+          ALL = []; see([rLion], null, 0); // 세로: 사자를 온전히
           rSnore = setInterval(() => snore(T), 2600);
         } else if (rScene === 'grass') {
           grassForestBG(T);
@@ -456,6 +556,7 @@
           nightHighBG(T);
           rLion = mk(T, T.world, 560, 460, drawLionLie, 1.3); rLion.parts.eyes('open');
           pic(T, T.world, 'net', 262, 88, 453, 384);
+          ALL = []; see([NET_SPAN], null, 0); // 세로: 그물 전체
         } else if (rScene === 'night2') {
           nightNetBG(T);
           rLion = mk(T, T.world, 560, 520, drawLionLie, 2); rLion.parts.eyes('open');
@@ -535,7 +636,8 @@
             rLion.pos.remove();
             rLion = mk(T, T.world, 600, 520, drawLionStand, 1.9); rLion.parts.eyes('happy');
             if (rOn(rMouse)) T.world.appendChild(rMouse.pos);
-            if (!inst()) { roar(T, .35); T.pop(660, 120, '어흥~', C.persimmon); T.confetti(); rLion.hop(30, 500); }
+            ALL = [rMouse].filter(rOn); see([lionHead(rLion, .45), ...ALL], [rLion], 900); // 세로: 풀려난 사자 얼굴과 생쥐를 한 화면에(놀이판과 같은 시점)
+            if (!inst()) { roar(T, .35); T.pop(popX(660), 120, '어흥~', C.persimmon); T.confetti(); rLion.hop(30, 500); }
           })();
         }
         if (verb === 'run') return;
@@ -549,9 +651,10 @@
           if (rScene === 'grass') { newMouse(x, 500, 1.5, 'right'); if (rPt()) camSnap(x, 280, 1); return; }
           if (rScene === 'night1') {
             newMouse(x, 505, 1.2, 'right');
+            ALL = [rMouse]; if (rPt()) see([rMouse], [lionHead(rLion)], 1000); // 세로: 확대 1 그대로 생쥐 쪽으로(예전 2.4배 대신), 그물 속 사자 얼굴도 함께. 바로 넘길 때도 옮긴다
             if (inst()) return;
             squeak(T);
-            camTo(T.portrait() ? 140 : 390, T.portrait() ? 470 : 340, T.portrait() ? 2.4 : 1.3, 1000);
+            if (!rPt()) camTo(390, 340, 1.3, 1000);
             const perk = rMouse.parts.art ? 'scale(1,1.14)' : 'scale(1.45)';
             return T.anim(rMouse.parts.ears, [{ transform: 'scale(1)' }, { transform: perk }, { transform: 'scale(1)' }, { transform: perk }, { transform: 'scale(1)' }], 900);
           }
@@ -574,7 +677,7 @@
           }
           if (inst()) return;
           squeak(T, 1700); m.hop(rScene === 'night1' ? 20 : 24, 300);
-          if (rScene === 'night1') return (async () => { await camWide(700); await m.move(300, 520, 900); })();
+          if (rScene === 'night1') return (async () => { await (rPt() ? see([at(m, 300)], [NET_SPAN], 700) : camWide(700)); await m.move(300, 520, 900); })();
           return;
         }
         if (verb === 'slide') {
@@ -599,6 +702,7 @@
         if (verb === 'out') {
           if (rLaugh) { rLaugh.cancel(); rLaugh = null; }
           m.parts.arms.setAttribute('opacity', 1); m.parts.pray.setAttribute('opacity', 0); m.face('right');
+          see([at(m, 960)], rOn(rLion) ? [lionHead(rLion, .6)] : null, 500); // 세로: 빠져나온 생쥐 자리(무대 오른쪽 끝)까지
           if (inst()) { m.place(960, 498); return; }
           T.tone([600, 1600], .25, { type: 'sine', vol: .14 });
           return m.move(960, 498, 500, 'ease-in');
@@ -647,9 +751,8 @@
           T.world.innerHTML = '';
           const HP = PT, HX = 500, LX = HP ? 300 : 230, SMX = HP ? 690 : 790, KS = HP ? .75 : 1;
           if (!pic(T, T.world, 'hole_stump', HX - 158 * KS, 470 - 257 * KS, 320 * KS, 260 * KS)) T.paper(T.world, [['rect', { x: HX - 70, y: 150, width: 140, height: 320, rx: 10, fill: '#8A6344' }]]);
-          if (HP) camSnap(500, 280, .5);
           const bl = mk(T, T.world, LX, 470, drawLionStand, .8); bl.face('right'); bl.parts.eyes('open');
-          mk(T, T.world, SMX, 470, drawMouse, 1.4);
+          holeView([bl, mk(T, T.world, SMX, 470, drawMouse, 1.4)]);
           return;
         }
         rBoard++;
@@ -670,7 +773,7 @@
           }
           const m = mk(T, T.world, MX, MY, drawMouse, PT ? 1.1 : 1.3);
           mouseStick(T, MX, MY);
-          if (PT) camSnap(500, 280, .75);
+          see([BOARD_SPAN], null, 0); // 세로: 확대 1 로 비교 판 전체(예전 .75배 물러섬)
           if (!inst()) { toe.style.filter = 'url(#hintGlow)'; toe.animate([{ translate: '0 0' }, { translate: '0 -10px' }, { translate: '0 0' }], { duration: 700, iterations: 2 }); m.hop(20); squeak(T); }
           return;
         }
@@ -743,7 +846,9 @@
     if (T.reading()) intro.go(300); // 시작 음악 (읽어 주기)
     if (T.reading()) {
       T.faceArt({ mouse: '../../assets/v3w/lm_mouse_face.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
-      T.director({ cast: { lion: () => rLion, mouse: () => rMouse }, listener: r => (r === 'lion' ? 'mouse' : 'lion'), noFace: ['lion'] });
+      let rSpk = null;   // 세로: 말하는 인물이 화면 밖일 때만 시점 이동(speakSee). 가로는 director 가 카메라를 움직이지 않으므로 그대로
+      T.director({ cast: { lion: () => rLion, mouse: () => rMouse }, listener: r => { rSpk = r; return r === 'lion' ? 'mouse' : 'lion'; }, noFace: ['lion'],
+        camTo: () => { const a = rSpk === 'lion' ? rLion : rMouse; setTimeout(() => speakSee(a), 0); return Promise.resolve(); } });
       if (READ_ACTS && typeof READ_ACTS === 'object') READ_ACTS.classical = n => { try { if (!T.readInstant()) classical(n); } catch (e) { /* 무시 */ } return null; }; // 클래식 읽기 동사 classical:<곡>
       const rr = await T.readPlay(READ_ACTS).finally(() => bgmOff(3)); await finaleWait(); stopAmb(); return rr; // 끝 음악이 끝날 때까지 기다림(화면을 꺼도 계속)
     }
@@ -760,6 +865,7 @@
     }
     lion.face('right'); // 낮잠 내내 같은 방향 (2026-10-19: 중간에 왼쪽으로 도는 것처럼 보여서 고정)
     lion.parts.eyes('shut');
+    ALL = []; see([lion], null, 0); // 세로: 나무 그늘의 사자를 온전히(예전엔 무대 가운데라 67%만 보였다)
     const breathe = lion.parts.bubble.animate([{ transform: 'scale(3)' }, { transform: 'scale(9)' }], { duration: 1300, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
     const snoring = setInterval(() => snore(T), 2600);
     await T.curtain(true);
@@ -782,13 +888,16 @@
     let mouse, head;
     /* 대사 연출: 목소리 주인에게 카메라, 사자와 생쥐가 서로 마주 봄 */
     T.faceArt({ mouse: '../../assets/v3w/lm_mouse_face.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
+    let spkRole = null;
     T.director({
       cast: {
         lion: () => lion,
         mouse: () => mouse,
       },
-      listener: r => (r === 'lion' ? 'mouse' : 'lion'),
+      listener: r => { spkRole = r; return r === 'lion' ? 'mouse' : 'lion'; },
       noFace: ['lion'], // 엎드린 사자는 장면마다 정한 방향 그대로 (생쥐가 말할 때 왼쪽으로 돌았다가 돌아오던 것)
+      /* 2026-12-08 세로: 말하는 인물 확대 대신, 말하는 인물이 화면 밖일 때만 시점 이동(speakSee). 가로는 director 가 카메라를 움직이지 않으므로 그대로 */
+      camTo: () => { const a = spkRole === 'lion' ? lion : mouse; setTimeout(() => speakSee(a), 0); return Promise.resolve(); },
     });
     const vo = k => { const u = Narrator.voiceLine(k); return u && AudioFX.voice(u); }; // 말풍선 없는 소리 대사
     const cutVo = k => setTimeout(() => vo(k), 380);
@@ -875,7 +984,9 @@
     await say('생쥐가 두 손을 모았어요. "제발요, 사자님~"');
 
     /* --- 4. 하하하 (사자 클로즈업 → 컷) --- */
-    await camTo(T.portrait() ? 720 : 610, T.portrait() ? 300 : 320, T.portrait() ? 1.6 : 1.3, 900);
+    /* 세로: 확대 1 그대로 사자 얼굴과 생쥐를 함께(예전 1.6배 확대는 생쥐가 잘렸다). 가로 1.3배 클로즈업은 그대로 */
+    ALL = [mouse];
+    await (P() ? see([lionHead(lion)], [mouse], 900) : camTo(610, 320, 1.3, 900));
     await say('"네가? 나를 도와준다고?"');
     cutVo('cut_laugh');
     await (cutArt('cut_laugh', { hold: 2200 }) || T.cut(svg => {
@@ -886,7 +997,7 @@
     head.set('laugh');
     roar(T, .15);
     const laugh = lion.parts.hg.animate([{ translate: '0 0' }, { translate: '0 -4px' }, { translate: '0 0' }], { duration: 300, iterations: Infinity });
-    await camTo(T.portrait() ? 800 : 610, T.portrait() ? 380 : 340, T.portrait() ? 1.4 : 1.3, 900);
+    if (!P()) await camTo(610, 340, 1.3, 900); // 세로는 바로 앞 시점(사자 얼굴 + 생쥐) 그대로
     /* 2026-11-24 흐름 수정: 웃다가 우연히 앞발이 들리는 것이 아니라, 사자가 웃음을 멈추고 스스로 앞발을 들어 보내 준다(생쥐의 고맙다는 말이 그 행동에 대한 답) */
     await sleep(600);
     laugh.cancel(); head.set(null);
@@ -903,6 +1014,7 @@
     T.tone([600, 1600], .25, { type: 'sine', vol: .14 });
     T.pop(860, 420, '쏙!', C.pine);
     mouse.face('right'); // 풀려나서 오른쪽으로 쏙
+    see([at(mouse, 960)], [lionHead(lion, .6)], 500); // 세로: 빠져나온 생쥐 자리(무대 오른쪽 끝)까지
     await mouse.move(960, 498, 500, 'ease-in');
     await say('생쥐가 쏙 빠져나왔어요. "고맙습니다, 사자님!"');
     squeak(T);
@@ -929,7 +1041,7 @@
     }
     mouse = mk(T, T.world, MX, MY, drawMouse, PT ? 1.1 : 1.3);
     mouseStick(T, MX, MY);
-    if (PT) camSnap(500, 280, .75);
+    see([BOARD_SPAN], null, 0); // 세로: 확대 1 로 비교 판 전체(예전 .75배 물러섬)
     await say('사자 발과 생쥐를 나란히 놓아 볼까요?');
     const toe = toes[3]; toe.style.filter = 'url(#hintGlow)';
     toe.animate([{ translate: '0 0' }, { translate: '0 -10px' }, { translate: '0 0' }], { duration: 700, iterations: 2 });
@@ -980,14 +1092,14 @@
       o1.remove(); o2.remove();
     }
     // 좁은 구멍: 그루터기 그림(구멍은 밑동 가운데) — 세로 화면은 셋이 다 보이게 조금 모으고 물러선다
-    const HP = T.portrait(), HX = 500, LX = HP ? 300 : 230, SMX = HP ? 690 : 790, KS = HP ? .75 : 1; // 세로 화면은 그루터기를 .75배로 줄여 셋이 한 화면(.5배 물러섬)에 든다
+    const HP = T.portrait(), HX = 500, LX = HP ? 300 : 230, SMX = HP ? 690 : 790, KS = HP ? .75 : 1; // 세로 화면은 그루터기를 .75배로 줄이고 셋을 모아 한 화면에 든다(holeView: 폰 세로 약 .9배, 아이패드 세로 1배)
     if (!pic(T, T.world, 'hole_stump', HX - 158 * KS, 470 - 257 * KS, 320 * KS, 260 * KS)) { // 새 그루터기: 구멍은 그림 x 158, 밑동 y≈257
       T.paper(T.world, [['rect', { x: HX - 70, y: 150, width: 140, height: 320, rx: 10, fill: '#8A6344' }]]);
       el('path', { d: `M${HX - 30} 470 Q${HX - 30} 420 ${HX} 420 Q${HX + 30} 420 ${HX + 30} 470 Z`, fill: C.ink }, T.world);
     }
-    if (HP) camSnap(500, 280, .5);
     const bl = mk(T, T.world, LX, 470, drawLionStand, .8); bl.face('right'); bl.parts.eyes('open');
     const sm = mk(T, T.world, SMX, 470, drawMouse, 1.4);
+    holeView([bl, sm]);
     await T.ask('좁은 구멍이 있어요. 쏙 들어갈 수 있는 건 누구일까요?', () => T.choose([
       { el: sm.pos, ok: true },
       { el: bl.pos, ok: false, onWrong: async () => {
@@ -1027,6 +1139,7 @@
       }
       mouse = mk(T, T.world, 120, 505, drawMouse, 1.2);
       mouse.face('right');
+      ALL = [mouse]; see([NET_SPAN], null, 0); // 세로: 그물 전체. 왼쪽 끝 생쥐는 다 넣거나 다 뺀다(아이패드 세로에서 반만 걸리던 것)
     });
     elfx('el_net_drop', .9); bgmDip(1.6, .3); // 그물이 툭 떨어져 조여요(2026-11-21)
     lion.parts.mouth('open'); roar(T, .5); T.pop(430, 170, '어흥!');
@@ -1043,13 +1156,15 @@
     }, { hold: 2000 }));
     AudioFX.sfx('step_grass', .15);
     await say('사자가 버둥버둥, 그래도 그물이 풀리지 않아요.');
-    await camTo(T.portrait() ? 140 : 390, T.portrait() ? 470 : 340, T.portrait() ? 2.4 : 1.3, 1000);
+    /* 세로: 확대 1 그대로 생쥐 쪽으로(예전 2.4배 확대 대신) — 생쥐와 그물 속 사자 얼굴이 한 화면에 든다. 가로 1.3배는 그대로 */
+    ALL = [mouse];
+    await (P() ? see([mouse], [lionHead(lion)], 1000) : camTo(390, 340, 1.3, 1000));
     const perk = mouse.parts.art ? 'scale(1,1.14)' : 'scale(1.45)'; // 그림: 귀만 따로 없어서 몸을 쭉 펴며 쫑긋
     await T.anim(mouse.parts.ears, [{ transform: 'scale(1)' }, { transform: perk }, { transform: 'scale(1)' }, { transform: perk }, { transform: 'scale(1)' }], 900);
     squeak(T);
     await say('쫑긋! 생쥐가 사자 목소리를 들었어요.');
     await say('"사자님, 제가 도와 드릴게요!"');
-    await camWide(700);
+    await (P() ? see([at(mouse, 300)], [NET_SPAN], 700) : camWide(700)); // 세로: 그물 앞에 달려온 생쥐와 그물(예전 무대 가운데는 생쥐가 왼쪽 끝에 걸렸다)
     mouse.hop(20, 300);
     await mouse.move(300, 520, 900);
     struggle.cancel();
@@ -1116,7 +1231,8 @@
     lion.pos.remove();
     lion = mk(T, T.world, 600, 520, drawLionStand, 1.9); lion.parts.eyes('happy'); // 2026-10-20 크기 일관성: 바로 앞 누운 사자(2.0)와 머리 크기가 같도록 1.6 → 1.9 (선 사자 머리 약 17% 작아 보이던 것)
     T.world.appendChild(mouse.pos);
-    roar(T, .35); T.pop(440, 200, '어흥~', C.persimmon);
+    ALL = [mouse]; see([lionHead(lion, .45), mouse], [lion], 900); // 세로: 풀려난 사자 얼굴과 생쥐를 한 화면에(예전엔 마지막 줄 쪽에 머물러 사자가 64%, 얼굴이 반쯤 잘렸다)
+    roar(T, .35); T.pop(popX(440), 200, '어흥~', C.persimmon);
     T.confetti();
     await lion.hop(30, 500);
     await say('와아! 사자가 풀려났어요!');
