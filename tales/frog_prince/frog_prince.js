@@ -329,9 +329,10 @@
       const im = T.el('image', { href: src('fp_bg_room_v2'), x: BGBOX.x, y: BGBOX.y, width: BGBOX.w, height: BGBOX.h, preserveAspectRatio: 'none', opacity: T.readInstant && T.readInstant() ? 1 : 0 }, T.bg);
       if (im.getAttribute('opacity') === '0') T.anim(im, [{ opacity: 0 }, { opacity: 1 }], 1600).then(() => im.setAttribute('opacity', 1), () => im.setAttribute('opacity', 1));
     };
-    const P = T.viewWidth() < 990;                 // 세로 화면(보이는 폭 약 260)
-    const X = (l, p) => (P ? p : l);
-    const follow = (x, ms = 700) => (P ? T.camTo(x, 280, 1, ms) : Promise.resolve());
+    /* 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동'): 인물·소품은 가로와 같은 좌표에 두고(예전 세로 전용 좌표 X(가로, 세로)는 없앴다),
+       세로에서 보이는 무대 폭(viewWidth: 폰 약 500~640, 아이패드 약 780)만큼만 보이므로 장면 시작과 사건이 바뀔 때마다 see 로 카메라를 그쪽으로 부드럽게 옮긴다.
+       본보기: tales/elves_shoemaker/elves_shoemaker.js 의 see·seeCZ. 가로에서는 see 가 아무것도 하지 않는다(가로 모습 그대로) */
+    const P = () => T.viewWidth() < 990;
     AudioFX.preloadSfx(['intro_magic', 'finale_fairy', 'hop', 'ball_bounce', 'splash', 'splash_big', 'bubbles', 'knock', 'door', 'step_grass', 'step_wood', 'paper_up', 'paper_down', 'swish', 'sparkle', 'tada', 'chomp', 'pop', 'birds_chirp_1', 'crickets_night_1', 'stream_1', 'question', 'ding_glock', 'marimba_1', 'marimba_2', 'marimba_3', 'marimba_4', 'cushion', 'boing', 'shimmer', 'party_horn']);
     /* ---------- 배경 음악·새 효과음 (2026-11-21 ElevenLabs, sounds/CREDITS.md 'ElevenLabs') ----------
        배경 음악은 시작 음악(12초) 뒤에 깔려 끝까지 되풀이한다(장면이 바뀌어도 이어짐). 내레이션 동안 엔진이 낮추고(DUCK), 읽어 주기는 더 작게.
@@ -360,10 +361,11 @@
     /* 개구리가 스스로 베개 위로 폴짝(9장, 놀이와 읽어 주기가 같이 씀, 2026-11-24 흐름 수정: 공주가 던지던 것) */
     const frogToPillow = async () => {
       frog.look('hop', 'right');
+      see([[BED.x - 220, BED.x + 70]], [prin], 1600);   // 세로: 개구리가 가는 베개 쪽으로(공주는 되도록)
       await hops(T, frog, BED.x - 170, 2, 420);
-      hopSfx(T, .5); follow(BED.x - 80, 700);
+      hopSfx(T, .5);
       await arc(frog, BED.x, BED.top - 62, 110, 700);
-      cue('cushion', .5) || sfx('paper_down', .4); frog.look('sit', 'left'); T.pop(BED.x, BED.top - 200, tr('포옥'), '#1F2A56');
+      cue('cushion', .5) || sfx('paper_down', .4); frog.look('sit', 'left'); pop(BED.x, BED.top - 200, tr('포옥'), '#1F2A56');
       pillow.body.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.85)' }, { transform: 'scaleY(1)' }], { duration: 400 });
     };
     const breads = [0, 1, 2].map(() => prop(T, 'fp_prop_bread', HT.fp_prop_bread));
@@ -372,6 +374,85 @@
     const L = Object.fromEntries(['rose_arch', 'flowerbed', 'topiary', 'lily_pads', 'reeds', 'chandelier', 'candelabra', 'garland', 'garland2', 'magic_burst', 'hedge_front'].map(k => [k, deco(k.replace(/2$/, ''))]));
     const flies = [0, 1].map(() => deco('butterfly'));
     [prin, frog, king, prince, ball, table, plate, pillow, ...breads, ...Object.values(L), ...flies].forEach(hide);
+
+    /* ---------- 세로 시점 see(꼭, 되도록, 시간): '꼭'(인물·[왼, 오] 범위)이 모두 화면 안에 들어오게 하고 남는 폭은 '되도록' 쪽으로 기울인다 ----------
+       확대 1 그대로 옆으로만 옮긴다(전체 축소 없음). 다른 인물이 반만 걸리면 다 넣거나 다 빼도록 조금 민다. 무대 끝에 막힐 때만 1.02~1.08 배.
+       읽어 주기에서 화면이 꺼져 있거나 바로 넘기는 중이면 기다리지 않고 바로 옮긴다(낭독을 막지 않는다) */
+    const ALL = [prin, frog, king, prince];
+    const POND_SPAN = [POND.x - 40, POND.x + 40], DOOR_SPAN = [DOOR.x - 70, DOOR.x + 70];   // 공이 떨어지는 샘 가운데, 똑똑 소리가 나는 문
+    const KING_X = 680, KING_SPAN = () => [KING_X - (king.w || 122) / 2, KING_X + (king.w || 122) / 2];   // 7장 임금님이 걸어와 멈추는 자리
+    const VPAD = 6;
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.look && it.pos && it.pos.isConnected && it.pos.style.display !== 'none' && (!other || +getComputedStyle(it.pos).opacity > .05)) { const hw = (it.w || 80) * (it.scale || 1) / 2; return [it.x - hw, it.x + hw]; }
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    let lastSee = null, aim = { c: 500, z: 1 }, camBusy = 0;
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) || M : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      const others = ALL.filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean).concat(o.also || []);   // o.also: 반 걸림을 피할 다른 것(1장 고르기 도형)
+      const isPart = ([l, r], cc) => { const Lf = cc - hw, R = cc + hw; return ((l < Lf + 2 && r > Lf + 1) || (r > R - 2 && l < R - 1)) && !(l >= Lf && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    const QS = new URLSearchParams(location.search);
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      if (!union(must)) return Promise.resolve();
+      lastSee = [must, want, o];
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      aim = { c, z };
+      if (QS.get('camlog')) (window.__fpCam = window.__fpCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want) });   // 검수용(?camlog=1)
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(겹치면 화면이 튄다) */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (T.reading() && (document.hidden || (T.readInstant && T.readInstant())))) { camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (P()) { if (lastSee) { const v = seeCZ(...lastSee); aim = v; camSnap(v.c, 280, v.z); } } else camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
+    /* 지금 시점에서 list 가 보이는 몫(0~1) */
+    const seenPart = list => { const U = union(list); if (!U || U[1] <= U[0]) return 1; const c = T.camera, hw = T.viewWidth() / Math.max(c.z, .1) / 2; return Math.max(0, Math.min(U[1], c.x + hw) - Math.max(U[0], c.x - hw)) / (U[1] - U[0]); };
+    /* 세로: 효과 글자가 보이는 폭 밖에 뜨지 않게 x 를 안으로 당긴다. 가로는 그대로 */
+    const popX = (x, m = 64) => { if (!P()) return x; const hw = T.viewWidth() / aim.z / 2; return Math.max(aim.c - hw + m, Math.min(aim.c + hw - m, x)); };
+    const pop = (x, y, t, c) => T.pop(popX(x), y, t, c);
+    /* 누르는 영역: 세로에서 화면 짧은 변 86px 이상(무대 1단위가 화면 몇 px 인지 재서 키운다). 가로는 원래 크기 그대로 */
+    const UPX = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; return /meet/.test(sv.getAttribute('preserveAspectRatio') || '') ? Math.min(r.width / 1000, r.height / 560) : Math.max(r.width / 1000, r.height / 560); } catch (e) { return 1; } };
+    const HP = n => (P() ? Math.max(n, 86 / UPX()) : n);
+    /* 말하는 인물 확대(director 카메라, 세로에서 1.25~1.7배)는 시점 이동과 싸워 식탁·공주가 잘렸다(점검 5·8·9장).
+       세로에서는 director 의 카메라를 넘겨받아, 말하는 인물이 화면 밖일 때만 see 로 옮긴다(얼굴은 대사 상자에 그대로 뜬다). 가로는 director 가 카메라를 움직이지 않으므로 그대로 */
+    const shownA = a => !!(a && a.pos && a.pos.isConnected && a.pos.style.display !== 'none');
+    const speakSee = a => {
+      try {
+        const cp = document.getElementById('cutPanel');
+        if (!P() || !shownA(a) || (cp && !cp.hidden)) return;
+        if (seenPart([a]) >= .85) return;
+        see([a], lastSee ? lastSee[0].filter(x => x !== a) : null, 900, lastSee ? lastSee[2] : {});
+      } catch (e) { /* 무시 */ }
+    };
     const mid = (a, x, y) => { put(T, a, x, y); T.world.insertBefore(a.pos, T.world.firstChild); return a; };
     const front = (a, x, y) => { put(T, a, x, y); T.fx.appendChild(a.pos); return a; };
     function drift(b, cx, cy, i) {     // 나비: 느린 8자(12초), 날갯짓
@@ -383,14 +464,14 @@
     const flicker = a => a.body.animate([{ opacity: 1 }, { opacity: .85 }, { opacity: 1 }], { duration: 1600, iterations: Infinity });
     function dress(key) {
       if (key === 'fp_bg_yard_v2') {
-        mid(L.rose_arch, X(80, 300), FL - 10);
-        front(L.hedge_front, X(40, 40), 585);
-        flies.forEach((b, i) => drift(b, X([150, 880][i], [480, 650][i]), [200, 140][i], i));
+        mid(L.rose_arch, 80, FL - 10);
+        front(L.hedge_front, 40, 585);
+        flies.forEach((b, i) => drift(b, [150, 880][i], [200, 140][i], i));
       }
       if (key === 'fp_bg_pond_v2') {
         mid(L.reeds, 985, FL - 20); mid(L.lily_pads, 800, 488);
-        front(L.flowerbed, X(950, 760), 585);
-        drift(flies[0], X(200, 450), 200, 0);
+        front(L.flowerbed, 950, 585);
+        drift(flies[0], 200, 200, 0);
       }
       if (key === 'fp_bg_dining_v2') {
         flicker(mid(L.chandelier, 560, 170)); flicker(mid(L.candelabra, 940, FL - 10));
@@ -398,7 +479,12 @@
     }
 
     T.faceArt({ prin: '../../assets/v3w/fp_prin_face.webp', prince: '../../assets/v3w/fp_prince_face.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
-    T.director({ cast: { prin, frog, king, prince }, noFace: ['prin', 'frog', 'king', 'prince'] });
+    let spkRole = null;
+    const CAST = { prin, frog, king, prince };
+    T.director({ cast: CAST, noFace: ['prin', 'frog', 'king', 'prince'],
+      listener: (r, last) => { spkRole = r; return last !== r ? last : null; },   // 엔진 기본(직전 화자가 청자)과 같고, 화자만 기억한다
+      /* 2026-12-08 세로: 말하는 인물 확대 대신 말하는 인물이 화면 밖일 때만 시점 이동(speakSee). 돌아가기(확대 1)는 무시. 가로는 director 가 카메라를 움직이지 않으므로 그대로 */
+      camTo: (x, y, z) => { if (z > 1.01) { const a = CAST[spkRole]; setTimeout(() => speakSee(a), 0); } return Promise.resolve(); } });
     const bounce = a => a.pos.animate([{ translate: '0 0' }, { translate: '0 -40px' }, { translate: '0 0' }], { duration: 900, iterations: Infinity, easing: 'ease-in-out' });
 
     /* ===== 읽어 주기(read_script_el.json 동사 맵): 놀이판의 장면·자세·크기·자리를 그대로 놓고, 조작은 없다 ===== */
@@ -414,7 +500,7 @@
           a.look(k, d);
           if (name === 'prin' && k === 'run' && shown(ball)) ball.place(a.x + (d === 'left' ? -1 : 1) * BALL_RUN[0], FL + BALL_RUN[1] + 24);
         },
-        at: (xy, k, d) => { let [x, y] = num(xy); if (name === 'frog' && y === 430) y = TABLE_TOP; if (P && name === 'prin' && key === 'fp_bg_yard') x = Math.max(x, 420); put(T, a, x, y, { look: k, to: d }); if (name === 'frog' && /pond/.test(key) && y > POND.surf + 30) waterClip(T, a, POND.surf + 4); },
+        at: (xy, k, d) => { let [x, y] = num(xy); if (name === 'frog' && y === 430) y = TABLE_TOP; put(T, a, x, y, { look: k, to: d }); if (name === 'frog' && /pond/.test(key) && y > POND.surf + 30) waterClip(T, a, POND.surf + 4); },
         move: async xy => { const [x, y, ms = 500] = num(xy); if (inst()) return a.place(x, y); await a.move(x, y, ms, 'ease-out'); },
         hop: () => a.hop(name === 'frog' ? 6 : 14, name === 'frog' ? 300 : 360),
         wiggle: () => a.wiggle(name === 'frog' ? 4 : 5, 500),
@@ -423,25 +509,34 @@
       const A = { prin: actor(prin, 'prin'), frog: actor(frog, 'frog'), king: actor(king, 'king'), prince: actor(prince, 'prince') };
       const call = (o, name) => (op, ...a) => { const f = o[op]; if (!f) { console.warn('[read] 모르는 동사', name, op); return; } return f(...a); };
       const camGo = (x, y = 280, z = 1) => {
-        if (P && shown(prin)) x = Math.min(Math.max(x, prin.x - 80), prin.x + 80);
+        if (P()) { readSee(); return; }   // 세로: 장면 시작 시점(가로 좌표 그대로, 인물 쪽으로)
         return inst() ? camSnap(x, y, z) : T.camTo(x, y, z, 700);
+      };
+      /* 세로 장면 시작 시점(읽어 주기): 놀이판과 같은 자리를 같은 방법으로 본다. 기다리지 않는다 */
+      const readSee = () => {
+        if (key === 'fp_bg_yard') return shown(prince) ? see([prin, prince], null, 0) : see([prin], [ball], 0);
+        if (key === 'fp_bg_pond') return see(shown(frog) ? [prin, frog] : [prin], [POND_SPAN], 0);
+        if (key === 'fp_bg_dining') return shown(plate) ? see([prin], [frog], 0) : shown(king) ? see([prin], [frog], 0) : see([prin], [table], 0);
+        if (key === 'fp_bg_room') return see([prin], [[BED.x - 420, BED.x - 320]], 0, { also: [spanOf(pillow)] });
+        see([prin], null, 0);
       };
       return {
         set(k) { key = k.replace(/_v2$/, ''); cancelBn(); pend = null; scene(key === 'fp_bg_room' ? 'fp_bg_room_night_lb' : key + '_v2'); [prin, frog, king, prince, ball, table, plate, pillow, ...breads].forEach(hide); },
         cam: a => camGo(...num(a)),
-        follow: x => (P ? T.camTo(+x, 280, 1, 700) : Promise.resolve()),
+        follow: x => { if (P()) { if (key === 'fp_bg_dining') see([prin, KING_SPAN()], [frog], 2600); else see([[+x - 40, +x + 40]], null, 900); } },   // 세로: 임금님이 들어서는 자리와 공주(기다리지 않는다)
         prin: (op, ...a) => {
-          if (op === 'run_out') { const mv = Promise.all([prin.move(-200, FL, 3600, 'ease-in'), ball.move(-200 - BALL_RUN[0], FL + BALL_RUN[1] + 24, 3600, 'ease-in')]); if (P) T.camTo(300, 280, 1, 1500); return walkFx(T, prin, mv, 'step_grass', 400, 6).then(() => { hide(prin); hide(ball); }); }
+          if (op === 'look' && a[0] === 'stand' && key === 'fp_bg_dining' && shown(king)) see([frog, prin], [[342, 438]], 1000);   // 세로 7장: 개구리 쪽으로 돌아서는 공주와 개구리
+          if (op === 'run_out') { const mv = Promise.all([prin.move(-200, FL, 3600, 'ease-in'), ball.move(-200 - BALL_RUN[0], FL + BALL_RUN[1] + 24, 3600, 'ease-in')]); see([frog], [[0, 120]], 1500); return walkFx(T, prin, mv, 'step_grass', 400, 6).then(() => { hide(prin); hide(ball); }); }
           return call(A.prin, 'prin')(op, ...a);
         },
         frog: (op, ...a) => {
           if (op === 'rise') { L.lily_pads.hop(3, 400); return frog.move(frog.x, POND.surf + 36, 900, 'ease-out'); }
           if (op === 'dive') return (async () => { await frog.move(frog.x, POND.surf + 95, 500, 'ease-in'); await sleep(1400); frog.look('ball'); sfx('bubbles', .4); await frog.move(frog.x, POND.surf + 10, 900, 'ease-out'); })();
-          if (op === 'hops') { const [x, n] = num(a[0]); return hops(T, frog, x, n, 420); }
+          if (op === 'hops') { const [x, n] = num(a[0]); if (shown(prin)) see([prin, [x - 50, x + 50]], null, 900); return hops(T, frog, x, n, 420); }
           if (op === 'to_table') { hopSfx(T, .5); return arc(frog, 390, TABLE_TOP, 110, 600).then(() => frog.look('sit')); }
           if (op === 'pillow') return frogToPillow(T);
           if (op === 'throw') return (async () => {
-            frog.look('fly', 'right'); cue('boing', .6); follow(BED.x - 80, 1100);
+            frog.look('fly', 'right'); cue('boing', .6); see([[BED.x - 220, BED.x + 70]], [prin], 1100);
             await arc(frog, BED.x, BED.top - 62, 170, 1100);
             cue('cushion', .5) || sfx('paper_down', .4); frog.look('surprise');
             pillow.body.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.85)' }, { transform: 'scaleY(1)' }], { duration: 400 });
@@ -449,18 +544,18 @@
           return call(A.frog, 'frog')(op, ...a);
         },
         king: (op, ...a) => {
-          if (op === 'enter') { pend = walkFx(T, king, king.move(X(680, 640), FL, 3200, 'ease-out'), 'step_wood', 500, 4); return; }
+          if (op === 'enter') { pend = walkFx(T, king, king.move(KING_X, FL, 3200, 'ease-out'), 'step_wood', 500, 4); return; }
           return call(A.king, 'king')(op, ...a);
         },
         prince: (op, ...a) => {
-          if (op === 'appear') { hide(frog); put(T, prince, BED.x - 40, FL, { look: 'stand' }); fadeIn(prince, 400); if (!P) T.camTo(500, 280, 1, 900); return; }
+          if (op === 'appear') { hide(frog); put(T, prince, BED.x - 40, FL, { look: 'stand' }); fadeIn(prince, 400); if (!P()) T.camTo(500, 280, 1, 900); return; }
           return call(A.prince, 'prince')(op, ...a);
         },
         ball: async (op, a) => {
           if (op === 'at') { const [x, y] = num(a); return put(T, ball, x, y); }
           if (op === 'bounce') { put(T, ball, prin.x + BALL_UP[0], FL + BALL_UP[1] + 24); rbn = bounce(ball); return; }
           if (op === 'hop') { cancelBn(); for (let i = 0; i < +a; i++) { ball.hop(90, 700); bounceSfx(T, .6); await sleep(700); } return; }
-          if (op === 'fly') { cancelBn(); ball.move(prin.x + 40, 60, 900, 'ease-out'); await sleep(900); follow(POND.x - 60, 1100); await ball.move(POND.x, POND.surf - 24, 1100, 'ease-in'); L.lily_pads.wiggle(3, 500); return; }
+          if (op === 'fly') { cancelBn(); ball.move(prin.x + 40, 60, 900, 'ease-out'); await sleep(900); see([prin, POND_SPAN], null, 1100); await ball.move(POND.x, POND.surf - 24, 1100, 'ease-in'); L.lily_pads.wiggle(3, 500); return; }
           if (op === 'sink') { (async () => { await sleep(300); await L.lily_pads.hop(4, 500); await L.lily_pads.hop(4, 500); })(); ball.pos.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1400, fill: 'forwards' }); await ball.move(ball.x, POND.surf + 90, 1400, 'ease-in'); hide(ball); ball.pos.getAnimations().forEach(n => n.cancel()); ball.pos.style.opacity = ''; return; }
           if (op === 'to_prin') { frog.look('sit'); put(T, ball, frog.x, frog.y - 52); await ball.move(prin.x + BALL_RUN[0], FL + BALL_RUN[1] + 24, 700, 'ease-out'); return; }
           if (op === 'pass') { await ball.move(prince.x + 30, FL - 110, 600, 'ease-out'); bounceSfx(T, .6); await ball.move(prin.x - 30, FL - 110, 600, 'ease-in-out'); bounceSfx(T, .6); await ball.move(510, FL + 2, 600, 'ease-in'); return; }
@@ -472,13 +567,13 @@
         breads(op) { if (op === 'set') breads.forEach((b, i) => put(T, b, tx + (i - 1) * 44, TABLE_TOP - 10)); },
         bread: async (op, who) => {
           if (op !== 'eat') return;
-          if (who === 'frog') { await breads[0].move(frog.x + 6, TABLE_TOP - 34, 500, 'ease-in'); fadeOut(T, breads[0], 300); frog.hop(10, 320); }
-          else { await breads[1].move(prin.x - 60, FL - 150, 500, 'ease-in'); sfx('chomp', .5); fadeOut(T, breads[1], 300); prin.hop(8, 300); }
+          if (who === 'frog') { see([frog], [[tx - 100, tx + 100]], 700); await breads[0].move(frog.x + 6, TABLE_TOP - 34, 500, 'ease-in'); fadeOut(T, breads[0], 300); frog.hop(10, 320); }
+          else { see([prin], [[tx - 100, tx + 100]], 900); await breads[1].move(prin.x - 60, FL - 150, 500, 'ease-in'); sfx('chomp', .5); fadeOut(T, breads[1], 300); prin.hop(8, 300); }
         },
         pillow(op) { if (op === 'set') put(T, pillow, BED.x, BED.top + 4); },
         ripple: () => ripple(T, POND.x, POND.surf + 6),
         flash() {
-          if (!P) T.camTo(BED.x - 80, 300, 1.12, 500);
+          if (!P()) T.camTo(BED.x - 80, 300, 1.12, 500);
           const b = front(L.magic_burst, BED.x, BED.top - 100 + HT.fp_layer_magic_burst / 2); b.body.style.transformBox = 'fill-box'; b.body.style.transformOrigin = '50% 50%';
           b.body.animate([{ transform: 'scale(.2) rotate(0deg)', opacity: 1 }, { transform: 'scale(1.6) rotate(20deg)', opacity: 1, offset: .7 }, { transform: 'scale(1.6) rotate(20deg)', opacity: 0 }], { duration: 700, easing: 'ease-out' }).finished.then(() => hide(b), () => hide(b));
           flash(T, BED.x, BED.top - 100); roomBright(); bgmDip(2.2, .3); if (!(T.readInstant && T.readInstant())) elfx('el_jingle', .7); // 변신 반짝(녹음)
@@ -487,10 +582,10 @@
         fx(n) {
           if (n === 'sparkle') return sparkleSfx(T);
           if (n === 'tada') return sfx('tada') || sparkleSfx(T);
-          if (n === 'knock') { sfx('knock', .5); L.chandelier.wiggle(2, 600); return sleep(300).then(() => sfx('knock', .5)); }
+          if (n === 'knock') { if (key === 'fp_bg_dining') see([prin], [DOOR_SPAN], 1000); sfx('knock', .5); L.chandelier.wiggle(2, 600); return sleep(300).then(() => sfx('knock', .5)); }
           sfx(n, n === "splash_big" ? .5 : n === "hop" ? .5 : .4);
         },
-        pop(spec) { const [x, y, ...w] = String(spec).split(','), t = w.join(','); T.pop(+x, +y, tr(t), POPC[t]); },
+        pop(spec) { const [x, y, ...w] = String(spec).split(','), t = w.join(','); pop(+x, +y, tr(t), POPC[t]); },
         glow(w) { glow(w === 'ball' ? ball : prince, 1200); },
         confetti: () => T.confetti(),
         finale: () => { finaleMusic(); },   // 맨 끝 축하 음악(2026-10-31 사용자 지시)
@@ -504,32 +599,35 @@
 
     /* ===== 1. 성 뜰 (배움 놀이 1: 금공 모양 고르기 — 첫 조작) ===== */
     scene('fp_bg_yard_v2');
-    put(T, prin, X(300, 420), FL, { look: 'ball', to: 'right' });
+    put(T, prin, 300, FL, { look: 'ball', to: 'right' });
     put(T, ball, prin.x + BALL_UP[0], FL + BALL_UP[1] + 24);
     let bn = bounce(ball);
-    const kinds = ['circle', 'square', 'triangle'].sort(() => Math.random() - .5), spots = X([470, 600, 730], [470, 560, 650]);
+    const kinds = ['circle', 'square', 'triangle'].sort(() => Math.random() - .5), spots = [470, 600, 730], SHAPES = [spots[0] - 50, spots[2] + 50];
     const sh = {};
-    kinds.forEach((k, i) => { sh[k] = shape(T, k, spots[i], FL - 36, 70); hitBox(T, sh[k], 100, 100); });
+    kinds.forEach((k, i) => { sh[k] = shape(T, k, spots[i], FL - 36, 70); hitBox(T, sh[k], Math.min(126, HP(100)), HP(100)); });   // 세로: 짧은 변 86px 이상(보기 간격 130 을 넘지 않게)
     put(T, ball, prin.x + BALL_UP[0], FL + BALL_UP[1] + 24);   // 금공은 맨 앞(손 위)
     bn.cancel(); bn = bounce(ball);
-    if (P) camSnap(560, 280, 1);
+    const shapeSpans = spots.map(x => [x - 35, x + 35]);
+    see([prin], [SHAPES], 0, { also: shapeSpans });   // 세로: 공주와 금공부터(도형은 반만 걸리지 않게)
     await T.curtain(true);
     intro.go(); // 시작 음악 (놀이)
     await say(S.L0);
     await sleep(300);
     Object.values(sh).forEach(s => bob(s.pos));
     cue('question', .6);
+    see([SHAPES], [ball], 1000);   // 세로: 고를 도형 셋이 모두 화면 안에
     await T.ask(S.L1, () => T.choose(kinds.map(k => ({
       el: sh[k].hit, ok: k === 'circle',
       onWrong: async () => { await wiggleEl(T, sh[k].hit); await say(k === 'square' ? S.W_sq : S.W_tri); },
     })), { prompt: S.L1 }));
-    glow(sh.circle, 1200); cue('ding_glock', .8) || sparkleSfx(T); T.pop(sh.circle.x, FL - 150, tr('반짝!'));
+    glow(sh.circle, 1200); cue('ding_glock', .8) || sparkleSfx(T); pop(sh.circle.x, FL - 150, tr('반짝!'));
     await say(S.C1);
     kinds.forEach(k => T.anim(sh[k].pos, [{ opacity: 1 }, { opacity: 0 }], 400).then(() => { sh[k].pos.style.display = 'none'; }));
     bn.cancel();
+    see([prin], [ball], 1000);   // 세로: 다시 공주와 금공
     for (let i = 0; i < 3; i++) {
       ball.hop(90, 700); bounceSfx(T, .6);
-      if (i === 0) T.pop(prin.x + 120, FL - 300, tr('통통!'));
+      if (i === 0) pop(prin.x + 120, FL - 300, tr('통통!'));
       await sleep(700);
     }
     prin.hop(10, 320);
@@ -539,24 +637,24 @@
     /* ===== 2. 샘가 (공이 높이 튀어 샘으로) ===== */
     await T.sceneCard(tr('샘가'), () => {
       scene('fp_bg_pond_v2'); amb('stream_1', .25, 4);
-      put(T, prin, X(380, 430), FL, { look: 'ball', to: 'right' });
+      put(T, prin, 380, FL, { look: 'ball', to: 'right' });
       put(T, ball, prin.x + BALL_UP[0], FL + BALL_UP[1] + 24);
       bn = bounce(ball);
-      camSnap(520, 280, 1);
+      camSnap(520, 280, 1); see([prin], [POND_SPAN], 0);
     }, prin.pos);
     await sleep(LOOK);
     await say(S.L3);
     bn.cancel();
     for (let i = 0; i < 2; i++) {
       ball.hop(90, 700); bounceSfx(T, .6);
-      if (i === 1) T.pop(prin.x + 120, FL - 300, tr('통통!'));
+      if (i === 1) pop(prin.x + 120, FL - 300, tr('통통!'));
       await sleep(700);
     }
     const t2 = (async () => {
       sfx('swish', .3);
       ball.move(prin.x + 40, 60, 900, 'ease-out');
       await sleep(900);
-      follow(POND.x - 60, 1100);
+      see([prin, POND_SPAN], null, 1100);
       await ball.move(POND.x, POND.surf - 24, 1100, 'ease-in');
       L.lily_pads.wiggle(3, 500);
       prin.look('stand'); await prin.wiggle(5, 500);
@@ -568,33 +666,33 @@
     /* ===== 3. 풍덩 (공이 가라앉고 공주가 운다) ===== */
     await T.sceneCard(tr('풍덩'), () => {
       scene('fp_bg_pond_v2');
-      put(T, prin, X(380, 430), FL, { look: 'stand' });
+      put(T, prin, 380, FL, { look: 'stand' });
       put(T, ball, POND.x, POND.surf - 24);
-      camSnap(520, 280, 1);
+      camSnap(520, 280, 1); see([prin, POND_SPAN], null, 0);
     }, ball.pos);
     await sleep(LOOK);
     const t3 = (async () => {
-      sfx('splash_big', .5); T.pop(POND.x, POND.surf - 130, tr('풍덩!'), '#1F2A56'); ripple(T, POND.x, POND.surf + 6);
+      sfx('splash_big', .5); pop(POND.x, POND.surf - 130, tr('풍덩!'), '#1F2A56'); ripple(T, POND.x, POND.surf + 6);
       (async () => { await sleep(300); await L.lily_pads.hop(4, 500); await L.lily_pads.hop(4, 500); })();
       ball.pos.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1400, fill: 'forwards' });
       await ball.move(POND.x, POND.surf + 90, 1400, 'ease-in');
       hide(ball); ball.pos.getAnimations().forEach(n => n.cancel()); ball.pos.style.opacity = '';
     })();
     await say(S.L5); await t3;
-    prin.look('cry'); T.pop(prin.x - 90, FL - 270, tr('엉엉'), '#1F2A56');
+    prin.look('cry'); pop(prin.x - 90, FL - 270, tr('엉엉'), '#1F2A56');
     await say(S.L6);
     await sleep(SCENE_END);
 
     /* ===== 4. 개구리의 약속 ===== */
     await T.sceneCard(tr('개구리의 약속'), () => {
       scene('fp_bg_pond_v2');
-      put(T, prin, X(380, 430), FL, { look: 'cry' });
+      put(T, prin, 380, FL, { look: 'cry' });
       put(T, frog, POND.x - 60, POND.surf + 95, { look: 'sit' });
       waterClip(T, frog, POND.surf + 4);
-      camSnap(520, 280, 1);
+      camSnap(520, 280, 1); see([prin, frog], [[POND.x + 40, POND.x + 110]], 0);
     }, prin.pos);
     await sleep(LOOK);
-    const t4 = (async () => { L.lily_pads.hop(3, 400); sfx('bubbles', .4); T.pop(POND.x + 70, POND.surf - 90, tr('뽀글뽀글'), '#1F2A56'); await frog.move(POND.x - 60, POND.surf + 36, 900, 'ease-out'); })();
+    const t4 = (async () => { L.lily_pads.hop(3, 400); sfx('bubbles', .4); pop(POND.x + 70, POND.surf - 90, tr('뽀글뽀글'), '#1F2A56'); await frog.move(POND.x - 60, POND.surf + 36, 900, 'ease-out'); })();
     await say(S.L7); await t4;
     frog.hop(6, 300); await say(S.L8);
     prin.look('stand'); await say(S.L9);
@@ -605,14 +703,14 @@
     /* ===== 5. 공을 찾았어요 ===== */
     await T.sceneCard(tr('공을 찾았어요'), () => {
       scene('fp_bg_pond_v2');
-      put(T, prin, X(380, 430), FL, { look: 'stand' });
+      put(T, prin, 380, FL, { look: 'stand' });
       put(T, frog, POND.x - 60, POND.surf + 36, { look: 'sit' });
       waterClip(T, frog, POND.surf + 4);
-      camSnap(520, 280, 1);
+      camSnap(520, 280, 1); see([prin, frog], null, 0);
     }, frog.pos);
     await sleep(LOOK);
     const t5 = (async () => {
-      frog.move(POND.x - 60, POND.surf + 95, 500, 'ease-in'); sfx('splash', .4); T.pop(POND.x + 60, POND.surf - 110, tr('풍덩!'), '#1F2A56');
+      frog.move(POND.x - 60, POND.surf + 95, 500, 'ease-in'); sfx('splash', .4); pop(POND.x + 60, POND.surf - 110, tr('풍덩!'), '#1F2A56');
       await sleep(2600);
       frog.look('ball'); sfx('bubbles', .4);
       await frog.move(POND.x - 60, POND.surf + 10, 900, 'ease-out');
@@ -626,9 +724,9 @@
     prin.look('run', 'left');
     ball.place(prin.x - BALL_RUN[0], FL + BALL_RUN[1] + 24);
     const t5b = (async () => {
-      T.pop(prin.x + 110, FL - 250, tr('쌩!'));
+      pop(prin.x + 110, FL - 250, tr('쌩!'));
       const mv = Promise.all([prin.move(-200, FL, 3600, 'ease-in'), ball.move(-200 - BALL_RUN[0], FL + BALL_RUN[1] + 24, 3600, 'ease-in')]);
-      if (P) T.camTo(300, 280, 1, 1500);
+      see([frog], [[0, 120]], 1500);   // 세로: 남는 개구리는 꼭, 달려 나가는 공주는 왼쪽 끝으로 빠져나가게
       await walkFx(T, prin, mv, 'step_grass', 400, 6);
       hide(prin); hide(ball);
     })();
@@ -640,22 +738,23 @@
     await T.sceneCard(tr('문 앞의 개구리'), () => {
       scene('fp_bg_dining_v2');
       put(T, table, 560, FL);
-      put(T, prin, X(420, 420), FL, { look: 'stand', to: 'left' });
+      put(T, prin, 420, FL, { look: 'stand', to: 'left' });
       hide(frog);
-      camSnap(P ? 310 : 500, 280, 1);
+      camSnap(500, 280, 1); see([prin], [table], 0);
     }, prin.pos);
     await sleep(LOOK);
     const t6 = (async () => {
       await sleep(2000);
+      see([prin], [DOOR_SPAN], 1000);   // 세로: 똑똑 소리가 나는 문 쪽으로(공주는 꼭)
       sfx('knock', .5); L.chandelier.wiggle(2, 600); await sleep(300); sfx('knock', .5);
-      T.pop(DOOR.x + 40, 150, tr('똑똑!'), '#6B4A32');
+      pop(DOOR.x + 40, 150, tr('똑똑!'), '#6B4A32');
     })();
     await say(S.L16); await t6;
     /* 개구리는 문 밖(열린 문간의 어두운 바깥, 문턱 y≈381)에서 부른다 — 방 안으로 들어와 있으면 '문 좀 열어 줘요'와 안 맞는다 (2026-11-02).
        문간은 방바닥보다 안쪽이라 원근만큼 조금 작게(.8) */
     const DOOR_Y = 381;
     put(T, frog, DOOR.x - 20, DOOR_Y, { look: 'hop', to: 'right', s: .8 }); fadeIn(frog, 400);
-    T.pop(DOOR.x + 30, DOOR_Y - 110, tr('폴짝'));
+    pop(DOOR.x + 30, DOOR_Y - 110, tr('폴짝'));
     await hops(T, frog, DOOR.x + 45, 2, 420);
     frog.look('sit');
     frog.hop(8, 300); await say(S.L17);
@@ -669,13 +768,13 @@
       scene('fp_bg_dining_v2');
       put(T, table, 560, FL);
       put(T, frog, DOOR.x + 60, FL, { look: 'sit' });
-      put(T, prin, X(460, 440), FL, { look: 'refuse', to: 'left' });
+      put(T, prin, 460, FL, { look: 'refuse', to: 'left' });
       put(T, king, 1100, FL, { look: 'stand', to: 'left' });
-      camSnap(P ? 460 : 500, 280, 1);
+      camSnap(500, 280, 1); see([prin], [frog], 0);
     }, prin.pos);
     await sleep(LOOK);
-    const t7 = walkFx(T, king, king.move(X(680, 640), FL, 3200, 'ease-out'), 'step_wood', 500, 4);
-    follow(560, 3200);
+    const t7 = walkFx(T, king, king.move(KING_X, FL, 3200, 'ease-out'), 'step_wood', 500, 4);
+    see([prin, KING_SPAN()], [frog], 2600);   // 세로: 임금님이 멈출 자리와 공주
     await say(S.L19); await t7;
     await say(S.L20);
     prin.look('sorry'); await say(S.L21);
@@ -684,6 +783,7 @@
     const t7b = (async () => {
       prin.look('stand');
       frog.look('hop', 'right');
+      see([frog, prin], [[342, 438]], 1000);   // 세로: 식탁으로 가는 개구리와 공주
       await hops(T, frog, 330, 2, 420);
       hopSfx(T, .5);
       await arc(frog, 390, TABLE_TOP, 110, 600);
@@ -695,28 +795,30 @@
     /* ===== 8. 같이 먹어요 (배움 놀이 2: 빵 세기) ===== */
     await T.sceneCard(tr('같이 먹어요'), () => {
       scene('fp_bg_dining_v2');
-      const tx = X(500, 500);
+      const tx = 500;
       L.chandelier.place(tx, 150);
       put(T, table, tx, FL);
       put(T, plate, tx, TABLE_TOP + 8);
       breads.forEach((b, i) => put(T, b, tx + (i - 1) * 44, TABLE_TOP - 10));
       put(T, frog, tx - 170, TABLE_TOP, { look: 'sit' });
       put(T, prin, tx + 300, FL, { look: 'sit', to: 'left' });
-      hitBox(T, plate, 200, 100);
-      camSnap(500, 280, 1);
+      hitBox(T, plate, HP(200), HP(100));
+      camSnap(500, 280, 1); see([prin], [frog], 0);   // 세로: 먼저 말하는 공주(접시까지)
     }, plate.pos);
     await sleep(LOOK);
     await say(S.L25);
     bob(plate.pos);
+    see([[400, 600]], [frog, prin], 1000);   // 세로: 누를 접시와 빵(개구리는 되도록)
     await T.ask(S.L26, () => T.tap(plate.hit, { prompt: S.L26 }));
     for (let i = 0; i < 3; i++) {
       if (AudioFX.countBeat) AudioFX.countBeat(i + 1);
       cue('marimba_' + Math.min(4, i + 1), .8) || sfx('pop', .4); vo('n' + (i + 1)); glow(breads[i], 800); breads[i].hop(14, 360);
       await sleep(1500);
     }
-    prin.hop(8, 300); await say(S.L27);
+    prin.hop(8, 300); see([prin], [[400, 600]], 900); await say(S.L27);
+    see([frog], [[400, 600]], 700);   // 세로: 빵을 먹는 개구리(대사도 개구리)
     await breads[0].move(frog.x + 6, TABLE_TOP - 34, 500, 'ease-in');
-    sfx('chomp', .5); fadeOut(T, breads[0], 300); frog.hop(10, 320); T.pop(frog.x, TABLE_TOP - 150, tr('냠냠'));
+    sfx('chomp', .5); fadeOut(T, breads[0], 300); frog.hop(10, 320); pop(frog.x, TABLE_TOP - 150, tr('냠냠'));
     await sleep(400);
     await breads[1].move(prin.x - 60, FL - 150, 500, 'ease-in');
     sfx('chomp', .5); fadeOut(T, breads[1], 300); prin.hop(8, 300);
@@ -727,9 +829,9 @@
     await T.sceneCard(tr('베개 위로 폴짝'), () => {
       scene('fp_bg_room_night_lb');   // 밤 빛 상자: 창의 달이 유일한 빛
       put(T, pillow, BED.x, BED.top + 4);
-      put(T, prin, X(360, 400), FL, { look: 'stand', to: 'right' });
+      put(T, prin, 360, FL, { look: 'stand', to: 'right' });
       hide(frog);
-      camSnap(520, 280, 1);
+      camSnap(520, 280, 1); see([prin], [[BED.x - 340, BED.x - 240]], 0, { also: [spanOf(pillow)] });   // 세로: 공주와 개구리가 멈출 자리(베개는 반만 걸리지 않게)
     }, prin.pos);
     await sleep(LOOK);
     const t9 = (async () => { // 개구리는 오른쪽에서 폴짝폴짝 와서 공주와 침대 사이에 앉는다(공주 다리 앞을 지나가지 않게, 2026-11-02)
@@ -744,41 +846,43 @@
     const t9b = frogToPillow(T);
     await say(S.L32); await t9b;
     await sleep(500);
-    sfx('shimmer', .7, () => sparkleSfx(T)); bgmDip(2.2, .3); elfx('el_jingle', .75); T.pop(BED.x, BED.top - 240, tr('팡!'), GOLD); // 변신 반짝(녹음)
-    if (!P) T.camTo(BED.x - 80, 300, 1.12, 500);
+    sfx('shimmer', .7, () => sparkleSfx(T)); bgmDip(2.2, .3); elfx('el_jingle', .75); pop(BED.x, BED.top - 240, tr('팡!'), GOLD); // 변신 반짝(녹음)
+    if (!P()) T.camTo(BED.x - 80, 300, 1.12, 500);
     { const b = front(L.magic_burst, BED.x, BED.top - 100 + HT.fp_layer_magic_burst / 2); b.body.style.transformBox = 'fill-box'; b.body.style.transformOrigin = '50% 50%';
       b.body.animate([{ transform: 'scale(.2) rotate(0deg)', opacity: 1 }, { transform: 'scale(1.6) rotate(20deg)', opacity: 1, offset: .7 }, { transform: 'scale(1.6) rotate(20deg)', opacity: 0 }], { duration: 700, easing: 'ease-out' }).finished.then(() => hide(b), () => hide(b)); }
     flash(T, BED.x, BED.top - 100); roomBright();
     await sleep(350);
     hide(frog);
     put(T, prince, BED.x - 40, FL, { look: 'stand' }); fadeIn(prince, 400); glow(prince, 1200);
-    if (!P) T.camTo(500, 280, 1, 900);
+    if (!P()) T.camTo(500, 280, 1, 900);
+    see([prince], [prin], 900);
     await say(S.L33);
+    see([prin], [prince], 1000);   // 세로: 놀라는 공주(왕자는 되도록)
     prin.look('stand'); prin.hop(14, 360); await say(S.L34);
     await sleep(SCENE_END);
 
     /* ===== 10. 약속을 지켜요 (톡 1 — 손잡기, 마지막 인사형 톡) ===== */
     await T.sceneCard(tr('약속을 지켜요'), () => {
       scene('fp_bg_yard_v2');
-      mid(L.topiary, X(900, 760), FL - 10);
-      front(L.flowerbed, X(960, 760), 585);
-      [[L.garland, X(250, 420)], [L.garland2, X(750, 640)]].forEach(([g, x]) => { front(g, x, 92); g.body.animate([{ rotate: '-1.5deg' }, { rotate: '1.5deg' }, { rotate: '-1.5deg' }], { duration: 4000, iterations: Infinity, easing: 'ease-in-out' }); });
+      mid(L.topiary, 900, FL - 10);
+      front(L.flowerbed, 960, 585);
+      [[L.garland, 250], [L.garland2, 750]].forEach(([g, x]) => { front(g, x, 92); g.body.animate([{ rotate: '-1.5deg' }, { rotate: '1.5deg' }, { rotate: '-1.5deg' }], { duration: 4000, iterations: Infinity, easing: 'ease-in-out' }); });
       put(T, ball, 510, FL + 2);
-      put(T, prin, X(400, 440), FL, { look: 'stand', to: 'right' });
-      put(T, prince, X(620, 620), FL, { look: 'stand', to: 'left' });
-      camSnap(P ? 530 : 500, 280, 1);
+      put(T, prin, 400, FL, { look: 'stand', to: 'right' });
+      put(T, prince, 620, FL, { look: 'stand', to: 'left' });
+      camSnap(500, 280, 1); see([prin, prince], null, 0);
     }, prin.pos);
     await sleep(LOOK);
     await say(S.L35);
     await say(S.L36);
     prin.look('hand', 'right'); prince.look('hand', 'left');
     await prince.move(prin.x + HAND_PRIN[0] + 22 + HAND_PRINCE[0], FL, 500, 'ease-out');
-    const spot = tapSpot(T, prin.x + HAND_PRIN[0] + 11, FL + HAND_PRIN[1], 120, 120);
+    const spot = tapSpot(T, prin.x + HAND_PRIN[0] + 11, FL + HAND_PRIN[1], HP(120), HP(120));
     bob(spot);
     await T.tap(spot);
     spot.remove();
     await prince.move(prince.x - 24, FL, 400, 'ease-out');
-    cue('ding_glock', .8) || sparkleSfx(T); T.pop(prin.x + HAND_PRIN[0] + 11, FL - 300, tr('반짝!'));
+    cue('ding_glock', .8) || sparkleSfx(T); pop(prin.x + HAND_PRIN[0] + 11, FL - 300, tr('반짝!'));
     for (let i = 0; i < 2; i++) await Promise.all([prin.hop(16, 360), prince.hop(16, 360)]);
     petals(T);
     await say(S.L37);
