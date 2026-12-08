@@ -381,9 +381,10 @@
       },
       2() {
         reset(); bgImage('nc_bg_table'); setView(1.08, 500, 330);
-        put(T, C.clara, 240, KIDS_Y, { look: 'worry', to: 'right', parent: S.act });
+        /* 클라라 300·대부 620(2026-12-09 사용자 결정: 가로에서도 당겨, 폰 세로 폭 약 500 안에 "클라라, 이 선물은 네 거란다"의 대부와 클라라가 함께. 전에는 240·690) */
+        put(T, C.clara, 300, KIDS_Y, { look: 'worry', to: 'right', parent: S.act });
         put(T, C.fritz, 830, KIDS_Y, { look: 'wait', to: 'left', parent: S.act });
-        put(T, C.godfather, 690, KIDS_Y + 6, { look: 'arrive', to: 'left', parent: S.act });
+        put(T, C.godfather, 620, KIDS_Y + 6, { look: 'arrive', to: 'left', parent: S.act });
         tableFront();
         const box = boxGroup(T.el('g', {}, T.world), true); box.parentNode.remove();
         S.boxAt = [480, TABLE_Y];
@@ -393,7 +394,7 @@
         put(T, C.doll, 0, -20, { look: 'rest', to: 'left', parent: S.boxInner });
         fg('nc_fg_table', 900, 590, 60);
         S.boxSpan = [S.boxAt[0] - BOXW / 2 - 4, S.boxAt[0] + BOXW / 2 + 4];
-        see([C.godfather, S.boxSpan], [C.clara], 0);
+        see([C.godfather, C.clara], [S.boxSpan], 0);
       },
       3() {
         reset(); bgImage('nc_bg_table'); setView(1.1, 510, 330);
@@ -478,7 +479,7 @@
         S.gateR = T.el('g', { 'pointer-events': 'none' }, S.back); stand(T, S.gateR, 'nc_prop_wafer_gate', 520 + gw / 2, 420, gh, { transform: `translate(${2 * (520 + gw / 2)} 0) scale(-1 1)` });
         put(T, C.clara, 230, 526, { look: 'laugh', to: 'right', parent: S.act });
         put(T, C.prince, 345, 526, { look: 'gate', to: 'right', parent: S.act }); C.prince.setKnot(true);
-        put(T, C.fairy, 720, 522, { look: 'welcome', parent: S.act }); C.fairy.pos.style.opacity = '0';
+        put(T, C.fairy, 600, 522, { look: 'welcome', parent: S.act }); C.fairy.pos.style.opacity = '0';   // 열린 문 자리 600(2026-12-09 사용자 결정: 가로에서도 당겨, 폰 세로에서 "어서 와!"의 요정과 클라라가 함께. 전에는 720)
         S.flowerSpan = [574, 946];
         S.flowers = [620, 715, 810, 900].map((x, i) => { const g = T.el('g', { 'pointer-events': 'none' }, S.top); stand(T, g, 'nc_prop_flower_bud', x, 560 - (i % 2) * 6, 92); g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 100%'; return { g, x, by: 560 - (i % 2) * 6 }; });
         fg('nc_fg_petals', 40, 600, 130, false); fg('nc_fg_petals', 960, 600, 130, true);
@@ -793,7 +794,7 @@
           S.gateR.animate([{ translate: '0 0', opacity: 1 }, { translate: '130px 0', opacity: 0 }], { duration: 1100, easing: 'ease-in-out', fill: 'forwards' }).finished]).catch(() => {});
         else { S.gateL.style.display = S.gateR.style.display = 'none'; }
         if (!live(t)) return;
-        see([C.fairy], [C.prince], 1000);
+        see([C.fairy], [C.prince, C.clara], 1000);
         C.fairy.look('welcome'); await fade(C.fairy.pos, 0, 1, 600);
         if (!live(t)) return;
         sfx('harp_gliss', .35);
@@ -899,9 +900,9 @@
       A1: () => see([C.clara, C.fritz], [S.treeSpan]),
       A2: () => { const u = union([C.clara, C.godfather]); return u && u[1] - u[0] <= T.viewWidth() - 2 * VPAD ? see([C.clara, C.fritz, C.godfather], null, 800) : see([C.clara, C.fritz], [S.treeSpan], 800); },   // 말하는 클라라를 꼭(2026-12-09 재점검: 대부 쪽에 머물러 클라라가 화면 밖). 대부(770)까지는 폭이 모자라므로 장면 첫 시점처럼 클라라·프리츠와 나무 쪽(대부가 든 선물 상자 조각이 화면 끝에 걸리지 않게). 화면이 넓어 대부까지 들어오면(작은 폰 375x667 등) 셋 다
       A3: () => see([C.godfather, C.fritz], [C.clara]),
-      B1: () => see([C.godfather, S.boxSpan], [C.clara]),
-      B_READ: () => see([S.boxSpan], [C.clara]),
-      B2: () => see([C.godfather, S.boxSpan]),
+      B1: () => see([C.godfather, C.clara, S.boxSpan]),   // 말하는 대부와 불리는 클라라, 그 사이 선물 상자(2026-12-09 자리를 당겨 폰 세로에도 함께)
+      B_READ: () => see([S.boxSpan, C.clara], [C.godfather]),
+      B2: () => see([C.godfather, S.boxSpan], [C.clara]),
       B3: () => see([C.clara, S.boxSpan]),
       C1: () => see([C.fritz, C.doll]),
       C2: () => see([C.clara, C.doll]),
@@ -920,7 +921,7 @@
       I1: () => see([C.clara, C.prince], [S.flSpan]),
       I_READ: () => see([C.clara, S.flSpan]),
       J1: () => see([C.clara, C.prince], [S.gateSpan]),
-      J2: () => see([C.fairy, C.prince]),
+      J2: () => see([C.fairy, C.prince, C.clara]),   // 말하는 요정과 맞는 클라라·왕자(2026-12-09 요정을 열린 문 자리 600 으로 당겨 폰 세로에도 셋이 함께)
       J3: () => { const both = union([C.clara, [S.flowerSpan[0], S.flowerSpan[0] + 70]]); return see(both && both[1] - both[0] < T.viewWidth() - 8 ? [C.clara, C.prince, [S.flowerSpan[0], S.flowerSpan[0] + 70]] : [C.clara, C.prince], [S.flowerSpan]); },   // 꽃을 보고 말하는 클라라와 왕자, 폭이 되면 첫 꽃까지(남는 폭은 꽃 쪽. 꽃 끝을 다 넣으면 요정이 화면 끝에 반쯤 걸려 꽃 끝 10 남짓은 양보)
       K1: () => see([C.clara], [S.basketSpan]),
       K2: () => see([C.clara]),
