@@ -208,6 +208,7 @@
       Object.entries(looks).forEach(([n, l]) => { l.wrap.style.display = n === k ? '' : 'none'; });
       a.cur = k; a.h = looks[k].h; a.w = looks[k].w; a.turn(d || a.want);
     };
+    a.wOf = k => (looks[k] ? looks[k].w : a.w);   // 세로 시점(see): 자세를 바꿔 옮겨 갈 자리의 폭
     a.look(Object.keys(poses)[0]);
     return a;
   }
@@ -274,12 +275,88 @@
     const cue = (name, v) => { try { return AudioFX.sfx(name, T.reading() ? v * .8 : v); } catch (e) { return false; } };
     const SCENE_AMB = { rp_bg_garden_night_lb: 'crickets_night_1', rp_bg_forest_day_v2: 'birds_chirp_1', rp_bg_forest_dusk_v2: 'birds_chirp_2', rp_bg_field_v2: 'birds_chirp_1' };
     const bgAmb = key => { try { AudioFX.stopAmbient(.5); } catch (e) { /* */ } if (SCENE_AMB[key]) amb(SCENE_AMB[key]); };   // 배경이 바뀔 때마다(setBg) 이전 배경 소리를 끄고 새 장면 소리 시작
-    const scene = key => { setBg(key); camSnap(500, 280, 1); };
-    const P = T.viewWidth() < 990;                 // 세로 화면(보이는 폭 약 260)
-    const X = (l, p) => (P ? p : l);
-    const follow = (x, ms = 700) => (P ? T.camTo(x, 280, 1, ms) : Promise.resolve());
-    const TX = X(640, 560);                        // 탑의 x (3·4·6·7·9장 공통)
-    const HOOKX = X(905, 905);                     // 탑 안 창 오른쪽 벽의 고리 x
+    const scene = key => { setBg(key); camHome(); };
+    /* ---------- 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동') ----------
+       인물·소품·배경 꾸밈은 가로와 같은 좌표에 둔다(예전 세로 전용 좌표 X(가로, 세로)·PMAP·PCAM 은 없앴다: 8장 마녀가 라푼젤 뒤에 겹치고,
+       6장 마녀가 말 위에 겹치고, 탑이 세로에서 다른 자리에 서던 원인). 세로에서는 무대 폭 1000 가운데 약 500~780 만 보이므로
+       장면 안 사건이 바뀔 때마다 카메라를 그쪽으로 부드럽게 옮긴다(see). 확대는 1 그대로 옆으로만(무대 높이 560 은 세로에서도 다 보이므로
+       탑을 오르내리는 장면도 위아래로 따라갈 필요가 없다). 도우미는 tales/elves_shoemaker 의 P·spanOf·union·seeAt·seeCZ·see 를 옮겨 왔다.
+       가로(meet)에서는 아무것도 하지 않는다(가로 모습 그대로) */
+    const QS = new URLSearchParams(location.search);
+    const P = () => T.viewWidth() < 990;
+    const TX = 640;                                // 탑의 x (3·4·6·7·9장 공통)
+    const HOOKX = 905;                             // 탑 안 창 오른쪽 벽의 고리 x
+    const TOWER = [TX - 86, TX + 86];              // 탑 몸통 폭(172)
+    const VPAD = 6;
+    let SEEALL = [];   // 반 걸림 검사 대상(배우를 만든 뒤 채운다)
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.look && it.pos && it.pos.isConnected && it.pos.style.display !== 'none' && (!other || +getComputedStyle(it.pos).opacity > .05)) { const hw = (it.w || 80) * (it.scale || 1) / 2; return [it.x - hw, it.x + hw]; }
+      return null;
+    };
+    /* 옮겨 가는 중인 인물의 도착 자리: at(배우, x[, 자세[, 배율]]) → [왼, 오] */
+    const at = (a, x, k, s) => { const hw = (k ? a.wOf(k) : a.w) * (s || a.scale || 1) / 2; return [x - hw, x + hw]; };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      /* 반만 걸린 인물: 다 넣을 수 있으면 넣고, 아니면 다 뺀다(꼭 보일 것은 지킨다) */
+      const others = SEEALL.filter(a => !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    /* 확대 1 로 옆으로만 밀어서는 반 걸린 인물을 다 넣지도 다 빼지도 못할 때만 1.02~1.08 배로 아주 조금 당겨 본다. 그래도 안 되면 확대 1 그대로 */
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad || o.noZoom) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    /* see(꼭, 되도록, 시간, {skip, noZoom}): '꼭'(인물·[왼, 오]·x 숫자)이 모두 화면에 들어오게 하고 남는 폭은 '되도록' 쪽으로 기울인다.
+       기다리지 않고 부른다(대사·누르기를 막지 않는다). 읽어 주기에서 화면이 꺼져 있거나 즉시 모드면 바로 옮긴다 */
+    let lastSee = null, camBusy = 0, camC = 500, camZ = 1;
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      lastSee = [must, want, o];
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      if (QS.get('camlog')) (window.__rpCam = window.__rpCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want), dur });   // 검수용(?camlog=1)
+      /* 거의 같은 자리(8 단위 안)이고 '꼭'이 지금 화면에 다 들어와 있으면 움직이지 않는다(조금씩 흔들리지 않게) */
+      const M = union(must), hw0 = T.viewWidth() / camZ / 2;
+      if (dur && !camBusy && z === camZ && Math.abs(c - camC) < 8 && (!M || (M[0] >= camC - hw0 && M[1] <= camC + hw0))) return Promise.resolve();
+      camC = c; camZ = z;
+      /* 앞 이동이 아직 도는 중이면 지금 보이는 자리에서 멈추고 거기서 이어 간다(엔진 camTo 는 마지막으로 끝난 자리에서 출발하므로 겹치면 화면이 튄다) */
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (T.reading() && (document.hidden || T.readInstant()))) { camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return T.camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    const camHome = () => { camSnap(500, 280, 1); camC = 500; camZ = 1; };
+    /* 누르는 영역(§2 짧은 변 80px 이상): 세로에서 무대 1단위가 화면 몇 px 인지 재서 키운다(375x667 폰은 1단위가 0.6px 이라 100 단위 판이 60px 였다). 가로는 그대로 */
+    const UPX = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; return Math.max(r.width / 1000, r.height / 560); } catch (e) { return 1; } };
+    const H = n => (P() ? Math.max(n, 86 / UPX()) : n);
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { try { document.getElementById('cam').getAnimations().forEach(a => a.cancel()); } catch (e) { /* 무시 */ } if (P()) { if (lastSee) { const v = seeCZ(...lastSee); camSnap(v.c, 280, v.z); camC = v.c; camZ = v.z; } } else camHome(); }, 120)); } catch (e) { /* 무시 */ }
+    /* 효과 글자: 세로에서 지금 보는 폭 밖에 뜨면 안 보이므로 보는 폭 안쪽으로 당긴다(가로는 그대로) */
+    const popV = (x, y, word, color) => {
+      if (P() && x >= 0 && x <= 1000) { const hw = T.viewWidth() / camZ / 2, m = Math.min(hw * .6, 44 + [...String(word)].length * 19); x = Math.min(Math.max(x, camC - hw + m), camC + hw - m); }
+      return color ? T.pop(x, y, word, color) : T.pop(x, y, word);
+    };
     AudioFX.preloadSfx(['intro_magic', 'finale_fairy', 'paper_down', 'paper_up', 'paper_tap', 'swish', 'whoosh', 'sparkle', 'tada', 'step_grass', 'pop', 'slide_up', 'slide_down', 'chop', 'knock', 'cork', 'creak', 'crickets_night_1', 'birds_chirp_1', 'birds_chirp_2', 'whistle_up', 'whistle_wobble', 'pull_pop', 'question', 'ding_glock', 'surprise_sting', 'horse_neigh_1', 'party_horn']);
     /* 클래식 한 토막(2026-10-31 사용자 지시): sounds/sfx/classical_<곡>.mp3 18초, CREDITS.md. 내레이션 동안 엔진이 자동으로 낮춘다(ambient 덕킹). 장면이 바뀌면 이 동화의 배경 소리 정리가 같이 끈다 */
     const classical = n => { try { elDip(18); const o = { vol: T.reading() ? .2 : .27, loop: false, fadeIn: .6, dur: 18 }; if (!AudioFX.ambient('classical_' + n, o)) setTimeout(() => { try { AudioFX.ambient('classical_' + n, o); } catch (e) { /* 무시 */ } }, 900); } catch (e) { /* 무시 */ } };
@@ -338,7 +415,13 @@
     const ALL = [...Object.values(L), ...flies, rap, gothel, father, mother, prince, horse, bird, rabbit, tower, braid, braidCut, hook, ...silks, cradle, rampion, ...Object.values(ribbons), ...notes, ...stars, wind];
     ALL.forEach(hide);
     [rap, gothel, father, mother, prince, horse, cradle, braidCut, ...silks].forEach(a => { a.inS = true; });   // 실내에서 IN_S 배
-    T.director({ cast: { rap, gothel, father, mother, prince }, noFace: ['rap', 'gothel', 'father', 'mother', 'prince'] });
+    /* 말하는 인물 얼굴(대사 상자). 2026-12-08: 말하는 인물 확대(T.director)는 세로에서 시점 이동(see)과 싸워 인물·탑이 잘리므로 쓰지 않는다
+       (가로에서는 director 가 얼굴만 띄웠고 돌아보기도 noFace 로 꺼 두었으므로 T.faces 와 같다). 읽어 주기에서는 말하는 배역 쪽으로 시점을 옮긴다(rSpeak) */
+    let rSpeak = null;
+    const spk = (r, a) => () => { if (rSpeak) try { rSpeak(r, a); } catch (e) { /* 무시 */ } return a; };
+    T.director(null);
+    T.faces({ rap: spk('rap', rap), gothel: spk('gothel', gothel), father: spk('father', father), mother: spk('mother', mother), prince: spk('prince', prince) });
+    SEEALL = [rap, gothel, father, mother, prince, horse, bird, rabbit, tower, cradle, rampion, braidCut, ...Object.values(ribbons)];   // 바닥 리본·고리의 잘린 머리도 반만 걸리지 않게
 
     /* ---- 배경 꾸밈: 중간 층·앞 가림 층·반딧불·나비 (VISUAL_PLAN §4) ---- */
     const mid = (a, x, y) => { put(T, a, x, y); T.world.insertBefore(a.pos, T.world.firstChild); };
@@ -360,27 +443,27 @@
       });
     }
     function dress(key) {
-      if (key === 'rp_bg_garden_night_lb') fireflies([[640, 305], [800, 318], [960, 310]].map(([x, y]) => [P ? x - 120 : x, y]));   // 빛 상자 그림에 반딧불 구멍이 있어 셋만
+      if (key === 'rp_bg_garden_night_lb') fireflies([[640, 305], [800, 318], [960, 310]]);   // 빛 상자 그림에 반딧불 구멍이 있어 셋만
       if (key === 'rp_bg_forest_day_v2') {
-        mid(L.wildflowers_mid, X(150, 330), FL + 20); mid(L.wildflowers_mid2, X(960, 800), FL + 20);
-        front(L.tree_front, X(40, 250), 590); front(L.mushrooms, X(130, 330), 572); front(L.bush_flower_front, X(975, 770), 595);
-        butterflies(P ? [380, 110, 470, 170] : [130, 110, 320, 210]);
+        mid(L.wildflowers_mid, 150, FL + 20); mid(L.wildflowers_mid2, 960, FL + 20);
+        front(L.tree_front, 40, 590); front(L.mushrooms, 130, 572); front(L.bush_flower_front, 975, 595);
+        butterflies([130, 110, 320, 210]);
       }
-      if (key === 'rp_bg_room_v2') mid(L.flower_pot, X(668, 668), 297);
+      if (key === 'rp_bg_room_v2') mid(L.flower_pot, 668, 297);
       if (key === 'rp_bg_forest_dusk_v2') {
-        mid(L.wildflowers_mid, X(960, 800), FL + 20); mid(L.tower_ivy, TX - 80, FL + 8);
-        front(L.tree_front, X(70, 215), P ? 640 : 590); front(L.bush_flower_front, X(975, 770), 595);   // 세로: 나무를 낮춰 왕자(350)가 잎 뒤에 숨고 말(440)은 보이게
-        fireflies([[90, 420], [160, 455], [230, 400], [60, 470], [880, 430], [940, 400], [990, 460], [840, 470]].map(([x, y]) => [P ? (x < 500 ? x + 280 : x - 220) : x, y]));
+        mid(L.wildflowers_mid, 960, FL + 20); mid(L.tower_ivy, TX - 80, FL + 8);
+        front(L.tree_front, 70, 590); front(L.bush_flower_front, 975, 595);   // 왕자(120)가 나무 잎 뒤에 숨는다(세로도 같은 자리)
+        fireflies([[90, 420], [160, 455], [230, 400], [60, 470], [880, 430], [940, 400], [990, 460], [840, 470]]);
       }
       if (key === 'rp_bg_field_v2') {
-        if (!P) mid(L.flower_band_mid, 300, FL + 10); mid(L.flower_band_mid2, X(760, 640), FL + 10);
-        front(L.flowers_front_a, X(60, 330), 595); front(L.flowers_front_b, X(945, 760), 595);
-        butterflies(P ? [400, 100, 500, 160] : [110, 90, 330, 190]);
+        mid(L.flower_band_mid, 300, FL + 10); mid(L.flower_band_mid2, 760, FL + 10);
+        front(L.flowers_front_a, 60, 595); front(L.flowers_front_b, 945, 595);
+        butterflies([110, 90, 330, 190]);
       }
     }
     const setBg = key => { IN_S = INDOOR[key] || 1; bgAmb(key); T.clear(); hide(branchSil); L.tree_front.body.style.transition = ''; L.tree_front.body.style.filter = ''; bgImage(T, key); dress(key); };
     /* 9장 끝 "숲을 걷고 또 걸었어요": 해질녘 숲 위에 밤 빛 상자 숲을 3초 크로스페이드로 얹는다(VISUAL_PLAN 재기획 2 B·판단 1).
-       앞 큰 나무는 밤빛 실루엣으로 낮추고, 들꽃·꽃 덤불은 걷고, 왼쪽 위에 전나무 가지 실루엣(가로만, 탑 쪽 x 300 안 넘음) */
+       앞 큰 나무는 밤빛 실루엣으로 낮추고, 들꽃·꽃 덤불은 걷고, 왼쪽 위에 전나무 가지 실루엣(탑 쪽 x 300 안 넘음) */
     const branchSil = deco('branch_silhouette_lb'); hide(branchSil);
     function forestNight(instant) {
       if (!bgOK.rp_bg_forest_night_lb) return;
@@ -391,10 +474,10 @@
       L.tree_front.body.style.transition = instant ? '' : `filter ${ms}ms`; L.tree_front.body.style.filter = dim;
       [L.wildflowers_mid, L.bush_flower_front].forEach(a => { if (instant) hide(a); else fadeOut(T, a, ms); });
       [[90, 440], [230, 410], [880, 430], [960, 455]].forEach(([x, y], i) => {   // 반딧불 넷(해질녘 여덟 → 넷), 빛 상자 그림 위
-        const c = T.el('circle', { cx: P ? (x < 500 ? x + 280 : x - 220) : x, cy: y, r: 3 + (i % 2), fill: '#EBD08A', opacity: 0 }, T.bg);
+        const c = T.el('circle', { cx: x, cy: y, r: 3 + (i % 2), fill: '#EBD08A', opacity: 0 }, T.bg);
         c.animate([{ opacity: .2 }, { opacity: .9 }, { opacity: .2 }], { duration: 2000 + (i % 3) * 450, delay: ms + i * 230, iterations: Infinity });
       });
-      if (!P) { front(branchSil, 120, 180); if (!instant) branchSil.pos.animate([{ opacity: 0 }, { opacity: 1 }], ms); }
+      front(branchSil, 120, 180); if (!instant) branchSil.pos.animate([{ opacity: 0 }, { opacity: 1 }], ms);   // 2026-12-08: 세로도 가로와 같은 자리(시점이 왼쪽으로 따라가면 보인다)
     }
 
     /* ---- 코드로 그리는 연출 (SPEC §5) ---- */
@@ -412,7 +495,7 @@
     async function towerRise() {
       tower.body.style.transformBox = 'fill-box'; tower.body.style.transformOrigin = '50% 100%';
       cue('whistle_up', .5) || AudioFX.sfx('slide_up', .5);
-      setTimeout(() => T.pop(TX - 150, 200, tr('쑥!')), 600);
+      setTimeout(() => popV(TX - 150, 200, tr('쑥!')), 600);
       await T.anim(tower.body, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1.04)', offset: .85 }, { transform: 'scaleY(1)' }], { duration: RISE, easing: 'ease-out' });
       tower.body.style.transform = '';
     }
@@ -420,7 +503,7 @@
       put(T, braid, TX + HOOK_DX, FL);
       braid.body.style.transformBox = 'fill-box'; braid.body.style.transformOrigin = '50% 0%';
       cue('whistle_wobble', .5) || AudioFX.sfx('slide_down', .5, () => T.tone([900, 300], .5, { vol: .1 })); elfx('harp_gliss', .35); // 금빛 머리가 스르르: 하프 글리산도를 살짝 겹친다
-      T.pop(TX - 130, 330, tr('스르르~'));
+      popV(TX - 130, 330, tr('스르르~'));
       await T.anim(braid.body, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: BRAID, easing: 'ease-out' });
       braid.body.style.transform = '';
     }
@@ -436,7 +519,7 @@
       let climbing = true;
       const sway = (async () => { while (climbing) await who.wiggle(3, 700); })();
       const creak = (async () => { while (climbing) { AudioFX.sfx('creak', .25); await sleep(1500); } })();
-      if (pops) { T.pop(TX + 165, 380, tr('영차, 영차')); setTimeout(() => { if (climbing) T.pop(TX + 165, 380, tr('영차, 영차')); }, 2200); }   // 다 오른 뒤(다음 장면)에 글자가 남지 않게
+      if (pops) { popV(TX + 165, 380, tr('영차, 영차')); setTimeout(() => { if (climbing) popV(TX + 165, 380, tr('영차, 영차')); }, 2200); }   // 다 오른 뒤(다음 장면)에 글자가 남지 않게
       await who.move(TX + HOOK_DX + 2, FL + WIN_DY + who.h * who.scale * .85, CLIMB, 'linear');   // 손이 창턱에 닿을 때까지
       climbing = false; await sway;   /* 삐걱 소리 고리의 1.5초 쉼까지 기다리지 않는다 */
       await fadeOut(T, who, 400);
@@ -450,7 +533,7 @@
     }
     async function hum(x, y) {
       const u = vo('hum');
-      notesUp(x, y); T.pop(x, y, tr('라라라~'));
+      notesUp(x, y); popV(x, y, tr('라라라~'));
       await (u || T.playMelody(T.parseSong('G4 A4 B4 A4 G4:2 E4 G4:2'), { beat: .4 }));
     }
     async function arrowHint(x, dir) {
@@ -483,25 +566,34 @@
       put(T, tower, TX, FL + 10);
       if (withRap) { put(T, rap, TX, FL + WIN_DY + 4, { look: 'window' }); sillPaper(); }
     }
-    const popAt = (a, dx, y, txt) => T.pop(a.x + dx, y, tr(txt));
+    const popAt = (a, dx, y, txt) => popV(a.x + dx, y, tr(txt));
 
     /* ===== 읽어 주기(READ_MODE.md §10): 대본 동사 → 놀이판 함수. 그림·크기·자리·컷은 놀이판 그대로 ===== */
     const READ_ACTS = (() => {
       const NUM = s => String(s).split(',').map(Number);
-      let n = 0, curBg = '', winDrawn = false, curCut = null, camX = 500;
+      let n = 0, curBg = '', winDrawn = false, curCut = null;
       const bgKey = k => (k === 'rp_bg_cottage' || /_(v2|lb)$/.test(k) ? k : k === 'rp_bg_garden_night' ? k + '_lb' : k + '_v2');
-      /* 대본 좌표(가로 기준) → 세로 화면 자리. 놀이판이 세로에서 X(가로, 세로) 로 쓰던 값을 장면별로 모은 것 */
-      const PMAP = { 1: { 600: 470 }, 2: { 640: 540 }, 3: { 640: TX, 555: TX - 85, 646: TX + 6 }, 4: { 640: TX, 555: TX - 85, 646: TX + 6 }, 5: { 760: 520, 610: 370, 720: 480 },
-        6: { 640: TX, 320: 425, 440: 475, 120: 320, 470: 475, 480: 400 }, 7: { 760: 520, 770: 530, 600: 440, 640: TX }, 8: { 760: 520, 680: 440, 720: 480 }, 9: { 640: TX, 560: 440, 760: 540, 600: 480 }, 10: { 330: 420, 572: 492, 606: 526 } };
-      const mx = x => {
-        if (x === 742) return TX + HOOK_DX + 2;
-        if (!P) return x;
-        if (n === 8 && /field/.test(curBg)) return ({ 560: 520, 480: 460 })[x] ?? x;
-        const m = PMAP[n]; return m && m[x] != null ? m[x] : x;
+      /* 대본 좌표(가로 기준)를 세로에서도 그대로 쓴다(2026-12-08, 예전 PMAP·PCAM 없앰). 742 는 탑 고리 아래(오르는 자리) */
+      const mx = x => (x === 742 ? TX + HOOK_DX + 2 : x);
+      /* ---- 세로 시점(읽어 주기) ----
+         HOME(): 장면(또는 장면 중간에 바뀐 배경)의 첫 시점 = 그때 놓이는 인물들의 가로 자리(무대 단위, 실내 1.4~1.5배·탑 밖 0.65배 반영).
+         그 뒤로는 말하는 배역(rSpeak)과 움직이는 인물(walk·move 동사)을 따라가고, 남는 폭은 HOME 쪽으로 기울인다 */
+      let hSeq = 0;
+      const HOME = () => {
+        const b = curBg;
+        if (/cottage/.test(b)) return n === 1 ? [[352, 668]] : [[391, 675]];
+        const on = a => !!spanOf(a, true);
+        if (/garden/.test(b)) return on(gothel) ? [[329, 713]] : [[140, 505]];   // 마녀가 나타난 뒤에는 아버지와 마녀 둘
+        if (/forest_day/.test(b)) return [[427, TOWER[1]]];
+        if (/room/.test(b)) return n === 5 ? [[560, 829]] : n === 7 ? [[524, 835]] : n === 8 ? [[480, 832]] : [[450, 837]];
+        if (/field/.test(b)) return n === 8 ? [[346, 606]] : [[279, 686]];
+        if (/forest_dusk/.test(b)) return n === 6 ? (on(gothel) && gothel.x > 300 ? [[435, TOWER[1]]] : [[218, 422]]) : (n === 9 && hSeq > 1) ? [[457, TOWER[1]]] : [[437, TOWER[1]]];   // 6장: 마녀가 탑 아래에 온 뒤로는 마녀와 탑
+        return null;
       };
-      const PCAM = [0, 420, 470, 520, 520, 400, 480, 520, 520, 520, 560];
-      const popX = x => { const v = mx(x); return P ? Math.max(camX - 110, Math.min(camX + 110, v)) : v; };
-      const camTo0 = x => { camX = x; camSnap(x, 280, 1); };
+      const home = (dur = 0) => { const h = HOME(); if (h) see(h, n === 6 && /forest_dusk/.test(curBg) ? [TOWER] : null, dur); };
+      const foc = (must, dur = 900, o = {}) => { if (!P() || !union(must)) return; see(must, HOME(), dur, o); };
+      if (T.reading()) rSpeak = (r, a) => { if (n === 9 && a === prince && a.x < 300) return; foc([a]); };   // 말하는 배역 쪽으로(숲을 걸어 나가는 9장 끝은 뺀다)
+      const popX = x => mx(x);
       const bgSet = key => { setBg(key); curBg = key; winDrawn = false; if (key === 'rp_bg_room_v2') put(T, hook, HOOKX, 250); };
       const winKit = () => { if (winDrawn) return; winDrawn = true; sillPaper(); };   // 고리는 탑 그림에 있다
       const inst = () => T.readInstant();
@@ -510,8 +602,8 @@
         look: (k, d) => { a.look(k, d); if (k === 'hide') T.world.appendChild(a.pos); if (extra.look) extra.look(k, d); },
         at: (s, k, d) => extra.at ? extra.at(s, k, d) : place(a, s, k, d),
         hop: () => { a.hop(8, 350); }, wiggle: () => { a.wiggle(3, 600); },
-        walk: s => { const [x, ms] = NUM(s); return walk(a, mx(x), FL, ms); },
-        move: s => { const [x, y, ms] = NUM(s); return a.move(mx(x), y, ms, 'ease-in-out'); },
+        walk: s => { const [x, ms] = NUM(s); if (x >= 0 && x <= 1000) foc(a === gothel && n === 6 ? [at(a, x), at(prince, 120, 'hide')] : [at(a, mx(x))], Math.min(ms, 2400), { skip: [a] }); return walk(a, mx(x), FL, ms); },
+        move: s => { const [x, y, ms] = NUM(s); if (x >= 0 && x <= 1000) foc([at(a, mx(x), a === prince && n === 6 ? 'hide' : undefined)], 900, { skip: [a] }); return a.move(mx(x), y, ms, 'ease-in-out'); },
         fade: () => { fadeIn(a, 400); }, hide: () => hide(a), ...extra.more,
       });
       const A = {
@@ -522,9 +614,10 @@
         prince: actor(prince, {
           at: (s, k, d) => { const [x] = NUM(s); if (k === 'float') { place0(prince, mx(x), FL + WIN_DY - 40, k, d); return; } place(prince, s, k, d); if (n === 6 && k === 'stand') T.world.insertBefore(prince.pos, tower.pos); },
           more: {
-            loop: async () => { T.world.insertBefore(prince.pos, tower.pos); await walk(prince, TX + 130, FL, 1800, 'ease-in-out'); await sleep(300); await walk(prince, X(440, 475), FL, 1800, 'linear'); },
+            loop: async () => { T.world.insertBefore(prince.pos, tower.pos); see([TOWER, at(prince, TX + 130)], null, 1400, { skip: [prince] }); await walk(prince, TX + 130, FL, 1800, 'ease-in-out'); await sleep(300); see([TOWER, at(prince, 440)], null, 1400, { skip: [prince] }); await walk(prince, 440, FL, 1800, 'linear'); },
             land: async () => {
-              const mv = prince.move(X(TX - 150, TX - 110), FL, 2600, 'ease-out');
+              see([TOWER, at(prince, TX - 150, 'float')], null, 1200, { skip: [prince] });
+              const mv = prince.move(TX - 150, FL, 2600, 'ease-out');
               prince.wiggle(3, 900); setTimeout(() => prince.wiggle(3, 900), 1000);
               await mv; AudioFX.sfx('paper_down', .3);
             },
@@ -533,7 +626,7 @@
       };
       function place0(a, x, y, k, d) { return put(T, a, x, y, { look: k, to: d }); }
       A.gothel.walk_out = async () => {
-        await walk(gothel, X(600, 540), FL, 2200, 'ease-out'); await sleep(400);
+        await walk(gothel, 600, FL, 2200, 'ease-out'); await sleep(400);
         hide(cradle); gothel.look('cradle', 'right'); AudioFX.sfx('paper_up', .4); await sleep(200);
         await walk(gothel, 1150, FL, WALK, 'linear');
       };
@@ -541,16 +634,16 @@
       const SFX = { chop: [.6, () => T.tone([900, 300], .12, { type: 'square', vol: .18 })], cork: [.5], knock: [.5], step_grass: [.3], paper_down: [.4], paper_tap: [.4], swish: [.3], pop: [.4], tada: [] };
       const CUTS = { caught: ['rp_cut_caught', () => cue('surprise_sting', .6) || AudioFX.sfx('sparkle', .5)], climb: ['rp_cut_climb', () => AudioFX.sfx('paper_up', .4)], peek: ['rp_cut_peek', null], snip: ['rp_cut_snip', () => elfx('el_scissor_snip', .8, () => AudioFX.sfx('chop', .5))], reunion: ['rp_cut_reunion', () => AudioFX.sfx('pop', .4)] };
       const acts = {
-        set(k) { n++; setBg(bgKey(k)); curBg = bgKey(k); winDrawn = false; if (curBg === 'rp_bg_room_v2') put(T, hook, HOOKX, 250); camTo0(500); },
-        cam(s) { const [x, y, z] = NUM(s); if (x === 500 && P) camTo0(PCAM[n] || 500); else { camX = x; camSnap(x, y, z); } },
-        follow(x) { if (n === 9 && +x === 300 && /forest_dusk/.test(curBg)) forestNight(T.readInstant()); follow(+x, 6000); },   // 9장 끝 밤 숲으로
+        set(k) { n++; hSeq = 0; setBg(bgKey(k)); curBg = bgKey(k); winDrawn = false; if (curBg === 'rp_bg_room_v2') put(T, hook, HOOKX, 250); camHome(); home(); },
+        cam(s) { const [x, y, z] = NUM(s); camSnap(x, y, z); camC = x; camZ = z; home(); },   // 세로에서는 장면 첫 시점(HOME)으로
+        follow(x) { if (n === 9 && +x === 300 && /forest_dusk/.test(curBg)) forestNight(T.readInstant()); see([[+x - 80, +x]], null, 6000); },   // 9장 끝 밤 숲으로(세로: 걸어 나가는 왼쪽으로 천천히)
         veil(k) {
           const key = bgKey(k);
           const r = T.el('rect', { x: -60, y: -40, width: 1120, height: 660, fill: '#F5EFE9', opacity: 0 }, T.fx);
           return (async () => {
             await T.anim(r, [{ opacity: 0 }, { opacity: 1 }], 350); r.setAttribute('opacity', 1);
-            bgSet(key);
-            camTo0(P ? ({ rp_bg_cottage: 470, rp_bg_room_v2: n === 7 ? 480 : 520, rp_bg_field_v2: 480, rp_bg_forest_dusk_v2: 520 })[key] || 500 : 500);
+            bgSet(key); hSeq++;
+            camHome(); home();   // 가림막 아래에서 새 배경의 첫 시점으로
             T.fx.appendChild(r);
             setTimeout(async () => { T.fx.appendChild(r); await T.anim(r, [{ opacity: 1 }, { opacity: 0 }], 350); r.remove(); }, 160);
           })();
@@ -571,8 +664,8 @@
           return (async () => { await braidCut.move(hx, hy, 800, 'ease-in-out'); AudioFX.sfx('paper_up', .4); })();
         },
         scissors() { put(T, braidCut, gothel.x + 40, FL - 60); fadeIn(braidCut, 200); rap.hop(8, 300); },
-        climb: (who, pops) => climb(who === 'prince' ? prince : gothel, !!pops),
-        cradle() { put(T, cradle, X(470, 430), FL); },
+        climb: (who, pops) => { foc([TOWER]); return climb(who === 'prince' ? prince : gothel, !!pops); },
+        cradle() { put(T, cradle, 470, FL); },
         magic: s => { const [x, y] = NUM(s); magic(mx(x), y); },
         hum: s => { const [x, y] = NUM(s); return hum(mx(x), y); },
         notes: s => { const [x, y] = NUM(s); notesUp(mx(x), y); },
@@ -594,11 +687,11 @@
             await prince.move(1100, FL - 140, 900, 'ease-in');
           })();
         },
-        petals() { petals(X(480, 400), X(800, 680)); },
+        petals() { petals(480, 800); },
         confetti() { T.confetti(); },
         glow(w) { glow(w === 'bird' ? bird : rabbit, 1200); },
         fx(name) { const [v, f] = SFX[name] || [.4]; if (name === 'cork' && cue('pull_pop', .8)) return; if (name === 'tada') return AudioFX.sfx('tada') || sparkleSfx(T); if (name === 'chop') { elHit(); if (elfx('el_scissor_snip', .95)) return; } if (name === 'chop' || name === 'pop' || name === 'paper_down') return AudioFX.sfx(name, v, f); AudioFX.sfx(name, v, f); },
-        pop(s) { const p = s.split(','); T.pop(popX(+p[0]), +p[1], tr(p.slice(2).join(','))); },
+        pop(s) { const p = s.split(','); popV(popX(+p[0]), +p[1], tr(p.slice(2).join(','))); },
         cut(k) { const [f, sf] = CUTS[k]; curCut = T.cutImage([{ src: src(f), sfx: sf, hold: CUT_HOLD }], { hold: CUT_HOLD }); curCut.then(() => { curCut = null; }, () => { curCut = null; }); },
       };
       acts.rampion = (v, s) => { if (v === 'at') { const [x, y] = NUM(s); put(T, rampion, mx(x), y, { look: 'in' }); } else if (v === 'pull') { rampion.look('out'); rampion.move(rampion.x, FL - 60, 350, 'ease-out').then(() => rampion.move(father.x + 60, FL - 70, 400)); } };
@@ -617,12 +710,12 @@
     /* ===== 1. 담 너머 텃밭 (자동) ===== */
     scene('rp_bg_cottage');
     put(T, father, 420, FL, { look: 'stand' });
-    put(T, mother, X(600, 470), FL, { look: 'window', to: 'right' });
-    camSnap(P ? 420 : 500, 280, 1);
+    put(T, mother, 600, FL, { look: 'window', to: 'right' });
+    see([father, mother], null, 0);   // 세로: 부부 둘(가로와 같은 자리)
     await T.curtain(true);
     intro.go(); // 시작 음악 (놀이)
     await say('옛날에 아기를 기다리는 부부가 살았어요. 아기가 곧 올 거예요.');
-    setTimeout(() => T.pop(760, 120, tr('반짝!')), 1500);
+    setTimeout(() => popV(760, 120, tr('반짝!')), 1500);
     await say('담 너머 텃밭은 마녀 고텔의 마법 텃밭이라 아무도 들어가지 못했어요.');
     mother.hop(6, 400);
     await say('저 라푼젤 풀이 너무너무 먹고 싶어요.');
@@ -633,25 +726,27 @@
     /* ===== 2. 라푼젤 풀 (톡 1 — 첫 조작) ===== */
     await T.sceneCard(tr('라푼젤 풀'), () => {
       scene('rp_bg_garden_night_lb');
-      put(T, rampion, 470, FL, { look: 'in' }); hitBox(T, rampion, 100, 100);
+      put(T, rampion, 470, FL, { look: 'in' }); hitBox(T, rampion, H(100), H(100));
       put(T, father, 230, 235, { look: 'climb', to: 'right' });
-      camSnap(P ? 470 : 500, 280, 1);
+      see([father], [rampion], 0);   // 세로: 담 위 아버지와 텃밭의 풀
     }, rampion.pos);
     const l4 = say('밤이 되자, 아버지는 살금살금 담을 넘었어요.');
     await sleep(600);
     AudioFX.sfx('paper_down', .4);
+    see([at(father, 380, 'pull'), rampion], null, 900, { skip: [father] });
     await father.move(380, FL, 900, 'ease-in');
     father.look('pull', 'right'); father.place(rampion.x - 70, FL);
     await l4;
     bob(rampion.pos);
     await T.tap(rampion.hit);
     rampion.look('out'); unhit(rampion);
-    cue('pull_pop', .8) || sfx(T, 'cork', .5); T.pop(rampion.x + 60, FL - 150, tr('쏙!'));
+    cue('pull_pop', .8) || sfx(T, 'cork', .5); popV(rampion.x + 60, FL - 150, tr('쏙!'));
     await rampion.move(rampion.x, FL - 60, 350, 'ease-out');
     await rampion.move(father.x + 60, FL - 70, 400);
     await sleep(300);
-    magic(X(640, 540), FL - 120);
-    put(T, gothel, X(640, 540), FL, { look: 'point' }); fadeIn(gothel, 300);
+    see([father, at(gothel, 640, 'point')], null, 700);   // 세로: 아버지와 나타날 마녀를 함께
+    magic(640, FL - 120);
+    put(T, gothel, 640, FL, { look: 'point' }); fadeIn(gothel, 300);
     await cutSay('rp_cut_caught', () => cue('surprise_sting', .6) || AudioFX.sfx('sparkle', .5), '누구냐! 내 풀을 뽑다니!');
     father.look('shock'); father.hop(12, 300); rampion.move(father.x + 40, FL, 300);
     await say('아, 아내가 너무너무 먹고 싶어 해서요.');
@@ -660,9 +755,9 @@
     father.look('stand');
     await say('네… 알겠어요.');
     await sleep(400);
-    await veil(T, () => { setBg('rp_bg_cottage'); camSnap(X(500, 470), 280, 1); put(T, cradle, X(470, 430), FL); put(T, gothel, 1150, FL, { look: 'stand' }); });
+    await veil(T, () => { setBg('rp_bg_cottage'); camHome(); put(T, cradle, 470, FL); put(T, gothel, 1150, FL, { look: 'stand' }); see([cradle], [at(gothel, 600, 'cradle')], 0); });
     const walkOut = (async () => {
-      const t0 = walk(gothel, X(600, 540), FL, 2200, 'ease-out');
+      const t0 = walk(gothel, 600, FL, 2200, 'ease-out');
       await t0;
       await sleep(400);
       hide(cradle); gothel.look('cradle', 'right'); AudioFX.sfx('paper_up', .4);
@@ -678,9 +773,9 @@
       scene('rp_bg_forest_day_v2');
       put(T, gothel, 470, FL, { look: 'wand', to: 'right' });
       put(T, rap, TX, FL, { look: 'stand', to: 'left' });   // 2026-11-02 싱크: "열두 살이 되자"에 라푼젤이 보이게(탑 자리에 서 있다가 마법으로 사라져 창가에)
-      camSnap(P ? 520 : 500, 280, 1);
+      see([gothel, TOWER], null, 0);   // 세로: 마녀와 탑이 솟을 자리
     }, gothel.pos);
-    const knock = (async () => { await sleep(2000); gothel.hop(6, 300); AudioFX.sfx('knock', .5); T.pop(gothel.x + 70, FL - 260, tr('톡')); magic(TX, FL - 40); })();
+    const knock = (async () => { await sleep(2000); gothel.hop(6, 300); AudioFX.sfx('knock', .5); popV(gothel.x + 70, FL - 260, tr('톡')); magic(TX, FL - 40); })();
     await say('라푼젤이 열두 살이 되자, 마녀는 지팡이를 톡 두드렸어요.');
     await knock;
     magic(TX, FL - 40); await fadeOut(T, rap, 400);   // 대사가 끝난 뒤 마법으로 사라져 탑 창가에
@@ -699,15 +794,16 @@
     gothel.look('stand');
     bird.hop(6, 300); setTimeout(() => rabbit.hop(6, 300), 1800);
     await say('창문 위에는 새 한 마리, 탑 아래에는 토끼 한 마리가 있어요.');
-    hitBox(T, bird, 90, 90); hitBox(T, rabbit, 90, 90);
+    hitBox(T, bird, H(90), H(90)); hitBox(T, rabbit, H(90), H(90));
+    if (P() && bird.hitRect) { const r = bird.hitRect, top = -bird.y + 4; if (+r.getAttribute('y') < top) r.setAttribute('y', top); }   // 세로: 키운 새 누름판이 무대 위로 넘지 않게(무대 안으로 내림)
     const Q1 = '탑 위에 있는 새를 톡, 눌러 봐요.', Q2 = '이번엔 탑 아래에 있는 토끼를 톡, 눌러 봐요.';
     cue('question', .6);
     await T.ask(Q1, () => T.choose([{ el: bird.hit, ok: true }, { el: rabbit.hit, ok: false, onWrong: async () => { await rabbit.wiggle(8, 360); await say('그건 탑 아래에 있는 토끼예요. 위를 봐요.'); await arrowHint(TX + 110, 'up'); } }], { prompt: Q1 }));
-    glow(bird, 1200); bird.hop(14, 400); cue('ding_glock', .8) || sparkleSfx(T); T.pop(TX + 120, 60, tr('반짝!'));
+    glow(bird, 1200); bird.hop(14, 400); cue('ding_glock', .8) || sparkleSfx(T); popV(TX + 120, 60, tr('반짝!'));
     await say('맞아요, 탑 위에 새!');
     cue('question', .6);
     await T.ask(Q2, () => T.choose([{ el: rabbit.hit, ok: true }, { el: bird.hit, ok: false, onWrong: async () => { await bird.wiggle(8, 360); await say('그건 탑 위에 있는 새예요. 아래를 봐요.'); await arrowHint(TX + 110, 'down'); } }], { prompt: Q2 }));
-    glow(rabbit, 1200); rabbit.hop(14, 400); cue('ding_glock', .8) || sparkleSfx(T); T.pop(TX - 160, FL - 110, tr('반짝!'));
+    glow(rabbit, 1200); rabbit.hop(14, 400); cue('ding_glock', .8) || sparkleSfx(T); popV(TX - 160, FL - 110, tr('반짝!'));
     await say('맞아요, 탑 아래에 토끼!');
     unhit(bird); unhit(rabbit);
     await sleep(SCENE_END);
@@ -718,7 +814,7 @@
       towerSet();
       put(T, rabbit, TX - 85, FL); put(T, bird, TX + 6, BIRD_Y);
       put(T, gothel, 470, FL, { look: 'stand' });
-      camSnap(P ? 520 : 500, 280, 1);
+      see([gothel, TOWER], null, 0);
     }, rap.pos);
     gothel.hop(6, 400);
     await say('라푼젤, 라푼젤, 머리를 내려 줘!');
@@ -737,20 +833,21 @@
     await sleep(SCENE_END);
 
     /* ===== 5. 탑 안의 노래 (배움 놀이 2: 긴 것·짧은 것) ===== */
-    const LEFT = X(205, 250), ys = [440, 496, 552], LEN = RLEN;   // 왼쪽 끝을 맞춰 융단 위에 나란히(길이 비교)
+    const LEFT = 205, ys = [440, 496, 552], LEN = RLEN;   // 왼쪽 끝을 맞춰 융단 위에 나란히(길이 비교)
     await T.sceneCard(tr('탑 안의 노래'), () => {
       scene('rp_bg_room_v2');
       put(T, hook, HOOKX, 250);
-      put(T, rap, X(760, 520), FL, { look: 'sing' });
+      put(T, rap, 760, FL, { look: 'sing' });
       ['long', 'mid', 'short'].sort(() => Math.random() - .5).forEach((k, i) => {
-        const r = ribbons[k]; put(T, r, LEFT + LEN[k] / 2, ys[i]); hitBox(T, r, LEN[k] + 24, P ? 88 : 56);
+        const r = ribbons[k]; put(T, r, LEFT + LEN[k] / 2, ys[i]); hitBox(T, r, LEN[k] + 24, P() ? 88 : 56);
       });
-      camSnap(P ? 400 : 500, 280, 1);
+      see([rap], [[rap.x - 210, rap.x]], 0);   // 세로: 창가에서 노래하는 라푼젤(리본은 고를 때 그쪽으로)
     }, rap.pos);
     await say('라푼젤은 혼자 있을 때면 창가에서 노래를 불렀어요.');
     await hum(rap.x - 150, FL - 300);
     rap.hop(6, 400);
     await say('내 노래가 숲 끝까지 닿았으면.');
+    see([[LEFT, LEFT + RLEN.long]], [rap], 1100);   // 세로: 바닥의 리본 세 개 쪽으로
     ['long', 'mid', 'short'].forEach((_, i) => setTimeout(() => Object.values(ribbons).sort((a, b) => a.y - b.y)[i].hop(6, 300), i * 500));
     await say('바닥에 리본 세 개가 있어요. 길이가 다 달라요.');
     const Q3 = '라푼젤 머리를 묶을 제일 긴 리본을 찾아봐요.', Q4 = '그럼 제일 짧은 리본은 어디 있을까요?';
@@ -760,7 +857,7 @@
       await say(k === 'mid' ? '그건 중간 리본이에요. 더 긴 리본이 있어요.' : '그건 제일 짧은 리본이에요. 더 긴 리본이 있어요.');
       await compare(ribbons[k], ribbons.long, LEFT);
     } })), { prompt: Q3 }));
-    glow(ribbons.long, 1200); cue('ding_glock', .8) || sparkleSfx(T); T.pop(LEFT + 200, 395, tr('반짝!'));
+    glow(ribbons.long, 1200); cue('ding_glock', .8) || sparkleSfx(T); popV(LEFT + 200, 395, tr('반짝!'));
     await say('맞아요, 제일 긴 리본!');
     const TIE = [30, -110];   // 땋은 머리 가운데(긴 리본) — 짧은 리본은 머리 끝
     const tie = async (r, dx, dy) => {   // 리본이 날아가며 작아져 땋은 머리에 매듭으로 붙는다
@@ -769,14 +866,17 @@
       for (const k of [.85, .7, .55, .42, .32]) { await sleep(120); r.setScale(k); }
       await mv;
     };
+    see([rap, [LEFT + RLEN.long - 60, LEFT + RLEN.long]], null, 700);   // 세로: 리본이 날아가 매듭이 되는 라푼젤 쪽으로
     await tie(ribbons.long, TIE[0], TIE[1]);
     ribbons.long.pos.style.pointerEvents = 'none';
+    see([[LEFT, LEFT + RLEN.mid]], [rap], 900);   // 세로: 남은 두 리본 쪽으로 돌아와서 묻는다
     cue('question', .6);
     await T.ask(Q4, () => T.choose([{ el: ribbons.short.hit, ok: true }, { el: ribbons.mid.hit, ok: false, onWrong: async () => {
       await ribbons.mid.wiggle(8, 360); await say('그건 중간 리본이에요. 더 짧은 리본이 있어요.'); await compare(ribbons.mid, ribbons.short, LEFT);
     } }], { prompt: Q4 }));
-    glow(ribbons.short, 1200); cue('ding_glock', .8) || sparkleSfx(T); T.pop(LEFT + 100, 395, tr('반짝!'));
+    glow(ribbons.short, 1200); cue('ding_glock', .8) || sparkleSfx(T); popV(LEFT + 100, 395, tr('반짝!'));
     await say('맞아요, 제일 짧은 리본!');
+    see([rap], [[LEFT + RLEN.short, LEFT + RLEN.short + 40]], 800);
     await tie(ribbons.short, TIE[0] + 14, -20);
     Object.values(ribbons).forEach(unhit);
     setTimeout(() => notesUp(rap.x - 40 * IN_S, FL - 230 * IN_S), 300);
@@ -788,29 +888,33 @@
       scene('rp_bg_forest_dusk_v2');
       towerSet();
       put(T, prince, -200, FL, { look: 'ride', to: 'right' });
-      camSnap(P ? 480 : 500, 280, 1);
+      see([at(prince, 320, 'ride')], [TOWER], 0);   // 세로: 왕자가 말을 타고 들어올 자리(남는 폭은 탑 쪽)
     }, rap.pos);
     cue('horse_neigh_1', .5);
     const stepper = (async () => { for (let i = 0; i < 4; i++) { AudioFX.sfx('step_grass', .3); await sleep(1000); } })();
-    const HX = X(320, 425), PXS = X(440, 475);   // 2026-11-24 아스트라: 말은 나무 오른쪽에 온몸이 보이게, 왕자는 말보다 한 걸음 더 오른쪽에서 탑을 본다
+    const HX = 320, PXS = 440;   // 2026-11-24 아스트라: 말은 나무 오른쪽에 온몸이 보이게, 왕자는 말보다 한 걸음 더 오른쪽에서 탑을 본다
     const ridePromise = walk(prince, HX, FL, 3500, 'linear');
     classical('songs_without_words'); // 숲을 건너온 노랫소리: 멘델스존 〈무언가〉 작품 19(피아노) 18초
     await say('어느 해질녘, 숲을 지나던 왕자가 노랫소리를 들었어요.');
     await Promise.all([ridePromise, stepper]);
+    see([prince, [TX - 40, TX + 40]], null, 1100);   // 세로: 왕자와 노래가 나오는 탑 창
     await hum(TX - 160, 140);
     prince.hop(6, 400);
     await say('어디서 이렇게 고운 노래가 들리지?');
     hide(prince); put(T, horse, HX, FL);
     put(T, prince, PXS, FL, { look: 'stand' }); T.world.insertBefore(prince.pos, tower.pos);
-    const loop = (async () => { await walk(prince, TX + 130, FL, 1800, 'ease-in-out'); await sleep(300); await walk(prince, PXS, FL, 1800, 'linear'); })();
+    see([prince, TOWER], [horse], 900);
+    const loop = (async () => { see([TOWER, at(prince, TX + 130)], null, 1400, { skip: [prince] }); await walk(prince, TX + 130, FL, 1800, 'ease-in-out'); await sleep(300); see([at(prince, PXS), TOWER], [horse], 1400, { skip: [prince] }); await walk(prince, PXS, FL, 1800, 'linear'); })();
     await say('왕자는 탑을 한 바퀴 돌았지만 문이 없었어요.');
     await loop;
-    const gwalk = (async () => { put(T, gothel, -100, FL, { look: 'stand' }); await walk(gothel, X(470, 475), FL, WALK, 'linear'); })();
+    const gwalk = (async () => { put(T, gothel, -100, FL, { look: 'stand' }); await walk(gothel, 470, FL, WALK, 'linear'); })();
     T.world.appendChild(prince.pos); prince.look('hide', 'right');
-    const hid = prince.move(X(120, 320), FL, 1200);   // 세로: 숨은 왕자가 마녀(475)에 가려지지 않게 왼쪽으로(2026-10-24 검수)
+    const hid = prince.move(120, FL, 1200);   // 나무 뒤(앞 가림 나무 잎 아래)로 숨는다. 세로도 가로와 같은 자리
+    see([at(prince, 120), at(gothel, 470)], null, 1400, { skip: [prince, gothel] });   // 세로: 숨는 왕자와 걸어오는 마녀를 함께
     await say('그때 마녀 고텔이 왔어요. 왕자는 나무 뒤에 숨었어요.');
     await Promise.all([gwalk, hid]);
     gothel.hop(6, 400);
+    see([gothel, TOWER], [prince], 1000);   // 세로: 탑 아래에서 부르는 마녀와 탑
     await say('라푼젤, 라푼젤, 머리를 내려 줘!');
     rap.look('wrap');
     await braidDown();
@@ -820,6 +924,7 @@
     await climb(gothel, true);
     await braidUp();
     prince.hop(8, 300);
+    see([prince], [TOWER], 1000);   // 세로: 숨어서 본 왕자 쪽으로
     await cutSay('rp_cut_peek', null, '아, 저렇게 올라가는구나!');
     await sleep(SCENE_END);
 
@@ -828,7 +933,7 @@
       scene('rp_bg_forest_dusk_v2');
       towerSet();
       put(T, prince, 470, FL, { look: 'stand' });
-      camSnap(P ? 520 : 500, 280, 1);
+      see([prince, TOWER], null, 0);
     }, prince.pos);
     await say('다음 날 저녁, 왕자는 탑 아래에서 외쳤어요.');
     prince.hop(6, 400);
@@ -841,13 +946,14 @@
     await climb(prince, true);
     await braidUp();
     await veil(T, () => {
-      setBg('rp_bg_room_v2'); camSnap(X(500, 480), 280, 1); put(T, hook, HOOKX, 250);
-      put(T, rap, X(760, 520), FL, { look: 'surprise' });
-      put(T, prince, X(760, 520) + 10, FL, { look: 'stand' }); prince.pos.style.opacity = 0;
+      setBg('rp_bg_room_v2'); camHome(); put(T, hook, HOOKX, 250);
+      put(T, rap, 760, FL, { look: 'surprise' });
+      put(T, prince, 760 + 10, FL, { look: 'stand' }); prince.pos.style.opacity = 0;
+      see([rap, at(prince, 600)], null, 0, { skip: [prince] });   // 세로: 창가 라푼젤과 왕자가 걸어 나올 자리
     });
     fadeIn(prince, 400); AudioFX.sfx('paper_down', .4);
     prince.pos.style.opacity = '';
-    await prince.move(X(600, 440), FL, 1200, 'ease-out');
+    await prince.move(600, FL, 1200, 'ease-out');
     put(T, silk, prince.x + 70, FL); fadeIn(silk, 400);
     rap.hop(10, 300);
     await say('어머, 할머니가 아니네?');
@@ -866,8 +972,8 @@
       scene('rp_bg_room_v2');
       put(T, hook, HOOKX, 250);
       put(T, gothel, 560, FL, { look: 'stand' });
-      put(T, rap, X(760, 520), FL, { look: 'stand' });
-      camSnap(P ? 520 : 500, 280, 1);
+      put(T, rap, 760, FL, { look: 'stand' });
+      see([gothel, rap], null, 0);   // 세로: 마녀와 라푼젤이 나란히(가로와 같은 자리, 겹치지 않음)
     }, rap.pos);
     await say('어느 날, 라푼젤이 무심코 말했어요.');
     rap.hop(6, 400);
@@ -876,9 +982,10 @@
     await say('뭐라고? 왕자라니!');
     await gothel.move(rap.x - 80 * IN_S, FL, 700, 'ease-in-out');
     gothel.look('scissors', 'right');
+    see([gothel, rap], [[HOOKX - 20, HOOKX + 20]], 700);
     await sleep(400);
     elHit(); elfx('el_scissor_snip', .95, () => AudioFX.sfx('chop', .6, () => T.tone([900, 300], .12, { type: 'square', vol: .18 }))); // 가위 싹둑(2026-11-21 녹음)
-    T.pop(gothel.x - 60, 250, tr('싹둑!'));
+    popV(gothel.x - 60, 250, tr('싹둑!'));
     rap.look('short_shock'); rap.hop(8, 300);
     put(T, braidCut, gothel.x + 40, FL - 60); fadeIn(braidCut, 200);
     await braidCut.move(HOOKX, 250 + 110, 800, 'ease-in-out');
@@ -886,10 +993,10 @@
     gothel.look('wand', 'right');
     const l35 = (async () => {
       await sleep(1800);
-      AudioFX.sfx('knock', .5); magic(gothel.x + 40, FL - 260 * IN_S); T.pop(gothel.x - 70, 230, tr('톡'));
+      AudioFX.sfx('knock', .5); magic(gothel.x + 40, FL - 260 * IN_S); popV(gothel.x - 70, 230, tr('톡'));
       await sleep(800);
-      await veil(T, () => { setBg('rp_bg_field_v2'); camSnap(X(500, 480), 280, 1); put(T, gothel, X(400, 400), FL, { look: 'stand' }); put(T, rap, X(560, 520), FL, { look: 'short_shock' }); });
-      magic(X(480, 460), FL - 200);
+      await veil(T, () => { setBg('rp_bg_field_v2'); camHome(); put(T, gothel, 400, FL, { look: 'stand' }); put(T, rap, 560, FL, { look: 'short_shock' }); see([gothel, rap], null, 0); });
+      magic(480, FL - 200);
     })();
     await cutSay('rp_cut_snip', () => elfx('el_scissor_snip', .8, () => AudioFX.sfx('chop', .5)), '마녀는 가위 한 번으로 라푼젤의 머리를 자르고, 지팡이를 톡 두드려 먼 들판의 작은 오두막으로 데려갔어요.');
     await l35;
@@ -901,7 +1008,7 @@
       scene('rp_bg_forest_dusk_v2');
       towerSet({ withRap: false });   // 2026-11-02 싱크: 잘린 머리는 마녀가 걸어 내려 줄 때(braidDown) 처음 보인다
       put(T, prince, 470, FL, { look: 'stand' });
-      camSnap(P ? 520 : 500, 280, 1);
+      see([prince, TOWER], null, 0);
     }, prince.pos);
     await say('그날 저녁, 왕자는 아무것도 모르고 탑에 왔어요.');
     prince.hop(6, 400);
@@ -915,8 +1022,9 @@
     await braidUp();
     await s37;
     await veil(T, () => {
-      setBg('rp_bg_room_v2'); camSnap(X(500, 520), 280, 1); put(T, hook, HOOKX, 250); put(T, braidCut, HOOKX, 250 + 110);
-      put(T, gothel, X(560, 440), FL, { look: 'point', to: 'right' }); put(T, prince, X(760, 540), FL, { look: 'stand' });
+      setBg('rp_bg_room_v2'); camHome(); put(T, hook, HOOKX, 250); put(T, braidCut, HOOKX, 250 + 110);
+      put(T, gothel, 560, FL, { look: 'point', to: 'right' }); put(T, prince, 760, FL, { look: 'stand' });
+      see([gothel, prince], null, 0);
     });
     prince.hop(8, 300);
     await say('라푼젤은 여기 없다. 다시는 못 볼 거다. 자, 내려가라.');
@@ -924,22 +1032,23 @@
     await sleep(500);
     put(T, wind, gothel.x + 90, FL - 200); fadeIn(wind, 200);
     const s39 = (async () => {
-      wind.move(prince.x, FL - 230, 900, 'ease-in'); AudioFX.sfx('whoosh', .5); T.pop(gothel.x - 80, 240, tr('휘익~'));
+      wind.move(prince.x, FL - 230, 900, 'ease-in'); AudioFX.sfx('whoosh', .5); popV(gothel.x - 80, 240, tr('휘익~'));
       await sleep(900);
       prince.look('float'); await prince.move(prince.x, FL - 90, 600, 'ease-out'); hide(wind);
       await prince.move(1100, FL - 140, 900, 'ease-in');
     })();
     await Promise.all([s39, sleep(100)]);
     await veil(T, () => {
-      setBg('rp_bg_forest_dusk_v2'); camSnap(X(500, 520), 280, 1);
+      setBg('rp_bg_forest_dusk_v2'); camHome();
       put(T, tower, TX, FL + 10);
       put(T, prince, TX + HOOK_DX, FL + WIN_DY - 40, { look: 'float' });
+      see([TOWER, at(prince, TX - 150)], null, 0, { skip: [prince] });   // 세로: 탑과 왕자가 내려앉을 풀숲
     });
     const land = (async () => {
-      T.pop(TX - 170, 300, tr('휘익~'));
-      const mv = prince.move(X(TX - 150, TX - 110), FL, 2600, 'ease-out');
+      popV(TX - 170, 300, tr('휘익~'));
+      const mv = prince.move(TX - 150, FL, 2600, 'ease-out');
       prince.wiggle(3, 900); setTimeout(() => prince.wiggle(3, 900), 1000);
-      setTimeout(() => T.pop(prince.x - 110, FL - 60, tr('사뿐')), 2400);
+      setTimeout(() => popV(prince.x - 110, FL - 60, tr('사뿐')), 2400);
       await mv; AudioFX.sfx('paper_down', .3);
     })();
     await say('휘익~ 마법 바람이 왕자를 탑 아래 풀숲에 사뿐 내려놓았어요.');
@@ -949,7 +1058,7 @@
     const stepper2 = (async () => { for (let i = 0; i < 5; i++) { AudioFX.sfx('step_grass', .25); await sleep(1100); } })();
     const off = walk(prince, -150, FL, 6000, 'linear');
     forestNight(false);
-    follow(300, 6000);
+    see([[220, 300]], null, 6000);   // 세로: 숲을 걸어 나가는 왼쪽으로 천천히(가로는 그대로)
     await Promise.all([say('왕자는 슬픈 얼굴로 숲을 걷고 또 걸었어요.'), off, stepper2]);
     await sleep(SCENE_END);
 
@@ -958,28 +1067,30 @@
       scene('rp_bg_field_v2');
       put(T, rap, 640, FL, { look: 'short_sing' });
       put(T, prince, -120, FL, { look: 'sad', to: 'right' });
-      camSnap(P ? 560 : 500, 280, 1);
+      see([rap], [at(prince, 330)], 0);   // 세로: 노래하는 라푼젤(남는 폭은 왕자가 올 왼쪽)
     }, rap.pos);
-    const come = walk(prince, X(330, 420), FL, WALK, 'linear');
+    const come = walk(prince, 330, FL, WALK, 'linear');
+    sleep(1400).then(() => see([at(prince, 330), rap], null, 1800, { skip: [prince] }));   // 세로: 걸어오는 왕자까지
     classical('songs_without_words'); // 들판 오두막 노래에도 숲에서 들리던 같은 곡(2026-10-31 사용자: 오두막에서 부를 땐 배경음이 안 나옴)
     await say('그때, 바람을 타고 노랫소리가 들려왔어요.');
     await hum(rap.x - 150, FL - 300);
     await come;
     prince.look('stand'); prince.hop(12, 320);
     await say('이 노래는… 라푼젤!');
-    const near = walk(prince, X(572, 492), FL, 2200, 'ease-in-out');
+    see([at(prince, 572), rap], null, 1400, { skip: [prince] });
+    const near = walk(prince, 572, FL, 2200, 'ease-in-out');
     rap.look('short_shock'); await near;
     rap.hop(10, 300);
     await say('왕자님! 찾아와 줬군요.');
     await say('포기하지 않길 잘했어요. 이제 함께 가요.');
-    const mx = X(606, 526);
-    const midHit = T.el('rect', { x: mx - 60, y: FL - 170, width: 120, height: 120, fill: '#000', 'fill-opacity': 0 }, T.world);
+    const mx = 606;
+    const hs = H(120), midHit = T.el('rect', { x: mx - hs / 2, y: FL - 110 - hs / 2, width: hs, height: hs, fill: '#000', 'fill-opacity': 0 }, T.world);
     bob(midHit);
     await T.tap(midHit);
     midHit.remove();
     rap.look('short_hold', 'left'); prince.look('hold', 'right');
     AudioFX.sfx('pop', .4);
-    petals(X(480, 400), X(800, 680));
+    petals(480, 800);
     finaleMusic();
     T.confetti();
     rap.hop(14, 400); prince.hop(14, 400);
@@ -991,11 +1102,12 @@
     await away;
     await veil(T, () => {   // 텃밭의 고텔(배경 소리를 끄는 setBg 대신 — 끝 음악이 이어지게)
       IN_S = INDOOR.rp_bg_garden_night_lb || 1; T.clear(); hide(branchSil); bgImage(T, 'rp_bg_garden_night_lb'); dress('rp_bg_garden_night_lb');
-      camSnap(P ? 470 : 500, 280, 1);
+      camHome();
       put(T, rampion, 470, FL, { look: 'in' });
-      put(T, gothel, X(760, 620), FL, { look: 'stand', to: 'left' });
+      put(T, gothel, 760, FL, { look: 'stand', to: 'left' });
+      see([rampion, at(gothel, 600)], null, 0);   // 세로: 텃밭의 풀과 마녀가 걸어올 자리
     });
-    gothel.move(X(600, 560), FL, 1800, 'ease-out');
+    gothel.move(600, FL, 1800, 'ease-out');
     await say('마녀 고텔은 텃밭으로 돌아갔어요.');
     await finaleWait(); elOff(2); try { AudioFX.stopAmbient(.5); } catch (e) { /* */ }
     T.finale(); await sleep(1500);
