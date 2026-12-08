@@ -200,9 +200,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The witch stirred the big pot, swirl, swirl, and a sparkly magic drink appeared.",
   "c": "audio/el/little_mermaid/en/nar_d16596bb42.mp3"
  },
- "마녀가 목소리를 진주처럼 가져갔어요. 이제 인어공주는 말을 할 수 없어요.": {
-  "t": "The witch took her voice away like a little pearl. Now the little mermaid could not speak.",
-  "c": "audio/el/little_mermaid/en/nar_121affe833.mp3"
+ "인어공주의 목소리가 작은 진주가 되어 마녀의 조개 속으로 쏙 들어갔어요. 이제 인어공주는 말을 할 수 없어요.": {
+  "t": "The little mermaid's voice turned into a tiny pearl and went into the witch's shell. Now she could not speak.",
+  "c": "audio/el/little_mermaid/en/nar_4377267b40.mp3"
  },
  "인어공주는 약을 가지고 사람들의 궁전으로 헤엄쳐 갔어요.": {
   "t": "The little mermaid took the magic drink and swam to the palace where people lived.",
@@ -252,9 +252,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The prince spoke gently to the little mermaid.",
   "c": "audio/el/little_mermaid/en/nar_660a21c27a.mp3"
  },
- "바다에서 온 아이 같아요. 내 귀여운 동생처럼 지내요.": {
-  "t": "You look like a child from the sea. Stay with me, like a little sister.",
-  "c": "audio/el/little_mermaid/en/prince_8612740f8d.mp3"
+ "너는 바다에서 온 아이 같구나. 내 동생처럼 여기서 함께 지내자.": {
+  "t": "You seem like a child from the sea. Stay here with me, like my little sister.",
+  "c": "audio/el/little_mermaid/en/prince_b8ca1d7383.mp3"
  },
  "인어공주는 흔들흔들해도 왕자님과 함께 춤추었어요.": {
   "t": "Even with wobbly steps, the little mermaid danced with the prince.",
@@ -382,9 +382,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The seagulls cried, squawk, squawk, and danced along with the wind.",
   "c": "audio/el/little_mermaid/en/nar_e525b0fc71.mp3"
  },
- "사랑하는 마음은 사라지지 않아요. 안녕, 또 만나요!": {
-  "t": "A loving heart never disappears. Goodbye, see you again!",
-  "c": "audio/el/little_mermaid/en/mer_d65579d80b.mp3"
+ "나는 바닷바람이 되어 언제나 곁에 있을게요. 안녕, 또 만나요!": {
+  "t": "I'll always be near you as the sea breeze. Goodbye, see you again!",
+  "c": "audio/el/little_mermaid/en/mer_79f2b61cf9.mp3"
  },
  "사랑하는 마음으로 양보하면, 그 마음은 좋은 일이 되어 남아요.": {
   "t": "When you give way with a loving heart, that heart stays behind as something good.",

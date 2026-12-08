@@ -36,7 +36,7 @@ Object.assign(NARRATION_CLIPS, {
  "그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.": "audio/el/little_mermaid/witch_2f5824c55d.mp3",
  "그래도 갈래요.": "audio/el/little_mermaid/mer_3d15523601.mp3",
  "가마솥을 톡 눌러 봐요.": "audio/el/little_mermaid/nar_7850434b3c.mp3",
- "마녀가 목소리를 진주처럼 가져갔어요. 이제 인어공주는 말을 할 수 없어요.": "audio/el/little_mermaid/nar_55ab54312d.mp3",
+ "인어공주의 목소리가 작은 진주가 되어 마녀의 조개 속으로 쏙 들어갔어요. 이제 인어공주는 말을 할 수 없어요.": "audio/el/little_mermaid/nar_1af89074e3.mp3",
  "새벽, 궁전 계단에서 인어공주는 약을 마셨어요.": "audio/el/little_mermaid/nar_df9e1f65a2.mp3",
  "꼬리가 사라지고 다리가 생겼어요! 걸음은 흔들흔들.": "audio/el/little_mermaid/nar_3b808a079b.mp3",
  "누구세요? 어디서 왔어요?": "audio/el/little_mermaid/prince_348093a1fc.mp3",
@@ -53,7 +53,7 @@ Object.assign(NARRATION_CLIPS, {
  "새는 하늘을 날아요. 땅 친구예요.": "audio/el/little_mermaid/nar_3c8061c6f1.mp3",
  "나무는 땅에서 자라요. 땅 친구예요.": "audio/el/little_mermaid/nar_fb6f8669a8.mp3",
  "강아지는 땅에서 뛰어요. 땅 친구예요.": "audio/el/little_mermaid/nar_018555a137.mp3",
- "바다에서 온 아이 같아요. 내 귀여운 동생처럼 지내요.": "audio/el/little_mermaid/prince_a8596e6559.mp3",
+ "너는 바다에서 온 아이 같구나. 내 동생처럼 여기서 함께 지내자.": "audio/el/little_mermaid/prince_ca0ff29d34.mp3",
  "인어공주는 흔들흔들해도 왕자님과 함께 춤추었어요.": "audio/el/little_mermaid/nar_0168bfe9dd.mp3",
  "당신이 모래밭에서 저를 구해 준 분이군요!": "audio/el/little_mermaid/prince_14bd6c23ed.mp3",
  "왕자님은 이웃 나라 공주님과 결혼했어요.": "audio/el/little_mermaid/nar_e0adf93b3d.mp3",
@@ -66,7 +66,7 @@ Object.assign(NARRATION_CLIPS, {
  "인어공주는 부드러운 바닷바람이 되었어요.": "audio/el/little_mermaid/nar_45122ea364.mp3",
  "길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.": "audio/el/little_mermaid/nar_52ab68790c.mp3",
  "거품 빛을 톡 눌러 인사해요.": "audio/el/little_mermaid/nar_7332bfa155.mp3",
- "사랑하는 마음은 사라지지 않아요. 안녕, 또 만나요!": "audio/el/little_mermaid/mer_04c8a553c9.mp3",
+ "나는 바닷바람이 되어 언제나 곁에 있을게요. 안녕, 또 만나요!": "audio/el/little_mermaid/mer_54a27da12c.mp3",
  "사랑하는 마음으로 양보하면, 그 마음은 좋은 일이 되어 남아요.": "audio/el/little_mermaid/nar_3c10ac2e9c.mp3"
 });
 Object.assign(VOICE_LINES, {

@@ -241,7 +241,7 @@ function rippleAt(T, x, y) { const r = prop(T, 'prop_ripple', 60); put(T, r, x, 
 5. `cauldron.pos.animate` 상하 5px (900ms × 3); `say('가마솥을 톡 눌러 봐요.')`; `await T.tap(cauldron.pos, { prompt: '가마솥을 톡 눌러 봐요.' })`.
 6. 톡 뒤(자동): `cauldron.look('glow')`; `sfx(T, 'bubbles')`; `T.pop(cauldron.x, cauldron.y - 200, tr('보글보글'))`; `sparkle(T, cauldron.x, cauldron.y - 120, 110, 12)`; `put(T, potion, cauldron.x + 44, cauldron.y - 150, { look: 'empty' })`, `fadeIn(potion, 400)`; 600ms 뒤 `potion.look('full')`, `glow(potion, 1000)`, `sfx(T, 'sparkle')`.
 7. 목소리 진주: `const pearl = T.el('circle', { cx: 0, cy: 0, r: 8, fill: '#F6ECD8', stroke: '#F2B366', 'stroke-width': 2 }, T.world)`; 시작점 `mx = mer.x + mer.w * .28, my = mer.y - mer.h * .70` (입); `T.anim(pearl, [{ transform: translate(mx,my) }, { transform: translate(mx + 90, my - 120) }], { duration: 500, easing: 'ease-out' })` 뒤 `T.anim(pearl, [..., { transform: translate(shell.x, shell.y - 30) }], { duration: 700, easing: 'ease-in' })`; `sfx(T, 'sparkle')`; `pearl.remove()`; `glow(shell, 1200)`; `mer.look('worry', 'right')`; `mer.wiggle(2, 600)`.
-8. `say('마녀가 목소리를 진주처럼 가져갔어요. 이제 인어공주는 말을 할 수 없어요.')`.
+8. `say('인어공주의 목소리가 작은 진주가 되어 마녀의 조개 속으로 쏙 들어갔어요. 이제 인어공주는 말을 할 수 없어요.')`.
 9. 약병을 받는다: `await potion.move(mer.x + 36, mer.y - 120, 700)`; `hide(potion)`; `await sleep(300)`.
 → **이 뒤 10번 끝까지 `mer` 의 `say` 는 없다.**
 
@@ -276,7 +276,7 @@ function rippleAt(T, x, y) { const r = prop(T, 'prop_ripple', 60); put(T, r, x, 
    | dog | — | `강아지는 땅에서 뛰어요. 땅 친구예요.` |
    라운드마다: `say('바다에 사는 친구는 누구일까요?')` → `await T.choose(opts.map(o => ({ el: o.a.pos, ok: o.name === ok, onWrong: async () => { await o.a.wiggle(8, 360); await say(WRONG[o.name]); } })), { prompt: '바다에 사는 친구는 누구일까요?' })`. 두 번 틀리면 엔진이 정답을 반짝이고 나머지를 흐리게 한다(추가 코드 없음).
    정답 뒤: `sparkle(T, a.x, a.y - IH / 2, 70, 8)`; `await a.move(500, 488, 700, 'ease-in')`; `sfx(T, 'splash')`; `T.pop(500, 430, tr('퐁당!'))`; `await T.anim(a.pos, [{ opacity: 1 }, { opacity: 0 }], 300)`; `hide(a)`; 나머지 둘 `fadeOut(T, ·, 300)`; `await say(RIGHT[ok])`; `await sleep(300)`.
-3. 놀이 뒤: 세로면 opacity 복구; `prince.look('stand')`; `say('바다에서 온 아이 같아요. 내 귀여운 동생처럼 지내요.')` — `prince.hop(8, 360)`, `mer.hop(6, 360)`.
+3. 놀이 뒤: 세로면 opacity 복구; `prince.look('stand')`; `say('너는 바다에서 온 아이 같구나. 내 동생처럼 여기서 함께 지내자.')` — `prince.hop(8, 360)`, `mer.hop(6, 360)`.
 4. 춤: `put(T, mer, X(440, 440), FL, { look: 'dance', to: 'right' })`; `put(T, prince, X(570, 570), FL, { look: 'dance', to: 'left' })`; `sfx(T, 'giggle_xylo')`; `Promise.all([ say('인어공주는 흔들흔들해도 왕자님과 함께 춤추었어요.'), (async () => { for 2회: 둘 다 x-30 (600ms) 뒤 x+30 (600ms); 첫 회 뒤 `T.pop(mer.x, FL - 250, tr('흔들흔들'))` })() ])`.
 5. `await sleep(300)`.
 
@@ -303,8 +303,8 @@ function rippleAt(T, x, y) { const r = prop(T, 'prop_ripple', 60); put(T, r, x, 
 1. `say('인어공주는 부드러운 바닷바람이 되었어요. 길 잃은 배의 돛을 밀어 주고, 더운 날엔 시원한 바람을 보내지요.')` — `mer.pos.animate` 상하 6px (1600ms, infinite).
 2. `say('거품 빛을 톡 눌러 인사해요.')`; `await T.tap(mer.pos, { prompt: '거품 빛을 톡 눌러 인사해요.' })`.
 3. 톡 뒤(자동): `sfx(T, 'blow_long', () => sfx(T, 'whoosh'))`; `wind[0]` (mer.x + 70, 220) → `(ship.x + 150, 200)` 1400ms, `wind[1]` (mer.x + 50, 300) → `(ship.x + 120, 280)` 1600ms (둘 다 fadeIn 300 → 끝에 fadeOut); `T.pop(mer.x + 130, 170, tr('휘잉~'))`; `ship.body.animate` scale 1 → 1.05 → 1 (900ms) + `ship.hop(10, 600)` + `ship.move(ship.x - 60, ship.y, 1800)`; `prince.hop(10, 460)`, `lady.hop(10, 460)`, `gulls.forEach(g => g.hop(16, 500))`; `glow(mer, 1400)`; `mer.hop(14, 500)`; `T.confetti()`; `sfx(T, 'tada', sparkleSfx)`.
-4. `say('사랑하는 마음은 사라지지 않아요. 안녕, 또 만나요!')` (인어공주 목소리가 돌아온다).
-5. `say('사랑하는 마음으로 양보하면, 그 마음은 좋은 일이 되어 남아요.')`.
+4. `say('나는 바닷바람이 되어 언제나 곁에 있을게요. 안녕, 또 만나요!')` (인어공주 목소리가 돌아온다).
+5. (2026-12-08 뺌) 교훈 낭독 줄 `say('사랑하는 마음으로 양보하면, 그 마음은 좋은 일이 되어 남아요.')` 은 놀이·읽어 주기 모두에서 말하지 않는다(2026-11-01 사용자 결정: 끝에 교훈을 읽지 않음). 교훈은 `run()` 반환값으로만 남고 끝 화면 `#endMsg` 는 숨김이라 보이지 않는다. 옛 녹음 `nar_3c10ac2e9c.mp3` 는 남겨 둔다.
 6. `T.finale(); await sleep(1500); return '사랑하는 마음으로 양보하면, 그 마음은 좋은 일이 되어 남아요.';`
 
 ### 6-12. 컷신 (그림 컷) — CLAUDE.md §5-2, 까치(`tales/magpie`)·신데렐라 방식 (2026-10-21 추가)

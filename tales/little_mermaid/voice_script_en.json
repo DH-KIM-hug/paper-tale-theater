@@ -410,12 +410,12 @@
    ]
   },
   {
-   "text": "마녀가 목소리를 진주처럼 가져갔어요. 이제 인어공주는 말을 할 수 없어요.",
-   "en": "The witch took her voice away like a little pearl. Now the little mermaid could not speak.",
+   "text": "인어공주의 목소리가 작은 진주가 되어 마녀의 조개 속으로 쏙 들어갔어요. 이제 인어공주는 말을 할 수 없어요.",
+   "en": "The little mermaid's voice turned into a tiny pearl and went into the witch's shell. Now she could not speak.",
    "segs": [
     [
      "nar",
-     "The witch took her voice away like a little pearl. Now the little mermaid could not speak.",
+     "The little mermaid's voice turned into a tiny pearl and went into the witch's shell. Now she could not speak.",
      null
     ]
    ]
@@ -597,12 +597,12 @@
    ]
   },
   {
-   "text": "바다에서 온 아이 같아요. 내 귀여운 동생처럼 지내요.",
-   "en": "You look like a child from the sea. Stay with me, like a little sister.",
+   "text": "너는 바다에서 온 아이 같구나. 내 동생처럼 여기서 함께 지내자.",
+   "en": "You seem like a child from the sea. Stay here with me, like my little sister.",
    "segs": [
     [
      "prince",
-     "You look like a child from the sea. Stay with me, like a little sister.",
+     "You seem like a child from the sea. Stay here with me, like my little sister.",
      "happy"
     ]
    ]
@@ -740,12 +740,12 @@
    ]
   },
   {
-   "text": "사랑하는 마음은 사라지지 않아요. 안녕, 또 만나요!",
-   "en": "A loving heart never disappears. Goodbye, see you again!",
+   "text": "나는 바닷바람이 되어 언제나 곁에 있을게요. 안녕, 또 만나요!",
+   "en": "I'll always be near you as the sea breeze. Goodbye, see you again!",
    "segs": [
     [
      "mer",
-     "A loving heart never disappears. Goodbye, see you again!",
+     "I'll always be near you as the sea breeze. Goodbye, see you again!",
      "happy"
     ]
    ]

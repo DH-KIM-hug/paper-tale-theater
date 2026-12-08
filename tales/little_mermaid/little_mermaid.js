@@ -1062,7 +1062,7 @@
     await T.anim(pearl, [{ transform: `translate(${mx + 90}px,${my - 120}px)` }, { transform: `translate(${shell.x}px,${shell.y - 30}px)` }], { duration: 700, easing: 'ease-in' });
     sfx(T, 'sparkle'); pearl.remove(); glow(shell, 1200); mer.look('worry', 'right'); mer.wiggle(2, 600);
     if (P()) { await sleep(500); see([mer], [cauldron], 900); }   // 다시 목소리를 잃은 인어공주에게
-    await say('마녀가 목소리를 진주처럼 가져갔어요. 이제 인어공주는 말을 할 수 없어요.');
+    await say('인어공주의 목소리가 작은 진주가 되어 마녀의 조개 속으로 쏙 들어갔어요. 이제 인어공주는 말을 할 수 없어요.');
     await potion.move(mer.x + 36, mer.y - 120, 700); hide(potion);
     await sleep(300);
 
@@ -1140,7 +1140,7 @@
     prince.look('stand');
     prince.hop(8, 360); mer.hop(6, 360);
     see([prince], [mer], 1000);   // 세로: 말하는 왕자(인어공주는 멀어 다음 춤에서 함께)
-    await say('바다에서 온 아이 같아요. 내 귀여운 동생처럼 지내요.');
+    await say('너는 바다에서 온 아이 같구나. 내 동생처럼 여기서 함께 지내자.');
     const DY = GF - 108;   /* 연못(가운데 물) 위가 아니라 연못 뒤 풀밭에서 춤춘다(2026-11-02 싱크 점검) */
     put(T, mer, 430, DY, { look: 'dance', to: 'right', s: SC.garden });
     put(T, prince, 580, DY, { look: 'dance', to: 'left', s: SC.garden });
@@ -1256,8 +1256,7 @@
     ship.hop(10, 600); ship.move(ship.x - 60, ship.y, 1800);
     prince.hop(10, 460); lady.hop(10, 460); gulls.forEach(g => g.hop(16, 500));
     glow(mer, 1400); mer.hop(14, 500); finaleMusic(); T.confetti();
-    await say('사랑하는 마음은 사라지지 않아요. 안녕, 또 만나요!');
-    await say('사랑하는 마음으로 양보하면, 그 마음은 좋은 일이 되어 남아요.');
+    await say('나는 바닷바람이 되어 언제나 곁에 있을게요. 안녕, 또 만나요!');
     try { await finaleWait(); AudioFX.stopAmbient(); } catch (e) { /* */ }
     T.finale(); await sleep(1500);
     return '사랑하는 마음으로 양보하면, 그 마음은 좋은 일이 되어 남아요.';
