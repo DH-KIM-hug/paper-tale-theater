@@ -321,14 +321,16 @@
   }
   FRIENDS.forEach(f => { const d = f.draw; f.draw = (T, g) => { if (!friendArt(T, g, f.key)) d(T, g); }; });
 
+  const ACTORS = []; // 세로 시점(see)의 반 걸림 검사용: 지금까지 만든 배우(무대에서 빠진 배우는 see 가 건너뛴다)
   function mk(T, parent, x, y, draw, scale = 1) {
     let parts;
     const a = T.actor(parent, x, y, g => { parts = draw(T, g); }, { scale });
     a.p = parts || {};
+    ACTORS.push(a);
     /* 누르는 자리 넓히기: 눌러야 할 때만 부른다(작은 개미도 화면 짧은 변 80px 이상). 항상 깔면 곡식 더미 위를 걷는 개미가 누름을 가로챈다 (2026-10-22) */
-    a.widen = () => {
+    a.widen = (px = 96, cur = false) => { // px: 누르는 네모 한 변(무대 단위). cur: 지금 크기로 나눈다(세로, 2026-12-08: 음악회 베짱이는 .95 로 만들어 .62 로 줄여서 네모가 작았다)
       if (a._hit) return a.pos;
-      const hs = 96 / (scale || 1);
+      const hs = px / ((cur ? a.scale : scale) || 1);
       a._hit = T.el('rect', { x: -hs / 2, y: -hs, width: hs, height: hs, fill: '#000', 'fill-opacity': 0 }, a.pos);
       a.pos.insertBefore(a._hit, a.pos.firstChild); return a.pos;
     };
@@ -361,8 +363,7 @@
   function fieldBG(T, season, { sky } = {}) {
     const { el, paper } = T, b = T.bg;
     if (bgImage(T, season)) {
-      const P = narrow();
-      if (season === 'summer' && !P) { layer(T, 'sunflowers_mid', 60, 556, 110, { front: false }); }
+      if (season === 'summer') { layer(T, 'sunflowers_mid', 60, 556, 110, { front: false }); } // 2026-12-08 세로도 가로와 같은 층(세로 시점은 카메라가 옮긴다)
       if (season === 'autumn') { layer(T, 'leafpile_front', 50, 592, 70); layer(T, 'leafpile_front', 960, 592, 70, { flip: true }); }
       if (sky) { // 소나기: 그림 속 해를 먹구름으로 가리고 회색 한 겹을 곱한다
         storm(T, b, -60, -10, 260);
@@ -463,11 +464,11 @@
     return { hole: [640, 330] };
   }
   /* 창고 문 로우앵글: 개미 시점이라 베짱이가 커 보인다 */
-  /* 그림: 흙둑 아치 문간(무대 x 140~300, 아래 445). 세로 화면에선 그림을 오른쪽으로 200 옮겨 문간이 보이게 한다.
-     문짝은 문간 모양 그대로 코드 종이(왼쪽 경첩), 불빛은 문간 위에 screen으로 */
+  /* 그림: 흙둑 아치 문간(무대 x 140~300, 아래 445). 문짝은 문간 모양 그대로 코드 종이(왼쪽 경첩), 불빛은 문간 위에 screen으로.
+     2026-12-08 세로: 예전엔 세로에서 그림을 오른쪽으로 200 옮기고 베짱이를 640 에 두어 베짱이가 개미를 62% 덮었다 → 가로 자리 그대로, 세로 시점은 카메라가 문과 베짱이를 함께 잡는다 */
   function doorBG(T) {
     const { el, paper } = T, b = T.bg;
-    const DX = narrow() ? 200 : 0;
+    const DX = 0;
     if (bgImage(T, 'door', { dx: DX })) {
       layer(T, 'snow_branch', 950, -24, 170, { top: true, flip: true, sway: 1, ms: 9000 });
       // 2026-10-20 새 배경(문틀·나무 문이 그림 속에 있다): 속 문간 x 203~325, 아치 꼭대기 y≈211, 문턱 y≈350
@@ -484,7 +485,7 @@
       } else paper(door, [['path', { d: arch, fill: '#8E6440' }],
         ...[180, 220, 260].map(x => ['rect', { x: x + DX - 3, y: x === 220 ? 300 : 308, width: 6, height: x === 220 ? 145 : 137, fill: C.bark }]),
         ['circle', { cx: 284 + DX, cy: 380, r: 8, fill: C.gold }]]);
-      return { door, glow, art: true, hopX: narrow() ? 640 : 520, hostX: 285 + DX, babyX: 238 + DX, y: 380, hopY: 430, knock: [304 + DX, 196], spark: [264 + DX, 290] };
+      return { door, glow, art: true, hopX: 520, hostX: 285 + DX, babyX: 238 + DX, y: 380, hopY: 430, knock: [304 + DX, 196], spark: [264 + DX, 290] };
     }
     el('rect', { x: -300, y: -300, width: 1600, height: 1200, fill: SKY.winter }, b);
     paper(b, [['path', { d: 'M-300 600 L-300 40 Q300 -20 660 200 Q720 300 720 600 Z', fill: C.soil }],
@@ -497,7 +498,7 @@
     paper(door, [['path', { d: 'M316 480 V304 Q316 236 400 236 Q484 236 484 304 V480 Z', fill: '#8E6440' }],
       ['rect', { x: 356, y: 250, width: 6, height: 228, fill: C.bark }], ['rect', { x: 416, y: 240, width: 6, height: 238, fill: C.bark }],
       ['circle', { cx: 464, cy: 370, r: 9, fill: C.gold }]]);
-    return { door, glow, hopX: narrow() ? 626 : 650, hostX: 400, babyX: narrow() ? 352 : 335, y: 486, hopY: 500, knock: [510, 300], spark: [400, 360] };
+    return { door, glow, hopX: 650, hostX: 400, babyX: 335, y: 486, hopY: 500, knock: [510, 300], spark: [400, 360] };
   }
   /* 창고 단면: 위는 눈 덮인 땅, 아래로 방 셋 (곡식 방 · 큰 방 · 도토리 방) */
   /* 그림: 120 아래로 옮겨 깐다 → 위는 하늘·눈(눈 위 y 140), 굴은 x 475로 내려가 큰 방 바닥 y 520. 곡식·도토리 더미는 그림 속에 있다 */
@@ -690,6 +691,89 @@
     if (T.fx) T.fx.style.pointerEvents = 'none'; // 효과 글자(pop)가 누르는 대상을 덮어 누름을 가로채지 않게 (2026-10-22)
     const HOP = '베짱이';
 
+    /* ===== 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동', 본보기 elves_shoemaker) =====
+       인물·소품은 가로와 같은 좌표에 둔다(예전 세로 전용 자리 narrow() ? 세로 : 가로 는 없앴다. 화면에 붙는 고르기 배지·세기 판·계절 카드만 세로 배치 그대로).
+       세로에서는 무대 일부(폰 약 430~500, 아이패드 약 780)만 보이므로 장면 시작과 사건이 바뀔 때마다 카메라를 그쪽으로 부드럽게 옮긴다(see).
+       가로(meet)에서는 아무것도 하지 않는다(가로 모습 그대로) */
+    const P = () => T.viewWidth() < 990;
+    const RD = T.reading();
+    const QS = new URLSearchParams(location.search);
+    const VPAD = 6;
+    /* 누르는 영역: 세로에서 화면 짧은 변 86px 이상(무대 1단위가 화면 몇 px 인지 재서 키운다, §2). 가로는 원래 크기 그대로 */
+    const UPX = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; return (/meet/.test(sv.getAttribute('preserveAspectRatio') || '') ? Math.min(r.width / 1000, r.height / 560) : Math.max(r.width / 1000, r.height / 560)) * (T.camera.z || 1); } catch (e) { return 1; } };
+    const HP = n => (P() ? Math.max(n, 86 / UPX()) : n);
+    /* 범위: 배우(그림 상자 폭 × 크기, 돌린 방향 반영) · [왼, 오] · x 숫자 */
+    const spanOf = (it, other = false) => {
+      if (Array.isArray(it)) return it;
+      if (typeof it === 'number') return [it - 14, it + 14];
+      if (it && it.pos && it.body && it.pos.isConnected && it.pos.style.display !== 'none' && (!other || +getComputedStyle(it.pos).opacity > .05)) {
+        let b = null; try { b = it.body.getBBox(); } catch (e) { b = null; }
+        if (!b || !b.width) return [it.x - 40, it.x + 40];
+        const k = (it.flip || 1) * (it.scale || 1), x1 = it.x + k * b.x, x2 = it.x + k * (b.x + b.width);
+        return [Math.min(x1, x2), Math.max(x1, x2)];
+      }
+      return null;
+    };
+    const union = list => list.map(it => spanOf(it)).filter(Boolean).reduce((u, s) => (u ? [Math.min(u[0], s[0]), Math.max(u[1], s[1])] : [s[0], s[1]]), null);
+    let lastSee = null, fixCam = null;   // fixCam: 일부러 확대해 둔 장면(가을 옷 고르기·음악회)의 [세로 [x,y,z], 가로 [x,y,z]] — 화면을 돌릴 때 쓴다
+    /* 꼭(must) 보일 것이 모두 화면 안에 들어오게 하고, 남는 폭은 되도록(want) 쪽으로 기울인다. 확대 1 그대로 옆으로만(전체 축소 없음).
+       그 자리에 다른 인물이 반만 걸리면 다 넣거나 다 빼도록 조금 민다. 밀어도 안 되면(무대 끝) 1.02~1.08 배로 아주 조금 당겨 본다 */
+    function seeAt(must, want, o, z) {
+      const W = T.viewWidth() / z, hw = W / 2, M = union(must);
+      if (!M) return { c: 500, bad: false };
+      const lo = Math.max(hw, M[1] - hw + VPAD), hi = Math.min(1000 - hw, M[0] + hw - VPAD);
+      if (lo > hi) return { c: Math.min(Math.max((M[0] + M[1]) / 2, hw), 1000 - hw), bad: true };
+      const U = want ? union([...must, ...want]) : M;
+      let c = Math.min(Math.max((U[0] + U[1]) / 2, lo), hi);
+      const others = ACTORS.filter(a => a.pos.isConnected && !must.includes(a) && !(o.skip || []).includes(a)).map(a => spanOf(a, true)).filter(Boolean);
+      const isPart = ([l, r], cc) => { const L = cc - hw, R = cc + hw; return ((l < L + 2 && r > L + 1) || (r > R - 2 && l < R - 1)) && !(l >= L && r <= R); };
+      for (let k = 0; k < 3; k++) {
+        let moved = false;
+        for (const [l, r] of others) {
+          if (!isPart([l, r], c)) continue;
+          const cand = [r - hw + VPAD, l + hw - VPAD, l - hw - 2, r + hw + 2].filter(v => v >= lo && v <= hi);
+          if (!cand.length) continue;
+          const best = cand.sort((a, b) => Math.abs(a - c) - Math.abs(b - c))[0];
+          if (Math.abs(best - c) > .5) { c = best; moved = true; }
+        }
+        if (!moved) break;
+      }
+      return { c, bad: others.some(s => isPart(s, c)) };
+    }
+    function seeCZ(must, want, o = {}) {
+      const r1 = seeAt(must, want, o, 1);
+      if (!r1.bad) return { c: r1.c, z: 1 };
+      for (const z of [1.02, 1.04, 1.06, 1.08]) { const r = seeAt(must, want, o, z); if (!r.bad) return { c: r.c, z }; }
+      return { c: r1.c, z: 1 };
+    }
+    let camBusy = 0;
+    /* 사용: 장면 시작 see([주인공, 상대], null, 0) · 사건이 바뀔 때 see([움직이거나 말하는 쪽], [듣는 쪽]) · 이동 중인 인물은 도착 자리 [왼, 오].
+       읽어 주기에서 화면이 꺼져 있으면 바로 옮긴다(낭독은 카메라를 기다리지 않는다) */
+    const see = (must, want = null, dur = 1100, o = {}) => {
+      lastSee = [must, want, o]; fixCam = null;
+      if (!P()) return Promise.resolve();
+      const { c, z } = seeCZ(must, want, o);
+      if (QS.get('camlog')) (window.__agCam = window.__agCam || []).push({ c: Math.round(c), z, W: Math.round(T.viewWidth()), must: union(must), want: want && union(want) });   // 검수용(?camlog=1)
+      if (camBusy) { try { const cam = document.getElementById('cam'), m = new DOMMatrix(getComputedStyle(cam).transform); cam.getAnimations().forEach(a => a.cancel()); if (m.a > 0) camSnap((500 - m.e) / m.a, (280 - m.f) / m.a, m.a); } catch (e) { /* 무시 */ } }
+      if (!dur || (RD && document.hidden)) { camSnap(c, 280, z); return Promise.resolve(); }
+      camBusy++;
+      return camTo(c, 280, z, dur).finally(() => { camBusy--; });
+    };
+    /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로(일부러 확대해 둔 장면은 그 확대로) */
+    try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (fixCam) { camSnap(...(P() ? fixCam[0] : fixCam[1])); return; } if (P()) { if (lastSee) { const v = seeCZ(...lastSee); camSnap(v.c, 280, v.z); } } else camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
+    /* 지금 시점에서 list 가 보이는 몫(0~1) */
+    const seenPart = list => { const U = union(list); if (!U || U[1] <= U[0]) return 1; const c = T.camera, hw = T.viewWidth() / Math.max(c.z, .1) / 2; return Math.max(0, Math.min(U[1], c.x + hw) - Math.max(U[0], c.x - hw)) / (U[1] - U[0]); };
+    /* 말하는 인물 확대(director, 세로에서 1.25~1.7배)는 꽃·일개미·문을 잘라서(점검 3·7·10장) 세로에서는 director 의 카메라를 넘겨받아,
+       말하는 인물이 화면 밖일 때만 see 로 옮긴다(말풍선 얼굴은 그대로). 가로는 director 가 카메라를 움직이지 않으므로 그대로 */
+    const speakSee = a => {
+      try {
+        const cp = document.getElementById('cutPanel');
+        if (!P() || fixCam || !a || !a.pos || !a.pos.isConnected || (cp && !cp.hidden)) return;
+        if (seenPart([a]) >= .85) return;
+        see([a], lastSee ? lastSee[0].filter(x => x !== a) : null, 900, lastSee ? lastSee[2] : {});
+      } catch (e) { /* 무시 */ }
+    };
+
     /* 그림 미리 불러오기: 배우와 첫 배경을 기다리고(최대 4초) 나머지는 뒤에서. 못 불러온 그림은 그레이박스로 */
     const loads = {};
     Object.keys(BG).filter(k => BG[k]).forEach(k => { loads['bg_' + k] = T.preload(AS + BG[k]).then(ok => { bgOK[k] = ok; }); });
@@ -713,13 +797,17 @@
     const onStage = (...fs) => fs.map(f => ref(f)()).find(a => a && a.pos.isConnected) || null;
     const vo = k => { const u = Narrator.voiceLine(k); return u && setTimeout(() => AudioFX.voice(u), 380); };
     T.faceArt({ ant: '../../assets/v3w/ag_ant_face.webp', ants: '../../assets/v3w/ag_ant_face.webp', baby: '../../assets/v3w/ag_baby_face.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
+    let spkRole = null;
+    const DCAST = {
+      hop: () => hop,
+      ant: ref(() => host), baby: ref(() => baby), // 옷 고르는 개미(lead)도 같은 목소리지만, 그림판과 겹치지 않게 카메라는 동화가 잡은 그대로
+      ants: () => onStage(() => workers[0], () => passers[1], () => ants[0]),
+    };
     T.director({
-      cast: {
-        hop: () => hop,
-        ant: ref(() => host), baby: ref(() => baby), // 옷 고르는 개미(lead)도 같은 목소리지만, 그림판과 겹치지 않게 카메라는 동화가 잡은 그대로
-        ants: () => onStage(() => workers[0], () => passers[1], () => ants[0]),
-      },
-      listener: (r, last) => r !== 'hop' ? 'hop' : last && last !== 'hop' && last !== 'card' ? last : onStage(() => host) ? 'ant' : 'ants',
+      cast: DCAST,
+      listener: (r, last) => { spkRole = r; return r !== 'hop' ? 'hop' : last && last !== 'hop' && last !== 'card' ? last : onStage(() => host) ? 'ant' : 'ants'; },
+      /* 2026-12-08 세로: 말하는 인물 확대 대신, 말하는 인물이 화면 밖일 때만 시점 이동(speakSee). 돌아가기(확대 1)는 무시. 가로는 director 가 카메라를 움직이지 않으므로 그대로 */
+      camTo: (x, y, z) => { if (z > 1.01) { let a = null; try { a = DCAST[spkRole] && DCAST[spkRole](); } catch (e) { a = null; } setTimeout(() => speakSee(a), 0); } return Promise.resolve(); },
     });
     /* ================= 읽어 주기 (docs/READ_MODE.md): 대본 read_script_el.json 의 동사 → 놀이판 연출을 감싼 얇은 함수 =================
        장면 자리·크기·카메라는 놀이판 그 장면 그대로(대본 좌표는 그림과 맞지 않아 hop/ants/lead 자리는 놀이판 값). 계절 음악은 목소리 밑에 작게 깐다. */
@@ -729,6 +817,7 @@
       const BGMS = { summer: ['vivaldi_summer1', 26], storm: ['vivaldi_summer3', 26], autumn: ['vivaldi_autumn1', 22], winter_high: ['vivaldi_winter1', 26], spring: ['vivaldi_spring', 22] };
       const CARDX = {};
       let key = '', cellarN = 0, E = null, AF = null, W = null, D = null, K = null, wx = null;
+      let FLXr = [290, 730], guestCam = false;
       let pile = null, boss = null, fl = [], leafU = null, rain = null, leaves = null, snow = null, acornsG = null;
       let lead = null, crew = [], shelter = [], host = null, baby = null, passers = [], workers2 = [], homeAnts = [], guestsR = [], shiverA = null, timers = [], enteredG = 0, summerDone = false;
       const clearAll = () => {
@@ -739,7 +828,14 @@
       };
       const RAMB = { summer: ['birds_chirp_1', .15], storm: ['rain_1', .18], winter_high: ['winter_wind_1', .15], spring: ['birds_chirp_2', .15] };
       const bgm = k => { const b = BGMS[k]; if (b) playBgm(b[0], .22, b[1], 2); const a = RAMB[k]; if (a) amb(a[0], { vol: a[1], dur: 4, fadeIn: 1 }); };
-      const camW = () => camSnap(key === 'spring' && narrow() ? 380 : 500, 280, 1);
+      /* 장면 첫 화면: 가로는 무대 전체 그대로, 세로는 장면 주인공 쪽으로(놀이판과 같은 시점) */
+      const camW = () => {
+        if (!P()) { camSnap(500, 280, 1); return; }
+        const FL0 = FLXr[0];
+        const m = { summer: [[hop, ...ants]], ant_eye: [[boss, [289, 431]]], leafstage: [[hop], [[FL0 - 85, FL0 + 85]]], storm: [[hop], shelter], autumn: [[lead, [425, 575]].filter(Boolean)],
+          winter_high: [[lead, ...crew].filter(Boolean)], door: [[hop, [203, 325]]], cellar: [[hop, ...homeAnts]], spring: [[hop, ...workers2]] }[key];
+        if (m) see(m[0], m[1] || null, 0); else camSnap(500, 280, 1);
+      };
       const build = k => {
         const prev = key; key = k;
         clearAll();
@@ -753,7 +849,7 @@
         if (k === 'ant_eye') {
           E = antEyeBG(T);
           pile = el('g', {}, T.world);
-          const PX = narrow() ? 332 : 300;
+          const PX = 300;
           if (pic(T, pile, 'grain_pile', PX - 11, 494 - 112, 142, 112)) el('rect', { x: PX - 44, y: 376, width: 208, height: 122, fill: '#fff', opacity: 0 }, pile);
           else T.paper(pile, [[0, 0], [60, 0], [120, 0], [30, -24], [90, -24], [60, -48]].map(([dx, dy]) => ['ellipse', { cx: PX + dx, cy: 478 + dy, rx: 32, ry: 16, fill: C.gold }]));
           boss = ant(T, T.world, 190, 496, 1.05); boss.face('right');
@@ -762,7 +858,7 @@
         }
         if (k === 'leafstage') {
           const leafArt = !!(bgUrl('leafstage') && artUrl('hopper_play'));
-          const FLX = narrow() ? [348, 652] : leafArt ? [290, 730] : [335, 668];
+          const FLX = FLXr = leafArt ? [290, 730] : [335, 668];
           leafStageBG(T);
           fl = [flower(T, T.world, FLX[0], 250, C.pink), flower(T, T.world, FLX[1], 250, C.persimmon)];
           camSnap(500, 280, 1); return;
@@ -792,11 +888,11 @@
           D = doorBG(T); camSnap(500, 280, 1); return;
         }
         if (k === 'cellar') {
-          cellarN++;
+          cellarN++; guestCam = false;
           K = cellarBG(T);
           homeAnts = []; guestsR = [];
           (K.art ? [[362, .55], [418, .45], [628, .55]] : [[380, .62], [440, .5], [600, .62]]).forEach(([x, sc], i) => { const a = ant(T, T.world, x, K.antY, sc); a.face(x < 500 ? 'right' : 'left'); wear(a.p, i === 1 ? [] : ['scarf']); a.pos.style.pointerEvents = 'none'; homeAnts.push(a); });
-          const seats = (narrow() ? [352, 418, 590, 648] : K.art ? [345, 425, 575, 655] : [335, 410, 595, 665]).map((x, i) => [x, K.seatY[i]]);
+          const seats = (K.art ? [345, 425, 575, 655] : [335, 410, 595, 665]).map((x, i) => [x, K.seatY[i]]);
           FRIENDS.forEach((f, i) => {
             const a = mk(T, T.world, 760 + i * (artUrl(f.key) ? 96 : 72), K.snowY, f.draw, f.s * .8); a.f = f; a.pos.style.pointerEvents = 'none';
             if (cellarN > 1) { a.place(seats[i][0], seats[i][1]); a.face(seats[i][0] < 500 ? 'right' : 'left'); a.setScale(f.s * (K.art ? .58 : .62)); }
@@ -807,7 +903,7 @@
           return;
         }
         if (k === 'spring') {
-          camSnap(narrow() ? 380 : 500, 280, 1); fieldBG(T, 'spring');
+          camSnap(500, 280, 1); fieldBG(T, 'spring');
           workers2 = [];
           (artUrl('ant_carry') ? [420, 485, 550] : [400, 460, 520]).forEach(x => { const a = ant(T, T.world, x, 494, .6); a.face('right'); carry(a.p, true); a.pos.style.pointerEvents = 'none'; workers2.push(a); });
           bgm('spring');
@@ -818,7 +914,7 @@
         if (key === 'door') { x = D.hopX; y = D.hopY; sc = D.art ? 1.45 : 1.75; }
         else if (key === 'cellar') { x = 500; y = K.hopY; sc = K.art ? .62 : .72; }
         else if (key === 'leafstage') { x = 500; y = 470; sc = (bgUrl('leafstage') && artUrl('hopper_play')) ? 1.2 : 1.45; }
-        else if (key === 'storm') { x = narrow() ? 372 : 330; y = 494; sc = .95; }
+        else if (key === 'storm') { x = 330; y = 494; sc = .95; }
         else if (key === 'summer') { x = 360; y = 494; sc = .95; }
         else if (key === 'spring') { x = 300; y = 494; sc = .9; }
         else { x = +a1; y = +a2; sc = +a3 || 1; }
@@ -840,21 +936,22 @@
       const acts = {
         set(k) { if (rI()) { build(k); return; } return T.sceneCard('', () => build(k)); },
         cam() {
-          if (key === 'cellar' && cellarN > 1) { camSnap(K.cam[0], narrow() ? K.cam[1] : 380, narrow() ? 1.1 : 1.5); return; }
+          if (key === 'cellar' && cellarN > 1) { fixCam = [[K.cam[0], K.cam[1], 1.1], [K.cam[0], 380, 1.5]]; camSnap(...(P() ? fixCam[0] : fixCam[1])); return; } // 음악회: 세로는 1.1(관객이 다 보임), 가로는 1.5(2026-10-24)
           camW();
         },
         hop(op, a1, a2) {
           if (op === 'at') { const [x, y, sc] = [a1, a2].join(',').split(',').concat([]).map(v => v); return hopAt(...String(a1).split(',')); }
           if (op === 'mode') { hopperMode(hop.p, a1); return; }
           if (op === 'face') { hop.face(a1); return; }
-          if (op === 'wet') { hopWet(hop.p, a1 !== 'off'); if (a1 !== 'off') SND.drip(T); return; }
+          if (op === 'wet') { hopWet(hop.p, a1 !== 'off'); if (a1 !== 'off') { SND.drip(T); see([hop], shelter); } return; }
           if (op === 'warm') { hopWarm(hop.p, a1 !== 'off'); return; }
           if (op === 'bow') { const b = bowing(hop.p); setTimeout(() => b.cancel(), 2600); T.world.appendChild(hop.pos); return; }
           if (op === 'hop') { hop.hop(26, 360); return; }
           if (op === 'walk') { // 봄: 개미들과 함께 걸어 나른다
             SND.yeongcha(T, 4); SND.step(T);
             const dx = +a1 - hop.x;
-            if (narrow()) camTo(+a1 + 80, 280, 1, 900);
+            const wl = workers2[workers2.length - 1];
+            see([[+a1 - 85, wl ? wl.x + dx + 30 : +a1 + 95]], null, 1500); // 세로: 함께 걸어가는 줄을 따라간다
             hop.hop(16, 600);
             workers2.forEach((a, k) => setTimeout(() => { a.move(a.x + dx, 494, 1500); a.hop(12, 600); }, k * 70));
             return hop.move(+a1, 494, 1500);
@@ -868,9 +965,10 @@
           if (op === 'carry') {
             if (key === 'summer') { SND.yeongcha(T, 3); ants.forEach((a, i) => setTimeout(() => a.hop(18, 300), i * 90)); return; }
             if (key === 'ant_eye' && +a1 >= 3 && !rI()) { // 곡식을 하나씩 창고 문으로 (말과 동시에)
+              see([[440, E.door[0] + 20]], [[289, 431]]); // 세로: 곡식 더미에서 창고 문까지 나르는 줄을 따라간다
               let stored = 0;
               for (let i = 0; i < +a1; i++) setTimeout(() => {
-                const PX = narrow() ? 332 : 300;
+                const PX = 300;
                 const a = ant(T, T.world, PX + 140, 496, .9); a.face('right'); carry(a.p, true); a.pos.style.pointerEvents = 'none';
                 SND.yeongcha(T, 2);
                 a.move(E.door[0], E.door[1], 1500, 'linear').then(() => a.pos.remove());
@@ -890,9 +988,11 @@
           if (op === 'pass') {
             passers = [0, 1, 2].map(i => { const a = ant(T, T.world, -60 - i * 90, 532, .62); a.face('right'); carry(a.p, true); a.pos.style.pointerEvents = 'none'; return a; });
             passers.forEach(a => a.move(a.x + 520, 532, 3200, 'linear'));
+            see([[245, 495]], [hop], 1500); // 세로: 걸어 들어오는 개미들이 멈출 자리와 베짱이
             return;
           }
           if (op === 'umbrella') { // 큰 잎이 스스로 올라가 우산이 활짝
+            see([[464, 785]]); // 세로: 펼쳐질 잎 우산과 그 아래 개미들(베짱이가 반만 걸리지 않게)
             return new Promise(res => {
               const t0 = performance.now(), LY = 438;
               const f = now => {
@@ -907,6 +1007,7 @@
             const list = a1 === 'none' ? [] : String(a1).split(',');
             if (lead) wear(lead.p, list);
             crew.forEach(a => wear(a.p, list));
+            if (list.length && lead && lead.pos.isConnected) see([lead, ...crew]); // 세로: 옷을 입는 개미 쪽으로(가을엔 도토리 문에서 돌아온다)
             if (list.length && lead && !rI()) { lead.hop(24); sparkles(T, lead.x, lead.y - 90); }
             return;
           }
@@ -928,7 +1029,7 @@
           lead.pos.style.pointerEvents = 'none';
           const [x, y, sc] = String(a1).split(',').map(Number);
           T.world.appendChild(lead.pos); lead.setScale(key === 'winter_high' ? 1.05 : 1.1);
-          lead.place(key === 'winter_high' && narrow() ? 350 : x, y); lead.face('right'); wear(lead.p, []); carry(lead.p, false);
+          lead.place(x, y); lead.face('right'); wear(lead.p, []); carry(lead.p, false);
         },
         host(op) {
           if (op !== 'at') return;
@@ -948,6 +1049,7 @@
         },
         acorns(op) {
           if (op !== 'roll') return;
+          see([[520, AF.door[0] + 30]]); // 세로: 도토리가 굴러 들어갈 창고 문
           (async () => {
             for (let i = 0; i < 6; i++) {
               const last = acornsG.lastElementChild; if (last) last.remove();
@@ -963,6 +1065,7 @@
         guests(op, a1) {
           if (op === 'enter') {
             const i = FRIENDS.findIndex(f => f.key === a1), g = guestsR[i]; if (!g) return;
+            if (!guestCam) { guestCam = true; see([[K.shaftX - 30, 680]], [hop, ...homeAnts]); } // 세로: 손님이 내려오는 굴과 자리(오른쪽에서 걸어 들어온다)
             const n = enteredG++;
             setTimeout(() => guestGo(g, i), n * 1100);
             return;
@@ -1026,6 +1129,7 @@
     if (T.reading()) intro.go(300); // 시작 음악 (읽어 주기)
     if (T.reading()) { const rr = await T.readPlay(READ_ACTS); await finaleWait(); stopAmb(.5); return rr; } // 끝 음악이 끝날 때까지 기다림(화면을 꺼도 계속)
 
+    see([hop, ...ants], null, 0); // 세로: 베짱이와 줄지은 개미들
     await T.curtain(true);
     amb('birds_chirp_1', { vol: .25, dur: 4 }); // 여름 아침 새소리
     intro.go(); // 시작 음악 (놀이)
@@ -1046,12 +1150,13 @@
 
     /* --- 2. 먹이 나르기 (개미 눈높이) --- */
     let E;
+    const PX = 300;
     await T.sceneCard('먹이 나르기', () => {
       T.clear(); E = antEyeBG(T);
+      see([[140, 250], [PX - 11, PX + 131]], null, 0); // 세로: 대장 개미와 곡식 더미
     }, ants[1].pos);
     const pile = el('g', {}, T.world);
-    const PX = narrow() ? 332 : 300; // 세로: 곡식 더미 왼쪽이 잘리지 않게
-    if (pic(T, pile, 'grain_pile', PX - 11, 494 - 112, 142, 112)) el('rect', { x: PX - 44, y: 376, width: 208, height: 122, fill: '#fff', opacity: 0 }, pile);
+    if (pic(T, pile, 'grain_pile', PX - 11, 494 - 112, 142, 112)) { const ph = HP(122); el('rect', { x: PX - 44, y: 498 - ph, width: 208, height: ph, fill: '#fff', opacity: 0 }, pile); } // 세로 작은 폰: 높이를 화면 86px 이상으로
     else T.paper(pile, [[0, 0], [60, 0], [120, 0], [30, -24], [90, -24], [60, -48]].map(([dx, dy]) => ['ellipse', { cx: PX + dx, cy: 478 + dy, rx: 32, ry: 16, fill: C.gold }]));
     const boss = ant(T, T.world, 190, 496, 1.05); boss.face('right');
     await say('개미 눈으로 보면 풀잎이 나무처럼 커다래요!');
@@ -1073,7 +1178,9 @@
         T.pop(E.pop[0], E.pop[1], NUM[stored - 1] + '!', C.pine);
       }, 1250);
     };
+    see([[PX - 44, PX + 164]], [[530, E.door[0]]]); // 세로: 누를 곡식 더미(남는 폭은 창고 쪽)
     await T.ask('곡식을 톡 눌러 봐요. 개미들이 한 알씩 창고로 날라요!', () => T.tap(pile, { prompt: '노란 곡식을 톡 눌러 봐요!' })); // 한 번 누르면 나머지 아홉 알은 저절로 (2026-11-24 아스트라)
+    see([[PX + 100, E.door[0] + 20]], [[PX - 11, PX + 131]], 1400); // 세로: 곡식 더미에서 창고 문까지 나르는 줄을 따라간다(한 마리 크기 그대로)
     for (let i = 1; i <= 10; i++) { AudioFX.countBeat && AudioFX.countBeat(i); grainStep(i); await sleep(450); }
     await sleep(1600);
     await numQ;
@@ -1083,11 +1190,13 @@
     /* --- 3. 베짱이 연주 (풀잎 무대 로우앵글) --- */
     let fl;
     const leafArt = !!(bgUrl('leafstage') && artUrl('hopper_play'));
-    const FLX = narrow() ? [348, 652] : leafArt ? [290, 730] : [335, 668]; // 세로: 오른쪽 꽃이 잘리지 않게. 그림 베짱이는 바이올린이 길어 꽃을 더 벌린다
+    const FLX = leafArt ? [290, 730] : [335, 668]; // 그림 베짱이는 바이올린이 길어 꽃을 더 벌린다(세로도 같은 자리, 시점이 꽃을 하나씩 잡는다)
+    const flSpan = i => [FLX[i] - 85, FLX[i] + 85];
     await T.sceneCard('풀잎 무대', () => {
       T.clear(); leafStageBG(T);
       fl = [flower(T, T.world, FLX[0], 250, C.pink), flower(T, T.world, FLX[1], 250, C.persimmon)];
       T.world.appendChild(hop.pos); hop.face('right'); hop.setScale(leafArt ? 1.2 : 1.45); hop.place(500, 470); hopperMode(hop.p, 'play');
+      see([hop], [flSpan(0)], 0); // 세로: 베짱이와 분홍 꽃
     }, pile);
     SND.tune(T);
     await sleep(900);
@@ -1097,11 +1206,12 @@
     const leafTargets = [fl[0], hop.pos, fl[1]];
     const spring3 = AudioFX.music('vivaldi_spring3', { vol: .8, dur: 20, fade: 1.5 });
     const leafNote = i => { notes(T, [FLX[0], 500, FLX[1]][i % 3], 200); if (i % 3 === 1) bowTap(900); else T.anim(leafTargets[i % 3], [{ translate: '0 0' }, { translate: '0 -12px' }, { translate: '0 0' }], 300); };
-    for (let i = 0; i < (spring3 ? 30 : 12); i++) { leafNote(i); await sleep(spring3 ? 650 : 500); }
+    for (let i = 0; i < (spring3 ? 30 : 12); i++) { if (i === (spring3 ? 15 : 6)) see([hop, flSpan(1)], null, 1500); leafNote(i); await sleep(spring3 ? 650 : 500); } // 세로: 노래 중간에 주황 꽃 쪽으로
     if (spring3) await spring3.done;
     await sleep(300);
     const passers = [0, 1, 2].map(i => { const a = ant(T, T.world, -60 - i * 90, 532, .62); a.face('right'); carry(a.p, true); return a; });
     passers.forEach(a => a.move(a.x + 520, 532, 3200, 'linear'));
+    see([[245, 495]], [hop], 1500); // 세로: 걸어 들어오는 개미들이 멈출 자리와 베짱이
     await say('지나가던 개미들이 말했어요. "우린 겨울 준비해야 해!"');
     await say('"겨울은 아직 멀었는걸~" 베짱이는 또 노래했어요.');
 
@@ -1114,7 +1224,7 @@
       const F = fieldBG(T, 'summer', { sky: SKY.rain });
       if (F.sun) F.sun.remove();
       storm(T, T.bg, 80, -60, 440); storm(T, T.bg, 460, -95, 520);
-      T.world.appendChild(hop.pos); hop.setScale(.95); hop.place(narrow() ? 372 : 330, 494); hop.face('right'); hopperMode(hop.p, 'play'); // 세로: 젖는 베짱이가 잘리지 않게
+      T.world.appendChild(hop.pos); hop.setScale(.95); hop.place(330, 494); hop.face('right'); hopperMode(hop.p, 'play');
       [545, 605, 665].forEach(x => { const a = ant(T, T.world, x, 494, .62); a.face('left'); shelterAnts.push(a); });
       leafU = el('g', {}, T.world);
       if (artUrl('leaf_umbrella')) { // 그림 잎 우산: 잎 가운데 아래(0,0), 폭 300, 줄기는 아래로
@@ -1122,12 +1232,15 @@
       } else T.paper(leafU, [['path', { d: 'M-150 0 Q0 -90 150 0 Q0 -30 -150 0 Z', fill: C.leaf }], ['path', { d: 'M-140 -2 Q0 -60 140 -2', stroke: C.pine, 'stroke-width': 5, fill: 'none' }], ['rect', { x: -4, y: -40, width: 8, height: 120, fill: C.pine }]]);
       leafU.setAttribute('transform', `translate(455,${LY}) scale(.75) rotate(-40)`);
       rain = precip(T, 'rain', 44);
+      see([hop], shelterAnts, 0); // 세로: 베짱이와 비 맞는 개미들
     }, hop.pos);
     amb('rain_1', { vol: .25, dur: 4 }); // 후두둑 소나기
     playBgm('vivaldi_summer3', .3, 26, 2); // 〈사계〉 여름 3악장(폭풍)
     await say('앗, 소나기가 와요! 후두둑 후두둑!');
     shelterAnts.forEach(a => { a.p.mouth.setAttribute('d', 'M-26 -80 Q-21 -86 -15 -80'); a.body.animate([{ translate: '0 0' }, { translate: '3px 0' }, { translate: '-3px 0' }], { duration: 160, iterations: 6 }); });
+    see([[300, 610]], shelterAnts); // 세로: 누를 큰 잎과 개미들
     await T.ask('큰 잎을 톡 눌러서 개미들 우산을 펼쳐 줘요!', () => T.tap(leafU, { prompt: '초록 잎을 톡 눌러 봐요!' }));
+    see([[464, 785]], null, 1200); // 세로: 펼쳐질 잎 우산과 그 아래 개미들(왼쪽 끝 464: 베짱이가 반만 걸리지 않게 화면 밖으로)
     await new Promise(res => { // 톡 하면 잎이 스스로 올라가 우산이 활짝 펼쳐진다
       const t0 = performance.now();
       const f = now => {
@@ -1145,6 +1258,7 @@
     await say('잎 우산 아래 개미들은 뽀송뽀송해요.');
     hopWet(hop.p, true);
     SND.drip(T);
+    see([hop], shelterAnts, 600); // 세로: 혼자 젖은 베짱이(되도록 우산 아래 개미들도)
     await sleep(500);
     const sneezed = vo('cut_sneeze');
     await T.cut(cutPic('cut_sneeze', (svg, art) => {
@@ -1168,6 +1282,7 @@
       [[0, 0], [34, 0], [68, 0], [17, -28], [51, -28], [34, -56]].forEach(([dx, dy]) => acornShape(T, acorns, 450 + dx * 1.4, 474 + dy * 1.4, 2));
       T.world.appendChild(lead.pos); lead.place(330, 496); lead.face('right'); wear(lead.p, []); carry(lead.p, false);
       leaves = precip(T, 'leaf', 22);
+      see([lead, [425, 575]], null, 0); // 세로: 개미와 도토리 더미
     }, lead.pos);
     AudioFX.whoosh();
     playBgm('vivaldi_autumn1', .3, 22, 2); // 〈사계〉 가을 1악장
@@ -1182,11 +1297,13 @@
       T.pop(620, 360, rolled % 2 ? '데굴!' : '데굴데굴~', C.bark);
     };
     await T.ask('도토리를 톡톡 눌러서 창고로 데굴데굴 굴려요!', () => T.tap(acorns, { prompt: '도토리를 톡톡 눌러 봐요!' })); // 한 번 누르면 나머지는 저절로 (2026-10-19)
+    see([[520, AF.door[0] + 30]], null, 1300); // 세로: 도토리가 굴러 들어갈 창고 문
     for (let i = 1; i <= 6; i++) { await rollStep(i); await sleep(500); }
     await sleep(900);
     await say('창고가 도토리로 더 가득해졌어요!');
     // 가을 옷 고르기
-    await camTo(narrow() ? lead.x : 500, narrow() ? 380 : 340, narrow() ? 1.6 : 1.3, 700);
+    fixCam = [[lead.x, 340, 1.3], [500, 340, 1.3]];
+    await camTo(P() ? lead.x : 500, 340, 1.3, 700); // 옷 고르기: 가로와 같은 1.3배(세로는 개미 쪽으로, 예전 세로 1.6배)
     const [bTee, bVest, bCoat] = choiceBadges(T, [CLOTH.tee, CLOTH.vest, CLOTH.coat], 250);
     const tryOn = async (list, fx, line) => {
       wear(lead.p, list); fx && fx(true);
@@ -1203,7 +1320,8 @@
     wear(lead.p, ['vest']); lead.hop(24); sparkles(T, lead.x, lead.y - 80);
     await say('맞아요! 선선한 가을엔 재킷을 입어요.');
     leaves.stop(); stopBgm(1.2);
-    await camTo(500, 280, 1, 600);
+    fixCam = null;
+    await (P() ? see([lead], null, 600) : camTo(500, 280, 1, 600));
 
     /* --- 6. 첫눈 (눈 들판 하이앵글) --- */
     let snow, W;
@@ -1216,9 +1334,10 @@
     }, { hold: 2000 });
     await T.sceneCard('첫눈', () => {
       T.clear(); W = winterHighBG(T);
-      T.world.appendChild(lead.pos); lead.place(narrow() ? 350 : 330, 470); lead.setScale(1.05); lead.face('right'); wear(lead.p, []);
+      T.world.appendChild(lead.pos); lead.place(330, 470); lead.setScale(1.05); lead.face('right'); wear(lead.p, []);
       (artUrl('ant_stand') ? [470, 590] : [440, 510]).forEach(x => { const a = ant(T, T.world, x, 440, .8); a.face('right'); crew.push(a); }); // 그림 개미는 옆으로 길어 간격을 벌린다
       snow = precip(T, 'snow', 40);
+      see([lead, ...crew], null, 0); // 세로: 개미 셋
     }, lead.pos);
     SND.shiver(T); amb('winter_wind_1', { vol: .25, dur: 4 }); // 겨울 바람
     playBgm('vivaldi_winter1', .3, 26, 2); // 〈사계〉 겨울 1악장
@@ -1266,6 +1385,7 @@
       T.world.appendChild(hop.pos); hop.setScale(D.art ? 1.45 : 1.75); hop.place(D.hopX, D.hopY); hop.face('left'); hopperMode(hop.p, 'arms');
       hopWet(hop.p, false);
       snow = precip(T, 'snow', 30);
+      see([hop, [203, 325]], null, 0); // 세로: 문(개미)과 베짱이를 함께
     }, hop.pos);
     const shiverA = hop.body.animate([{ translate: '0 0' }, { translate: '4px 0' }, { translate: '-4px 0' }], { duration: 130, iterations: Infinity });
     SND.shiver(T);
@@ -1287,6 +1407,7 @@
     baby.hop(20);
     await say('그때 아기 개미가 말했어요. "그래도 추워 보여요."');
     host.pos.style.pointerEvents = 'none'; baby.pos.style.pointerEvents = 'none'; // 문 앞에 선 개미가 문 누르는 걸 가로막지 않게
+    if (P() && D.art) { const dw = HP(122 * .85) / .85; if (dw > 122) el('rect', { x: 203, y: 205, width: dw, height: 150, fill: '#fff', opacity: 0 }, D.door); } // 세로 작은 폰: 반쯤 닫힌 문(0.85배)도 화면 86px 이상으로 누르게
     await T.ask('문을 톡 눌러서 활짝 열어 줄까요?', () => T.tap(D.door, { prompt: '창고 문을 톡!' }));
     SND.door(T);
     await T.anim(D.door, [{ transform: 'scaleX(.85)' }, { transform: 'scaleX(.06)' }], { duration: 500, easing: 'cubic-bezier(.3,1.5,.5,1)' });
@@ -1318,13 +1439,15 @@
       T.world.appendChild(hop.pos);
       // 바깥 눈밭에서 기다리는 친구들
       FRIENDS.forEach((f, i) => { const a = mk(T, T.world, 760 + i * (artUrl(f.key) ? 96 : 72), K.snowY, f.draw, f.s * .8); a.f = f; guests.push(a); });
+      see([hop, ...home], null, 0); // 세로: 큰 방의 개미 가족과 베짱이(눈 위 손님이 반만 걸리지 않게)
     }, hop.pos);
     await say('창고 안이 곡식이랑 도토리로 가득해요! 여름부터 미리 모은 덕분이에요.');
     hopWarm(hop.p, true); hop.hop(20); sparkles(T, hop.x, hop.y - 90);
     await say('베짱이에게 목도리와 털모자도 나눠 줬어요.');
     await say('먹을 게 이렇게 많으니 친구들도 불러요!'); // 손님은 하나둘 저절로 들어온다 (2026-10-19)
     const cnt = counter(T, FRIENDS.length, 470, 150, K.art ? 36 : 96); // 그림: 손님이 눈 위(y 140)에서 기다려서 세로 화면 세기 판을 더 위로
-    const seats = (narrow() ? [352, 418, 590, 648] : K.art ? [345, 425, 575, 655] : [335, 410, 595, 665]).map((x, i) => [x, K.seatY[i]]); // 세로: 음악회 확대에서도 다 보이게
+    const seats = (K.art ? [345, 425, 575, 655] : [335, 410, 595, 665]).map((x, i) => [x, K.seatY[i]]);
+    see([[K.shaftX - 30, 680]], [hop, ...home]); // 세로: 손님이 내려오는 굴과 자리(손님은 오른쪽에서 걸어 들어온다)
     for (let i = 0; i < guests.length; i++) {
       const g = guests[i];
       SND.step(T); await g.move(630, K.snowY, 700);
@@ -1343,7 +1466,8 @@
 
     /* --- 9. 겨울 음악회 (큰 방 확대, 반딧불 조명) --- */
     await T.sceneCard('겨울 음악회', () => {
-      camSnap(K.cam[0], narrow() ? K.cam[1] : 380, narrow() ? 1.1 : 1.5); // 가로: 장면 안 확대 전환이 없어 1.5(2026-10-24 사용자 판단), 아래로 내려 관객이 바닥에 잘리지 않게
+      fixCam = [[K.cam[0], K.cam[1], 1.1], [K.cam[0], 380, 1.5]];
+      camSnap(...(P() ? fixCam[0] : fixCam[1])); // 가로: 장면 안 확대 전환이 없어 1.5(2026-10-24 사용자 판단), 아래로 내려 관객이 바닥에 잘리지 않게. 세로: 1.1(관객이 다 보임, 그대로)
       hopperMode(hop.p, 'play');
       K.light.setAttribute('opacity', .55); lampOn(T, K);
       for (let i = 0; i < 7; i++) {
@@ -1367,7 +1491,7 @@
     const askOnce1 = f => { const g = askG1; askG1 = null; return g ? T.ask(g, f) : f(); };
     const winterTap = songTap(T, 'vivaldi_winter', 0, 1, 1.1, 24, 1, k => SND.violin(T, PENTA[k % PENTA.length])); // 〈사계〉 겨울 2악장을 처음부터 한 조각씩
     for (const a of [hop, ...dancers.slice(0, 3)]) { // 한 명씩 차례로 톡 (마음대로 연주 없이)
-      await askOnce1(() => T.tap(a.widen ? a.widen() : a.pos));
+      await askOnce1(() => T.tap(a.widen ? a.widen(HP(96), P()) : a.pos));
       winterTap(); notes(T, 470, 360);
       if (a === hop) hop.p.bow.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(0deg)' }], 400);
       else { a.hop(20, 360); a.wiggle(10, 360); }
@@ -1380,10 +1504,11 @@
     /* --- 10. 봄 (새싹 들판 와이드) --- */
     const workers = [];
     await T.sceneCard('봄', () => {
-      T.clear(); camSnap(narrow() ? 380 : 500, 280, 1); fieldBG(T, 'spring'); // 세로: 베짱이와 일개미가 함께 보이게
+      T.clear(); camSnap(500, 280, 1); fieldBG(T, 'spring');
       T.world.appendChild(hop.pos); hop.setScale(.9); hop.place(300, 494); hop.face('right'); hopperMode(hop.p, 'carry');
       hopWarm(hop.p, false);
       (artUrl('ant_carry') ? [420, 485, 550] : [400, 460, 520]).forEach(x => { const a = ant(T, T.world, x, 494, .6); a.face('right'); carry(a.p, true); workers.push(a); });
+      see([hop, ...workers], null, 0); // 세로: 베짱이와 일개미들
     }, hop.pos);
     AudioFX.animal('rooster', .3); amb('birds_chirp_2', { vol: .22, dur: 4 }); // 봄 새소리
     playBgm('vivaldi_spring', .3, 22, 2); // 〈사계〉 봄 1악장
@@ -1392,7 +1517,8 @@
     const carryStep = i => {
       SND.yeongcha(T, 4); SND.step(T);
       const dx = 80;
-      if (narrow()) camTo(hop.x + dx + 80, 280, 1, 420); // 세로: 걸어가는 베짱이를 카메라가 따라간다
+      const wl = workers[workers.length - 1];
+      see([[hop.x + dx - 85, wl.x + dx + 30]], null, 1000); // 세로: 함께 걸어가는 줄을 따라간다(도착 자리)
       hop.move(hop.x + dx, 494, 420); hop.hop(16, 420);
       workers.forEach((a, k) => setTimeout(() => { a.move(a.x + dx, 494, 420); a.hop(12, 420); }, k * 70));
       T.pop(hop.x + 40, 240, '영차!', C.bean);
@@ -1404,11 +1530,11 @@
     stopBgm(1); stopAmb(.8);
 
     // 끝 놀이: 계절 카드 순서대로
-    await camTo(500, 280, 1, 400);
+    await (P() ? see([hop, ...workers], null, 400) : camTo(500, 280, 1, 400)); // 세로: 카드 뒤로 비치는 들판도 베짱이와 일개미 그대로(375 폭에서 일개미가 반만 걸렸다)
     const veil = el('rect', { x: -300, y: -300, width: 1600, height: 1200, fill: C.cream, opacity: .88 }, T.fx);
     const order = ['spring', 'summer', 'autumn', 'winter'];
     let spots;
-    if (narrow()) { const [a, b] = visX(), w = b - a, sc = Math.min(.9, (w - 40) / 2 / 190); spots = [[500 - w / 4 + 4, 160], [500 + w / 4 - 4, 160], [500 - w / 4 + 4, 390], [500 + w / 4 - 4, 390]].map(([x, y]) => [x, y, sc]); }
+    if (narrow()) { const [a, b] = visX(), w = b - a, sc = Math.min(1.1, (w - 40) / 2 / 190); spots = [[500 - w / 4 + 4, 160], [500 + w / 4 - 4, 160], [500 - w / 4 + 4, 390], [500 + w / 4 - 4, 390]].map(([x, y]) => [x, y, sc]); }
     else spots = [140, 380, 620, 860].map(x => [x, 330, 1]);
     spots = shuffle(spots);
     const cards = order.map((s, i) => ({ s, ...seasonCard(T, spots[i][0], spots[i][1], s, spots[i][2]) }));
@@ -1439,6 +1565,7 @@
     SND.sparkle(T); T.confetti();
     await say('봄, 여름, 가을, 겨울! 계절은 빙글빙글 돌아요.');
     cards.forEach(c => c.g.remove()); veil.remove();
+    see([hop, ...workers], null, 900); // 세로: 카드를 걷으면 베짱이와 일개미들
     workers.forEach((a, i) => setTimeout(() => a.hop(20), i * 90)); hop.hop(26);
     await say('미리 준비하고 함께 나누니, 겨울도 따뜻했답니다.');
     await finaleWait();
