@@ -601,7 +601,12 @@
       T.world.appendChild(hen.pos); chicks.forEach(c => T.world.appendChild(c.pos));
       cue('rattle', .4);
       hen.look('happy'); chicksLook('hop'); chicksHop();
-      see([...chicks, [bx - 70, bx + 70]], [hen], 1000);   // 병아리가 말한다(밀단과 함께)
+      /* 병아리가 말한다(밀단과 함께). 2026-12-09 재점검: 폰 세로는 병아리(325~475)·밀단(580~700)·암탉(732~928)이 보이는 폭(약 504)에 함께 안 들어가
+         암탉이 오른쪽 끝에 19%, 강아지가 왼쪽 끝에 31% 걸렸다. 암탉이 함께 안 들어가는 폭이면 암탉은 화면 밖으로 다 빼고(이 줄은 병아리 말),
+         남는 폭은 울타리 뒤 강아지 쪽으로 기울여 강아지를 되도록 많이(폰 약 77%, 앞쪽 머리는 다 보임). 아이패드 세로·가로는 예전 그대로 */
+      const hU = union([...chicks, hen]);
+      if (isP() && hU && T.viewWidth() < hU[1] - hU[0] + 12) see([...chicks, [bx - 60, bx + 60]], [[dog.x - 70, dog.x]], 1000, { skip: [dog] });
+      else see([...chicks, [bx - 70, bx + 70]], [hen], 1000);
       await say('C5');
       setTimeout(() => chicksHop(), 400);
       await sleep(900);
@@ -1197,7 +1202,9 @@
             bundle.animate([{ transform: 'translateY(-30px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], 400);
             T.world.appendChild(hen.pos); chicks.forEach(c => T.world.appendChild(c.pos));
             cue('rattle', .4); hen.look('happy'); chicksLook('hop'); chicksHop();
-            see([...chicks, [bx - 70, bx + 70]], [hen], 1000);
+            const hU = union([...chicks, hen]);   // 놀이판과 같이(2026-12-09): 폰 세로는 암탉을 화면 밖으로 다 빼고 울타리 뒤 강아지 쪽으로
+            if (isP() && hU && T.viewWidth() < hU[1] - hU[0] + 12) see([...chicks, [bx - 60, bx + 60]], [[dog.x - 70, dog.x]], 1000, { skip: [dog] });
+            else see([...chicks, [bx - 70, bx + 70]], [hen], 1000);
           })();
         },
         /* 4장 방앗간 */

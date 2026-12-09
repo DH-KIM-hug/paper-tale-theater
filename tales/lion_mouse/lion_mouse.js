@@ -549,7 +549,7 @@
           rLion = mk(T, T.world, 640, 500, drawLionLie, 1.8); rLion.face('right'); rLion.parts.eyes('open');
           if (rLion.parts.art) rLion.place(520, 500);
           rHead = lionFace(T, rLion.parts.hg, rLion.parts.art);
-          if (rPt()) camSnap(845, 330, 1);
+          if (rPt()) { ALL = []; see([rLion, rMouse], null, 0); } // 세로(2026-12-09): 놀이판처럼 누운 사자와 생쥐를 함께(예전 camSnap(845)는 사자 뒤쪽 25% 잘림)
         } else if (rScene === 'board') {
           boardBG(T);
         } else if (rScene === 'night1') {
@@ -963,7 +963,9 @@
       if (lion.parts.art) lion.place(520, 500);
       head = lionFace(T, lion.parts.hg, lion.parts.art);
       pawHit = T.el('circle', { cx: -129, cy: -25, r: 50, fill: '#fff', opacity: 0 }, lion.parts.hg);
-      if (T.portrait()) camSnap(845, 330, 1);
+      /* 세로(2026-12-09 재점검): 예전 camSnap(845) 은 보이는 폭 496~1000 이라 누운 사자(372~862)가 뒤쪽 25% 잘렸다.
+         사자와 생쥐(750~874)를 합친 폭이 약 503 으로 폰 세로 보이는 폭(약 504)에 딱 들어가므로 둘을 함께 본다. 가로는 그대로 */
+      if (T.portrait()) see([lion, mouse], null, 0);
     }, mouse.pos);
     // 사자가 앞발을 번쩍 들었다가 탁! 내려 생쥐 꼬리를 누른다 (2026-10-20: 따로 떨어진 다리 그림 대신 사자 그림 두 장)
     lion.parts.eyes('lion_pawup');

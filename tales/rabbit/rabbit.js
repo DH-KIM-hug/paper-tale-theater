@@ -813,6 +813,9 @@
     const R = { set: '', lying: false, covered: false, clouded: false, tapeBroken: false, podium: false, zzz: [], tneck: 1 };
     const RD = {}; // 세트마다 새로 그리는 것: houses, blanket, cloud, dim, carrot, bite, tapeTop, tapeBot, fish, sunG
     const nums = s => String(s).split(',').map(Number);
+    /* 읽어 주기 '와, 거북이가 토끼를 앞질렀어요!'(쉿 살금살금, turtle:walk:760,472): 세로(2026-12-09)는 640 까지만 간다.
+       760 이면 잠든 토끼(282~498)와 거북이가 보이는 폭(폰 약 504)에 함께 안 들어가 토끼가 화면 밖으로 빠졌다. 가로는 대본 그대로 760 */
+    const rTipX = (x, y) => (P() && R.set === 'shade' && x === 760 && y === 472 ? 640 : x);
     const instant = () => T.readInstant();
     const PART = [['rooster', 190, 388, .75], ['sheep', 320, 388, .75], ['cat', 680, 388, .75], ['owl', 810, 388, .75],
       ['duck', 140, 488, .95], ['cow', 270, 488, .95], ['pig', 730, 488, .95], ['dog', 860, 488, .95]];
@@ -961,7 +964,7 @@
         if (a === 'tilt') { tp.tilt(+b); return; }
         if (a === 'swim') { tp.swim(b !== 'off'); return; }
         if (a === 'medal') { tp.wearMedal(true); return; }
-        if (a === 'walk') { const [x, y, ms] = nums(b); if (x === 760 && y === 472 && !instant()) sfx('ding_glock', .8); if (!turtle.pos.isConnected) put(turtle, turtle.x, turtle.y); walk(ms); return turtle.move(x, y, ms, 'linear'); }
+        if (a === 'walk') { const [x0, y, ms] = nums(b), x = rTipX(x0, y); if (x0 === 760 && y === 472 && !instant()) sfx('ding_glock', .8); if (!turtle.pos.isConnected) put(turtle, turtle.x, turtle.y); walk(ms); return turtle.move(x, y, ms, 'linear'); }
         if (a === 'steps') { // 놀이판 '한 발 한 발' (누르기 없이 저절로)
           return (async () => {
             const n = +b || 4, dx = R.set === 'grass_low' ? 22 : 36;
@@ -1143,7 +1146,7 @@
         else if (a === 'at' || a === 'pose') rFoc = null;
       });
       after('turtle', (a, b) => {
-        if (a === 'walk') { const [x, , ms] = nums(b); rFoc = [turtle]; see([[x - 120, x + 130]], rCast().filter(q => q !== turtle), instant() ? 0 : ms, { skip: [turtle] }); }
+        if (a === 'walk') { const [x0, y, ms] = nums(b), x = rTipX(x0, y); rFoc = [turtle]; see([[x - 120, x + 130]], rCast().filter(q => q !== turtle), instant() ? 0 : ms, { skip: [turtle] }); }
         else if (['steps', 'rock', 'swimacross', 'climb', 'tiptoe'].includes(a)) rFoc = [turtle];
         else if (a === 'at') rFoc = null;
       });
@@ -1754,12 +1757,16 @@
     await say('위에는 쿨쿨 자는 토끼, 아래에는 거북이!');
     await say('쉿, 조용히 지나가요~ 살금살금.');
     sfx('tiptoe_pizz', .8); tipGo = true;
-    for (let i = 0; i < 5; i++) {
+    /* 세로(2026-12-09 재점검): 다섯째 걸음(860)까지 가면 위 칸 잠든 토끼(343~657)와 거북이(766~982)가 보이는 폭(폰 약 504)에 함께 안 들어가
+       토끼가 왼쪽 끝에 반만 걸렸다. 넷째 걸음(710)도 토끼·거북이·부엉이(773~886)가 한 화면에 안 들어간다.
+       세로에서는 셋째 걸음(560, 토끼 아래 점선을 막 지나 거북이 머리가 토끼 발끝보다 앞)에서 멈춰 '앞질렀어요' 때 토끼·거북이를 다 보고 부엉이는 화면 밖으로. 가로는 그대로 다섯 걸음 */
+    const TIPN = P() ? 3 : 5;
+    for (let i = 0; i < TIPN; i++) {
       tp.step(i % 2); T.tone(880 + (i % 2) * 110, .08, { type: 'triangle', vol: .12 });
       see([[110 + (i + 1) * 150 - 110, 110 + (i + 1) * 150 + 120]], [rabbit], 700, { skip: [turtle] }); // 세로: 살금살금 거북이를 따라가며 토끼 아래를 지나는 순간을 함께
       if (i === 2) setTimeout(() => { guide.animate([{ opacity: .75, strokeWidth: 6 }, { opacity: 1, strokeWidth: 16 }, { opacity: .75, strokeWidth: 6 }], { duration: 700 }); }, 380); // 거북이가 토끼 바로 아래를 지나는 순간
       await turtle.move(110 + (i + 1) * 150, 472, 700, 'ease-in-out');
-      setRace(null, .55 + (i + 1) * .04, 600);
+      setRace(null, .55 + (i + 1) * (.2 / TIPN), 600);
       await sleep(150);
     }
     tp.step(0); bar.pulse('t'); sfx('ding_glock', .8);
@@ -1902,6 +1909,10 @@
     if (P()) setTimeout(() => see([[640, 900]], null, 1400), 1100); // 세로: 파도타기가 오른쪽 자리로 넘어갈 때 따라간다
     for (let w = 0; w < 2; w++) for (const k of KINDS) { const a = aud[k]; a.stand(); T.tone(400 + KINDS.indexOf(k) * 60, .12, { type: 'triangle', vol: .12 }); setTimeout(() => a.sit(), 350); await sleep(140); }
     await sleep(400);
+    /* 세로(2026-12-09 재점검): 거북이(392~617)·메달(680~780)·너구리 심판(756~963)은 보이는 폭(폰 약 504)에 함께 안 들어가 심판이 오른쪽 끝에 25%만 걸렸다.
+       세로에서 셋이 함께 안 들어가는 폭(폰)이면 심판이 뒤로 한 걸음(860 → 905) 비켜서 화면 밖으로 다 빠지게 한다(메달·거북이는 그대로 다 보임).
+       아이패드 세로처럼 셋이 다 들어가는 폭이면 그대로 둔다. 가로는 그대로 */
+    { const u = union([turtle, racc]); if (P() && u && T.viewWidth() < u[1] - u[0] + 2 * VPAD) await racc.move(905, 500, 450); }
     see([turtle, [680, 780]], [racc], 1100); // 세로: 메달과 거북이, 너구리 심판은 되도록
     await T.ask('메달을 톡! 거북이 목에 걸어 줘요.', () => T.tap(medal, { prompt: '반짝반짝 메달을 톡 눌러 봐요!' }));
     AudioFX.jingle();

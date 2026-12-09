@@ -529,8 +529,11 @@
       hill2: () => home([kid, uni]),
     };
     /* 읽어 주기 follow:x,ms (대본의 옛 세로 카메라 동사) → 그 순간 봐야 할 것으로 */
+    /* 무지개 폭포 첫 문장(2026-12-09): 말(왼쪽 끝은 여백 없이 화면 끝까지 허용)과 무지개 앞쪽(517~800)을 꼭, 무지개 전체는 되도록.
+       말 왼쪽 끝을 VPAD 만큼 안으로 잡아 두어야, 바로 왼쪽의 아이(179~321)를 화면 밖으로 다 빼는 자리까지 밀 수 있다(작은 폰 375 폭에서 아이가 29% 걸리던 것) */
+    const waterfallFirst = () => { const hs = spanOf(horse); return hs ? [[[hs[0] + VPAD, Math.max(hs[1], 800)]], [rainbow]] : [[horse, [517, 800]], [rainbow]]; };
     const RFOL = {
-      'cloudland2:660': () => [[[489, 780]], [sheepHome]], 'waterfall1:840': () => [[[517, 925]]], 'waterfall1:420': () => [[kid, horse]],
+      'cloudland2:660': () => [[[489, 780]], [sheepHome]], 'waterfall1:840': () => waterfallFirst(), 'waterfall1:420': () => [[kid, horse]],
       'waterfall2:840': () => [[[700, 960]]], 'waterfall2:420': () => [[kid], [horse]], 'dusk1:430': () => [[[364, 496]]],
       'moon1:430': () => [[[434, 566], [607, 900]]], 'moon1:545': () => [[[434, 566], [607, 900]]],
     };
@@ -972,7 +975,9 @@
     await stepTo(kid, 250, 800);
     put(T, basket, kid.x + 85, FL, { look: 'a' }); fadeIn(basket, 400); T.world.appendChild(FG.grass_flowers.pos);
     const l19 = say(S.L19);
-    see([[517, 925]], null, 1600); setTimeout(() => see([kid, horse], null, 1600), 3200);   // 세로: 폭포 위 무지개 → 말
+    /* 세로: 폭포 위 무지개 → 말. 2026-12-09 재점검: 무지개만 보던 시점(517~925)은 말(325~614)이 왼쪽 끝에 반만 걸렸고, 말 쪽으로 옮기는 것도 둘째 문장보다 늦었다(3.2초).
+       첫 문장은 말을 다 넣고 무지개를 되도록(폰 세로는 무지개 오른쪽 끝이 조금 잘림, 아이는 화면 밖), 둘째 문장 '말 한 마리가 서 있어요'(녹음 2.7초)에 맞춰 아이·말로 */
+    see(...waterfallFirst(), 1600); setTimeout(() => see([kid, horse], null, 1600), 2300);
     await l19;
     horse.hop(6, 500); cue('stomach_growl', .6); T.pop(horse.x - 20, POPY(horse) - 40, tr('꼬르륵…'));
     await say(S.L20);

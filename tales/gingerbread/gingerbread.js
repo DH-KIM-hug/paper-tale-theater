@@ -830,7 +830,10 @@
         cue('el_gb_chime_pullback', .5);
         await T.sceneCard('', lineUp);
         cue('el_gb_long_line_run', .45);
-        see([granny], [grandpa, thB], 3400, { z1: true });   // 세로: '줄이 아주 길어졌어요' — 맨 앞에서 맨 뒤(할머니)까지 천천히 훑는다
+        /* 세로: '줄이 아주 길어졌어요' — 맨 앞에서 맨 뒤(할머니)까지 천천히 훑는다.
+           2026-12-09 재점검: 바로 훑으면 첫 문장 '돼지도 뒤따라 달렸어요' 동안 돼지가 화면 밖으로 나갔다 → 첫 문장(약 1.9초) 동안은 줄 맨 앞(진저브레드맨·돼지·소)에 머물렀다가 둘째 문장에 맞춰 훑는다 */
+        const t8 = tok;
+        setTimeout(() => { if (alive(t8)) see([granny], [grandpa, thB], 3000, { z1: true }); }, isP() && !(RD && (document.hidden || T.readInstant())) ? 1900 : 0);
       },
       'S8-4',
       { p: async () => {
