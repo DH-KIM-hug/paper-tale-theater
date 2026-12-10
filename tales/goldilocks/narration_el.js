@@ -126,7 +126,7 @@ Object.assign(NARRATION_CLIPS, {
  "골디락스와 곰 가족은 사이좋은 친구가 되었답니다.": "audio/el/goldilocks/nar_42720c5162.mp3"
 });
 Object.assign(VOICE_LINES, {
- "hi_dad": "audio/el/goldilocks/dad_721384d069.mp3",
+ "hi_dad": "audio/el/goldilocks/dad_721384d069_t1.mp3",
  "hi_mom": "audio/el/goldilocks/mom_7b64506f32.mp3",
  "hi_baby": "audio/el/goldilocks/baby_fd8fc13c22.mp3",
  "mine_dad": "audio/el/goldilocks/dad_1b7cdd5beb.mp3",

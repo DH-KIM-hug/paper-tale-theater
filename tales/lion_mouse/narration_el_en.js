@@ -50,7 +50,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The mouse put both hands together. \"Please, Lion, please!\"",
   "c": [
    "audio/el/lion_mouse/en/nar_810e3a83ee.mp3",
-   "audio/el/lion_mouse/en/mouse_944a7073d9.mp3"
+   "audio/el/lion_mouse/en/mouse_944a7073d9_t1.mp3"
   ]
  },
  "\"네가? 나를 도와준다고?\"": {
@@ -263,5 +263,5 @@ Object.assign(VOICE_LINES_EN, {
  "cut_laugh": "audio/el/lion_mouse/en/lion_e70f87f667.mp3",
  "cut_net": "audio/el/lion_mouse/en/lion_72e6b94083.mp3",
  "hi_mouse": "audio/el/lion_mouse/en/mouse_b1cec9bab4.mp3",
- "hi_lion": "audio/el/lion_mouse/en/lion_f81906fe91.mp3"
+ "hi_lion": "audio/el/lion_mouse/en/lion_f81906fe91_t1.mp3"
 });

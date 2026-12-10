@@ -330,7 +330,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"얘들아~ 어디 갔니?\" 호랑이는 두리번두리번하다가 집 쪽으로 돌아갔어요.": {
   "t": "\"Kids~ where did you go?\" The tiger looked around and around, then went back toward the house.",
   "c": [
-   "audio/el/sunmoon/en/tiger_08de02bf08.mp3",
+   "audio/el/sunmoon/en/tiger_08de02bf08_t1.mp3",
    "audio/el/sunmoon/en/nar_ec9dbb2c92.mp3"
   ]
  },
@@ -631,7 +631,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  }
 });
 Object.assign(VOICE_LINES_EN, {
- "cut_roar": "audio/el/sunmoon/en/tiger_1298cbc64e.mp3",
+ "cut_roar": "audio/el/sunmoon/en/tiger_1298cbc64e_t1.mp3",
  "cut_mimic": "audio/el/sunmoon/en/tiger_5c8cc9fd58.mp3",
  "cut_creak": "audio/el/sunmoon/en/tiger_212f7e3154_t1.mp3",
  "cut_snap": "audio/el/sunmoon/en/tiger_25b2ea0144.mp3",

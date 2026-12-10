@@ -71,7 +71,7 @@ Object.assign(VOICE_LINES, {
  "n1": "audio/el/unicorn/nar_bd7ea59458.mp3",
  "n2": "audio/el/unicorn/nar_9ff96e316a.mp3",
  "n3": "audio/el/unicorn/nar_5e932cb6f0.mp3",
- "steps": "audio/el/unicorn/nar_9028431d27.mp3",
+ "steps": "audio/el/unicorn/nar_9028431d27_t1.mp3",
  "retry_red": "audio/el/unicorn/nar_dbdb2b7425.mp3",
  "retry_orange": "audio/el/unicorn/nar_da31b2018e.mp3",
  "retry_yellow": "audio/el/unicorn/nar_b84099b59b.mp3",

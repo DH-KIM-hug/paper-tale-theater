@@ -420,7 +420,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "꽥꽥… 어? 내 발이!": {
   "t": "Quack, quack... huh? My feet!",
-  "c": "audio/el/witch_candy/en/kid_84534689e7.mp3"
+  "c": "audio/el/witch_candy/en/kid_84534689e7_t1.mp3"
  },
  "하늘에서 수영이다!": {
   "t": "I'm swimming in the sky!",
@@ -637,8 +637,8 @@ Object.assign(VOICE_LINES_EN, {
  "ghost_kid": "audio/el/witch_candy/en/kid_345b0758a3.mp3",
  "ghost_all": [
   "audio/el/witch_candy/en/kid_345b0758a3.mp3",
-  "audio/el/witch_candy/en/witch_8105509496.mp3",
-  "audio/el/witch_candy/en/cat_ce064ffee3.mp3",
+  "audio/el/witch_candy/en/witch_8105509496_t1.mp3",
+  "audio/el/witch_candy/en/cat_ce064ffee3_t1.mp3",
   "audio/el/witch_candy/en/rabbit_54a0fd2277.mp3",
   "audio/el/witch_candy/en/bear_824cdf0cda.mp3",
   "audio/el/witch_candy/en/fox_ef3ee711af.mp3"
@@ -647,9 +647,9 @@ Object.assign(VOICE_LINES_EN, {
   "audio/el/witch_candy/en/kid_0fccb3eb78.mp3",
   "audio/el/witch_candy/en/witch_6e2efb473c.mp3",
   "audio/el/witch_candy/en/cat_8ee4f77b7f.mp3",
-  "audio/el/witch_candy/en/rabbit_8c3d1038b9.mp3",
-  "audio/el/witch_candy/en/bear_77ee3a4a4c.mp3",
-  "audio/el/witch_candy/en/fox_a17d7a8edf.mp3"
+  "audio/el/witch_candy/en/rabbit_8c3d1038b9_t1.mp3",
+  "audio/el/witch_candy/en/bear_77ee3a4a4c_t1.mp3",
+  "audio/el/witch_candy/en/fox_a17d7a8edf_t1.mp3"
  ],
  "ch_wow": [
   "audio/el/witch_candy/en/rabbit_d13c028053.mp3",
@@ -677,8 +677,8 @@ Object.assign(VOICE_LINES_EN, {
   "audio/el/witch_candy/en/fox_f2707a41d0.mp3"
  ],
  "ch_yuckyum": [
-  "audio/el/witch_candy/en/rabbit_7c7ed2ee60.mp3",
-  "audio/el/witch_candy/en/bear_06acdf723e.mp3",
-  "audio/el/witch_candy/en/fox_b0a833a245.mp3"
+  "audio/el/witch_candy/en/rabbit_7c7ed2ee60_t1.mp3",
+  "audio/el/witch_candy/en/bear_06acdf723e_t1.mp3",
+  "audio/el/witch_candy/en/fox_b0a833a245_t1.mp3"
  ]
 });

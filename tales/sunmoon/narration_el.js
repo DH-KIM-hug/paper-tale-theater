@@ -29,7 +29,7 @@ Object.assign(NARRATION_CLIPS, {
  "호랑이가 떡 한 개를 달래요. 어느 접시를 줄까요?": "audio/el/sunmoon/nar_cfb05f8753.mp3",
  "\"어흥! 떡 두 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_13cf1f947a.mp3",
  "호랑이가 떡 두 개를 달래요. 어느 접시를 줄까요?": "audio/el/sunmoon/nar_d41da7b3ea.mp3",
- "\"어흥! 떡 세 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_0c4d52aada.mp3",
+ "\"어흥! 떡 세 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_0c4d52aada_t1.mp3",
  "호랑이가 떡 세 개를 달래요. 어느 접시를 줄까요?": "audio/el/sunmoon/nar_349fcfd2dd.mp3",
  "\"어흥! 떡 네 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_f46cefb2ff.mp3",
  "호랑이가 떡 네 개를 달래요. 어느 접시를 줄까요?": "audio/el/sunmoon/nar_04f42ab796.mp3",

@@ -244,7 +244,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"엄마, 조심조심이요.\" 막내가 소곤소곤 속삭였어요.": {
   "t": "\"Mother, be careful, careful.\" the youngest whispered, psst, psst.",
   "c": [
-   "audio/el/wolf_goats/en/kid_da4d59b165.mp3",
+   "audio/el/wolf_goats/en/kid_da4d59b165_t1.mp3",
    "audio/el/wolf_goats/en/nar_53c8797aa5.mp3"
   ]
  },

@@ -78,7 +78,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The mouse put both hands together. \"Please, Lion, please!\"",
   "c": [
    "audio/el/lion_mouse/en/nar_810e3a83ee.mp3",
-   "audio/el/lion_mouse/en/mouse_944a7073d9.mp3"
+   "audio/el/lion_mouse/en/mouse_944a7073d9_t1.mp3"
   ]
  },
  "\"저는 작지만 이빨이 아주 튼튼하다고요!\"": {

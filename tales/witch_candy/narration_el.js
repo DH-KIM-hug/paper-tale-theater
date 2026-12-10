@@ -86,7 +86,7 @@ Object.assign(NARRATION_CLIPS, {
  "어? 맛있다! …오리 사탕이다!": "audio/el/witch_candy/kid_a7428226ad.mp3",
  "어? 맛있다! …물고기 사탕이다!": "audio/el/witch_candy/kid_e1911ac06f.mp3",
  "어? 맛있다! …개구리 사탕이다!": "audio/el/witch_candy/kid_a39cec70b7.mp3",
- "어? 맛있다! …호박 사탕이다!": "audio/el/witch_candy/kid_5a69a8f11f.mp3",
+ "어? 맛있다! …호박 사탕이다!": "audio/el/witch_candy/kid_5a69a8f11f_t1.mp3",
  "어? 맛있다! …박쥐 사탕이다!": "audio/el/witch_candy/kid_969c6e53db.mp3",
  "어? 맛있다! …초콜릿 사탕이다!": "audio/el/witch_candy/kid_9cb4bbae3e.mp3",
  "냠… 딸기 사탕이다!": "audio/el/witch_candy/kid_cd80dc60e2.mp3",
@@ -105,7 +105,7 @@ Object.assign(NARRATION_CLIPS, {
  "데굴데굴, 멈춰 줘요~!": "audio/el/witch_candy/kid_98fccc02cd.mp3",
  "꽥꽥… 어? 내 발이!": "audio/el/witch_candy/kid_1d6e44f84f.mp3",
  "하늘에서 수영이다!": "audio/el/witch_candy/kid_3971690f04.mp3",
- "개굴! 지붕까지 폴짝!": "audio/el/witch_candy/kid_9f6b618054.mp3",
+ "개굴! 지붕까지 폴짝!": "audio/el/witch_candy/kid_9f6b618054_t1.mp3",
  "내 배가 등불이 됐어!": "audio/el/witch_candy/kid_5378298b6d.mp3",
  "파닥파닥, 달님 안녕!": "audio/el/witch_candy/kid_1f96c33b23.mp3",
  "주르륵… 나 녹아요~": "audio/el/witch_candy/kid_5230604834.mp3",
@@ -152,7 +152,7 @@ Object.assign(NARRATION_CLIPS, {
  "보송보송… 간지러워! 히히!": "audio/el/witch_candy/kid_292f2704d7.mp3",
  "통, 통, 통! 키위 공처럼 길을 통통 튀어 갔어요.": "audio/el/witch_candy/nar_fd83831143.mp3",
  "뿅! 다현이한테 초록 악어 꼬리가 생겼어요!": "audio/el/witch_candy/name/8aa02c7a1c.mp3",
- "앙! 앙! 나는 악어다!": "audio/el/witch_candy/kid_460f7c1a04.mp3",
+ "앙! 앙! 나는 악어다!": "audio/el/witch_candy/kid_460f7c1a04_t1.mp3",
  "엉금엉금 기어가다 앙! 호박이가 깜짝 놀라 폴짝 뛰었어요.": "audio/el/witch_candy/nar_febaaa9a44.mp3",
  "뿅! 다현이가 청록 개구리가 됐어요!": "audio/el/witch_candy/name/cd65f52cff.mp3"
 });
@@ -169,7 +169,7 @@ Object.assign(VOICE_LINES, {
   "audio/el/witch_candy/witch_5586509ee3.mp3",
   "audio/el/witch_candy/cat_58fb241556.mp3",
   "audio/el/witch_candy/rabbit_c326a3a388.mp3",
-  "audio/el/witch_candy/bear_ef730ec70b.mp3",
+  "audio/el/witch_candy/bear_ef730ec70b_t1.mp3",
   "audio/el/witch_candy/fox_c0aae859b2.mp3"
  ],
  "happy_all": [
@@ -181,13 +181,13 @@ Object.assign(VOICE_LINES, {
   "audio/el/witch_candy/fox_c1852a3225.mp3"
  ],
  "ch_wow": [
-  "audio/el/witch_candy/rabbit_30985aa319.mp3",
+  "audio/el/witch_candy/rabbit_30985aa319_t1.mp3",
   "audio/el/witch_candy/bear_bfac5b53bf.mp3",
-  "audio/el/witch_candy/fox_266d892a30.mp3"
+  "audio/el/witch_candy/fox_266d892a30_t1.mp3"
  ],
  "ch_bubble": [
   "audio/el/witch_candy/rabbit_514962cde4.mp3",
-  "audio/el/witch_candy/bear_597c22dc10.mp3",
+  "audio/el/witch_candy/bear_597c22dc10_t1.mp3",
   "audio/el/witch_candy/fox_70e531ec06.mp3"
  ],
  "ch_metoo": [
@@ -202,7 +202,7 @@ Object.assign(VOICE_LINES, {
  ],
  "ch_black": [
   "audio/el/witch_candy/rabbit_a432a6a4f5.mp3",
-  "audio/el/witch_candy/bear_452233fe89.mp3",
+  "audio/el/witch_candy/bear_452233fe89_t1.mp3",
   "audio/el/witch_candy/fox_6cb669d73b.mp3"
  ],
  "ch_yuckyum": [

@@ -129,7 +129,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "꽥꽥… 어? 내 발이!": {
   "t": "Quack, quack... huh? My feet!",
-  "c": "audio/el/witch_candy/en/kid_84534689e7.mp3"
+  "c": "audio/el/witch_candy/en/kid_84534689e7_t1.mp3"
  },
  "뒤뚱뒤뚱, 호박이도 뒤뚱뒤뚱.": {
   "t": "Waddle, waddle, and Pumpkin the cat waddled too.",

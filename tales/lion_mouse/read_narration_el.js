@@ -73,7 +73,7 @@ Object.assign(NARRATION_CLIPS, {
  "다다다! 사자가 바람처럼 달리고, 생쥐는 갈기를 꼭 붙잡았어요.": "audio/el/lion_mouse/nar_57eb5c8401.mp3",
  "바람을 가르며 초원을 달려요! 신난다!": [
   "audio/el/lion_mouse/nar_626ec3a01d.mp3",
-  "audio/el/lion_mouse/mouse_0eefd0b6c3.mp3"
+  "audio/el/lion_mouse/mouse_0eefd0b6c3_t1.mp3"
  ],
  "둘은 깔깔, 하하 웃으며 초원을 한 바퀴 빙 돌았어요.": "audio/el/lion_mouse/nar_7830ecf6f0.mp3",
  "그날부터 사자와 생쥐는 둘도 없는 친구가 되었답니다.": "audio/el/lion_mouse/nar_1a285ce481.mp3",

@@ -170,7 +170,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "자, 같이 먹자.": {
   "t": "Here, let's share.",
-  "c": "audio/el/unicorn/en/kid_07f0f8b49b.mp3"
+  "c": "audio/el/unicorn/en/kid_07f0f8b49b_t1.mp3"
  },
  "다현이는 바구니를 열어 간식을 반으로 똑 나누었어요.": {
   "t": "Dahyun opened the basket and broke the snack, snap, right in half.",

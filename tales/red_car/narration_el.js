@@ -76,7 +76,7 @@ Object.assign(NARRATION_CLIPS, {
  "이현이는 빨간 자동차를 손에 꼭 쥐고 쌔근쌔근 잠들었어요.": "audio/el/red_car/name/8c5f7f6a4d.mp3"
 });
 Object.assign(VOICE_LINES, {
- "siren_police": "audio/el/red_car/police_36d0d98f96.mp3",
+ "siren_police": "audio/el/red_car/police_36d0d98f96_t1.mp3",
  "siren_fire": "audio/el/red_car/fire_bb3d9396ac.mp3",
  "siren_amb": "audio/el/red_car/amb_3c4d6c5078.mp3",
  "vroom": "audio/el/red_car/red_16141f6ae6.mp3",

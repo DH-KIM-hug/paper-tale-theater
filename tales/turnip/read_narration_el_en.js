@@ -142,7 +142,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"멍멍! 저도 힘이 아주 세요!\"": {
   "t": "Woof woof! I am very, very strong!",
-  "c": "audio/el/turnip/en/dog_b65c7a7a49.mp3"
+  "c": "audio/el/turnip/en/dog_b65c7a7a49_t1.mp3"
  },
  "강아지가 손녀 치마를 꼭 붙잡았어요. 영차!": {
   "t": "The puppy held the granddaughter's skirt tight. Heave-ho!",

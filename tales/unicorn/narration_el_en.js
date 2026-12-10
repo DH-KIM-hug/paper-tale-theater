@@ -150,7 +150,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "자, 같이 먹자.": {
   "t": "Here, let's share.",
-  "c": "audio/el/unicorn/en/kid_07f0f8b49b.mp3"
+  "c": "audio/el/unicorn/en/kid_07f0f8b49b_t1.mp3"
  },
  "말은 간식을 냠냠 맛있게 먹었어요.": {
   "t": "The horse munched the snack happily.",

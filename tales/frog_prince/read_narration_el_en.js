@@ -94,7 +94,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "기다려, 약속했잖아!": {
   "t": "Wait! You promised!",
-  "c": "audio/el/frog_prince/en/frog_2863801b15.mp3"
+  "c": "audio/el/frog_prince/en/frog_2863801b15_t1.mp3"
  },
  "개구리는 샘가에 혼자 남아 눈만 끔뻑끔뻑했어요.": {
   "t": "The frog was left all alone by the spring, blinking, blink, blink.",

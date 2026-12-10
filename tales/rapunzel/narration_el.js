@@ -53,15 +53,15 @@ Object.assign(NARRATION_CLIPS, {
  "마녀는 잘린 머리를 고리에 걸어 내려 주었어요.": "audio/el/rapunzel/nar_adc409ac38.mp3",
  "라푼젤은 여기 없다. 다시는 못 볼 거다. 자, 내려가라.": "audio/el/rapunzel/gothel_aa8463d154.mp3",
  "휘익~ 마법 바람이 왕자를 탑 아래 풀숲에 사뿐 내려놓았어요.": "audio/el/rapunzel/nar_ffa5b72846.mp3",
- "라푼젤… 어디로 갔을까.": "audio/el/rapunzel/prince_8fbc9c7e0b.mp3",
+ "라푼젤… 어디로 갔을까.": "audio/el/rapunzel/prince_8fbc9c7e0b_t1.mp3",
  "왕자는 슬픈 얼굴로 숲을 걷고 또 걸었어요.": "audio/el/rapunzel/nar_e1c5f8198d.mp3",
  "그때, 바람을 타고 노랫소리가 들려왔어요.": "audio/el/rapunzel/nar_27135d21b0.mp3",
- "이 노래는… 라푼젤!": "audio/el/rapunzel/prince_61cd899dc2.mp3",
+ "이 노래는… 라푼젤!": "audio/el/rapunzel/prince_61cd899dc2_t1.mp3",
  "왕자님! 찾아와 줬군요.": "audio/el/rapunzel/rap_0cfc97a8b4.mp3",
  "포기하지 않길 잘했어요. 이제 함께 가요.": "audio/el/rapunzel/prince_3933aea604.mp3",
  "두 사람은 손을 꼭 잡고 성으로 떠났어요.": "audio/el/rapunzel/nar_3aae7edfc4.mp3",
  "마녀 고텔은 텃밭으로 돌아갔어요.": "audio/el/rapunzel/nar_c1569bab25.mp3"
 });
 Object.assign(VOICE_LINES, {
- "hum": "audio/el/rapunzel/rap_fe82daa386.mp3"
+ "hum": "audio/el/rapunzel/rap_fe82daa386_t1.mp3"
 });

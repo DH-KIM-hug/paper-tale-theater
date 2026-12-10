@@ -308,7 +308,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"어? 이게 나야?\" 아기 오리는 하얀 백조였어요!": {
   "t": "\"Huh? Is that me?\" The duckling was a white swan!",
   "c": [
-   "audio/el/ugly_duckling/en/hero_2556c6b4f5.mp3",
+   "audio/el/ugly_duckling/en/hero_2556c6b4f5_t1.mp3",
    "audio/el/ugly_duckling/en/nar_5e566c3cbc.mp3"
   ]
  },

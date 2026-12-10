@@ -183,7 +183,7 @@ window.NARRATION_LOOK_CLIPS = Object.assign(window.NARRATION_LOOK_CLIPS || {}, {
     "audio/el/witch_candy/witch_5586509ee3.mp3",
     "audio/el/witch_candy/cat_58fb241556.mp3",
     "audio/el/witch_candy/rabbit_c326a3a388.mp3",
-    "audio/el/witch_candy/bear_ef730ec70b.mp3",
+    "audio/el/witch_candy/bear_ef730ec70b_t1.mp3",
     "audio/el/witch_candy/fox_c0aae859b2.mp3"
    ],
    "happy_all": [
@@ -200,8 +200,8 @@ window.NARRATION_LOOK_CLIPS = Object.assign(window.NARRATION_LOOK_CLIPS || {}, {
    "ghost_kid": "audio/el/witch_candy/look/Ab/en/kid_a79be8a8d1.mp3",
    "ghost_all": [
     "audio/el/witch_candy/look/Ab/en/kid_a79be8a8d1.mp3",
-    "audio/el/witch_candy/en/witch_8105509496.mp3",
-    "audio/el/witch_candy/en/cat_ce064ffee3.mp3",
+    "audio/el/witch_candy/en/witch_8105509496_t1.mp3",
+    "audio/el/witch_candy/en/cat_ce064ffee3_t1.mp3",
     "audio/el/witch_candy/en/rabbit_54a0fd2277.mp3",
     "audio/el/witch_candy/en/bear_824cdf0cda.mp3",
     "audio/el/witch_candy/en/fox_ef3ee711af.mp3"
@@ -210,9 +210,9 @@ window.NARRATION_LOOK_CLIPS = Object.assign(window.NARRATION_LOOK_CLIPS || {}, {
     "audio/el/witch_candy/look/Ab/en/kid_86186d73e4.mp3",
     "audio/el/witch_candy/en/witch_6e2efb473c.mp3",
     "audio/el/witch_candy/en/cat_8ee4f77b7f.mp3",
-    "audio/el/witch_candy/en/rabbit_8c3d1038b9.mp3",
-    "audio/el/witch_candy/en/bear_77ee3a4a4c.mp3",
-    "audio/el/witch_candy/en/fox_a17d7a8edf.mp3"
+    "audio/el/witch_candy/en/rabbit_8c3d1038b9_t1.mp3",
+    "audio/el/witch_candy/en/bear_77ee3a4a4c_t1.mp3",
+    "audio/el/witch_candy/en/fox_a17d7a8edf_t1.mp3"
    ]
   }
  }

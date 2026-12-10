@@ -112,7 +112,7 @@ const NARRATION_CLIPS = {
  "호랑이(엄마 흉내)": "audio/el/home/nar_58f73a334b.mp3",
  "오누이(꼭 안기)": "audio/el/home/nar_77aafb1be9.mp3",
  "나그네(걷기)": "audio/el/home/nar_7917b66934.mp3",
- "해님": "audio/el/home/nar_4db4777d9c.mp3",
+ "해님": "audio/el/home/nar_4db4777d9c_t1.mp3",
  "바람": "audio/el/home/nar_648a2e3d96.mp3",
  "바람(후!)": "audio/el/home/nar_8f15b7db00.mp3",
  "바람(지침)": "audio/el/home/nar_dc23a1be46.mp3",
