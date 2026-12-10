@@ -1560,11 +1560,11 @@
    ]
   },
   {
-   "text": "유령 흉내를 내며 마을을 한 바퀴 돌았어요. 하나도 안 무서워요, 다 웃고 있거든요.",
+   "text": "유령 흉내를 내며 마을을 한 바퀴 돌았어요.",
    "segs": [
     [
      "nar",
-     "유령 흉내를 내며 마을을 한 바퀴 돌았어요. 하나도 안 무서워요, 다 웃고 있거든요.",
+     "유령 흉내를 내며 마을을 한 바퀴 돌았어요.",
      "happy",
      "[warm, amused storytelling, marching rhythm, reassuring and smiling]"
     ]

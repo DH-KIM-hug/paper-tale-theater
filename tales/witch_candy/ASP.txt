@@ -100,3 +100,15 @@ kid_tf_kiwi: 0.6583
 kid_tf_croc: 0.795
 prop_candy_kiwi: 1.8595
 prop_candy_croc: 1.19
+kid_startle: 0.6167
+witch_startle: 0.65
+cat_startle: 0.6733
+rabbit_startle: 0.5767
+bear_startle: 0.6083
+fox_startle: 0.66
+kid_laugh: 0.6283
+witch_laugh: 0.695
+cat_laugh: 0.6917
+rabbit_laugh: 0.57
+bear_laugh: 0.6417
+fox_laugh: 0.67

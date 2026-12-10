@@ -1521,12 +1521,12 @@
    ]
   },
   {
-   "text": "유령 흉내를 내며 마을을 한 바퀴 돌았어요. 하나도 안 무서워요, 다 웃고 있거든요.",
-   "en": "They marched around the village pretending to be ghosts. Not scary at all, because everyone was laughing.",
+   "text": "유령 흉내를 내며 마을을 한 바퀴 돌았어요.",
+   "en": "They marched around the village pretending to be ghosts.",
    "segs": [
     [
      "nar",
-     "They marched around the village pretending to be ghosts. Not scary at all, because everyone was laughing.",
+     "They marched around the village pretending to be ghosts.",
      "happy"
     ]
    ]

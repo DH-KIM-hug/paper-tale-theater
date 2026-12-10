@@ -359,9 +359,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The witch, Pumpkin the cat and the friends, all with black lips...",
   "c": "audio/el/witch_candy/en/nar_c9875f9b9f.mp3"
  },
- "유령 흉내를 내며 마을을 한 바퀴 돌았어요. 하나도 안 무서워요, 다 웃고 있거든요.": {
-  "t": "They marched around the village pretending to be ghosts. Not scary at all, because everyone was laughing.",
-  "c": "audio/el/witch_candy/en/nar_122c2cd71d.mp3"
+ "유령 흉내를 내며 마을을 한 바퀴 돌았어요.": {
+  "t": "They marched around the village pretending to be ghosts.",
+  "c": "audio/el/witch_candy/en/nar_122c2cd71d_t1.mp3"
  },
  "자, 약속! 남은 사탕 다 나와라!": {
   "t": "Now, as promised! All the leftover candy, come on out!",

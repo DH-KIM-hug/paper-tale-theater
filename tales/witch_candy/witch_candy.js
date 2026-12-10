@@ -30,24 +30,28 @@
        호박이(기준 앉기 150): 두 눈 가운데 사이. 앉기 111 · nose 119 · reach 118 · waddle 97 · ghost 95 (두 발로 서면 앉기보다 키가 크다)
        토끼(기준 240, 귀 포함 다현이와 같은 키): 얼굴 폭 stand 250 · reach 250 · happy 245 · ghost 250
        곰(기준 230): 얼굴 폭(귀 빼고) stand 265 · reach 266 · happy 280 · ghost 265
-       여우(기준 230): 얼굴 폭(볼털 포함) stand 305 · reach 303 · happy 331 · ghost 300 */
+       여우(기준 230): 얼굴 폭(볼털 포함) stand 305 · reach 303 · happy 331 · ghost 300
+       startle·laugh(2026-12-10 새 그림, 8장 유령 행진 들킴·히히: 3/4 옆모습으로 왼쪽을 봄, 까만 입): 돌린 얼굴이라 머리카락·얼굴 폭은 줄어 보여서
+         돌려도 덜 줄어드는 눈 조각 세로 길이와 머리 높이(귀·모자 끝~턱)를 기준 자세와 견주고, 같은 배율로 나란히 놓은 사진으로 확인했다.
+         다현이 눈 22 : 서기 22.5 → 240 · 마녀 눈 15.5 : 15 → 360 · 호박이(유령 자세처럼 두 발로 섬) 머리 높이가 유령 자세와 같게 168, 웃음 165 ·
+         토끼 눈 25.5 : 24.5 → 234 · 곰 230 · 여우 230(여우 눈 조각은 작게 그려졌지만 머리 높이·얼굴 판 크기가 서기와 같다). 남자아이판(wc_kidb_*)도 같은 값 */
   const POSES = {
-    kid: ['stand', 'walk', 'yuck', 'reach', 'point', 'yum', 'ghost', 'tf_strawberry', 'tf_strawberry_ball', 'tf_duck', 'tf_fish', 'tf_frog_jump', 'tf_frog_sit', 'tf_pumpkin', 'tf_bat_up', 'tf_bat_down', 'tf_choco', 'tf_choco_flat', 'tf_kiwi', 'tf_croc'],
-    witch: ['stand', 'present', 'stir', 'magic', 'surprise', 'giggle', 'ghost'],
-    cat: ['sit', 'nose', 'reach', 'waddle', 'ghost'],
-    rabbit: ['stand', 'reach', 'happy', 'ghost'], bear: ['stand', 'reach', 'happy', 'ghost'], fox: ['stand', 'reach', 'happy', 'ghost'],
+    kid: ['stand', 'walk', 'yuck', 'reach', 'point', 'yum', 'ghost', 'tf_strawberry', 'tf_strawberry_ball', 'tf_duck', 'tf_fish', 'tf_frog_jump', 'tf_frog_sit', 'tf_pumpkin', 'tf_bat_up', 'tf_bat_down', 'tf_choco', 'tf_choco_flat', 'tf_kiwi', 'tf_croc', 'startle', 'laugh'],
+    witch: ['stand', 'present', 'stir', 'magic', 'surprise', 'giggle', 'ghost', 'startle', 'laugh'],
+    cat: ['sit', 'nose', 'reach', 'waddle', 'ghost', 'startle', 'laugh'],
+    rabbit: ['stand', 'reach', 'happy', 'ghost', 'startle', 'laugh'], bear: ['stand', 'reach', 'happy', 'ghost', 'startle', 'laugh'], fox: ['stand', 'reach', 'happy', 'ghost', 'startle', 'laugh'],
   };
   const HT = {
-    wc_kid_stand: 230, wc_kid_walk: 224, wc_kid_yuck: 226, wc_kid_reach: 215, wc_kid_point: 229, wc_kid_yum: 230, wc_kid_ghost: 232,
+    wc_kid_stand: 230, wc_kid_walk: 224, wc_kid_yuck: 226, wc_kid_reach: 215, wc_kid_point: 229, wc_kid_yum: 230, wc_kid_ghost: 232, wc_kid_startle: 240, wc_kid_laugh: 240,
     wc_kid_tf_strawberry: 233, wc_kid_tf_strawberry_ball: 173, wc_kid_tf_duck: 219, wc_kid_tf_fish: 204, wc_kid_tf_frog_jump: 209, wc_kid_tf_frog_sit: 219, wc_kid_tf_kiwi: 217, wc_kid_tf_croc: 221,
     wc_kid_tf_pumpkin: 232, wc_kid_tf_bat_up: 194, wc_kid_tf_bat_down: 194, wc_kid_tf_choco: 229, wc_kid_tf_choco_flat: 152,
-    wc_witch_stand: 368, wc_witch_present: 365, wc_witch_stir: 356, wc_witch_surprise: 365, wc_witch_giggle: 355, wc_witch_ghost: 373,
+    wc_witch_stand: 368, wc_witch_present: 365, wc_witch_stir: 356, wc_witch_surprise: 365, wc_witch_giggle: 355, wc_witch_ghost: 373, wc_witch_startle: 360, wc_witch_laugh: 360,
     wc_witch_magic: 356,   // 마법으로 젓기(2026-10-29 새 그림): 민트 머리 폭 345/600 → stand(334/600, 368)과 같은 머리 폭
     wc_ghost: 160,         // 진짜 유령(8장 행진 맨 뒤에 몰래) — 몸통 폭이 유령 흉내 다현이(머리 폭 119)의 1.3배쯤
-    wc_cat_sit: 150, wc_cat_nose: 140, wc_cat_reach: 141, wc_cat_waddle: 172, wc_cat_ghost: 175,
-    wc_rabbit_stand: 240, wc_rabbit_reach: 240, wc_rabbit_happy: 245, wc_rabbit_ghost: 240,
-    wc_bear_stand: 230, wc_bear_reach: 229, wc_bear_happy: 218, wc_bear_ghost: 230,
-    wc_fox_stand: 230, wc_fox_reach: 232, wc_fox_happy: 212, wc_fox_ghost: 234,
+    wc_cat_sit: 150, wc_cat_nose: 140, wc_cat_reach: 141, wc_cat_waddle: 172, wc_cat_ghost: 175, wc_cat_startle: 168, wc_cat_laugh: 165,
+    wc_rabbit_stand: 240, wc_rabbit_reach: 240, wc_rabbit_happy: 245, wc_rabbit_ghost: 240, wc_rabbit_startle: 234, wc_rabbit_laugh: 234,
+    wc_bear_stand: 230, wc_bear_reach: 229, wc_bear_happy: 218, wc_bear_ghost: 230, wc_bear_startle: 230, wc_bear_laugh: 230,
+    wc_fox_stand: 230, wc_fox_reach: 232, wc_fox_happy: 212, wc_fox_ghost: 234, wc_fox_startle: 230, wc_fox_laugh: 230,
     /* 소품(PLAN §3-1 비율, 다현이 머리 폭 ≈ 119px): 솥 그림 높이 200(솥 입 지름 ≈ 136), 장작 폭 = 솥 입 지름 */
     wc_prop_cauldron: 200, wc_prop_firewood: 70, wc_prop_flame_small: 46, wc_prop_flame_big: 86, wc_prop_ladle: 120, wc_prop_invite: 58, wc_prop_candy_jar: 110, wc_prop_plate_white: 80,
     wc_prop_table: 150, wc_prop_smoke_puff: 200, wc_prop_sparkle_pop: 170, wc_prop_pumpkin_lantern: 62, wc_prop_bat_sil: 26, wc_prop_bunting: 70, wc_prop_web: 90,
@@ -64,6 +68,8 @@
     wc_rabbit_stand: .5017, wc_rabbit_reach: .6483, wc_rabbit_happy: .605, wc_rabbit_ghost: .5917,
     wc_bear_stand: .5317, wc_bear_reach: .7833, wc_bear_happy: .6583, wc_bear_ghost: .635,
     wc_fox_stand: .6467, wc_fox_reach: .8933, wc_fox_happy: .7633, wc_fox_ghost: .77,
+    wc_kid_startle: .6167, wc_witch_startle: .65, wc_cat_startle: .6733, wc_rabbit_startle: .5767, wc_bear_startle: .6083, wc_fox_startle: .66,   // 2026-12-10 들킴 놀람
+    wc_kid_laugh: .6283, wc_witch_laugh: .695, wc_cat_laugh: .6917, wc_rabbit_laugh: .57, wc_bear_laugh: .6417, wc_fox_laugh: .67,   // 2026-12-10 히히(활짝 웃음)
     wc_prop_invite: .965, wc_prop_pumpkin_lantern: 1.0117, wc_prop_bunting: 4.1667, wc_prop_web: .9717, wc_prop_bat_sil: 2.1327, wc_prop_cauldron: 1.1133, wc_prop_firewood: 1.6605,
     wc_prop_flame_small: .765, wc_prop_flame_big: .7467, wc_prop_smoke_puff: 1.115, wc_prop_pot_flat: 2.3077, wc_prop_pot_swirl: 1.0167, wc_prop_shelf_box: 1.9231, wc_prop_shelf_cell: 1.0133,
     wc_prop_ing_snot: .8417, wc_prop_ing_firetruck: 1.3433, wc_prop_ing_ladybug: 1.0483, wc_prop_ing_fart: 1.1683, wc_prop_ing_duck: 1.0583, wc_prop_ing_poo: 1.0583, wc_prop_ing_stink: .5933,
@@ -90,6 +96,7 @@
     wc_kid_tf_duck: 'right', wc_kid_tf_fish: 'right', wc_kid_tf_frog_jump: 'right', wc_kid_tf_frog_sit: 'front', wc_kid_tf_kiwi: 'front', wc_kid_tf_croc: 'right', wc_kid_tf_pumpkin: 'front', wc_kid_tf_bat_up: 'right', wc_kid_tf_bat_down: 'right', wc_kid_tf_choco: 'front', wc_kid_tf_choco_flat: 'front',
     wc_witch_stand: 'left', wc_witch_present: 'left', wc_witch_stir: 'right', wc_witch_surprise: 'front', wc_witch_giggle: 'left', wc_witch_ghost: 'right', wc_witch_magic: 'left', wc_ghost: 'left',
     wc_cat_sit: 'left', wc_cat_nose: 'left', wc_cat_reach: 'left', wc_cat_waddle: 'right', wc_cat_ghost: 'right' };
+  ['kid', 'witch', 'cat', 'rabbit', 'bear', 'fox'].forEach(w => { NAT[`wc_${w}_startle`] = 'left'; NAT[`wc_${w}_laugh`] = 'left'; });   // 들킴 놀람·히히(2026-12-10): 모두 왼쪽(줄 뒤 유령 쪽)을 보고 그렸다
   ['rabbit', 'bear', 'fox'].forEach(w => { NAT[`wc_${w}_stand`] = 'right'; NAT[`wc_${w}_reach`] = 'left'; NAT[`wc_${w}_happy`] = 'front'; NAT[`wc_${w}_ghost`] = 'right'; });
 
   const COL = { r: '#E04B3C', y: '#F2C94E', b: '#3A6FD8', blue: '#3A6FD8', teal: '#2A9D8F', lime: '#A8CF45', g: '#6FB94A', orange: '#F28C28', green: '#6FB94A', purple: '#7A5AA6', brown: '#6B4A32', black: '#1A1410', water: '#D9E4EE' };
@@ -125,7 +132,7 @@
     E1: "자, 저어 보자. 뽀글뽀글…", E2: "펑! 솥에서 사탕이 퐁퐁 튀어나왔어요.", E3: "먼저 먹어 봐.", E4: "콧물로 만든 건데… 으웩…",
     F1: "히히, 핼러윈 마법이야!", F2: "나도 하고 싶다!", F4: "뿅! 다현이는 다시 원래대로 돌아왔어요.",
     G1: "마지막 주문은 빨강, 노랑, 파랑! 세 가지를 넣어 보자.", G2: "전부 다요?", G3: "이번엔 빨강, 노랑, 파랑 다 넣어요! 톡 눌러요.", G4: "하나, 둘, 셋! 색을 전부 섞으면…", G5: "뽀글뽀글… 펑!", G6: "까만 사탕이 나왔어요!", G7: "까맣다!",
-    H1: "어? 입이 까매졌다! 유령 사탕이다~", H2: "오~~우~~", H3: "히히, 나도!", H4: "마녀도, 호박이도, 친구들도 까만 입술로…", H5: "유령 흉내를 내며 마을을 한 바퀴 돌았어요. 하나도 안 무서워요, 다 웃고 있거든요.",
+    H1: "어? 입이 까매졌다! 유령 사탕이다~", H2: "오~~우~~", H3: "히히, 나도!", H4: "마녀도, 호박이도, 친구들도 까만 입술로…", H5: "유령 흉내를 내며 마을을 한 바퀴 돌았어요.",
     I1: "자, 약속! 남은 사탕 다 나와라!", I2: "솥에서 사탕이 퐁퐁퐁 쏟아졌어요. 모두 하나씩… 마녀는 두 개!", I3: "히히, 나는 두 개!", I4: "으웩!… 어? 맛있다!", I5: "뿅, 뿅, 뿅! 딸기, 개구리, 오리, 박쥐, 물고기, 호박… 다 같이 변신!",
     I6: "뿅! 모두 원래대로.", I7: "다현이 덕분에 사탕이 가득! 내년에도 같이 섞자.", I8: "네! 다음엔 다른 색으로요!", I9: "사탕 마녀를 톡 눌러 인사해요.", I10: "해피 핼러윈! 오~우~!",
     NTF: { strawberry: "뿅! 다현이가 빨간 딸기가 됐어요!", duck: "뿅! 다현이 발이 오리발이 됐어요!", fish: "뿅! 다현이한테 물고기 꼬리가 생겼어요!", frog: "뿅! 다현이가 청록 개구리가 됐어요!", kiwi: "뿅! 다현이가 동그란 연두 키위가 됐어요!", croc: "뿅! 다현이한테 초록 악어 꼬리가 생겼어요!", pumpkin: "뿅! 다현이의 볼이랑 배가 호박처럼 환해졌어요!", bat: "뿅! 다현이 등에 박쥐 날개가 돋았어요!", choco: "뿅! 다현이 입에 초콜릿 수염이 났어요!" },
@@ -135,7 +142,7 @@
   const eum = w => ((w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? '이에요' : '예요');
 
   /* ================= 자리표시(그림이 없을 때) ================= */
-  const WORD = { kid: '다현이', witch: '마녀', cat: '호박이', rabbit: '토끼', bear: '곰', fox: '여우', stand: '서기', walk: '걷기', yuck: '으엑', reach: '뻗기', point: '가리키기', yum: '냠', ghost: '유령', tf: '변신', strawberry: '딸기', ball: '공', duck: '오리', fish: '물고기', frog: '개구리', jump: '점프', sit: '앉기', pumpkin: '호박', bat: '박쥐', up: '위', down: '아래', choco: '초콜릿', flat: '납작', present: '가리키기', stir: '젓기', magic: '마법', surprise: '놀람', giggle: '웃음', nose: '코 막기', waddle: '뒤뚱', happy: '활짝' };
+  const WORD = { kid: '다현이', witch: '마녀', cat: '호박이', rabbit: '토끼', bear: '곰', fox: '여우', stand: '서기', walk: '걷기', yuck: '으엑', reach: '뻗기', point: '가리키기', yum: '냠', ghost: '유령', tf: '변신', strawberry: '딸기', ball: '공', duck: '오리', fish: '물고기', frog: '개구리', jump: '점프', sit: '앉기', pumpkin: '호박', bat: '박쥐', up: '위', down: '아래', choco: '초콜릿', flat: '납작', present: '가리키기', stir: '젓기', magic: '마법', surprise: '놀람', giggle: '웃음', nose: '코 막기', waddle: '뒤뚱', happy: '활짝', startle: '들킴', laugh: '히히' };
   const nameOf = f => f.replace(/^wc_(kid|witch|cat|rabbit|bear|fox|prop|bg|fg|cut)_/, (m, a) => (WORD[a] || a) + ' ').split('_').map(w => WORD[w] || w).join(' ').replace(/^ing /, '').trim();
   const WHOCOL = { kid: '#F3D9B8', witch: '#8B5A7E', cat: '#E8A14E', rabbit: '#F4F6FA', bear: '#B0713E', fox: '#E8703A' };
   function placeholder(T, parent, f, w, h) {
@@ -700,31 +707,144 @@
       await sayRec(sn && po ? S.C3 : sn ? S.C3s : S.C3p, 1600);
       kid.look('stand', 'left');
     };
-    /* 진짜 유령(2026-10-29 사용자: '다들 유령 흉내를 내며 도는데 사실 뒤에 진짜 유령이 같이 움직이고 있어'): 행진 줄 맨 뒤에 몰래 붙어
-       둥실둥실 따라간다(아이들은 모름, 대사 없음). 그림 그대로(반투명 아님). 마지막 행진 끝에 한 번 뒤돌아보고 뿅 사라진다(효과음만) */
+    /* 진짜 유령(2026-10-29 첫 기획 → 2026-12-10 사용자 확정 '그림 만들어서 진행하기', 톡톡팝업동화 v6 흐름을 2D 로 옮김)
+       ① 몰래 등장: 처음엔 없다. 행진 도중 맨 뒤 사람 뒤에 살며시 나타난다(팔랑 소리만, 놀람 소리 없음). 화면 안에서 나타나게 줄 끝이 화면에 있을 때.
+       ② 따라 하기: 줄의 통통 걸음을 같이 하다가 마지막 두 사람(곰·여우) 사이로 한 번 빼꼼 → 맨 뒤 여우가 고개를 돌리면 쏙 숨는다(여우는 못 보고 다시 앞).
+       ③ 들킴: 줄 끝에서 모두 뒤돌아본다(startle 그림, 왼쪽 = 유령 쪽). 쿵, 살짝 당기는 카메라, 작은 흔들림.
+       ④ 히히: 유령이 웃고(실로폰·방울 소리, 새 목소리 없음) 모두 활짝 웃는 자세(laugh, 까만 입 그대로)로 통통.
+       ⑤ 마을 날기: 오른쪽 가로등 한 바퀴 → 창문 앞 → 지붕 위 → 달 앞 한 바퀴(거리 배경 그림에서 잰 자리), 휙휙 소리, 카메라가 따라간다.
+       ⑥ 뿅: 반짝이며 사라진다. 놀이(두 바퀴)와 읽어 주기(한 바퀴, 짧게)가 같은 함수를 쓴다. tok.dead(장면이 바뀜)면 멈추고 유령을 다시 보이지 않는다 */
     const ghost = mk(T, { a: ['wc_ghost', HT.wc_ghost] }); hide(ghost);
     let ghostBob = null;
-    const ghostJoin = (x, y, s) => {
-      put(T, ghost, x, y - 34 * s, { look: 'a', s });
-      if (ghostBob) ghostBob.cancel();
-      ghostBob = ghost.body.animate([{ translate: '0 0', rotate: '-4deg' }, { translate: '0 -12px', rotate: '4deg' }, { translate: '0 0', rotate: '-4deg' }], { duration: 1400, iterations: Infinity });
-      return ghost;
+    const GS = .9, GY = FL - 34 * GS, GSP = 70;   // 행진 크기, 유령이 뜬 높이(그림 아래 끝), 줄 간격
+    const gStop = () => { if (ghostBob) { ghostBob.forEach(n => n.cancel()); ghostBob = null; } };
+    const gBob = walk => {   // walk: 줄과 같은 통통 걸음(0.5초에 한 걸음) / 아니면 둥실둥실
+      gStop();
+      ghostBob = walk ? [ghost.body.animate([{ translate: '0 0' }, { translate: '0 -10px' }], { duration: 250, iterations: Infinity, direction: 'alternate', easing: 'ease-out' }),
+        ghost.body.animate([{ rotate: '-5deg' }, { rotate: '5deg' }], { duration: 500, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })]
+        : [ghost.body.animate([{ translate: '0 0', rotate: '-4deg' }, { translate: '0 -12px', rotate: '4deg' }, { translate: '0 0', rotate: '-4deg' }], { duration: 1400, iterations: Infinity })];
     };
-    const ghostBye = async () => {
-      if (!shown(ghost)) return;
-      await sleep(300);
-      cue(['theremin_wobble', 'whistle_wobble'], .45);
+    const gHide = () => { gStop(); ghost.body.getAnimations().forEach(n => n.cancel()); ghost.pos.getAnimations().forEach(n => n.cancel()); hide(ghost); };
+    const gCY = () => ghost.y - HT.wc_ghost * (ghost.scale || 1) / 2;   // 유령 그림 가운데 y
+    /* 줄 층 순서: 뒤에서부터 놓되(맨 앞 다현이가 맨 위) 작은 호박이는 마녀 앞 층(마녀 치마에 다 가려지던 것, 2026-12-10) */
+    const lineZ = list => { const w = list.indexOf(witch), c = list.indexOf(cat); if (w >= 0 && c >= 0 && witch.pos.parentNode === T.world) T.world.insertBefore(cat.pos, witch.pos.nextSibling); };
+    /* 줄 통통 걸음(유령 흉내 자세는 엔진 걸음이 꺼져 있어 동화가 준다) + 걸음 소리 */
+    const marchBob = list => {
+      const an = list.map(a => a.body.animate([{ translate: '0 0' }, { translate: '0 -9px' }], { duration: 250, iterations: Infinity, direction: 'alternate', easing: 'ease-out' }));
+      const st = setInterval(() => cue('step_wood', .25), 500);
+      return () => { an.forEach(n => n.cancel()); clearInterval(st); };
+    };
+    /* 줄 걷기: segs = [{ to: 맨 앞 x, g: 유령, cam: 세로 시점 }] 를 같은 빠르기로 잇는다.
+       g: 'appear' 몰래 나타남 · 'follow' 맨 뒤 따라감 · 'peek' 마지막 두 사람 사이로 올라와 빼꼼 · 'gap' 빼꼼한 채 · 'duck' 맨 뒤가 돌아보면 쏙 · 'rise' 다시 뒤로
+       cam(세로만): 'lead' 맨 앞 · 'tail' 맨 뒤와 유령 · 'gap' 마지막 두 사람과 유령 */
+    async function paradeWalk(all, segs, speed, tok) {
+      const n = all.length, tail = all[n - 1];
+      const tx = x => x - (n - 1) * GSP, gx = x => tx(x) - 90, gapX = x => tx(x) + GSP / 2;
+      const stop = marchBob(all);
+      try {
+        for (const sg of segs) {
+          if (tok.dead) return;
+          const x0 = all[0].x, d = Math.max(250, Math.round(Math.abs(sg.to - x0) / speed)), g = sg.g || (shown(ghost) ? 'follow' : '');
+          const jobs = all.map((a, i) => a.move(sg.to - i * GSP, a.y, d, 'linear'));
+          if (g === 'appear') {
+            put(T, ghost, gx(x0), GY, { look: 'a', to: 'right', s: GS }); T.world.insertBefore(ghost.pos, tail.pos);   // 줄 맨 뒤 사람보다 뒤 층
+            gBob(true); cue('wing_flap_2', .18); setTimeout(() => cue('paper_up', .16), 300);
+            ghost.pos.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1200, easing: 'ease-in' });
+            ghost.body.animate([{ scale: '.5' }, { scale: '1' }], { duration: 1200, easing: 'ease-out' });
+            jobs.push(ghost.move(gx(sg.to), GY, d, 'linear'));
+          } else if (g === 'follow' || g === 'rise') jobs.push(ghost.move(gx(sg.to), GY, d, g === 'rise' ? 'ease-in-out' : 'linear'));
+          else if (g === 'peek') { setTimeout(() => cue('slide_up', .2), d * .4); jobs.push(ghost.move(gapX(sg.to), GY - 95, d, 'ease-in-out')); }
+          else if (g === 'gap') jobs.push(ghost.move(gapX(sg.to), GY - 95, d, 'linear'));
+          else if (g === 'duck') {
+            tail.body.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(-1)', offset: .15 }, { transform: 'scaleX(-1)', offset: .6 }, { transform: 'scaleX(1)' }], { duration: Math.max(700, d), easing: 'ease-in-out' });   // 여우가 뒤돌아봤다가(못 봄) 이 구간 안에 다시 앞을 본다 → 다음 구간(rise)에서 유령이 다시 올라온다
+            const q = Math.min(260, d / 3);
+            cue('slide_down', .3);
+            setTimeout(() => { if (!tok.dead) { T.pop(tx(x0) + speed * 450, FL - 250, '?', '#5A3F7A'); cue('whistle_wobble', .25); } }, 450);
+            jobs.push((async () => { await ghost.move(tx(x0) + speed * q, GY + 40, q, 'ease-out'); await ghost.move(tx(sg.to), GY + 40, d - q, 'linear'); })());   // 맨 뒤 사람 바로 뒤로 낮게 쏙
+          }
+          if (sg.cam === 'lead') see([[sg.to - 90, sg.to + 70]], null, d);
+          else if (sg.cam === 'tail') see([[(shown(ghost) || g === 'appear' ? gx(sg.to) : tx(sg.to)) - 75, tx(sg.to) + 60]], null, d);
+          else if (sg.cam === 'gap') see([[tx(sg.to) - 70, tx(sg.to) + GSP + 70]], null, d);
+          await Promise.all(jobs);
+        }
+      } finally { stop(); }
+    }
+    /* ③ 들킴: 모두 뒤돌아보며 놀람 + 쿵 + 살짝 당기는 카메라 + 작은 흔들림 */
+    async function paradeCaught(all, tok) {
+      if (tok.dead) return;
+      const n = all.length;
+      gBob(false);
+      cue(['drum', 'boom'], .6); setTimeout(() => cue('whistle_up', .3), 150);   // 쿵(북 둥) + 휘슬
+      all.forEach(a => a.look('startle', 'left')); all.forEach((a, i) => setTimeout(() => a.hop(12, 260), i * 40));
+      T.shake();
+      const L = ghost.x - 80, R = all[Math.max(0, n - 2)].x + 60, R2 = all[Math.max(0, n - 3)].x + 60, z = 1.1;   // 세로: 유령~곰은 꼭, 토끼는 되도록
+      if (isP()) { const v = seeAt([[L, R]], [[L, R2]], {}, z); camC = v.c; camZ = z; lastSee = [[[L, R]], [[L, R2]], {}]; T.camTo(camC, 300, z, 320); }   // 세로: 유령~토끼는 꼭, 옆 인물이 반만 걸리지 않게(seeAt)
+      else T.camTo(Math.min(Math.max((L + all[0].x + 60) / 2, 500 / z), 1000 - 500 / z), 300, z, 320);
+      await sleep(1500);
+    }
+    /* ④ 히히: 유령이 웃고, 모두 활짝 웃는 자세로 통통 */
+    async function paradeGiggle(all, tok) {
+      if (tok.dead) return;
+      cue('giggle_xylo', .6); setTimeout(() => cue(['ding_glock', 'bell'], .35), 380);
+      T.pop(ghost.x, gCY() - 90, tr('히히!'), '#7A5AA6');
+      ghost.body.animate([{ rotate: '0deg' }, { rotate: '-12deg' }, { rotate: '12deg' }, { rotate: '-10deg' }, { rotate: '0deg' }], { duration: 900 });
+      ghost.hop(20, 420);
+      await sleep(550);
+      if (tok.dead) return;
+      all.forEach((a, i) => { a.look(POSES.kid.includes('laugh') ? 'laugh' : 'ghost', 'left'); setTimeout(() => a.hop(16, 340), i * 90); });
+      cue('pop', .35); setTimeout(() => cue('giggle_xylo', .35), 500);
+      if (isP()) { const n = all.length, v = seeAt([[ghost.x - 80, all[Math.max(0, n - 2)].x + 60]], [[ghost.x - 80, all[Math.max(0, n - 3)].x + 60]], {}, 1); camC = v.c; camZ = 1; T.camTo(camC, 280, 1, 700); } else T.camTo(500, 280, 1, 700);
+      await sleep(1300);
+    }
+    /* ⑤ 마을 날기: 거리 배경(1600×902 → 무대 x = -40 + px × .675, y = -24 + px × .675)에서 잰 자리.
+       오른쪽 가로등 등불 (834, 262) · 창문 줄 y 255~307 (x 958·780·708·601·426·311·142) · 지붕 마루 y 185~210 · 달 (886, 50) 반지름 64 */
+    const ring = (cx, cy, r, a0, a1, k = 10) => Array.from({ length: k + 1 }, (_, i) => { const t = (a0 + (a1 - a0) * i / k) * Math.PI / 180; return [cx + r * Math.cos(t), cy - r * Math.sin(t)]; });
+    const FLY = [
+      { pts: [[540, 330], [700, 285], ...ring(834, 262, 88, 180, -180, 12)], ms: 2300, s: .85, snd: 'whoosh' },     // 길 위로 날아올라 오른쪽 가로등을 한 바퀴
+      { pts: [[720, 270], [600, 262], [480, 282], [380, 300], [290, 280], [170, 290]], ms: 1600, s: .82, snd: 'whoosh' },   // 창문 앞을 지나 왼쪽으로
+      { pts: [[200, 175], [330, 140], [470, 155], [610, 140], [760, 150]], ms: 1300, s: .78, snd: 'slide_up' },   // 지붕 위로
+      { pts: ring(886, 112, 48, 180, -180, 12), ms: 1300, s: .75, snd: 'whoosh' },                                   // 달 앞에서 한 바퀴
+    ];
+    async function flyLeg(pts, dur, s1, tok) {
+      if (tok.dead) return;
+      const s0 = ghost.scale || GS, all = [[ghost.x, gCY()], ...pts], Ls = [0];
+      for (let i = 1; i < all.length; i++) Ls.push(Ls[i - 1] + Math.hypot(all[i][0] - all[i - 1][0], all[i][1] - all[i - 1][1]));
+      const tot = Ls[Ls.length - 1] || 1; let f = ghost.flip;
+      const kf = all.map((p, i) => {
+        const q = all[Math.min(i + 1, all.length - 1)], o = all[Math.max(i - 1, 0)], dx = q[0] - o[0];
+        if (i > 0 && Math.abs(dx) > 4) f = dx > 0 ? -1 : 1;   // 유령 그림은 왼쪽을 본다: 오른쪽으로 갈 때 뒤집는다
+        const s = s0 + (s1 - s0) * Ls[i] / tot;
+        return { transform: `translate(${p[0]}px,${p[1] + HT.wc_ghost * s / 2}px) scale(${f * s},${s})`, offset: Ls[i] / tot };
+      });
+      const last = all[all.length - 1];
+      if (isP()) see([[last[0] - 80, last[0] + 80]], null, dur);
+      else { const z = 1.08; T.camTo(Math.min(Math.max(last[0], 500 / z), 1000 - 500 / z), Math.min(Math.max(last[1] + 60, 280 / z), 560 - 280 / z), z, dur); }
+      ghost.pos.removeAttribute('transform');
+      const an = ghost.pos.animate(kf, { duration: dur, easing: 'linear', fill: 'forwards' });
+      try { await an.finished; } catch (e) { /* 취소 */ }
+      ghost.flip = f; ghost.scale = s1; ghost.place(last[0], last[1] + HT.wc_ghost * s1 / 2); an.cancel();
+    }
+    async function ghostFly(tok, k = 1) {
+      if (tok.dead || !shown(ghost)) return;
+      gBob(false); T.world.appendChild(ghost.pos);   // 날 때는 모두보다 앞 층(줄 뒤에 숨어 있던 층에서 나온다)
+      for (const lg of FLY) { if (tok.dead) return; cue(lg.snd, .45); if (lg.snd !== 'whoosh') setTimeout(() => cue('whoosh', .35), lg.ms * .5); await flyLeg(lg.pts, Math.round(lg.ms * k), lg.s, tok); }
+    }
+    /* ⑥ 뿅 반짝 사라짐 */
+    async function ghostPoof(tok) {
+      if (tok.dead || !shown(ghost)) { gHide(); return; }
+      const cx = ghost.x, cy = gCY();
+      cue('pop', .7); cue('sparkle', .6); setTimeout(() => cue('chime_up', .4), 120);
+      const g = T.el('g', { 'pointer-events': 'none', filter: 'url(#pp)' }, T.fx); pic(T, g, 'wc_prop_sparkle_pop', cx, cy, 170);
+      g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 50%';
+      g.animate([{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1)', opacity: 1, offset: .35 }, { transform: 'scale(1.3)', opacity: 0 }], { duration: 950, easing: 'ease-out' }).finished.then(() => g.remove(), () => g.remove());
+      T.pop(cx, cy - 70, tr('뿅!'), '#F28C28');
+      gStop();
       ghost.body.style.transformBox = 'fill-box'; ghost.body.style.transformOrigin = '50% 50%';
-      await ghost.body.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(-1)', offset: .3 }, { transform: 'scaleX(-1)', offset: .7 }, { transform: 'scaleX(1)' }], { duration: 1100, easing: 'ease-in-out' }).finished;   // 한 번 뒤돌아보고
-      /* 화면 가운데로 다가오며 커지다가 화면 밖으로 나가듯 사라진다(2026-10-29 사용자) */
-      if (ghostBob) { ghostBob.cancel(); ghostBob = null; }
-      const sc = ghost.scale || 1, tx = isP() ? camC : 500, ty = 280;   // 지금 보이는 화면 가운데로
-      const dx = (tx - ghost.x) / sc, dy = (ty - (ghost.y - ghost.h * sc / 2)) / sc;
-      cue('whoosh', .5); cue(['theremin_wobble', 'whistle_wobble'], .4);
-      await ghost.body.animate([{ transform: 'translate(0px, 0px) scale(1)', opacity: 1 }, { transform: `translate(${dx * .7}px, ${dy * .7}px) scale(3)`, opacity: 1, offset: .6 }, { transform: `translate(${dx}px, ${dy}px) scale(9)`, opacity: 0 }], { duration: 1300, easing: 'ease-in', fill: 'forwards' }).finished;
-      cue('pop', .5); cue('sparkle', .4);
-      hide(ghost); ghost.body.getAnimations().forEach(n => n.cancel()); if (ghostBob) { ghostBob.cancel(); ghostBob = null; }
-    };
+      try { await ghost.body.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.25)', opacity: 1, offset: .35 }, { transform: 'scale(0)', opacity: 0 }], { duration: 420, easing: 'ease-in', fill: 'forwards' }).finished; } catch (e) { /* 취소 */ }
+      gHide(); ghost.body.style.transformBox = 'view-box'; ghost.body.style.transformOrigin = '0 0';
+      await sleep(600);
+      if (!isP()) T.camTo(500, 280, 1, 700);
+    }
     /* 유령 사탕은 흰 접시 위(PLAN §6 검정 사탕 대비): 솥 위에 접시째 떠오른다 */
     function ghostPlate() {
       const pos = T.el('g', { 'pointer-events': 'none' }, T.world), cx = POT.cx, cy = POT.cy - 70;
@@ -853,20 +973,26 @@
       return null;
     };
     const stepTimer = () => { const id = setInterval(() => cue('step_wood', .25), 500); rs.stops.push(() => clearInterval(id)); return () => clearInterval(id); };
-    /* 읽어 주기 8장 마을 행진: 한 줄이 오른쪽 밖으로 나갔다가 왼쪽 밖에서 다시 들어와 두 바퀴, 맨 뒤 진짜 유령은 끝에 인사하고 사라진다 */
-    async function march2(list) {
-      const sp = 70, x0 = list[0].x, ys = list.map(a => a.y), s = .9, st = stepTimer();
-      const gx = x => x - list.length * sp - 20, offR = 1100 + list.length * sp + 60, offL = -100;
-      const go = (from, to, ms) => Promise.all([...list.map((a, i) => a.move(to - i * sp, ys[i], ms, 'linear')), ghost.move(gx(to), ghost.y, ms, 'linear')]);
-      cue(['theremin_wobble', 'whistle_wobble'], .35);
-      see([[x0 - 90, x0 + 70]], null, 0); setTimeout(() => follow(500, 2400, null, 180), 500);   // 세로: 맨 앞에서 시작해 가운데로(줄이 화면을 지나간다)
-      await go(x0, offR, 5200);
-      list.forEach((a, i) => put(T, a, offL - i * sp, ys[i], { look: 'ghost', to: 'right', s })); ghostJoin(gx(offL), FL, s);
-      cue(['theremin_wobble', 'whistle_wobble'], .35);
-      await go(offL, 780, 3600); st();
-      see([ghost], null, 700);   // 끝에 진짜 유령이 뒤돌아보는 것이 보이게
-      await ghostBye();
-    }
+    /* 읽어 주기 8장 마을 행진(2026-12-10, 놀이와 같은 흐름을 한 바퀴로 짧게): set 이 거리에 줄을 세우고(유령 없음) → cut:parade →
+       parade:go 가 한 바퀴(몰래 등장·빼꼼·쏙)를 시작해 두고 기다리지 않는다(그동안 '마을을 한 바퀴' 낭독) → parade:caught 가 걷기 끝을 기다려 들킴·히히 →
+       parade:fly 가 마을 날기·뿅. 화면이 꺼져 있거나 장면 차리기 중이면 움직임 없이 끝 상태(유령 없음)로 넘어간다. 다음 set·settle 이 tok 을 끊는다 */
+    let rTok = { dead: true }, rWalk = null, rAll = [];
+    const paradeAct = cmd => {
+      if (cmd === 'go') {
+        rTok.dead = true; const tok = rTok = { dead: false }; rs.stops.push(() => { tok.dead = true; });
+        rAll = [kid, witch, cat, ...FRS].filter(shown); rWalk = null;
+        if (inst() || document.hidden || rAll.length < 2) return null;
+        cue(['theremin_wobble', 'whistle_wobble'], .35);
+        rWalk = paradeWalk(rAll, [{ to: 520, cam: 'tail' }, { to: 600, g: 'appear', cam: 'tail' }, { to: 660, g: 'peek', cam: 'gap' },
+          { to: 700, g: 'gap', cam: 'gap' }, { to: 760, g: 'duck', cam: 'tail' }, { to: 790, g: 'rise', cam: 'tail' }], .12, tok).catch(() => {});   // 맨 앞 200 → 790
+        return null;
+      }
+      const tok = rTok;
+      if (inst() || document.hidden || tok.dead || !rAll.length) { if (cmd === 'fly') { tok.dead = true; gHide(); } return null; }
+      if (cmd === 'caught') return (async () => { if (rWalk) await rWalk; if (!shown(ghost)) return; await sleep(500); await paradeCaught(rAll, tok); await paradeGiggle(rAll, tok); })();
+      if (cmd === 'fly') return (async () => { if (!shown(ghost)) return; await ghostFly(tok, .62); await ghostPoof(tok); })();
+      return null;
+    };
     async function marchOnce(list, ms) {
       const st = stepTimer(); cue(['theremin_wobble', 'whistle_wobble'], .35);
       if (list.includes(kid)) follow(Math.min(kid.x + 380, 960), ms);   // 세로: 맨 앞 다현이를 따라간다
@@ -935,7 +1061,7 @@
     };
     const READ_ACTS = {
       set(bg) {
-        rs.bg = bg; rs.stops.forEach(f => f()); rs.stops = []; rs.tab = {}; rs.tabEl = null; rs.tabG = null; rs.pile = null; rs.tfFx = null; K = null; stopStir(); rs.cand = null; hide(ghost);
+        rs.bg = bg; rs.stops.forEach(f => f()); rs.stops = []; rs.tab = {}; rs.tabEl = null; rs.tabG = null; rs.pile = null; rs.tfFx = null; K = null; stopStir(); rs.cand = null; gHide();
         if (bg === 'wc_bg_kitchen') { K = kitchen({ shelf: true, ladle: true }); K.shelfG.style.display = 'none'; potClear(false); }
         else {
           T.clear(); bgImage(T, bg); setView(500);
@@ -945,9 +1071,8 @@
         ALL.forEach(a => { hide(a); a.setScale(1); });
         if (wasGhost && bg === 'wc_bg_street') {   // 8장 행진: 대본에 자리가 없어 거리에 아무도 없던 것(2026-10-29 고침) — 여섯이 유령 걸음 한 줄로 지나간다
           const L = [kid, witch, cat, ...FRS];
-          L.forEach((a, i) => { put(T, a, 80 - i * 70, FL, { look: 'ghost', to: 'right', s: .9 }); });   // 세로도 가로와 같은 줄(2026-12-08)
-          { const vis = L.filter(a => a.pos.style.display !== 'none'), last = vis.reduce((m, a) => (a.x < m.x ? a : m)); ghostJoin(last.x - 90, FL, .9); }   // 맨 뒤(보이는 마지막 사람 뒤) 진짜 유령, 대사 없음
-          if (!inst()) return march2(L.filter(a => a.pos.style.display !== 'none'));   // 마을에서 두 바퀴(2026-10-31 사용자)
+          L.map((a, i) => [a, i]).reverse().forEach(([a, i]) => { put(T, a, 200 - i * GSP, FL, { look: 'ghost', to: 'right', s: GS }); }); lineZ(L);   // 세로도 가로와 같은 줄(2026-12-08). 뒤에서부터 놓아 다현이가 맨 위
+          see([[110, 280]], null, 0);   // 세로: 맨 앞 다현이 쪽에서 시작. 진짜 유령은 아직 없다 — parade:go 가 걷는 도중에 몰래 붙인다(2026-12-10)
         }
         return null;
       },
@@ -1043,7 +1168,8 @@
       },
       finale() { if (!inst()) finaleMusic(); return null; }, // 맨 끝 축하 음악(2026-10-31 사용자)
       confetti() { if (!inst()) { T.confetti(); cue('party_horn', .8) || cue('tada', .6); cue('shimmer', .5); } return null; },
-      settle() { stopStir(); if (rs.cand) { hide(rs.cand); rs.cand = null; } (rs.pile || []).forEach(hide); rs.pile = null; rs.stops.forEach(f => f()); rs.stops = []; ALL.forEach(a => { try { a.body.getAnimations().forEach(n => n.cancel()); } catch (e) { /* */ } }); return null; },
+      parade: paradeAct,
+      settle() { rTok.dead = true; gHide(); stopStir(); if (rs.cand) { hide(rs.cand); rs.cand = null; } (rs.pile || []).forEach(hide); rs.pile = null; rs.stops.forEach(f => f()); rs.stops = []; ALL.forEach(a => { try { a.body.getAnimations().forEach(n => n.cancel()); } catch (e) { /* */ } }); return null; },
     };
     /* kid:tf:<변신|none> (자세 교체 + 반짝) · kid:act:<변신>[:short] (동작 한 바퀴) 는 kid 동사에 이어 붙인다 */
     const kidBase = READ_ACTS.kid;
@@ -1383,35 +1509,34 @@
     cat.look('ghost', 'right'); FRS.forEach(f => f.look('ghost', 'right'));
     await say(S.H4);
     cue(['theremin_wobble', 'whistle_wobble'], .5); await say(S.H2);      // 모두 합창 '오~~우~~'(chorus_el.js)
-    /* 행진은 마을(거리)에서만 두 바퀴(2026-10-31 사용자: 부엌 안에서는 돌지 않는다). 첫 바퀴는 오른쪽 화면 밖으로 나가고, 왼쪽 밖에서 다시 들어와 두 번째 바퀴 */
-    const march = async (bg, xs, onOpen) => {
-      const all = [kid, witch, cat, ...FRS], fy = FL, ms = .9, sp = 70;   // 세로도 가로와 같은 줄(2026-12-08)
-      const gx = x => x - 6 * sp - 20;   // 맨 뒤에 몰래 붙은 진짜 유령 자리(맨 앞 x 기준)
-      const line = x0 => { all.map((a, i) => [a, i]).reverse().forEach(([a, i]) => put(T, a, x0 - i * sp, fy, { to: 'right', s: ms }));   // 뒤에서부터 놓아 맨 앞 다현이가 맨 위(마녀 뒤에 가려지지 않게)
-        all.forEach(a => a.look('ghost', 'right')); ghostJoin(gx(x0), fy, ms); };
-      const speed = (xs[1] - xs[0]) / 3200;   // 한 바퀴 걸음 빠르기(px/ms)
-      const go = async (x0, x1) => {
-        const d = Math.round((x1 - x0) / speed);
-        await Promise.all([...all.map((a, i) => a.move(x1 - i * sp, fy, d, 'linear')), ghost.move(gx(x1), ghost.y, d, 'linear')]);
-      };
-      await T.curtain(false); T.clear(); bgImage(T, bg); setView(500); line(xs[0]); see([[xs[0] - 90, xs[0] + 70]], null, 0); await T.curtain(true);   // 세로: 맨 앞 다현이에서 시작
+    /* 행진은 마을(거리)에서만 두 바퀴(2026-10-31 사용자: 부엌 안에서는 돌지 않는다). 첫 바퀴는 오른쪽 화면 밖으로 나가고, 왼쪽 밖에서 다시 들어와 두 번째 바퀴.
+       2026-12-10: 거리가 열리면 행진 컷을 먼저(유령 없는 즐거운 행진) → '마을을 한 바퀴' → 첫 바퀴 도중 진짜 유령이 몰래 붙고, 둘째 바퀴에 빼꼼·쏙 →
+       끝에서 들킴 → 히히 → 마을 날기 → 뿅 (위 '진짜 유령' 설명). 컷은 유령이 나오기 전 행진의 시작이라 앞으로 옮겼다(그림에 유령이 없다) */
+    const march = async (bg, onOpen) => {
+      const all = [kid, witch, cat, ...FRS], tok = { dead: false };   // 세로도 가로와 같은 줄(2026-12-08)
+      const line = x0 => { all.map((a, i) => [a, i]).reverse().forEach(([a, i]) => put(T, a, x0 - i * GSP, FL, { to: 'right', s: GS }));   // 뒤에서부터 놓아 맨 앞 다현이가 맨 위(마녀 뒤에 가려지지 않게)
+        lineZ(all); all.forEach(a => a.look('ghost', 'right')); };
+      await T.curtain(false); T.clear(); bgImage(T, bg); setView(500); gHide(); line(80); see([[-10, 150]], null, 0); await T.curtain(true);   // 세로: 맨 앞 다현이에서 시작
+      await cutPic('wc_cut_parade', '한 줄 유령 행진', '#1A1410');
       const said = onOpen && onOpen();
-      fadeIn(ghost, 600);
-      const st = setInterval(() => cue('step_wood', .25), 500);
       cue('theremin_wobble', .4) || cue('whistle_wobble', .4);
-      const offR = 1100 + 6 * sp + 40, offL = -100;   // 맨 뒤 유령까지 오른쪽 밖으로 / 다현이가 왼쪽 밖에서 출발
-      setTimeout(() => follow(500, 2400, null, 180), 500);   // 세로: 가운데로 옮겨 줄이 화면을 지나가게(두 바퀴 내내 그대로)
-      await go(xs[0], offR);
-      line(offL);
+      const offR = 1100 + 6 * GSP + 40, offL = -100;   // 맨 뒤까지 오른쪽 밖으로 / 다현이가 왼쪽 밖에서 출발
+      /* 첫 바퀴(빠르기 .22): 맨 뒤가 화면 가운데쯤일 때 유령이 몰래 붙는다. 세로는 첫 구간에서 줄 끝으로 옮겨 나타나는 순간을 본다 */
+      await paradeWalk(all, [{ to: 560, cam: 'tail' }, { to: 1000, g: 'appear', cam: 'tail' }, { to: offR, cam: 'tail' }], .22, tok);
+      line(offL); put(T, ghost, offL - 5 * GSP - 90, GY, { look: 'a', to: 'right', s: GS }); T.world.insertBefore(ghost.pos, FRS[2].pos); gBob(true);
+      see([[-10, 160]], null, 0);
       cue('theremin_wobble', .4) || cue('whistle_wobble', .4);
-      await go(offL, xs[1]);
-      clearInterval(st);
-      await see([ghost], null, 700);   // 세로: 뒤돌아보는 진짜 유령이 화면 안에
-      await ghostBye();
-      await said;
+      /* 둘째 바퀴(느리게 .11): 빼꼼 → 빼꼼한 채 → 여우가 돌아보면 쏙 → 여우가 다시 앞을 본 뒤 뒤로. 맨 앞이 700 에서 멈춘다
+         (오른쪽 가로등 834 를 마녀가 가리지 않게 — 다음에 유령이 그 가로등을 돈다) */
+      await paradeWalk(all, [{ to: 410, cam: 'tail' }, { to: 500, g: 'peek', cam: 'gap' }, { to: 580, g: 'gap', cam: 'gap' }, { to: 670, g: 'duck', cam: 'tail' }, { to: 700, g: 'rise', cam: 'tail' }], .11, tok);
+      await said; await sleep(800);   // 쏙 숨은 뒤 한 박자
+      await paradeCaught(all, tok);
+      await paradeGiggle(all, tok);
+      await ghostFly(tok);
+      await ghostPoof(tok);
+      all.forEach(a => a.look('ghost', 'right'));
     };
-    await march('wc_bg_street', [80, 780], () => say(S.H5));   // '마을을 한 바퀴'는 거리 장면이 열린 뒤에(2026-10-30 사용자: 부엌에서 말하면 마을이 아님)
-    await cutPic('wc_cut_parade', '한 줄 유령 행진', '#1A1410');
+    await march('wc_bg_street', () => say(S.H5));   // '마을을 한 바퀴'는 거리 장면이 열린 뒤에(2026-10-30 사용자: 부엌에서 말하면 마을이 아님). 2026-12-10 꼬리('하나도 안 무서워요…')를 잘라 짧게
 
     /* ================= 9. 모두 변신! ================= */
     await T.sceneCard(tr('모두 변신! 해피 핼러윈!'), () => {

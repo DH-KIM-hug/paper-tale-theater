@@ -89,7 +89,7 @@ Object.assign(NARRATION_CLIPS, {
  "어? 입이 까매졌다! 유령 사탕이다~": "audio/el/witch_candy/kid_12407c077c.mp3",
  "히히, 나도!": "audio/el/witch_candy/witch_10b92db19e.mp3",
  "마녀도, 호박이도, 친구들도 까만 입술로…": "audio/el/witch_candy/nar_7e7d86dddd.mp3",
- "유령 흉내를 내며 마을을 한 바퀴 돌았어요. 하나도 안 무서워요, 다 웃고 있거든요.": "audio/el/witch_candy/nar_4ecdef21e8.mp3",
+ "유령 흉내를 내며 마을을 한 바퀴 돌았어요.": "audio/el/witch_candy/nar_4ecdef21e8_t1.mp3",
  "자, 약속! 남은 사탕 다 나와라!": "audio/el/witch_candy/witch_5fd88af714.mp3",
  "솥에서 사탕이 퐁퐁퐁 쏟아졌어요. 모두 하나씩… 마녀는 두 개!": "audio/el/witch_candy/nar_bffb666174.mp3",
  "히히, 나는 두 개!": "audio/el/witch_candy/witch_e2886e4b0f.mp3",

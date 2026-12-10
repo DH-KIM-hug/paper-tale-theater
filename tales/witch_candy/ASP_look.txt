@@ -18,3 +18,5 @@ wc_kidb_tf_choco: 0.6
 wc_kidb_tf_choco_flat: 0.9917
 wc_kidb_tf_kiwi: 0.6567
 wc_kidb_tf_croc: 0.795
+wc_kidb_startle: 0.6133
+wc_kidb_laugh: 0.6267

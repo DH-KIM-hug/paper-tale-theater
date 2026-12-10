@@ -16,6 +16,7 @@ const TEXT_EN = {
  "다른 색으로": "A Different Colour",
  "한 번 더!": "One More Time!",
  "뿅!": "Poof!",
+ "히히!": "Hee hee!",
  "펑!": "Pop!",
  "퐁!": "Plop!",
  "뚝!": "Drip!",
