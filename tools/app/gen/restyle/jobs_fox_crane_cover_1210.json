@@ -1,0 +1,98 @@
+[
+ {
+  "id": "cover_key_wide",
+  "kind": "cover",
+  "aspect": "landscape 16:9 (exactly the same aspect ratio as the first reference image)",
+  "refs": [
+   "assets/raw/thumbs_fox_crane_1210/orig_key_wide.png",
+   "assets/raw/thumbs_fox_crane_1210/ref_new_bottle.png"
+  ],
+  "prompt": "EDIT the FIRST reference image. Keep EVERYTHING exactly the same — the same composition, framing, size and position of every element, the same fox and crane, the same table, plate, background, colours and the same handcrafted cut-paper style. Change ONLY ONE thing: replace the green gourd-shaped bottle (with the red ribbon) by the tall glass bottle shown in the SECOND reference image: a tall bottle with a very long narrow neck, made of one pale sea-glass mint paper sheet with a slightly darker mint edge strip, a cream ring at the mouth, a small red paper ribbon bow on the neck, and inside the lower body orange vegetable soup with a straight deeper-orange soup level line, green parsley leaves, cream potato cubes, green peas and cream swirls, clearly readable as food. The new bottle stands on the same spot, at least as tall as the old gourd (taller is fine), and if the crane's beak was in the old gourd's mouth, its beak tip goes into the new bottle's mouth the same way. Fill the space the wider gourd used to cover with the same background that is around it. No text. Flat matte paper pieces, no gloss, no gradients, objects have no face.",
+  "out": "assets/raw/thumbs_fox_crane_1210/edit_key_wide.png",
+  "size": [
+   1672,
+   941
+  ],
+  "pass": 1
+ },
+ {
+  "id": "cover_key_tall",
+  "kind": "cover",
+  "aspect": "portrait 3:4 (exactly the same aspect ratio as the first reference image)",
+  "refs": [
+   "assets/raw/thumbs_fox_crane_1210/orig_key_tall.png",
+   "assets/raw/thumbs_fox_crane_1210/ref_new_bottle.png"
+  ],
+  "prompt": "EDIT the FIRST reference image. Keep EVERYTHING exactly the same — the same composition, framing, size and position of every element, the same fox and crane, the same table, plate, background, colours and the same handcrafted cut-paper style. Change ONLY ONE thing: replace the green gourd-shaped bottle (with the red ribbon) by the tall glass bottle shown in the SECOND reference image: a tall bottle with a very long narrow neck, made of one pale sea-glass mint paper sheet with a slightly darker mint edge strip, a cream ring at the mouth, a small red paper ribbon bow on the neck, and inside the lower body orange vegetable soup with a straight deeper-orange soup level line, green parsley leaves, cream potato cubes, green peas and cream swirls, clearly readable as food. The new bottle stands on the same spot, at least as tall as the old gourd (taller is fine), and if the crane's beak was in the old gourd's mouth, its beak tip goes into the new bottle's mouth the same way. Fill the space the wider gourd used to cover with the same background that is around it. No text. Flat matte paper pieces, no gloss, no gradients, objects have no face.",
+  "out": "assets/raw/thumbs_fox_crane_1210/edit_key_tall.png",
+  "size": [
+   1086,
+   1448
+  ],
+  "pass": 1
+ },
+ {
+  "id": "cover_back_wide",
+  "kind": "cover",
+  "aspect": "landscape 3:2 (exactly the same aspect ratio as the first reference image)",
+  "refs": [
+   "assets/raw/thumbs_fox_crane_1210/orig_back_wide.png",
+   "assets/raw/thumbs_fox_crane_1210/ref_new_bottle.png"
+  ],
+  "prompt": "EDIT the FIRST reference image. Keep EVERYTHING exactly the same — the same composition, framing, size and position of every element, the same fox and crane, the same table, plate, background, colours and the same handcrafted cut-paper style. Change ONLY ONE thing: replace the green gourd-shaped bottle (with the red ribbon) by the tall glass bottle shown in the SECOND reference image: a tall bottle with a very long narrow neck, made of one pale sea-glass mint paper sheet with a slightly darker mint edge strip, a cream ring at the mouth, a small red paper ribbon bow on the neck, and inside the lower body orange vegetable soup with a straight deeper-orange soup level line, green parsley leaves, cream potato cubes, green peas and cream swirls, clearly readable as food. The new bottle stands on the same spot, at least as tall as the old gourd (taller is fine), and if the crane's beak was in the old gourd's mouth, its beak tip goes into the new bottle's mouth the same way. Fill the space the wider gourd used to cover with the same background that is around it. No text. Flat matte paper pieces, no gloss, no gradients, objects have no face.",
+  "out": "assets/raw/thumbs_fox_crane_1210/edit_back_wide.png",
+  "size": [
+   1200,
+   800
+  ],
+  "pass": 1
+ },
+ {
+  "id": "cover_back_tall",
+  "kind": "cover",
+  "aspect": "portrait 7:8 (exactly the same aspect ratio as the first reference image)",
+  "refs": [
+   "assets/raw/thumbs_fox_crane_1210/orig_back_tall.png",
+   "assets/raw/thumbs_fox_crane_1210/ref_new_bottle.png"
+  ],
+  "prompt": "EDIT the FIRST reference image. Keep EVERYTHING exactly the same — the same composition, framing, size and position of every element, the same fox and crane, the same table, plate, background, colours and the same handcrafted cut-paper style. Change ONLY ONE thing: replace the green gourd-shaped bottle (with the red ribbon) by the tall glass bottle shown in the SECOND reference image: a tall bottle with a very long narrow neck, made of one pale sea-glass mint paper sheet with a slightly darker mint edge strip, a cream ring at the mouth, a small red paper ribbon bow on the neck, and inside the lower body orange vegetable soup with a straight deeper-orange soup level line, green parsley leaves, cream potato cubes, green peas and cream swirls, clearly readable as food. The new bottle stands on the same spot, at least as tall as the old gourd (taller is fine), and if the crane's beak was in the old gourd's mouth, its beak tip goes into the new bottle's mouth the same way. Fill the space the wider gourd used to cover with the same background that is around it. No text. Flat matte paper pieces, no gloss, no gradients, objects have no face.",
+  "out": "assets/raw/thumbs_fox_crane_1210/edit_back_tall.png",
+  "size": [
+   1000,
+   1150
+  ],
+  "pass": 1
+ },
+ {
+  "id": "cover_card",
+  "kind": "cover",
+  "aspect": "landscape 4:3 (exactly the same aspect ratio as the first reference image)",
+  "refs": [
+   "assets/raw/thumbs_fox_crane_1210/orig_card.png",
+   "assets/raw/thumbs_fox_crane_1210/ref_new_bottle.png"
+  ],
+  "prompt": "EDIT the FIRST reference image. Keep EVERYTHING exactly the same — the same composition, framing, size and position of every element, the same fox and crane, the same table, plate, background, colours and the same handcrafted cut-paper style. Change ONLY ONE thing: replace the green gourd-shaped bottle (with the red ribbon) by the tall glass bottle shown in the SECOND reference image: a tall bottle with a very long narrow neck, made of one pale sea-glass mint paper sheet with a slightly darker mint edge strip, a cream ring at the mouth, a small red paper ribbon bow on the neck, and inside the lower body orange vegetable soup with a straight deeper-orange soup level line, green parsley leaves, cream potato cubes, green peas and cream swirls, clearly readable as food. The new bottle stands on the same spot, at least as tall as the old gourd (taller is fine), and if the crane's beak was in the old gourd's mouth, its beak tip goes into the new bottle's mouth the same way. Fill the space the wider gourd used to cover with the same background that is around it. No text. Flat matte paper pieces, no gloss, no gradients, objects have no face.",
+  "out": "assets/raw/thumbs_fox_crane_1210/edit_card.png",
+  "size": [
+   720,
+   540
+  ],
+  "pass": 1
+ },
+ {
+  "id": "cover_tile",
+  "kind": "cover",
+  "aspect": "landscape 4:3 (exactly the same aspect ratio as the first reference image)",
+  "refs": [
+   "assets/raw/thumbs_fox_crane_1210/orig_tile.png",
+   "assets/raw/thumbs_fox_crane_1210/ref_new_bottle.png"
+  ],
+  "prompt": "EDIT the FIRST reference image. Keep EVERYTHING exactly the same — the same composition, framing, size and position of every element, the same fox and crane, the same table, plate, background, colours and the same handcrafted cut-paper style. Change ONLY ONE thing: replace the green gourd-shaped bottle (with the red ribbon) by the tall glass bottle shown in the SECOND reference image: a tall bottle with a very long narrow neck, made of one pale sea-glass mint paper sheet with a slightly darker mint edge strip, a cream ring at the mouth, a small red paper ribbon bow on the neck, and inside the lower body orange vegetable soup with a straight deeper-orange soup level line, green parsley leaves, cream potato cubes, green peas and cream swirls, clearly readable as food. The new bottle stands on the same spot, at least as tall as the old gourd (taller is fine), and if the crane's beak was in the old gourd's mouth, its beak tip goes into the new bottle's mouth the same way. Fill the space the wider gourd used to cover with the same background that is around it. No text. Flat matte paper pieces, no gloss, no gradients, objects have no face.",
+  "out": "assets/raw/thumbs_fox_crane_1210/edit_tile.png",
+  "size": [
+   720,
+   540
+  ],
+  "pass": 1
+ }
+]
