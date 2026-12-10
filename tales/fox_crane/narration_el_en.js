@@ -254,5 +254,5 @@ Object.assign(VOICE_LINES_EN, {
  "yum_crane": "audio/el/fox_crane/en/crane_b9d2e6e9ff.mp3",
  "yum_fox": "audio/el/fox_crane/en/fox_bfc820b92c.mp3",
  "yum_duck": "audio/el/fox_crane/en/duck_6a4598400e.mp3",
- "yum_butterfly": "audio/el/fox_crane/en/butterfly_970cb925bf.mp3"
+ "yum_butterfly": "audio/el/fox_crane/en/butterfly_970cb925bf_t1.mp3"
 });
