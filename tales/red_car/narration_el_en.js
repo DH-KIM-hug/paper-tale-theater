@@ -56,7 +56,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "A little way down the road, the red car heard a loud wee-woo, wee-woo!",
   "c": "audio/el/red_car/en/nar_53673119c6.mp3"
  },
- "게 멈춰라!": {
+ "거기 서라!": {
   "t": "Stop right there!",
   "c": "audio/el/red_car/en/police_63939c11ae.mp3"
  },
@@ -272,7 +272,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Now let's all go home together!",
   "c": "audio/el/red_car/en/nar_3aac6ef126.mp3"
  },
- "친구 자동차 네 대는 침대 옆 차고에 쏙.": {
+ "자동차 친구 넷은 침대 옆 차고에 쏙.": {
   "t": "Four friend cars are tucked into the garage by the bed.",
   "c": "audio/el/red_car/en/nar_a00af0b216.mp3"
  },

@@ -92,7 +92,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Big brother police car shouted at the toy robbers,",
   "c": "audio/el/red_car/en/nar_7d30b8e773.mp3"
  },
- "게 멈춰라!": {
+ "거기 서라!": {
   "t": "Stop right there!",
   "c": "audio/el/red_car/en/police_63939c11ae.mp3"
  },
@@ -296,7 +296,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "When we help each other, we can travel together down roads we could never travel alone.",
   "c": "audio/el/red_car/en/nar_fe00f76770.mp3"
  },
- "친구 자동차 네 대는 침대 옆 차고에 쏙.": {
+ "자동차 친구 넷은 침대 옆 차고에 쏙.": {
   "t": "Four friend cars are tucked into the garage by the bed.",
   "c": "audio/el/red_car/en/nar_a00af0b216.mp3"
  },

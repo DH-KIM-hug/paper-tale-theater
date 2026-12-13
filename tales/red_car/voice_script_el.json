@@ -219,13 +219,13 @@
    ]
   },
   {
-   "text": "게 멈춰라!",
+   "text": "거기 서라!",
    "segs": [
     [
      "police",
-     "게 멈춰라!",
+     "거기 서라!",
      "toneup",
-     "[big brother voice, bold, commanding but friendly]"
+     "[shouting, commanding]"
     ]
    ]
   },
@@ -822,11 +822,11 @@
    ]
   },
   {
-   "text": "친구 자동차 네 대는 침대 옆 차고에 쏙.",
+   "text": "자동차 친구 넷은 침대 옆 차고에 쏙.",
    "segs": [
     [
      "nar",
-     "친구 자동차 네 대는 침대 옆 차고에 쏙.",
+     "자동차 친구 넷은 침대 옆 차고에 쏙.",
      null,
      "[calm, warm storytelling, slow, unhurried, sleepy, soft]"
     ]
