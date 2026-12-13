@@ -26,7 +26,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "어? 사자가 눈을 떴어요!": {
   "t": "Oh? The lion's eyes are open!",
-  "c": "audio/el/lion_mouse/en/nar_0eb19b4d6b.mp3"
+  "c": "audio/el/lion_mouse/en/nar_6ed8ed7471.mp3"
  },
  "사자가 커다란 앞발로 생쥐 꼬리를 탁! 눌렀어요.": {
   "t": "The lion pressed the mouse's tail with a big paw. Thump!",

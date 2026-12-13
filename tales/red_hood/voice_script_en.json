@@ -394,7 +394,8 @@
     [
      "wolf",
      "Roar! Do you know who I am?",
-     null
+     null,
+     "=[roaring, menacing] Roar! [sinister, growling] Do you know who I am?"
     ]
    ]
   },

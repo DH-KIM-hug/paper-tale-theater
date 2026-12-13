@@ -58,7 +58,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "나무 옆에서 늑대가 슬그머니 나왔어요. \"빨간 모자 아가씨, 어디 가니?\"": {
   "t": "The wolf slipped out from beside a tree. Red Hood, where are you going?",
   "c": [
-   "audio/el/red_hood/en/nar_5322cd97f2.mp3",
+   "audio/el/red_hood/en/nar_a51beaa3fc.mp3",
    "audio/el/red_hood/en/wolf_60a095d34f.mp3"
   ]
  },
@@ -71,7 +71,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "늑대는 입맛을 쩝쩝 다시며 눈을 번뜩였어요.": {
   "t": "The wolf smacked his lips, smack, smack, and his eyes gleamed.",
-  "c": "audio/el/red_hood/en/nar_c563ea3f7a.mp3"
+  "c": "audio/el/red_hood/en/nar_acd94cde57.mp3"
  },
  "\"꽃을 따 가면 할머니가 참 좋아하실 텐데~\"": {
   "t": "Grandmother would love some flowers. Pick some for her~",
@@ -131,7 +131,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"흐흐, 이제 빨간 모자만 기다리면 되겠군.\" 늑대는 이불을 코까지 끌어올렸어요.": {
   "t": "Heh heh, now I just wait for Red Hood. The wolf pulled the blanket up to his nose.",
   "c": [
-   "audio/el/red_hood/en/wolf_35a7ed7f84.mp3",
+   "audio/el/red_hood/en/wolf_b8efd181a0.mp3",
    "audio/el/red_hood/en/nar_f7b54bde46.mp3"
   ]
  },
@@ -146,7 +146,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"들어오렴~\" 안에서 쉰 목소리가 들렸어요.": {
   "t": "Come in~ A scratchy voice came from inside.",
   "c": [
-   "audio/el/red_hood/en/wolf_044a650f7c.mp3",
+   "audio/el/red_hood/en/wolf_520e6249e2.mp3",
    "audio/el/red_hood/en/nar_7d3bd47fa2.mp3"
   ]
  },
@@ -167,7 +167,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"네 말을 잘 들으려고 그렇지~\"": {
   "t": "So I can hear you better, dear~",
-  "c": "audio/el/red_hood/en/wolf_4421cb4831.mp3"
+  "c": "audio/el/red_hood/en/wolf_5904153d00.mp3"
  },
  "\"할머니, 눈이 왜 이렇게 노랗고 커요?\"": {
   "t": "Grandmother, why are your eyes so big and yellow?",
@@ -175,7 +175,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"너를 잘 보려고 그렇지~\"": {
   "t": "So I can see you better, dear~",
-  "c": "audio/el/red_hood/en/wolf_34fab74d30.mp3"
+  "c": "audio/el/red_hood/en/wolf_e8dc21e650.mp3"
  },
  "\"할머니, 입이 왜 이렇게 길어요?\"": {
   "t": "Grandmother, why is your mouth so long?",
@@ -183,7 +183,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"그건 말이지… 어흥! 놀랐지?\"": {
   "t": "Well, you see... Roar! Did I scare you?",
-  "c": "audio/el/red_hood/en/wolf_22408870d7.mp3"
+  "c": "audio/el/red_hood/en/wolf_34759697d0.mp3"
  },
  "빨간 모자는 깜짝 놀랐어요. 이 사람은 할머니가 아니에요!": {
   "t": "Red Hood was surprised. This is not Grandmother!",

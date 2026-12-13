@@ -51,6 +51,7 @@ def main():
     EL = json.load(open(os.path.join(td, 'voice_script_el.json')))
     if read: EL = {**EL, 'lines': flat('read_script_el.json')['lines'], 'extra': {}}  # 영어 연기 지시는 읽기 한국어 대본에서
     V = {**EL['voices'], **((EL.get('voices_en') or {}) if en else {})}; MODELS = EL.get('models') or {}; SET = EL.get('settings') or {}; USE_DIR = EL.get('use_dir')  # None 이면 모든 배역
+    FEAR = json.load(open(os.path.join(ROOT, 'tools', 'elevenlabs', 'fear_lines.json'))).get(tale, {}) if os.path.exists(os.path.join(ROOT, 'tools', 'elevenlabs', 'fear_lines.json')) else {}  # {보낼 글: stability} 무서운 대사 연기(2026-12-13)
     ONLY = set(sys.argv[sys.argv.index('--only') + 1].split(',')) if '--only' in sys.argv else None  # 시범: 줄 번호(L1.1, Xcut_bam.0)만 만든다
     for r in V: assert r.isalpha() and r.islower(), f'배역 이름은 영어 소문자만: {r}'
     sub = 'en/' if en else ''
@@ -84,12 +85,13 @@ def main():
         # 영어 녹음: 한국어 대본에서 가져온 연기 지시 속 한국어 낱말('a pause after 유니콘은')은 ElevenLabs 가 그대로 읽는다(2026-11-25 받아쓰기) → 보낼 때 뺀다.
         #   클립 이름(해시)은 예전처럼 뺀기 전 글로 만들어 경로와 맵을 그대로 둔다. 보낼 글에 한글이 남으면 asrcheck.guarded 가 녹음 전에 멈춘다.
         api = asrcheck.en_sent(sent) if en else sent
+        ST_SEND = {**(ST or {}), 'stability': FEAR[sent]} if sent in FEAR else ST  # 무서운 대사(fear_lines.json)는 보낼 때만 stability 를 낮춘다. 해시(클립 이름)는 배역 설정 그대로
         if redo or not os.path.exists(path):
             if chars + len(api) > cap: return None
             chars += len(api)
             if not dry:
                 try:
-                    if not tts(path, V[role], api, M, ST): errs += 1; chars -= len(api); print('SUSPECT', role, text, flush=True); return None
+                    if not tts(path, V[role], api, M, ST_SEND): errs += 1; chars -= len(api); print('SUSPECT', role, text, flush=True); return None
                     made += 1; print('ok', role, api, flush=True)
                 except urllib.error.HTTPError as e:
                     errs += 1; chars -= len(api); print('ERR', e.code, e.read()[:200], role, text, flush=True); return None
@@ -121,7 +123,7 @@ def main():
             continue
         shown = ln['en'] if en else text
         segs = [s + [None] * (4 - len(s)) for s in ln.get('segs') or [['nar', shown]]]
-        if en: segs = [[role, s, emo, en_dir(ELL.get(text), role, si)] for si, (role, s, emo, dr) in enumerate(segs)]
+        if en: segs = [[role, s, emo, dr if dr and dr.startswith('=') else en_dir(ELL.get(text), role, si)] for si, (role, s, emo, dr) in enumerate(segs)]  # 영어 대본 줄에 '=' 로 시작하는 구절별 연기 지시가 있으면 그것을 그대로 쓴다(2026-12-13 무서운 대사)
         urls = [clip(role, s, emo, dr, f'L{ni}.{si}', tc_url('NARRATION_CLIPS', text, si, role)) for si, (role, s, emo, dr) in enumerate(segs)]
         if not all(urls): skipped += 1; continue  # 일부만 만들어진 줄은 통째로 Typecast 에 맡김
         u = urls[0] if len(urls) == 1 else urls

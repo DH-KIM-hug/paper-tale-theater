@@ -23,26 +23,26 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/sunmoon/nar_92cba015df.mp3"
  ],
  "해가 뉘엿뉘엿 지고 있어요. 엄마가 첫째 고개를 넘어요.": "audio/el/sunmoon/nar_c93588f8f3.mp3",
- "그때 바위 뒤에서 무언가 불쑥! 커다란 호랑이였어요.": "audio/el/sunmoon/nar_ff4bc1d5e5.mp3",
- "\"어흥! 떡 한 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_c03f33ee8b.mp3",
+ "그때 바위 뒤에서 무언가 불쑥! 커다란 호랑이였어요.": "audio/el/sunmoon/nar_78a659b91c.mp3",
+ "\"어흥! 떡 한 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_977128d394.mp3",
  "엄마는 덜덜 떨리는 손으로 떡 한 개를 꺼내 주었어요.": "audio/el/sunmoon/nar_9b8982951c.mp3",
  "호랑이는 떡 한 개를 꿀꺽! 배가 볼록해졌어요.": "audio/el/sunmoon/nar_0ac5466a9b.mp3",
  "하늘이 붉어졌어요. 엄마가 둘째 고개를 넘어요.": "audio/el/sunmoon/nar_2e9d5413b9.mp3",
- "그런데 또 바위 뒤에서 불쑥! 아까 그 호랑이가 또 나타났어요.": "audio/el/sunmoon/nar_4de2956f95.mp3",
- "\"어흥! 떡 두 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_13cf1f947a.mp3",
+ "그런데 또 바위 뒤에서 불쑥! 아까 그 호랑이가 또 나타났어요.": "audio/el/sunmoon/nar_2e0d4df435.mp3",
+ "\"어흥! 떡 두 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_5df617c5ad.mp3",
  "엄마는 바구니에서 떡 두 개를 주섬주섬 꺼내 주었어요.": "audio/el/sunmoon/nar_9f15e78e2a.mp3",
  "떡 두 개를 또 꿀꺽! 배가 더 볼록해졌어요.": "audio/el/sunmoon/nar_e1894bd28e.mp3",
  "깜깜한 밤이 되었어요. 엄마가 셋째 고개를 넘어요.": "audio/el/sunmoon/nar_b6e6b3efea.mp3",
  "바위 뒤에서 또다시 불쑥! 호랑이 눈이 어둠 속에서 번쩍번쩍 빛났어요.": "audio/el/sunmoon/nar_9ae7e3792f.mp3",
  "\"어흥! 남은 떡 몽땅 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_b5b6652d49.mp3",
  "남은 떡을 몽땅 꿀꺽! 배가 빵빵해졌어요!": "audio/el/sunmoon/nar_148de335a7.mp3",
- "엄마는 텅 빈 바구니를 꼭 끌어안고 부들부들 떨었어요.": "audio/el/sunmoon/nar_bed469fe57.mp3",
+ "엄마는 텅 빈 바구니를 꼭 끌어안고 부들부들 떨었어요.": "audio/el/sunmoon/nar_dba8bf713b.mp3",
  "떡이 다 떨어지자 호랑이가 말했어요. \"떡이 없으면 너를 잡아먹어야지!\"": [
-  "audio/el/sunmoon/nar_5c31703116.mp3",
-  "audio/el/sunmoon/tiger_be75e8e127.mp3"
+  "audio/el/sunmoon/nar_1f3238e2f8.mp3",
+  "audio/el/sunmoon/tiger_becd6570c6.mp3"
  ],
- "호랑이는 엄마를 꿀꺽 잡아먹고 말았어요.": "audio/el/sunmoon/nar_01ef9bf114.mp3",
- "호랑이는 엄마 옷을 입고, 오누이가 기다리는 집으로 갔어요.": "audio/el/sunmoon/nar_e3f151cd80.mp3",
+ "호랑이는 엄마를 꿀꺽 잡아먹고 말았어요.": "audio/el/sunmoon/nar_98b2979178.mp3",
+ "호랑이는 엄마 옷을 입고, 오누이가 기다리는 집으로 갔어요.": "audio/el/sunmoon/nar_9b2bb0c8d1.mp3",
  "집에서는 오누이가 엄마를 기다리고 있었어요. 등잔불이 가물가물 흔들렸지요.": "audio/el/sunmoon/nar_42249d0717.mp3",
  "문밖에는 엄마 옷을 입은 호랑이가 서 있었어요.": "audio/el/sunmoon/nar_f6d50df7cc.mp3",
  "똑똑똑. \"얘들아~ 엄마 왔다. 문 열어라~\" 걸걸한 목소리예요.": [
@@ -56,10 +56,10 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/sunmoon/boy_4edae9863a.mp3"
  ],
  "문틈으로 손 하나가 쑥 들어왔어요.": "audio/el/sunmoon/nar_16fe1ff48c.mp3",
- "그런데 문틈으로 들어온 손은… 하얀 밀가루 사이로 발톱이 쏙! 엄마 손이 아니에요!": "audio/el/sunmoon/nar_8c1cb9defa.mp3",
+ "그런데 문틈으로 들어온 손은… 하얀 밀가루 사이로 발톱이 쏙! 엄마 손이 아니에요!": "audio/el/sunmoon/nar_aa8c2e9f16.mp3",
  "문밖에 누가 있는지 보고 싶어요.": "audio/el/sunmoon/nar_cfb1951fb1.mp3",
  "오빠가 창호지에 손가락으로 살며시 콕, 구멍을 냈어요.": "audio/el/sunmoon/nar_201ad55cab.mp3",
- "구멍 너머에 커다랗고 동그란 눈이 깜빡깜빡! 호랑이예요!": "audio/el/sunmoon/nar_96a2644e02.mp3",
+ "구멍 너머에 커다랗고 동그란 눈이 깜빡깜빡! 호랑이예요!": "audio/el/sunmoon/nar_60a56d7a0c.mp3",
  "오빠가 속삭였어요. \"쉿, 뒷문으로 살금살금 도망가자!\"": [
   "audio/el/sunmoon/nar_e72fafb1a4.mp3",
   "audio/el/sunmoon/boy_677aba1ebc.mp3"
@@ -83,7 +83,7 @@ Object.assign(NARRATION_CLIPS, {
  "오누이는 나무 꼭대기까지 올라갔어요!": "audio/el/sunmoon/nar_9b797fcbf1.mp3",
  "호랑이가 뒷마당에 왔어요. \"옳지! 우물 속에 숨었구나!\"": [
   "audio/el/sunmoon/nar_091b7e60c2.mp3",
-  "audio/el/sunmoon/tiger_f7b58b9304.mp3"
+  "audio/el/sunmoon/tiger_b4d7ebf5fa.mp3"
  ],
  "호랑이가 우물 속을 들여다봤어요. 우물 물에 오누이 얼굴이 비쳤거든요!": "audio/el/sunmoon/nar_ff51e12d56.mp3",
  "\"두레박으로 건져야지~\" 영차!": "audio/el/sunmoon/tiger_4e70442a07.mp3",
@@ -112,9 +112,9 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/sunmoon/boy_a18c6b958e.mp3",
   "audio/el/sunmoon/nar_50f03b4b93.mp3"
  ],
- "호랑이가 도끼로 콕콕 찍으며 올라와요! 오누이는 덜덜 떨었어요.": "audio/el/sunmoon/nar_62a36f0852.mp3",
+ "호랑이가 도끼로 콕콕 찍으며 올라와요! 오누이는 덜덜 떨었어요.": "audio/el/sunmoon/nar_a5f7711005.mp3",
  "나무 꼭대기에서 오누이는 서로 꼭 붙어 있었어요.": "audio/el/sunmoon/nar_fcc7ccd90e.mp3",
- "호랑이가 점점 가까이 올라와요. 오누이는 두 손을 모았어요.": "audio/el/sunmoon/nar_3af3ac4f12.mp3",
+ "호랑이가 점점 가까이 올라와요. 오누이는 두 손을 모았어요.": "audio/el/sunmoon/nar_fba70d0b7f.mp3",
  "\"하늘님, 튼튼한 동아줄을 내려 주세요!\"": "audio/el/sunmoon/boy_8871bba3b1.mp3",
  "그러자 하늘에서 굵은 동아줄이 스르르 내려왔어요!": "audio/el/sunmoon/nar_370b5e6363.mp3",
  "반짝이는 굵은 줄이 튼튼한 동아줄이에요!": "audio/el/sunmoon/nar_4f2779bb55.mp3",
@@ -125,7 +125,7 @@ Object.assign(NARRATION_CLIPS, {
  "오누이가 떠난 나무에 호랑이만 남았어요.": "audio/el/sunmoon/nar_6434f8b3b5.mp3",
  "호랑이도 하늘에 빌었어요. 그랬더니 낡은 줄이 스르르 내려왔어요.": "audio/el/sunmoon/nar_ab5a454287.mp3",
  "\"어흥, 나도 올라가야지!\" 호랑이는 신이 나서 줄을 덥석 잡았어요.": [
-  "audio/el/sunmoon/tiger_5dcd1c5acc.mp3",
+  "audio/el/sunmoon/tiger_72ad9f1d28.mp3",
   "audio/el/sunmoon/nar_0705798752.mp3"
  ],
  "호랑이는 낡은 줄을 타고 영차영차 올라갔어요.": "audio/el/sunmoon/nar_40b6fc4904.mp3",

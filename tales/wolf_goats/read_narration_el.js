@@ -13,7 +13,7 @@ Object.assign(NARRATION_CLIPS, {
  "엄마가 가고 얼마 뒤, 문밖에서 소리가 났어요.": "audio/el/wolf_goats/nar_99e9bad4bb.mp3",
  "문밖에 서 있는 건 늑대였어요.": "audio/el/wolf_goats/nar_20ae782764.mp3",
  "\"얘들아, 엄마야. 문 열어 줘!\" 굵고 거친 목소리였어요.": [
-  "audio/el/wolf_goats/wolf_4467a84fcc_t1.mp3",
+  "audio/el/wolf_goats/wolf_585075bb9c.mp3",
   "audio/el/wolf_goats/nar_c3352fc353.mp3"
  ],
  "아기 염소들이 서로 쳐다보았어요.": "audio/el/wolf_goats/nar_731fa4cd0a.mp3",
@@ -30,7 +30,7 @@ Object.assign(NARRATION_CLIPS, {
  "늑대는 투덜투덜, 문 앞에서 발길을 돌렸어요.": "audio/el/wolf_goats/nar_2e14a9b712.mp3",
  "집 밖에서 늑대는 아기 염소들을 속일 궁리를 했어요.": "audio/el/wolf_goats/nar_aef3ad682d.mp3",
  "늑대는 곰곰이 생각했어요.": "audio/el/wolf_goats/nar_1e09e3d532.mp3",
- "\"목소리를 곱게 만들어야지. 분필을 먹어 볼까?\"": "audio/el/wolf_goats/wolf_6a8ef30a1a.mp3",
+ "\"목소리를 곱게 만들어야지. 분필을 먹어 볼까?\"": "audio/el/wolf_goats/wolf_cce3821a03.mp3",
  "와작와작, 늑대는 분필을 우적우적 씹어 먹었어요.": "audio/el/wolf_goats/nar_ba6bdd56f7.mp3",
  "늑대의 목소리가 가늘고 고와졌어요.": "audio/el/wolf_goats/nar_429bd7ffdf.mp3",
  "늑대가 다시 염소네 문 앞으로 왔어요.": "audio/el/wolf_goats/nar_2896f43ee4.mp3",
@@ -52,7 +52,7 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/wolf_goats/kid_ebb40b8bf2.mp3",
   "audio/el/wolf_goats/nar_89f7fc5160.mp3"
  ],
- "그런데 들어온 건 엄마가 아니라 늑대였어요!": "audio/el/wolf_goats/nar_28529f713b.mp3",
+ "그런데 들어온 건 엄마가 아니라 늑대였어요!": "audio/el/wolf_goats/nar_794205d865.mp3",
  "\"숨자, 숨자!\" 아기 염소들이 이불 속, 빨래 바구니 속으로 쏙쏙 숨었어요.": [
   "audio/el/wolf_goats/kid_a5448c0c8f.mp3",
   "audio/el/wolf_goats/nar_29e75f6e18.mp3"
@@ -60,11 +60,11 @@ Object.assign(NARRATION_CLIPS, {
  "막내는 두리번두리번하다가 키 큰 시계를 보았어요.": "audio/el/wolf_goats/nar_cc8240efb3.mp3",
  "막내는 키 큰 시계 속에 쏙 숨었어요. 아무도 몰랐어요.": "audio/el/wolf_goats/nar_176e03f6ef.mp3",
  "\"어디 숨었나? 다 찾아낼 테다!\" 늑대가 집 안을 뒤졌어요.": [
-  "audio/el/wolf_goats/wolf_aea3526733.mp3",
-  "audio/el/wolf_goats/nar_02d6c2423f.mp3"
+  "audio/el/wolf_goats/wolf_80f018b9fb.mp3",
+  "audio/el/wolf_goats/nar_5fddae5946.mp3"
  ],
  "이불을 휙, 바구니를 뒤적뒤적. 늑대는 킁킁 냄새를 맡았어요.": "audio/el/wolf_goats/nar_ebd23fbfa9.mp3",
- "늑대는 시계 속만 빼고, 아기 염소들을 모두 찾아내서 꿀꺽 삼켜 버렸어요.": "audio/el/wolf_goats/nar_a13df1a024.mp3",
+ "늑대는 시계 속만 빼고, 아기 염소들을 모두 찾아내서 꿀꺽 삼켜 버렸어요.": "audio/el/wolf_goats/nar_509fc66a23.mp3",
  "하지만 아기 염소들은 다치지 않았어요. 아주 따뜻하고 포근한 뱃속이었거든요.": "audio/el/wolf_goats/nar_1deb0838fd.mp3",
  "늑대가 떠난 집 안에는 막내만 숨어 있었어요.": "audio/el/wolf_goats/nar_7a0d325828.mp3",
  "집에 돌아온 엄마 염소는 깜짝 놀랐어요.": "audio/el/wolf_goats/nar_4fbcd8f8b4.mp3",
@@ -96,7 +96,7 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/wolf_goats/kid_57878e3efa.mp3",
   "audio/el/wolf_goats/nar_cb64e51092.mp3"
  ],
- "\"이제 늑대 배에 돌멩이를 넣어 주자.\"": "audio/el/wolf_goats/mom_a44d00a642.mp3",
+ "\"이제 늑대 배에 돌멩이를 넣어 주자.\"": "audio/el/wolf_goats/mom_246376ced4.mp3",
  "아기 염소들은 돌멩이를 데굴데굴 굴려 왔어요.": "audio/el/wolf_goats/nar_640f144d63.mp3",
  "엄마는 늑대 배에 돌멩이를 넣었어요.": "audio/el/wolf_goats/nar_64b40927de.mp3",
  "엄마가 바늘로 콕콕콕 꿰맸어요. 늑대는 아무것도 몰랐어요.": "audio/el/wolf_goats/nar_6d80106122.mp3",

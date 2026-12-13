@@ -1,0 +1,116 @@
+{
+ "red_hood": {
+  "[sweet, fake-grandma] 그건 말이지… [roaring, menacing] 어흥! [sinister, growling] 놀랐지?": 0.3,
+  "[sweet, fake-grandma] Well, you see... [roaring, menacing] Roar! [sinister, growling] Did I scare you?": 0.3,
+  "[roaring, menacing] 어흥! [sinister, growling] 내가 누군지 알겠니?": 0.3,
+  "[roaring, menacing] Roar! [sinister, growling] Do you know who I am?": 0.3,
+  "[hushed, ominous, creeping] 나무 옆에서 늑대가 슬그머니 나왔어요.": 0.3,
+  "[hushed, ominous, creeping] The wolf slipped out from beside a tree.": 0.3
+ },
+ "wolf_goats": {
+  "[shocked, ominous] 그런데 들어온 건 엄마가 아니라 늑대였어요!": 0.3,
+  "[shocked, ominous] But it was not Mother. It was the wolf!": 0.3,
+  "[dark, grave, ominous] 늑대는 시계 속만 빼고, 아기 염소들을 모두 찾아내서 꿀꺽 삼켜 버렸어요.": 0.3,
+  "[dark, grave, ominous] The wolf found all the little goats except the one in the clock. Gulp! He swallowed them.": 0.3,
+  "[menacing, ominous] 늑대가 집 안을 뒤졌어요.": 0.3,
+  "[menacing, ominous] The wolf searched the house.": 0.3
+ },
+ "three_pigs": {
+  "[ominous, hushed] 그때 배고픈 늑대가 킁킁 냄새를 맡으며 왔어요.": 0.3,
+  "[ominous, hushed] Then a hungry wolf came along, sniff, sniff.": 0.3,
+  "[whispers, sneaky, ominous] 늑대는 지붕으로 살금살금 올라갔어요. 굴뚝으로 몰래 들어가려고요.": 0.3,
+  "[whispers, sneaky, ominous] The wolf crept up onto the roof. He wanted to sneak in through the chimney.": 0.3
+ },
+ "sunmoon": {
+  "[low, grave, ominous] 호랑이는 엄마를 꿀꺽 잡아먹고 말았어요.": 0.3,
+  "[low, grave, ominous] The tiger ate Mom up with one big gulp.": 0.3,
+  "[hushed, startled, ominous] 그때 바위 뒤에서 무언가 불쑥! 커다란 호랑이였어요.": 0.3,
+  "[hushed, startled, ominous] Then, from behind the rock, something popped out! It was a great big tiger.": 0.3,
+  "[hushed, startled, ominous] 그런데 또 바위 뒤에서 불쑥! 아까 그 호랑이가 또 나타났어요.": 0.3,
+  "[hushed, startled, ominous] But then, from behind another rock, pop! The very same tiger appeared again.": 0.3,
+  "[hushed, sinister, creeping] 호랑이는 엄마 옷을 입고, 오누이가 기다리는 집으로 갔어요.": 0.3,
+  "[hushed, sinister, creeping] The tiger put on Mom's clothes. Then it went to the house where the kids waited.": 0.3,
+  "[whispers, startled, ominous] 구멍 너머에 커다랗고 동그란 눈이 깜빡깜빡! 호랑이예요!": 0.3,
+  "[whispers, startled, ominous] Through the hole, a big round eye blinks and blinks! It is the tiger!": 0.3,
+  "[whispers, tense, alarmed] 그런데 문틈으로 들어온 손은… 하얀 밀가루 사이로 발톱이 쏙! 엄마 손이 아니에요!": 0.3,
+  "[whispers, tense, alarmed] But the hand that came through the crack... Sharp claws poked out of the white flour! That's not Mom's hand!": 0.3,
+  "[tense, urgent, frightened] 호랑이가 도끼로 콕콕 찍으며 올라와요! 오누이는 덜덜 떨었어요.": 0.3,
+  "[tense, urgent, frightened] The tiger is climbing up, chopping with an axe! The brother and sister shivered and shook.": 0.3,
+  "[tense, urgent, fearful] 호랑이가 점점 가까이 올라와요. 오누이는 두 손을 모았어요.": 0.3,
+  "[tense, urgent, fearful] The tiger is getting closer and closer. The brother and sister put their hands together.": 0.3,
+  "[hushed, trembling, fearful] 엄마는 텅 빈 바구니를 꼭 끌어안고 부들부들 떨었어요.": 0.3,
+  "[hushed, trembling, fearful] Mom hugged the empty basket tight, shivering and shaking.": 0.3,
+  "[low, ominous, slow] 떡이 다 떨어지자 호랑이가 말했어요.": 0.3,
+  "[low, ominous, slow] The rice cakes were all gone. The tiger said,": 0.3,
+  "[urgent, hushed, tense] 앗, 호랑이가 오는 소리! 커다란 장독을 톡 눌러서 숨어요!": 0.3,
+  "[urgent, hushed, tense] Oh no, the tiger is coming! Tap the big jar to hide!": 0.3
+ },
+ "hansel": {
+  "[dark, menacing] 마녀는 헨젤을 새장에 쏙 넣어 버렸어요.": 0.3,
+  "[dark, menacing] The witch popped Hansel into a cage.": 0.3,
+  "[tense, angry] 마녀는 발을 쿵쿵 굴렀어요.": 0.3,
+  "[tense, angry] The witch stamped her feet, stomp, stomp.": 0.3,
+  "[hushed, tense suspense] 그때 마녀가 일어나 쿵쿵 걸어왔어요. 눈이 나빠서 더듬더듬 찾았어요.": 0.3,
+  "[hushed, tense suspense] Then the witch woke up and stomped over. She could not see well, so she felt around for them.": 0.3
+ },
+ "little_mermaid": {
+  "[dramatic, urgent, stormy] 밤이 깊자 바람이 세졌어요. 배가 기우뚱!": 0.3,
+  "[dramatic, urgent, stormy] Late at night the wind grew strong. The ship tipped over!": 0.3,
+  "[dramatic, urgent, stormy] 쏴아쏴아, 파도가 높이 솟고 번쩍 번개가 쳤어요.": 0.3,
+  "[dramatic, urgent, stormy] Whoosh, whoosh! The waves rose high, and lightning flashed, crack!": 0.3
+ },
+ "rapunzel": {
+  "[furious, shouting] 누구냐! 내 풀을 뽑다니!": 0.3,
+  "[furious, shouting] Who's there! Pulling up my rampion!": 0.3,
+  "[low, cold, possessive] 자, 잠겨라. 밖은 위험하단다. 여기가 제일 안전해.": 0.3,
+  "[low, cold, possessive] Now, lock tight. The outside is dangerous. This is the safest place.": 0.3,
+  "[furious, shocked, shouting] 뭐라고? 왕자라니!": 0.3,
+  "[furious, shocked, shouting] What? A prince!": 0.3,
+  "[cold, cruel, menacing, low] 라푼젤은 여기 없다. 다시는 못 볼 거다. 자, 내려가라.": 0.3,
+  "[cold, cruel, menacing, low] Rapunzel is not here. You will never see her again. Now, go down.": 0.3,
+  "[furious, trembling with rage, tense] 고텔은 부들부들 떨며 커다란 가위를 꺼냈어요.": 0.3,
+  "[furious, trembling with rage, tense] Gothel shook with anger, tremble, tremble. She pulled out a big pair of scissors.": 0.3,
+  "[cold, grave, slow] 마녀는 가위 한 번으로 라푼젤의 머리를 자르고, 지팡이를 톡 두드려 먼 들판의 작은 오두막으로 데려갔어요.": 0.3,
+  "[cold, grave, slow] The witch snipped off Rapunzel's hair with her scissors. Then she tapped her stick. She took Rapunzel to a little cottage in a faraway meadow.": 0.3
+ },
+ "snow_white": {
+  "[tense, angry] 왕비는 발을 쿵쿵 구르며 거울을 노려보았어요.": 0.3,
+  "[tense, angry] The queen stamped her feet, stomp, stomp, and frowned at the mirror.": 0.3,
+  "[low, sinister, tense] 왕비는 부들부들 떨며 나쁜 꾀를 생각해 냈어요.": 0.3,
+  "[low, sinister, tense] The queen shook with anger, and she thought of a mean plan.": 0.3
+ },
+ "magpie": {
+  "[low, cold, sinister, slow] 나는 낮에 네가 활로 쫓아낸, 그 구렁이의 아내다.": 0.3,
+  "[low, cold, sinister, slow] I am the wife of the snake you chased away with your arrow today.": 0.3,
+  "[low, menacing, cold, slow] 내 남편을 놀라게 한 벌로, 너를 이대로 보내 줄 수는 없어.": 0.3,
+  "[low, menacing, cold, slow] You scared my husband. I cannot let you go like this.": 0.3,
+  "[low, sinister, chuckling] 하지만 이 깊은 밤에, 누가 종을 치겠니? 후후…": 0.3,
+  "[low, sinister, chuckling] But in the middle of the night, who would ring the bell? Hmm hmm...": 0.3,
+  "[hushed, suspense, alarmed] 큰 소나무 위 둥지에 아기 까치들이 있어요. 그런데 구렁이가 스르르 올라가고 있어요!": 0.3,
+  "[hushed, suspense, alarmed] Baby magpies are in a nest high up in the pine tree. A big snake is creeping up toward them!": 0.3,
+  "[whispers, eerie, suspense] 한밤중, 선비는 으스스한 기운에 눈을 떴어요.": 0.3,
+  "[whispers, eerie, suspense] In the middle of the night, the scholar woke up with a spooky feeling.": 0.3
+ },
+ "beauty_beast": {
+  "[deep, furious, growling] 내 장미를 꺾었구나. 재워 주고 먹여 줬는데.": 0.3,
+  "[deep, furious, growling] You picked my rose. After I gave you a bed and a meal.": 0.3,
+  "[deep, roaring, furious] 나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해.": 0.3,
+  "[deep, roaring, furious] Do not call me lord. Call me Beast. You picked my rose, so you must be punished.": 0.3,
+  "[deep, menacing, growling] 네가 돌아오든지, 딸 하나가 스스로 오든지.": 0.3,
+  "[deep, menacing, growling] Either you come back, or one of your daughters chooses to come here.": 0.3,
+  "[hushed, tense, ominous] 그때 덤불 뒤에서 커다란 야수가 천천히 나왔어요.": 0.3,
+  "[hushed, tense, ominous] Then, from behind the bush, a huge Beast slowly came out.": 0.3,
+  "[hushed, ominous, heavy] 쿵, 쿵! 발소리에 땅이 흔들흔들했어요.": 0.3,
+  "[hushed, ominous, heavy] Thump, thump! The ground shook with every footstep.": 0.3
+ },
+ "goldilocks": {
+  "[whispers, ominous] 그런데…": 0.3,
+  "[whispers, ominous] But then...": 0.3
+ },
+ "lion_mouse": {
+  "[tense, startling] 사자가 커다란 앞발로 생쥐 꼬리를 탁! 눌렀어요.": 0.3,
+  "[tense, startling] The lion pressed the mouse's tail with a big paw. Thump!": 0.3,
+  "[gasps, tense] 어? 사자가 눈을 떴어요!": 0.3,
+  "[gasps, tense] Oh? The lion's eyes are open!": 0.3
+ }
+}

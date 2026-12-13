@@ -45,7 +45,7 @@ Object.assign(NARRATION_CLIPS, {
  "골디락스는 작은 의자에도 사뿐 앉아 보았어요.": "audio/el/goldilocks/nar_cade37c7dc.mp3",
  "딱 맞아요! 그런데…": [
   "audio/el/goldilocks/goldi_b945049d3e.mp3",
-  "audio/el/goldilocks/nar_ba60981052.mp3"
+  "audio/el/goldilocks/nar_dad1fedf83.mp3"
  ],
  "뿌지직! 작은 의자가 부서져서 엉덩방아를 찧었어요.": "audio/el/goldilocks/nar_721cf0d4a4.mp3",
  "하암, 졸려요. 위층에 침대가 세 개 있어요.": [
@@ -61,7 +61,7 @@ Object.assign(NARRATION_CLIPS, {
  "골디락스는 쿨쿨 잠이 들었어요.": "audio/el/goldilocks/nar_40a7896162.mp3",
  "그때 곰 가족이 산책에서 돌아왔어요.": "audio/el/goldilocks/nar_d4d64f148c.mp3",
  "곰 세 식구는 식탁에 놓인 그릇들을 살펴보았어요.": "audio/el/goldilocks/nar_73b397c3c9.mp3",
- "아빠 곰: \"누가 내 죽을 먹었지?\"": "audio/el/goldilocks/dad_007f651af0.mp3",
+ "아빠 곰: \"누가 내 죽을 먹었지?\"": "audio/el/goldilocks/dad_d463fc44d1.mp3",
  "엄마 곰도 그릇을 들여다보며 고개를 갸웃갸웃 기울였어요.": "audio/el/goldilocks/nar_ef99627e01.mp3",
  "아기 곰: \"내 죽을 다 먹어 버렸어!\"": "audio/el/goldilocks/baby_d3d4099c7b.mp3",
  "곰 가족은 식탁을 떠나 거실로 갔어요.": "audio/el/goldilocks/nar_7bdb11251e.mp3",

@@ -13,7 +13,7 @@ Object.assign(NARRATION_CLIPS, {
  "맞아요. 접시가 더 적어요. 일곱 개뿐이에요.": "audio/el/sleeping_beauty/nar_1c71bf70cc.mp3",
  "접시가 없는 요정은 누구일까요?": "audio/el/sleeping_beauty/nar_d5b8aae644.mp3",
  "탑에 너무 오래 살아서 모두가 잊어버린 요정이었어요.": "audio/el/sleeping_beauty/nar_14e03720d1.mp3",
- "내 접시는 없구나… 나만 빼놓다니.": "audio/el/sleeping_beauty/old_6778b5a0e1.mp3",
+ "내 접시는 없구나… 나만 빼놓다니.": "audio/el/sleeping_beauty/old_d5de16b74c.mp3",
  "어이쿠, 깜빡했어요. 미안해요.": "audio/el/sleeping_beauty/king_6dfde69c35.mp3",
  "나는 맨 나중에 말할래.": "audio/el/sleeping_beauty/young_e9177b6298.mp3",
  "예쁜 얼굴을 줄게.": "audio/el/sleeping_beauty/fred_3caa8778b5.mp3",

@@ -1,10 +1,10 @@
 /* cinderella — ElevenLabs 배역 내레이션 (tools/elevenlabs/gen_tale.py 가 생성, 손으로 고치지 말 것). Typecast 쪽 상수에 덮어쓴다; 여기 없는 줄은 Typecast 클립 */
 Object.assign(NARRATION_CLIPS, {
  "옛날에 마음씨 고운 아가씨가 살았어요.": "audio/el/cinderella/nar_a0da1a76a4.mp3",
- "넌 부엌 일을 해!": "audio/el/cinderella/step_774aee65e7.mp3",
+ "넌 부엌 일을 해!": "audio/el/cinderella/step_402b18e35f.mp3",
  "재투성이래요~ 재투성이래요~": [
   "audio/el/cinderella/sisa_59620e7371.mp3",
-  "audio/el/cinderella/sisb_a8ea5022aa.mp3"
+  "audio/el/cinderella/sisb_b15e59734d.mp3"
  ],
  "그래서 아가씨는 신데렐라라고 불렸어요.": "audio/el/cinderella/nar_418d9af2d5.mp3",
  "어느 날, 궁전에서 무도회 편지가 왔어요.": "audio/el/cinderella/nar_383d9f7d6a.mp3",

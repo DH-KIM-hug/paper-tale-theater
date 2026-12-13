@@ -25,25 +25,25 @@ Object.assign(NARRATION_CLIPS, {
  "해가 뉘엿뉘엿 지고 있어요. 엄마가 첫째 고개를 넘어요.": "audio/el/sunmoon/nar_c93588f8f3.mp3",
  "하늘이 붉어졌어요. 엄마가 둘째 고개를 넘어요.": "audio/el/sunmoon/nar_2e9d5413b9.mp3",
  "깜깜한 밤이 되었어요. 엄마가 셋째 고개를 넘어요.": "audio/el/sunmoon/nar_b6e6b3efea.mp3",
- "\"어흥! 떡 한 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_c03f33ee8b.mp3",
+ "\"어흥! 떡 한 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_977128d394.mp3",
  "호랑이가 떡 한 개를 달래요. 어느 접시를 줄까요?": "audio/el/sunmoon/nar_cfb05f8753.mp3",
- "\"어흥! 떡 두 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_13cf1f947a.mp3",
+ "\"어흥! 떡 두 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_5df617c5ad.mp3",
  "호랑이가 떡 두 개를 달래요. 어느 접시를 줄까요?": "audio/el/sunmoon/nar_d41da7b3ea.mp3",
- "\"어흥! 떡 세 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_0c4d52aada_t1.mp3",
+ "\"어흥! 떡 세 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_eef259a94a.mp3",
  "호랑이가 떡 세 개를 달래요. 어느 접시를 줄까요?": "audio/el/sunmoon/nar_349fcfd2dd.mp3",
- "\"어흥! 떡 네 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_f46cefb2ff.mp3",
+ "\"어흥! 떡 네 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_11452d2d7b.mp3",
  "호랑이가 떡 네 개를 달래요. 어느 접시를 줄까요?": "audio/el/sunmoon/nar_04f42ab796.mp3",
- "\"어흥! 떡 다섯 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_b62b4939df.mp3",
+ "\"어흥! 떡 다섯 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_ee5fd480e8.mp3",
  "호랑이가 떡 다섯 개를 달래요. 어느 접시를 줄까요?": "audio/el/sunmoon/nar_502b6ae8e0.mp3",
- "\"어흥! 떡 여섯 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_4e361b6df4.mp3",
+ "\"어흥! 떡 여섯 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_f724f5478d.mp3",
  "호랑이가 떡 여섯 개를 달래요. 어느 접시를 줄까요?": "audio/el/sunmoon/nar_645037b0f5.mp3",
- "\"어흥! 떡 일곱 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_1031927452.mp3",
+ "\"어흥! 떡 일곱 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_6bef940727.mp3",
  "호랑이가 떡 일곱 개를 달래요. 어느 접시를 줄까요?": "audio/el/sunmoon/nar_767ab734ff.mp3",
- "\"어흥! 떡 여덟 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_ca0fd837b1.mp3",
+ "\"어흥! 떡 여덟 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_10f531323b.mp3",
  "호랑이가 떡 여덟 개를 달래요. 어느 접시를 줄까요?": "audio/el/sunmoon/nar_b15cd82643.mp3",
- "\"어흥! 떡 아홉 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_846ec16ab3.mp3",
+ "\"어흥! 떡 아홉 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_48b1e56739.mp3",
  "호랑이가 떡 아홉 개를 달래요. 어느 접시를 줄까요?": "audio/el/sunmoon/nar_9c9e19c00d.mp3",
- "\"어흥! 떡 열 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_8c2f8cb0e2.mp3",
+ "\"어흥! 떡 열 개 주면 안 잡아먹지!\"": "audio/el/sunmoon/tiger_534e8bef5e.mp3",
  "호랑이가 떡 열 개를 달래요. 어느 접시를 줄까요?": "audio/el/sunmoon/nar_fb2e73eb20.mp3",
  "호랑이는 떡 한 개를 꿀꺽! 배가 볼록해졌어요.": "audio/el/sunmoon/nar_0ac5466a9b.mp3",
  "호랑이는 떡 두 개를 꿀꺽! 배가 볼록해졌어요.": "audio/el/sunmoon/nar_b388e4cf67.mp3",
@@ -64,11 +64,11 @@ Object.assign(NARRATION_CLIPS, {
  "바구니에 남은 떡은 몇 개일까요? 세어 보고 접시를 골라요!": "audio/el/sunmoon/nar_de22b80f0e.mp3",
  "남은 떡을 몽땅 꿀꺽! 배가 빵빵해졌어요!": "audio/el/sunmoon/nar_148de335a7.mp3",
  "떡이 다 떨어지자 호랑이가 말했어요. \"떡이 없으면 너를 잡아먹어야지!\"": [
-  "audio/el/sunmoon/nar_5c31703116.mp3",
-  "audio/el/sunmoon/tiger_be75e8e127.mp3"
+  "audio/el/sunmoon/nar_1f3238e2f8.mp3",
+  "audio/el/sunmoon/tiger_becd6570c6.mp3"
  ],
- "호랑이는 엄마를 꿀꺽 잡아먹고 말았어요.": "audio/el/sunmoon/nar_01ef9bf114.mp3",
- "호랑이는 엄마 옷을 입고, 오누이가 기다리는 집으로 갔어요.": "audio/el/sunmoon/nar_e3f151cd80.mp3",
+ "호랑이는 엄마를 꿀꺽 잡아먹고 말았어요.": "audio/el/sunmoon/nar_98b2979178.mp3",
+ "호랑이는 엄마 옷을 입고, 오누이가 기다리는 집으로 갔어요.": "audio/el/sunmoon/nar_9b2bb0c8d1.mp3",
  "똑똑똑. \"얘들아~ 엄마 왔다. 문 열어라~\" 걸걸한 목소리예요.": [
   "audio/el/sunmoon/nar_ebfdec0091.mp3",
   "audio/el/sunmoon/tiger_dd3afca56a.mp3",
@@ -87,17 +87,17 @@ Object.assign(NARRATION_CLIPS, {
  "엄마 손은 손가락이 길쭉하고 떡가루가 묻어 있어요.": "audio/el/sunmoon/nar_6790f5d4c7.mp3",
  "반짝이는 손이 엄마 손이에요!": "audio/el/sunmoon/nar_32e98aced0.mp3",
  "맞아요! 엄마 손은 부드럽고 떡가루가 묻어 있지요.": "audio/el/sunmoon/nar_b3224a0bca.mp3",
- "그런데 문틈으로 들어온 손은… 하얀 밀가루 사이로 발톱이 쏙! 엄마 손이 아니에요!": "audio/el/sunmoon/nar_8c1cb9defa.mp3",
+ "그런데 문틈으로 들어온 손은… 하얀 밀가루 사이로 발톱이 쏙! 엄마 손이 아니에요!": "audio/el/sunmoon/nar_aa8c2e9f16.mp3",
  "문밖에 누가 있는지 보고 싶어요. 창호지를 손가락으로 콕 뚫어 볼까요?": "audio/el/sunmoon/nar_0f70f10d90.mp3",
  "창호지를 톡 눌러서 콕 뚫어 봐요!": "audio/el/sunmoon/nar_3aa0744938.mp3",
- "구멍 너머에 커다랗고 동그란 눈이 깜빡깜빡! 호랑이예요!": "audio/el/sunmoon/nar_96a2644e02.mp3",
+ "구멍 너머에 커다랗고 동그란 눈이 깜빡깜빡! 호랑이예요!": "audio/el/sunmoon/nar_60a56d7a0c.mp3",
  "오빠가 속삭였어요. \"쉿, 뒷문으로 살금살금 도망가자!\"": [
   "audio/el/sunmoon/nar_e72fafb1a4.mp3",
   "audio/el/sunmoon/boy_677aba1ebc.mp3"
  ],
  "오누이는 뒷문으로 살금살금 나왔어요. 화면을 톡톡 눌러서 달려요!": "audio/el/sunmoon/nar_6ae37f9aae.mp3",
  "화면을 톡톡 눌러서 달려요!": "audio/el/sunmoon/nar_d4369a5f59.mp3",
- "앗, 호랑이가 오는 소리! 커다란 장독을 톡 눌러서 숨어요!": "audio/el/sunmoon/nar_d5cd1a9252.mp3",
+ "앗, 호랑이가 오는 소리! 커다란 장독을 톡 눌러서 숨어요!": "audio/el/sunmoon/nar_fa2722cab5.mp3",
  "커다란 장독을 톡 눌러서 숨어요!": "audio/el/sunmoon/nar_4e5662f3a9.mp3",
  "\"얘들아~ 어디 갔니?\" 호랑이는 두리번두리번하다가 집 쪽으로 돌아갔어요.": [
   "audio/el/sunmoon/tiger_3dcb9e51e9.mp3",
@@ -109,7 +109,7 @@ Object.assign(NARRATION_CLIPS, {
  "오누이는 나무 꼭대기까지 올라갔어요!": "audio/el/sunmoon/nar_9b797fcbf1.mp3",
  "호랑이가 뒷마당에 왔어요. \"옳지! 우물 속에 숨었구나!\"": [
   "audio/el/sunmoon/nar_091b7e60c2.mp3",
-  "audio/el/sunmoon/tiger_f7b58b9304.mp3"
+  "audio/el/sunmoon/tiger_b4d7ebf5fa.mp3"
  ],
  "호랑이가 우물 속을 들여다봤어요. 우물 물에 오누이 얼굴이 비쳤거든요!": "audio/el/sunmoon/nar_ff51e12d56.mp3",
  "\"두레박으로 건져야지~\" 영차!": "audio/el/sunmoon/tiger_4e70442a07.mp3",
@@ -140,8 +140,8 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/sunmoon/boy_a18c6b958e.mp3",
   "audio/el/sunmoon/nar_50f03b4b93.mp3"
  ],
- "호랑이가 도끼로 콕콕 찍으며 올라와요! 오누이는 덜덜 떨었어요.": "audio/el/sunmoon/nar_62a36f0852.mp3",
- "호랑이가 점점 가까이 올라와요. 오누이는 두 손을 모았어요.": "audio/el/sunmoon/nar_3af3ac4f12.mp3",
+ "호랑이가 도끼로 콕콕 찍으며 올라와요! 오누이는 덜덜 떨었어요.": "audio/el/sunmoon/nar_a5f7711005.mp3",
+ "호랑이가 점점 가까이 올라와요. 오누이는 두 손을 모았어요.": "audio/el/sunmoon/nar_fba70d0b7f.mp3",
  "\"하늘님, 튼튼한 동아줄을 내려 주세요!\"": "audio/el/sunmoon/boy_8871bba3b1.mp3",
  "하늘에서 줄이 두 개 내려왔어요! 어떤 줄을 잡을까요?": "audio/el/sunmoon/nar_762781a4f5.mp3",
  "삐걱… 이 줄은 낡았어!": [
@@ -202,10 +202,10 @@ Object.assign(NARRATION_CLIPS, {
  "열!": "audio/el/sunmoon/nar_f3c5863b2a.mp3"
 });
 Object.assign(VOICE_LINES, {
- "cut_roar": "audio/el/sunmoon/tiger_e3398d85cd.mp3",
- "cut_mimic": "audio/el/sunmoon/tiger_bd370b806a.mp3",
+ "cut_roar": "audio/el/sunmoon/tiger_a02fab85c2.mp3",
+ "cut_mimic": "audio/el/sunmoon/tiger_f3087a35eb.mp3",
  "cut_creak": "audio/el/sunmoon/tiger_05fc061427.mp3",
- "cut_snap": "audio/el/sunmoon/tiger_fcc5c706cc_t1.mp3",
+ "cut_snap": "audio/el/sunmoon/tiger_21828e134a.mp3",
  "cut_bump": "audio/el/sunmoon/tiger_9bd915a490.mp3",
  "call_mom": "audio/el/sunmoon/mom_da89e8d830.mp3",
  "call_tiger": "audio/el/sunmoon/tiger_753b84bce2.mp3"

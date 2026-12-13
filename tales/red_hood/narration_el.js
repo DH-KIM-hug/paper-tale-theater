@@ -13,7 +13,7 @@ Object.assign(NARRATION_CLIPS, {
  "빨간 모자는 콧노래를 부르며 숲길을 걸어요.": "audio/el/red_hood/nar_8f1132afcf.mp3",
  "어, 나무 뒤에서 뭔가 보슬보슬한 게 살짝 보였어요. 꼬리였나 봐요!": "audio/el/red_hood/nar_3a3295cbc6.mp3",
  "나무 옆에서 늑대가 슬그머니 나왔어요. \"빨간 모자 아가씨, 어디 가니?\"": [
-  "audio/el/red_hood/nar_a5e6bc1c21.mp3",
+  "audio/el/red_hood/nar_e8d8e83ea2.mp3",
   "audio/el/red_hood/wolf_84a14085b0.mp3"
  ],
  "\"할머니 댁에 가요.\" 빨간 모자가 대답했어요.": [
@@ -32,7 +32,7 @@ Object.assign(NARRATION_CLIPS, {
  "늑대는 할머니의 잠옷을 입고 침대에 누웠어요.": "audio/el/red_hood/nar_f85105b243.mp3",
  "빨간 모자는 숲속 할머니 집에 도착했어요. 문을 톡 두드려요!": "audio/el/red_hood/nar_293d0db855.mp3",
  "\"들어오렴~\" 안에서 쉰 목소리가 들렸어요.": [
-  "audio/el/red_hood/wolf_6d5366ac68.mp3",
+  "audio/el/red_hood/wolf_c77fada473.mp3",
   "audio/el/red_hood/nar_2e15813edb.mp3"
  ],
  "\"할머니, 저 왔어요!\" 그런데 침대에 누운 할머니가 어딘가 이상해요.": [
@@ -74,12 +74,12 @@ Object.assign(NARRATION_CLIPS, {
  "꽃이랑 색깔이 같은 꽃병이 어디 있을까?": "audio/el/red_hood/nar_84da465409.mp3",
  "문을 톡! 똑똑똑 두드려요.": "audio/el/red_hood/nar_d1139bb2f4.mp3",
  "\"할머니, 귀가 왜 이렇게 커요?\"": "audio/el/red_hood/hood_3b4e5a5554.mp3",
- "\"네 말을 잘 들으려고 그렇지~\"": "audio/el/red_hood/wolf_ebcd8e8cf9.mp3",
+ "\"네 말을 잘 들으려고 그렇지~\"": "audio/el/red_hood/wolf_1a7fac6b5d.mp3",
  "\"할머니, 눈이 왜 이렇게 노랗고 커요?\"": "audio/el/red_hood/hood_7c35e5fa6e.mp3",
- "\"너를 잘 보려고 그렇지~\"": "audio/el/red_hood/wolf_5d82bd285b.mp3",
+ "\"너를 잘 보려고 그렇지~\"": "audio/el/red_hood/wolf_0de34ffd0e.mp3",
  "\"할머니, 입이 왜 이렇게 길어요?\"": "audio/el/red_hood/hood_385d2b34ce.mp3",
- "\"너와 이야기를 나누려고 그렇지~\"": "audio/el/red_hood/wolf_8ba318a465.mp3",
- "\"어흥! 내가 누군지 알겠니?\"": "audio/el/red_hood/wolf_6fff4c2c4c.mp3",
+ "\"너와 이야기를 나누려고 그렇지~\"": "audio/el/red_hood/wolf_c63a58b728.mp3",
+ "\"어흥! 내가 누군지 알겠니?\"": "audio/el/red_hood/wolf_e937eebc3b.mp3",
  "사진 속 할머니와 달라 보이는 곳을 톡!": "audio/el/red_hood/nar_75f81161cc.mp3",
  "이불 말고, 얼굴을 자세히 봐요.": "audio/el/red_hood/nar_5824d734eb.mp3",
  "얼굴에서 이상한 곳을 눌러 봐요!": "audio/el/red_hood/nar_ba20a0e6e6.mp3",

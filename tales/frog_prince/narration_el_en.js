@@ -74,7 +74,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "기다려, 약속했잖아!": {
   "t": "Wait! You promised!",
-  "c": "audio/el/frog_prince/en/frog_2863801b15_t1.mp3"
+  "c": "audio/el/frog_prince/en/frog_6a8ffdcaa8.mp3"
  },
  "저녁 식사 때, 문 밖에서 폴짝폴짝 소리가 났어요. 똑똑!": {
   "t": "At dinnertime, there was a hop, hop sound outside the door. Knock, knock!",
@@ -86,7 +86,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "싫어! 저리 가!": {
   "t": "No! Go away!",
-  "c": "audio/el/frog_prince/en/prin_de198583b8.mp3"
+  "c": "audio/el/frog_prince/en/prin_dbbc607983.mp3"
  },
  "그 모습을 본 임금님이 공주에게 물었어요.": {
   "t": "The king saw this and asked the princess.",

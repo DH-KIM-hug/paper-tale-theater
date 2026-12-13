@@ -31,7 +31,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "His sister-in-law said angrily, \"There is no rice here! Go away!\"",
   "c": [
    "audio/el/heungbu/en/nar_326ca5252b.mp3",
-   "audio/el/heungbu/en/nwife_3ebde40ac6.mp3"
+   "audio/el/heungbu/en/nwife_b224aa73fe.mp3"
   ]
  },
  "형수가 주걱을 휘두르자 흥부 볼에 밥알이 붙었어요. 흥부는 그 밥알을 맛있게 먹었어요.": {
@@ -169,7 +169,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Nolbu quickly wrapped a cloth around it. \"Now bring me a gourd seed!\" The swallow was not hurt and flew away.",
   "c": [
    "audio/el/heungbu/en/nar_396c0b32da.mp3",
-   "audio/el/heungbu/en/nol_0cdf9a6fe3.mp3",
+   "audio/el/heungbu/en/nol_a0102fac50.mp3",
    "audio/el/heungbu/en/nar_4277d1ef58.mp3"
   ]
  },
@@ -196,7 +196,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "This time, a Dokkaebi with a club popped out. \"You greedy man!\" The Dokkaebi gave Nolbu a scare and then disappeared.",
   "c": [
    "audio/el/heungbu/en/nar_77473095b3.mp3",
-   "audio/el/heungbu/en/dok_a6fc255981.mp3",
+   "audio/el/heungbu/en/dok_85c16e9276.mp3",
    "audio/el/heungbu/en/nar_5947dabf4b.mp3"
   ]
  },

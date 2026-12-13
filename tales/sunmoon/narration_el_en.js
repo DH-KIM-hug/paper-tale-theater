@@ -72,7 +72,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"어흥! 떡 한 개 주면 안 잡아먹지!\"": {
   "t": "\"Roar! Give me one rice cake, and I won't eat you!\"",
-  "c": "audio/el/sunmoon/en/tiger_31e0b3a43e.mp3"
+  "c": "audio/el/sunmoon/en/tiger_d1ef014b04.mp3"
  },
  "호랑이가 떡 한 개를 달래요. 어느 접시를 줄까요?": {
   "t": "The tiger wants one rice cake. Which plate should we give?",
@@ -80,7 +80,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"어흥! 떡 두 개 주면 안 잡아먹지!\"": {
   "t": "\"Roar! Give me two rice cakes, and I won't eat you!\"",
-  "c": "audio/el/sunmoon/en/tiger_b48fe363d1.mp3"
+  "c": "audio/el/sunmoon/en/tiger_cdc5b2f50b.mp3"
  },
  "호랑이가 떡 두 개를 달래요. 어느 접시를 줄까요?": {
   "t": "The tiger wants two rice cakes. Which plate should we give?",
@@ -88,7 +88,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"어흥! 떡 세 개 주면 안 잡아먹지!\"": {
   "t": "\"Roar! Give me three rice cakes, and I won't eat you!\"",
-  "c": "audio/el/sunmoon/en/tiger_b844489e19.mp3"
+  "c": "audio/el/sunmoon/en/tiger_7a273041ff.mp3"
  },
  "호랑이가 떡 세 개를 달래요. 어느 접시를 줄까요?": {
   "t": "The tiger wants three rice cakes. Which plate should we give?",
@@ -96,7 +96,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"어흥! 떡 네 개 주면 안 잡아먹지!\"": {
   "t": "\"Roar! Give me four rice cakes, and I won't eat you!\"",
-  "c": "audio/el/sunmoon/en/tiger_a20f287c22.mp3"
+  "c": "audio/el/sunmoon/en/tiger_6294f1539b.mp3"
  },
  "호랑이가 떡 네 개를 달래요. 어느 접시를 줄까요?": {
   "t": "The tiger wants four rice cakes. Which plate should we give?",
@@ -104,7 +104,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"어흥! 떡 다섯 개 주면 안 잡아먹지!\"": {
   "t": "\"Roar! Give me five rice cakes, and I won't eat you!\"",
-  "c": "audio/el/sunmoon/en/tiger_66a7be1cc2.mp3"
+  "c": "audio/el/sunmoon/en/tiger_eab64969ba.mp3"
  },
  "호랑이가 떡 다섯 개를 달래요. 어느 접시를 줄까요?": {
   "t": "The tiger wants five rice cakes. Which plate should we give?",
@@ -112,7 +112,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"어흥! 떡 여섯 개 주면 안 잡아먹지!\"": {
   "t": "\"Roar! Give me six rice cakes, and I won't eat you!\"",
-  "c": "audio/el/sunmoon/en/tiger_e9d6709e3e.mp3"
+  "c": "audio/el/sunmoon/en/tiger_cfa54ae6ea.mp3"
  },
  "호랑이가 떡 여섯 개를 달래요. 어느 접시를 줄까요?": {
   "t": "The tiger wants six rice cakes. Which plate should we give?",
@@ -120,7 +120,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"어흥! 떡 일곱 개 주면 안 잡아먹지!\"": {
   "t": "\"Roar! Give me seven rice cakes, and I won't eat you!\"",
-  "c": "audio/el/sunmoon/en/tiger_536f20656d.mp3"
+  "c": "audio/el/sunmoon/en/tiger_2db9d6d7df.mp3"
  },
  "호랑이가 떡 일곱 개를 달래요. 어느 접시를 줄까요?": {
   "t": "The tiger wants seven rice cakes. Which plate should we give?",
@@ -128,7 +128,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"어흥! 떡 여덟 개 주면 안 잡아먹지!\"": {
   "t": "\"Roar! Give me eight rice cakes, and I won't eat you!\"",
-  "c": "audio/el/sunmoon/en/tiger_58bd8fada6.mp3"
+  "c": "audio/el/sunmoon/en/tiger_c3d1d56337.mp3"
  },
  "호랑이가 떡 여덟 개를 달래요. 어느 접시를 줄까요?": {
   "t": "The tiger wants eight rice cakes. Which plate should we give?",
@@ -136,7 +136,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"어흥! 떡 아홉 개 주면 안 잡아먹지!\"": {
   "t": "\"Roar! Give me nine rice cakes, and I won't eat you!\"",
-  "c": "audio/el/sunmoon/en/tiger_5398eeb0a1.mp3"
+  "c": "audio/el/sunmoon/en/tiger_cdaf18e5aa.mp3"
  },
  "호랑이가 떡 아홉 개를 달래요. 어느 접시를 줄까요?": {
   "t": "The tiger wants nine rice cakes. Which plate should we give?",
@@ -144,7 +144,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"어흥! 떡 열 개 주면 안 잡아먹지!\"": {
   "t": "\"Roar! Give me ten rice cakes, and I won't eat you!\"",
-  "c": "audio/el/sunmoon/en/tiger_d41ad84c74.mp3"
+  "c": "audio/el/sunmoon/en/tiger_13803f0191.mp3"
  },
  "호랑이가 떡 열 개를 달래요. 어느 접시를 줄까요?": {
   "t": "The tiger wants ten rice cakes. Which plate should we give?",
@@ -225,17 +225,17 @@ Object.assign(NARRATION_CLIPS_EN, {
  "떡이 다 떨어지자 호랑이가 말했어요. \"떡이 없으면 너를 잡아먹어야지!\"": {
   "t": "The rice cakes were all gone. The tiger said, \"No more rice cakes? Then I'll have to eat you!\"",
   "c": [
-   "audio/el/sunmoon/en/nar_6a535cb7e4.mp3",
-   "audio/el/sunmoon/en/tiger_44cdaa691e.mp3"
+   "audio/el/sunmoon/en/nar_f85561d57b.mp3",
+   "audio/el/sunmoon/en/tiger_448d3f5837.mp3"
   ]
  },
  "호랑이는 엄마를 꿀꺽 잡아먹고 말았어요.": {
   "t": "The tiger ate Mom up with one big gulp.",
-  "c": "audio/el/sunmoon/en/nar_f741116ed8.mp3"
+  "c": "audio/el/sunmoon/en/nar_6945aa2e02.mp3"
  },
  "호랑이는 엄마 옷을 입고, 오누이가 기다리는 집으로 갔어요.": {
   "t": "The tiger put on Mom's clothes. Then it went to the house where the kids waited.",
-  "c": "audio/el/sunmoon/en/nar_61020a023a.mp3"
+  "c": "audio/el/sunmoon/en/nar_49c39a9708.mp3"
  },
  "똑똑똑. \"얘들아~ 엄마 왔다. 문 열어라~\" 걸걸한 목소리예요.": {
   "t": "Knock, knock, knock. \"Kids~ Mom's home. Open the door~\" The voice is rough and scratchy.",
@@ -290,7 +290,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "그런데 문틈으로 들어온 손은… 하얀 밀가루 사이로 발톱이 쏙! 엄마 손이 아니에요!": {
   "t": "But the hand that came through the crack... Sharp claws poked out of the white flour! That's not Mom's hand!",
-  "c": "audio/el/sunmoon/en/nar_86c5168551.mp3"
+  "c": "audio/el/sunmoon/en/nar_5277368f93.mp3"
  },
  "문밖에 누가 있는지 보고 싶어요. 창호지를 손가락으로 콕 뚫어 볼까요?": {
   "t": "We want to see who is outside. Let's poke a hole in the paper door with a finger!",
@@ -302,7 +302,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "구멍 너머에 커다랗고 동그란 눈이 깜빡깜빡! 호랑이예요!": {
   "t": "Through the hole, a big round eye blinks and blinks! It is the tiger!",
-  "c": "audio/el/sunmoon/en/nar_0f0f74d227.mp3"
+  "c": "audio/el/sunmoon/en/nar_e45176bad4.mp3"
  },
  "오빠가 속삭였어요. \"쉿, 뒷문으로 살금살금 도망가자!\"": {
   "t": "The brother whispered, \"Shh, let's tiptoe out the back door!\"",
@@ -321,7 +321,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "앗, 호랑이가 오는 소리! 커다란 장독을 톡 눌러서 숨어요!": {
   "t": "Oh no, the tiger is coming! Tap the big jar to hide!",
-  "c": "audio/el/sunmoon/en/nar_78f79ef7f0.mp3"
+  "c": "audio/el/sunmoon/en/nar_fc434606e8.mp3"
  },
  "커다란 장독을 톡 눌러서 숨어요!": {
   "t": "Tap the big jar to hide!",
@@ -354,7 +354,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The tiger came to the backyard. \"Aha! They are hiding in the well!\"",
   "c": [
    "audio/el/sunmoon/en/nar_8fc8e32cd2.mp3",
-   "audio/el/sunmoon/en/tiger_f97dc611ec.mp3"
+   "audio/el/sunmoon/en/tiger_a27d4dc6a3.mp3"
   ]
  },
  "호랑이가 우물 속을 들여다봤어요. 우물 물에 오누이 얼굴이 비쳤거든요!": {
@@ -427,11 +427,11 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "호랑이가 도끼로 콕콕 찍으며 올라와요! 오누이는 덜덜 떨었어요.": {
   "t": "The tiger is climbing up, chopping with an axe! The brother and sister shivered and shook.",
-  "c": "audio/el/sunmoon/en/nar_7a5f6f6ef4.mp3"
+  "c": "audio/el/sunmoon/en/nar_30492dd7dd.mp3"
  },
  "호랑이가 점점 가까이 올라와요. 오누이는 두 손을 모았어요.": {
   "t": "The tiger is getting closer and closer. The brother and sister put their hands together.",
-  "c": "audio/el/sunmoon/en/nar_adbd16d421.mp3"
+  "c": "audio/el/sunmoon/en/nar_bc3889ac10.mp3"
  },
  "\"하늘님, 튼튼한 동아줄을 내려 주세요!\"": {
   "t": "\"Dear Sky, please send down a strong rope!\"",
@@ -631,10 +631,10 @@ Object.assign(NARRATION_CLIPS_EN, {
  }
 });
 Object.assign(VOICE_LINES_EN, {
- "cut_roar": "audio/el/sunmoon/en/tiger_1298cbc64e_t1.mp3",
- "cut_mimic": "audio/el/sunmoon/en/tiger_5c8cc9fd58.mp3",
+ "cut_roar": "audio/el/sunmoon/en/tiger_daf683476c.mp3",
+ "cut_mimic": "audio/el/sunmoon/en/tiger_d63d8fad4b.mp3",
  "cut_creak": "audio/el/sunmoon/en/tiger_212f7e3154_t1.mp3",
- "cut_snap": "audio/el/sunmoon/en/tiger_25b2ea0144.mp3",
+ "cut_snap": "audio/el/sunmoon/en/tiger_4fde4f8b4a.mp3",
  "cut_bump": "audio/el/sunmoon/en/tiger_919e4346cf.mp3",
  "call_mom": "audio/el/sunmoon/en/mom_a9a729f7cc.mp3",
  "call_tiger": "audio/el/sunmoon/en/tiger_28c057ab04.mp3"

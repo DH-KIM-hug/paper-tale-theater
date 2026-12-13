@@ -11,7 +11,7 @@ Object.assign(NARRATION_CLIPS, {
  ],
  "형수는 화가 난 얼굴로 말했어요. \"밥이 어디 있어요! 저리 가요!\"": [
   "audio/el/heungbu/nar_9ead46bd3b.mp3",
-  "audio/el/heungbu/nwife_7f896e7896.mp3"
+  "audio/el/heungbu/nwife_bf6ce00658.mp3"
  ],
  "형수가 주걱을 휘두르자 흥부 볼에 밥알이 붙었어요. 흥부는 그 밥알을 맛있게 먹었어요.": "audio/el/heungbu/nar_33b77ebea7.mp3",
  "흥부는 웃으며 말했어요. \"괜찮아요. 밥알도 맛있어요!\"": [
@@ -59,7 +59,7 @@ Object.assign(NARRATION_CLIPS, {
  "놀부는 제비집을 마구 흔들었어요. 아기 제비가 떨어졌어요!": "audio/el/heungbu/nar_f29b9002ed.mp3",
  "놀부는 서둘러 천을 칭칭 감아 주었어요. \"자, 이제 박씨를 가져와라!\" 제비는 다치지 않고 날아갔어요.": [
   "audio/el/heungbu/nar_fa66433378.mp3",
-  "audio/el/heungbu/nol_70b4a1f7e4.mp3",
+  "audio/el/heungbu/nol_de163c70cc.mp3",
   "audio/el/heungbu/nar_d61fd5864d.mp3"
  ],
  "그 뒤 놀부도 박씨를 얻어 자기 집 마당에 심었어요.": "audio/el/heungbu/nar_b6b43197d6.mp3",
@@ -71,7 +71,7 @@ Object.assign(NARRATION_CLIPS, {
  "콸콸콸! 박에서 흙탕물이 쏟아져서 놀부가 흠뻑 젖었어요.": "audio/el/heungbu/nar_62e5ddc821.mp3",
  "이번에는 방망이를 든 도깨비가 쑥 나왔어요. \"이 욕심쟁이야!\" 도깨비는 놀부를 놀라게 하고 사라졌어요.": [
   "audio/el/heungbu/nar_5ef42e785e.mp3",
-  "audio/el/heungbu/dok_b2e64d8c28.mp3",
+  "audio/el/heungbu/dok_deb1eaa425.mp3",
   "audio/el/heungbu/nar_e40380e841.mp3"
  ],
  "놀부는 덜덜 떨면서도 세 번째 박을 탔어요.": "audio/el/heungbu/nar_d7df426f0a.mp3",

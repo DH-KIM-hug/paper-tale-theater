@@ -185,7 +185,7 @@
        "gothel",
        "누구냐! 내 풀을 뽑다니!",
        "toneup",
-       "[stern old witch, grumbling, sharp but NOT shouting, not scary]"
+       "[furious, shouting]"
       ]
      ],
      "before": [
@@ -342,7 +342,7 @@
        "gothel",
        "자, 잠겨라. 밖은 위험하단다. 여기가 제일 안전해.",
        null,
-       "[stern but protective, low, slow, grumbling, not scary]"
+       "[low, cold, possessive]"
       ]
      ],
      "before": [
@@ -1012,7 +1012,7 @@
        "gothel",
        "뭐라고? 왕자라니!",
        "toneup",
-       "[stern old witch, startled and cross, grumbling, NOT screaming, not scary]"
+       "[furious, shocked, shouting]"
       ]
      ],
      "before": [
@@ -1028,7 +1028,7 @@
        "nar",
        "고텔은 부들부들 떨며 커다란 가위를 꺼냈어요.",
        null,
-       "[tense but not scary, slow]"
+       "[furious, trembling with rage, tense]"
       ]
      ],
      "before": [
@@ -1044,7 +1044,7 @@
        "nar",
        "마녀는 가위 한 번으로 라푼젤의 머리를 자르고, 지팡이를 톡 두드려 먼 들판의 작은 오두막으로 데려갔어요.",
        null,
-       "[calm, matter-of-fact, not dramatic, slow]"
+       "[cold, grave, slow]"
       ]
      ],
      "before": [
@@ -1178,7 +1178,7 @@
        "gothel",
        "라푼젤은 여기 없다. 다시는 못 볼 거다. 자, 내려가라.",
        null,
-       "[stern old witch, low, firm, grumbling, slow, NOT shouting, not scary]"
+       "[cold, cruel, menacing, low]"
       ]
      ],
      "before": [

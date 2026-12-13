@@ -30,7 +30,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"얘들아, 엄마야. 문 열어 줘!\" 굵고 거친 목소리였어요.": {
   "t": "Children, it's Mother. Open the door! It was a rough voice.",
   "c": [
-   "audio/el/wolf_goats/en/wolf_861fc6180f.mp3",
+   "audio/el/wolf_goats/en/wolf_7d6a96e87a.mp3",
    "audio/el/wolf_goats/en/nar_4b2cdc4004.mp3"
   ]
  },
@@ -58,7 +58,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"목소리를 곱게 만들어야지. 분필을 먹어 볼까?\"": {
   "t": "I need a sweet voice. Shall I eat some chalk?",
-  "c": "audio/el/wolf_goats/en/wolf_1c2841bac6.mp3"
+  "c": "audio/el/wolf_goats/en/wolf_14c5d5003d.mp3"
  },
  "늑대의 목소리가 가늘고 고와졌어요.": {
   "t": "The wolf's voice became high and sweet.",
@@ -95,7 +95,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "그런데 들어온 건 엄마가 아니라 늑대였어요!": {
   "t": "But it was not Mother. It was the wolf!",
-  "c": "audio/el/wolf_goats/en/nar_df7ae45271.mp3"
+  "c": "audio/el/wolf_goats/en/nar_7a3b3e2146.mp3"
  },
  "\"숨자, 숨자!\" 아기 염소들이 이불 속, 빨래 바구니 속으로 쏙쏙 숨었어요.": {
   "t": "Hide, hide! The little goats hid in the blankets and the laundry basket, pop, pop.",
@@ -115,13 +115,13 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"어디 숨었나? 다 찾아낼 테다!\" 늑대가 집 안을 뒤졌어요.": {
   "t": "Where did you hide? I'll find you all! The wolf searched the house.",
   "c": [
-   "audio/el/wolf_goats/en/wolf_861fece0f1.mp3",
-   "audio/el/wolf_goats/en/nar_03554d139c.mp3"
+   "audio/el/wolf_goats/en/wolf_3380e00511.mp3",
+   "audio/el/wolf_goats/en/nar_966708e7e0.mp3"
   ]
  },
  "늑대는 시계 속만 빼고, 아기 염소들을 모두 찾아내서 꿀꺽 삼켜 버렸어요.": {
   "t": "The wolf found all the little goats except the one in the clock. Gulp! He swallowed them.",
-  "c": "audio/el/wolf_goats/en/nar_751190443e.mp3"
+  "c": "audio/el/wolf_goats/en/nar_f7f8a12723.mp3"
  },
  "하지만 아기 염소들은 다치지 않았어요. 아주 따뜻하고 포근한 뱃속이었거든요.": {
   "t": "But the little goats were not hurt. It was warm and cozy inside his tummy.",
@@ -178,7 +178,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"이제 늑대 배에 돌멩이를 넣어 주자.\"": {
   "t": "Now let's put stones in the wolf's tummy.",
-  "c": "audio/el/wolf_goats/en/mom_5742195dd0.mp3"
+  "c": "audio/el/wolf_goats/en/mom_fc26f72f9a.mp3"
  },
  "엄마가 바늘로 콕콕콕 꿰맸어요. 늑대는 아무것도 몰랐어요.": {
   "t": "Mother sewed up his tummy, poke, poke, poke. The wolf did not notice.",

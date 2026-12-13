@@ -64,11 +64,11 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "그때 바위 뒤에서 무언가 불쑥! 커다란 호랑이였어요.": {
   "t": "Then, from behind the rock, something popped out! It was a great big tiger.",
-  "c": "audio/el/sunmoon/en/nar_e25442b24a.mp3"
+  "c": "audio/el/sunmoon/en/nar_152c59f78c.mp3"
  },
  "\"어흥! 떡 한 개 주면 안 잡아먹지!\"": {
   "t": "\"Roar! Give me one rice cake, and I won't eat you!\"",
-  "c": "audio/el/sunmoon/en/tiger_31e0b3a43e.mp3"
+  "c": "audio/el/sunmoon/en/tiger_d1ef014b04.mp3"
  },
  "엄마는 덜덜 떨리는 손으로 떡 한 개를 꺼내 주었어요.": {
   "t": "Mom's hand shook as she gave one rice cake to the tiger.",
@@ -84,11 +84,11 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "그런데 또 바위 뒤에서 불쑥! 아까 그 호랑이가 또 나타났어요.": {
   "t": "But then, from behind another rock, pop! The very same tiger appeared again.",
-  "c": "audio/el/sunmoon/en/nar_9bd8ed395e.mp3"
+  "c": "audio/el/sunmoon/en/nar_8db73971e4.mp3"
  },
  "\"어흥! 떡 두 개 주면 안 잡아먹지!\"": {
   "t": "\"Roar! Give me two rice cakes, and I won't eat you!\"",
-  "c": "audio/el/sunmoon/en/tiger_b48fe363d1.mp3"
+  "c": "audio/el/sunmoon/en/tiger_cdc5b2f50b.mp3"
  },
  "엄마는 바구니에서 떡 두 개를 주섬주섬 꺼내 주었어요.": {
   "t": "Mom searched the basket and gave two rice cakes to the tiger.",
@@ -116,22 +116,22 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "엄마는 텅 빈 바구니를 꼭 끌어안고 부들부들 떨었어요.": {
   "t": "Mom hugged the empty basket tight, shivering and shaking.",
-  "c": "audio/el/sunmoon/en/nar_04453e8b2a.mp3"
+  "c": "audio/el/sunmoon/en/nar_105f05db26.mp3"
  },
  "떡이 다 떨어지자 호랑이가 말했어요. \"떡이 없으면 너를 잡아먹어야지!\"": {
   "t": "The rice cakes were all gone. The tiger said, \"No more rice cakes? Then I'll have to eat you!\"",
   "c": [
-   "audio/el/sunmoon/en/nar_6a535cb7e4.mp3",
-   "audio/el/sunmoon/en/tiger_44cdaa691e.mp3"
+   "audio/el/sunmoon/en/nar_f85561d57b.mp3",
+   "audio/el/sunmoon/en/tiger_448d3f5837.mp3"
   ]
  },
  "호랑이는 엄마를 꿀꺽 잡아먹고 말았어요.": {
   "t": "The tiger ate Mom up with one big gulp.",
-  "c": "audio/el/sunmoon/en/nar_f741116ed8.mp3"
+  "c": "audio/el/sunmoon/en/nar_6945aa2e02.mp3"
  },
  "호랑이는 엄마 옷을 입고, 오누이가 기다리는 집으로 갔어요.": {
   "t": "The tiger put on Mom's clothes. Then it went to the house where the kids waited.",
-  "c": "audio/el/sunmoon/en/nar_61020a023a.mp3"
+  "c": "audio/el/sunmoon/en/nar_49c39a9708.mp3"
  },
  "집에서는 오누이가 엄마를 기다리고 있었어요. 등잔불이 가물가물 흔들렸지요.": {
   "t": "Back at home, the brother and sister were waiting for Mom. The little lamp flickered and flickered.",
@@ -166,7 +166,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "그런데 문틈으로 들어온 손은… 하얀 밀가루 사이로 발톱이 쏙! 엄마 손이 아니에요!": {
   "t": "But the hand that came through the crack... Sharp claws poked out of the white flour! That's not Mom's hand!",
-  "c": "audio/el/sunmoon/en/nar_86c5168551.mp3"
+  "c": "audio/el/sunmoon/en/nar_5277368f93.mp3"
  },
  "문밖에 누가 있는지 보고 싶어요.": {
   "t": "We want to see who is outside.",
@@ -178,7 +178,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "구멍 너머에 커다랗고 동그란 눈이 깜빡깜빡! 호랑이예요!": {
   "t": "Through the hole, a big round eye blinks and blinks! It is the tiger!",
-  "c": "audio/el/sunmoon/en/nar_0f0f74d227.mp3"
+  "c": "audio/el/sunmoon/en/nar_e45176bad4.mp3"
  },
  "오빠가 속삭였어요. \"쉿, 뒷문으로 살금살금 도망가자!\"": {
   "t": "The brother whispered, \"Shh, let's tiptoe out the back door!\"",
@@ -241,7 +241,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The tiger came to the backyard. \"Aha! They are hiding in the well!\"",
   "c": [
    "audio/el/sunmoon/en/nar_8fc8e32cd2.mp3",
-   "audio/el/sunmoon/en/tiger_f97dc611ec.mp3"
+   "audio/el/sunmoon/en/tiger_a27d4dc6a3.mp3"
   ]
  },
  "호랑이가 우물 속을 들여다봤어요. 우물 물에 오누이 얼굴이 비쳤거든요!": {
@@ -306,7 +306,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "호랑이가 도끼로 콕콕 찍으며 올라와요! 오누이는 덜덜 떨었어요.": {
   "t": "The tiger is climbing up, chopping with an axe! The brother and sister shivered and shook.",
-  "c": "audio/el/sunmoon/en/nar_7a5f6f6ef4.mp3"
+  "c": "audio/el/sunmoon/en/nar_30492dd7dd.mp3"
  },
  "나무 꼭대기에서 오누이는 서로 꼭 붙어 있었어요.": {
   "t": "At the top of the tree, the children snuggled close.",
@@ -314,7 +314,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "호랑이가 점점 가까이 올라와요. 오누이는 두 손을 모았어요.": {
   "t": "The tiger is getting closer and closer. The brother and sister put their hands together.",
-  "c": "audio/el/sunmoon/en/nar_adbd16d421.mp3"
+  "c": "audio/el/sunmoon/en/nar_bc3889ac10.mp3"
  },
  "\"하늘님, 튼튼한 동아줄을 내려 주세요!\"": {
   "t": "\"Dear Sky, please send down a strong rope!\"",
@@ -355,7 +355,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"어흥, 나도 올라가야지!\" 호랑이는 신이 나서 줄을 덥석 잡았어요.": {
   "t": "\"Roar! I am going up too!\" The tiger was excited and grabbed the rope.",
   "c": [
-   "audio/el/sunmoon/en/tiger_c6dd672eec.mp3",
+   "audio/el/sunmoon/en/tiger_892262d310.mp3",
    "audio/el/sunmoon/en/nar_0bf6666c73.mp3"
   ]
  },

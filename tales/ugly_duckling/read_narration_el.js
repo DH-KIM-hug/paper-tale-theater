@@ -23,7 +23,7 @@ Object.assign(NARRATION_CLIPS, {
  ],
  "오리들도 말했어요. \"꽥꽥! 너는 우리랑 달라!\"": [
   "audio/el/ugly_duckling/nar_6b66bb61d0.mp3",
-  "audio/el/ugly_duckling/ducks_474620d171.mp3"
+  "audio/el/ugly_duckling/ducks_bec83948d0.mp3"
  ],
  "아기 오리는 슬퍼서 고개를 푹 숙였어요. 눈물이 똑 떨어졌지요.": "audio/el/ugly_duckling/nar_7ed3e3db2c.mp3",
  "엄마 오리가 뒤뚱뒤뚱 다가와 아기 오리를 포근히 안아 주었어요.": "audio/el/ugly_duckling/nar_c4316da14f.mp3",

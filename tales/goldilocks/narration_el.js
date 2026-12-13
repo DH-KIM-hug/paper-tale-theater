@@ -45,7 +45,7 @@ Object.assign(NARRATION_CLIPS, {
  "작은 의자예요! 반짝이는 의자를 눌러요.": "audio/el/goldilocks/nar_f463a4681c.mp3",
  "딱 맞아요! 그런데…": [
   "audio/el/goldilocks/goldi_b945049d3e.mp3",
-  "audio/el/goldilocks/nar_ba60981052.mp3"
+  "audio/el/goldilocks/nar_dad1fedf83.mp3"
  ],
  "뿌지직! 작은 의자가 부서져서 엉덩방아를 찧었어요.": "audio/el/goldilocks/nar_721cf0d4a4.mp3",
  "하암, 졸려요. 위층에 침대가 세 개 있어요.": [
@@ -64,7 +64,7 @@ Object.assign(NARRATION_CLIPS, {
  "이번에는 침대를 톡 눌러 봐요. 자장가가 이어져요!": "audio/el/goldilocks/nar_62e3ffa5a8.mp3",
  "골디락스는 쿨쿨 잠이 들었어요.": "audio/el/goldilocks/nar_40a7896162.mp3",
  "그때 곰 가족이 산책에서 돌아왔어요.": "audio/el/goldilocks/nar_d4d64f148c.mp3",
- "아빠 곰: \"누가 내 죽을 먹었지?\"": "audio/el/goldilocks/dad_007f651af0.mp3",
+ "아빠 곰: \"누가 내 죽을 먹었지?\"": "audio/el/goldilocks/dad_d463fc44d1.mp3",
  "그릇이 뒤죽박죽이에요. 주인을 찾아 줘요!": "audio/el/goldilocks/nar_4e01b7b60e.mp3",
  "이 큰 그릇은 누구 거예요?": "audio/el/goldilocks/nar_480fbd00c4.mp3",
  "큰 그릇은 가장 큰 곰 거예요.": "audio/el/goldilocks/nar_f77aa5c1c6.mp3",

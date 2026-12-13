@@ -66,7 +66,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The ducks said. \"Quack quack! You're not like us!\"",
   "c": [
    "audio/el/ugly_duckling/en/nar_58da3448d5.mp3",
-   "audio/el/ugly_duckling/en/ducks_d57f95c7ba.mp3"
+   "audio/el/ugly_duckling/en/ducks_e4e1a59652.mp3"
   ]
  },
  "아기 오리 마음은 어떨까요?": {

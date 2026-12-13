@@ -30,7 +30,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "왕비는 발을 쿵쿵 구르며 거울을 노려보았어요.": {
   "t": "The queen stamped her feet, stomp, stomp, and frowned at the mirror.",
-  "c": "audio/el/snow_white/en/nar_692714248a.mp3"
+  "c": "audio/el/snow_white/en/nar_e9b0a09e86.mp3"
  },
  "내가 제일이어야 해! 사냥꾼을 불러라!": {
   "t": "I must be the prettiest! Call the hunter!",
@@ -310,7 +310,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "왕비는 부들부들 떨며 나쁜 꾀를 생각해 냈어요.": {
   "t": "The queen shook with anger, and she thought of a mean plan.",
-  "c": "audio/el/snow_white/en/nar_92f7b6071a.mp3"
+  "c": "audio/el/snow_white/en/nar_594bb3f779.mp3"
  },
  "왕비는 할머니로 변장하고 빨간 사과를 들고 숲으로 갔어요.": {
   "t": "The queen dressed up as an old lady and went into the forest with a red apple.",

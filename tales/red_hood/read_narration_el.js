@@ -17,14 +17,14 @@ Object.assign(NARRATION_CLIPS, {
  "새들은 짹짹, 다람쥐는 쪼르르! 숲은 참 평화로웠지요.": "audio/el/red_hood/nar_fe3ccd5855.mp3",
  "어, 나무 뒤에서 뭔가 보슬보슬한 게 살짝 보였어요. 꼬리였나 봐요!": "audio/el/red_hood/nar_3a3295cbc6.mp3",
  "나무 옆에서 늑대가 슬그머니 나왔어요. \"빨간 모자 아가씨, 어디 가니?\"": [
-  "audio/el/red_hood/nar_a5e6bc1c21.mp3",
+  "audio/el/red_hood/nar_e8d8e83ea2.mp3",
   "audio/el/red_hood/wolf_84a14085b0.mp3"
  ],
  "\"할머니 댁에 가요.\" 빨간 모자가 대답했어요.": [
   "audio/el/red_hood/hood_1a2ff88fe0.mp3",
   "audio/el/red_hood/nar_11d45d24ae.mp3"
  ],
- "늑대는 입맛을 쩝쩝 다시며 눈을 번뜩였어요.": "audio/el/red_hood/nar_171de12a66.mp3",
+ "늑대는 입맛을 쩝쩝 다시며 눈을 번뜩였어요.": "audio/el/red_hood/nar_4c17cfd1ef.mp3",
  "\"꽃을 따 가면 할머니가 참 좋아하실 텐데~\"": "audio/el/red_hood/wolf_30a4ba91f1.mp3",
  "\"좋은 생각이에요!\" 빨간 모자는 엄마와 한 약속을 깜빡하고 말았어요.": [
   "audio/el/red_hood/hood_49440de478.mp3",
@@ -42,13 +42,13 @@ Object.assign(NARRATION_CLIPS, {
  "집 안으로 들어간 늑대가 할머니를 삼켜 버렸어요.": "audio/el/red_hood/nar_60fe0d230f.mp3",
  "늑대는 할머니의 잠옷을 입고 침대에 누웠어요.": "audio/el/red_hood/nar_f85105b243.mp3",
  "\"흐흐, 이제 빨간 모자만 기다리면 되겠군.\" 늑대는 이불을 코까지 끌어올렸어요.": [
-  "audio/el/red_hood/wolf_b8d29fcd86.mp3",
+  "audio/el/red_hood/wolf_4142261d71.mp3",
   "audio/el/red_hood/nar_e5d7ed0235.mp3"
  ],
  "꽃을 다 딴 빨간 모자는 다시 숲길을 걸어갔어요.": "audio/el/red_hood/nar_7e4f2501a3.mp3",
  "빨간 모자는 숲속 할머니 집에 도착해 문을 똑똑똑 두드렸어요.": "audio/el/red_hood/nar_ccbabb2ade.mp3",
  "\"들어오렴~\" 안에서 쉰 목소리가 들렸어요.": [
-  "audio/el/red_hood/wolf_6d5366ac68.mp3",
+  "audio/el/red_hood/wolf_c77fada473.mp3",
   "audio/el/red_hood/nar_2e15813edb.mp3"
  ],
  "빨간 모자는 문을 열고 침대 곁으로 다가갔어요.": "audio/el/red_hood/nar_7de1707e60.mp3",
@@ -57,11 +57,11 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/red_hood/nar_086083861b.mp3"
  ],
  "\"할머니, 귀가 왜 이렇게 커요?\"": "audio/el/red_hood/hood_3b4e5a5554.mp3",
- "\"네 말을 잘 들으려고 그렇지~\"": "audio/el/red_hood/wolf_ebcd8e8cf9.mp3",
+ "\"네 말을 잘 들으려고 그렇지~\"": "audio/el/red_hood/wolf_1a7fac6b5d.mp3",
  "\"할머니, 눈이 왜 이렇게 노랗고 커요?\"": "audio/el/red_hood/hood_7c35e5fa6e.mp3",
- "\"너를 잘 보려고 그렇지~\"": "audio/el/red_hood/wolf_5d82bd285b.mp3",
+ "\"너를 잘 보려고 그렇지~\"": "audio/el/red_hood/wolf_0de34ffd0e.mp3",
  "\"할머니, 입이 왜 이렇게 길어요?\"": "audio/el/red_hood/hood_385d2b34ce.mp3",
- "\"그건 말이지… 어흥! 놀랐지?\"": "audio/el/red_hood/wolf_f1cd915abc.mp3",
+ "\"그건 말이지… 어흥! 놀랐지?\"": "audio/el/red_hood/wolf_371e698ef3.mp3",
  "빨간 모자는 깜짝 놀랐어요. 이 사람은 할머니가 아니에요!": "audio/el/red_hood/nar_a1fd46a5a0.mp3",
  "늑대가 벌떡 일어났어요!": "audio/el/red_hood/nar_7756d8739b.mp3",
  "빨간 모자는 후다닥, 옷장 쪽으로 달려갔어요.": "audio/el/red_hood/nar_6fcb6c926e.mp3",

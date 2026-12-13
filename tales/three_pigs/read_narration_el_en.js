@@ -128,7 +128,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "그때 배고픈 늑대가 킁킁 냄새를 맡으며 왔어요. \"아기 돼지야, 문 열어라!\"": {
   "t": "Then a hungry wolf came along, sniff, sniff. Little pig, little pig, open the door!",
   "c": [
-   "audio/el/three_pigs/en/nar_8c8e7e3bba.mp3",
+   "audio/el/three_pigs/en/nar_0792864977.mp3",
    "audio/el/three_pigs/en/wolf_74ed67a286.mp3"
   ]
  },
@@ -138,7 +138,7 @@ Object.assign(NARRATION_CLIPS_EN, {
    "audio/el/three_pigs/en/nar_365f71df2d.mp3",
    "audio/el/three_pigs/en/piga_861dc209e0.mp3",
    "audio/el/three_pigs/en/nar_7ffff205af.mp3",
-   "audio/el/three_pigs/en/wolf_7a40b82486.mp3"
+   "audio/el/three_pigs/en/wolf_6f65738fc6.mp3"
   ]
  },
  "늑대는 볼을 빵빵하게 부풀렸어요. 후우~!": {
@@ -170,7 +170,7 @@ Object.assign(NARRATION_CLIPS_EN, {
    "audio/el/three_pigs/en/nar_8c20e4093a.mp3",
    "audio/el/three_pigs/en/pigb_8906c86ff0.mp3",
    "audio/el/three_pigs/en/nar_7ffff205af.mp3",
-   "audio/el/three_pigs/en/wolf_848ebc9bd3.mp3"
+   "audio/el/three_pigs/en/wolf_53f6058d5f.mp3"
   ]
  },
  "후~ 후~! 나무 집이 삐걱삐걱 흔들리더니…": {
@@ -224,7 +224,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "No, no, no! Then I'll huff and puff and blow!",
   "c": [
    "audio/el/three_pigs/en/pigc_5b6f5786a4.mp3",
-   "audio/el/three_pigs/en/wolf_8368d6d6ee.mp3"
+   "audio/el/three_pigs/en/wolf_f039a2c9ad.mp3"
   ]
  },
  "후~ 후~ 후~! 늑대는 얼굴이 새빨개지도록 불고 또 불었어요.": {
@@ -242,13 +242,13 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"흥, 그럼 다른 수를 써야지!\" 늑대는 눈을 데굴데굴 굴렸어요.": {
   "t": "\"Hmph! Then I will try another way!\" The wolf's eyes went round and round. He was thinking hard.",
   "c": [
-   "audio/el/three_pigs/en/wolf_650ab63296.mp3",
+   "audio/el/three_pigs/en/wolf_a027e6f5ba.mp3",
    "audio/el/three_pigs/en/nar_6ac8323664.mp3"
   ]
  },
  "늑대는 지붕으로 살금살금 올라갔어요. 굴뚝으로 몰래 들어가려고요.": {
   "t": "The wolf crept up onto the roof. He wanted to sneak in through the chimney.",
-  "c": "audio/el/three_pigs/en/nar_aa86803a64.mp3"
+  "c": "audio/el/three_pigs/en/nar_99f8e863b4.mp3"
  },
  "지붕에서 바스락바스락 소리가 났어요. 삼 형제는 귀를 쫑긋 세웠지요.": {
   "t": "Rustle, rustle, came a sound from the roof. The three brothers listened closely.",

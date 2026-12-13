@@ -149,7 +149,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Just right! But then...",
   "c": [
    "audio/el/goldilocks/en/goldi_961ac90060.mp3",
-   "audio/el/goldilocks/en/nar_0b7bb81c06.mp3"
+   "audio/el/goldilocks/en/nar_9c6a69c725.mp3"
   ]
  },
  "뿌지직! 작은 의자가 부서져서 엉덩방아를 찧었어요.": {
@@ -201,7 +201,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "아빠 곰: \"누가 내 죽을 먹었지?\"": {
   "t": "Papa Bear: \"Who ate my porridge?\"",
-  "c": "audio/el/goldilocks/en/dad_9a662b94a1.mp3"
+  "c": "audio/el/goldilocks/en/dad_bbdc35d88b.mp3"
  },
  "엄마 곰도 그릇을 들여다보며 고개를 갸웃갸웃 기울였어요.": {
   "t": "Mama Bear looked into her bowl too and tilted her head, puzzled.",

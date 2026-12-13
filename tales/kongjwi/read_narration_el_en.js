@@ -15,7 +15,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"콩쥐야, 마당을 쓸어라!\" 새엄마가 말했어요.": {
   "t": "Kongjwi, sweep the yard! said her stepmother.",
   "c": [
-   "audio/el/kongjwi/en/step_7b4248d71e.mp3",
+   "audio/el/kongjwi/en/step_5a527a0e21.mp3",
    "audio/el/kongjwi/en/nar_8e73cd0ced.mp3"
   ]
  },

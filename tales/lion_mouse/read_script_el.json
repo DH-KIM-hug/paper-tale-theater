@@ -212,7 +212,7 @@
        "nar",
        "어? 사자가 눈을 떴어요!",
        "toneup:1.4",
-       "[surprised, gasps softly, light suspense]"
+       "[gasps, tense]"
       ]
      ],
      "before": [
@@ -244,7 +244,7 @@
        "nar",
        "사자가 커다란 앞발로 생쥐 꼬리를 탁! 눌렀어요.",
        null,
-       "[soft, tense but gentle, storytelling]"
+       "[tense, startling]"
       ]
      ],
      "before": [

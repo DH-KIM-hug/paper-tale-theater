@@ -54,7 +54,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "내 접시는 없구나… 나만 빼놓다니.": {
   "t": "There is no plate for me... They left me out.",
-  "c": "audio/el/sleeping_beauty/en/old_e600a96597.mp3"
+  "c": "audio/el/sleeping_beauty/en/old_7706f57718.mp3"
  },
  "어이쿠, 깜빡했어요. 미안해요.": {
   "t": "Oh dear, I forgot. I'm sorry.",

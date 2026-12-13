@@ -197,7 +197,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"내 과자 집을 누가 먹었니!\" 마녀가 투덜거렸어요.": {
   "t": "\"Who ate my candy house?\" the witch grumbled.",
   "c": [
-   "audio/el/hansel/en/witch_c7be10c383.mp3",
+   "audio/el/hansel/en/witch_5b41af187e.mp3",
    "audio/el/hansel/en/nar_c13403ab2a.mp3"
   ]
  },
@@ -208,15 +208,15 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"내 사탕! 내 쿠키! 으으, 아까워라!\" 마녀는 발을 쿵쿵 굴렀어요.": {
   "t": "\"My candy! My cookies! Oh, what a waste!\" The witch stamped her feet, stomp, stomp.",
   "c": [
-   "audio/el/hansel/en/witch_63f638b030.mp3",
-   "audio/el/hansel/en/nar_5f7a57260d.mp3"
+   "audio/el/hansel/en/witch_cb23129544.mp3",
+   "audio/el/hansel/en/nar_29eb9efd90.mp3"
   ]
  },
  "마녀는 헨젤을 새장에 쏙 넣어 버렸어요. \"과자 값을 낼 때까지 여기 있어!\"": {
   "t": "The witch popped Hansel into a cage. Stay there until you pay for the candy!",
   "c": [
-   "audio/el/hansel/en/nar_d3b547abe9.mp3",
-   "audio/el/hansel/en/witch_5415e50949.mp3"
+   "audio/el/hansel/en/nar_3a14c9197d.mp3",
+   "audio/el/hansel/en/witch_bc736ccb95.mp3"
   ]
  },
  "새장에 갇힌 헨젤 곁에서 그레텔은 빠져나갈 방법을 찾았어요.": {
@@ -255,7 +255,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "그때 마녀가 일어나 쿵쿵 걸어왔어요. 눈이 나빠서 더듬더듬 찾았어요.": {
   "t": "Then the witch woke up and stomped over. She could not see well, so she felt around for them.",
-  "c": "audio/el/hansel/en/nar_7156a2a910.mp3"
+  "c": "audio/el/hansel/en/nar_e0fbe5bd55.mp3"
  },
  "그레텔은 꾀가 났어요. \"마녀님, 화덕 안에 반짝이는 게 있어요!\"": {
   "t": "Gretel had a clever idea. Witch, there is something sparkly in the oven!",

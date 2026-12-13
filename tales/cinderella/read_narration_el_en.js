@@ -14,7 +14,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "넌 부엌 일을 해!": {
   "t": "You work in the kitchen!",
-  "c": "audio/el/cinderella/en/step_2122e59eca.mp3"
+  "c": "audio/el/cinderella/en/step_ed262b7a3d.mp3"
  },
  "아가씨는 날마다 아궁이 옆에서 재를 싹싹 쓸고, 바닥을 박박 닦았어요.": {
   "t": "Every day she swept the ashes by the fireplace, swish, swish. She scrubbed the floor, scrub, scrub.",
@@ -24,7 +24,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Ashy girl! Ashy girl!",
   "c": [
    "audio/el/cinderella/en/sisa_8dc4f99e4b.mp3",
-   "audio/el/cinderella/en/sisb_322e05f877.mp3"
+   "audio/el/cinderella/en/sisb_93afb26b89.mp3"
   ]
  },
  "그래서 아가씨는 신데렐라라고 불렸어요.": {

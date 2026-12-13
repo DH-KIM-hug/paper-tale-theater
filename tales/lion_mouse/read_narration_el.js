@@ -15,8 +15,8 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/lion_mouse/nar_12f2a5d765.mp3",
   "audio/el/lion_mouse/mouse_007ce1f1d0.mp3"
  ],
- "어? 사자가 눈을 떴어요!": "audio/el/lion_mouse/nar_793fe18a66.mp3",
- "사자가 커다란 앞발로 생쥐 꼬리를 탁! 눌렀어요.": "audio/el/lion_mouse/nar_bda2a6962b.mp3",
+ "어? 사자가 눈을 떴어요!": "audio/el/lion_mouse/nar_3af643b077.mp3",
+ "사자가 커다란 앞발로 생쥐 꼬리를 탁! 눌렀어요.": "audio/el/lion_mouse/nar_e482ad2aa7.mp3",
  "사자가 하품하며 말했어요. \"하암~ 한입에 꿀꺽 해 버릴까?\"": [
   "audio/el/lion_mouse/nar_e392d07dfd.mp3",
   "audio/el/lion_mouse/lion_d6bf43d07b_t1.mp3"

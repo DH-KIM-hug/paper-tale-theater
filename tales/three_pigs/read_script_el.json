@@ -531,13 +531,13 @@
        "nar",
        "그때 배고픈 늑대가 킁킁 냄새를 맡으며 왔어요.",
        null,
-       "[playful, comic]"
+       "[ominous, hushed]"
       ],
       [
        "wolf",
        "아기 돼지야, 문 열어라!",
        "angry:1.1",
-       "[comically sly, grumbling, hungry]"
+       "[menacing, growling, hungry]"
       ]
      ],
      "before": [
@@ -572,7 +572,7 @@
        "wolf",
        "그럼 후~ 불어서 날려 버릴 테야!",
        "angry:1.1",
-       "[puffing up, comically huffy]"
+       "[furious, growling, huffing]"
       ]
      ]
     },
@@ -671,7 +671,7 @@
        "wolf",
        "아기 돼지야, 문 열어라!",
        "angry:1.1",
-       "[comically sly, grumbling, hungry]"
+       "[menacing, growling, hungry]"
       ]
      ],
      "before": [
@@ -706,7 +706,7 @@
        "wolf",
        "그럼 후~ 후~ 불어 주지!",
        "angry:1.1",
-       "[puffing up, comically huffy]"
+       "[furious, snarling, huffing]"
       ]
      ]
     },
@@ -902,7 +902,7 @@
        "wolf",
        "아기 돼지야, 문 열어라!",
        "angry:1.1",
-       "[comically sly, huffy]"
+       "[menacing, growling, impatient]"
       ]
      ],
      "before": [
@@ -924,7 +924,7 @@
        "wolf",
        "그럼 후~ 후~ 불어 주지!",
        "angry:1.1",
-       "[puffing up, comically huffy]"
+       "[furious, snarling, huffing]"
       ]
      ]
     },
@@ -990,7 +990,7 @@
        "wolf",
        "흥, 그럼 다른 수를 써야지!",
        "angry:1.1",
-       "[comically sly, scheming]"
+       "[sinister, scheming]"
       ],
       [
        "nar",
@@ -1011,7 +1011,7 @@
        "nar",
        "늑대는 지붕으로 살금살금 올라갔어요. 굴뚝으로 몰래 들어가려고요.",
        null,
-       "[whispers, sneaky, playful]"
+       "[whispers, sneaky, ominous]"
       ]
      ],
      "before": [

@@ -4,7 +4,7 @@ Object.assign(NARRATION_CLIPS, {
  "콩쥐는 새엄마, 팥쥐와 함께 살았어요.": "audio/el/kongjwi/nar_8799c6d66a.mp3",
  "팥쥐는 날마다 뒹굴뒹굴 놀고, 떡을 냠냠 먹기만 했지요.": "audio/el/kongjwi/nar_ad6efa059b.mp3",
  "\"콩쥐야, 마당을 쓸어라!\" 새엄마가 말했어요.": [
-  "audio/el/kongjwi/step_fce631e13b.mp3",
+  "audio/el/kongjwi/step_d9731f7973.mp3",
   "audio/el/kongjwi/nar_af42e95b79.mp3"
  ],
  "콩쥐는 빗자루를 들고 싹싹, 마당을 쓸었어요.": "audio/el/kongjwi/nar_204e967618.mp3",

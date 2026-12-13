@@ -15,7 +15,7 @@ Object.assign(NARRATION_CLIPS, {
  "탑에 너무 오래 살아서 모두가 잊어버린 요정이었어요.": "audio/el/sleeping_beauty/nar_14e03720d1.mp3",
  "잔치 자리에 선 늙은 요정은 마음이 상했어요.": "audio/el/sleeping_beauty/nar_309e68afaa.mp3",
  "늙은 요정은 입을 삐죽 내밀고 접시를 두리번두리번 찾았어요.": "audio/el/sleeping_beauty/nar_69d043e301.mp3",
- "내 접시는 없구나… 나만 빼놓다니.": "audio/el/sleeping_beauty/old_6778b5a0e1.mp3",
+ "내 접시는 없구나… 나만 빼놓다니.": "audio/el/sleeping_beauty/old_d5de16b74c.mp3",
  "어이쿠, 깜빡했어요. 미안해요.": "audio/el/sleeping_beauty/king_6dfde69c35.mp3",
  "막내 요정은 늙은 요정이 무슨 말을 할지 걱정됐어요.": "audio/el/sleeping_beauty/nar_cffdb91db8.mp3",
  "막내 요정은 살금살금 커튼 뒤로 숨었어요.": "audio/el/sleeping_beauty/nar_025e43e7a4.mp3",

@@ -705,7 +705,7 @@
      "witch",
      "내 과자 집을 누가 먹었니!",
      null,
-     "[amused, calm]"
+     "[angry, shouting]"
     ],
     [
      "nar",
@@ -733,13 +733,13 @@
      "witch",
      "내 사탕! 내 쿠키! 으으, 아까워라!",
      null,
-     "[grumpy, comically indignant, cranky]"
+     "[furious, indignant, snarling]"
     ],
     [
      "nar",
      "마녀는 발을 쿵쿵 굴렀어요.",
      null,
-     "[amused, playful]"
+     "[tense, angry]"
     ]
    ]
   },
@@ -767,13 +767,13 @@
      "nar",
      "마녀는 헨젤을 새장에 쏙 넣어 버렸어요.",
      null,
-     "[playful, calm]"
+     "[dark, menacing]"
     ],
     [
      "witch",
      "과자 값을 낼 때까지 여기 있어!",
      null,
-     "[grumpy, bossy, comic cackle]"
+     "[menacing, cackling, bossy]"
     ]
    ]
   },
@@ -895,7 +895,7 @@
      "nar",
      "그때 마녀가 일어나 쿵쿵 걸어왔어요. 눈이 나빠서 더듬더듬 찾았어요.",
      null,
-     "[hushed, playful suspense]"
+     "[hushed, tense suspense]"
     ]
    ]
   },

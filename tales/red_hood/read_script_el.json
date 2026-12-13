@@ -266,7 +266,7 @@
        "nar",
        "나무 옆에서 늑대가 슬그머니 나왔어요.",
        null,
-       "[curious, playful]"
+       "[hushed, ominous, creeping]"
       ],
       [
        "wolf",
@@ -305,7 +305,7 @@
        "nar",
        "늑대는 입맛을 쩝쩝 다시며 눈을 번뜩였어요.",
        null,
-       "[sly, hushed, comic]"
+       "[sinister, hushed, hungry]"
       ]
      ],
      "after": [
@@ -540,7 +540,7 @@
        "wolf",
        "흐흐, 이제 빨간 모자만 기다리면 되겠군.",
        "normal",
-       "[sly, chuckling, comic]"
+       "[sinister, low chuckle, scheming]"
       ],
       [
        "nar",
@@ -600,7 +600,7 @@
        "wolf",
        "들어오렴~",
        "normal",
-       "[hoarse, fake-sweet, comic]"
+       "[hoarse, fake sweet, sinister]"
       ],
       [
        "nar",
@@ -673,7 +673,7 @@
        "wolf",
        "네 말을 잘 들으려고 그렇지~",
        "normal",
-       "[sweet, fake-grandma, comic]"
+       "[sweet, fake-grandma, sinister]"
       ]
      ]
     },
@@ -700,7 +700,7 @@
        "wolf",
        "너를 잘 보려고 그렇지~",
        "normal",
-       "[sweet, fake-grandma, comic]"
+       "[sweet, fake-grandma, menacing]"
       ]
      ]
     },
@@ -727,7 +727,7 @@
        "wolf",
        "그건 말이지… 어흥! 놀랐지?",
        "normal",
-       "=[sweet, fake-grandma] 그건 말이지… [playful, comic roar] 어흥! 놀랐지?"
+       "=[sweet, fake-grandma] 그건 말이지… [roaring, menacing] 어흥! [sinister, growling] 놀랐지?"
       ]
      ]
     },

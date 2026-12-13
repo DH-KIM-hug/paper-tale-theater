@@ -94,7 +94,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "기다려, 약속했잖아!": {
   "t": "Wait! You promised!",
-  "c": "audio/el/frog_prince/en/frog_2863801b15_t1.mp3"
+  "c": "audio/el/frog_prince/en/frog_6a8ffdcaa8.mp3"
  },
  "개구리는 샘가에 혼자 남아 눈만 끔뻑끔뻑했어요.": {
   "t": "The frog was left all alone by the spring, blinking, blink, blink.",
@@ -122,7 +122,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "싫어! 저리 가!": {
   "t": "No! Go away!",
-  "c": "audio/el/frog_prince/en/prin_de198583b8.mp3"
+  "c": "audio/el/frog_prince/en/prin_dbbc607983.mp3"
  },
  "공주는 팔짱을 끼고 홱 돌아섰어요.": {
   "t": "The princess folded her arms and quickly turned away.",

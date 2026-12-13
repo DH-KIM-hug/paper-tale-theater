@@ -14,7 +14,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "큰 소나무 위 둥지에 아기 까치들이 있어요. 그런데 구렁이가 스르르 올라가고 있어요!": {
   "t": "Baby magpies are in a nest high up in the pine tree. A big snake is creeping up toward them!",
-  "c": "audio/el/magpie/en/nar_a5215d9e93.mp3"
+  "c": "audio/el/magpie/en/nar_9379f81512.mp3"
  },
  "안 돼! 내가 아기 까치들을 지켜 줄게.": {
   "t": "Oh no! I will keep the baby magpies safe.",
@@ -121,7 +121,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "한밤중, 선비는 으스스한 기운에 눈을 떴어요.": {
   "t": "In the middle of the night, the scholar woke up with a spooky feeling.",
-  "c": "audio/el/magpie/en/nar_322f3224f1.mp3"
+  "c": "audio/el/magpie/en/nar_c66f8e6bd2.mp3"
  },
  "문 앞에 그 여인이 서 있었어요. 그런데… 치마 밑으로 꼬리가 삐죽!": {
   "t": "The woman was standing by the door. But... a tail was peeking out from under her skirt!",
@@ -129,11 +129,11 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "나는 낮에 네가 활로 쫓아낸, 그 구렁이의 아내다.": {
   "t": "I am the wife of the snake you chased away with your arrow today.",
-  "c": "audio/el/magpie/en/snake_f8536a44e3.mp3"
+  "c": "audio/el/magpie/en/snake_a4de60916e.mp3"
  },
  "내 남편을 놀라게 한 벌로, 너를 이대로 보내 줄 수는 없어.": {
   "t": "You scared my husband. I cannot let you go like this.",
-  "c": "audio/el/magpie/en/snake_3a331b1b00.mp3"
+  "c": "audio/el/magpie/en/snake_81cc5344cc.mp3"
  },
  "저는 그저 아기 까치들을 지키려 했을 뿐이에요. 제발 보내 주세요.": {
   "t": "I only wanted to protect the baby magpies. Please, let me go.",
@@ -145,7 +145,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "하지만 이 깊은 밤에, 누가 종을 치겠니? 후후…": {
   "t": "But in the middle of the night, who would ring the bell? Hmm hmm...",
-  "c": "audio/el/magpie/en/snake_6059b62907.mp3"
+  "c": "audio/el/magpie/en/snake_96aeacb39e.mp3"
  },
  "종소리… 종이 울려야 해. 어떡하지…": {
   "t": "The bell... the bell has to ring. What can I do...",

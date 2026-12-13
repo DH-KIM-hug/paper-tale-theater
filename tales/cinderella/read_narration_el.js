@@ -3,11 +3,11 @@ Object.assign(NARRATION_CLIPS, {
  "옛날에 마음씨 고운 아가씨가 살았어요.": "audio/el/cinderella/nar_a0da1a76a4.mp3",
  "아가씨는 새엄마와 두 언니와 함께 살았지요.": "audio/el/cinderella/nar_3ddc0a23d5.mp3",
  "부엌에서 새엄마가 아가씨에게 말했어요.": "audio/el/cinderella/nar_eac98b52ca.mp3",
- "넌 부엌 일을 해!": "audio/el/cinderella/step_774aee65e7.mp3",
+ "넌 부엌 일을 해!": "audio/el/cinderella/step_402b18e35f.mp3",
  "아가씨는 날마다 아궁이 옆에서 재를 싹싹 쓸고, 바닥을 박박 닦았어요.": "audio/el/cinderella/nar_cf2536b8fa.mp3",
  "재투성이래요~ 재투성이래요~": [
   "audio/el/cinderella/sisa_59620e7371.mp3",
-  "audio/el/cinderella/sisb_a8ea5022aa.mp3"
+  "audio/el/cinderella/sisb_b15e59734d.mp3"
  ],
  "그래서 아가씨는 신데렐라라고 불렸어요.": "audio/el/cinderella/nar_418d9af2d5.mp3",
  "어느 날, 궁전에서 무도회 편지가 왔어요.": "audio/el/cinderella/nar_383d9f7d6a.mp3",

@@ -91,7 +91,7 @@
      "nar",
      "큰 소나무 위 둥지에 아기 까치들이 있어요. 그런데 구렁이가 스르르 올라가고 있어요!",
      null,
-     "[hushed, gently suspenseful, not scary, slow]"
+     "[hushed, suspense, alarmed]"
     ]
    ]
   },
@@ -383,7 +383,7 @@
      "nar",
      "한밤중, 선비는 으스스한 기운에 눈을 떴어요.",
      null,
-     "[hushed, slow, suspenseful but gentle]"
+     "[whispers, eerie, suspense]"
     ]
    ]
   },
@@ -405,7 +405,7 @@
      "snake",
      "나는 낮에 네가 활로 쫓아낸, 그 구렁이의 아내다.",
      null,
-     "[low, slow, cold but calm, mysterious, not shouting]"
+     "[low, cold, sinister, slow]"
     ]
    ]
   },
@@ -416,7 +416,7 @@
      "snake",
      "내 남편을 놀라게 한 벌로, 너를 이대로 보내 줄 수는 없어.",
      null,
-     "[low, slow, firm, quiet menace, never loud]"
+     "[low, menacing, cold, slow]"
     ]
    ]
   },
@@ -449,7 +449,7 @@
      "snake",
      "하지만 이 깊은 밤에, 누가 종을 치겠니? 후후…",
      null,
-     "[low, slow, softly amused, quiet chuckle at the end]"
+     "[low, sinister, chuckling]"
     ]
    ]
   },

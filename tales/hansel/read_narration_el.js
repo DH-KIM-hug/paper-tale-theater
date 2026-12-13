@@ -63,17 +63,17 @@ Object.assign(NARRATION_CLIPS, {
  "헨젤은 지붕에 빠진 사탕을 하나씩 다시 콕콕 붙여 주었지요.": "audio/el/hansel/nar_7404c6b8e4.mp3",
  "그때 문이 열리고 마녀 할머니가 나왔어요.": "audio/el/hansel/nar_2e48e4d4c3.mp3",
  "\"내 과자 집을 누가 먹었니!\" 마녀가 투덜거렸어요.": [
-  "audio/el/hansel/witch_d331848ac9.mp3",
+  "audio/el/hansel/witch_6a4c0b884a.mp3",
   "audio/el/hansel/nar_1d47274c3f.mp3"
  ],
  "마녀는 과자를 아끼는 심술쟁이 할머니였어요.": "audio/el/hansel/nar_d41bd871a3.mp3",
  "\"내 사탕! 내 쿠키! 으으, 아까워라!\" 마녀는 발을 쿵쿵 굴렀어요.": [
-  "audio/el/hansel/witch_606cb3f13d.mp3",
-  "audio/el/hansel/nar_9218b0ebf0.mp3"
+  "audio/el/hansel/witch_3f8c1699ee.mp3",
+  "audio/el/hansel/nar_f0f458990b.mp3"
  ],
  "마녀는 헨젤을 새장에 쏙 넣어 버렸어요. \"과자 값을 낼 때까지 여기 있어!\"": [
-  "audio/el/hansel/nar_b72f4dd293.mp3",
-  "audio/el/hansel/witch_ba87e9e0de.mp3"
+  "audio/el/hansel/nar_2d292be323.mp3",
+  "audio/el/hansel/witch_3c909313fc.mp3"
  ],
  "새장에 갇힌 헨젤 곁에서 그레텔은 빠져나갈 방법을 찾았어요.": "audio/el/hansel/nar_06169847cb.mp3",
  "그레텔은 마녀가 낮잠을 자는 사이에 열쇠 세 개를 가져왔어요.": "audio/el/hansel/nar_20eb297922.mp3",
@@ -88,7 +88,7 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/hansel/nar_52a19d6ddb.mp3"
  ],
  "새장에서 나온 헨젤은 그레텔과 화덕 곁에 있었어요.": "audio/el/hansel/nar_54595b3cc2.mp3",
- "그때 마녀가 일어나 쿵쿵 걸어왔어요. 눈이 나빠서 더듬더듬 찾았어요.": "audio/el/hansel/nar_81ecf20820.mp3",
+ "그때 마녀가 일어나 쿵쿵 걸어왔어요. 눈이 나빠서 더듬더듬 찾았어요.": "audio/el/hansel/nar_1c4c55ddba.mp3",
  "그레텔은 꾀가 났어요. \"마녀님, 화덕 안에 반짝이는 게 있어요!\"": [
   "audio/el/hansel/nar_1e4def354f.mp3",
   "audio/el/hansel/gret_aadf1edc27.mp3"

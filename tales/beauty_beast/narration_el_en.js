@@ -101,11 +101,11 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "그때 덤불 뒤에서 커다란 야수가 천천히 나왔어요.": {
   "t": "Then, from behind the bush, a huge Beast slowly came out.",
-  "c": "audio/el/beauty_beast/en/nar_6a53132788.mp3"
+  "c": "audio/el/beauty_beast/en/nar_37aac9b6cb.mp3"
  },
  "내 장미를 꺾었구나. 재워 주고 먹여 줬는데.": {
   "t": "You picked my rose. After I gave you a bed and a meal.",
-  "c": "audio/el/beauty_beast/en/beast_bfcc6e0fa4.mp3"
+  "c": "audio/el/beauty_beast/en/beast_026a539413.mp3"
  },
  "죄송해요, 나리. 막내딸이 부탁한 거예요.": {
   "t": "I am sorry, my lord. My youngest daughter asked for it.",
@@ -113,11 +113,11 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해.": {
   "t": "Do not call me lord. Call me Beast. You picked my rose, so you must be punished.",
-  "c": "audio/el/beauty_beast/en/beast_63b4bec448.mp3"
+  "c": "audio/el/beauty_beast/en/beast_aaf2cbcc64.mp3"
  },
  "네가 돌아오든지, 딸 하나가 스스로 오든지.": {
   "t": "Either you come back, or one of your daughters chooses to come here.",
-  "c": "audio/el/beauty_beast/en/beast_e82a0bf8b4.mp3"
+  "c": "audio/el/beauty_beast/en/beast_73ad56337c.mp3"
  },
  "아버지는 장미를 들고 집으로 돌아왔어요.": {
   "t": "Father came home holding the rose.",

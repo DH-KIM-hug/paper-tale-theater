@@ -583,7 +583,7 @@
        "nar",
        "그때 덤불 뒤에서 커다란 야수가 천천히 나왔어요.",
        "tonedown",
-       "[hushed, slow, a little tense but gentle]"
+       "[hushed, tense, ominous]"
       ]
      ],
      "before": [
@@ -601,7 +601,7 @@
        "nar",
        "쿵, 쿵! 발소리에 땅이 흔들흔들했어요.",
        null,
-       "[hushed, slow, a little tense but gentle]"
+       "[hushed, ominous, heavy]"
       ]
      ],
      "before": [
@@ -617,7 +617,7 @@
        "beast",
        "내 장미를 꺾었구나. 재워 주고 먹여 줬는데.",
        "sad",
-       "[deep, slow, hurt, sad, not angry]"
+       "[deep, furious, growling]"
       ]
      ]
     },
@@ -662,7 +662,7 @@
        "beast",
        "나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해.",
        null,
-       "[deep, firm, loud but not growling]"
+       "[deep, roaring, furious]"
       ]
      ],
      "before": [
@@ -677,7 +677,7 @@
        "beast",
        "네가 돌아오든지, 딸 하나가 스스로 오든지.",
        null,
-       "[deep, firm, loud but not growling]"
+       "[deep, menacing, growling]"
       ]
      ]
     },

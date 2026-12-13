@@ -702,7 +702,8 @@
       [
        "wolf",
        "Well, you see... Roar! Did I scare you?",
-       "normal"
+       "normal",
+       "=[sweet, fake-grandma] Well, you see... [roaring, menacing] Roar! [sinister, growling] Did I scare you?"
       ]
      ]
     },

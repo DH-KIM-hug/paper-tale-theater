@@ -42,7 +42,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "나무 옆에서 늑대가 슬그머니 나왔어요. \"빨간 모자 아가씨, 어디 가니?\"": {
   "t": "The wolf slipped out from beside a tree. Red Hood, where are you going?",
   "c": [
-   "audio/el/red_hood/en/nar_5322cd97f2.mp3",
+   "audio/el/red_hood/en/nar_a51beaa3fc.mp3",
    "audio/el/red_hood/en/wolf_60a095d34f.mp3"
   ]
  },
@@ -91,7 +91,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  "\"들어오렴~\" 안에서 쉰 목소리가 들렸어요.": {
   "t": "Come in~ A scratchy voice came from inside.",
   "c": [
-   "audio/el/red_hood/en/wolf_044a650f7c.mp3",
+   "audio/el/red_hood/en/wolf_520e6249e2.mp3",
    "audio/el/red_hood/en/nar_7d3bd47fa2.mp3"
   ]
  },
@@ -205,7 +205,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"네 말을 잘 들으려고 그렇지~\"": {
   "t": "So I can hear you better, dear~",
-  "c": "audio/el/red_hood/en/wolf_4421cb4831.mp3"
+  "c": "audio/el/red_hood/en/wolf_5904153d00.mp3"
  },
  "\"할머니, 눈이 왜 이렇게 노랗고 커요?\"": {
   "t": "Grandmother, why are your eyes so big and yellow?",
@@ -213,7 +213,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"너를 잘 보려고 그렇지~\"": {
   "t": "So I can see you better, dear~",
-  "c": "audio/el/red_hood/en/wolf_34fab74d30.mp3"
+  "c": "audio/el/red_hood/en/wolf_e8dc21e650.mp3"
  },
  "\"할머니, 입이 왜 이렇게 길어요?\"": {
   "t": "Grandmother, why is your mouth so long?",
@@ -221,11 +221,11 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"너와 이야기를 나누려고 그렇지~\"": {
   "t": "So I can talk with you, my dear~",
-  "c": "audio/el/red_hood/en/wolf_559bb83c69.mp3"
+  "c": "audio/el/red_hood/en/wolf_9d4b6e0573.mp3"
  },
  "\"어흥! 내가 누군지 알겠니?\"": {
   "t": "\"Roar! Do you know who I am?\"",
-  "c": "audio/el/red_hood/en/wolf_eeef5045d1.mp3"
+  "c": "audio/el/red_hood/en/wolf_5dc6b14328.mp3"
  },
  "사진 속 할머니와 달라 보이는 곳을 톡!": {
   "t": "Tap what looks different from Grandmother in the picture!",

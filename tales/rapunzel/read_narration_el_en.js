@@ -38,7 +38,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "누구냐! 내 풀을 뽑다니!": {
   "t": "Who's there! Pulling up my rampion!",
-  "c": "audio/el/rapunzel/en/gothel_cf7932b13f.mp3"
+  "c": "audio/el/rapunzel/en/gothel_34d9411f54.mp3"
  },
  "아, 아내가 너무너무 먹고 싶어 해서요.": {
   "t": "Oh! My wife wanted it so, so much.",
@@ -74,7 +74,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "자, 잠겨라. 밖은 위험하단다. 여기가 제일 안전해.": {
   "t": "Now, lock tight. The outside is dangerous. This is the safest place.",
-  "c": "audio/el/rapunzel/en/gothel_ba393edc74.mp3"
+  "c": "audio/el/rapunzel/en/gothel_6ba23184c5.mp3"
  },
  "창문 위에는 새 한 마리, 탑 아래에는 토끼 한 마리가 있어요.": {
   "t": "A bird sits above the window. A rabbit sits at the bottom of the tower.",
@@ -226,15 +226,15 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "뭐라고? 왕자라니!": {
   "t": "What? A prince!",
-  "c": "audio/el/rapunzel/en/gothel_e0add25d02.mp3"
+  "c": "audio/el/rapunzel/en/gothel_59d6ffb966.mp3"
  },
  "고텔은 부들부들 떨며 커다란 가위를 꺼냈어요.": {
   "t": "Gothel shook with anger, tremble, tremble. She pulled out a big pair of scissors.",
-  "c": "audio/el/rapunzel/en/nar_7b2aa3ba35.mp3"
+  "c": "audio/el/rapunzel/en/nar_bc90f72513.mp3"
  },
  "마녀는 가위 한 번으로 라푼젤의 머리를 자르고, 지팡이를 톡 두드려 먼 들판의 작은 오두막으로 데려갔어요.": {
   "t": "The witch snipped off Rapunzel's hair with her scissors. Then she tapped her stick. She took Rapunzel to a little cottage in a faraway meadow.",
-  "c": "audio/el/rapunzel/en/nar_e60717caac.mp3"
+  "c": "audio/el/rapunzel/en/nar_00e372f583.mp3"
  },
  "라푼젤은 짧아진 머리를 만지며 훌쩍훌쩍 울었어요.": {
   "t": "Rapunzel touched her short hair and cried, sniff, sniff.",
@@ -258,7 +258,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "라푼젤은 여기 없다. 다시는 못 볼 거다. 자, 내려가라.": {
   "t": "Rapunzel is not here. You will never see her again. Now, go down.",
-  "c": "audio/el/rapunzel/en/gothel_7fee2c9d46.mp3"
+  "c": "audio/el/rapunzel/en/gothel_3cc2f08f10.mp3"
  },
  "휘익~ 마법 바람이 왕자를 탑 아래 풀숲에 사뿐 내려놓았어요.": {
   "t": "Whoosh! A magic wind gently set the prince down in the grass below the tower.",

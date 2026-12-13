@@ -310,7 +310,7 @@
      "nar",
      "밤이 깊자 바람이 세졌어요. 배가 기우뚱!",
      "toneup",
-     "[dramatic but not scary, brisk, storytelling]"
+     "[dramatic, urgent, stormy]"
     ]
    ],
    "scene": 3
@@ -466,7 +466,7 @@
      "witch",
      "다리를 갖고 싶다고? 좋아. 대신 네 고운 목소리를 다오.",
      null,
-     "[mysterious, slow, gentle, slightly amused, NOT scary, soft low voice]"
+     "[mysterious, slow, sinister, low voice]"
     ]
    ],
    "scene": 6
@@ -478,7 +478,7 @@
      "witch",
      "다리는 조금 흔들흔들할 거야.",
      null,
-     "[calm, matter-of-fact, soft warning, kind, not threatening]"
+     "[low, ominous, warning]"
     ]
    ],
    "scene": 6
@@ -490,7 +490,7 @@
      "witch",
      "그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.",
      null,
-     "[calm, matter-of-fact, soft warning, kind, not threatening]"
+     "[low, cold, ominous]"
     ]
    ],
    "scene": 6

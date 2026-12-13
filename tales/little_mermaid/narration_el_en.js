@@ -74,7 +74,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "밤이 깊자 바람이 세졌어요. 배가 기우뚱!": {
   "t": "Late at night the wind grew strong. The ship tipped over!",
-  "c": "audio/el/little_mermaid/en/nar_051f79d691.mp3"
+  "c": "audio/el/little_mermaid/en/nar_c6d4304bdb.mp3"
  },
  "왕자님이 바다에 빠졌어요.": {
   "t": "The prince fell into the sea.",
@@ -126,15 +126,15 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "다리를 갖고 싶다고? 좋아. 대신 네 고운 목소리를 다오.": {
   "t": "You want legs? Okay. But you must give me your lovely voice.",
-  "c": "audio/el/little_mermaid/en/witch_3394dacba6.mp3"
+  "c": "audio/el/little_mermaid/en/witch_07ca78f4fc.mp3"
  },
  "다리는 조금 흔들흔들할 거야.": {
   "t": "Your legs will wobble a little.",
-  "c": "audio/el/little_mermaid/en/witch_34f6512238.mp3"
+  "c": "audio/el/little_mermaid/en/witch_8d10d90805.mp3"
  },
  "그리고 왕자가 다른 사람과 결혼하면, 너는 바다 거품이 된단다.": {
   "t": "And if the prince marries someone else, you will turn into sea foam.",
-  "c": "audio/el/little_mermaid/en/witch_aae93b6b24.mp3"
+  "c": "audio/el/little_mermaid/en/witch_03ed41784d.mp3"
  },
  "그래도 갈래요.": {
   "t": "I will go anyway.",

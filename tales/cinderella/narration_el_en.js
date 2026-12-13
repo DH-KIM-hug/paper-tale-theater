@@ -6,13 +6,13 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "넌 부엌 일을 해!": {
   "t": "You work in the kitchen!",
-  "c": "audio/el/cinderella/en/step_2122e59eca.mp3"
+  "c": "audio/el/cinderella/en/step_ed262b7a3d.mp3"
  },
  "재투성이래요~ 재투성이래요~": {
   "t": "Ashy girl! Ashy girl!",
   "c": [
    "audio/el/cinderella/en/sisa_8dc4f99e4b.mp3",
-   "audio/el/cinderella/en/sisb_322e05f877.mp3"
+   "audio/el/cinderella/en/sisb_93afb26b89.mp3"
   ]
  },
  "그래서 아가씨는 신데렐라라고 불렸어요.": {
