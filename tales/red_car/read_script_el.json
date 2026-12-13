@@ -158,7 +158,7 @@
        "child",
        "어! 나비다!",
        "toneup",
-       "[child, surprised and delighted, quick]"
+       "[surprised, delighted]"
       ]
      ],
      "before": [
@@ -256,7 +256,7 @@
        "child",
        "잉잉, 내 빨간 자동차 어디 갔지?",
        "sad",
-       "[child, tearful, sniffling, not loud]"
+       "[tearful, sniffling]"
       ]
      ],
      "before": [
@@ -1214,7 +1214,7 @@
        "child",
        "와아! 내 빨간 자동차다!",
        "happy",
-       "[child, overjoyed, big]"
+       "[overjoyed]"
       ]
      ],
      "before": [
@@ -1230,7 +1230,7 @@
        "child",
        "경찰차랑 소방차, 구급차랑 견인차도 다 여기 있네!",
        "happy",
-       "[child, amazed, counting them off happily]"
+       "[excited, amazed]"
       ]
      ]
     },

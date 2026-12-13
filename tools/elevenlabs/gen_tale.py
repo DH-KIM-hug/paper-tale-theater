@@ -24,14 +24,23 @@ def tagged(text, emo, model=None):
     if not model.startswith('eleven_v') or model == 'eleven_multilingual_v2' or not emo: return text
     return TAG.get(emo.partition(':')[0], '') + text
 
-def tts(path, voice, text, model=None, settings=None):
+def pitch_shift(path, st):
+    """녹음 파일의 음 높이를 반음 단위로 바꾸고 길이는 그대로 둔다(pitch_look.py 와 같은 asetrate+atempo 방식, 128k mono). 음수 = 낮춤."""
+    import subprocess
+    r = 2 ** (st / 12); tmp = path + '.pitch.mp3'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-af', f'asetrate=44100*{r:.8f},aresample=44100,atempo={1 / r:.8f}', '-ac', '1', '-ar', '44100', '-b:a', '128k', tmp], check=True)
+    os.replace(tmp, path)
+
+def tts(path, voice, text, model=None, settings=None, pitch=0):
     body = {'text': text, 'model_id': model or MODEL, 'voice_settings': {**SETTINGS, **(settings or {})}}
     def once():
         for attempt in range(6):
             r = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128', json.dumps(body).encode(),
                                        {'xi-api-key': KEY, 'Content-Type': 'application/json'})
             try:
-                data = urllib.request.urlopen(r, timeout=120).read(); open(path, 'wb').write(data); polish(path); return  # 실패하면 빈 파일을 남기지 않게 받은 뒤에 쓴다
+                data = urllib.request.urlopen(r, timeout=120).read(); open(path, 'wb').write(data); polish(path)
+                if pitch: pitch_shift(path, pitch)  # 배역 pitch(반음, voice_script_el.json 의 "pitch")는 polish 뒤·받아쓰기 검사 앞에 적용(2026-12-14)
+                return  # 실패하면 빈 파일을 남기지 않게 받은 뒤에 쓴다
             except urllib.error.HTTPError as e:
                 if e.code in (429, 500, 502, 503) and attempt < 5: time.sleep(3 * (attempt + 1)); continue
                 raise
@@ -50,7 +59,7 @@ def main():
     spec = flat('read_script_en.json' if en else 'read_script_el.json') if read else json.load(open(os.path.join(td, 'voice_script_en.json' if en else 'voice_script_el.json')))
     EL = json.load(open(os.path.join(td, 'voice_script_el.json')))
     if read: EL = {**EL, 'lines': flat('read_script_el.json')['lines'], 'extra': {}}  # 영어 연기 지시는 읽기 한국어 대본에서
-    V = {**EL['voices'], **((EL.get('voices_en') or {}) if en else {})}; MODELS = EL.get('models') or {}; SET = EL.get('settings') or {}; USE_DIR = EL.get('use_dir')  # None 이면 모든 배역
+    V = {**EL['voices'], **((EL.get('voices_en') or {}) if en else {})}; MODELS = EL.get('models') or {}; SET = EL.get('settings') or {}; PITCH = EL.get('pitch_en' if en else 'pitch') or {}; USE_DIR = EL.get('use_dir')  # None 이면 모든 배역
     FEAR = json.load(open(os.path.join(ROOT, 'tools', 'elevenlabs', 'fear_lines.json'))).get(tale, {}) if os.path.exists(os.path.join(ROOT, 'tools', 'elevenlabs', 'fear_lines.json')) else {}  # {보낼 글: stability} 무서운 대사 연기(2026-12-13)
     ONLY = set(sys.argv[sys.argv.index('--only') + 1].split(',')) if '--only' in sys.argv else None  # 시범: 줄 번호(L1.1, Xcut_bam.0)만 만든다
     for r in V: assert r.isalpha() and r.islower(), f'배역 이름은 영어 소문자만: {r}'
@@ -79,7 +88,7 @@ def main():
         ST = SET.get(role)  # 배역별 voice_settings (예: 호랑이·할멈은 stability 를 낮춰 표정을 크게)
         sent = dr[1:] if dr and dr.startswith('=') else (dr + ' ' + text) if dr else tagged(text, emo, M)  # '=' 로 시작하는 dir 은 중간 태그까지 담은 보낼 글 전체. dir(연기 지시 태그)이 있으면 감정 프리셋 태그 대신 쓴다
         if ONLY and sid not in ONLY: return None
-        h = hashlib.md5((f'{V[role]}|{M}|{sent}' + (f'|{json.dumps(ST, sort_keys=True)}' if ST else '')).encode()).hexdigest()[:10]
+        h = hashlib.md5((f'{V[role]}|{M}|{sent}' + (f'|{json.dumps(ST, sort_keys=True)}' if ST else '') + (f'|pitch{PITCH[role]}' if PITCH.get(role) else '')).encode()).hexdigest()[:10]
         rel = f'audio/el/{tale}/{sub}{role}_{h}.mp3'
         path = os.path.join(ROOT, rel)
         # 영어 녹음: 한국어 대본에서 가져온 연기 지시 속 한국어 낱말('a pause after 유니콘은')은 ElevenLabs 가 그대로 읽는다(2026-11-25 받아쓰기) → 보낼 때 뺀다.
@@ -91,7 +100,7 @@ def main():
             chars += len(api)
             if not dry:
                 try:
-                    if not tts(path, V[role], api, M, ST_SEND): errs += 1; chars -= len(api); print('SUSPECT', role, text, flush=True); return None
+                    if not tts(path, V[role], api, M, ST_SEND, PITCH.get(role, 0)): errs += 1; chars -= len(api); print('SUSPECT', role, text, flush=True); return None
                     made += 1; print('ok', role, api, flush=True)
                 except urllib.error.HTTPError as e:
                     errs += 1; chars -= len(api); print('ERR', e.code, e.read()[:200], role, text, flush=True); return None

@@ -158,7 +158,8 @@
       [
        "child",
        "Oh! A butterfly!",
-       "toneup"
+       "toneup",
+       "=[child, surprised and delighted, quick] Oh! A butterfly!"
       ]
      ],
      "before": [
@@ -255,7 +256,8 @@
       [
        "child",
        "Boo-hoo, where did my red car go?",
-       "sad"
+       "sad",
+       "=[child, tearful, sniffling, not loud] Boo-hoo, where did my red car go?"
       ]
      ],
      "before": [
@@ -1213,7 +1215,8 @@
       [
        "child",
        "Wow! My red car!",
-       "happy"
+       "happy",
+       "=[child, overjoyed, big] Wow! My red car!"
       ]
      ],
      "before": [
@@ -1229,7 +1232,8 @@
       [
        "child",
        "The police car, fire truck, ambulance, and tow truck are here too!",
-       "happy"
+       "happy",
+       "=[child, amazed, counting them off happily] The police car, fire truck, ambulance, and tow truck are here too!"
       ]
      ]
     },
