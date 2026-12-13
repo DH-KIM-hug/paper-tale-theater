@@ -981,11 +981,11 @@
     cardOf('morning').g.style.filter = 'url(#hintGlow)';
     flash('#F2B366', .22, 0);
     setTimeout(() => { cardOf('morning').g.style.filter = ''; }, 1200); cardOf('morning').g.style.opacity = '.35'; cardOf('morning').g.style.pointerEvents = 'none';
-    await T.ask('맞아요, 아침! 아침 다음은?', () => T.choose([{ el: cardOf('noon').g, ok: true }, wrongC('night', '그건 밤이에요. 아침 다음은?')], { prompt: ASK }));
+    await T.ask('맞아요, 아침! 아침 다음은?', () => T.choose([{ el: cardOf('noon').g, ok: true }, wrongC('night', '그건 밤이에요. 아침 다음은?')], { prompt: '맞아요, 아침! 아침 다음은?' }));
     cardOf('noon').g.style.filter = 'url(#hintGlow)';
     flash('#F6ECD8', .3, 0);
     setTimeout(() => { cardOf('noon').g.style.filter = ''; }, 1200); cardOf('noon').g.style.opacity = '.35'; cardOf('noon').g.style.pointerEvents = 'none';
-    await T.ask('맞아요, 낮! 낮 다음은?', () => T.tap(cardOf('night').g, { prompt: ASK }));
+    await T.ask('맞아요, 낮! 낮 다음은?', () => T.choose([{ el: cardOf('night').g, ok: true }], { prompt: '맞아요, 낮! 낮 다음은?' }));
     cardOf('night').g.style.filter = 'url(#hintGlow)';
     SKY.setAttribute('fill', '#1F2A56'); T.anim(SKY, [{ opacity: 0 }, { opacity: .35 }], 800);
     await say('맞아요, 밤! 아침, 낮, 밤. 하루가 이렇게 지나가요.');

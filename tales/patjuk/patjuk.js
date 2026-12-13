@@ -1312,7 +1312,7 @@
         { el: granny.pos, who: granny, go: () => { sfx('chime_up', .5); granny.hop(22, 420); return hello('hi_halmi'); } },
       ];
       // 잔치 친구들은 서로 겹쳐 서 있어 첫 친구(알밤) 그림이 이웃에 덮인다 → 누구를 눌러도 시작한다(choose, 모두 정답)
-      await T.ask(LINES.finaleTap, () => T.choose(greet.map(g => ({ el: g.el, ok: true }))));
+      await T.ask(LINES.finaleTap, () => T.choose(greet.map(g => ({ el: g.el, ok: true })), { prompt: LINES.finaleTap }));
       for (let i = 0; i < greet.length; i++) { if (P()) await see([greet[i].who], null, 500); const done = Promise.resolve(greet[i].go()).catch(() => {}); await Promise.race([done, sleep(4000)]); await sleep(250); } /* 인사 하나가 끝나야 다음 친구가 말한다 */  /* 한 번 누르면 나머지는 저절로 (2026-10-20 톡 조작 정리) */
       await bowTogether();
     }

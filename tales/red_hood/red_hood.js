@@ -157,7 +157,7 @@
         const an = r.animate([{ transform: 'scale(.92)', opacity: .55 }, { transform: 'scale(1.08)', opacity: 1 }], { duration: 900, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
         return { sp, r, an };
       });
-      const hand = T.el('image', { href: '../../assets/ui/hand3.webp', width: 62, height: 112, opacity: 0 }, g);
+      const hand = T.el('image', { href: '../../assets/ui/guide-hand.svg', width: 100, height: 100, opacity: 0 }, g);
       const arrow = T.el('path', { d: 'M0 0 L34 -44 L14 -44 L14 -96 L-14 -96 L-14 -44 L-34 -44 Z', fill: '#FFC107', stroke: '#8A4B12', 'stroke-width': 6, 'stroke-linejoin': 'round', opacity: 0 }, g);
       const hit = T.el('rect', { x: -40, y: -30, width: 1080, height: 720, fill: '#fff', 'fill-opacity': .01 }, T.world);
       hit.classList.add('findhit');
@@ -167,8 +167,8 @@
       const aim = () => {
         const t = target(); if (!t) return;
         const [x, y] = t.sp.at;
-        hand.setAttribute('x', x - 31); hand.setAttribute('y', y - 6); hand.setAttribute('opacity', 1);
-        bob && bob.cancel(); bob = hand.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(16px)' }], { duration: 650, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+        hand.setAttribute('x', x - 25); hand.setAttribute('y', y - 20); hand.setAttribute('opacity', 1);
+        bob && bob.cancel(); bob = hand.animate([{ translate: '5px 9px' }, { translate: '0 0' }], { duration: 650, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
         if (wrong >= 2) {
           arrow.setAttribute('transform', `translate(${x},${y - t.sp.r - 16})`); arrow.setAttribute('opacity', 1);
           abob && abob.cancel(); abob = arrow.animate([{ translate: '0 0' }, { translate: '0 -18px' }], { duration: 500, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });

@@ -47,7 +47,7 @@
     cut_hatch: 'v3w/ud_cut_hatch.webp', cut_reflect: null,
     /* 2026-10-29 코드 도형 → 그림 */
     ice: 'v3w/ud_ice.webp', ice_chip: 'v3w/ud_ice_chip.webp', ice_cracks: 'v3w/ud_ice_cracks.webp', egg_crack: 'v3w/ud_egg_crack.webp',
-    purr_waves: 'v3w/ud_purr_waves.webp', drop: 'v3w/cm_drop.webp', badge: 'v3w/cm_badge_plate.webp', hand: 'ui/hand3.webp',
+    purr_waves: 'v3w/ud_purr_waves.webp', drop: 'v3w/cm_drop.webp', badge: 'v3w/cm_badge_plate.webp', hand: 'ui/guide-hand.svg',
   };
   const artOK = {}, bgOK = {};
   const artUrl = k => (ART[k] && artOK[k] !== false ? AS + ART[k] : null);
@@ -698,7 +698,10 @@
     if (!g._clip) { const id = 'udEgg' + (++clipN); g._clip = T.el('rect', { x: -35, y: -64, width: 0, height: 30 }, T.el('clipPath', { id }, g)); T.el('image', { href: u, x: -33, y: -54, width: 66, height: 66 * 166 / 900, preserveAspectRatio: 'none', 'clip-path': `url(#${id})` }, g); }
     g._clip.setAttribute('width', 70 * i / n);
   }
-  function petHand(T, g) { const h = 88, w = h * 200 / 363; pic(T, T.el('g', { transform: 'rotate(200 -20 9)' }, g), 'hand', -20 - w / 2, 9 - h / 2, w, h); } // 손가락이 아래로: 내려온 자리(hx+40,hy-70)에서 손끝이 머리 위(hx+5,hy-20)에 닿는다
+  function petHand(T, g) {
+    // 내려왔을 때 손끝이 머리 위(hx+5, hy-20)에 닿는다.
+    pic(T, T.el('g', { transform: 'translate(-35 50) rotate(-118)' }, g), 'hand', -25, -20, 100, 100);
+  }
 
   /* ================= 이야기 ================= */
   async function run(T) {

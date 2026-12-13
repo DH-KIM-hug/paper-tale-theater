@@ -44,7 +44,7 @@ html.sg-open, html.sg-open body { overflow: hidden; }
 /* 날기 층: 들린 스티커·손가락 힌트가 무대·서랍 위로 */
 .sg-fly { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
 .sg-fly .sg-it { position: fixed; }
-.sg-hand { position: fixed; left: 0; top: 0; width: 72px; height: 72px; margin: -10px 0 0 -22px; filter: drop-shadow(1px 4px 3px rgba(20, 26, 46, .35)); }
+.sg-hand { position: fixed; left: 0; top: 0; width: 72px; height: 72px; margin: -14.4px 0 0 -18px; transform-origin: 25% 20%; pointer-events: none; filter: drop-shadow(1px 4px 3px rgba(20, 26, 46, .35)); }
 
 /* 서랍: 흰 카드 한 줄, 가로 넘김. 받은 순서, 동화가 바뀌는 자리에 칸막이(세로줄 + 제목 글자).
    넘기기는 stage.js 가 손가락을 직접 따라 한다(touch-action: none) — 스티커를 든 뒤 옆으로 가도 브라우저 스크롤이 끼어들지 않게(2026-11-12) */

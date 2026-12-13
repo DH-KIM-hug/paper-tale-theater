@@ -477,41 +477,80 @@ const Tale = (() => {
   };
 
   /* ---------- 손가락 안내 ---------- */
-  const handSvg = () => `<svg viewBox="0 0 64 64"><image href="${ROOT_URL}assets/ui/hand3.webp" x="16.6" y="4" width="30.8" height="56"/></svg>`; // 종이 오려 만든 손 그림 (손끝이 누를 자리)
-  function screenPoint(target) {
-    const r = target.getBoundingClientRect(), s = root.getBoundingClientRect();
-    return [r.left - s.left + r.width / 2, r.top - s.top + r.height / 2];
+  const handSvg = () => `<img src="${ROOT_URL}assets/ui/guide-hand.svg" alt="" draggable="false">`;
+  // 터치 여백은 그림보다 넓을 수 있다. 지정된 손끝 자리 → 보이는 그림 → 누름 영역 순으로 찾는다.
+  function handPoint(target) {
+    const bounds = root.getBoundingClientRect();
+    const marked = target.querySelector('[data-hand]');
+    const visible = node => {
+      const r = node.getBoundingClientRect();
+      const l = Math.max(bounds.left, r.left), t = Math.max(bounds.top, r.top);
+      const w = Math.min(bounds.right, r.right) - l, h = Math.min(bounds.bottom, r.bottom) - t;
+      if (w <= 0 || h <= 0) return null;
+      return { x: l + w / 2, y: t + h / 2, w, h };
+    };
+    const box = visible(target);
+    if (!box) return null;
+    const art = [];
+    for (const im of target.querySelectorAll('image')) {
+      const r = visible(im);
+      if (!r || im.closest('defs,clipPath,mask')) continue;
+      let n = im;
+      for (; n !== target; n = n.parentElement) {
+        const st = getComputedStyle(n);
+        if (st.visibility === 'hidden' || +st.opacity === 0) break;
+      }
+      if (n === target) art.push(r);
+    }
+    // 여러 마리나 여러 조각이면 가운데에 가까운 큰 그림을 먼저 가리킨다.
+    const score = r => Math.sqrt(r.w * r.h) - Math.hypot(r.x - box.x, r.y - box.y) * .25;
+    art.sort((a, b) => score(b) - score(a));
+    const regions = [marked && visible(marked), ...art, box].filter(Boolean);
+    for (const r of regions) {
+      for (const [dx, dy] of [[0,0], [0,.22], [0,-.22], [-.22,0], [.22,0]]) {
+        const x = r.x + dx * r.w, y = r.y + dy * r.h;
+        if (target.contains(document.elementFromPoint(x, y)) || handEl.className.startsWith('swipe-'))
+          return [x - bounds.left, y - bounds.top];
+      }
+    }
+    return null;
   }
-  let handAt = null;   // 지금 손가락이 가리키는 조각(화면 크기가 바뀌면 다시 맞춘다)
+  let handAt = null, handTimer;
   function showHand(target, kind = 'tap') {
-    const at = target.querySelector && target.querySelector('[data-hand]');   // 대상이 여러 조각이면 손가락을 놓을 조각을 data-hand 로 고를 수 있다
-    handAt = at || target;
-    const [x, y] = screenPoint(handAt);
-    handEl.className = kind; handEl.style.left = x + 'px'; handEl.style.top = y + 'px'; handEl.hidden = false;
+    handAt = target;
+    handEl.className = kind; handEl.hidden = false;
+    replaceHand();
+    clearInterval(handTimer);
+    handTimer = setInterval(replaceHand, 100); // 카메라 이동·움직이는 대상도 따라간다
     gHand(kind);
   }
-  function hideHand() { handEl.hidden = true; handAt = null; if (handTl) { handTl.kill(); handTl = null; const sv = handEl.querySelector('svg'); if (sv) { sv.style.animation = ''; sv.style.transform = ''; sv.style.opacity = ''; } } }
+  function hideHand() { clearInterval(handTimer); handEl.hidden = true; handAt = null; if (handTl) { handTl.kill(); handTl = null; const sv = handEl.querySelector('img'); if (sv) { sv.style.animation = ''; sv.style.transform = ''; sv.style.opacity = ''; } } }
   /* GSAP 시험 ③ 손가락 힌트(톡만): 손가락이 비스듬히 아래에서 부드럽게 다가와(0.5초) 톡톡 두 번(0.6초) 두드리고 잠깐 쉬었다(0.5초) 물러나는(0.35초) 반복. sine 가감속 */
   let handTl = null;
   function gHand(kind) {
     if (handTl) { handTl.kill(); handTl = null; }
-    const g = gsx(), sv = handEl.querySelector('svg');
+    const g = gsx(), sv = handEl.querySelector('img');
     if (!g || !sv || kind !== 'tap') { if (sv) { sv.style.animation = ''; sv.style.transform = ''; sv.style.opacity = ''; } return; }
     sv.style.animation = 'none';
-    g.set(sv, { x: 34, y: 46, scale: 1, opacity: 0, transformOrigin: '50% 10%' });
+    g.set(sv, { x: 34, y: 46, scale: 1, opacity: 0, transformOrigin: '25% 20%' });
     handTl = g.timeline({ repeat: -1 })
       .to(sv, { x: 0, y: 0, opacity: 1, duration: .5, ease: 'sine.inOut' })
-      .to(sv, { x: 4, y: 10, scale: .9, duration: .15, ease: 'sine.inOut', yoyo: true, repeat: 1 })
-      .to(sv, { x: 4, y: 10, scale: .9, duration: .15, ease: 'sine.inOut', yoyo: true, repeat: 1 })
+      .to(sv, { scale: .86, duration: .15, ease: 'sine.inOut', yoyo: true, repeat: 1 })
+      .to(sv, { scale: .86, duration: .15, ease: 'sine.inOut', yoyo: true, repeat: 1 })
       .to(sv, { duration: .5 })
       .to(sv, { x: 34, y: 46, opacity: 0, duration: .35, ease: 'sine.in' });
   }
   /* 창 크기가 실행 중에 바뀌면(접는 아이폰 iPhone Duo 를 접고 펼 때, 아이패드 화면 나누기, 돌리기) 떠 있는 손가락을 대상 위로 다시 옮긴다(2026-11-18).
      손가락 자리는 띄울 때 한 번 px 로 재므로, 무대가 다시 맞춰져도 옛 자리에 남아 있었다 */
   function replaceHand() {
-    if (!handEl || handEl.hidden || !handAt || !handAt.isConnected) return;
-    const [x, y] = screenPoint(handAt);
+    if (!handEl || handEl.hidden || !handAt) return;
+    if (!handAt.isConnected) { hideHand(); return; }
+    const pt = handPoint(handAt);
+    handEl.style.visibility = pt ? '' : 'hidden';
+    if (!pt) return;
+    const [x, y] = pt;
     handEl.style.left = x + 'px'; handEl.style.top = y + 'px';
+    handEl.style.transform = `scale(${x > root.clientWidth - 62 ? -1 : 1},${y > root.clientHeight - 64 ? -1 : 1})`;
   }
 
   /* 막힘 방지 공통: 입력이 오면 poke()로 타이머 리셋 */
@@ -643,20 +682,37 @@ const Tale = (() => {
     return new Promise(res => {
       let misses = 0, locked = false;
       const good = options.find(o => o.ok);
-      const h = helper({ target: good.el, prompt });
-      h.stop(); // 골라요는 정답 위치를 먼저 알려주지 않는다 — 12초 재안내만
-      let t2 = prompt ? setTimeout(() => Narrator.speak(prompt), 12000) : null;
-      /* 5초 손가락 힌트(2026-11-24 아스트라): 5초 동안 입력이 없으면 손가락이 선택지를 차례로 가리킨다(정답만 알려 주지 않는다). 입력이 오면 멈추고 다시 5초를 센다 */
-      let hT = null, hI = 0, hOn = false;
-      const hintStop = () => { clearTimeout(hT); hT = null; if (hOn) { hOn = false; hideHand(); } };
-      const hintStep = () => {
-        if (AUTO()) return;
-        const o = options[hI++ % options.length];
-        if (o && o.el && o.el.isConnected) { hOn = true; showHand(o.el, 'tap'); }
-        hT = setTimeout(hintStep, 1900);
+      // 5초에는 모두 같은 강조, 10초에는 문제 반복, 15초 또는 두 번째 오답부터 정답만 가리킨다.
+      let focusTimer, voiceTimer, answerTimer, pointing = false, speaking = false;
+      const remind = text => {
+        if (!text) return;
+        speaking = true;
+        Narrator.speak(text).catch(() => {}).finally(() => { speaking = false; });
       };
-      const hintArm = () => { hintStop(); if (!AUTO()) hT = setTimeout(hintStep, 5000); };
-      hintArm();
+      const focusAll = on => options.forEach(o => {
+        o.el.classList.toggle('choice-focus', on);
+        o._tb?.classList.toggle('choice-focus', on);
+      });
+      const hintStop = () => {
+        clearTimeout(focusTimer); clearTimeout(voiceTimer); clearTimeout(answerTimer);
+        focusAll(false);
+        if (speaking) Narrator.stop();
+        if (pointing) { pointing = false; hideHand(); }
+      };
+      const pointAnswer = () => {
+        focusAll(false);
+        if (!good?.el.isConnected) return;
+        const button = useTray ? good._tb : null;
+        showHand(button?.getClientRects().length ? button : good.el, 'tap');
+        pointing = true;
+      };
+      const hintArm = () => {
+        if (AUTO()) return;
+        if (misses >= 2) { pointAnswer(); return; }
+        focusTimer = setTimeout(() => focusAll(true), 5000);
+        voiceTimer = setTimeout(() => remind(prompt), 10000);
+        answerTimer = setTimeout(pointAnswer, 15000);
+      };
       /* 세로 휴대폰(2026-10-31 사용자): 고를 것을 무대 아래 빈 곳에 크게 꺼내 놓는다(무대 속 것도 그대로 눌린다) */
       const tray = $('#choiceTray'), useTray = tray && !AUTO() && !VERIFY && matchMedia('(orientation: portrait)').matches;
       const sync = () => { if (!useTray) return; options.forEach(o => { if (o._tb) { o._tb.style.opacity = o.el.style.opacity || ''; o._tb.classList.toggle('hint', !!o.el.style.filter); } }); };
@@ -680,7 +736,7 @@ const Tale = (() => {
         o._on = async e => {
           e.stopPropagation();
           if (busy || locked) return;
-          locked = true; clearTimeout(t2); hintStop();
+          locked = true; hintStop();
           if (o.ok) {
             gPress(o.el, 'ok');
             options.forEach(x => { x.el.removeEventListener('pointerdown', x._on); arm(x.el, false); x.el.style.filter = ''; x.el.style.opacity = ''; });
@@ -689,19 +745,21 @@ const Tale = (() => {
           }
           misses++;
           AudioFX.miss();
-          if (o.onWrong) { gPress(o.el, 'no'); await o.onWrong(); } else await wiggleEl(o.el);   // GSAP 시험: 동화가 따로 정한 오답 연출이 있어도 눌림·작은 흔들림은 같이(동화 연출이 scale·translate 를 쓰면 비켜 준다)
-          if (misses === 1 && where) await say(where);
-          if (misses >= 2) {
+          if (misses === 1) {
+            if (o.onWrong) { gPress(o.el, 'no'); await o.onWrong(); } else await wiggleEl(o.el);
+            if (where) await say(where);
+          } else {
+            // 손을 보이는 순간 바로 누를 수 있도록 오답 연출과 대사로 입력을 잠그지 않는다.
+            gPress(o.el, 'no');
             good.el.style.filter = 'url(#hintGlow)';
             options.forEach(x => { if (!x.ok) { x.el.style.transition = 'opacity .4s'; x.el.style.opacity = '.35'; } });
-            pulse(good.el);
-            if (who) await say(who);
+            if (who && !AUTO()) remind(who);
           }
           locked = false; sync(); hintArm();
-          t2 = prompt ? setTimeout(() => Narrator.speak(prompt), 12000) : null;
         };
         o.el.addEventListener('pointerdown', o._on);
       });
+      hintArm();
     });
   }
   function wiggleEl(n) {
@@ -758,7 +816,7 @@ const Tale = (() => {
       let i = 0, done = false, down = false, moved = false, sx = 0, sy = 0, lastT = 0;
       const wrap = $('#stageWrap') || area;
       arm(area, true);
-      const h = helper({ target: area, kind: dir === 'up' ? 'swipe-up' : 'swipe-right', prompt,
+      const h = helper({ target: area, kind: 'swipe-' + dir, prompt,
         auto: async () => { while (!done) { step(); await sleep(700); } } });
       const finish = () => {
         if (done) return; done = true;
@@ -1965,7 +2023,15 @@ const Tale = (() => {
       <defs>
         <filter id="pp" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#2E241C" flood-opacity=".45"/></filter>
         <filter id="ppFast" x="-2%" y="-20%" width="104%" height="150%"><feFlood flood-color="#2E241C" flood-opacity=".32"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dy="4"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <filter id="armGlow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#F6ECD8" flood-opacity=".9"/></filter>
+        <!-- 누를 수 있는 동안만 색지 테두리와 얕은 그림자. 투명한 터치 영역은 그리지 않는다. -->
+        <filter id="armGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+          <feComponentTransfer result="edge"><feFuncA type="linear" slope="8" intercept="-.7"/></feComponentTransfer>
+          <feFlood flood-color="#FFF8DF"/>
+          <feComposite in2="edge" operator="in"/>
+          <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#452718" flood-opacity=".65"/>
+          <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
         <filter id="hintGlow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="9" flood-color="#FFD54F" flood-opacity="1"/></filter>
       </defs>
       <g id="cam"><g id="bgL"></g><g id="world"></g><g id="fxL"></g></g>
@@ -1974,13 +2040,13 @@ const Tale = (() => {
     <div id="iris" hidden><i class="lid"></i><span id="irisCard"></span></div>
     <div id="veil" class="shut"><i class="lid"></i></div>
     <div id="confetti"></div>
-    <div id="hand" hidden>${handSvg()}</div>
     <button class="pill" id="finBtn" hidden>${tr('끝내기')}</button>
   </div>
   <div id="rotateHint">${monoPic('ic_rotate')}${tr('돌려서 크게 보기')}</div>
   <div id="ptTitle" aria-hidden="true"></div>
   <div id="bubble" hidden><span id="bubbleFace" aria-hidden="true" hidden></span><p id="bubbleText"></p></div>
   <div id="choiceTray" hidden></div>
+  <div id="hand" hidden>${handSvg()}</div>
   <div id="cutPanel" hidden></div>
   <div id="startScreen" class="screen">
     <a class="homeIcon" id="homeIcon" href="${home}" aria-label="${tr('처음으로')}">${monoPic('ic_home')}</a>

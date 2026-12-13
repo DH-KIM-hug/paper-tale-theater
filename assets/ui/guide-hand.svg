@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- The fingertip touches (20,16). -->
+  <defs>
+    <linearGradient id="paper" x2=".35" y2="1">
+      <stop stop-color="#fffefa"/><stop offset=".7" stop-color="#fff7df"/><stop offset="1" stop-color="#efca91"/>
+    </linearGradient>
+    <path id="glove" d="M14 43V22a6 6 0 0 1 12 0v13c1-7 10-7 11 0 2-5 10-4 10 3 3-4 10-2 10 4v9q0 8-7 14H22C17 61 6 53 4 46c-2-6 4-10 10-3Z"/>
+    <rect id="cuff" x="18" y="61" width="36" height="13" rx="5"/>
+  </defs>
+  <g transform="rotate(-27 20 16)" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#fffcf0" stroke-width="6" fill="#fffcf0"><use href="#glove"/><use href="#cuff"/></g>
+    <g stroke="#58342b" stroke-width="2.4">
+      <use href="#glove" fill="url(#paper)"/>
+      <path d="M14 42v5m12-13v6m11-6v6m10-3v5" fill="none"/>
+      <use href="#cuff" fill="#15978e"/>
+    </g>
+    <path d="M23 64h25" stroke="#78d6be" stroke-width="2"/>
+    <path d="m36 61 2.2 4.1 4.7.7-3.4 3.3.8 4.7-4.3-2.2-4.3 2.2.8-4.7-3.4-3.3 4.7-.7Z" fill="#ffd45c" stroke="#794122" stroke-width="1.3"/>
+  </g>
+  <path d="m12 9-4-4m12 3V3M9 18H4" fill="none" stroke="#854120" stroke-width="5" stroke-linecap="round"/>
+  <path d="m12 9-4-4m12 3V3M9 18H4" fill="none" stroke="#ffda56" stroke-width="3" stroke-linecap="round"/>
+</svg>

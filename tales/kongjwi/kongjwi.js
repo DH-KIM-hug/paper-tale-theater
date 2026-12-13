@@ -235,7 +235,7 @@
     const won = mk(T, { stand: ['won_stand', 290, 'left'], shoe: ['won_shoe', 312, 'left'] });
     const pail = prop(T, 'pail', 80), jar = prop(T, 'hangari', 170);
     const flock = prop(T, 'sparrow_flock', 150);
-    widen(T, pail, 100, 100); widen(T, flock, 140, 120);
+    widen(T, pail, 100, 100);
     const sparrows = Array.from({ length: 5 }, () => prop(T, 'sparrow_one', 56));
     T.faceArt({ fairy: '../../assets/v3w/kj_fairy_face.webp', pat: '../../assets/v3w/kj_pat_face.webp', sparrow: '../../assets/v3w/kj_sparrow_face.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
     T.faces({ kong, step, pat, toad, ox, fairy, won, sparrow: sparrows[0] }); // 말하는 인물 얼굴(세로 휴대폰 대사 상자). 참새는 한 마리 그림
@@ -455,15 +455,22 @@
     hide(flock); popSfx(T);
     await T.cutImage([{ src: cutSrc('sparrows'), sfx: 'pop', hold: 2600 }], { hold: 2600 });
     scene('mat');
-    put(T, kong, 390, 505, { look: 'sweep', to: 'right' }); put(T, basketY, 500, 535); put(T, basketR, 590, 535);
-    put(T, flock, 500, 310); flock.pos.animate([{ opacity: 0 }, { opacity: 1 }], 300);
-    await say('참새들이 콕콕 쪼아서 껍질을 벗겨 주었어요.');
-    await askSteps('참새를 톡 눌러 봐요. 한 마리씩 세어요!', flock.pos, 5, '참새를 톡! 하나씩 세어요.', i => {
-      const s = sparrows[i - 1]; put(T, s, 410 + i * 52, 440 - (i % 2) * 26, { to: 'left' });
-      s.pos.animate([{ opacity: 0, translate: '0 -30px' }, { opacity: 1, translate: '0 0' }], 260); s.hop(10, 240);
-      sfx('marimba_' + i, .6) || popSfx(T); sayNum(T, i); T.pop(s.x, s.y - 190, tr(NUM[i - 1])); // 한 마리에 한 음
+    put(T, kong, P ? 390 : 224, 505, { look: 'sweep', to: 'right' });
+    put(T, basketY, 500, 535); put(T, basketR, 590, 535);
+    // 한 번 톡하면 보이는 다섯 마리가 그대로 뛴다. 새 사이의 여백도 같은 누름 영역.
+    const row = T.el('g', {}, T.world);
+    const center = P ? 500 : 580, gap = P ? 78 : 100, feet = P ? 258 : 340;
+    T.el('rect', { x: center - gap * 2.5, y: feet - 90, width: gap * 5, height: 100, fill: 'transparent' }, row);
+    sparrows.forEach((s, i) => {
+      put(T, s, center + (i - 2) * gap, feet, { to: i < 2 ? 'right' : 'left', s: P ? 1 : 1.32 });
+      row.appendChild(s.pos);
     });
-    hide(flock);
+    await say('참새들이 콕콕 쪼아서 껍질을 벗겨 주었어요.');
+    await askSteps('참새를 톡 눌러 봐요. 한 마리씩 세어요!', row, sparrows.length, '참새를 톡! 하나씩 세어요.', i => {
+      const s = sparrows[i - 1];
+      s.hop(24, 360);
+      sfx('marimba_' + i, .6) || popSfx(T); sayNum(T, i); T.pop(s.x, s.y - 162, tr(NUM[i - 1]));
+    });
     await say('참새가 하나, 둘, 셋, 넷, 다섯! 쌀이 금방 하얗게 되었어요.');
 
     /* --- 5. 선녀와 고운 옷 --- */

@@ -57,6 +57,12 @@ svg text { font-weight: 800; }
 #cam { transform-box: view-box; transform-origin: 0 0; }
 .tap-target { cursor: pointer; }
 .tap-target.armed { filter: url(#armGlow); }
+.tap-target.armed.choice-focus { filter: url(#armGlow) drop-shadow(0 0 7px #ffce58); }
+#choiceTray .ct-b.choice-focus { box-shadow: 0 0 0 4px #ffce58, 0 0 14px #ffce5899; }
+@media (prefers-reduced-motion: no-preference) {
+  .tap-target.armed.choice-focus { transition: filter .45s ease-out; }
+  #choiceTray .ct-b.choice-focus { transition: box-shadow .45s ease-out; }
+}
 
 /* ─── 무대 = 종이에 뚫린 네모 구멍 ───
    JS가 무대(1000x560)가 화면에 놓인 자리에 맞춰 둔다. 바깥은 종이(큰 그림자 번짐), 안쪽 가장자리는 오린 종이의 두께:
@@ -170,16 +176,20 @@ svg text { font-weight: 800; }
 @keyframes bubblePop { from { transform: translateX(-50%) translateY(-6px) scale(.9); opacity: 0; } }
 
 /* 손가락 안내 */
-#hand { position: absolute; z-index: 45; width: 64px; height: 64px; pointer-events: none; margin: -8px 0 0 -18px; }
-#hand svg { width: 100%; height: 100%; filter: drop-shadow(1px 4px 3px rgba(20, 26, 46, .45)); }
-#hand.tap svg { animation: handTap .9s ease-in-out infinite; }
-#hand.swipe-up svg { animation: handUp 1.2s ease-in-out infinite; }
-#hand.swipe-right svg { animation: handRight 1.2s ease-in-out infinite; }
-#hand.hold svg { animation: handHold 1.4s ease-in-out infinite; }
-@keyframes handTap { 0%,100% { transform: translate(0,0); } 50% { transform: translate(6px, 14px) scale(.92); } }
+#hand { position: absolute; z-index: 45; width: 80px; height: 80px; pointer-events: none; margin: -16px 0 0 -20px; transform-origin: 25% 20%; }
+#hand img { transform-origin: 25% 20%; width: 100%; height: 100%; filter: drop-shadow(1px 4px 3px rgba(20, 26, 46, .45)); }
+#hand.tap img { animation: handTap .9s ease-in-out infinite; }
+#hand.swipe-up img { animation: handUp 1.2s ease-in-out infinite; }
+#hand.swipe-right img { animation: handRight 1.2s ease-in-out infinite; }
+#hand.swipe-down img { animation: handUp 1.2s ease-in-out infinite reverse; }
+#hand.swipe-left img { animation: handRight 1.2s ease-in-out infinite reverse; }
+#hand.hold img { animation: handHold 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { #hand.tap img, #hand.hold img { animation: none; } }
+
+@keyframes handTap { 0%,100% { transform: translate(0,0); } 50% { transform: scale(.86); } }
 @keyframes handUp { 0% { transform: translateY(40px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-60px); opacity: 0; } }
 @keyframes handRight { 0% { transform: translateX(-50px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateX(70px); opacity: 0; } }
-@keyframes handHold { 0%,100% { transform: scale(1); } 40%,70% { transform: translate(4px, 10px) scale(.9); } }
+@keyframes handHold { 0%,100% { transform: scale(1); } 40%,70% { transform: scale(.9); } }
 
 /* 꾹 누르기 게이지 */
 .hold-ring { transition: stroke-dashoffset .1s linear; }

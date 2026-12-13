@@ -330,7 +330,7 @@
   function showHand() {
     const c = drawer.querySelector('.sg-cell:not(.used)'); if (!c || !motion()) return;
     const cr = c.getBoundingClientRect(), br = boardR;
-    const hand = document.createElement('img'); hand.className = 'sg-hand'; hand.src = 'assets/ui/hand.webp'; hand.alt = '';
+    const hand = document.createElement('img'); hand.className = 'sg-hand'; hand.src = 'assets/ui/guide-hand.svg'; hand.alt = '';
     fly.appendChild(hand);
     const x0 = cr.left + cr.width / 2, y0 = cr.top + cr.height / 2, x1 = br.left + br.width / 2, y1 = br.top + br.height * .65;
     hand.animate([{ transform: `translate(${x0}px, ${y0}px) scale(1)`, opacity: 0 }, { transform: `translate(${x0}px, ${y0}px) scale(.9)`, opacity: 1, offset: .2 }, { transform: `translate(${x1}px, ${y1}px) scale(.9)`, opacity: 1, offset: .8 }, { transform: `translate(${x1}px, ${y1}px) scale(1)`, opacity: 0 }], { duration: 1800, easing: 'ease-in-out', iterations: 2 }).onfinish = () => hand.remove();
