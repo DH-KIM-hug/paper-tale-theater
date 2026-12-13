@@ -359,7 +359,7 @@ return { key, g, x, y };
 | L10 | 4 | 해설 | 조금 가다 보니, 삐뽀삐뽀 우렁찬 소리가 들렸어요. | A little way down the road, there came a loud wee-woo, wee-woo! |  |
 | L11 | 4 | 경찰차 형아 | 게 멈춰라! | Stop right there! |  |
 | L12 | 4 | 해설 | 경찰차 장난감이 도둑 장난감들을 쫓아 씽씽 달리고 있었어요. | A toy police car was zooming after some toy robbers. |  |
-| L13 | 4 | 빨간 자동차 | 어? 너는 이현이가 잃어버렸던 경찰차 형아?! | Huh? You're the police car Ihyun lost! Big brother police car! |  |
+| L13 | 4 | 빨간 자동차 | 어? 이현이가 잃어버렸던 경찰차 형아다! | Huh? It's big brother police car, the one Ihyun lost! |  |
 | L14 | 4 | 빨간 자동차 | 우리 같이 이현이한테 가자! | Let's go find Ihyun together! |  |
 | L15 | 4 | 경찰차 형아 | 좋아! 도둑을 다 잡았으니 같이 가자! | Sure! I've caught all the robbers, so let's go together! |  |
 | L16 | 4 | 해설 | 경찰차 형아가 앞장섰어요. | Big brother police car led the way. |  |

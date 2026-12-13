@@ -412,10 +412,10 @@
     "id": "k3bb27b13",
     "mode": "both",
     "keyOld": "어? 너는 이현이가 잃어버렸던 경찰차 형아?!",
-    "key": "어? 너는 이현이가 잃어버렸던 경찰차 형아?!",
-    "keyEn": "어? 너는 이현이가 잃어버렸던 경찰차 형아?!",
+    "key": "어? 이현이가 잃어버렸던 경찰차 형아다!",
+    "keyEn": "어? 이현이가 잃어버렸던 경찰차 형아다!",
     "enOld": "Huh? You're the police car Ihyun lost! Big brother police car!",
-    "en": "Huh? Ihyun's lost police car? Big brother police car!",
+    "en": "Huh? It's big brother police car, the one Ihyun lost!",
     "g": [],
     "parts": {
      "ko": {
@@ -431,21 +431,21 @@
       },
       "tag": "[small voice, surprised, delighted]",
       "urlOld": "audio/el/red_car/red_b0d399920b.mp3",
-      "url": "audio/el/red_car/name/01980d27ec.mp3",
+      "url": "audio/el/red_car/name/62c2054d37.mp3",
       "urlLook": {},
       "orig": {},
       "look": null,
       "pieces": [
        {
         "k": "N",
-        "tpl": "어? 너는 {B:이가/가}",
+        "tpl": "어? {B:이가/가}",
         "gap": 0.05
        },
        {
         "k": "S",
-        "tpl": "잃어버렸던 경찰차 형아?!",
+        "tpl": "잃어버렸던 경찰차 형아다!",
         "gap": 0,
-        "url": "audio/el/red_car/parts/ko_f4f3ff7dc9ea.mp3"
+        "url": "audio/el/red_car/parts/ko_fc79fb88a7d4.mp3"
        }
       ]
      },
@@ -462,7 +462,7 @@
       },
       "tag": "[small voice, surprised, delighted]",
       "urlOld": "audio/el/red_car/en/red_02587094a1.mp3",
-      "url": "audio/el/red_car/en/name/2b36a738e0.mp3",
+      "url": "audio/el/red_car/en/name/f29c381340.mp3",
       "urlLook": {},
       "orig": {
        "B_en": "Ee-hyun"
@@ -471,20 +471,14 @@
       "pieces": [
        {
         "k": "S",
-        "tpl": "Huh?",
-        "gap": 0.4,
-        "url": "audio/el/red_car/parts/en_bf3f8d35d496.mp3"
+        "tpl": "Huh? It's big brother police car,",
+        "gap": 0.22,
+        "url": "audio/el/red_car/parts/en_063d354ba61f.mp3"
        },
        {
         "k": "N",
-        "tpl": "{B_en}'s lost police car?",
-        "gap": 0.36
-       },
-       {
-        "k": "S",
-        "tpl": "Big brother police car!",
-        "gap": 0,
-        "url": "audio/el/red_car/parts/en_2d097637677b.mp3"
+        "tpl": "the one {B_en} lost!",
+        "gap": 0
        }
       ]
      }

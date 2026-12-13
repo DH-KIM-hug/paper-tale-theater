@@ -104,9 +104,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The toy robbers jumped in surprise. They threw their hands up in the air!",
   "c": "audio/el/red_car/en/nar_c536ba0340.mp3"
  },
- "어? 너는 이현이가 잃어버렸던 경찰차 형아?!": {
-  "t": "Huh? Ihyun's lost police car? Big brother police car!",
-  "c": "audio/el/red_car/en/name/2b36a738e0.mp3"
+ "어? 이현이가 잃어버렸던 경찰차 형아다!": {
+  "t": "Huh? It's big brother police car, the one Ihyun lost!",
+  "c": "audio/el/red_car/en/name/f29c381340.mp3"
  },
  "이현이한테 우리 같이 가자!": {
   "t": "Let's go find Ihyun together!",

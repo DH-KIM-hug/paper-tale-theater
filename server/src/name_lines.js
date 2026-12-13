@@ -2,7 +2,7 @@
 // 줄: id, key(녹음 맵 열쇠 = 한국어 글), keyEn(영어 맵 열쇠, 홈만 영어 글), mode(play|read|both|home), tpl/tplEn(화면 글 템플릿), en(영어 글), g(영어 대명사 자리)
 //     ko/enRec: 그 언어 녹음 {seg, segs, voice, model, settings, tag, whole, n(이름 조각 번호|null), send(이름 조각 보낼 글), pieces[{k:S|N|K, tpl, gap, url|urls, slots, g}], orig, url, urlLook, chars, look?}
 //     서버는 이름 조각(pieces[n])만 녹음한다(앞뒤 조각 글은 previous_text/next_text 문맥). 고정 조각은 앱 묶음에 있고 기기에서 합친다(engine/names.js)
-export const NAME_LINES_VERSION = "nl3-ba4bb30b83";
+export const NAME_LINES_VERSION = "nl3-37c5d661c0";
 export const NAME_LINES = {
  "kkultteok": [
   {
@@ -4236,12 +4236,12 @@ export const NAME_LINES = {
   },
   {
    "id": "k3bb27b13",
-   "key": "어? 너는 이현이가 잃어버렸던 경찰차 형아?!",
-   "keyEn": "어? 너는 이현이가 잃어버렸던 경찰차 형아?!",
+   "key": "어? 이현이가 잃어버렸던 경찰차 형아다!",
+   "keyEn": "어? 이현이가 잃어버렸던 경찰차 형아다!",
    "mode": "both",
-   "tpl": "어? 너는 {B:이가/가} 잃어버렸던 경찰차 형아?!",
-   "en": "Huh? Ihyun's lost police car? Big brother police car!",
-   "tplEn": "Huh? {B_en}'s lost police car? Big brother police car!",
+   "tpl": "어? {B:이가/가} 잃어버렸던 경찰차 형아다!",
+   "en": "Huh? It's big brother police car, the one Ihyun lost!",
+   "tplEn": "Huh? It's big brother police car, the one {B_en} lost!",
    "ko": {
     "seg": null,
     "segs": 1,
@@ -4255,11 +4255,11 @@ export const NAME_LINES = {
     "tag": "[small voice, surprised, delighted]",
     "whole": false,
     "n": 0,
-    "send": "어? 너는 {B:이가/가}",
+    "send": "어? {B:이가/가}",
     "pieces": [
      {
       "k": "N",
-      "tpl": "어? 너는 {B:이가/가}",
+      "tpl": "어? {B:이가/가}",
       "gap": 0.05,
       "slots": [
        "B"
@@ -4268,15 +4268,15 @@ export const NAME_LINES = {
      },
      {
       "k": "S",
-      "tpl": "잃어버렸던 경찰차 형아?!",
+      "tpl": "잃어버렸던 경찰차 형아다!",
       "gap": 0,
-      "url": "audio/el/red_car/parts/ko_f4f3ff7dc9ea.mp3"
+      "url": "audio/el/red_car/parts/ko_fc79fb88a7d4.mp3"
      }
     ],
     "orig": {},
-    "url": "audio/el/red_car/name/01980d27ec.mp3",
+    "url": "audio/el/red_car/name/62c2054d37.mp3",
     "urlLook": {},
-    "chars": 10
+    "chars": 7
    },
    "enRec": {
     "seg": null,
@@ -4291,36 +4291,30 @@ export const NAME_LINES = {
     "tag": "[small voice, surprised, delighted]",
     "whole": false,
     "n": 1,
-    "send": "{B_en}'s lost police car?",
+    "send": "the one {B_en} lost!",
     "pieces": [
      {
       "k": "S",
-      "tpl": "Huh?",
-      "gap": 0.4,
-      "url": "audio/el/red_car/parts/en_bf3f8d35d496.mp3"
+      "tpl": "Huh? It's big brother police car,",
+      "gap": 0.22,
+      "url": "audio/el/red_car/parts/en_063d354ba61f.mp3"
      },
      {
       "k": "N",
-      "tpl": "{B_en}'s lost police car?",
-      "gap": 0.36,
+      "tpl": "the one {B_en} lost!",
+      "gap": 0,
       "slots": [
        "B"
       ],
       "g": []
-     },
-     {
-      "k": "S",
-      "tpl": "Big brother police car!",
-      "gap": 0,
-      "url": "audio/el/red_car/parts/en_2d097637677b.mp3"
      }
     ],
     "orig": {
      "B_en": "Ee-hyun"
     },
-    "url": "audio/el/red_car/en/name/2b36a738e0.mp3",
+    "url": "audio/el/red_car/en/name/f29c381340.mp3",
     "urlLook": {},
-    "chars": 26
+    "chars": 21
    },
    "g": []
   },

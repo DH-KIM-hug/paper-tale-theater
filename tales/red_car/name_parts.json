@@ -1,12 +1,12 @@
 {
 "note": "이름 바꾸기 고정 조각(다듬기 전) — engine/names.js 가 서버 이름 조각과 합친다. tools/elevenlabs/gen_name_split.py build 가 만듦",
 "parts": [
+"audio/el/red_car/parts/en_063d354ba61f.mp3",
 "audio/el/red_car/parts/en_0ff546639895.mp3",
 "audio/el/red_car/parts/en_15201aeef0e4.mp3",
 "audio/el/red_car/parts/en_1fbfc3515dd5.mp3",
 "audio/el/red_car/parts/en_2843abc59be4.mp3",
 "audio/el/red_car/parts/en_2a2a27b98d37.mp3",
-"audio/el/red_car/parts/en_2d097637677b.mp3",
 "audio/el/red_car/parts/en_40473d419c86.mp3",
 "audio/el/red_car/parts/en_42c18478d4c3.mp3",
 "audio/el/red_car/parts/en_46c9f14d1cf7.mp3",
@@ -27,7 +27,6 @@
 "audio/el/red_car/parts/en_ad7dc037d9c4.mp3",
 "audio/el/red_car/parts/en_b077bc1b1a13.mp3",
 "audio/el/red_car/parts/en_b261bcb8ffc1.mp3",
-"audio/el/red_car/parts/en_bf3f8d35d496.mp3",
 "audio/el/red_car/parts/en_c0e4735f5617.mp3",
 "audio/el/red_car/parts/en_cae2a1268636.mp3",
 "audio/el/red_car/parts/en_d69f57ccd2d7.mp3",
@@ -59,6 +58,6 @@
 "audio/el/red_car/parts/ko_ee65f5f628c4.mp3",
 "audio/el/red_car/parts/ko_f3e0ff3aec7d.mp3",
 "audio/el/red_car/parts/ko_f4dc5c9a994b.mp3",
-"audio/el/red_car/parts/ko_f4f3ff7dc9ea.mp3"
+"audio/el/red_car/parts/ko_fc79fb88a7d4.mp3"
 ]
 }

@@ -16,7 +16,7 @@ Object.assign(NARRATION_CLIPS, {
  "조금 가다 보니, 삐뽀삐뽀 우렁찬 소리가 들렸어요.": "audio/el/red_car/nar_b1f9aec8b6.mp3",
  "게 멈춰라!": "audio/el/red_car/police_6ce1673554.mp3",
  "경찰차 장난감이 도둑 장난감들을 쫓아 씽씽 달리고 있었어요.": "audio/el/red_car/nar_d96fc0ccdf.mp3",
- "어? 너는 이현이가 잃어버렸던 경찰차 형아?!": "audio/el/red_car/name/01980d27ec.mp3",
+ "어? 이현이가 잃어버렸던 경찰차 형아다!": "audio/el/red_car/name/62c2054d37.mp3",
  "이현이한테 우리 같이 가자!": "audio/el/red_car/name/6e8064fce2.mp3",
  "좋아! 도둑을 다 잡았으니 같이 가자!": "audio/el/red_car/police_ff0ae6c8df.mp3",
  "경찰차 형아가 앞장섰어요.": "audio/el/red_car/nar_6b9ce556f1.mp3",

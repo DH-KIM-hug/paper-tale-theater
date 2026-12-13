@@ -17,7 +17,7 @@ D['red_car'] = [
  (4, None, NA, None, '앞', G, 'N:Ihyun‖was busy playing. Plop! The red car slipped onto the grass.', '2026-12-02 영어 쉬운 말(옛: Ihyun was so busy playing that the red car slipped out, plop, onto the grass.)', ''),
  (5, '가운데', W, '빨간 자동차는 홀로 남았어요.‖N:이현이를‖찾기로 했어요. 용기 있게 출발!', '가운데(절 끝)', AF, 'The little red car was all alone.‖N:It decided to find Ihyun.‖It drove off bravely!', '한: 한 문장을 둘로 나눔(뜻 같음) / 2026-12-02 영어 쉬운 말(옛: The little red car, all alone, decided to go and find Ihyun. Off it went, brave and bold!)', ''),
  (6, '감탄 뒤', G, '부릉부릉!‖N:이현이를‖찾아 장난감 세상으로 가자!', '끝', W, 'Vroom vroom!‖N:To find Ihyun,‖let\'s go to Toy Land!', '', ''),
- (7, '가운데', AF, 'N:어? 너는 이현이가‖잃어버렸던 경찰차 형아?!', '가운데', W, 'Huh?‖N:Ihyun\'s lost police car?‖Big brother police car!', '영: "You\'re the police car Ihyun lost!" → "Ihyun\'s lost police car?"', 'J'),
+ (7, '가운데', AF, 'N:어? 이현이가‖잃어버렸던 경찰차 형아다!', '쉼표 뒤', W, 'Huh? It\'s big brother police car,‖N:the one Ihyun lost!', '2026-12-13 사용자 확정: 한 "어? 너는 이현이가 잃어버렸던 경찰차 형아?!" → "어? 이현이가 잃어버렸던 경찰차 형아다!" / 영 "Huh? Ihyun\'s lost police car? Big brother police car!" → "Huh? It\'s big brother police car, the one Ihyun lost!"(호칭 소문자는 다른 줄과 맞춤)', 'J'),
  (8, '가운데', W, 'N:이현이한테‖우리 같이 가자!', '가운데', WH, 'N:Let\'s go find Ihyun together!', '짧은 줄', ''),
  (9, '가운데(조사 없음)', W, '어? 소방차 이모!‖N:이현이 만나러‖우리 같이 가요!', '끝', W, 'Oh? Auntie fire truck!‖N:Let\'s find Ihyun!‖Come with us!', '', ''),
  (10, '가운데', W, '구급차 삼촌!‖N:이현이한테‖우리랑 같이 가요!', '끝', W, 'Uncle ambulance!‖N:Let\'s find Ihyun!‖Come with us!', '', ''),
