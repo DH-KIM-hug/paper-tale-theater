@@ -178,11 +178,15 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "\"어이쿠, 배가 왜 이렇게 무겁지?\"": {
   "t": "Oof! Why is my belly so heavy?",
-  "c": "audio/el/red_hood/en/wolf_331ffa74e9.mp3"
+  "c": "audio/el/red_hood/en/wolf_ca969adcc7.mp3"
  },
- "돌멩이가 너무 무거워서 늑대는 쿵! 쓰러졌어요. 그러고는 다시는 일어나지 못했어요.": {
-  "t": "The stones were too heavy. Thud! The wolf fell down, and he never got up again.",
-  "c": "audio/el/red_hood/en/nar_e436517fd0.mp3"
+ "돌멩이가 너무 무거워서 늑대는 쿵! 넘어졌어요.": {
+  "t": "The stones were too heavy. Thud! The wolf fell down.",
+  "c": "audio/el/red_hood/en/nar_6e37de80ad.mp3"
+ },
+ "늑대는 무거운 배를 끌고 뒤뚱뒤뚱 숲으로 도망쳤어요. 그 뒤로 다시는 나타나지 않았어요.": {
+  "t": "The wolf dragged his heavy belly and waddled off to the forest. He never came back again.",
+  "c": "audio/el/red_hood/en/nar_f15137f040.mp3"
  },
  "빨간 모자와 할머니와 사냥꾼은 모두 기뻐했어요.": {
   "t": "Red Hood, Grandmother and the hunter were all so happy.",

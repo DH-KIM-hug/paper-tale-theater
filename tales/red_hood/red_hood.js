@@ -260,7 +260,7 @@
     afterIntro = () => { if (elIntro || elDone) return; elIntro = true; elBgm(elWant); };
     const elfx = (n, v, alt) => { try { if (T.reading()) v *= .8; if (AudioFX.sfx(n, v)) return true; } catch (e) { /* 무시 */ } if (alt) try { alt(); } catch (e) { /* 무시 */ } return false; };
     try { AudioFX.preloadSfx(['classical_bach_minuet_g', 'birds_chirp_1', 'bee_buzz', 'marimba_1', 'marimba_2', 'marimba_3', 'marimba_4', 'marimba_5', 'tiptoe_pizz', 'peek_pop', 'ding_glock', 'question', 'zip_away', 'whistle_down', 'surprise_sting', 'sleepy_tuba', 'pop_appear', 'party_horn', 'knock', 'pop', 'whoosh', 'door', 'creak', 'thud', 'finale_happy',
-      /* 2026-12-14 원작 결말: 꿀꺽·코골이·가위·튀어나옴·돌·휘청·쿵 */ 'gulp', 'el_snore', 'el_scissor_snip', 'pop_out', 'el_stone_plop', 'whistle_wobble', 'el_big_bonk']); } catch (e) { /* 무시 */ }
+      /* 2026-12-14 원작 결말: 꿀꺽·코골이·가위·튀어나옴·돌·휘청·쿵 */ 'gulp', 'el_snore', 'el_scissor_snip', 'pop_out', 'el_stone_plop', 'whistle_wobble', 'el_big_bonk', 'boing_steps_2']); } catch (e) { /* 무시 */ }
     /* 클래식 한 토막(2026-10-31 사용자 지시): sounds/sfx/classical_<곡>.mp3 18초, CREDITS.md. 내레이션 동안 엔진이 자동으로 낮춘다(ambient 덕킹). 장면이 바뀌면 이 동화의 배경 소리 정리가 같이 끈다 */
     const classical = n => { try { elDip(18); const o = { vol: T.reading() ? .2 : .27, loop: false, fadeIn: .6, dur: 18 }; if (!AudioFX.ambient('classical_' + n, o)) setTimeout(() => { try { AudioFX.ambient('classical_' + n, o); } catch (e) { /* 무시 */ } }, 900); } catch (e) { /* 무시 */ } };
     try { AudioFX.preloadSfx(['classical_moment_musical3']); } catch (e) { /* 무시 */ }
@@ -384,10 +384,23 @@
       if (!quick()) { wolf.pos.animate([{ opacity: 0 }, { opacity: 1 }], 200); wolf.wiggle(8, 900); }
     };
     const wolfWobble = () => { if (!quick()) { wolf.wiggle(10, 800); setTimeout(() => wolf.wiggle(12, 700), 850); } };
-    /* 쿵! 쓰러짐(눈 감고 누운 그림, 상처 없음) */
+    /* 쿵! 넘어짐(잠깐 누운 그림). 2026-12-14 사용자 결정 "늑대는 도망쳐도 될 거 같긴 해": 죽지 않고 다시 일어나 숲으로 도망친다 */
+    const FALL_MS = () => ((typeof englishOn === 'function' && englishOn()) ? 2000 : 2500);   // '쿵!'/'Thud!' 낭독 시각(받아쓰기 낱말 시각으로 잼)
     const wolfFall = () => {
       roomWolf('fall'); sfx('el_big_bonk', .7); setTimeout(() => sfx('thud', .6), 120); elHit(1.6);
       if (!quick()) { T.shake(); T.pop(RM.floor[0], RM.floor[1] - 150, '쿵!'); }
+    };
+    /* 무거운 배를 끌고 뒤뚱뒤뚱 오른쪽(숲 쪽) 밖으로. 걸음마다 기우뚱하고 통통 소리 */
+    const wolfFlee = async () => {
+      roomWolf('heavy'); wolf.place(RM.floor[0], RM.floor[1]);
+      if (quick()) { hide(wolf); return; }
+      sfx('boing_steps_2', .5);
+      if (PV()) see([[RM.floor[0] - 40, RM.floor[0] + 160]], null, 900, { skip: [wolf] });
+      const tilt = wolf.body.animate([{ rotate: '-6deg' }, { rotate: '6deg' }, { rotate: '-6deg' }], { duration: 560, iterations: Infinity, easing: 'ease-in-out' });
+      const bob = setInterval(() => wolf.hop(8, 260), 300);
+      try { await wolf.move(1260, RM.floor[1], 3800, 'linear'); } finally { clearInterval(bob); tilt.cancel(); }
+      hide(wolf);
+      if (PV() && !quick()) see([granny, hood, hunter], null, 900);   // 세로: 늑대가 나가면 남은 세 사람 쪽으로
     };
     const cheer = () => {
       sfx('ding_glock', .55);   // 사냥꾼은 가위 든 자세 그대로(웃는 그림은 머리가 커서 크기가 널뛴다)
@@ -618,7 +631,8 @@
       /* 이름이 겹치는 동사: wolf:wobble·wolf:fall / granny:out / hood:out 은 배우 동사에 얹는다(2026-12-14) */
       const wv = acts.wolf; acts.wolf = (op, spec) => {
         if (op === 'wobble') { wolfWobble(); return; }
-        if (op === 'fall') { if (quick()) wolfFall(); else setTimeout(wolfFall, 1900); return; }   // '쿵!' 낭독에 맞춰(기다리지 않음)
+        if (op === 'fall') { if (quick()) wolfFall(); else setTimeout(wolfFall, FALL_MS()); return; }   // '쿵!' 낭독에 맞춰(기다리지 않음)
+        if (op === 'flee') { wolfFlee(); return; }   // 뒤뚱뒤뚱 숲으로(기다리지 않음, 화면이 꺼져 있으면 곧바로 사라짐)
         return wv(op, spec);
       };
       const gv = acts.granny; acts.granny = (op, spec) => (op === 'out' ? grannyOut() : gv(op, spec));
@@ -913,7 +927,8 @@
     await say('잠에서 깬 늑대가 벌떡 일어나 달아나려고 했어요.');
     wolfWobble();
     await say('"어이쿠, 배가 왜 이렇게 무겁지?"');
-    await Promise.all([say('돌멩이가 너무 무거워서 늑대는 쿵! 쓰러졌어요. 그러고는 다시는 일어나지 못했어요.'), sleep(1900).then(wolfFall)]);   // '쿵!' 소리에 맞춰 쓰러진다(말 다음 행동)
+    await Promise.all([say('돌멩이가 너무 무거워서 늑대는 쿵! 넘어졌어요.'), sleep(FALL_MS()).then(wolfFall)]);   // '쿵!' 소리에 맞춰 넘어진다(말 다음 행동)
+    await Promise.all([say('늑대는 무거운 배를 끌고 뒤뚱뒤뚱 숲으로 도망쳤어요. 그 뒤로 다시는 나타나지 않았어요.'), sleep(500).then(wolfFlee)]);   // 2026-12-14: 죽음 대신 도망
     elFor(EL_MAIN); cheer();
     await say('빨간 모자와 할머니와 사냥꾼은 모두 기뻐했어요.');
 

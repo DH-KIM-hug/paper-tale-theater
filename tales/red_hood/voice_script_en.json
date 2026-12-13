@@ -346,19 +346,31 @@
      "wolf",
      "Oof! Why is my belly so heavy?",
      null,
-     "=[groaning] Oof! [growling, annoyed] Why is my belly so heavy?"
+     "=[strained] Oof! [annoyed] Why is my belly so heavy?"
     ]
    ]
   },
   {
-   "text": "돌멩이가 너무 무거워서 늑대는 쿵! 쓰러졌어요. 그러고는 다시는 일어나지 못했어요.",
-   "en": "The stones were too heavy. Thud! The wolf fell down, and he never got up again.",
+   "text": "돌멩이가 너무 무거워서 늑대는 쿵! 넘어졌어요.",
+   "en": "The stones were too heavy. Thud! The wolf fell down.",
    "segs": [
     [
      "nar",
-     "The stones were too heavy. Thud! The wolf fell down, and he never got up again.",
+     "The stones were too heavy. Thud! The wolf fell down.",
      null,
-     "=[tense] The stones were too heavy. [loud] Thud! The wolf fell down, [slow, solemn] and he never got up again."
+     "=[tense] The stones were too heavy. [loud] Thud! The wolf fell down."
+    ]
+   ]
+  },
+  {
+   "text": "늑대는 무거운 배를 끌고 뒤뚱뒤뚱 숲으로 도망쳤어요. 그 뒤로 다시는 나타나지 않았어요.",
+   "en": "The wolf dragged his heavy belly and waddled off to the forest. He never came back again.",
+   "segs": [
+    [
+     "nar",
+     "The wolf dragged his heavy belly and waddled off to the forest. He never came back again.",
+     null,
+     "=[brisk] The wolf dragged his heavy belly and waddled off to the forest. [firm] He never came back again."
     ]
    ]
   },
