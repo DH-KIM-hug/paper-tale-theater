@@ -42,29 +42,38 @@ Object.assign(NARRATION_CLIPS, {
  "벽에 걸린 진짜 할머니 사진과 비교해서 다른 곳을 찾아봐요!": "audio/el/red_hood/nar_4ec7fa9cf1.mp3",
  "빨간 모자는 고개를 갸웃했어요. 또 이상한 곳이 있나 봐요.": "audio/el/red_hood/nar_a8ac754ad2.mp3",
  "빨간 모자는 깜짝 놀랐어요. 이 사람은 할머니가 아니에요!": "audio/el/red_hood/nar_a1fd46a5a0.mp3",
- "늑대가 벌떡 일어났어요! 빨간 모자야, 어서 숨어요! 옷장을 톡!": "audio/el/red_hood/nar_1a7222399f.mp3",
- "빨간 모자는 옷장 속으로 쏙! 늑대는 두리번두리번 찾았지만 보이지 않았어요.": "audio/el/red_hood/nar_16281bf1dc.mp3",
- "할머니를 먹어서 배가 불렀던 늑대는 스르르 눈이 감겼어요. 쿨쿨…": "audio/el/red_hood/nar_241e13fb55.mp3",
+ "늑대가 벌떡 일어나 빨간 모자도 꿀꺽 삼켜 버렸어요!": "audio/el/red_hood/nar_708bcfb253.mp3",
+ "배가 빵빵해진 늑대는 침대에 누워 드르렁드르렁 코를 골았어요.": "audio/el/red_hood/nar_ad4d2c5634.mp3",
  "창밖으로 지나가던 사냥꾼이 코 고는 소리를 들었어요. 창문을 톡톡 두드려 봐요!": "audio/el/red_hood/nar_2482a162bf.mp3",
  "\"이상한 코골이네? 할머니 댁에 무슨 일이 있나?\" 사냥꾼이 방 안으로 들어왔어요.": [
   "audio/el/red_hood/hunter_0cf3397090.mp3",
   "audio/el/red_hood/nar_97fce26ca0.mp3"
  ],
- "\"늑대잖아! 이럴 땐 간질간질 간지럼이 최고지!\"": "audio/el/red_hood/hunter_5c40b7e3b9.mp3",
- "늑대가 딸꾹! 하자 할머니가 퐁! 하고 튀어나왔어요. 할머니는 다치지 않고 멀쩡했어요!": "audio/el/red_hood/nar_3c36605a8d.mp3",
- "늑대는 깜짝 놀라서 \"걸음아 날 살려라~\" 하고 창밖으로 달아났어요.": [
-  "audio/el/red_hood/nar_90a09f1f71.mp3",
-  "audio/el/red_hood/wolf_67ce554513_t1.mp3",
-  "audio/el/red_hood/nar_2bd79dd791.mp3"
+ "\"늑대잖아! 배가 이렇게 불룩한 걸 보니, 할머니를 삼켰구나!\"": "audio/el/red_hood/hunter_4c7aa88887.mp3",
+ "사냥꾼 아저씨를 톡! 커다란 가위로 늑대 배를 싹둑싹둑 잘라요.": "audio/el/red_hood/nar_ce2a34458c.mp3",
+ "사냥꾼은 커다란 가위로 늑대 배를 싹둑싹둑 잘랐어요.": "audio/el/red_hood/nar_8b2d763db3.mp3",
+ "그러자 빨간 모자가 폴짝 뛰어나왔어요!": "audio/el/red_hood/nar_f2e2465f43.mp3",
+ "\"아, 무서웠어요! 늑대 배 속은 정말 깜깜했어요!\"": "audio/el/red_hood/hood_43a40ce610.mp3",
+ "이어서 할머니도 영차, 밖으로 나왔어요. 둘 다 다친 데 없이 멀쩡했어요!": "audio/el/red_hood/nar_3aa8c71766.mp3",
+ "\"아이고, 우리 강아지!\" 할머니는 빨간 모자를 꼭 끌어안았어요.": [
+  "audio/el/red_hood/granny_02f57e4b83.mp3",
+  "audio/el/red_hood/nar_0f9736cd03.mp3"
  ],
- "빨간 모자도 옷장에서 살그머니 나왔어요. \"할머니!\"": [
-  "audio/el/red_hood/nar_0b33760e71.mp3",
-  "audio/el/red_hood/hood_e8a8977066.mp3"
- ],
+ "빨간 모자는 얼른 밖에서 커다란 돌멩이를 가져왔어요.": "audio/el/red_hood/nar_7a160f43a5.mp3",
+ "돌멩이를 톡! 늑대 배에 쏙쏙 채워 넣어요.": "audio/el/red_hood/nar_a1c2e7a044.mp3",
+ "잠에서 깬 늑대가 벌떡 일어나 달아나려고 했어요.": "audio/el/red_hood/nar_5858660515.mp3",
+ "\"어이쿠, 배가 왜 이렇게 무겁지?\"": "audio/el/red_hood/wolf_c6fbd61e4a.mp3",
+ "돌멩이가 너무 무거워서 늑대는 쿵! 쓰러졌어요. 그러고는 다시는 일어나지 못했어요.": "audio/el/red_hood/nar_376d8d3819.mp3",
+ "빨간 모자와 할머니와 사냥꾼은 모두 기뻐했어요.": "audio/el/red_hood/nar_51a1acbde2.mp3",
+ "이제 안심한 세 사람은 침대 곁에서 식탁으로 자리를 옮겼어요.": "audio/el/red_hood/nar_6cec9e69d5.mp3",
  "할머니 집 식탁에서 모두 함께 차를 마셔요. 바구니 속 간식을 한 가지씩 나눠 줘요!": "audio/el/red_hood/nar_8c508c517e.mp3",
  "\"모두 고마워요!\" 할머니는 활짝 웃었어요.": [
   "audio/el/red_hood/granny_88d6fd10ad.mp3",
   "audio/el/red_hood/nar_955c5abd7c.mp3"
+ ],
+ "\"엄마 말을 안 들어서 큰일 날 뻔했어요.\" 빨간 모자는 고개를 푹 숙였어요.": [
+  "audio/el/red_hood/hood_3607ed10da.mp3",
+  "audio/el/red_hood/nar_c11c8a6e2a.mp3"
  ],
  "\"이제 약속을 꼭 지킬게요. 길에서 벗어나지 않고, 모르는 사람과는 이야기하지 않을래요.\"": "audio/el/red_hood/hood_405fb461a4.mp3",
  "빨간 모자는 새끼손가락을 걸고, 오늘 일을 오래오래 기억했어요.": "audio/el/red_hood/nar_9dd513f45c.mp3",
@@ -83,9 +92,7 @@ Object.assign(NARRATION_CLIPS, {
  "사진 속 할머니와 달라 보이는 곳을 톡!": "audio/el/red_hood/nar_75f81161cc.mp3",
  "이불 말고, 얼굴을 자세히 봐요.": "audio/el/red_hood/nar_5824d734eb.mp3",
  "얼굴에서 이상한 곳을 눌러 봐요!": "audio/el/red_hood/nar_ba20a0e6e6.mp3",
- "옷장을 톡! 쏙 숨어요.": "audio/el/red_hood/nar_65cb444ec0.mp3",
  "창문을 톡!": "audio/el/red_hood/nar_3d7cac6f4f.mp3",
- "늑대를 톡 눌러 봐요. 사냥꾼이 간질간질 간지럼을 태워요!": "audio/el/red_hood/nar_910cd003cb.mp3",
  "간식을 톡! 한 사람씩 나눠 줘요.": "audio/el/red_hood/nar_6f8e936ea8.mp3",
  "빨간 모자를 톡! 다시 약속해요.": "audio/el/red_hood/nar_0c1c295671.mp3",
  "빨간 꽃이에요! 같은 색 꽃병을 톡!": "audio/el/red_hood/nar_88c00f34e5.mp3",

@@ -5,7 +5,15 @@
   "[roaring, menacing] 어흥! [sinister, growling] 내가 누군지 알겠니?": 0.3,
   "[roaring, menacing] Roar! [sinister, growling] Do you know who I am?": 0.3,
   "[hushed, ominous, creeping] 나무 옆에서 늑대가 슬그머니 나왔어요.": 0.3,
-  "[hushed, ominous, creeping] The wolf slipped out from beside a tree.": 0.3
+  "[hushed, ominous, creeping] The wolf slipped out from beside a tree.": 0.3,
+  "[tense, urgent] 늑대가 벌떡 일어나 [gasps] 빨간 모자도 [dramatic] 꿀꺽 삼켜 버렸어요!": 0.3,
+  "[tense, urgent] The wolf leaped out of bed [gasps] and gulped down Red Hood too!": 0.3,
+  "[alarmed] 늑대잖아! [suspicious] 배가 이렇게 불룩한 걸 보니, [angry] 할머니를 삼켰구나!": 0.3,
+  "[alarmed] It's the wolf! [suspicious] Look at that big belly. [angry] He swallowed Grandmother!": 0.3,
+  "[groaning] 어이쿠, [growling, annoyed] 배가 왜 이렇게 무겁지?": 0.3,
+  "[groaning] Oof! [growling, annoyed] Why is my belly so heavy?": 0.3,
+  "[tense] 돌멩이가 너무 무거워서 늑대는 [loud] 쿵! 쓰러졌어요. [slow, solemn] 그러고는 다시는 일어나지 못했어요.": 0.3,
+  "[tense] The stones were too heavy. [loud] Thud! The wolf fell down, [slow, solemn] and he never got up again.": 0.3
  },
  "wolf_goats": {
   "[shocked, ominous] 그런데 들어온 건 엄마가 아니라 늑대였어요!": 0.3,

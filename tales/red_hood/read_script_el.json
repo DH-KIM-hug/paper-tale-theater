@@ -5,14 +5,15 @@
  "title": "빨간 모자",
  "voices_from": "voice_script_el.json",
  "moral": "엄마와 한 약속을 꼭 지켜요.",
- "notes": "읽어 주기 대본(docs/READ_MODE.md §3). 놀이판 12장면(빈 카드 3장 포함)을 10장면으로. 뺀 것: 바구니 담기·새끼손가락·걷기·노크·옷장·창문·간식·약속 누르기, 꽃 색깔 짝 맞추기, 다른 곳 찾기 퀴즈와 힌트, 늑대 간지럼 연타. 꽃 짝 맞추기와 다른 곳 찾기는 내레이션 새 문장으로 바꾸고, 귀·눈·입 문답 6줄은 그대로 살렸다. 순화는 놀이판 그대로: 할머니는 늑대 배 속에서 다치지 않고 딸꾹질에 퐁 튀어나오고, 늑대는 창밖으로 달아난다(사냥꾼의 총 없음, 간지럼). 배역 신규는 빨간 모자 1·늑대 1·할머니 1줄. 컷 7장은 그대로.",
+ "notes": "읽어 주기 대본(docs/READ_MODE.md §3). 놀이판 12장면(빈 카드 3장 포함)을 10장면으로. 뺀 것: 바구니 담기·새끼손가락·걷기·노크·옷장·창문·간식·약속 누르기, 꽃 색깔 짝 맞추기, 다른 곳 찾기 퀴즈와 힌트, 늑대 간지럼 연타. 꽃 짝 맞추기와 다른 곳 찾기는 내레이션 새 문장으로 바꾸고, 귀·눈·입 문답 6줄은 그대로 살렸다. 배역 신규는 빨간 모자 1·늑대 1·할머니 1줄. 컷 7장은 그대로. | 2026-12-14 원작 결말(사용자 결정 \"원작대로\"): 옷장·간지럼·딸꾹질·달아나기를 빼고, 늑대가 빨간 모자도 삼키고(암전) → 사냥꾼이 가위로 배를 갈라(컷 snip, 피·상처 없음) 둘을 구하고 → 돌을 채우자(컷 stones) 깨어난 늑대가 쿵 쓰러져 다시는 일어나지 못한다(죽은 모습은 보이지 않음). 장면 R08_gulp·R09_hunter·R10_stones, VISUAL_PLAN.md §15.",
  "acts": {
-  "set:<home|promise|path|wolf|flowers|split|cottage|bed|wardrobe|hunter|table>": "장면 세트(scene(key, cx) / panel: 꽃밭·지름길 위아래 분할)",
+  "set:<home|promise|path|wolf|flowers|split|cottage|bed|gulp|hunter|stones|table>": "장면 세트(scene(key, cx) / panel: 꽃밭·지름길 위아래 분할). gulp·hunter·stones 는 할머니 방(room_v3), 놀이판 자리 그대로",
   "cam:wide | cam:<x> | cam:snap:<x,y,z>": "카메라(pan/camSnap)",
-  "<hood|wolf|mama|granny|hunter>:at:<x,y> | :look:<stand|walk|spin|promise|flowers|granny|sleep|flee|hug> | :to:<left|right> | :walk:<x,y> | :hide | :hop": "배우 자리(put)·그림(look)·방향·걷기",
-  "basket:fill | hood:on | pinky:hook | flowers:pick | vases:fill | door:knock | wardrobe:in | wardrobe:out | window:knock | wolf:tickle | granny:pop | snacks:share": "소품·연출",
-  "cut:<tail|whisper|dash|gulp|granwolf|jumpup|hiccup>": "그림 컷(cutImage)",
-  "fx:<pop|knock|whoosh|pow|giggle|ding> | pop:<x,y,글자>": "효과음·의성어"
+  "<hood|wolf|mama|granny|hunter>:at:<x,y> | :look:<stand|walk|spin|promise|flowers|granny|sleep|full|heavy|scissors|carry|hug> | :to:<left|right> | :walk:<x,y> | :hide | :hop": "배우 자리(put)·그림(look)·방향·걷기",
+  "basket:fill | hood:on | pinky:hook | flowers:pick | vases:fill | door:knock | window:knock | snacks:share": "소품·연출",
+  "blackout:in|out | snip | hood:out | granny:out | hug | stones:fill | back | wolf:wobble | wolf:fall | cheer": "원작 결말(2026-12-14): 암전, 가위 싹둑, 배에서 나오기, 돌 채우기, 쓰러짐",
+  "cut:<tail|whisper|dash|gulp|granwolf|jumpup|snip|stones>": "그림 컷(cutImage)",
+  "fx:<pop|knock|whoosh|pow|ding> | pop:<x,y,글자> | sfx:<이름>:<음량>": "효과음·의성어"
  },
  "scenes": [
   {
@@ -751,88 +752,46 @@
    ]
   },
   {
-   "key": "R08_wardrobe",
-   "card": "옷장으로!",
-   "set": "wardrobe",
-   "enter": [
-    "wolf:at:430,470",
-    "hood:at:650,520",
-    "cam:wide"
-   ],
+   "key": "R08_gulp",
+   "card": "꿀꺽!",
+   "set": "gulp",
+   "enter": [],
    "lines": [
     {
-     "text": "늑대가 벌떡 일어났어요!",
-     "src": "trim",
-     "from": "늑대가 벌떡 일어났어요! 빨간 모자야, 어서 숨어요! 옷장을 톡!",
-     "segs": [
-      [
-       "nar",
-       "늑대가 벌떡 일어났어요!",
-       null,
-       "[urgent, playful, whispers]"
-      ]
-     ],
-     "before": [
-      "wolf:look:stand"
-     ]
-    },
-    {
-     "text": "빨간 모자는 후다닥, 옷장 쪽으로 달려갔어요.",
+     "text": "늑대가 벌떡 일어나 빨간 모자도 꿀꺽 삼켜 버렸어요!",
      "src": "new",
      "segs": [
       [
        "nar",
-       "빨간 모자는 후다닥, 옷장 쪽으로 달려갔어요.",
+       "늑대가 벌떡 일어나 빨간 모자도 꿀꺽 삼켜 버렸어요!",
        null,
-       "[urgent, whispers]"
+       "=[tense, urgent] 늑대가 벌떡 일어나 [gasps] 빨간 모자도 [dramatic] 꿀꺽 삼켜 버렸어요!"
       ]
      ],
      "before": [
-      "hood:walk:800,520"
+      "blackout:in:꿀꺽!",
+      "sfx:gulp:.6",
+      "sfx:whistle_down:.4"
      ]
     },
     {
-     "text": "빨간 모자는 옷장 속으로 쏙! 늑대는 두리번두리번 찾았지만 보이지 않았어요.",
-     "src": "reuse",
-     "segs": [
-      [
-       "nar",
-       "빨간 모자는 옷장 속으로 쏙! 늑대는 두리번두리번 찾았지만 보이지 않았어요.",
-       null,
-       "[whispers, playful]"
-      ]
-     ],
-     "before": [
-      "wardrobe:in",
-      "hood:hide"
-     ]
-    },
-    {
-     "text": "옷장 안은 깜깜했어요. 빨간 모자는 숨을 꼭 참고 가슴이 콩닥콩닥 뛰었지요.",
+     "text": "배가 빵빵해진 늑대는 침대에 누워 드르렁드르렁 코를 골았어요.",
      "src": "new",
      "segs": [
       [
        "nar",
-       "옷장 안은 깜깜했어요. 빨간 모자는 숨을 꼭 참고 가슴이 콩닥콩닥 뛰었지요.",
+       "배가 빵빵해진 늑대는 침대에 누워 드르렁드르렁 코를 골았어요.",
        null,
-       "[whispers, suspense]"
-      ]
-     ]
-    },
-    {
-     "text": "할머니를 먹어서 배가 불렀던 늑대는 스르르 눈이 감겼어요. 쿨쿨…",
-     "src": "reuse",
-     "segs": [
-      [
-       "nar",
-       "할머니를 먹어서 배가 불렀던 늑대는 스르르 눈이 감겼어요. 쿨쿨…",
-       null,
-       "[sleepy, comic]"
+       "[hushed, slow]"
       ]
      ],
      "before": [
-      "wolf:look:sleep",
-      "pop:430,300,쿨쿨…",
+      "room:full",
+      "blackout:out",
+      "sfx:el_snore:.5"
+     ],
+     "after": [
+      "pop:760,250,드르렁…",
       "sfx:sleepy_tuba:.4"
      ]
     }
@@ -842,12 +801,7 @@
    "key": "R09_hunter",
    "card": "사냥꾼",
    "set": "hunter",
-   "enter": [
-    "wolf:at:430,470",
-    "wolf:look:sleep",
-    "hunter:at:900,520",
-    "cam:620"
-   ],
+   "enter": [],
    "lines": [
     {
      "text": "창밖으로 지나가던 사냥꾼이 코 고는 소리를 들었어요.",
@@ -884,114 +838,83 @@
       ]
      ],
      "after": [
-      "hunter:walk:650,520"
+      "hunter:walk:600,510"
      ]
     },
     {
-     "text": "\"늑대잖아! 이럴 땐 간질간질 간지럼이 최고지!\"",
-     "src": "reuse",
+     "text": "\"늑대잖아! 배가 이렇게 불룩한 걸 보니, 할머니를 삼켰구나!\"",
+     "src": "new",
      "segs": [
       [
        "hunter",
-       "늑대잖아! 이럴 땐 간질간질 간지럼이 최고지!",
+       "늑대잖아! 배가 이렇게 불룩한 걸 보니, 할머니를 삼켰구나!",
        null,
-       "[playful, confident, jolly]"
+       "=[alarmed] 늑대잖아! [suspicious] 배가 이렇게 불룩한 걸 보니, [angry] 할머니를 삼켰구나!"
       ]
+     ],
+     "before": [
+      "hunter:look:scissors",
+      "hunter:to:right"
      ]
     },
     {
-     "text": "사냥꾼은 늑대 배를 간질간질, 옆구리를 살살 간지럽혔어요.",
+     "text": "사냥꾼은 커다란 가위로 늑대 배를 싹둑싹둑 잘랐어요.",
      "src": "new",
      "segs": [
       [
        "nar",
-       "사냥꾼은 늑대 배를 간질간질, 옆구리를 살살 간지럽혔어요.",
+       "사냥꾼은 커다란 가위로 늑대 배를 싹둑싹둑 잘랐어요.",
        null,
-       "[giggly, playful]"
+       "[tense, hushed]"
       ]
      ],
      "before": [
-      "sfxs:marimba_1,marimba_2,marimba_3,marimba_4,marimba_5:300:.5",
-      "wolf:tickle",
-      "fx:giggle",
-      "pop:430,300,킥킥"
+      "snip"
      ],
      "after": [
-      "cut:hiccup"
+      "cut:snip"
      ]
     },
     {
-     "text": "늑대가 딸꾹! 하자 할머니가 퐁! 하고 튀어나왔어요. 할머니는 다치지 않고 멀쩡했어요!",
-     "src": "reuse",
+     "text": "그러자 빨간 모자가 폴짝 뛰어나왔어요!",
+     "src": "new",
      "segs": [
       [
        "nar",
-       "늑대가 딸꾹! 하자 할머니가 퐁! 하고 튀어나왔어요. 할머니는 다치지 않고 멀쩡했어요!",
+       "그러자 빨간 모자가 폴짝 뛰어나왔어요!",
        null,
-       "[giggly, delighted, playful]"
+       "[excited, relieved]"
       ]
      ],
      "before": [
-      "granny:pop",
-      "fx:pop",
-      "sfx:pop_appear:.5"
+      "hood:out"
      ]
     },
     {
-     "text": "늑대는 깜짝 놀라서 \"걸음아 날 살려라~\" 하고 창밖으로 달아났어요.",
-     "src": "reuse",
+     "text": "\"아, 무서웠어요! 늑대 배 속은 정말 깜깜했어요!\"",
+     "src": "new",
      "segs": [
-      [
-       "nar",
-       "늑대는 깜짝 놀라서",
-       null,
-       "[playful, comic]"
-      ],
-      [
-       "wolf",
-       "걸음아 날 살려라~",
-       "normal",
-       "[yelping, comic, hurried]"
-      ],
-      [
-       "nar",
-       "하고 창밖으로 달아났어요.",
-       null,
-       "[playful]"
-      ]
-     ],
-     "before": [
-      "wolf:look:flee",
-      "sfx:zip_away:.5"
-     ],
-     "after": [
-      "wolf:walk:1200,470",
-      "wolf:hide"
-     ]
-    },
-    {
-     "text": "빨간 모자도 옷장에서 살그머니 나왔어요. \"할머니!\"",
-     "src": "reuse",
-     "segs": [
-      [
-       "nar",
-       "빨간 모자도 옷장에서 살그머니 나왔어요.",
-       null,
-       "[warm]"
-      ],
       [
        "hood",
-       "할머니!",
-       "happy",
-       "[relieved, joyful, childlike]"
+       "아, 무서웠어요! 늑대 배 속은 정말 깜깜했어요!",
+       null,
+       "=[trembling, breathless] 아, 무서웠어요! [shaky] 늑대 배 속은 정말 깜깜했어요!"
+      ]
+     ]
+    },
+    {
+     "text": "이어서 할머니도 영차, 밖으로 나왔어요. 둘 다 다친 데 없이 멀쩡했어요!",
+     "src": "new",
+     "segs": [
+      [
+       "nar",
+       "이어서 할머니도 영차, 밖으로 나왔어요. 둘 다 다친 데 없이 멀쩡했어요!",
+       null,
+       "[relieved, warm]"
       ]
      ],
      "before": [
-      "wardrobe:out",
-      "hood:at:650,520"
-     ],
-     "after": [
-      "hood:look:hug"
+      "granny:out"
      ]
     },
     {
@@ -1010,12 +933,118 @@
        null,
        "[warm, tender]"
       ]
+     ],
+     "before": [
+      "hug"
      ]
     }
    ]
   },
   {
-   "key": "R10_tea",
+   "key": "R10_stones",
+   "card": "돌멩이",
+   "set": "stones",
+   "enter": [],
+   "lines": [
+    {
+     "text": "빨간 모자는 얼른 밖에서 커다란 돌멩이를 가져왔어요.",
+     "src": "new",
+     "segs": [
+      [
+       "nar",
+       "빨간 모자는 얼른 밖에서 커다란 돌멩이를 가져왔어요.",
+       null,
+       "[whispers, determined]"
+      ]
+     ],
+     "before": [
+      "hood:look:carry",
+      "sfx:tiptoe_pizz:.5"
+     ]
+    },
+    {
+     "text": "세 사람은 돌멩이를 늑대 배에 쏙쏙 채워 넣었어요.",
+     "src": "new",
+     "segs": [
+      [
+       "nar",
+       "세 사람은 돌멩이를 늑대 배에 쏙쏙 채워 넣었어요.",
+       null,
+       "[whispers, sneaky]"
+      ]
+     ],
+     "before": [
+      "stones:fill"
+     ],
+     "after": [
+      "cut:stones"
+     ]
+    },
+    {
+     "text": "잠에서 깬 늑대가 벌떡 일어나 달아나려고 했어요.",
+     "src": "new",
+     "segs": [
+      [
+       "nar",
+       "잠에서 깬 늑대가 벌떡 일어나 달아나려고 했어요.",
+       null,
+       "[tense, hushed]"
+      ]
+     ],
+     "before": [
+      "back",
+      "wolf:look:heavy"
+     ]
+    },
+    {
+     "text": "\"어이쿠, 배가 왜 이렇게 무겁지?\"",
+     "src": "new",
+     "segs": [
+      [
+       "wolf",
+       "어이쿠, 배가 왜 이렇게 무겁지?",
+       null,
+       "=[groaning] 어이쿠, [growling, annoyed] 배가 왜 이렇게 무겁지?"
+      ]
+     ],
+     "before": [
+      "wolf:wobble"
+     ]
+    },
+    {
+     "text": "돌멩이가 너무 무거워서 늑대는 쿵! 쓰러졌어요. 그러고는 다시는 일어나지 못했어요.",
+     "src": "new",
+     "segs": [
+      [
+       "nar",
+       "돌멩이가 너무 무거워서 늑대는 쿵! 쓰러졌어요. 그러고는 다시는 일어나지 못했어요.",
+       null,
+       "=[tense] 돌멩이가 너무 무거워서 늑대는 [loud] 쿵! 쓰러졌어요. [slow, solemn] 그러고는 다시는 일어나지 못했어요."
+      ]
+     ],
+     "before": [
+      "wolf:fall"
+     ]
+    },
+    {
+     "text": "빨간 모자와 할머니와 사냥꾼은 모두 기뻐했어요.",
+     "src": "new",
+     "segs": [
+      [
+       "nar",
+       "빨간 모자와 할머니와 사냥꾼은 모두 기뻐했어요.",
+       null,
+       "[joyful, warm]"
+      ]
+     ],
+     "before": [
+      "cheer"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "R11_tea",
    "card": "차 마시기",
    "set": "table",
    "enter": [

@@ -107,18 +107,6 @@ const NARRATION_CLIPS_EN = {
   "t": "Red Hood was startled. This is not Grandmother!",
   "c": "audio/tc/red_hood/en/nar_b0e3b44125.mp3"
  },
- "늑대가 벌떡 일어났어요! 빨간 모자야, 어서 숨어요! 옷장을 톡!": {
-  "t": "The wolf jumped up! Red Hood, hide quickly! Tap the wardrobe!",
-  "c": "audio/tc/red_hood/en/nar_3797df852e.mp3"
- },
- "빨간 모자는 옷장 속으로 쏙! 늑대는 두리번두리번 찾았지만 보이지 않았어요.": {
-  "t": "Red Hood slipped into the wardrobe! The wolf looked all around but could not see her.",
-  "c": "audio/tc/red_hood/en/nar_ccbc6f8a2e.mp3"
- },
- "할머니를 먹어서 배가 불렀던 늑대는 스르르 눈이 감겼어요. 쿨쿨…": {
-  "t": "The wolf was full from eating Grandmother, and his eyes slowly closed. Zzz...",
-  "c": "audio/tc/red_hood/en/nar_7334b8ab5d.mp3"
- },
  "창밖으로 지나가던 사냥꾼이 코 고는 소리를 들었어요. 창문을 톡톡 두드려 봐요!": {
   "t": "A hunter passing by the window heard the snoring. Tap, tap on the window!",
   "c": "audio/tc/red_hood/en/nar_371c4ae8d8.mp3"
@@ -128,29 +116,6 @@ const NARRATION_CLIPS_EN = {
   "c": [
    "audio/tc/red_hood/en/hunter_171c9cb09d.mp3",
    "audio/tc/red_hood/en/nar_c9cee2f1fc.mp3"
-  ]
- },
- "\"늑대잖아! 이럴 땐 간질간질 간지럼이 최고지!\"": {
-  "t": "It's a wolf! At a time like this, a tickle is the best!",
-  "c": "audio/tc/red_hood/en/hunter_7f7e0b402e.mp3"
- },
- "늑대가 딸꾹! 하자 할머니가 퐁! 하고 튀어나왔어요. 할머니는 다치지 않고 멀쩡했어요!": {
-  "t": "The wolf hiccupped, hic! and Grandmother popped out, pop! Grandmother was not hurt at all!",
-  "c": "audio/tc/red_hood/en/nar_d91938fbdf.mp3"
- },
- "늑대는 깜짝 놀라서 \"걸음아 날 살려라~\" 하고 창밖으로 달아났어요.": {
-  "t": "The wolf was so startled that Run for your life! and he ran away out the window.",
-  "c": [
-   "audio/tc/red_hood/en/nar_7de56ff1c2.mp3",
-   "audio/tc/red_hood/en/wolf_a898875d51.mp3",
-   "audio/tc/red_hood/en/nar_6e1d6e3943.mp3"
-  ]
- },
- "빨간 모자도 옷장에서 살그머니 나왔어요. \"할머니!\"": {
-  "t": "Red Hood crept out of the wardrobe too. Grandma!",
-  "c": [
-   "audio/tc/red_hood/en/nar_2592e733b8.mp3",
-   "audio/tc/red_hood/en/hood_52cedd977a.mp3"
   ]
  },
  "할머니 집 식탁에서 모두 함께 차를 마셔요. 바구니 속 간식을 한 가지씩 나눠 줘요!": {
@@ -219,10 +184,6 @@ const NARRATION_CLIPS_EN = {
  "얼굴에서 이상한 곳을 눌러 봐요!": {
   "t": "Tap the odd part of the face!",
   "c": "audio/tc/red_hood/en/nar_456d8d5bef.mp3"
- },
- "옷장을 톡! 쏙 숨어요.": {
-  "t": "Tap the wardrobe! Pop in and hide.",
-  "c": "audio/tc/red_hood/en/nar_fe1358c933.mp3"
  },
  "창문을 톡!": {
   "t": "Tap the window!",
@@ -312,5 +273,15 @@ const TEXT_EN = {
  "파란": "Blue",
  "하나!": "One!",
  "하하": "Ha ha",
- "할머니!": "Grandma!"
+ "할머니!": "Grandma!",
+ "꿀꺽!": "Gulp!",
+ "드르렁…": "Snore...",
+ "싹둑!": "Snip!",
+ "폴짝!": "Hop!",
+ "영차!": "Heave-ho!",
+ "돌멩이": "Stones",
+ "쏙!": "Plop!",
+ "쿵!": "Thud!",
+ "어흥!": "Roar!",
+ "야호!": "Hooray!"
 };

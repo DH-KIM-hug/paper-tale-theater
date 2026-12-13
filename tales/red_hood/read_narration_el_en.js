@@ -189,25 +189,13 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Red Hood was surprised. This is not Grandmother!",
   "c": "audio/el/red_hood/en/nar_589f6d68c6.mp3"
  },
- "늑대가 벌떡 일어났어요!": {
-  "t": "The wolf jumped up!",
-  "c": "audio/el/red_hood/en/nar_61fb5bb08a.mp3"
+ "늑대가 벌떡 일어나 빨간 모자도 꿀꺽 삼켜 버렸어요!": {
+  "t": "The wolf leaped out of bed and gulped down Red Hood too!",
+  "c": "audio/el/red_hood/en/nar_6314831f2e.mp3"
  },
- "빨간 모자는 후다닥, 옷장 쪽으로 달려갔어요.": {
-  "t": "Red Hood dashed over to the wardrobe.",
-  "c": "audio/el/red_hood/en/nar_6f7f379543.mp3"
- },
- "빨간 모자는 옷장 속으로 쏙! 늑대는 두리번두리번 찾았지만 보이지 않았어요.": {
-  "t": "Red Hood slipped into the wardrobe! The wolf looked all around but could not see her.",
-  "c": "audio/el/red_hood/en/nar_b8f6b2b8f6.mp3"
- },
- "옷장 안은 깜깜했어요. 빨간 모자는 숨을 꼭 참고 가슴이 콩닥콩닥 뛰었지요.": {
-  "t": "It was dark inside the wardrobe. Red Hood held her breath. Her heart went thump, thump, thump!",
-  "c": "audio/el/red_hood/en/nar_720fa79b16.mp3"
- },
- "할머니를 먹어서 배가 불렀던 늑대는 스르르 눈이 감겼어요. 쿨쿨…": {
-  "t": "The wolf was full from eating Grandmother, and his eyes slowly closed. Zzz...",
-  "c": "audio/el/red_hood/en/nar_5a61de13ef.mp3"
+ "배가 빵빵해진 늑대는 침대에 누워 드르렁드르렁 코를 골았어요.": {
+  "t": "With a big, full belly, the wolf lay back in bed and snored. Snore, snore!",
+  "c": "audio/el/red_hood/en/nar_8d4285c045.mp3"
  },
  "창밖으로 지나가던 사냥꾼이 코 고는 소리를 들었어요.": {
   "t": "A hunter passing by the window heard the snoring.",
@@ -220,32 +208,25 @@ Object.assign(NARRATION_CLIPS_EN, {
    "audio/el/red_hood/en/nar_be79ac4051.mp3"
   ]
  },
- "\"늑대잖아! 이럴 땐 간질간질 간지럼이 최고지!\"": {
-  "t": "It's a wolf! Tickling is the best!",
-  "c": "audio/el/red_hood/en/hunter_42b12ecee1.mp3"
+ "\"늑대잖아! 배가 이렇게 불룩한 걸 보니, 할머니를 삼켰구나!\"": {
+  "t": "It's the wolf! Look at that big belly. He swallowed Grandmother!",
+  "c": "audio/el/red_hood/en/hunter_1efaede1dc.mp3"
  },
- "사냥꾼은 늑대 배를 간질간질, 옆구리를 살살 간지럽혔어요.": {
-  "t": "The hunter tickled the wolf's tummy, tickle, tickle, and his sides, softly, softly.",
-  "c": "audio/el/red_hood/en/nar_a3341b68be.mp3"
+ "사냥꾼은 커다란 가위로 늑대 배를 싹둑싹둑 잘랐어요.": {
+  "t": "The hunter took his big scissors. Snip, snip went the wolf's belly.",
+  "c": "audio/el/red_hood/en/nar_3eee9b5617.mp3"
  },
- "늑대가 딸꾹! 하자 할머니가 퐁! 하고 튀어나왔어요. 할머니는 다치지 않고 멀쩡했어요!": {
-  "t": "The wolf hiccupped, hic! and Grandmother popped out, pop! Grandmother was not hurt at all!",
-  "c": "audio/el/red_hood/en/nar_cbb04d4990.mp3"
+ "그러자 빨간 모자가 폴짝 뛰어나왔어요!": {
+  "t": "Out jumped Red Hood!",
+  "c": "audio/el/red_hood/en/nar_e791680741.mp3"
  },
- "늑대는 깜짝 놀라서 \"걸음아 날 살려라~\" 하고 창밖으로 달아났어요.": {
-  "t": "The wolf was so scared! \"Run, run, run!\" he yelled, and he ran out the window.",
-  "c": [
-   "audio/el/red_hood/en/nar_6b6730bcbe.mp3",
-   "audio/el/red_hood/en/wolf_2f9a278f50.mp3",
-   "audio/el/red_hood/en/nar_63ba4db118.mp3"
-  ]
+ "\"아, 무서웠어요! 늑대 배 속은 정말 깜깜했어요!\"": {
+  "t": "Oh, I was so scared! It was so dark inside the wolf!",
+  "c": "audio/el/red_hood/en/hood_e941390699.mp3"
  },
- "빨간 모자도 옷장에서 살그머니 나왔어요. \"할머니!\"": {
-  "t": "Red Hood crept out of the wardrobe too. Grandma!",
-  "c": [
-   "audio/el/red_hood/en/nar_7529118b95.mp3",
-   "audio/el/red_hood/en/hood_011bf89132.mp3"
-  ]
+ "이어서 할머니도 영차, 밖으로 나왔어요. 둘 다 다친 데 없이 멀쩡했어요!": {
+  "t": "Then Grandmother climbed out too. Heave-ho! They were both safe and sound!",
+  "c": "audio/el/red_hood/en/nar_96543791a9.mp3"
  },
  "\"아이고, 우리 강아지!\" 할머니는 빨간 모자를 꼭 끌어안았어요.": {
   "t": "\"Oh, my sweet little one!\" Grandmother hugged Red Hood tight.",
@@ -253,6 +234,30 @@ Object.assign(NARRATION_CLIPS_EN, {
    "audio/el/red_hood/en/granny_e21695b5d5.mp3",
    "audio/el/red_hood/en/nar_94e5bffc3c.mp3"
   ]
+ },
+ "빨간 모자는 얼른 밖에서 커다란 돌멩이를 가져왔어요.": {
+  "t": "Red Hood quickly brought big stones from outside.",
+  "c": "audio/el/red_hood/en/nar_d8179c047d.mp3"
+ },
+ "세 사람은 돌멩이를 늑대 배에 쏙쏙 채워 넣었어요.": {
+  "t": "The three of them filled the wolf's belly with stones. Plop, plop!",
+  "c": "audio/el/red_hood/en/nar_26d907cb18.mp3"
+ },
+ "잠에서 깬 늑대가 벌떡 일어나 달아나려고 했어요.": {
+  "t": "The wolf woke up. He jumped up and tried to run away.",
+  "c": "audio/el/red_hood/en/nar_ee3caf50f2.mp3"
+ },
+ "\"어이쿠, 배가 왜 이렇게 무겁지?\"": {
+  "t": "Oof! Why is my belly so heavy?",
+  "c": "audio/el/red_hood/en/wolf_331ffa74e9.mp3"
+ },
+ "돌멩이가 너무 무거워서 늑대는 쿵! 쓰러졌어요. 그러고는 다시는 일어나지 못했어요.": {
+  "t": "The stones were too heavy. Thud! The wolf fell down, and he never got up again.",
+  "c": "audio/el/red_hood/en/nar_e436517fd0.mp3"
+ },
+ "빨간 모자와 할머니와 사냥꾼은 모두 기뻐했어요.": {
+  "t": "Red Hood, Grandmother and the hunter were all so happy.",
+  "c": "audio/el/red_hood/en/nar_8013580729.mp3"
  },
  "이제 안심한 세 사람은 침대 곁에서 식탁으로 자리를 옮겼어요.": {
   "t": "Now they were safe. The three of them moved to the table.",
@@ -287,10 +292,6 @@ Object.assign(NARRATION_CLIPS_EN, {
  "빨간 모자는 새끼손가락을 걸고, 오늘 일을 오래오래 기억했어요.": {
   "t": "Red Hood made a pinky promise again. She remembered today for a long, long time.",
   "c": "audio/el/red_hood/en/nar_19005ffc46.mp3"
- },
- "엄마와 한 약속은 꼭 지켜야 한답니다.": {
-  "t": "A promise to Mother is a promise to keep.",
-  "c": "audio/el/red_hood/en/nar_464005561a.mp3"
  }
 });
 Object.assign(VOICE_LINES_EN, {});

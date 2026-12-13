@@ -1,6 +1,6 @@
 /* 빨간 모자 — 목업(소리 없음). 기획: TALES_PLAN_2.md §9
-   엄마와 한 약속을 깜빡한 빨간 모자가 늑대의 꾀에 넘어가지만, 이상한 곳을 찾아내 옷장에 숨고 사냥꾼이 도와준다.
-   조작: 담기(톡 ×3) · 새끼손가락 · 걷기(쓱) · 색 맞춰 꽃병에(골라요 ×6) · 노크 · 다른 곳 찾기(골라요 ×3) · 옷장 · 창문 · 간지럼 · 나눠 주기 */
+   엄마와 한 약속을 깜빡한 빨간 모자가 늑대의 꾀에 넘어가 할머니와 함께 늑대 배 속에 갇히지만, 사냥꾼이 가위로 구해 주고 돌을 채운다(2026-12-14 원작 결말, VISUAL_PLAN.md §15).
+   조작: 담기(톡 ×3) · 새끼손가락 · 걷기(쓱) · 색 맞춰 꽃병에(골라요 ×6) · 노크 · 다른 곳 찾기(골라요 ×3) · 창문 · 사냥꾼(가위) · 돌멩이 · 나눠 주기 */
 (() => {
   const AS = '../../assets/v3w/';
   const GROUND = 505;
@@ -9,12 +9,17 @@
     hood_pick: 0.9378, hood_surprise: 0.6674, hood_walk: 0.6526, hood_walk2: 0.6693, hood_wonder: 0.6272, hood_wonder_l: 0.6272, hunter_laugh: 0.6687,
     hunter_tickle: 0.7593, hunter_walk: 0.5861, mama: 0.4933, milk: 0.4470, vase_blue: 0.9068, vase_red: 0.9094, vase_yellow: 0.9067,
     wardrobe: 0.7023, wolf_flee: 1.4077, wolf_granny: 1.0447, wolf_hiccup: 0.8826, wolf_jump: 1.1224, wolf_peek: 0.8881,
-    wolf_run: 1.5403, wolf_sleep: 1.0934, wolf_whisper: 1.2990, };
+    wolf_run: 1.5403, wolf_sleep: 1.0934, wolf_whisper: 1.2990,
+    /* 2026-12-14 원작 결말 새 그림 */
+    wolf_full: 1.0917, wolf_heavy: 0.8167, wolf_fall: 2.356, hunter_scissors: 0.6867, hood_carry: 0.655, stone: 1.305, granny_stand: 0.5033, };
   /* 2026-10-20 새 그림은 그림 크기(세로 픽셀)가 옛 그림과 달라서, 옛 그림과 같은 픽셀 축척이 되도록 높이에 곱하는 비율 */
   const RS = { basket: 0.901, flower_blue: 0.941, flower_red: 0.820, granny_home: 0.804, granny_pop: 0.910, /* 2026-10-20 크기 일관성: 할머니 튀어나옴(pop)이 차 마실 때(tea)보다 15% 작아서 tea 와 같은 0.910 으로 */ granny_tea: 0.910, hood_hide: 0.735,
     hood_joy: 0.946, hood_knock: 0.781, hood_pick: 0.771, hood_surprise: 0.890, hood_walk: 0.887, hood_walk2: 0.887, /* 2026-10-20 크기 일관성: walk2 는 walk 와 같은 몸 높이로 (0.800 → 0.887, 옛 0.800 은 화면에서 10% 작았다) */ hood_wonder: 0.950, hood_wonder_l: 0.950,
     hunter_tickle: 0.892, hunter_walk: 0.931, mama: 0.933, milk: 0.863, vase_blue: 0.904, vase_red: 0.944, vase_yellow: 0.964,
-    wardrobe: 0.734, wolf_granny: 0.652, wolf_hiccup: 0.550, wolf_jump: 0.494, wolf_peek: 0.596, };
+    wardrobe: 0.734, wolf_granny: 0.652, wolf_hiccup: 0.550, wolf_jump: 0.494, wolf_peek: 0.596,
+    /* 2026-12-14 크기 일관성(§4-1): 가위 든 사냥꾼은 걷는 사냥꾼과 같은 모자 폭(.931), 돌 나르는 빨간 모자는 두건 폭을 hood_joy 에 맞춤(.913).
+       늑대는 방 안 네 자세(sleep·full·heavy·fall)를 코(남색 원) 지름 20 으로 맞춤: 침대 그림이 방 그림 침대를 덮는 크기(sleep 255·full 267)에 휘청 305·쓰러짐 150 을 맞췄다(RS 없음) */
+    hunter_scissors: 0.931, hood_carry: 0.913, granny_stand: 0.910, /* 서 있는 할머니: granny_tea 와 같은 안경 폭 */ };
   const BGS = ['bed', 'cottage', 'door', 'flowers', 'kitchen', 'room', 'shortcut', 'table', 'trail', 'tree'];
   /* 2026-10-23 화려한 다층 재기획(VISUAL_PLAN.md): 장면 키(읽어 주기 BGKEY 포함)는 그대로, 그림만 v2·라이트박스.
      부엌 식탁·집 문·오두막·침대·액자·옷장·창·식탁은 옛 그림과 겹쳐 같은 자리(±1%). 늑대(4장)·지름길(6장 아래 칸)은 라이트박스 */
@@ -22,8 +27,10 @@
   const BGV = { bed: 'bed_v2', cottage: 'cottage_v2', door: 'door_v2', kitchen: 'kitchen_v2', room: 'room_v3', shortcut: 'shortcut_lb', table: 'table_v3' };
   /* 층 소품(rh_layer_*, 누름 없음) 그림 폭/높이 */
   const LAR = { fern_front: 1.0267, branch_leaves: 1.01, flowers_front: 1.0967, bird: .9833, butterfly: 1.2033, herbs: .67, plant_pot: .7967, trees_sil: .8533, grass_sil: 5.6962 };
-  const NF = new Set(['apple', 'basket', 'bread', 'flower_blue', 'flower_red', 'flower_yellow', 'milk', 'vase_blue', 'vase_red', 'vase_yellow', 'wardrobe']); // 얼굴 없는 새 그림(파일 이름 끝에 nf)
-  const CUTS = ['tail', 'whisper', 'dash', 'gulp', 'granwolf', 'jumpup', 'hiccup'];
+  const NF = new Set(['apple', 'basket', 'bread', 'flower_blue', 'flower_red', 'flower_yellow', 'milk', 'vase_blue', 'vase_red', 'vase_yellow', 'wardrobe', 'stone']); // 얼굴 없는 새 그림(파일 이름 끝에 nf)
+  const CUTS = ['tail', 'whisper', 'dash', 'gulp', 'granwolf', 'jumpup', 'snip', 'stones'];   // 2026-12-14: 딸꾹질 컷(hiccup) 대신 배 가르기(snip)·돌 채우기(stones)
+  /* 할머니 방(room_v3) 원작 결말 자리: 침대 속 늑대(발끝 가운데), 늑대 배(돌·빨간 모자가 드나드는 곳), 돌멩이 더미(옷장 앞 바닥) */
+  const RM = { bed: [848, 442], belly: [858, 300], floor: [770, 512], pile: [[160, 530], [222, 534], [190, 498]], hunter: 590, snipX: 640, hood: 400, granny: 270, back: -90 };   // back: 늑대가 깰 때 세 사람이 물러서는 거리   // 침대 그림(늑대 포함)이 방 그림 침대(무대 x 690~1003, 아래 442)를 덮게
   const bgSrc = k => AS + 'rh_bg_' + (BGV[k] || k) + '.webp', cutSrc = k => AS + 'rh_cut_' + k + '.webp';
   const BGBOX = { x: -40, y: -24, w: 1080, h: 1080 * 992 / 1760 };
   const C = { bean: '#A93B32', ink: '#2E241C' };
@@ -234,7 +241,7 @@
     const finaleMusic = () => { try { elOff(1.5); const o = { vol: T.reading() ? .3 : .5, loop: false, fadeIn: .2, dur: 9.5 }; finaleEnd = Date.now() + 9500; if (!AudioFX.ambient('finale_happy', o)) setTimeout(() => { try { AudioFX.ambient('finale_happy', o); } catch (e) { /* 무시 */ } }, 900); } catch (e) { /* 무시 */ } };
     const finaleWait = () => (finaleEnd ? sleep(Math.max(0, Math.min(6000, finaleEnd - Date.now() - 600))) : Promise.resolve());
     /* ---------- 배경 음악·새 효과음 (2026-11-21 ElevenLabs, sounds/CREDITS.md 'ElevenLabs') ----------
-       바순·오보에·클라리넷·피치카토 숲길 곡(el_red_hood_bgm). 늑대가 할머니 집에 먼저 간 때부터 옷장에 숨을 때까지는 살금살금 변주(el_red_hood_tense, 악당 약음 트롬본), 사냥꾼부터 다시 본 곡.
+       바순·오보에·클라리넷·피치카토 숲길 곡(el_red_hood_bgm). 늑대가 할머니 집에 먼저 간 때부터 빨간 모자를 삼킬 때까지(돌멩이 장면도)는 살금살금 변주(el_red_hood_tense, 악당 약음 트롬본), 사냥꾼부터 다시 본 곡.
        시작 음악이 끝나면(첫 장면 넘김 또는 11초 뒤) 깔려 끝까지 되풀이한다. 내레이션 동안은 엔진이 낮추고(DUCK), 읽어 주기는 더 작게(놀이 .26·읽어 주기 .21).
        클래식 한 토막·대금 같은 다른 음악 동안은 비켜 주고(elDip), 크게 치는 소리 때 잠깐 낮추고(elHit), 끝 음악이 나오면 끈다(elOff) */
     const EL_MAIN = 'el_red_hood_bgm';
@@ -252,11 +259,12 @@
     const elFor = n => { if (elDone) return; elWant = n; if (elIntro && n !== elName) elBgm(n); };
     afterIntro = () => { if (elIntro || elDone) return; elIntro = true; elBgm(elWant); };
     const elfx = (n, v, alt) => { try { if (T.reading()) v *= .8; if (AudioFX.sfx(n, v)) return true; } catch (e) { /* 무시 */ } if (alt) try { alt(); } catch (e) { /* 무시 */ } return false; };
-    try { AudioFX.preloadSfx(['classical_bach_minuet_g', 'birds_chirp_1', 'bee_buzz', 'marimba_1', 'marimba_2', 'marimba_3', 'marimba_4', 'marimba_5', 'tiptoe_pizz', 'peek_pop', 'ding_glock', 'question', 'zip_away', 'whistle_down', 'surprise_sting', 'sleepy_tuba', 'pop_appear', 'party_horn', 'knock', 'pop', 'whoosh', 'door', 'creak', 'thud', 'finale_happy']); } catch (e) { /* 무시 */ }
+    try { AudioFX.preloadSfx(['classical_bach_minuet_g', 'birds_chirp_1', 'bee_buzz', 'marimba_1', 'marimba_2', 'marimba_3', 'marimba_4', 'marimba_5', 'tiptoe_pizz', 'peek_pop', 'ding_glock', 'question', 'zip_away', 'whistle_down', 'surprise_sting', 'sleepy_tuba', 'pop_appear', 'party_horn', 'knock', 'pop', 'whoosh', 'door', 'creak', 'thud', 'finale_happy',
+      /* 2026-12-14 원작 결말: 꿀꺽·코골이·가위·튀어나옴·돌·휘청·쿵 */ 'gulp', 'el_snore', 'el_scissor_snip', 'pop_out', 'el_stone_plop', 'whistle_wobble', 'el_big_bonk']); } catch (e) { /* 무시 */ }
     /* 클래식 한 토막(2026-10-31 사용자 지시): sounds/sfx/classical_<곡>.mp3 18초, CREDITS.md. 내레이션 동안 엔진이 자동으로 낮춘다(ambient 덕킹). 장면이 바뀌면 이 동화의 배경 소리 정리가 같이 끈다 */
     const classical = n => { try { elDip(18); const o = { vol: T.reading() ? .2 : .27, loop: false, fadeIn: .6, dur: 18 }; if (!AudioFX.ambient('classical_' + n, o)) setTimeout(() => { try { AudioFX.ambient('classical_' + n, o); } catch (e) { /* 무시 */ } }, 900); } catch (e) { /* 무시 */ } };
     try { AudioFX.preloadSfx(['classical_moment_musical3']); } catch (e) { /* 무시 */ }
-    { const sc0 = T.sceneCard; if (sc0) T.sceneCard = function (...a) { stopAmb(.5); return sc0.apply(this, a); }; } // 장면이 바뀌면 배경 소리를 끈다
+    { const sc0 = T.sceneCard; if (sc0) T.sceneCard = function (...a) { stopAmb(.5); try { if (blackEl) blackEl.style.opacity = '0'; } catch (e) { /* 무시 */ } return sc0.apply(this, a); }; } // 장면이 바뀌면 배경 소리를 끈다(암전도 걷는다)
     if (T.fx) T.fx.style.pointerEvents = 'none'; // 효과 글자(pop)가 누르는 대상을 덮어 누름을 가로채지 않게 (2026-10-22)
     const pan = (cx = 500) => camSnap(T.viewWidth() < 990 ? cx : 500, 280, 1);
     const scene = (key, cx) => { T.clear(); bgImage(T, key); dress(T, key, T.viewWidth() < 990); pan(cx); quiet(); lastSee = null; };
@@ -269,24 +277,129 @@
 
     const hood = mk(T, { joy: ['hood_joy', 230, 'left'], walk: ['hood_walk', 230, 'right'], walk2: ['hood_walk2', 230, 'right'],
       pick: ['hood_pick', 230, 'left'], knock: ['hood_knock', 230, 'left'], wonder: ['hood_wonder', 230, 'left'], wonderL: ['hood_wonder_l', 230, 'left'], /* 2026-11-24 왼쪽을 보는 갸웃 그림(같은 비율 1.00, 같은 크기): 침대 속 늑대에게 인사 */
-      surprise: ['hood_surprise', 230, 'left'], hide: ['hood_hide', 230, 'left'] });
+      surprise: ['hood_surprise', 230, 'left'], carry: ['hood_carry', 230, 'right'] });   // 2026-12-14: 옷장 숨기(hide) 대신 돌 나르기(carry, 오른쪽을 봄)
     const mama = mk(T, { a: ['mama', 270, 'left'] });
-    const granny = mk(T, { home: ['granny_home', 230, 'left'], pop: ['granny_pop', 230, 'left'], tea: ['granny_tea', 230, 'left'] });
+    const granny = mk(T, { home: ['granny_home', 230, 'left'], pop: ['granny_pop', 230, 'left'], tea: ['granny_tea', 230, 'left'], stand: ['granny_stand', 230, 'right'] });   // stand: 2026-12-14 늑대 배에서 나온 뒤(터짐 그림 없이)
+    /* 늑대 full(배부른 잠)·sleep 은 침대까지 그린 그림이라 방 그림 침대에 겹친다(RM.bed). heavy 는 오른쪽(달아나는 쪽), fall 은 머리가 왼쪽 */
     const wolf = mk(T, { peek: ['wolf_peek', 430, 'left'], whisper: ['wolf_whisper', 210, 'left'], granny: ['wolf_granny', 405, 'left'],
-      run: ['wolf_run', 150, 'right'], sleep: ['wolf_sleep', 190, 'left'], hiccup: ['wolf_hiccup', 430, 'left'], flee: ['wolf_flee', 150, 'right'],
-      jump: ['wolf_jump', 430, 'left'] });
-    const hunter = mk(T, { walk: ['hunter_walk', 290, 'left'], tickle: ['hunter_tickle', 290, 'left'], laugh: ['hunter_laugh', 290, 'left'] });
+      run: ['wolf_run', 150, 'right'], sleep: ['wolf_sleep', 255, 'left'], full: ['wolf_full', 267, 'left'], heavy: ['wolf_heavy', 305, 'right'],
+      fall: ['wolf_fall', 150, 'left'], jump: ['wolf_jump', 430, 'left'] });
+    const hunter = mk(T, { walk: ['hunter_walk', 290, 'left'], scissors: ['hunter_scissors', 290, 'right'], laugh: ['hunter_laugh', 290, 'left'] });
+    const stones = [0, 1, 2].map(() => prop(T, 'stone', 46));   // 돌멩이 더미(옷장 앞 바닥) → 늑대 배로
     T.faces({ hood, mama, granny, wolf, hunter }); // 말하는 인물 얼굴(세로 휴대폰 대사 상자)
     const basket = prop(T, 'basket', 100), bread = prop(T, 'bread', 62), milk = prop(T, 'milk', 105), apple = prop(T, 'apple', 62);
     const frame = prop(T, 'frame', 200);
     widen(T, bread, 96, 96); widen(T, milk, 96, 110); widen(T, apple, 96, 96);
     widen(T, hood, 180, 180);   // 2026-12-08: 끝 장면 다시 약속(세로 .8 배)에서 375 폭 폰 누르는 영역이 79px 이었다 → 발 쪽에 투명 영역(누를 때만 열린다)
 
+    /* ================= 원작 결말(2026-12-14, VISUAL_PLAN.md §15): 놀이·읽어 주기가 함께 쓰는 연출 =================
+       fast(읽어 주기에서 장면이 순식간에 놓이는 중 또는 화면이 꺼진 때)면 움직임 없이 끝 자리만 놓는다 */
+    const quick = () => T.reading() && (T.readInstant() || document.hidden);
+    /* 암전: 무대 위(말풍선·컷 아래)에 검은 막. 삼키는 순간은 보이지 않고 '꿀꺽!' 글자와 소리만 */
+    let blackEl = null;
+    const blackout = (on, word, ms = 380) => {
+      try {
+        const host = document.getElementById('stageWrap') || document.body;
+        if (!blackEl || !blackEl.isConnected) {
+          blackEl = document.createElement('div');
+          blackEl.style.cssText = 'position:absolute;inset:0;z-index:35;background:#140E0A;opacity:0;pointer-events:none;display:grid;place-items:center;transition:opacity .38s ease';
+          const t = document.createElement('div');
+          t.style.cssText = 'color:#F6ECD8;font-weight:900;font-size:clamp(40px,13vmin,120px);letter-spacing:.12em;transform:scale(.6);transition:transform .45s cubic-bezier(.3,1.6,.5,1)';
+          blackEl.appendChild(t); host.appendChild(blackEl);
+        }
+        const t = blackEl.firstChild; if (on) t.textContent = word ? T.tr(word) : '';
+        blackEl.style.transition = `opacity ${ms / 1000}s ease`; void blackEl.offsetWidth;
+        blackEl.style.opacity = on ? '1' : '0'; t.style.transform = on ? 'scale(1)' : 'scale(.6)';
+      } catch (e) { /* 무시 */ }
+      return document.hidden ? Promise.resolve() : sleep(ms + 40);
+    };
+    const roomWolf = look => put(T, wolf, ...(look === 'heavy' ? RM.floor : look === 'fall' ? [RM.floor[0] + 30, RM.floor[1] + 4] : RM.bed), { look, to: look === 'heavy' ? 'right' : 'left' });
+    const putPile = () => stones.forEach((st, i) => put(T, st, ...RM.pile[i]));
+    const pileHot = () => hotRect(T, 95, 435, 195, 125);   // 돌멩이 더미 누르는 자리(가로 폰 약 90px)
+    /* 사냥꾼이 가위로 싹둑 세 번(한 번 누르면 저절로) */
+    const snipSnip = async () => {
+      if (!quick()) await hunter.move(RM.snipX, 510, 450);
+      else hunter.place(RM.snipX, 510);
+      for (let i = 0; i < 3; i++) {
+        sfx('el_scissor_snip', .75); if (quick()) continue;
+        hunter.wiggle(4, 260); wolf.wiggle(2, 260); T.pop(RM.belly[0] - 50 + i * 40, RM.belly[1] - 95 - i * 12, '싹둑!');
+        await sleep(480);
+      }
+    };
+    /* 빨간 모자가 늑대 배(침대 속)에서 폴짝 → 바닥으로 */
+    const hoodOut = async () => {
+      wolf.look('sleep', 'left');   // 배가 꺼진 잠
+      put(T, hood, RM.belly[0], RM.belly[1] + 40, { look: 'joy', to: 'left' });
+      sfx('pop_out', .6); setTimeout(() => sfx('pop_appear', .5), 220);
+      if (quick()) { hood.place(RM.hood, 512); hunter.place(RM.hunter, 510); return; }
+      hunter.move(RM.hunter, 510, 400);
+      hood.pos.animate([{ opacity: 0 }, { opacity: 1 }], 200);
+      T.pop(RM.belly[0] - 30, RM.belly[1] - 170, '폴짝!');
+      if (PV()) see([[RM.hood - 85, RM.hood + 85], [RM.hunter - 93, RM.hunter + 93]], null, 900);   // 세로: 빨간 모자가 내려앉을 자리와 사냥꾼
+      await Promise.all([hood.move(RM.hood, 512, 800, 'ease-in-out'), hood.hop(90, 800)]);
+    };
+    /* 이어서 할머니도 영차 → 바닥(빨간 모자 왼쪽). 다 나오면 서 있는 자세로 */
+    const grannyOut = async () => {
+      put(T, granny, RM.belly[0], RM.belly[1] + 40, { look: 'pop', to: 'left' });
+      sfx('pop_out', .55); setTimeout(() => sfx('pop_appear', .5), 220);
+      if (quick()) { granny.place(RM.granny, 510); granny.look('stand', 'right'); return; }
+      granny.pos.animate([{ opacity: 0 }, { opacity: 1 }], 200);
+      T.pop(RM.belly[0] - 30, RM.belly[1] - 170, '영차!');
+      if (PV()) see([[RM.granny - 60, RM.granny + 60], hood], null, 1000);   // 세로: 할머니가 내려앉을 자리와 빨간 모자
+      await Promise.all([granny.move(RM.granny, 510, 1000, 'ease-in-out'), granny.hop(80, 1000)]);
+      granny.look('stand', 'right');
+    };
+    /* 할머니가 빨간 모자를 꼭: 빨간 모자가 할머니 곁으로 */
+    const hugUp = async () => {
+      hood.turn('left');
+      if (PV()) see([granny, [RM.granny + 115 - 85, RM.granny + 115 + 85]], null, quick() ? 0 : 600);   // 세로: 할머니와 안기는 빨간 모자
+      if (quick()) { hood.place(RM.granny + 115, 512); return; }
+      await hood.move(RM.granny + 115, 512, 500); await Promise.all([hood.hop(24, 380), granny.hop(14, 380)]);
+    };
+    /* 돌멩이 세 개가 늑대 배로 '쏙'(한 번 누르면 저절로) */
+    const fillStones = async () => {
+      hood.look('carry', 'right');
+      for (const [i, st] of stones.entries()) {
+        if (!st.pos.isConnected || st.pos.style.display === 'none') continue;
+        if (quick()) { hide(st); continue; }
+        T.world.appendChild(st.pos);
+        await Promise.all([st.move(RM.belly[0] - 12 + i * 12, RM.belly[1] + 6, 560, 'ease-in'), st.hop(70, 560)]);
+        hide(st); sfx('el_stone_plop', .65); wolf.hop(6, 220); T.pop(RM.belly[0] + 40, RM.belly[1] - 100 - i * 12, '쏙!');
+        await sleep(200);
+      }
+      sfx('el_stone_plop', .5); wolf.look('full', 'left'); hood.look('joy', 'right');
+    };
+    /* 세 사람은 왼쪽으로 물러선다 */
+    const stepBack = () => {
+      const B = RM.back;
+      if (PV()) see([[RM.granny + B - 55, RM.granny + B + 55], [RM.hunter + B - 93, RM.hunter + B + 93]], null, quick() ? 0 : 700);   // 세로: 물러선 세 사람
+      if (quick()) { granny.place(RM.granny + B, 510); hood.place(RM.hood + B, 512); hunter.place(RM.hunter + B, 510); hunter.look('scissors', 'right'); return; }
+      hunter.look('scissors', 'right');
+      return Promise.all([granny.move(RM.granny + B, 510, 600), hood.move(RM.hood + B, 512, 600), hunter.move(RM.hunter + B, 510, 600)]);
+    };
+    /* 깬 늑대가 일어나 휘청 */
+    const wolfWake = () => {
+      roomWolf('heavy'); sfx('whistle_wobble', .5);
+      if (PV()) see([wolf], null, quick() ? 0 : 800);
+      if (!quick()) { wolf.pos.animate([{ opacity: 0 }, { opacity: 1 }], 200); wolf.wiggle(8, 900); }
+    };
+    const wolfWobble = () => { if (!quick()) { wolf.wiggle(10, 800); setTimeout(() => wolf.wiggle(12, 700), 850); } };
+    /* 쿵! 쓰러짐(눈 감고 누운 그림, 상처 없음) */
+    const wolfFall = () => {
+      roomWolf('fall'); sfx('el_big_bonk', .7); setTimeout(() => sfx('thud', .6), 120); elHit(1.6);
+      if (!quick()) { T.shake(); T.pop(RM.floor[0], RM.floor[1] - 150, '쿵!'); }
+    };
+    const cheer = () => {
+      sfx('ding_glock', .55);   // 사냥꾼은 가위 든 자세 그대로(웃는 그림은 머리가 커서 크기가 널뛴다)
+      if (PV()) see([granny, hood, hunter], null, quick() ? 0 : 800);
+      if (!quick()) { T.pop(RM.hood + RM.back, 230, '야호!'); hood.hop(36, 450); granny.hop(20, 450); hunter.hop(16, 450); }
+    };
+
     /* 세로 화면(2026-12-08 사용자 결정 '가로 자리 그대로 + 부드러운 시점 이동', 본보기 elves_shoemaker.js):
        세로에서는 무대 1000×560 의 가운데 폭(viewWidth: 폰 약 430~500)만 보인다. 사건이 바뀔 때 see() 로 카메라를 그쪽으로 옆으로만 옮긴다(확대 1, 무대 끝에 막힐 때만 1.02~1.08).
        가로(meet)에서는 아무것도 하지 않는다 */
     const PV = () => T.viewWidth() < 990;
-    const ALL = [hood, mama, granny, wolf, hunter, frame];   // 할머니 사진 액자도 반만 걸리지 않게
+    const ALL = [hood, mama, granny, wolf, hunter, frame, ...stones];   // 할머니 사진 액자·돌멩이도 반만 걸리지 않게
     const VPAD = 6;
     const spanOf = (it, other = false) => {
       if (Array.isArray(it)) return it;
@@ -343,8 +456,8 @@
     const READ_ACTS = (() => {
       const RP = T.viewWidth() < 990, TY = 336, tr = T.tr;
       const A = { hood, wolf, mama, granny, hunter };
-      const BGKEY = { home: 'kitchen', promise: 'door', path: 'trail', wolf: 'tree', flowers: 'flowers', cottage: 'cottage', bed: 'bed', wardrobe: 'room', hunter: 'room', table: 'table' };
-      const CX = { wolf: 560, bed: RP ? 470 : 590, wardrobe: RP ? 330 : 380, hunter: 620, table: 540 };
+      const BGKEY = { home: 'kitchen', promise: 'door', path: 'trail', wolf: 'tree', flowers: 'flowers', cottage: 'cottage', bed: 'bed', gulp: 'bed', hunter: 'room', stones: 'room', table: 'table' };   // 2026-12-14: 옷장 장면 대신 꿀꺽(침실에서 시작해 암전 뒤 방)·사냥꾼·돌멩이
+      const CX = { wolf: 560, bed: RP ? 470 : 590, gulp: RP ? 470 : 590, hunter: 620, stones: 500, table: 540 };
       const CARDS = { cottage: '', bed: '' };
       const LOOKMAP = { hood: { spin: 'joy', promise: 'joy', flowers: 'pick', hug: 'joy', stand: 'joy', walk: 'walk' }, wolf: { stand: 'jump' } };
       /* 놀이판 자리: [x, y, {look, to, s}] */
@@ -356,14 +469,12 @@
         flowers: { hood: [RP ? 340 : 270, 330, { look: 'pick', to: 'right', s: .75 }] },
         split: { hood: [500, 268, { look: 'pick', to: 'right', s: .62 }], wolf: [-200, 535, { look: 'run', to: 'right' }] },
         cottage: { hood: [470, 366, { look: 'knock', to: 'left', s: .34 }] },
-        wardrobe: { hood: [RP ? 500 : 560, 510, { look: 'surprise', to: 'left' }] },
         table: { granny: [RP ? 625 : 650, 510, { look: 'tea', to: 'left', s: RP ? .8 : 1 }], hood: [RP ? 385 : 400, 510, { look: 'joy', to: 'right', s: RP ? .8 : 1 }], hunter: [RP ? 712 : 770, 510, { look: 'laugh', to: 'left', s: RP ? .8 : 1 }] },   // 2026-12-08 세로 사냥꾼도 .8(크기 일관성), 커진 만큼 오른쪽으로(할머니와 덜 겹치게)
       };
-      const ROOM_WOLF = { jump: [800, 450], sleep: [815, 430], hiccup: [760, 510], flee: [760, 520], _: [815, 440] };
       let key = '', vases = [], packing = null, splitDots = [];
       const rI = () => T.readInstant();
       const nums = s => String(s).split(',').map(Number);
-      const isRoom = () => key === 'wardrobe' || key === 'hunter';
+      const isRoom = () => key === 'room' || key === 'hunter' || key === 'stones';
       const here = a => a.pos.isConnected && a.pos.style.display !== 'none';
       const build = k => {
         key = k; vases = [];
@@ -387,28 +498,34 @@
           ['yellow', 'red', 'blue'].forEach((c, i) => { const v = prop(T, 'vase_' + c, 104); v.color = c; v.bq = []; put(T, v, 380 + i * 120, 535); vases.push(v); });
         }
         if (k === 'table') { put(T, bread, 480, 296); put(T, milk, 555, 296); put(T, apple, 630, 296); }
+        /* 2026-12-14 원작 결말(놀이판과 같은 자리) */
+        if (k === 'gulp') {   // 8장 끝 그대로: 침대 속 늑대 할머니와 놀란 빨간 모자 → 첫 줄에서 암전
+          put(T, frame, FRAME[0], FRAME[1], { s: FRAME[2] }); put(T, wolf, 335, 400, { look: 'granny', to: 'left' }); put(T, hood, 640, 510, { look: 'surprise', to: 'left' });
+          see([wolf, hood], null, 0);
+        }
+        if (k === 'hunter') { roomWolf('full'); put(T, hunter, 1150, 510, { look: 'walk', to: 'left' }); see([[428, 580], [702, 925]], null, 0, { skip: [wolf] }); }
+        if (k === 'stones') {
+          roomWolf('sleep'); putPile();
+          put(T, granny, RM.granny, 510, { look: 'stand', to: 'right' }); put(T, hunter, RM.hunter, 510, { look: 'scissors', to: 'right' }); put(T, hood, RM.hood, 512, { look: 'carry', to: 'right' });
+          see([...stones, hood], null, 0);
+        }
       };
-      const placeRoomWolf = (look, a) => { const [x, y] = ROOM_WOLF[look] || ROOM_WOLF._; a.place(x, y); };
       const walkLooks = a => { let n = 0; const iv = setInterval(() => { n++; a.look(n % 2 ? 'walk2' : 'walk'); }, 350); return () => clearInterval(iv); };
       const actorVerb = (n, a) => (op, spec) => {
         if (op === 'at') {
           let [x, y = 505] = nums(spec); let o = {};
           const f = FIX[key] && FIX[key][n];
           if (f) { [x, y, o] = f; }
-          else if (isRoom() && n === 'wolf') { const [rx, ry] = ROOM_WOLF._; x = rx; y = ry; }
+          else if (isRoom() && n === 'wolf') { roomWolf(a.cur === 'heavy' || a.cur === 'fall' || a.cur === 'sleep' ? a.cur : 'full'); return; }
           else if (isRoom() && n === 'hunter' && x >= 900) x = 1150;
-          else if (isRoom() && n === 'hood') { x = RP ? 500 : 560; y = 510; }
-          if (n === 'hood' && key === 'hunter' && here(a) && !rI()) { return a.move(x, y, 600); }
           put(T, a, x, y, o);
-          if (isRoom() && n === 'wolf' && !f) placeRoomWolf(a.cur, a);
           return;
         }
         if (op === 'look') {
           const k = (LOOKMAP[n] && LOOKMAP[n][spec]) || spec;
           if (n === 'hood' && spec === 'spin') { a.look('joy'); return a.hop(40, 500); }
-          if (n === 'wolf' && isRoom()) { a.look(k); placeRoomWolf(k, a); if (RP && key === 'wardrobe') see([a], k === 'jump' ? [hood] : null, rI() ? 0 : 1100); return; }   // 세로(2026-12-08): 옷장 장면의 벌떡·쿨쿨 늑대 쪽으로(기다리지 않음)
-          if (n === 'wolf' && key === 'hunter' && k === 'flee') { a.look('flee', 'right'); return; }
-          if (n === 'wolf' && k === 'flee') { a.look('flee', 'right'); return; }
+          if (n === 'wolf' && isRoom()) { if (k === 'heavy') return wolfWake(); if (k === 'fall') return wolfFall(); roomWolf(k); return; }   // 방 안 늑대: 침대(full·sleep)·바닥(heavy·fall) 자리
+          if (n === 'hunter' && k === 'scissors') { a.look('scissors', 'right'); if (RP) see([hunter, wolf], null, rI() ? 0 : 700); return; }
           a.look(k); return;
         }
         if (op === 'to') { a.turn(spec); return; }
@@ -417,20 +534,19 @@
         if (op === 'walk') {
           let [x, y = a.y] = nums(spec);
           if (rI()) { a.place(x, y); return; }
-          if (n === 'hood' && isRoom()) { x = 145; y = 495; if (RP && key === 'wardrobe') see([[75, 215]], null, 900); } // 옷장은 놀이판 그림에서 왼쪽 벽에 있다. 세로: 옷장 쪽으로(기다리지 않음)
-          if (n === 'hunter' && isRoom()) x = 600;
+          if (n === 'hunter' && isRoom()) x = RM.hunter;
           if (n === 'wolf') { AudioFX.sfx('whoosh', .6); if (key === 'split') followDots(splitDots); return a.move(x, y === 480 || y === 470 ? 535 - (key === 'split' ? 0 : 15) : y, key === 'split' ? 2400 : 1300, 'ease-in'); }
           const dx = x - a.x;
-          if (n === 'hood' && key !== 'wardrobe') {
+          if (n === 'hood') {
             a.look('walk', dx >= 0 ? 'right' : 'left');
             const stop = walkLooks(a);
             return a.move(x, y, Math.max(600, Math.abs(dx) * 6)).finally(stop);
           }
-          if (n === 'hunter') { a.look('walk', 'left'); return a.move(x, y, 1200).then(() => a.look('tickle')); }
+          if (n === 'hunter') { a.look('walk', 'left'); return a.move(x, y, 1200); }
           return a.move(x, y, 900);
         }
       };
-      const CUTH = { tail: [2600], whisper: [2600], dash: [2400, 'whoosh'], gulp: [2600], granwolf: [2600], jumpup: [2600, 'thud'], hiccup: [2600, 'pop'] }; // 잠자리용: pow 대신 부드러운 소리
+      const CUTH = { tail: [2600], whisper: [2600], dash: [2400, 'whoosh'], gulp: [2600], granwolf: [2600], jumpup: [2600, 'thud'], snip: [2600, 'pop_out'], stones: [2600, 'tiptoe_pizz'] }; // 잠자리용: pow 대신 부드러운 소리
       const acts = {
         set(k) {
           if (rI()) { build(k); return; }
@@ -470,21 +586,14 @@
         vases() { },
         door(op) { if (op === 'knock') return (async () => { for (let k = 0; k < 3; k++) { hood.hop(8, 200); lyHop('bird', 6, 250); await sleep(260); } })(); },
         window(op) { if (op === 'knock') knock(T); },
-        wardrobe(op) {
-          if (op === 'in') { // 옷장 속으로 쏙
-            hood.look('hide'); AudioFX.sfx('door') || AudioFX.sfx('creak');
-            hood.pos.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' });
-            if (RP) sleep(400).then(() => { if (key === 'wardrobe') see([wolf], null, rI() ? 0 : 1100); });   // 세로(2026-12-08): '늑대는 두리번두리번' 쪽으로(기다리지 않음)
-            return sleep(400);
-          }
-          if (op === 'out') { // 옷장에서 살그머니
-            put(T, hood, 145, 495, { look: 'hide', to: 'left' });
-            AudioFX.sfx('door') || AudioFX.sfx('creak');
-            hood.pos.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350 });
-            return sleep(450).then(() => hood.look('joy'));
-          }
-        },
-        wolf_tickle() { },
+        /* 원작 결말(2026-12-14): 암전·방·가위·안기·돌·물러서기·기뻐하기. 화면이 꺼지면 움직임 없이 끝 자리만(quick) */
+        blackout(op, word) { const on = op === 'in'; if (on) elHit(1.6); return blackout(on, on ? word : '', on ? 380 : 600); },
+        room(look) { key = 'room'; scene('room', 620); hide(hood); roomWolf(look || 'full'); see([wolf], null, 0); },
+        snip() { return snipSnip(); },
+        hug() { return hugUp(); },
+        stones(op) { if (op === 'fill') { if (RP) see([wolf], null, rI() ? 0 : 700); return fillStones(); } },
+        back() { return stepBack(); },
+        cheer() { cheer(); },
         snacks(op) {
           if (op !== 'share') return;
           const plan = [[bread, granny], [milk, hood], [apple, hunter]];
@@ -503,30 +612,22 @@
           else if (n === 'ding') AudioFX.ding && AudioFX.ding();
           else popSfx(T);
         },
-        pop(spec) { const a = String(spec).split(','); T.pop(+a[0], +a[1], tr(a.slice(2).join(',')), a.slice(2).join(',') === '쿨쿨…' ? '#5C6BC0' : undefined); },
+        pop(spec) { const a = String(spec).split(','); T.pop(+a[0], +a[1], tr(a.slice(2).join(',')), ['쿨쿨…', '드르렁…'].includes(a.slice(2).join(',')) ? '#5C6BC0' : undefined); },
       };
       Object.keys(A).forEach(n => { acts[n] = actorVerb(n, A[n]); });
-      /* 이름이 겹치는 동사: wolf:tickle / granny:pop 은 배우 동사에 얹는다 */
+      /* 이름이 겹치는 동사: wolf:wobble·wolf:fall / granny:out / hood:out 은 배우 동사에 얹는다(2026-12-14) */
       const wv = acts.wolf; acts.wolf = (op, spec) => {
-        if (op === 'tickle') {
-          return (async () => { for (let i = 1; i <= 5; i++) { wolf.wiggle(6 + i * 2, 260); hunter.hop(12, 260); popSfx(T); await sleep(330); } })();
-        }
+        if (op === 'wobble') { wolfWobble(); return; }
+        if (op === 'fall') { if (quick()) wolfFall(); else setTimeout(wolfFall, 1900); return; }   // '쿵!' 낭독에 맞춰(기다리지 않음)
         return wv(op, spec);
       };
-      const gv = acts.granny; acts.granny = (op, spec) => {
-        if (op === 'pop') { // 딸꾹! → 할머니가 퐁
-          hunter.look('laugh'); wolf.look('hiccup'); wolf.place(...ROOM_WOLF.hiccup);
-          put(T, granny, 900, 510, { look: 'pop', to: 'left' }); T.pop(760, 160, '딸꾹!');
-          return granny.move(660, 510, 500).then(() => granny.hop(40, 450));
-        }
-        return gv(op, spec);
-      };
-      const hv = acts.hood; acts.hood = (op, spec) => (op === 'on' ? popSfx(T) : hv(op, spec));
+      const gv = acts.granny; acts.granny = (op, spec) => (op === 'out' ? grannyOut() : gv(op, spec));
+      const hv = acts.hood; acts.hood = (op, spec) => (op === 'on' ? popSfx(T) : op === 'out' ? hoodOut() : hv(op, spec));
       /* cam:snap:x,y,z 는 콜론으로 잘려 cam('snap','480,310,2.2') 로 온다. cam:wide / cam:620 */
       acts.cam = (a, spec) => {
         if (a === 'snap') { const [x, y, z] = nums(spec); camSnap(x, !(T.viewWidth() < 990) && z > 1.3 ? 300 : y, (T.viewWidth() < 990) ? z : Math.min(z, 1.3)); return; }
         if (a === 'wide') { if (key === 'cottage') return; camSnap(RP ? (CX[key] || 500) : 500, 280, 1); return; }
-        const x = +a; if (RP && key === 'hunter' && here(wolf)) { see([[428, 580], wolf], null, 0); return; }   // 세로(2026-12-08): 창문과 코 고는 늑대를 한 화면에
+        const x = +a; if (RP && key === 'hunter' && here(wolf)) { see([[428, 580], [702, 925]], null, 0, { skip: [wolf] }); return; }   // 세로(2026-12-08): 창문과 코 고는 늑대를 한 화면에
         if (!isNaN(x)) camSnap(RP ? x : 500, 280, 1);
       };
       acts.vases = () => { };
@@ -545,14 +646,14 @@
       READ_ACTS.animal = (n, v) => { try { if (!T.readInstant()) AudioFX.animal(n, +v || .4); } catch (e) { /* 무시 */ } return null; };
     }
     if (T.reading()) intro.go(300); // 시작 음악 (읽어 주기)
-    /* 살금살금 변주(2026-11-21): 늑대가 할머니 집에 먼저 간 때부터 옷장에 숨을 때까지. 놀이는 장면 카드 이름으로, 읽어 주기는 세트 이름(set:<키>)으로 고른다
+    /* 살금살금 변주(2026-11-21, 2026-12-14 원작 결말): 늑대가 할머니 집에 먼저 간 때부터 빨간 모자를 삼킬 때까지와 돌멩이 장면. 놀이는 장면 카드 이름으로, 읽어 주기는 세트 이름(set:<키>)으로 고른다
        (읽어 주기 장면 이름은 놀이와 달라 둘 다 본다. 이름 없는 넘김('')은 지금 곡 그대로) */
     {
-      const TENSE = ['늑대가 먼저', '이상해요', '옷장으로!'], CALM = ['심부름', '약속', '숲길', '늑대', '꽃밭', '사냥꾼', '차 마시기'];
+      const TENSE = ['늑대가 먼저', '이상해요', '꿀꺽!', '돌멩이'], CALM = ['심부름', '약속', '숲길', '늑대', '꽃밭', '사냥꾼', '차 마시기'];   // 2026-12-14: 옷장 대신 꿀꺽!(암전), 돌멩이는 살금살금
       const has = (L, x) => L.some(k => k === x || (T.tr && T.tr(k) === x));
       const sc2 = T.sceneCard; T.sceneCard = function (label, ...a) { try { const l = String(label || ''); if (has(TENSE, l)) elFor('el_red_hood_tense'); else if (has(CALM, l)) elFor(EL_MAIN); } catch (e) { /* 무시 */ } return sc2.call(this, label, ...a); };
       if (READ_ACTS && typeof READ_ACTS === 'object' && typeof READ_ACTS.set === 'function') {
-        const set0 = READ_ACTS.set, TK = ['split', 'cottage', 'bed', 'wardrobe'];
+        const set0 = READ_ACTS.set, TK = ['split', 'cottage', 'bed', 'gulp', 'stones'];
         READ_ACTS.set = function (k, ...a) { try { if (TK.includes(k)) elFor('el_red_hood_tense'); else if (k === 'hunter' || k === 'table' || k === 'home' || k === 'promise' || k === 'path' || k === 'wolf' || k === 'flowers') elFor(EL_MAIN); } catch (e) { /* 무시 */ } return set0.call(this, k, ...a); };
       }
     }
@@ -754,64 +855,67 @@
     hood.look('surprise'); hood.hop(30, 350);
     await say('빨간 모자는 깜짝 놀랐어요. 이 사람은 할머니가 아니에요!');
 
-    /* --- 9. 옷장으로! --- */
-    await T.cutImage([{ src: cutSrc('jumpup'), sfx: 'surprise_sting', hold: 2600 }], { hold: 2600 });
-    await T.sceneCard('옷장으로!', () => {
-      scene('room', P ? 330 : 380);   // 세로: 옷장(40~255)이 화면 안에 온전히 들어오게 (2026-10-22)
-      put(T, hood, P ? 500 : 560, 510, { look: 'surprise', to: 'left' });
-      put(T, wolf, 800, 450, { look: 'jump', to: 'left' });
-      see([wolf], [hood], 0);   // 세로(2026-12-08): '늑대가 벌떡 일어났어요!' 때 늑대가 보이게 늑대 쪽에서 시작
-    }, hood.pos);
-    const wardrobeHot = hotRect(T, 40, 125, 215, 345);
-    if (P) { await sleep(600); sleep(400).then(() => see([[90, 255], hood], null, 1200)); }   // 벌떡 일어난 늑대를 잠깐 보이고, 안내 '늑대가 벌떡 일어났어요!' 첫 마디 동안 옷장 쪽으로 옮긴다(누르는 옷장은 안내 1.6초 안에 화면에 들어온다)
-    await T.ask('늑대가 벌떡 일어났어요! 빨간 모자야, 어서 숨어요! 옷장을 톡!', () => T.tap(wardrobeHot, { prompt: '옷장을 톡! 쏙 숨어요.' }));
-    wardrobeHot.remove();
-    await hood.move(145, 495, 650); hood.look('hide'); await sleep(250);
-    AudioFX.sfx('door') || AudioFX.sfx('creak');
-    hood.pos.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' });
-    await sleep(450);
-    if (P) see([wolf], null, 1100);   // 세로: 두리번거리는 늑대 쪽으로
-    await say('빨간 모자는 옷장 속으로 쏙! 늑대는 두리번두리번 찾았지만 보이지 않았어요.');
-    wolf.look('peek', 'left'); wolf.wiggle(8, 500); await sleep(900);
-    put(T, wolf, 815, 430, { look: 'sleep', to: 'left' }); // 침대 위
-    await (P ? see([wolf], null, 700) : T.camTo(640, 280, 1, 700));   // 세로: 침대 위 늑대가 오른쪽 끝에 잘리지 않게(가로는 그대로)
-    sfx('sleepy_tuba', .5);
-    await say('할머니를 먹어서 배가 불렀던 늑대는 스르르 눈이 감겼어요. 쿨쿨…');
-    T.pop(760, 300, '쿨쿨…', '#5C6BC0');
+    /* --- 9. 꿀꺽! (2026-12-14 원작 결말, VISUAL_PLAN.md §15) ---
+       옷장에 숨던 장면 대신 늑대가 빨간 모자도 삼킨다. 삼키는 순간은 보이지 않게: 덤벼드는 컷 → 암전 + '꿀꺽!' → 밝아지면 배가 빵빵한 늑대가 침대에서 코를 곤다 */
+    await T.cutImage([{ src: cutSrc('jumpup'), sfx: 'surprise_sting', hold: 2200 }], { hold: 2200 });
+    elFor('el_red_hood_tense');
+    await blackout(true, '꿀꺽!');
+    sfx('gulp', .75); setTimeout(() => sfx('whistle_down', .5), 500); elHit(1.6);
+    await say('늑대가 벌떡 일어나 빨간 모자도 꿀꺽 삼켜 버렸어요!');
+    scene('room', 620); hide(hood); roomWolf('full'); see([wolf], null, 0);
+    await blackout(false, '', 600);
+    sfx('el_snore', .55); T.pop(760, 250, '드르렁…', '#5C6BC0');
+    await say('배가 빵빵해진 늑대는 침대에 누워 드르렁드르렁 코를 골았어요.');
+    sfx('sleepy_tuba', .45); await sleep(300);
 
-    /* --- 10. 사냥꾼 --- */
-    await T.sceneCard('사냥꾼', () => { pan(620); see([[428, 580], wolf], null, 0); }, wolf.pos);   // 세로(2026-12-08): 창문과 코 고는 늑대를 한 화면에(620 은 늑대 오른쪽이 잘렸다)
+    /* --- 10. 사냥꾼: 창문 톡 → 사냥꾼이 들어와 가위로 싹둑(사냥꾼 톡) → 빨간 모자·할머니가 나온다 --- */
+    await T.sceneCard('사냥꾼', () => { pan(620); see([[428, 580], [702, 925]], null, 0, { skip: [wolf] }); }, wolf.pos);   // 세로(2026-12-08): 창문과 코 고는 늑대를 한 화면에
     const windowHot = P ? hotRect(T, 428, 140, 152, 170) : hotRect(T, 420, 140, 160, 170);   // 세로: 코 고는 늑대와 함께 볼 때 왼쪽 끝 2단위가 화면 밖이라 8 좁힘(화면 약 124px)
+    sfx('el_snore', .45);
     await T.ask('창밖으로 지나가던 사냥꾼이 코 고는 소리를 들었어요. 창문을 톡톡 두드려 봐요!', () => T.tap(windowHot, { prompt: '창문을 톡!' }));
     windowHot.remove();
     knock(T); T.pop(500, 120, '똑똑!');
     put(T, hunter, 1150, 510, { look: 'walk', to: 'left' });
     await say('"이상한 코골이네? 할머니 댁에 무슨 일이 있나?" 사냥꾼이 방 안으로 들어왔어요.');
-    await hunter.move(600, 510, 1200);
-    hunter.look('tickle');
-    await say('"늑대잖아! 이럴 땐 간질간질 간지럼이 최고지!"');
-    /* 한 번 누르면 간지럼은 저절로 이어진다(2026-11-24 아스트라 B) */
-    await T.ask('늑대를 톡 눌러 봐요. 사냥꾼이 간질간질 간지럼을 태워요!', () => T.tap(live(wolf), { prompt: '늑대를 톡 눌러 봐요. 사냥꾼이 간질간질 간지럼을 태워요!' }));
-    for (let i = 1; i <= 5; i++) {
-      try { AudioFX.countBeat && AudioFX.countBeat(i); } catch (e) { /* 무시 */ }
-      wolf.wiggle(6 + i * 2, 260); hunter.hop(12, 260); sfx('marimba_' + i, .6) || popSfx(T); // 간지럼 한 번에 한 음
-      T.pop(780, 300 - i * 6, ['킥', '킥킥', '키득', '하하', '꺄르르!'][i - 1] || '킥');
-      if (i < 5) await sleep(450);
-    }
-    await T.cutImage([{ src: cutSrc('hiccup'), sfx: 'pop', hold: 2600 }], { hold: 2600 });
-    hunter.look('laugh');
-    wolf.look('hiccup'); wolf.place(760, 510);
-    put(T, granny, 900, 510, { look: 'pop', to: 'left' });
-    AudioFX.sfx('pop'); T.pop(760, 160, '딸꾹!');
-    setTimeout(() => sfx('pop_appear', .6), 500); // 딸꾹 뒤에 퐁!
-    await granny.move(660, 510, 500); granny.hop(40, 450);
-    await say('늑대가 딸꾹! 하자 할머니가 퐁! 하고 튀어나왔어요. 할머니는 다치지 않고 멀쩡했어요!');
-    await say('늑대는 깜짝 놀라서 "걸음아 날 살려라~" 하고 창밖으로 달아났어요.');
-    wolf.look('flee', 'right'); wolf.place(760, 520);
-    sfx('zip_away', .6);
-    await wolf.move(1250, 520, 1300, 'ease-in');
-    hide(wolf);
-    await say('빨간 모자도 옷장에서 살그머니 나왔어요. "할머니!"');
+    await hunter.move(RM.hunter, 510, 1200);
+    hunter.look('scissors', 'right');   // 침대 속 늑대 쪽(오른쪽)을 본다
+    if (P) see([hunter, wolf], null, 700);
+    await say('"늑대잖아! 배가 이렇게 불룩한 걸 보니, 할머니를 삼켰구나!"');
+    /* 한 번 누르면 싹둑 세 번은 저절로(사냥꾼이 자른다, 아이는 사냥꾼을 누른다) */
+    await T.ask('사냥꾼 아저씨를 톡! 커다란 가위로 늑대 배를 싹둑싹둑 잘라요.', () => T.tap(live(hunter), { prompt: '사냥꾼 아저씨를 톡! 커다란 가위로 늑대 배를 싹둑싹둑 잘라요.' }));
+    hunter.pos.style.pointerEvents = 'none';
+    await Promise.all([snipSnip(), say('사냥꾼은 커다란 가위로 늑대 배를 싹둑싹둑 잘랐어요.')]);
+    await T.cutImage([{ src: cutSrc('snip'), sfx: 'pop_out', hold: 2600 }], { hold: 2600 });
+    await Promise.all([hoodOut(), say('그러자 빨간 모자가 폴짝 뛰어나왔어요!')]);
+    hood.turn('right');   // 사냥꾼 아저씨를 본다
+    await say('"아, 무서웠어요! 늑대 배 속은 정말 깜깜했어요!"');
+    await Promise.all([grannyOut(), say('이어서 할머니도 영차, 밖으로 나왔어요. 둘 다 다친 데 없이 멀쩡했어요!')]);
+    await Promise.all([hugUp(), say('"아이고, 우리 강아지!" 할머니는 빨간 모자를 꼭 끌어안았어요.')]);
+
+    /* --- 10-4. 돌멩이: 빨간 모자가 돌을 가져온다 → 돌멩이 톡(세 개가 저절로 배에 쏙) → 깬 늑대가 쿵 --- */
+    await T.sceneCard('돌멩이', () => {
+      scene('room', 500); roomWolf('sleep'); putPile();
+      put(T, granny, RM.granny, 510, { look: 'stand', to: 'right' });
+      put(T, hunter, RM.hunter, 510, { look: 'scissors', to: 'right' });
+      put(T, hood, RM.hood, 512, { look: 'carry', to: 'right' });
+      see([...stones, hood], null, 0);
+    }, hood.pos);
+    sfx('tiptoe_pizz', .55);
+    await say('빨간 모자는 얼른 밖에서 커다란 돌멩이를 가져왔어요.');
+    const stoneHot = pileHot();
+    await T.ask('돌멩이를 톡! 늑대 배에 쏙쏙 채워 넣어요.', () => T.tap(stoneHot, { prompt: '돌멩이를 톡! 늑대 배에 쏙쏙 채워 넣어요.' }));
+    stoneHot.remove();
+    await T.cutImage([{ src: cutSrc('stones'), sfx: 'tiptoe_pizz', hold: 2600 }], { hold: 2600 });
+    if (P) see([wolf], null, 700);   // 세로: 돌이 들어가는 늑대 배 쪽
+    await fillStones();
+    await stepBack();
+    wolfWake();
+    await say('잠에서 깬 늑대가 벌떡 일어나 달아나려고 했어요.');
+    wolfWobble();
+    await say('"어이쿠, 배가 왜 이렇게 무겁지?"');
+    await Promise.all([say('돌멩이가 너무 무거워서 늑대는 쿵! 쓰러졌어요. 그러고는 다시는 일어나지 못했어요.'), sleep(1900).then(wolfFall)]);   // '쿵!' 소리에 맞춰 쓰러진다(말 다음 행동)
+    elFor(EL_MAIN); cheer();
+    await say('빨간 모자와 할머니와 사냥꾼은 모두 기뻐했어요.');
 
     /* --- 11. 차 마시기 --- */
     await T.sceneCard('차 마시기', () => {
@@ -820,7 +924,9 @@
       put(T, hood, P ? 385 : 400, 510, { look: 'joy', to: 'right', s: P ? .8 : 1 });
       put(T, bread, 480, 296); put(T, milk, 555, 296); put(T, apple, 630, 296); // 그림 속 식탁 윗면
       [bread, milk, apple].forEach(a => T.world.appendChild(a.pos));
+      put(T, hunter, P ? 712 : 770, 510, { look: 'laugh', to: 'left', s: P ? .8 : 1 });   // 2026-12-14: 카드 안에서 놓는다(아래 첫 줄 동안 사냥꾼이 없던 것)
     }, granny.pos);
+    await say('이제 안심한 세 사람은 침대 곁에서 식탁으로 자리를 옮겼어요.');   // 읽어 주기 장면 잇기 줄을 놀이에도(2026-12-14)
     let askG3 = '할머니 집 식탁에서 모두 함께 차를 마셔요. 바구니 속 간식을 한 가지씩 나눠 줘요!'; // 안내는 첫 번째 누름에만 (T.ask)
     const askOnce3 = f => { const g = askG3; askG3 = null; return g ? T.ask(g, f) : f(); };
     const share = [[bread, granny, '할머니!', '빵은 할머니께 톡!'], [milk, hood, '빨간 모자!', '우유는 빨간 모자 톡!'], [apple, hunter, '아저씨!', '사과는 사냥꾼 아저씨 톡!']];
@@ -833,6 +939,7 @@
       who.hop(20, 300);
     }
     await say('"모두 고마워요!" 할머니는 활짝 웃었어요.');
+    await say('"엄마 말을 안 들어서 큰일 날 뻔했어요." 빨간 모자는 고개를 푹 숙였어요.');   // 읽어 주기 인물 대사를 놀이에도(2026-12-14)
     await say('"이제 약속을 꼭 지킬게요. 길에서 벗어나지 않고, 모르는 사람과는 이야기하지 않을래요."');
     await T.tap(live(hood), { prompt: '빨간 모자를 톡! 다시 약속해요.' });
     popSfx(T); T.pop(hood.x, 200, '약속!');

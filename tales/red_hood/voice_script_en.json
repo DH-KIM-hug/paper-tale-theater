@@ -191,16 +191,26 @@
    "en": "Red Hood was surprised. This is not Grandmother!"
   },
   {
-   "text": "늑대가 벌떡 일어났어요! 빨간 모자야, 어서 숨어요! 옷장을 톡!",
-   "en": "The wolf jumped up! Red Hood, hide quickly! Tap the wardrobe!"
+   "text": "늑대가 벌떡 일어나 빨간 모자도 꿀꺽 삼켜 버렸어요!",
+   "en": "The wolf leaped out of bed and gulped down Red Hood too!",
+   "segs": [
+    [
+     "nar",
+     "The wolf leaped out of bed and gulped down Red Hood too!",
+     null,
+     "=[tense, urgent] The wolf leaped out of bed [gasps] and gulped down Red Hood too!"
+    ]
+   ]
   },
   {
-   "text": "빨간 모자는 옷장 속으로 쏙! 늑대는 두리번두리번 찾았지만 보이지 않았어요.",
-   "en": "Red Hood slipped into the wardrobe! The wolf looked all around but could not see her."
-  },
-  {
-   "text": "할머니를 먹어서 배가 불렀던 늑대는 스르르 눈이 감겼어요. 쿨쿨…",
-   "en": "The wolf was full from eating Grandmother, and his eyes slowly closed. Zzz..."
+   "text": "배가 빵빵해진 늑대는 침대에 누워 드르렁드르렁 코를 골았어요.",
+   "en": "With a big, full belly, the wolf lay back in bed and snored. Snore, snore!",
+   "segs": [
+    [
+     "nar",
+     "With a big, full belly, the wolf lay back in bed and snored. Snore, snore!"
+    ]
+   ]
   },
   {
    "text": "창밖으로 지나가던 사냥꾼이 코 고는 소리를 들었어요. 창문을 톡톡 두드려 봐요!",
@@ -221,50 +231,156 @@
    ]
   },
   {
-   "text": "\"늑대잖아! 이럴 땐 간질간질 간지럼이 최고지!\"",
-   "en": "It's a wolf! Tickling is the best!",
+   "text": "\"늑대잖아! 배가 이렇게 불룩한 걸 보니, 할머니를 삼켰구나!\"",
+   "en": "It's the wolf! Look at that big belly. He swallowed Grandmother!",
    "segs": [
     [
      "hunter",
-     "It's a wolf! Tickling is the best!"
+     "It's the wolf! Look at that big belly. He swallowed Grandmother!",
+     null,
+     "=[alarmed] It's the wolf! [suspicious] Look at that big belly. [angry] He swallowed Grandmother!"
     ]
    ]
   },
   {
-   "text": "늑대가 딸꾹! 하자 할머니가 퐁! 하고 튀어나왔어요. 할머니는 다치지 않고 멀쩡했어요!",
-   "en": "The wolf hiccupped, hic! and Grandmother popped out, pop! Grandmother was not hurt at all!"
-  },
-  {
-   "text": "늑대는 깜짝 놀라서 \"걸음아 날 살려라~\" 하고 창밖으로 달아났어요.",
-   "en": "The wolf was so scared! \"Run, run, run!\" he yelled, and he ran out the window.",
+   "text": "사냥꾼 아저씨를 톡! 커다란 가위로 늑대 배를 싹둑싹둑 잘라요.",
+   "en": "Tap the hunter! He cuts the wolf's belly with big scissors. Snip, snip!",
    "segs": [
     [
      "nar",
-     "The wolf was so scared!"
-    ],
-    [
-     "wolf",
-     "Run, run, run!",
-     "normal"
-    ],
-    [
-     "nar",
-     "he yelled, and he ran out the window."
+     "Tap the hunter! He cuts the wolf's belly with big scissors. Snip, snip!"
     ]
    ]
   },
   {
-   "text": "빨간 모자도 옷장에서 살그머니 나왔어요. \"할머니!\"",
-   "en": "Red Hood crept out of the wardrobe too. Grandma!",
+   "text": "사냥꾼은 커다란 가위로 늑대 배를 싹둑싹둑 잘랐어요.",
+   "en": "The hunter took his big scissors. Snip, snip went the wolf's belly.",
    "segs": [
     [
      "nar",
-     "Red Hood crept out of the wardrobe too."
-    ],
+     "The hunter took his big scissors. Snip, snip went the wolf's belly."
+    ]
+   ]
+  },
+  {
+   "text": "그러자 빨간 모자가 폴짝 뛰어나왔어요!",
+   "en": "Out jumped Red Hood!",
+   "segs": [
+    [
+     "nar",
+     "Out jumped Red Hood!"
+    ]
+   ]
+  },
+  {
+   "text": "\"아, 무서웠어요! 늑대 배 속은 정말 깜깜했어요!\"",
+   "en": "Oh, I was so scared! It was so dark inside the wolf!",
+   "segs": [
     [
      "hood",
-     "Grandma!",
-     "happy"
+     "Oh, I was so scared! It was so dark inside the wolf!",
+     null,
+     "=[trembling, breathless] Oh, I was so scared! [shaky] It was so dark inside the wolf!"
+    ]
+   ]
+  },
+  {
+   "text": "이어서 할머니도 영차, 밖으로 나왔어요. 둘 다 다친 데 없이 멀쩡했어요!",
+   "en": "Then Grandmother climbed out too. Heave-ho! They were both safe and sound!",
+   "segs": [
+    [
+     "nar",
+     "Then Grandmother climbed out too. Heave-ho! They were both safe and sound!"
+    ]
+   ]
+  },
+  {
+   "text": "\"아이고, 우리 강아지!\" 할머니는 빨간 모자를 꼭 끌어안았어요.",
+   "en": "\"Oh, my sweet little one!\" Grandmother hugged Red Hood tight.",
+   "segs": [
+    [
+     "granny",
+     "Oh, my sweet little one!"
+    ],
+    [
+     "nar",
+     "Grandmother hugged Red Hood tight."
+    ]
+   ]
+  },
+  {
+   "text": "빨간 모자는 얼른 밖에서 커다란 돌멩이를 가져왔어요.",
+   "en": "Red Hood quickly brought big stones from outside.",
+   "segs": [
+    [
+     "nar",
+     "Red Hood quickly brought big stones from outside."
+    ]
+   ]
+  },
+  {
+   "text": "돌멩이를 톡! 늑대 배에 쏙쏙 채워 넣어요.",
+   "en": "Tap the stones! Fill the wolf's belly. Plop, plop!",
+   "segs": [
+    [
+     "nar",
+     "Tap the stones! Fill the wolf's belly. Plop, plop!"
+    ]
+   ]
+  },
+  {
+   "text": "잠에서 깬 늑대가 벌떡 일어나 달아나려고 했어요.",
+   "en": "The wolf woke up. He jumped up and tried to run away.",
+   "segs": [
+    [
+     "nar",
+     "The wolf woke up. He jumped up and tried to run away."
+    ]
+   ]
+  },
+  {
+   "text": "\"어이쿠, 배가 왜 이렇게 무겁지?\"",
+   "en": "Oof! Why is my belly so heavy?",
+   "segs": [
+    [
+     "wolf",
+     "Oof! Why is my belly so heavy?",
+     null,
+     "=[groaning] Oof! [growling, annoyed] Why is my belly so heavy?"
+    ]
+   ]
+  },
+  {
+   "text": "돌멩이가 너무 무거워서 늑대는 쿵! 쓰러졌어요. 그러고는 다시는 일어나지 못했어요.",
+   "en": "The stones were too heavy. Thud! The wolf fell down, and he never got up again.",
+   "segs": [
+    [
+     "nar",
+     "The stones were too heavy. Thud! The wolf fell down, and he never got up again.",
+     null,
+     "=[tense] The stones were too heavy. [loud] Thud! The wolf fell down, [slow, solemn] and he never got up again."
+    ]
+   ]
+  },
+  {
+   "text": "빨간 모자와 할머니와 사냥꾼은 모두 기뻐했어요.",
+   "en": "Red Hood, Grandmother and the hunter were all so happy.",
+   "segs": [
+    [
+     "nar",
+     "Red Hood, Grandmother and the hunter were all so happy."
+    ]
+   ]
+  },
+  {
+   "text": "이제 안심한 세 사람은 침대 곁에서 식탁으로 자리를 옮겼어요.",
+   "en": "Now they were safe. The three of them moved to the table.",
+   "segs": [
+    [
+     "nar",
+     "Now they were safe. The three of them moved to the table.",
+     null,
+     "[calm, warm storytelling]"
     ]
    ]
   },
@@ -283,6 +399,21 @@
     [
      "nar",
      "Grandmother smiled brightly."
+    ]
+   ]
+  },
+  {
+   "text": "\"엄마 말을 안 들어서 큰일 날 뻔했어요.\" 빨간 모자는 고개를 푹 숙였어요.",
+   "en": "\"I didn't listen to Mother, and I almost got into big trouble.\" Red Hood hung her head low.",
+   "segs": [
+    [
+     "hood",
+     "I didn't listen to Mother, and I almost got into big trouble.",
+     "happy"
+    ],
+    [
+     "nar",
+     "Red Hood hung her head low."
     ]
    ]
   },
@@ -412,16 +543,8 @@
    "en": "Tap the odd part of the face!"
   },
   {
-   "text": "옷장을 톡! 쏙 숨어요.",
-   "en": "Tap the wardrobe! Pop in and hide."
-  },
-  {
    "text": "창문을 톡!",
    "en": "Tap the window!"
-  },
-  {
-   "text": "늑대를 톡 눌러 봐요. 사냥꾼이 간질간질 간지럼을 태워요!",
-   "en": "Tap the wolf. The hunter tickles him, tickle tickle!"
   },
   {
    "text": "간식을 톡! 한 사람씩 나눠 줘요.",
@@ -471,7 +594,6 @@
  "ui": {
   "할머니 댁 가는 숲길": "The Forest Path to Grandma's House",
   "긴 입!": "Long mouth!",
-  "꺄르르!": "Giggle!",
   "꽃밭": "Flower Field",
   "넷!": "Four!",
   "노란": "Yellow",
@@ -480,7 +602,6 @@
   "늑대가 먼저": "The wolf is first",
   "다섯!": "Five!",
   "둘!": "Two!",
-  "딸꾹!": "Hic!",
   "똑!": "Knock!",
   "똑똑!": "Knock, knock!",
   "빨간": "Red",
@@ -496,16 +617,22 @@
   "약속!": "Promise!",
   "약속을 꼭 지켜요": "Keep your promise",
   "여섯!": "Six!",
-  "옷장으로!": "Into the wardrobe!",
   "이상해요": "Something is odd",
   "차 마시기": "Tea time",
   "쿨쿨…": "Zzz...",
-  "키득": "Hee",
-  "킥": "Heh",
-  "킥킥": "Hee hee",
   "파란": "Blue",
   "하나!": "One!",
-  "하하": "Ha ha",
-  "할머니!": "Grandma!"
+  "할머니!": "Grandma!",
+  "꿀꺽!": "Gulp!",
+  "드르렁…": "Snore...",
+  "싹둑!": "Snip!",
+  "폴짝!": "Hop!",
+  "영차!": "Heave-ho!",
+  "돌멩이": "Stones",
+  "쏙!": "Plop!",
+  "쿵!": "Thud!",
+  "휘청": "Wobble",
+  "어흥!": "Roar!",
+  "야호!": "Hooray!"
  }
 }
