@@ -418,7 +418,7 @@
 | 배역 | 한국어 목소리 | 영어 목소리 | 모델 | 안정성 / 유사도 / 스타일 | 연기 지시 |
 |---|---|---|---|---|---|
 | `nar` | Lily | Lily | eleven_v4 | 0.5 / 0.75 / 0.35 | 사용 |
-| `child` | Bholu(`5krdMT`, 한국어만, 2026-12-14 사용자 결정, 녹음 직후 음 높이 -2반음 낮춤: voice_script_el.json 의 `pitch.child`, gen_tale.py 가 적용) | Hopsi(`voices_en` 로 그대로 둠, 영어는 아직 안 바꿈) | eleven_v4 | 0.45 / 0.75 / 0.4 | 사용 |
+| `child` | Bholu(`5krdMT`, 한국어만, 2026-12-14 사용자 결정, 녹음 직후 음 높이 -2반음 낮춤: voice_script_el.json 의 `pitch.child`, gen_tale.py 가 적용) | Bholu(`voices_en`, 2026-12-14 사용자 결정, 한국어와 같은 -2반음: `pitch_en.child`) | eleven_v4 | 0.45 / 0.75 / 0.4 | 사용 |
 | `red` | `n7Wi4g` | `n7Wi4g` | eleven_v4 | 0.4 / 0.75 / 0.45 | 사용 |
 | `police` | `c6SfcY` | `c6SfcY` | eleven_v4 | 0.4 / 0.75 / 0.45 | 사용 |
 | `fire` | Bella | Bella | eleven_v4 | 0.4 / 0.75 / 0.45 | 사용 |

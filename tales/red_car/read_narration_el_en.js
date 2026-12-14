@@ -30,7 +30,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "어! 나비다!": {
   "t": "Oh! A butterfly!",
-  "c": "audio/el/red_car/en/child_a5b895cb15.mp3"
+  "c": "audio/el/red_car/en/child_6c78623f1b.mp3"
  },
  "나비가 팔랑팔랑 날아가자, 이현이는 폴짝폴짝 따라갔어요.": {
   "t": "The butterfly fluttered away, flutter, flutter, and Ihyun went hopping after it, hop, hop.",
@@ -54,7 +54,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "잉잉, 내 빨간 자동차 어디 갔지?": {
   "t": "Boo-hoo, where did my red car go?",
-  "c": "audio/el/red_car/en/child_93c308c9f4.mp3"
+  "c": "audio/el/red_car/en/child_f322f807c5.mp3"
  },
  "이현이가 떠난 자리에 빨간 자동차만 혼자 남았어요.": {
   "t": "Ihyun went away. The red car was all alone on the grass.",
@@ -274,11 +274,11 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "와아! 내 빨간 자동차다!": {
   "t": "Wow! My red car!",
-  "c": "audio/el/red_car/en/child_5840581374.mp3"
+  "c": "audio/el/red_car/en/child_0166c9c26b.mp3"
  },
  "경찰차랑 소방차, 구급차랑 견인차도 다 여기 있네!": {
   "t": "The police car, fire truck, ambulance, and tow truck are here too!",
-  "c": "audio/el/red_car/en/child_bae6ca4829.mp3"
+  "c": "audio/el/red_car/en/child_06e16a5327.mp3"
  },
  "이현이는 소중한 보물 자동차들을 모두 품에 안고 펄쩍펄쩍 기뻐했답니다.": {
   "t": "Ihyun hugged all the precious toy cars and jumped for joy.",
