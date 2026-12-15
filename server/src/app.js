@@ -4,7 +4,8 @@ import { ApiError, E, jsonResponse, randomToken, sha256Hex, timingSafeEqual } fr
 import { emptyState, mergeStates, sanitizeClientState } from './state.js';
 import { APPLE_ROOT_CA_G3_PEM } from './apple_root.js';
 import { DEFAULT_BUNDLE_ID, PRODUCT_ID, RENAME_PRODUCT_ID, ReceiptConfigError, ReceiptInvalid, verifyAppleTransaction } from './apple.js';
-import { MAX_NAME_BODY, applyRenameReceipt, catalog, mergeName, nameCheck, nameLine, nameRun, nameState, quota } from './name.js';
+import { MAX_NAME_BODY, applyRenameReceipt, catalog, grantTicket, mergeName, nameCheck, nameLine, nameRun, nameState, quota } from './name.js';
+import { ADMIN_PREFIX as NAME_CACHE_ADMIN_PREFIX, nameCacheAdmin } from './name_cache.js';
 import { notices } from './notices.js';
 import { PRIVACY_HTML } from './privacy_page.js';
 import { GoogleConfigError, GoogleInvalid, GoogleUpstreamError, verifyGooglePurchase } from './google.js';
@@ -183,8 +184,7 @@ async function applyReceipt(env, me, receiptKey) {
   let bonusTicket = false;
   if (!(await env.ACCOUNTS.get(bk))) {
     await env.ACCOUNTS.put(bk, JSON.stringify({ acct: me.id }));
-    const n = nameState(rec);
-    rec.name = { ...n, tickets: n.tickets + 1, eligible: true };
+    rec.name = grantTicket(rec);
     bonusTicket = true;
   }
   await putAccount(env, me.id, rec);
@@ -263,6 +263,8 @@ export async function handle(request, env, deps = {}) {
       return new Response(PRIVACY_HTML, { status: 200, headers: { ...cors, 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
     }
     if (!path.startsWith('/v1/')) throw new ApiError(404, 'not_found');
+    // 이름 녹음 재사용 저장소 관리(개발자 컴퓨터용, 계정 인증이 아니라 NAME_CACHE_ADMIN_TOKEN). 비밀값이 없으면 404.
+    if (path.startsWith(NAME_CACHE_ADMIN_PREFIX)) return await nameCacheAdmin(request, env, new URL(request.url));
     const known = ['GET /v1/state', 'PUT /v1/state', 'POST /v1/link/create', 'POST /v1/link/redeem', 'POST /v1/receipt/apple', 'POST /v1/receipt/google', 'DELETE /v1/account',
       'GET /v1/name/catalog', 'GET /v1/name/quota', 'POST /v1/name/run', 'POST /v1/name/line', 'POST /v1/name/check'];
     if (!known.includes(route)) throw new ApiError(404, 'not_found');

@@ -44,6 +44,8 @@ iOS 앱 주소(`capacitor://localhost`)는 코드에 이미 허용되어 있어 
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | 비밀값 | 안드로이드 때 | iOS 1.0 에는 불필요(구글 영수증 엔드포인트만 쓰므로) |
 | `ELEVENLABS_API_KEY` | 비밀값 | 이름 바꾸기 | 이름 바꾸기 녹음(`/v1/name/line`). 없으면 그 요청만 502 `tts_failed`. 응답에 `history-item-id` 헤더가 있으면(Creator 요금제는 enable_logging=false 가 무시됨) 받자마자 `DELETE /v1/history/{id}` 로 생성 기록을 지움(2026-11-13) |
 | `NAME_DAILY_LINE_CAP` | 일반 변수 | 선택 | 이름 바꾸기 서버 전체 하루 줄 상한(기본 30000). 넘으면 503 `busy` |
+| `NAME_CACHE` | R2 바인딩 | 선택 | 이름 녹음 재사용 저장소(2026-12-15, `src/name_cache.js`, 버킷 `paper-tale-name-cache`). 없으면 예전처럼 매번 새로 녹음 |
+| `NAME_CACHE_ADMIN_TOKEN` | 비밀값 | 선택 | 저장소 관리 엔드포인트(`/v1/admin/namecache/*`) 열쇠, 32자 이상. 없으면 그 엔드포인트는 404 |
 | `COUPON_SHA256` | 비밀값 | **지우기** | 개발 실험용 쿠폰은 **앱·서버 코드에서 제거됨(2026-11-13)**. 서버는 이 값을 더는 읽지 않고 `/v1/coupon` 은 404. 남은 일: 배포 + `npx wrangler secret delete COUPON_SHA256` |
 
 애플 영수증은 비밀 키가 아니라 **애플 공개 루트 인증서**(Apple Root CA G3)로 검증합니다. 코드에 이미 들어 있으므로 아래는 인증서를 바꿀 때만 합니다.
@@ -60,6 +62,14 @@ npx wrangler secret put APPLE_ROOT_CA_G3_PEM < AppleRootCA-G3.pem
 npx wrangler secret put ELEVENLABS_API_KEY < ~/.config/elevenlabs/key   # 화면에 키를 찍지 않게 파일에서 바로 넣는다
 ```
 가능하면 서버 전용 키를 새로 만들어(권한: Text to Speech 만) 넣습니다. 요금제가 zero retention(`enable_logging=false`)을 지원하지 않으면 서버가 그 옵션을 빼고 보냅니다(`wrangler tail` 에 `enable_logging=false 미지원` 한 줄).
+이름 녹음 재사용 저장소(2026-12-15 사용자 결정, 녹음 비용 절약). 새로 만든 이름 녹음은 R2 `new/`(검사 전)에, 다른 집에 다시 주는 것은 `ok/`(검사 통과)만. 계정과 잇지 않는다.
+```sh
+npx wrangler r2 bucket create paper-tale-name-cache        # 처음 한 번(대시보드에서 R2 를 먼저 켜야 할 수 있음)
+mkdir -p ~/.config/paper-tale && (umask 077; openssl rand -base64 48 | tr -d '\n' > ~/.config/paper-tale/name_cache_token)
+npx wrangler secret put NAME_CACHE_ADMIN_TOKEN < ~/.config/paper-tale/name_cache_token   # 화면에 찍지 않고 파일에서 바로
+```
+개발자 컴퓨터에서 하루 한 번 `~/.venvs/paper-tale/bin/python tools/elevenlabs/name_cache_sync.py` 가 `new/` 를 받아 `~/.paper-tale/name_library/` 에 백업하고 되풀이 검사를 통과한 것만 `ok/` 로 올린다(먼저 `--dry-run`). launchd 예시는 `tools/elevenlabs/com.papertale.name-cache-sync.plist`.
+
 App Store Connect 에 소모성 상품 `com.papertale.theater.rename`(아이 이름 변경권, 1.99달러 — 2026-11-22 0.99에서 올림)을 따로 만듭니다. 서버는 기존 `/v1/receipt/apple` 로 이 상품도 받습니다.
 
 개발 실험용 쿠폰: **앱·서버 코드에서 제거됨(2026-11-13)**. 남은 일: 이 코드로 배포 + 남아 있는 비밀값 지우기

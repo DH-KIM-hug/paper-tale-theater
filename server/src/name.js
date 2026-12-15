@@ -1,7 +1,10 @@
 // 이름 바꾸기 녹음 (docs/NAME_CHANGE_PLAN.md, 규칙은 docs/SYNC_API.md '이름 바꾸기').
-// 원칙: 아이 이름은 저장하지도 로그에 쓰지도 않는다. 요청마다 받아 ElevenLabs 에 보내고 mp3 를 바로 돌려준 뒤 잊는다.
+// 원칙: 아이 이름은 계정 기록(KV)과 로그에 남기지 않는다. 요청마다 받아 ElevenLabs 에 보내고 mp3 를 바로 돌려준다.
 // KV 에는 숫자·동화 id·실행 id 만 둔다. 쓰기를 아끼려고 계정 기록(acct:<id>) 하나에 이름 기능 상태(name)를 묶는다.
+// 2026-12-15 사용자 결정(녹음 비용 절약): 만든 이름 녹음은 계정과 잇지 않은 채 R2 재사용 저장소(name_cache.js)에 남겨,
+// 검사를 통과한 것(ok/)은 같은 글·같은 목소리·같은 문맥 요청에 다시 준다. 권한·한도 검사는 저장소 적중이어도 똑같이 먼저 한다.
 import { ApiError, E, randomToken, sha256Hex } from './util.js';
+import { cacheGet, cacheKey, cachePutNew } from './name_cache.js';
 import { fill, valid, validLook, ORIGINAL, ORIGINAL_LOOK } from './name_form.js';
 import { isBanned } from './banned_names.js';
 import { NAME_LINES, NAME_LINES_VERSION } from './name_lines.js';
@@ -99,6 +102,13 @@ export function nameState(rec) {
     eligible: n.eligible === true || tickets > 0 || (Array.isArray(n.tx) && n.tx.length > 0),
     covered,
   };
+}
+// 변경권 1장을 새로 받을 때('모든 동화 열기' 구매 보너스, 아이 이름 변경권 구매).
+// 2026-12-15 사용자 결정: 새 동화가 나온 뒤에 사거나 받은 사람은 그 변경권으로 전체를 정하므로 그 동화의 무료 설정이 필요 없다.
+// 그래서 받는 순간 이미 있는 동화를 모두 covered 에 넣는다. 무료 설정은 그 뒤에 추가되는 동화에만 생긴다.
+export function grantTicket(rec, extra = {}) {
+  const n = nameState(rec);
+  return { ...n, ...extra, tickets: n.tickets + 1, eligible: true, covered: [...new Set([...n.covered, ...TALE_IDS])] };
 }
 // 변경권 없이 이름을 넣을 수 있는 새 창작 동화(지금은 빈 목록)
 export function newFreeTales(rec, newTales = NEW_TALES) {
@@ -212,6 +222,22 @@ async function deleteHistory(env, fetchFn, id) {
   }
 }
 
+const EL_FORMAT = 'mp3_44100_128';
+const textOk = (text, c) => typeof text === 'string' && !!text && text.length <= (c.legacy ? MAX_LEGACY_CHARS : MAX_PIECE_CHARS);
+
+// ElevenLabs 에 보낼 요청 한 개. 녹음 소리를 바꾸는 값은 모두 여기서 나온다(재사용 저장소 키도 이것으로 만든다, name_cache.js cacheKey).
+export function elRequest(rec, text, ctx) {
+  const c = ctx || {};
+  return {
+    voice: rec.voice,
+    format: EL_FORMAT,
+    body: {
+      text, model_id: rec.model, voice_settings: rec.settings,
+      ...(c.prev ? { previous_text: c.prev } : {}), ...(c.next ? { next_text: c.next } : {}), ...(c.lang === 'en' ? { language_code: 'en' } : {}),
+    },
+  };
+}
+
 async function elevenlabs(env, fetchFn, rec, text, waitUntil, ctx) {
   const key = env.ELEVENLABS_API_KEY;
   if (!key) {
@@ -219,13 +245,11 @@ async function elevenlabs(env, fetchFn, rec, text, waitUntil, ctx) {
     throw NE.tts();
   }
   const c = ctx || {};
-  if (typeof text !== 'string' || !text || text.length > (c.legacy ? MAX_LEGACY_CHARS : MAX_PIECE_CHARS)) throw E.badRequest();
-  const body = JSON.stringify({
-    text, model_id: rec.model, voice_settings: rec.settings,
-    ...(c.prev ? { previous_text: c.prev } : {}), ...(c.next ? { next_text: c.next } : {}), ...(c.lang === 'en' ? { language_code: 'en' } : {}),
-  });
+  if (!textOk(text, c)) throw E.badRequest();
+  const req = elRequest(rec, text, c);
+  const body = JSON.stringify(req.body);
   for (let attempt = 0; attempt < 3; attempt++) {
-    const url = EL_URL + encodeURIComponent(rec.voice) + '?output_format=mp3_44100_128' + (zeroRetention ? '&enable_logging=false' : '');
+    const url = EL_URL + encodeURIComponent(req.voice) + '?output_format=' + req.format + (zeroRetention ? '&enable_logging=false' : '');
     let res;
     try {
       res = await fetchFn(url, { method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/mpeg' }, body });
@@ -262,6 +286,25 @@ async function elevenlabs(env, fetchFn, rec, text, waitUntil, ctx) {
     break;
   }
   throw NE.tts();
+}
+
+// 재사용 저장소를 거치는 녹음(2026-12-15). ok/ 에 있으면 ElevenLabs 를 부르지 않고 그대로, 없으면 새로 만들어 new/ 에 넣는다(검사 전 칸).
+// info: { lang, legacy, tale, line, piece } — lang·legacy 는 키에, 나머지는 검사용 메타데이터에만 쓴다. 계정·실행 id 는 받지 않는다.
+async function tts(env, fetchFn, rec, text, deps, ctx, info, now) {
+  const c = ctx || {};
+  let key = null;
+  if (env.NAME_CACHE && textOk(text, c)) {
+    try {
+      key = await cacheKey(elRequest(rec, text, c), info);
+    } catch {
+      key = null;
+    }
+    const hit = key && (await cacheGet(env, key));
+    if (hit) return hit;
+  }
+  const buf = await elevenlabs(env, fetchFn, rec, text, deps.waitUntil, c);
+  if (key) await cachePutNew(env, key, buf, { text, lang: info.lang, tale: info.tale, line: info.line, piece: info.legacy ? 'legacy' : info.piece, created: day(now) }, deps.waitUntil);
+  return buf;
 }
 
 // 줄 하나의 이름 조각 보낼 글. 영어에서 이름이 비면 그 녹음에 썼던 발음 표기(예: Ee-hyun)를 쓴다. look 은 {A_g:he/she} 같은 모습 자리를 채운다.
@@ -380,6 +423,8 @@ export async function nameLine(env, me, body, now, deps, cors, getAccount, putAc
   const rec = me.rec;
   const n = nameState(rec);
   const fetchFn = deps.fetch || globalThis.fetch;
+  // 녹음 한 개(재사용 저장소 거침). 권한·한도 검사를 모두 지난 뒤에만 부른다.
+  const record = () => tts(env, fetchFn, { ...part, voice: voiceFor(part, look) }, textOf(), deps, ctxOf(), { lang, legacy, tale, line: id, piece: part.n }, now);
 
   if (body.preview === true) {
     // 미리 듣기: 구매(owned)했거나, 이용권이 남았거나, 이용권 실행 중일 때만(아무것도 사지 않은 계정의 무료 생성을 막는다)
@@ -389,7 +434,7 @@ export async function nameLine(env, me, body, now, deps, cors, getAccount, putAc
     const used = n.pv && n.pv.d === today ? n.pv.n : 0;
     if (used >= PREVIEWS_PER_DAY) throw NE.quota();
     await reserveGlobal(env, now, 1);
-    const buf = await elevenlabs(env, fetchFn, { ...part, voice: voiceFor(part, look) }, textOf(), deps.waitUntil, ctxOf());
+    const buf = await record();
     rec.name = { ...n, pv: { d: today, n: used + 1 } };
     await putAccount(env, me.id, rec);
     return audio(buf, cors);
@@ -403,7 +448,7 @@ export async function nameLine(env, me, body, now, deps, cors, getAccount, putAc
   const ck = `nl:${n.run.id}:${tale}:${id}:${lang}:${part.n}`;
   const count = Number(await env.ACCOUNTS.get(ck)) || 0;
   if (count >= PER_PIECE_LIMIT) throw NE.quota();
-  const buf = await elevenlabs(env, fetchFn, { ...part, voice: voiceFor(part, look) }, textOf(), deps.waitUntil, ctxOf());
+  const buf = await record();
   await env.ACCOUNTS.put(ck, String(count + 1), { expirationTtl: Math.max(60, Math.ceil((n.run.exp - now) / 1000) + 3600) });
   return audio(buf, cors);
 }
@@ -426,7 +471,7 @@ export async function applyRenameReceipt(env, me, txKey, now, putAccount) {
     return { owned, state: me.rec.state, quota: quota(me.rec, now), duplicate: true };
   }
   await env.ACCOUNTS.put('rename:' + h, JSON.stringify({ acct: me.id }));
-  me.rec.name = { ...n, tickets: n.tickets + 1, tx: [...n.tx, h], eligible: true };
+  me.rec.name = grantTicket(me.rec, { tx: [...n.tx, h] });
   await putAccount(env, me.id, me.rec);
   return { owned, state: me.rec.state, quota: quota(me.rec, now) };
 }

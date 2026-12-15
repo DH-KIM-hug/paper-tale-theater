@@ -10,6 +10,13 @@ binding = "ACCOUNTS"
 id = "03ea520c5f0b4f7b8c67636361e4e42e"
 preview_id = "3265edb7ac2242fbb33d314d876da93a"
 
+# 이름 녹음 재사용 저장소(2026-12-15, src/name_cache.js). 계정과 잇지 않은 이름 녹음만 둔다: new/(검사 전), ok/(검사 통과, 다시 줌).
+# 버킷이 없으면 배포가 실패하므로 먼저 만든다: npx wrangler r2 bucket create paper-tale-name-cache
+# 이 블록을 빼면(바인딩 없음) 서버는 예전처럼 매번 새로 녹음한다.
+[[r2_buckets]]
+binding = "NAME_CACHE"
+bucket_name = "paper-tale-name-cache"
+
 [vars]
 APPLE_BUNDLE_ID = "com.papertale.theater"
 PLAY_PACKAGE_NAME = "com.papertale.theater"
@@ -19,3 +26,4 @@ WEB_ORIGINS = "https://dh-kim-hug.github.io"
 # 비밀값은 wrangler.toml 에 쓰지 않는다:
 #   wrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON
 #   wrangler secret put APPLE_ROOT_CA_G3_PEM   (선택: src/apple_root.js 에 진짜 인증서가 이미 있다, 지문 63:34:3A…91:79 확인 2026-11-06)
+#   wrangler secret put NAME_CACHE_ADMIN_TOKEN (이름 녹음 저장소 관리용, 32자 이상. 없으면 /v1/admin/namecache/* 는 404)

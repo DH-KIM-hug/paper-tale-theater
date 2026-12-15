@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  예시 파일: 이름 녹음 재사용 저장소 정리(name_cache_sync.py)를 하루 한 번(새벽 4시 10분) 돌린다. 이 파일만으로는 아무것도 하지 않는다.
+  설치(사용자가 직접, 서버 배포와 토큰 파일 준비 뒤):
+    mkdir -p ~/.paper-tale/name_library
+    cp tools/elevenlabs/com.papertale.name-cache-sync.plist ~/Library/LaunchAgents/
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.papertale.name-cache-sync.plist
+  지금 한 번 돌려 보기:  launchctl kickstart gui/$(id -u)/com.papertale.name-cache-sync
+  끄기:                  launchctl bootout gui/$(id -u)/com.papertale.name-cache-sync
+  잠자는 동안 지나간 시각은 깨어난 뒤 한 번 돈다. 로그에는 토큰이 찍히지 않는다.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.papertale.name-cache-sync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/house_of_4k2b/.venvs/paper-tale/bin/python</string>
+    <string>/Users/house_of_4k2b/projects/2026/patjuk-game/tools/elevenlabs/name_cache_sync.py</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/house_of_4k2b/projects/2026/patjuk-game</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- asrcheck 가 ffmpeg 를 부른다(Homebrew 경로) -->
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>4</integer>
+    <key>Minute</key>
+    <integer>10</integer>
+  </dict>
+  <key>LowPriorityIO</key>
+  <true/>
+  <key>Nice</key>
+  <integer>10</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/house_of_4k2b/.paper-tale/name_library/sync.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/house_of_4k2b/.paper-tale/name_library/sync.log</string>
+</dict>
+</plist>
