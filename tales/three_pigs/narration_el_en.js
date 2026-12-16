@@ -83,7 +83,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The first pig decided to build with straw. Tap, tap, tap, stack the straw!",
   "c": "audio/el/three_pigs/en/nar_9d652655c7.mp3"
  },
- "뚝딱! 짚 집이 완성됐어요. 첫째는 피리를 불며 놀았어요.": {
+ "뚝딱! 짚으로 만든 집이 완성됐어요. 첫째는 피리를 불며 놀았어요.": {
   "t": "Ta-da! The straw house is done. The first pig played his flute.",
   "c": "audio/el/three_pigs/en/nar_a1edc7abc8.mp3"
  },
@@ -131,7 +131,7 @@ Object.assign(NARRATION_CLIPS_EN, {
    "audio/el/three_pigs/en/wolf_6f65738fc6.mp3"
   ]
  },
- "짚 집이 훨훨 날아가 버렸어요!": {
+ "짚으로 만든 집이 훨훨 날아가 버렸어요!": {
   "t": "The straw house flew away!",
   "c": "audio/el/three_pigs/en/nar_f0357289f6.mp3"
  },

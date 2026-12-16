@@ -59,7 +59,7 @@ const NARRATION_CLIPS_EN = {
   "t": "The first pig decided to build with straw. Tap, tap, tap, stack the straw!",
   "c": "audio/tc/three_pigs/en/nar_bfb66064a3.mp3"
  },
- "뚝딱! 짚 집이 완성됐어요. 첫째는 피리를 불며 놀았어요.": {
+ "뚝딱! 짚으로 만든 집이 완성됐어요. 첫째는 피리를 불며 놀았어요.": {
   "t": "Ta-da! The straw house is done. The first pig played his flute.",
   "c": "audio/tc/three_pigs/en/nar_fa5abf1bda.mp3"
  },
@@ -107,7 +107,7 @@ const NARRATION_CLIPS_EN = {
    "audio/tc/three_pigs/en/wolf_6c6a6543b5.mp3"
   ]
  },
- "짚 집이 훨훨 날아가 버렸어요!": {
+ "짚으로 만든 집이 훨훨 날아가 버렸어요!": {
   "t": "The straw house flew away!",
   "c": "audio/tc/three_pigs/en/nar_824a6be44a.mp3"
  },
@@ -242,7 +242,7 @@ const TEXT_EN = {
  "첫째!": "First!",
  "둘째!": "Second!",
  "셋째!": "Third!",
- "첫째의 짚 집": "First pig's straw house",
+ "짚으로 만든 집": "First pig's straw house",
  "둘째의 나무 집": "Second pig's wood house",
  "셋째의 벽돌 집": "Third pig's brick house",
  "무엇으로 지을까?": "What shall we build with?",
@@ -257,7 +257,7 @@ const TEXT_EN = {
  "튼튼한 집은 어떤 집일까요?": "Which house is the strongest?",
  "튼튼한 집은 하나씩 정성껏 쌓아서 만들어요!": "Strong houses are built carefully, one piece at a time!",
  "늑대와 나무 집": "The wolf and the wood house",
- "늑대와 짚 집": "The wolf and the straw house",
+ "늑대와 짚으로 만든 집": "The wolf and the straw house",
  "후~!": "Huff!",
  "후우~": "Whoosh~"
 };

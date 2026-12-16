@@ -70,7 +70,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "Swish, swish, he piled on the straw, and soon it was done.",
   "c": "audio/el/three_pigs/en/nar_d1764901ef.mp3"
  },
- "뚝딱! 짚 집이 완성됐어요. 첫째는 피리를 불며 놀았어요.": {
+ "뚝딱! 짚으로 만든 집이 완성됐어요. 첫째는 피리를 불며 놀았어요.": {
   "t": "Ta-da! The straw house is done. The first pig played his flute.",
   "c": "audio/el/three_pigs/en/nar_a1edc7abc8.mp3"
  },
@@ -121,7 +121,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "He stacked all ten bricks. A strong brick house is done!",
   "c": "audio/el/three_pigs/en/nar_9441055017.mp3"
  },
- "첫째는 짚 집에서 놀고 있었어요.": {
+ "첫째는 짚으로 만든 집에서 놀고 있었어요.": {
   "t": "The first pig was playing at his straw house.",
   "c": "audio/el/three_pigs/en/nar_59097bc16d.mp3"
  },
@@ -145,7 +145,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The wolf puffed up his cheeks, big and round. Whoosh~!",
   "c": "audio/el/three_pigs/en/nar_b6cfbcbd1b.mp3"
  },
- "짚 집이 훨훨 날아가 버렸어요!": {
+ "짚으로 만든 집이 훨훨 날아가 버렸어요!": {
   "t": "The straw house flew away!",
   "c": "audio/el/three_pigs/en/nar_f0357289f6.mp3"
  },

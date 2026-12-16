@@ -22,7 +22,7 @@ Object.assign(NARRATION_CLIPS, {
  "가게를 떠난 첫째가 집 지을 터에 도착했어요.": "audio/el/three_pigs/nar_046daebbad.mp3",
  "첫째는 짚으로 집을 짓기로 했어요.": "audio/el/three_pigs/nar_3612fe0ac1.mp3",
  "사락사락, 짚을 휘리릭 얹으니 금방이었어요.": "audio/el/three_pigs/nar_cfa8503939.mp3",
- "뚝딱! 짚 집이 완성됐어요. 첫째는 피리를 불며 놀았어요.": "audio/el/three_pigs/nar_44bcba26d7.mp3",
+ "뚝딱! 짚으로 만든 집이 완성됐어요. 첫째는 피리를 불며 놀았어요.": "audio/el/three_pigs/nar_9e71623e83.mp3",
  "그동안 둘째도 자기 집 지을 터에 도착했어요.": "audio/el/three_pigs/nar_057fc317b6.mp3",
  "둘째는 나무로 집을 짓기로 했어요.": "audio/el/three_pigs/nar_ef0748dac0.mp3",
  "뚝딱뚝딱, 망치질 몇 번에 나무 집이 뚝딱 섰어요.": "audio/el/three_pigs/nar_e570220bd6.mp3",
@@ -40,7 +40,7 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/three_pigs/nar_f049ddb2f5.mp3"
  ],
  "벽돌을 열 장 다 쌓았어요. 튼튼한 벽돌 집이 완성됐어요!": "audio/el/three_pigs/nar_33372fce4a.mp3",
- "첫째는 짚 집에서 놀고 있었어요.": "audio/el/three_pigs/nar_4a8f8fc78b.mp3",
+ "첫째는 짚으로 만든 집에서 놀고 있었어요.": "audio/el/three_pigs/nar_37d220eb98.mp3",
  "그때 배고픈 늑대가 킁킁 냄새를 맡으며 왔어요. \"아기 돼지야, 문 열어라!\"": [
   "audio/el/three_pigs/nar_7c56d14c1a.mp3",
   "audio/el/three_pigs/wolf_dfcd44f958.mp3"
@@ -52,7 +52,7 @@ Object.assign(NARRATION_CLIPS, {
   "audio/el/three_pigs/wolf_7fe01b92f4.mp3"
  ],
  "늑대는 볼을 빵빵하게 부풀렸어요. 후우~!": "audio/el/three_pigs/nar_cefaea189b.mp3",
- "짚 집이 훨훨 날아가 버렸어요!": "audio/el/three_pigs/nar_e1e0b6005e.mp3",
+ "짚으로 만든 집이 훨훨 날아가 버렸어요!": "audio/el/three_pigs/nar_2310b8c7fc.mp3",
  "첫째는 둘째네 집으로 달려갔어요.": "audio/el/three_pigs/nar_9d853b1fbb.mp3",
  "첫째가 나무 집 안으로 후다닥 들어갔어요.": "audio/el/three_pigs/nar_1469774ce0.mp3",
  "늑대가 나무 집에도 왔어요. \"아기 돼지야, 문 열어라!\"": [
