@@ -1,0 +1,2939 @@
+{
+ "voices": {
+  "nar": "pFZP5JQG7iQjIQuC4Bku",
+  "child": "5krdMTA5HonvWAlY2vSx",
+  "baby": "MIl0Flub6Sc9KSkX2A42",
+  "mom": "hpp4J3VqNfWAUOO0d1Us",
+  "friend": "ygoBNrnmTEdu5NtDTmAY",
+  "santa": "pqHfZKP75CvOlQylNhV4"
+ },
+ "ui": {
+  "산타 할아버지가 선물 준대!": "Santa Brings Presents!",
+  "내가 먼저 손을 내밀면 같이 놀 수 있어요.": "When I reach out first, we can play together.",
+  "이불 밖으로 쏙!": "Out from under the covers!",
+  "숟가락 위의 트리": "A tree on my spoon",
+  "빨간 자동차, 멈춰!": "Stop, little red car!",
+  "나도! 나도!": "Me too! Me too!",
+  "별은 둘이서": "A star for two",
+  "거품 수염": "A bubbly beard",
+  "치카치카!": "Brush, brush, brush!",
+  "꼭 봐야지": "I’ll stay awake!",
+  "쉿!": "Shh!",
+  "산타 할아버지의 그림 편지": "A picture from Santa",
+  "빙그르르, 빙그르르": "Round and round"
+ },
+ "cards": [
+  "이불 밖으로 쏙!",
+  "숟가락 위의 트리",
+  "빨간 자동차, 멈춰!",
+  "나도! 나도!",
+  "별은 둘이서",
+  "거품 수염",
+  "치카치카!",
+  "꼭 봐야지",
+  "쉿!",
+  "산타 할아버지의 그림 편지",
+  "빙그르르, 빙그르르"
+ ],
+ "lines": [
+  {
+   "key": "1.1",
+   "text": "창밖에는 하얀 눈이 펑펑. 노란 이불 속에서는 뭔가가 꿈틀꿈틀.",
+   "segs": [
+    [
+     "nar",
+     "Fluffy snow fell outside. Under a yellow quilt, something wiggled.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "Fluffy snow fell outside. Under a yellow quilt, something wiggled.",
+   "before": [
+    "snd:xm_snow_wind_soft:.13",
+    "pose:1.1"
+   ]
+  },
+  {
+   "key": "1.2",
+   "text": "이현아, 일어나! 오늘은 크리스마스이브야.",
+   "segs": [
+    [
+     "mom",
+     "Ihyun, wake up! It’s Christmas Eve.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "Ihyun, wake up! It’s Christmas Eve.",
+   "name_split": true,
+   "before": [
+    "pose:1.2"
+   ]
+  },
+  {
+   "key": "1.3",
+   "text": "크리스마스엔 산타 할아버지가 선물을 준대.",
+   "segs": [
+    [
+     "mom",
+     "Santa brings presents at Christmas.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "Santa brings presents at Christmas.",
+   "before": [
+    "pose:1.3"
+   ]
+  },
+  {
+   "key": "1.4",
+   "text": "선물?",
+   "segs": [
+    [
+     "child",
+     "Presents?",
+     null,
+     "[curious]"
+    ]
+   ],
+   "en": "Presents?",
+   "before": [
+    "pose:1.4"
+   ]
+  },
+  {
+   "key": "1.5",
+   "text": "이불 밖으로 까만 머리가 쏙 나왔어요.",
+   "segs": [
+    [
+     "nar",
+     "Out popped a head of dark hair.",
+     null
+    ]
+   ],
+   "en": "Out popped a head of dark hair.",
+   "before": [
+    "snd:peek_pop:.29",
+    "pose:1.5"
+   ]
+  },
+  {
+   "key": "1.6",
+   "text": "엄마는 어린이집에 입고 갈 옷을 꺼내 놓고 동생을 깨우러 갔어요.",
+   "segs": [
+    [
+     "nar",
+     "Mommy laid out clothes for preschool and went to wake Baby.",
+     null
+    ]
+   ],
+   "en": "Mommy laid out clothes for preschool and went to wake Baby.",
+   "before": [
+    "pose:1.6"
+   ]
+  },
+  {
+   "key": "1.7",
+   "text": "엄마가 입혀 줘…",
+   "segs": [
+    [
+     "child",
+     "Can you dress me, Mommy?",
+     null,
+     "[sleepy]"
+    ]
+   ],
+   "en": "Can you dress me, Mommy?",
+   "before": [
+    "pose:1.7"
+   ]
+  },
+  {
+   "key": "1.8",
+   "text": "이현이는 다시 이불 속으로 쏙 들어갔어요.",
+   "segs": [
+    [
+     "nar",
+     "Ihyun slipped right back under the covers.",
+     null
+    ]
+   ],
+   "en": "Ihyun slipped right back under the covers.",
+   "name_split": true,
+   "before": [
+    "snd:el_nc_cloth_swish:.32",
+    "pose:1.8"
+   ]
+  },
+  {
+   "key": "1.9",
+   "text": "발만 삐죽 내밀어 파란 바지를 살살 끌어당겼지요.",
+   "segs": [
+    [
+     "nar",
+     "One little foot peeked out and pulled the blue pants closer.",
+     null
+    ]
+   ],
+   "en": "One little foot peeked out and pulled the blue pants closer.",
+   "before": [
+    "snd:el_es_dress_rustle:.25:320",
+    "pose:1.9"
+   ]
+  },
+  {
+   "key": "1.10",
+   "text": "가만있자. 내가 혼자 입으면…",
+   "segs": [
+    [
+     "child",
+     "Wait a minute. If I dress myself…",
+     null,
+     "[curious]"
+    ]
+   ],
+   "en": "Wait a minute. If I dress myself…",
+   "before": [
+    "pose:1.10"
+   ]
+  },
+  {
+   "key": "1.11",
+   "text": "그때, 반짝! 좋은 생각이 났어요.",
+   "segs": [
+    [
+     "nar",
+     "Aha! What a bright idea!",
+     null
+    ]
+   ],
+   "en": "Aha! What a bright idea!",
+   "before": [
+    "snd:xm_star_twinkle:.36",
+    "pose:1.11"
+   ],
+   "after": [
+    "cut:idea"
+   ]
+  },
+  {
+   "key": "1.12",
+   "text": "산타 할아버지가… 내가 혼자 옷 입으면 선물 준대!",
+   "segs": [
+    [
+     "child",
+     "Santa brings presents… if I get dressed by myself!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Santa brings presents… if I get dressed by myself!",
+   "before": [
+    "pose:1.12"
+   ]
+  },
+  {
+   "key": "1.13",
+   "text": "바지에 한 발 쑥, 또 한 발 쑥!",
+   "segs": [
+    [
+     "nar",
+     "One foot in, then the other!",
+     null
+    ]
+   ],
+   "en": "One foot in, then the other!",
+   "before": [
+    "snd:el_es_dress_rustle:.33",
+    "pose:1.13"
+   ]
+  },
+  {
+   "key": "1.14",
+   "text": "줄무늬 양말도 한 짝 쏙.",
+   "segs": [
+    [
+     "nar",
+     "On went one stripy sock.",
+     null
+    ]
+   ],
+   "en": "On went one stripy sock.",
+   "before": [
+    "snd:xm_boop_soft:.35",
+    "pose:1.14"
+   ]
+  },
+  {
+   "key": "1.15",
+   "text": "양말 짝꿍은 어디 있을까요? 같은 무늬 양말을 톡 눌러 봐요.",
+   "segs": [
+    [
+     "nar",
+     "Where’s the missing sock? Tap the one that matches.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "Where’s the missing sock? Tap the one that matches.",
+   "interaction": "ask",
+   "before": [
+    "pose:1.15"
+   ]
+  },
+  {
+   "key": "1.16",
+   "text": "맞아요, 줄무늬 짝꿍!",
+   "segs": [
+    [
+     "nar",
+     "That’s right! A pair of stripy socks!",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "That’s right! A pair of stripy socks!",
+   "interaction": "right",
+   "before": [
+    "pose:1.16"
+   ]
+  },
+  {
+   "key": "1.17",
+   "text": "그건 별무늬 양말이에요. 발에 신은 양말을 다시 볼까요?",
+   "segs": [
+    [
+     "nar",
+     "That one has stars. Look at the sock on the foot again.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "That one has stars. Look at the sock on the foot again.",
+   "interaction": "star",
+   "before": [
+    "pose:1.17"
+   ]
+  },
+  {
+   "key": "1.18",
+   "text": "그건 물방울무늬 양말이에요. 발에 신은 양말을 다시 볼까요?",
+   "segs": [
+    [
+     "nar",
+     "That one has dots. Look at the sock on the foot again.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "That one has dots. Look at the sock on the foot again.",
+   "interaction": "dot",
+   "before": [
+    "pose:1.18"
+   ]
+  },
+  {
+   "key": "1.20",
+   "text": "빨간 크리스마스 스웨터 밖으로 머리가 쏙, 두 손이 짠!",
+   "segs": [
+    [
+     "nar",
+     "Out of the red Christmas sweater popped a head and two little hands!",
+     null
+    ]
+   ],
+   "en": "Out of the red Christmas sweater popped a head and two little hands!",
+   "before": [
+    "snd:el_gb_jump_out:.26",
+    "pose:1.20"
+   ]
+  },
+  {
+   "key": "1.21",
+   "text": "엄마, 나 혼자 다 입었어!",
+   "segs": [
+    [
+     "child",
+     "Mommy, I got dressed all by myself!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Mommy, I got dressed all by myself!",
+   "before": [
+    "pose:1.21"
+   ]
+  },
+  {
+   "key": "1.22",
+   "text": "어머, 벌써 다 입었네!",
+   "segs": [
+    [
+     "mom",
+     "Oh my, you’re all dressed already!",
+     null,
+     "[happy]"
+    ]
+   ],
+   "en": "Oh my, you’re all dressed already!",
+   "before": [
+    "pose:1.22"
+   ]
+  },
+  {
+   "key": "2.1",
+   "text": "식탁에는 따끈한 밥이랑 달걀, 초록 브로콜리.",
+   "segs": [
+    [
+     "nar",
+     "On the table sat warm rice, an egg and green broccoli.",
+     null
+    ]
+   ],
+   "en": "On the table sat warm rice, an egg and green broccoli.",
+   "before": [
+    "snd:ding_glock:.21",
+    "pose:2.1"
+   ]
+  },
+  {
+   "key": "2.2",
+   "text": "거실 한쪽에는 아직 아무것도 달지 않은 트리가 서 있었어요.",
+   "segs": [
+    [
+     "nar",
+     "In the living room stood a Christmas tree with nothing on it yet.",
+     null
+    ]
+   ],
+   "en": "In the living room stood a Christmas tree with nothing on it yet.",
+   "before": [
+    "pose:2.2"
+   ]
+  },
+  {
+   "key": "2.3",
+   "text": "나 지금 트리 꾸밀래!",
+   "segs": [
+    [
+     "child",
+     "I want to decorate the tree now!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "I want to decorate the tree now!",
+   "before": [
+    "pose:2.3"
+   ]
+  },
+  {
+   "key": "2.4",
+   "text": "트리는 저녁에 다 같이 꾸미자.",
+   "segs": [
+    [
+     "mom",
+     "Let’s do it together this evening.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "Let’s do it together this evening.",
+   "before": [
+    "pose:2.4"
+   ]
+  },
+  {
+   "key": "2.5",
+   "text": "브로콜리는 먹기 싫은데…",
+   "segs": [
+    [
+     "child",
+     "But I don’t like broccoli…",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "But I don’t like broccoli…",
+   "before": [
+    "pose:2.5"
+   ]
+  },
+  {
+   "key": "2.6",
+   "text": "이현이는 브로콜리를 숟가락으로 콕콕 밀었어요.",
+   "segs": [
+    [
+     "nar",
+     "Ihyun poked the broccoli with a spoon.",
+     null
+    ]
+   ],
+   "en": "Ihyun poked the broccoli with a spoon.",
+   "name_split": true,
+   "before": [
+    "snd:paper_tap:.26:250",
+    "pose:2.6"
+   ]
+  },
+  {
+   "key": "2.7",
+   "text": "그러다 한 송이를 떠서 눈높이까지 올려 보았지요.",
+   "segs": [
+    [
+     "nar",
+     "Then up came one little piece, right up to eye level.",
+     null
+    ]
+   ],
+   "en": "Then up came one little piece, right up to eye level.",
+   "before": [
+    "snd:slide_up:.15:420",
+    "pose:2.7"
+   ]
+  },
+  {
+   "key": "2.8",
+   "text": "어? 내 숟가락에도 트리가 있네!",
+   "segs": [
+    [
+     "child",
+     "Oh! There’s a tree on my spoon, too!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Oh! There’s a tree on my spoon, too!",
+   "before": [
+    "snd:xm_star_twinkle:.21",
+    "pose:2.8"
+   ]
+  },
+  {
+   "key": "2.9",
+   "text": "산타 할아버지가 밥 잘 먹으면 선물 준대!",
+   "segs": [
+    [
+     "child",
+     "Santa brings presents if I eat my breakfast!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Santa brings presents if I eat my breakfast!",
+   "before": [
+    "pose:2.9"
+   ]
+  },
+  {
+   "key": "2.10",
+   "text": "작은 트리를 한입에 쏙. 아삭아삭!",
+   "segs": [
+    [
+     "nar",
+     "In went the little tree. Crunch, crunch!",
+     null
+    ]
+   ],
+   "en": "In went the little tree. Crunch, crunch!",
+   "before": [
+    "snd:el_carrot_crunch:.36:1050",
+    "pose:2.10"
+   ]
+  },
+  {
+   "key": "2.11",
+   "text": "옆에 앉은 아가도 입을 아 벌렸어요.",
+   "segs": [
+    [
+     "nar",
+     "Baby opened wide, too.",
+     null
+    ]
+   ],
+   "en": "Baby opened wide, too.",
+   "before": [
+    "pose:2.11"
+   ]
+  },
+  {
+   "key": "2.12",
+   "text": "나도 냠냠!",
+   "segs": [
+    [
+     "baby",
+     "Me too! Yum!",
+     null,
+     "[playful]"
+    ]
+   ],
+   "en": "Me too! Yum!",
+   "before": [
+    "pose:2.12"
+   ]
+  },
+  {
+   "key": "2.13",
+   "text": "밥이랑 달걀도 냠냠. 어느새 밥그릇이 싹 비었어요.",
+   "segs": [
+    [
+     "nar",
+     "Yum, yum, rice and egg. Soon the bowl was empty.",
+     null
+    ]
+   ],
+   "en": "Yum, yum, rice and egg. Soon the bowl was empty.",
+   "before": [
+    "snd:chomp_2:.23:180",
+    "pose:2.13"
+   ]
+  },
+  {
+   "key": "2.14",
+   "text": "다녀오겠습니다!",
+   "segs": [
+    [
+     "child",
+     "Bye, Mommy!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Bye, Mommy!",
+   "before": [
+    "snd:el_gb_woodblock_run:.2",
+    "pose:2.14"
+   ]
+  },
+  {
+   "key": "3.1",
+   "text": "어린이집에서 친구가 블록 탑을 높이높이 쌓고 있었어요.",
+   "segs": [
+    [
+     "nar",
+     "At preschool, a friend was building a tall, tall tower of blocks.",
+     null
+    ]
+   ],
+   "en": "At preschool, a friend was building a tall, tall tower of blocks.",
+   "before": [
+    "snd:xm_woodblock_tok3:.31:230",
+    "pose:3.1"
+   ]
+  },
+  {
+   "key": "3.2",
+   "text": "이현이는 제일 아끼는 빨간 자동차를 꺼냈지요.",
+   "segs": [
+    [
+     "nar",
+     "Ihyun took out a favorite little red car.",
+     null
+    ]
+   ],
+   "en": "Ihyun took out a favorite little red car.",
+   "name_split": true,
+   "before": [
+    "pose:3.2"
+   ]
+  },
+  {
+   "key": "3.3",
+   "text": "빨간 자동차 출동! 부릉부릉!",
+   "segs": [
+    [
+     "child",
+     "Red car to the rescue! Vroom, vroom!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Red car to the rescue! Vroom, vroom!",
+   "before": [
+    "snd:car_drive:.19:190",
+    "pose:3.3"
+   ]
+  },
+  {
+   "key": "3.4",
+   "text": "빨간 자동차가 탑에 콩! 블록이 와르르!",
+   "segs": [
+    [
+     "nar",
+     "Bump! The little red car hit the tower. Down came the blocks!",
+     null
+    ]
+   ],
+   "en": "Bump! The little red car hit the tower. Down came the blocks!",
+   "before": [
+    "snd:el_gb_woodblock_slow:.42:470",
+    "pose:3.4"
+   ]
+  },
+  {
+   "key": "3.5",
+   "text": "싫어! 하지 마!",
+   "segs": [
+    [
+     "friend",
+     "No! Stop it!",
+     null,
+     "[sad]"
+    ]
+   ],
+   "en": "No! Stop it!",
+   "before": [
+    "pose:3.5"
+   ]
+  },
+  {
+   "key": "3.6",
+   "text": "끼익! 빨간 자동차가 딱 멈췄어요.",
+   "segs": [
+    [
+     "nar",
+     "Screech! The little red car stopped right away.",
+     null
+    ]
+   ],
+   "en": "Screech! The little red car stopped right away.",
+   "before": [
+    "snd:car_brake:.24",
+    "pose:3.6"
+   ]
+  },
+  {
+   "key": "3.7",
+   "text": "난 그냥 장난친 건데…",
+   "segs": [
+    [
+     "child",
+     "I was only playing…",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "I was only playing…",
+   "before": [
+    "pose:3.7"
+   ]
+  },
+  {
+   "key": "3.8",
+   "text": "입을 삐죽 내밀고 고개를 홱 돌렸어요.",
+   "segs": [
+    [
+     "nar",
+     "Out came a pout and a quick turn away.",
+     null
+    ]
+   ],
+   "en": "Out came a pout and a quick turn away.",
+   "before": [
+    "pose:3.8"
+   ]
+  },
+  {
+   "key": "3.9",
+   "text": "그때 노란 블록 하나가 발끝에 톡.",
+   "segs": [
+    [
+     "nar",
+     "Just then, a yellow block bumped a little toe.",
+     null
+    ]
+   ],
+   "en": "Just then, a yellow block bumped a little toe.",
+   "before": [
+    "snd:xm_woodblock_tok:.4:390",
+    "pose:3.9"
+   ]
+  },
+  {
+   "key": "3.10",
+   "text": "슬쩍 돌아보니 친구 눈에 눈물이 그렁그렁 맺혀 있었어요.",
+   "segs": [
+    [
+     "nar",
+     "One quick peek. There were tears in the other child’s eyes.",
+     null
+    ]
+   ],
+   "en": "One quick peek. There were tears in the other child’s eyes.",
+   "before": [
+    "pose:3.10"
+   ]
+  },
+  {
+   "key": "3.11",
+   "text": "입가에 두 손을 모으고 혼자서 소곤소곤.",
+   "segs": [
+    [
+     "nar",
+     "Two hands cupped around a little mouth. Then came a whisper.",
+     null,
+     "[whispers]"
+    ]
+   ],
+   "en": "Two hands cupped around a little mouth. Then came a whisper.",
+   "before": [
+    "pose:3.11"
+   ]
+  },
+  {
+   "key": "3.12",
+   "text": "산타 할아버지가 미안하다고 말하면 선물 준대.",
+   "segs": [
+    [
+     "child",
+     "Santa brings presents if I say sorry.",
+     null,
+     "[whispers]"
+    ]
+   ],
+   "en": "Santa brings presents if I say sorry.",
+   "before": [
+    "pose:3.12"
+   ]
+  },
+  {
+   "key": "3.13",
+   "text": "노란 블록을 주워 친구에게 내밀었어요.",
+   "segs": [
+    [
+     "nar",
+     "Up came the yellow block, held out to a friend.",
+     null
+    ]
+   ],
+   "en": "Up came the yellow block, held out to a friend.",
+   "before": [
+    "snd:paper_up:.22",
+    "pose:3.13"
+   ]
+  },
+  {
+   "key": "3.14",
+   "text": "네 탑을 무너뜨려서 미안해. 같이 다시 쌓을까?",
+   "segs": [
+    [
+     "child",
+     "I’m sorry I knocked down your tower. Can we build it again together?",
+     null,
+     "[gentle]"
+    ]
+   ],
+   "en": "I’m sorry I knocked down your tower. Can we build it again together?",
+   "before": [
+    "pose:3.14"
+   ]
+  },
+  {
+   "key": "3.15",
+   "text": "응! 노란 건 네가 올려 줘.",
+   "segs": [
+    [
+     "friend",
+     "Yes! You put the yellow one on.",
+     null,
+     "[happy]"
+    ]
+   ],
+   "en": "Yes! You put the yellow one on.",
+   "before": [
+    "pose:3.15"
+   ]
+  },
+  {
+   "key": "3.16",
+   "text": "맨 꼭대기에 노란 블록이 쏙. 둘이 쌓은 탑은 아까보다 더 높았어요.",
+   "segs": [
+    [
+     "nar",
+     "Pop! The yellow block went on top. Together they made an even taller tower.",
+     null
+    ]
+   ],
+   "en": "Pop! The yellow block went on top. Together they made an even taller tower.",
+   "before": [
+    "snd:xm_woodblock_tok3:.4:130",
+    "pose:3.16"
+   ]
+  },
+  {
+   "key": "4.1",
+   "text": "어린이집에서 돌아온 오후, 거실에 자동차 소리가 울렸어요.",
+   "segs": [
+    [
+     "nar",
+     "Back home that afternoon, a little car zoomed across the rug.",
+     null
+    ]
+   ],
+   "en": "Back home that afternoon, a little car zoomed across the rug.",
+   "before": [
+    "snd:car_drive:.2:120",
+    "pose:4.1"
+   ]
+  },
+  {
+   "key": "4.2",
+   "text": "부릉부릉!",
+   "segs": [
+    [
+     "child",
+     "Vroom, vroom!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Vroom, vroom!",
+   "before": [
+    "pose:4.2"
+   ]
+  },
+  {
+   "key": "4.3",
+   "text": "나도! 나도!",
+   "segs": [
+    [
+     "baby",
+     "Me too! Me too!",
+     null,
+     "[playful]"
+    ]
+   ],
+   "en": "Me too! Me too!",
+   "before": [
+    "pose:4.3"
+   ]
+  },
+  {
+   "key": "4.4",
+   "text": "아가가 빨간 자동차를 덥석 잡았어요.",
+   "segs": [
+    [
+     "nar",
+     "Baby grabbed the little red car.",
+     null
+    ]
+   ],
+   "en": "Baby grabbed the little red car.",
+   "before": [
+    "snd:paper_tap:.22",
+    "pose:4.4"
+   ]
+  },
+  {
+   "key": "4.5",
+   "text": "안 돼, 내 거야!",
+   "segs": [
+    [
+     "child",
+     "No, it’s mine!",
+     null,
+     "[upset]"
+    ]
+   ],
+   "en": "No, it’s mine!",
+   "before": [
+    "pose:4.5"
+   ]
+  },
+  {
+   "key": "4.6",
+   "text": "이쪽에서 쭉, 저쪽에서 쭉.",
+   "segs": [
+    [
+     "nar",
+     "A tug this way, a tug that way.",
+     null
+    ]
+   ],
+   "en": "A tug this way, a tug that way.",
+   "before": [
+    "snd:pull_pop_2:.29:240",
+    "pose:4.6"
+   ]
+  },
+  {
+   "key": "4.7",
+   "text": "쿵! 아가가 엉덩방아를 찧었어요.",
+   "segs": [
+    [
+     "nar",
+     "Plop! Baby landed on the floor.",
+     null
+    ]
+   ],
+   "en": "Plop! Baby landed on the floor.",
+   "before": [
+    "snd:thud:.24",
+    "pose:4.7"
+   ]
+  },
+  {
+   "key": "4.8",
+   "text": "으앙!",
+   "segs": [
+    [
+     "baby",
+     "Waaaah!",
+     null,
+     "[sad]"
+    ]
+   ],
+   "en": "Waaaah!",
+   "before": [
+    "pose:4.8"
+   ]
+  },
+  {
+   "key": "4.9",
+   "text": "흥!",
+   "segs": [
+    [
+     "child",
+     "Hmph!",
+     null,
+     "[upset]"
+    ]
+   ],
+   "en": "Hmph!",
+   "before": [
+    "pose:4.9"
+   ]
+  },
+  {
+   "key": "4.10",
+   "text": "둘은 서로 등을 돌리고 앉았어요.",
+   "segs": [
+    [
+     "nar",
+     "They sat with their backs to each other.",
+     null
+    ]
+   ],
+   "en": "They sat with their backs to each other.",
+   "before": [
+    "pose:4.10"
+   ]
+  },
+  {
+   "key": "4.11",
+   "text": "훌쩍.",
+   "segs": [
+    [
+     "nar",
+     "Sniff.",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "Sniff.",
+   "before": [
+    "pose:4.11"
+   ]
+  },
+  {
+   "key": "4.12",
+   "text": "이현이가 살짝 돌아보자 아가도 고개를 들었어요.",
+   "segs": [
+    [
+     "nar",
+     "Ihyun turned around just as Baby looked up.",
+     null
+    ]
+   ],
+   "en": "Ihyun turned around just as Baby looked up.",
+   "name_split": true,
+   "before": [
+    "snd:el_nc_cloth_swish:.2",
+    "pose:4.12"
+   ]
+  },
+  {
+   "key": "4.13",
+   "text": "아가 얼굴은 어때 보여요? 같은 표정을 톡 눌러 봐요.",
+   "segs": [
+    [
+     "nar",
+     "How does Baby feel? Tap the face that matches.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "How does Baby feel? Tap the face that matches.",
+   "interaction": "ask",
+   "before": [
+    "pose:4.13"
+   ]
+  },
+  {
+   "key": "4.14",
+   "text": "맞아요, 아가가 슬퍼요.",
+   "segs": [
+    [
+     "nar",
+     "That’s right. Baby feels sad.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "That’s right. Baby feels sad.",
+   "interaction": "right",
+   "before": [
+    "pose:4.14"
+   ]
+  },
+  {
+   "key": "4.15",
+   "text": "아가의 눈이랑 입을 한 번 더 볼까요?",
+   "segs": [
+    [
+     "nar",
+     "Let’s look at Baby’s eyes and mouth again.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "Let’s look at Baby’s eyes and mouth again.",
+   "interaction": "again",
+   "before": [
+    "pose:4.15"
+   ]
+  },
+  {
+   "key": "4.17",
+   "text": "아가가 슬프구나…",
+   "segs": [
+    [
+     "child",
+     "Oh, Baby’s sad…",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "Oh, Baby’s sad…",
+   "before": [
+    "pose:4.17"
+   ]
+  },
+  {
+   "key": "4.18",
+   "text": "무릎 위에서 손가락이 꼼지락꼼지락.",
+   "segs": [
+    [
+     "nar",
+     "Little fingers wiggled on little knees.",
+     null
+    ]
+   ],
+   "en": "Little fingers wiggled on little knees.",
+   "before": [
+    "pose:4.18"
+   ]
+  },
+  {
+   "key": "4.19",
+   "text": "산타 할아버지가… 화해하면 선물 준대!",
+   "segs": [
+    [
+     "child",
+     "Santa brings presents… if we make up!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Santa brings presents… if we make up!",
+   "before": [
+    "pose:4.19"
+   ]
+  },
+  {
+   "key": "4.20",
+   "text": "아가야, 아팠지? 미안해. 우리 화해하자.",
+   "segs": [
+    [
+     "child",
+     "Did that hurt, Baby? I’m sorry. Let’s make up.",
+     null,
+     "[gentle]"
+    ]
+   ],
+   "en": "Did that hurt, Baby? I’m sorry. Let’s make up.",
+   "before": [
+    "pose:4.20"
+   ]
+  },
+  {
+   "key": "4.21",
+   "text": "이현이가 두 팔을 벌리자 아가가 품에 쏙 안겼어요.",
+   "segs": [
+    [
+     "nar",
+     "Ihyun opened both arms and Baby snuggled right in.",
+     null
+    ]
+   ],
+   "en": "Ihyun opened both arms and Baby snuggled right in.",
+   "name_split": true,
+   "before": [
+    "snd:xm_boop_soft:.27:400",
+    "pose:4.21"
+   ]
+  },
+  {
+   "key": "4.22",
+   "text": "헤헤.",
+   "segs": [
+    [
+     "baby",
+     "Hee hee!",
+     null,
+     "[playful]"
+    ]
+   ],
+   "en": "Hee hee!",
+   "before": [
+    "pose:4.22"
+   ]
+  },
+  {
+   "key": "4.23",
+   "text": "그런데 아가의 눈이 자꾸만 빨간 자동차로 가요.",
+   "segs": [
+    [
+     "nar",
+     "But Baby kept looking at the little red car.",
+     null
+    ]
+   ],
+   "en": "But Baby kept looking at the little red car.",
+   "before": [
+    "pose:4.23"
+   ]
+  },
+  {
+   "key": "4.24",
+   "text": "내가 제일 좋아하는 자동차인데…",
+   "segs": [
+    [
+     "child",
+     "It’s my very favorite car…",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "It’s my very favorite car…",
+   "before": [
+    "pose:4.24"
+   ]
+  },
+  {
+   "key": "4.25",
+   "text": "자동차를 꼭 끌어안았다가, 아가를 한 번 더 봤어요.",
+   "segs": [
+    [
+     "nar",
+     "One tight hug for the car, then one more look at Baby.",
+     null
+    ]
+   ],
+   "en": "One tight hug for the car, then one more look at Baby.",
+   "before": [
+    "pose:4.25"
+   ]
+  },
+  {
+   "key": "4.26",
+   "text": "산타 할아버지가 동생한테 양보하면 선물 준대!",
+   "segs": [
+    [
+     "child",
+     "Santa brings presents if I let Baby go first!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Santa brings presents if I let Baby go first!",
+   "before": [
+    "pose:4.26"
+   ]
+  },
+  {
+   "key": "4.27",
+   "text": "준대!",
+   "segs": [
+    [
+     "baby",
+     "Presents!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Presents!",
+   "before": [
+    "pose:4.27"
+   ]
+  },
+  {
+   "key": "4.28",
+   "text": "자, 아가 먼저 해. 난 길 만들게!",
+   "segs": [
+    [
+     "child",
+     "Here, Baby. You go first. I’ll build a road!",
+     null,
+     "[gentle]"
+    ]
+   ],
+   "en": "Here, Baby. You go first. I’ll build a road!",
+   "before": [
+    "snd:paper_up:.19:160",
+    "pose:4.28"
+   ]
+  },
+  {
+   "key": "4.29",
+   "text": "고마워!",
+   "segs": [
+    [
+     "baby",
+     "Thank you!",
+     null,
+     "[happy]"
+    ]
+   ],
+   "en": "Thank you!",
+   "before": [
+    "pose:4.29"
+   ]
+  },
+  {
+   "key": "4.30",
+   "text": "뚝딱뚝딱, 둘이 블록으로 길을 쭉 이었어요.",
+   "segs": [
+    [
+     "nar",
+     "Click, clack! Together they made a long road of blocks.",
+     null
+    ]
+   ],
+   "en": "Click, clack! Together they made a long road of blocks.",
+   "before": [
+    "snd:xm_woodblock_tok3:.32:170",
+    "pose:4.30"
+   ]
+  },
+  {
+   "key": "4.31",
+   "text": "노란 블록으로 터널도 만들었지요.",
+   "segs": [
+    [
+     "nar",
+     "They even built a tunnel out of yellow blocks.",
+     null
+    ]
+   ],
+   "en": "They even built a tunnel out of yellow blocks.",
+   "before": [
+    "snd:xm_woodblock_tok:.36:420",
+    "pose:4.31"
+   ]
+  },
+  {
+   "key": "4.32",
+   "text": "아가가 빨간 자동차를 굴렸어요. 터널 속으로 쏙, 반대쪽으로 짠!",
+   "segs": [
+    [
+     "nar",
+     "Baby rolled the red car along. In it went, and out it popped!",
+     null
+    ]
+   ],
+   "en": "Baby rolled the red car along. In it went, and out it popped!",
+   "before": [
+    "snd:car_drive:.19:350",
+    "pose:4.32"
+   ]
+  },
+  {
+   "key": "5.1",
+   "text": "창밖이 어둑어둑해졌어요.",
+   "segs": [
+    [
+     "nar",
+     "It was getting dark outside.",
+     null
+    ]
+   ],
+   "en": "It was getting dark outside.",
+   "before": [
+    "pose:5.1"
+   ]
+  },
+  {
+   "key": "5.2",
+   "text": "자, 이제 다 같이 트리를 꾸미자!",
+   "segs": [
+    [
+     "mom",
+     "Time to decorate our tree together!",
+     null,
+     "[happy]"
+    ]
+   ],
+   "en": "Time to decorate our tree together!",
+   "before": [
+    "pose:5.2"
+   ]
+  },
+  {
+   "key": "5.3",
+   "text": "와, 드디어!",
+   "segs": [
+    [
+     "child",
+     "Hooray! At last!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Hooray! At last!",
+   "before": [
+    "pose:5.3"
+   ]
+  },
+  {
+   "key": "5.4",
+   "text": "먼저 종이 고리를 이어요. 빨강, 초록, 빨강, 초록.",
+   "segs": [
+    [
+     "nar",
+     "First they made a paper chain. Red, green, red, green.",
+     null
+    ]
+   ],
+   "en": "First they made a paper chain. Red, green, red, green.",
+   "before": [
+    "snd:paper_turn:.25:80",
+    "pose:5.4"
+   ]
+  },
+  {
+   "key": "5.5",
+   "text": "다음 고리는 무슨 색일까요? 톡 눌러 봐요.",
+   "segs": [
+    [
+     "nar",
+     "What color comes next? Tap the next ring.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "What color comes next? Tap the next ring.",
+   "interaction": "ask",
+   "before": [
+    "pose:5.5"
+   ]
+  },
+  {
+   "key": "5.6",
+   "text": "맞아요, 빨강!",
+   "segs": [
+    [
+     "nar",
+     "That’s right! Red!",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "That’s right! Red!",
+   "interaction": "right",
+   "before": [
+    "pose:5.6"
+   ]
+  },
+  {
+   "key": "5.7",
+   "text": "고리들을 다시 볼까요? 빨강, 초록, 빨강, 초록…",
+   "segs": [
+    [
+     "nar",
+     "Let’s look again. Red, green, red, green…",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "Let’s look again. Red, green, red, green…",
+   "interaction": "again",
+   "before": [
+    "pose:5.7"
+   ]
+  },
+  {
+   "key": "5.9",
+   "text": "고리 줄을 트리에 빙글빙글, 방울을 가지마다 대롱대롱.",
+   "segs": [
+    [
+     "nar",
+     "Round and round went the paper chain. Little baubles dangled from the branches.",
+     null
+    ]
+   ],
+   "en": "Round and round went the paper chain. Little baubles dangled from the branches.",
+   "before": [
+    "snd:el_es_bells_ring:.25:650",
+    "pose:5.9"
+   ]
+  },
+  {
+   "key": "5.10",
+   "text": "어? 꼭대기에 꽂을 별은 어디 있지?",
+   "segs": [
+    [
+     "child",
+     "Oh! Where’s the star for the top?",
+     null,
+     "[curious]"
+    ]
+   ],
+   "en": "Oh! Where’s the star for the top?",
+   "before": [
+    "pose:5.10"
+   ]
+  },
+  {
+   "key": "5.11",
+   "text": "여기!",
+   "segs": [
+    [
+     "baby",
+     "Here!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Here!",
+   "before": [
+    "pose:5.11"
+   ]
+  },
+  {
+   "key": "5.12",
+   "text": "아가가 까치발을 하고 노란 별을 번쩍 들어 올렸어요.",
+   "segs": [
+    [
+     "nar",
+     "Up on tiptoe, Baby held the yellow star up high.",
+     null
+    ]
+   ],
+   "en": "Up on tiptoe, Baby held the yellow star up high.",
+   "before": [
+    "snd:slide_up:.18:190",
+    "pose:5.12"
+   ]
+  },
+  {
+   "key": "5.13",
+   "text": "고마워, 아가야.",
+   "segs": [
+    [
+     "child",
+     "Thank you, Baby.",
+     null,
+     "[gentle]"
+    ]
+   ],
+   "en": "Thank you, Baby.",
+   "before": [
+    "pose:5.13"
+   ]
+  },
+  {
+   "key": "5.14",
+   "text": "이현이는 별을 받아 들고 발판에 올라섰어요.",
+   "segs": [
+    [
+     "nar",
+     "Ihyun took the star and stepped up on the stool.",
+     null
+    ]
+   ],
+   "en": "Ihyun took the star and stepped up on the stool.",
+   "name_split": true,
+   "before": [
+    "snd:step_wood:.26:210",
+    "pose:5.14"
+   ]
+  },
+  {
+   "key": "5.15",
+   "text": "트리 맨 꼭대기에 별을 쏙!",
+   "segs": [
+    [
+     "nar",
+     "Up went the star, right to the top!",
+     null
+    ]
+   ],
+   "en": "Up went the star, right to the top!",
+   "before": [
+    "snd:xm_ding_bell:.33:400",
+    "pose:5.15"
+   ]
+  },
+  {
+   "key": "5.16",
+   "text": "맨 아래 가지에 불이 반짝. 그 위에도 반짝, 반짝반짝!",
+   "segs": [
+    [
+     "nar",
+     "One light twinkled on the lowest branch. Then another, and another!",
+     null
+    ]
+   ],
+   "en": "One light twinkled on the lowest branch. Then another, and another!",
+   "before": [
+    "snd:chime_up:.32:80",
+    "pose:5.16"
+   ]
+  },
+  {
+   "key": "5.17",
+   "text": "우와…",
+   "segs": [
+    [
+     "child",
+     "Wow…",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "Wow…",
+   "before": [
+    "pose:5.17"
+   ],
+   "after": [
+    "cut:lights"
+   ]
+  },
+  {
+   "key": "5.18",
+   "text": "둘은 나란히 서서 한참 동안 트리를 올려다보았어요.",
+   "segs": [
+    [
+     "nar",
+     "Side by side, they stood and gazed up at the tree.",
+     null
+    ]
+   ],
+   "en": "Side by side, they stood and gazed up at the tree.",
+   "before": [
+    "snd:el_nb_sparkle_part:.16",
+    "pose:5.18"
+   ]
+  },
+  {
+   "key": "6.1",
+   "text": "이제 목욕할 시간이야!",
+   "segs": [
+    [
+     "mom",
+     "Time for a bath!",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "Time for a bath!",
+   "before": [
+    "pose:6.1"
+   ]
+  },
+  {
+   "key": "6.2",
+   "text": "싫어, 싫어!",
+   "segs": [
+    [
+     "baby",
+     "No, no!",
+     null,
+     "[upset]"
+    ]
+   ],
+   "en": "No, no!",
+   "before": [
+    "pose:6.2"
+   ]
+  },
+  {
+   "key": "6.3",
+   "text": "트리 불빛 더 보고 싶은데…",
+   "segs": [
+    [
+     "child",
+     "I want to watch the lights a little longer…",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "I want to watch the lights a little longer…",
+   "before": [
+    "pose:6.3"
+   ]
+  },
+  {
+   "key": "6.4",
+   "text": "반짝이는 트리 한 번, 활짝 열린 욕실 문 한 번.",
+   "segs": [
+    [
+     "nar",
+     "One look at the twinkling tree. One look at the open bathroom door.",
+     null
+    ]
+   ],
+   "en": "One look at the twinkling tree. One look at the open bathroom door.",
+   "before": [
+    "snd:sparkle:.2",
+    "pose:6.4"
+   ]
+  },
+  {
+   "key": "6.5",
+   "text": "산타 할아버지가 목욕 먼저 하면 선물 준대!",
+   "segs": [
+    [
+     "child",
+     "Santa brings presents if I take my bath first!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Santa brings presents if I take my bath first!",
+   "before": [
+    "pose:6.5"
+   ]
+  },
+  {
+   "key": "6.6",
+   "text": "이현이가 먼저 욕실로 쪼르르!",
+   "segs": [
+    [
+     "nar",
+     "Ihyun dashed into the bathroom first!",
+     null
+    ]
+   ],
+   "en": "Ihyun dashed into the bathroom first!",
+   "name_split": true,
+   "before": [
+    "snd:el_gb_woodblock_run:.28:150",
+    "pose:6.6"
+   ]
+  },
+  {
+   "key": "6.7",
+   "text": "나도 먼저!",
+   "segs": [
+    [
+     "baby",
+     "Me first, too!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Me first, too!",
+   "before": [
+    "snd:boing_steps_2:.22:190",
+    "pose:6.7"
+   ]
+  },
+  {
+   "key": "6.8",
+   "text": "욕조에 따뜻한 물이 찰랑찰랑.",
+   "segs": [
+    [
+     "nar",
+     "Warm water swished in the tub.",
+     null
+    ]
+   ],
+   "en": "Warm water swished in the tub.",
+   "before": [
+    "bath",
+    "snd:water_pour_2:.19",
+    "pose:6.8"
+   ]
+  },
+  {
+   "key": "6.9",
+   "text": "거품 통을 톡 눌러 봐요.",
+   "segs": [
+    [
+     "nar",
+     "Tap the bottle of bubble bath.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "Tap the bottle of bubble bath.",
+   "interaction": "ask",
+   "before": [
+    "pose:6.9"
+   ]
+  },
+  {
+   "key": "6.10",
+   "text": "퐁, 퐁, 퐁! 하얀 거품이 몽글몽글 피어올랐어요.",
+   "segs": [
+    [
+     "nar",
+     "Pop, pop, pop! Up came a mountain of white bubbles!",
+     null
+    ]
+   ],
+   "en": "Pop, pop, pop! Up came a mountain of white bubbles!",
+   "before": [
+    "snd:bubbles:.42",
+    "pose:6.10"
+   ]
+  },
+  {
+   "key": "6.11",
+   "text": "내 머리엔 거품 모자!",
+   "segs": [
+    [
+     "child",
+     "A bubble hat for me!",
+     null,
+     "[playful]"
+    ]
+   ],
+   "en": "A bubble hat for me!",
+   "before": [
+    "snd:pop_appear:.27",
+    "pose:6.11"
+   ]
+  },
+  {
+   "key": "6.12",
+   "text": "아가의 턱 밑에는 하얀 거품 수염이 덥수룩.",
+   "segs": [
+    [
+     "nar",
+     "Under Baby’s chin grew a big white beard of bubbles.",
+     null
+    ]
+   ],
+   "en": "Under Baby’s chin grew a big white beard of bubbles.",
+   "before": [
+    "snd:pop_out:.23:200",
+    "pose:6.12"
+   ]
+  },
+  {
+   "key": "6.13",
+   "text": "어? 우리 집에 벌써 산타 할아버지가 오셨네?",
+   "segs": [
+    [
+     "child",
+     "Oh! Is Santa here already?",
+     null,
+     "[curious]"
+    ]
+   ],
+   "en": "Oh! Is Santa here already?",
+   "before": [
+    "pose:6.13"
+   ]
+  },
+  {
+   "key": "6.14",
+   "text": "호호호!",
+   "segs": [
+    [
+     "baby",
+     "Ho, ho, ho!",
+     null,
+     "[playful]"
+    ]
+   ],
+   "en": "Ho, ho, ho!",
+   "before": [
+    "snd:splash:.23:420",
+    "pose:6.14"
+   ]
+  },
+  {
+   "key": "7.1",
+   "text": "보송보송 잠옷으로 갈아입었어요.",
+   "segs": [
+    [
+     "nar",
+     "On went soft, cozy pajamas.",
+     null
+    ]
+   ],
+   "en": "On went soft, cozy pajamas.",
+   "before": [
+    "snd:el_es_dress_rustle:.28",
+    "pose:7.1"
+   ]
+  },
+  {
+   "key": "7.2",
+   "text": "이제 침대로 점프!",
+   "segs": [
+    [
+     "child",
+     "Time to jump into bed!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Time to jump into bed!",
+   "before": [
+    "pose:7.2"
+   ]
+  },
+  {
+   "key": "7.3",
+   "text": "그런데 세면대에 칫솔 두 개가 나란히 서 있었어요.",
+   "segs": [
+    [
+     "nar",
+     "But there by the sink stood two toothbrushes.",
+     null
+    ]
+   ],
+   "en": "But there by the sink stood two toothbrushes.",
+   "before": [
+    "snd:ding_glock_2:.26:210",
+    "pose:7.3"
+   ]
+  },
+  {
+   "key": "7.4",
+   "text": "치카는… 내일 할까?",
+   "segs": [
+    [
+     "child",
+     "Maybe I could brush tomorrow…",
+     null,
+     "[sleepy]"
+    ]
+   ],
+   "en": "Maybe I could brush tomorrow…",
+   "before": [
+    "pose:7.4"
+   ]
+  },
+  {
+   "key": "7.5",
+   "text": "아가가 칫솔을 번쩍 들고 입을 오물오물했어요.",
+   "segs": [
+    [
+     "nar",
+     "Baby held up a toothbrush and wiggled two little lips.",
+     null,
+     "[playful]"
+    ]
+   ],
+   "en": "Baby held up a toothbrush and wiggled two little lips.",
+   "before": [
+    "snd:paper_up:.23",
+    "pose:7.5"
+   ]
+  },
+  {
+   "key": "7.6",
+   "text": "산타 할아버지가 치카 먼저 하면…",
+   "segs": [
+    [
+     "child",
+     "Santa brings presents if I brush my teeth…",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "Santa brings presents if I brush my teeth…",
+   "before": [
+    "pose:7.6"
+   ]
+  },
+  {
+   "key": "7.7",
+   "text": "선물 준대!",
+   "segs": [
+    [
+     "child",
+     "First!",
+     null,
+     "[excited]"
+    ]
+   ],
+   "en": "First!",
+   "before": [
+    "pose:7.7"
+   ]
+  },
+  {
+   "key": "7.8",
+   "text": "끝말은 아가랑 딱 맞았어요.",
+   "segs": [
+    [
+     "nar",
+     "They said that last word together.",
+     null
+    ]
+   ],
+   "en": "They said that last word together.",
+   "before": [
+    "pose:7.8"
+   ]
+  },
+  {
+   "key": "7.9",
+   "text": "윗니도 치카치카, 아랫니도 치카치카, 앞니도 쓱쓱!",
+   "segs": [
+    [
+     "nar",
+     "Brush the tops, brush the bottoms, scrub the fronts!",
+     null
+    ]
+   ],
+   "en": "Brush the tops, brush the bottoms, scrub the fronts!",
+   "before": [
+    "snd:el_es_knit_clicks:.19:90",
+    "pose:7.9"
+   ]
+  },
+  {
+   "key": "7.10",
+   "text": "입에 물을 머금고, 퉤!",
+   "segs": [
+    [
+     "nar",
+     "A sip of water, a swish and a spit!",
+     null
+    ]
+   ],
+   "en": "A sip of water, a swish and a spit!",
+   "before": [
+    "snd:bubbles:.2:50",
+    "snd:water_drip:.19:730",
+    "pose:7.10"
+   ]
+  },
+  {
+   "key": "7.11",
+   "text": "아가야, 나처럼 해 봐. 이이이!",
+   "segs": [
+    [
+     "child",
+     "Baby, do what I do. Cheese!",
+     null,
+     "[playful]"
+    ]
+   ],
+   "en": "Baby, do what I do. Cheese!",
+   "before": [
+    "pose:7.11"
+   ]
+  },
+  {
+   "key": "7.12",
+   "text": "이이이!",
+   "segs": [
+    [
+     "baby",
+     "Cheese!",
+     null,
+     "[playful]"
+    ]
+   ],
+   "en": "Cheese!",
+   "before": [
+    "pose:7.12"
+   ]
+  },
+  {
+   "key": "7.13",
+   "text": "거울 속에서 둘이 나란히 웃자 하얀 이가 반짝반짝!",
+   "segs": [
+    [
+     "nar",
+     "Two big smiles in the mirror. Look at those sparkling teeth!",
+     null
+    ]
+   ],
+   "en": "Two big smiles in the mirror. Look at those sparkling teeth!",
+   "before": [
+    "snd:xm_star_twinkle:.29:330",
+    "pose:7.13"
+   ]
+  },
+  {
+   "key": "8.1",
+   "text": "크리스마스이브 밤이에요. 아가는 아직도 이불 위에서 데굴데굴.",
+   "segs": [
+    [
+     "nar",
+     "It was Christmas Eve. Baby was still rolling around on the bed.",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "It was Christmas Eve. Baby was still rolling around on the bed.",
+   "before": [
+    "snd:el_nc_cloth_swish:.16",
+    "pose:8.1"
+   ]
+  },
+  {
+   "key": "8.2",
+   "text": "우리 집엔 굴뚝이 없는데, 산타 할아버지는 어디로 오실까?",
+   "segs": [
+    [
+     "child",
+     "We don’t have a chimney. How will Santa get in?",
+     null,
+     "[curious]"
+    ]
+   ],
+   "en": "We don’t have a chimney. How will Santa get in?",
+   "before": [
+    "pose:8.2"
+   ]
+  },
+  {
+   "key": "8.3",
+   "text": "안 자고 기다렸다가 꼭 봐야지.",
+   "segs": [
+    [
+     "child",
+     "I’ll stay awake and see!",
+     null,
+     "[sleepy]"
+    ]
+   ],
+   "en": "I’ll stay awake and see!",
+   "before": [
+    "pose:8.3"
+   ]
+  },
+  {
+   "key": "8.4",
+   "text": "이현이는 눈을 동그랗게 뜨고 창밖을 보았어요.",
+   "segs": [
+    [
+     "nar",
+     "Ihyun looked out the window, eyes wide open.",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "Ihyun looked out the window, eyes wide open.",
+   "name_split": true,
+   "before": [
+    "pose:8.4"
+   ]
+  },
+  {
+   "key": "8.5",
+   "text": "하얀 눈송이가 하늘하늘 내려와요.",
+   "segs": [
+    [
+     "nar",
+     "Down, down drifted the snowflakes.",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "Down, down drifted the snowflakes.",
+   "before": [
+    "snd:xm_snow_wind_soft:.1",
+    "pose:8.5"
+   ]
+  },
+  {
+   "key": "8.6",
+   "text": "무거운 눈꺼풀도 스르르 내려와요.",
+   "segs": [
+    [
+     "nar",
+     "Down, down drifted two sleepy eyelids.",
+     null,
+     "[whispers]"
+    ]
+   ],
+   "en": "Down, down drifted two sleepy eyelids.",
+   "before": [
+    "snd:el_es_yawn_slide:.13:180",
+    "pose:8.6"
+   ]
+  },
+  {
+   "key": "8.7",
+   "text": "산타 할아버지가… 잠 잘 자면… 오늘 선물 준대…",
+   "segs": [
+    [
+     "child",
+     "Santa brings presents… if I sleep tight… tonight…",
+     null,
+     "[whispers] [sleepy]"
+    ]
+   ],
+   "en": "Santa brings presents… if I sleep tight… tonight…",
+   "before": [
+    "pose:8.7"
+   ]
+  },
+  {
+   "key": "8.8",
+   "text": "이현이는 먼저 눈을 꼭 감았어요. 새근새근.",
+   "segs": [
+    [
+     "nar",
+     "Ihyun closed both eyes first. In and out, soft and slow.",
+     null,
+     "[whispers]"
+    ]
+   ],
+   "en": "Ihyun closed both eyes first. In and out, soft and slow.",
+   "name_split": true,
+   "before": [
+    "snd:ding_glock:.17:460",
+    "pose:8.8"
+   ]
+  },
+  {
+   "key": "8.9",
+   "text": "데굴데굴하던 아가도 어느새 새근새근.",
+   "segs": [
+    [
+     "nar",
+     "Soon Baby stopped rolling and fell asleep too.",
+     null,
+     "[whispers]"
+    ]
+   ],
+   "en": "Soon Baby stopped rolling and fell asleep too.",
+   "before": [
+    "pose:8.9"
+   ],
+   "after": [
+    "quiet:900"
+   ]
+  },
+  {
+   "key": "9.1",
+   "text": "딸랑.",
+   "segs": [
+    [
+     "nar",
+     "Jingle.",
+     null,
+     "[whispers]"
+    ]
+   ],
+   "en": "Jingle.",
+   "before": [
+    "snd:xm_sleigh_bells:.16",
+    "pose:9.1"
+   ]
+  },
+  {
+   "key": "9.2",
+   "text": "커다란 달 앞으로 작은 썰매가 스윽 지나갔어요.",
+   "segs": [
+    [
+     "nar",
+     "A little sleigh slipped past the big round moon.",
+     null,
+     "[whispers]"
+    ]
+   ],
+   "en": "A little sleigh slipped past the big round moon.",
+   "before": [
+    "pose:9.2"
+   ],
+   "after": [
+    "cut:sleigh"
+   ]
+  },
+  {
+   "key": "9.3",
+   "text": "잠시 뒤, 거실에선 살금살금 발소리가 났어요.",
+   "segs": [
+    [
+     "nar",
+     "Then came soft footsteps in the living room.",
+     null,
+     "[whispers]"
+    ]
+   ],
+   "en": "Then came soft footsteps in the living room.",
+   "before": [
+    "snd:el_es_tiny_footsteps_away:.14:260",
+    "pose:9.3"
+   ]
+  },
+  {
+   "key": "9.4",
+   "text": "트리 옆으로 하얀 수염이 쏙!",
+   "segs": [
+    [
+     "nar",
+     "A white beard peeked out by the tree!",
+     null,
+     "[whispers]"
+    ]
+   ],
+   "en": "A white beard peeked out by the tree!",
+   "before": [
+    "pose:9.4"
+   ]
+  },
+  {
+   "key": "9.5",
+   "text": "빨간 모자에 커다란 선물 자루. 진짜 산타 할아버지예요!",
+   "segs": [
+    [
+     "nar",
+     "A red hat, a great big sack. It was Santa!",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "A red hat, a great big sack. It was Santa!",
+   "before": [
+    "pose:9.5"
+   ]
+  },
+  {
+   "key": "9.6",
+   "text": "굴뚝도 없는데 어디로 들어오셨을까요?",
+   "segs": [
+    [
+     "nar",
+     "How did he get in without a chimney?",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "How did he get in without a chimney?",
+   "before": [
+    "pose:9.6"
+   ]
+  },
+  {
+   "key": "9.7",
+   "text": "그건 산타 할아버지만 아는 비밀이에요.",
+   "segs": [
+    [
+     "nar",
+     "Only Santa knows that secret.",
+     null,
+     "[whispers]"
+    ]
+   ],
+   "en": "Only Santa knows that secret.",
+   "before": [
+    "pose:9.7"
+   ]
+  },
+  {
+   "key": "9.8",
+   "text": "산타 할아버지는 트리 아래에 선물 두 개를 살며시 놓았어요.",
+   "segs": [
+    [
+     "nar",
+     "Santa gently set two presents under the tree.",
+     null,
+     "[whispers]"
+    ]
+   ],
+   "en": "Santa gently set two presents under the tree.",
+   "before": [
+    "snd:paper_down:.22:410",
+    "pose:9.8"
+   ]
+  },
+  {
+   "key": "9.9",
+   "text": "그리고 방문 틈으로 잠든 두 아이를 가만히 들여다보았지요.",
+   "segs": [
+    [
+     "nar",
+     "Through the open door, he peeked in at the two sleeping children.",
+     null,
+     "[whispers]"
+    ]
+   ],
+   "en": "Through the open door, he peeked in at the two sleeping children.",
+   "before": [
+    "pose:9.9"
+   ]
+  },
+  {
+   "key": "9.10",
+   "text": "쉿… 잘 자렴. 메리 크리스마스.",
+   "segs": [
+    [
+     "santa",
+     "Shh… Sleep tight. Merry Christmas.",
+     null,
+     "[whispers]"
+    ]
+   ],
+   "en": "Shh… Sleep tight. Merry Christmas.",
+   "before": [
+    "pose:9.10"
+   ],
+   "after": [
+    "cut:santa_shh"
+   ]
+  },
+  {
+   "key": "9.11",
+   "text": "딸랑. 창밖엔 다시 눈만 소복소복 내렸어요.",
+   "segs": [
+    [
+     "nar",
+     "Jingle. Outside, only the snow was falling.",
+     null,
+     "[whispers]"
+    ]
+   ],
+   "en": "Jingle. Outside, only the snow was falling.",
+   "before": [
+    "snd:xm_bells_fade_away:.18",
+    "pose:9.11"
+   ]
+  },
+  {
+   "key": "10.1",
+   "text": "크리스마스 아침이에요!",
+   "segs": [
+    [
+     "nar",
+     "It was Christmas morning!",
+     null,
+     "[happy]"
+    ]
+   ],
+   "en": "It was Christmas morning!",
+   "before": [
+    "snd:el_nc_morning_birds:.17",
+    "pose:10.1"
+   ]
+  },
+  {
+   "key": "10.2",
+   "text": "아가야, 일어나! 트리 보러 가자!",
+   "segs": [
+    [
+     "child",
+     "Wake up, Baby! Let’s go see the tree!",
+     null,
+     "[happy]"
+    ]
+   ],
+   "en": "Wake up, Baby! Let’s go see the tree!",
+   "before": [
+    "snd:el_gb_woodblock_run:.18:540",
+    "pose:10.2"
+   ]
+  },
+  {
+   "key": "10.3",
+   "text": "트리 아래에 커다란 보라색 상자와 조그만 하늘색 상자가 놓여 있었어요.",
+   "segs": [
+    [
+     "nar",
+     "Under the tree sat a big purple box and a little sky-blue box.",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "Under the tree sat a big purple box and a little sky-blue box.",
+   "before": [
+    "pose:10.3"
+   ]
+  },
+  {
+   "key": "10.4",
+   "text": "산타 할아버지가 진짜 오셨어!",
+   "segs": [
+    [
+     "child",
+     "Santa really came!",
+     null,
+     "[happy]"
+    ]
+   ],
+   "en": "Santa really came!",
+   "before": [
+    "pose:10.4"
+   ]
+  },
+  {
+   "key": "10.5",
+   "text": "큰 선물 상자를 톡 열어 봐요.",
+   "segs": [
+    [
+     "nar",
+     "Tap the big present to open it.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "Tap the big present to open it.",
+   "interaction": "ask",
+   "before": [
+    "pose:10.5"
+   ]
+  },
+  {
+   "key": "10.6",
+   "text": "리본을 쏙 풀고 뚜껑을 열었더니…",
+   "segs": [
+    [
+     "nar",
+     "Off came the ribbon. Up went the lid…",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "Off came the ribbon. Up went the lid…",
+   "before": [
+    "snd:el_nc_box_rustle:.24",
+    "pose:10.6"
+   ]
+  },
+  {
+   "key": "10.7",
+   "text": "빙글빙글 자동차 길이다!",
+   "segs": [
+    [
+     "child",
+     "A twisty, twirly racetrack!",
+     null,
+     "[happy]"
+    ]
+   ],
+   "en": "A twisty, twirly racetrack!",
+   "before": [
+    "snd:el_nb_gift_pop_2:.24",
+    "pose:10.7"
+   ],
+   "after": [
+    "cut:gift"
+   ]
+  },
+  {
+   "key": "10.8",
+   "text": "이현이는 좋아서 깡충깡충 뛰었어요.",
+   "segs": [
+    [
+     "nar",
+     "Ihyun jumped up and down with joy.",
+     null
+    ]
+   ],
+   "en": "Ihyun jumped up and down with joy.",
+   "name_split": true,
+   "before": [
+    "snd:ball_bounce:.21:330",
+    "pose:10.8"
+   ]
+  },
+  {
+   "key": "10.9",
+   "text": "아가도 작은 상자를 뽁 열었어요.",
+   "segs": [
+    [
+     "nar",
+     "Pop! Baby opened the little box, too.",
+     null
+    ]
+   ],
+   "en": "Pop! Baby opened the little box, too.",
+   "before": [
+    "snd:el_nb_gift_pop_1:.25:410",
+    "pose:10.9"
+   ]
+  },
+  {
+   "key": "10.10",
+   "text": "파란 자동차!",
+   "segs": [
+    [
+     "baby",
+     "A blue car!",
+     null,
+     "[happy]"
+    ]
+   ],
+   "en": "A blue car!",
+   "before": [
+    "pose:10.10"
+   ]
+  },
+  {
+   "key": "10.11",
+   "text": "자동차 길 위에는 산타 할아버지의 그림 편지가 한 장 놓여 있었어요.",
+   "segs": [
+    [
+     "nar",
+     "On top of the track was a picture from Santa.",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "On top of the track was a picture from Santa.",
+   "before": [
+    "snd:paper_turn:.23:160",
+    "pose:10.11"
+   ]
+  },
+  {
+   "key": "10.12",
+   "text": "어? 이 노란 터널… 어제 우리가 만든 길이잖아!",
+   "segs": [
+    [
+     "child",
+     "Oh! The yellow tunnel… That’s the road we built yesterday!",
+     null,
+     "[curious]"
+    ]
+   ],
+   "en": "Oh! The yellow tunnel… That’s the road we built yesterday!",
+   "before": [
+    "pose:10.12"
+   ]
+  },
+  {
+   "key": "10.13",
+   "text": "내 차도!",
+   "segs": [
+    [
+     "baby",
+     "My car, too!",
+     null,
+     "[happy]"
+    ]
+   ],
+   "en": "My car, too!",
+   "before": [
+    "pose:10.13"
+   ]
+  },
+  {
+   "key": "10.14",
+   "text": "노란 터널 앞에 빨간 자동차와 파란 자동차가 나란히 그려져 있었어요.",
+   "segs": [
+    [
+     "nar",
+     "By the yellow tunnel, a red car and a blue car sat side by side.",
+     null
+    ]
+   ],
+   "en": "By the yellow tunnel, a red car and a blue car sat side by side.",
+   "before": [
+    "snd:xm_star_twinkle:.16:320",
+    "pose:10.14"
+   ]
+  },
+  {
+   "key": "11.1",
+   "text": "빙글빙글 자동차 길 맨 위엔 딱 한 대만 설 수 있었어요.",
+   "segs": [
+    [
+     "nar",
+     "At the top of the twisty track, there was room for just one car.",
+     null
+    ]
+   ],
+   "en": "At the top of the twisty track, there was room for just one car.",
+   "before": [
+    "pose:11.1"
+   ]
+  },
+  {
+   "key": "11.2",
+   "text": "빨간 자동차를 올려놓고 막 손을 떼려는데…",
+   "segs": [
+    [
+     "nar",
+     "The little red car was just about to go when…",
+     null
+    ]
+   ],
+   "en": "The little red car was just about to go when…",
+   "before": [
+    "snd:paper_down:.2:210",
+    "pose:11.2"
+   ]
+  },
+  {
+   "key": "11.3",
+   "text": "나도! 나도!",
+   "segs": [
+    [
+     "baby",
+     "Me too! Me too!",
+     null,
+     "[playful]"
+    ]
+   ],
+   "en": "Me too! Me too!",
+   "before": [
+    "pose:11.3"
+   ]
+  },
+  {
+   "key": "11.4",
+   "text": "아가가 파란 자동차를 쏙 내밀었지요.",
+   "segs": [
+    [
+     "nar",
+     "Baby held out the little blue car.",
+     null
+    ]
+   ],
+   "en": "Baby held out the little blue car.",
+   "before": [
+    "pose:11.4"
+   ]
+  },
+  {
+   "key": "11.5",
+   "text": "이현이가 슬쩍, 빨간 자동차를 뒤로 뺐어요.",
+   "segs": [
+    [
+     "nar",
+     "Ihyun gently pulled the red car back.",
+     null
+    ]
+   ],
+   "en": "Ihyun gently pulled the red car back.",
+   "name_split": true,
+   "before": [
+    "snd:paper_up:.24:340",
+    "pose:11.5"
+   ]
+  },
+  {
+   "key": "11.6",
+   "text": "아가 먼저, 그다음 나!",
+   "segs": [
+    [
+     "child",
+     "You first, Baby. Then me!",
+     null,
+     "[gentle]"
+    ]
+   ],
+   "en": "You first, Baby. Then me!",
+   "before": [
+    "pose:11.6"
+   ]
+  },
+  {
+   "key": "11.7",
+   "text": "파란 차가 빙그르르. 빨간 차도 뒤따라 빙그르르!",
+   "segs": [
+    [
+     "nar",
+     "Round went the blue car. Round went the red car, right behind!",
+     null
+    ]
+   ],
+   "en": "Round went the blue car. Round went the red car, right behind!",
+   "before": [
+    "snd:car_drive:.21:110",
+    "pose:11.7"
+   ]
+  },
+  {
+   "key": "11.8",
+   "text": "한 번 더!",
+   "segs": [
+    [
+     "child",
+     "One more time!",
+     null,
+     "[happy]"
+    ]
+   ],
+   "en": "One more time!",
+   "before": [
+    "pose:11.8"
+   ]
+  },
+  {
+   "key": "11.9",
+   "text": "이번엔 아가가 슬쩍, 파란 자동차를 뒤로 뺐어요.",
+   "segs": [
+    [
+     "nar",
+     "This time, Baby gently pulled the blue car back.",
+     null
+    ]
+   ],
+   "en": "This time, Baby gently pulled the blue car back.",
+   "before": [
+    "snd:paper_up:.24:260",
+    "pose:11.9"
+   ]
+  },
+  {
+   "key": "11.10",
+   "text": "빨간 차가 빙그르르. 파란 차도 뒤따라 빙그르르!",
+   "segs": [
+    [
+     "nar",
+     "Round went the red car. Round went the blue car, right behind!",
+     null
+    ]
+   ],
+   "en": "Round went the red car. Round went the blue car, right behind!",
+   "before": [
+    "snd:car_drive:.21:110",
+    "pose:11.10"
+   ]
+  },
+  {
+   "key": "11.11",
+   "text": "둘이 깔깔 웃는 소리에 엄마도 활짝 웃었어요.",
+   "segs": [
+    [
+     "nar",
+     "Their giggles made Mommy smile.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "Their giggles made Mommy smile.",
+   "before": [
+    "pose:11.11"
+   ]
+  },
+  {
+   "key": "11.12",
+   "text": "메리 크리스마스, 얘들아!",
+   "segs": [
+    [
+     "mom",
+     "Merry Christmas, little ones!",
+     null,
+     "[happy]"
+    ]
+   ],
+   "en": "Merry Christmas, little ones!",
+   "before": [
+    "pose:11.12"
+   ]
+  },
+  {
+   "key": "11.13",
+   "text": "이현이를 톡 눌러 인사해요.",
+   "segs": [
+    [
+     "nar",
+     "Tap Ihyun to wave goodbye.",
+     null,
+     "[warm]"
+    ]
+   ],
+   "en": "Tap Ihyun to wave goodbye.",
+   "interaction": "ask",
+   "name_split": true,
+   "before": [
+    "pose:11.13"
+   ]
+  },
+  {
+   "key": "11.14",
+   "text": "산타 할아버지, 고맙습니다! 메리 크리스마스!",
+   "segs": [
+    [
+     "child",
+     "Thank you, Santa! Merry Christmas!",
+     null,
+     "[happy]"
+    ]
+   ],
+   "en": "Thank you, Santa! Merry Christmas!",
+   "before": [
+    "snd:el_nb_wave_bell:.21:170",
+    "pose:11.14"
+   ]
+  },
+  {
+   "key": "11.15",
+   "text": "메리 크리스마스!",
+   "segs": [
+    [
+     "baby",
+     "Merry Christmas!",
+     null,
+     "[happy]"
+    ]
+   ],
+   "en": "Merry Christmas!",
+   "before": [
+    "pose:11.15"
+   ]
+  },
+  {
+   "key": "11.16",
+   "text": "창밖에선 하얀 눈송이들도 빙그르르, 빙그르르.",
+   "segs": [
+    [
+     "nar",
+     "Outside the window, the snowflakes twirled round and round, too.",
+     null,
+     "[softly]"
+    ]
+   ],
+   "en": "Outside the window, the snowflakes twirled round and round, too.",
+   "before": [
+    "snd:xm_bells_fade_away:.19:410",
+    "pose:11.16"
+   ]
+  }
+ ],
+ "extra": {
+  "xt_together": [
+   [
+    "baby",
+    "First!",
+    null,
+    "[excited]"
+   ]
+  ]
+ },
+ "enter": {
+  "1": [
+   "carol:el_gb_jingle_snow"
+  ],
+  "5": [
+   "carol:el_es_deck_day"
+  ],
+  "6": [
+   "carol:el_es_wish_xmas"
+  ],
+  "8": [
+   "carol:el_nb_silent_box"
+  ],
+  "10": [
+   "carol:el_es_wish_xmas"
+  ]
+ }
+}

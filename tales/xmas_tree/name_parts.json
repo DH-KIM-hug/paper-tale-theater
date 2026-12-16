@@ -1,0 +1,31 @@
+{
+"note": "이름 바꾸기 고정 조각(다듬기 전) — engine/names.js 가 서버 이름 조각과 합친다. tools/elevenlabs/gen_name_split.py build 가 만듦",
+"parts": [
+"audio/el/xmas_tree/parts/en_34c9d845415d.mp3",
+"audio/el/xmas_tree/parts/en_466fb2193136.mp3",
+"audio/el/xmas_tree/parts/en_7a407af6f80d.mp3",
+"audio/el/xmas_tree/parts/en_a69695dbbd86.mp3",
+"audio/el/xmas_tree/parts/en_a6b613db12b2.mp3",
+"audio/el/xmas_tree/parts/en_ab023c98a346.mp3",
+"audio/el/xmas_tree/parts/en_b1b01794ec4d.mp3",
+"audio/el/xmas_tree/parts/en_cd17618ebf89.mp3",
+"audio/el/xmas_tree/parts/en_cdcdd8de5771.mp3",
+"audio/el/xmas_tree/parts/en_e4be62bed01f.mp3",
+"audio/el/xmas_tree/parts/en_e8a5de9eb699.mp3",
+"audio/el/xmas_tree/parts/en_ee132346496e.mp3",
+"audio/el/xmas_tree/parts/en_fd33705c0ad7.mp3",
+"audio/el/xmas_tree/parts/ko_1d180b1a32aa.mp3",
+"audio/el/xmas_tree/parts/ko_2e9d3ad73f6a.mp3",
+"audio/el/xmas_tree/parts/ko_314dd647712a.mp3",
+"audio/el/xmas_tree/parts/ko_370e7cc0cbbf.mp3",
+"audio/el/xmas_tree/parts/ko_491af3707dab.mp3",
+"audio/el/xmas_tree/parts/ko_57873deb2ea9.mp3",
+"audio/el/xmas_tree/parts/ko_58b3b3d369dd.mp3",
+"audio/el/xmas_tree/parts/ko_60f8fd3c0313.mp3",
+"audio/el/xmas_tree/parts/ko_781f9a8773b8.mp3",
+"audio/el/xmas_tree/parts/ko_79dd9a0d7663.mp3",
+"audio/el/xmas_tree/parts/ko_876523d376d4.mp3",
+"audio/el/xmas_tree/parts/ko_a69e0e250def.mp3",
+"audio/el/xmas_tree/parts/ko_b548a963ac1c.mp3"
+]
+}

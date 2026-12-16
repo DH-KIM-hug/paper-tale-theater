@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>산타 할아버지가 선물 준대!</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png?v=moon1">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png?v=moon1">
+<link rel="stylesheet" href="../../engine/tale.css?v=20261216xt1">
+<script src="../../engine/book4.js?v=20261122b9"></script>
+<style>
+/* 작은 세로 화면에서 질문이 세 줄로 늘어나도 손이 누를 자리는 남겨 둔다. */
+@media (orientation: portrait) and (max-height: 780px) {
+  #tale { --pv: 55svh; }
+  #choiceTray .ct-b { height: clamp(88px, 17svh, 132px); }
+}
+@media (orientation: portrait) and (max-width: 480px) {
+  #bubble { font-size: clamp(17px, 4.8vw, 20px); }
+}
+@media (orientation: landscape) and (max-height: 460px) {
+  #bubble { font-size: clamp(16px, 4.5svh, 19px); max-width: 79vw; padding: 7px 13px; }
+  #bubbleFace:not([hidden]) { width: 44px; height: 44px; margin-top: -22px; }
+  #bubble.has-face { padding-left: 61px; min-height: 58px; }
+}
+#world .xt-paper { filter: url(#pp); }
+#world .mv .xt-paper, #stage.mv .xt-paper { filter: url(#ppFast); }
+#world .xt-paper image, #bgL image { pointer-events: none; }
+</style>
+</head>
+<body>
+<script src="narration.js?v=20261216xt1"></script>
+<script src="narration_en.js?v=20261216xt1"></script>
+<script src="narration_el.js?v=20261216xt1"></script>
+<script src="narration_el_en.js?v=20261216xt1"></script>
+<script src="../../entitlements.js?v=20261126store4"></script>
+<script src="../../audio.js?v=20261125en1"></script>
+<script src="../../engine/name_form.js?v=20261107nm2"></script>
+<script src="../../engine/names.js?v=20261216xt1"></script>
+<script src="../../engine/tale.js?v=20261216xt1"></script>
+<script src="steps.js?v=20261216xt1"></script>
+<script src="art.js?v=20261216xt1"></script>
+<script src="stage.js?v=20261216xt1"></script>
+<script src="xmas_tree.js?v=20261216xt1"></script>
+</body>
+</html>

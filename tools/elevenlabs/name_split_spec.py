@@ -161,3 +161,18 @@ D['home'] = [
  (2, '끝', WH, 'N:딸기 다현이', '끝', WH, 'N:Strawberry Dahyun', '시험 L6: 받침 없는 이름(지호)만 따로 붙이면 짧게 들림', ''),
  (3, '끝', WH, 'N:호박 다현이', '끝', WH, 'N:Pumpkin Dahyun', '', ''),
 ]
+D['xmas_tree'] = [
+ (1, '부름', G, 'N:이현아,‖일어나! 오늘은 크리스마스이브야.', '부름', G, 'N:Ihyun,‖wake up! It’s Christmas Eve.', '', ''),
+ (2, '앞', G, 'N:이현이는‖다시 이불 속으로 쏙 들어갔어요.', '앞', G, 'N:Ihyun‖slipped right back under the covers.', '', ''),
+ (3, '앞', G, 'N:이현이는‖브로콜리를 숟가락으로 콕콕 밀었어요.', '앞', G, 'N:Ihyun‖poked the broccoli with a spoon.', '', ''),
+ (4, '앞', G, 'N:이현이는‖제일 아끼는 빨간 자동차를 꺼냈지요.', '앞', G, 'N:Ihyun‖took out a favorite little red car.', '', ''),
+ (5, '앞', G, 'N:이현이가‖살짝 돌아보자 아가도 고개를 들었어요.', '앞', G, 'N:Ihyun‖turned around just as Baby looked up.', '', ''),
+ (6, '앞', G, 'N:이현이가‖두 팔을 벌리자 아가가 품에 쏙 안겼어요.', '앞', G, 'N:Ihyun‖opened both arms and Baby snuggled right in.', '', ''),
+ (7, '앞', G, 'N:이현이는‖별을 받아 들고 발판에 올라섰어요.', '앞', G, 'N:Ihyun‖took the star and stepped up on the stool.', '', ''),
+ (8, '앞', G, 'N:이현이가‖먼저 욕실로 쪼르르!', '앞', G, 'N:Ihyun‖dashed into the bathroom first!', '', ''),
+ (9, '앞', G, 'N:이현이는‖눈을 동그랗게 뜨고 창밖을 보았어요.', '앞', G, 'N:Ihyun‖looked out the window, eyes wide open.', '', ''),
+ (10, '앞', G, 'N:이현이는‖먼저 눈을 꼭 감았어요. 새근새근.', '앞', G, 'N:Ihyun‖closed both eyes first. In and out, soft and slow.', '', ''),
+ (11, '앞', G, 'N:이현이는‖좋아서 깡충깡충 뛰었어요.', '앞', G, 'N:Ihyun‖jumped up and down with joy.', '', ''),
+ (12, '앞', G, 'N:이현이가‖슬쩍, 빨간 자동차를 뒤로 뺐어요.', '앞', G, 'N:Ihyun‖gently pulled the red car back.', '', ''),
+ (13, '앞', G, 'N:이현이를‖톡 눌러 인사해요.', '동사 뒤', G, 'N:Tap Ihyun‖to wave goodbye.', '', ''),
+]

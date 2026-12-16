@@ -1,0 +1,1569 @@
+[
+ {
+  "id": "xt_atlas_baby_a",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_baby_stand.png",
+   "assets/raw/xmas_tree/source/v1/xt_atlas_baby_a.png",
+   "assets/v3w/cf4_agi_clap.webp"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_baby_a.png",
+  "prompt": "Make a detailed set of cut-paper sprites of the exact same TODDLER shown in reference ONE. Production sprite atlas, transparent LANDSCAPE canvas 1536 x 1024 of exactly SIX separate poses in 3 equal columns × 2 equal rows, one intact full figure in the center of EACH cell with clear transparent margins at edges AND gutters, no overlap, no touching, no frames or gridlines. Each character's hair, hands and socks are completely inside its cell. Nothing held in the hands. No props. The identical Eunwoo, the toddler from reference one. Preserve EXACTLY the short dark hair, uneven short straight chopped fringe and soft wispy ends curling out just below the ears, peach round cheeks, curved brows, dot eyes with tiny lash corners, small nose, delighted laughing mouth, proportions, age and character. An adorable Korean two-year-old toddler with a full head of hair and NO bow or hair accessories. Change the expression as specified for each. The SECOND reference is a staging template ONLY for relative placements and body gestures. In every frame use hair, face, identity, style and proportions of reference ONE. No bald head, no lone hair curl. Reference three shows the same child's full hair style. Eunwoo wears a deep EVERGREEN green Fair Isle Christmas sweater, full long sleeves, ivory ribbed crew collar/cuffs/hem. Across the chest a bold white paper Nordic pattern in continuous rows of three white geometric fir trees, with a thin row of icy mint diamonds and chevron bands above and below. Same bands wrap the sleeves and back. Clear pine green base, no reindeer. Full length light oatmeal taupe pants and ivory socks. No hint of yellow, mustard or gold in any clothes. Six poses left to right. TOP LEFT standing beaming and CLAPPING, eyes smile up to the left. TOP MIDDLE sitting upright facing left in invisible high chair, legs dangling, two feet showing, mouth open about to eat. TOP RIGHT seated leaning to left with two arms stretched straight to LEFT grasping imaginary toy, lower lip out, upset. BOTTOM LEFT seated facing forward sobbing, eyes tightly shut, mouth wide, blue tears on both cheeks, hands by eyes. BOTTOM MIDDLE seated, turned with back toward viewer and face to RIGHT, downcast sad eyes, pouting, hugging own bent knees. BOTTOM RIGHT seated legs out front, facing left, clapping with JOY, open smiling mouth, happy crescent eyes. All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_baby_clap": [
+    119,
+    6,
+    271,
+    508
+   ],
+   "xt_baby_chair": [
+    608,
+    16,
+    312,
+    499
+   ],
+   "xt_baby_pull": [
+    1100,
+    44,
+    363,
+    464
+   ],
+   "xt_baby_cry": [
+    101,
+    530,
+    316,
+    485
+   ],
+   "xt_baby_sulk": [
+    586,
+    530,
+    317,
+    474
+   ],
+   "xt_baby_happy": [
+    1101,
+    526,
+    348,
+    490
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_baby_b",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_baby_stand.png",
+   "assets/raw/xmas_tree/source/v1/xt_atlas_baby_b.png",
+   "assets/v3w/cf4_agi_clap.webp"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_baby_b.png",
+  "prompt": "Make a detailed set of cut-paper sprites of the exact same TODDLER shown in reference ONE. Production sprite atlas, transparent LANDSCAPE canvas 1536 x 1024 of exactly SIX separate poses in 3 equal columns × 2 equal rows, one intact full figure in the center of EACH cell with clear transparent margins at edges AND gutters, no overlap, no touching, no frames or gridlines. Each character's hair, hands and socks are completely inside its cell. Nothing held in the hands. No props. The identical Eunwoo, the toddler from reference one. Preserve EXACTLY the short dark hair, uneven short straight chopped fringe and soft wispy ends curling out just below the ears, peach round cheeks, curved brows, dot eyes with tiny lash corners, small nose, delighted laughing mouth, proportions, age and character. An adorable Korean two-year-old toddler with a full head of hair and NO bow or hair accessories. Change the expression as specified for each. The SECOND reference is a staging template ONLY for relative placements and body gestures. In every frame use hair, face, identity, style and proportions of reference ONE. No bald head, no lone hair curl. Reference three shows the same child's full hair style. In the TOP THREE poses, Eunwoo wears a deep EVERGREEN green Fair Isle Christmas sweater, full long sleeves, ivory ribbed crew collar/cuffs/hem. Across the chest a bold white paper Nordic pattern in continuous rows of three white geometric fir trees, with a thin row of icy mint diamonds and chevron bands above and below. Same bands wrap the sleeves and back. Clear pine green base, no reindeer. Full length light oatmeal taupe pants and ivory socks. No hint of yellow, mustard or gold in any clothes. TOP LEFT sitting on floor, looking down to viewer LEFT, one hand extended to LEFT and down toward the ground, ready to roll a toy. TOP CENTER standing on tiptoes, happy, proud, BOTH empty hands lifted high to upper LEFT well above shoulder level, presenting a star, NO star. TOP RIGHT running fast toward the viewer's RIGHT with one leg kicked up, giggling. BOTTOM LEFT is ONLY the isolated head of that same child laughing with eyes closed facing LEFT with a little white cloud of paper soap bubbles right under the chin. Head only without any neck or body. BOTTOM MIDDLE and BOTTOM RIGHT are full body pajamas. The toddler wears a plain pale mint two-piece long-sleeved pajama set with a single very clear white crescent moon on the chest, ivory cuffs and ivory socks. No yellow. BOTTOM MIDDLE standing facing to viewer's LEFT with small fist raised very near lips miming brushing teeth, mouth open, hand empty. BOTTOM RIGHT happy seated reaching one arm horizontally outward to viewer LEFT at chest level, smiling looking to left. All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_baby_play": [
+    79,
+    21,
+    351,
+    472
+   ],
+   "xt_baby_star": [
+    581,
+    11,
+    326,
+    492
+   ],
+   "xt_baby_run": [
+    1107,
+    16,
+    341,
+    486
+   ],
+   "xt_baby_tub": [
+    78,
+    604,
+    375,
+    369
+   ],
+   "xt_baby_pj": [
+    610,
+    517,
+    300,
+    498
+   ],
+   "xt_baby_pj_play": [
+    1064,
+    550,
+    386,
+    461
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_bath",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_atlas_furniture.png"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_bath.png",
+  "prompt": "A production-quality child’s paper theatre PROP sheet. Wide landscape, EXACTLY SIX separate objects in a rigid, even THREE columns by TWO rows atlas. Center each object inside its own equal square cell, fully contained. Each prop takes 80 percent of the cell with generous transparent gutters on all 4 sides, no overlap, NO lines, NO backgrounds. Full colour clean cut-out shapes. Style strictly as in the reference: Japanese-Korean preschool paper theatre, physical CUT COLOURED PAPER at straight-on camera, one saturated matte colour per cutout, fine identical subtle cardstock fibre, tiny warm paper shadows between overlapping layers. Broad rounded confident scissor-cut silhouettes, no characters, no eyes, no faces or hands on any object. No shiny gloss, no outline or sticker edge, no edge darkening, no knitted surface, no text, no frame, absolutely NO cast or ground shadow outside the cutout. Six preschool bathroom paper props in exactly this order. TOP LEFT a plump attractive large plummy purple pump bottle of bubble bath with bright yellow pump pointing RIGHT, ivory large label shaped as three overlapping white bubble circles, no text. TOP CENTER a mound of overlapping big bubbly white and pale sky blue circle-shaped soap suds in the shape of a very puffy fluffy triangular hat with a single little soap bubble floating just above its peak. TOP RIGHT a DIFFERENT cluster of white paper soap suds shaped like a soft pointed Santa beard: scooped top edge to tuck around a little chin, two bubbly sides, tapered to softly rounded point below, NO moustache or face, just fluffy soap foam. BOTTOM LEFT a wide empty cornflower blue toothbrush cup with ivory rim and one white dot. BOTTOM CENTER upright child toothbrush with mint green handle and chunky white bristles pointing left. BOTTOM RIGHT a duplicate with bright tangerine orange handle and bristles pointing left. No person or body or room, no lettering anywhere. Isolated objects on transparent alpha. Keep wide transparent margins between each of these SIX images.",
+  "frames": {
+   "xt_bubble_tub": [
+    79,
+    46,
+    349,
+    439
+   ],
+   "xt_foam_a": [
+    541,
+    62,
+    451,
+    416
+   ],
+   "xt_foam_b": [
+    1059,
+    96,
+    404,
+    363
+   ],
+   "xt_toothcup": [
+    92,
+    597,
+    325,
+    366
+   ],
+   "xt_brush_green": [
+    679,
+    545,
+    139,
+    427
+   ],
+   "xt_brush_orange": [
+    1179,
+    545,
+    148,
+    427
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_blocks",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_atlas_room.png"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_blocks.png",
+  "prompt": "A production-quality child’s paper theatre PROP sheet. Wide landscape, EXACTLY SIX separate objects in a rigid, even THREE columns by TWO rows atlas. Center each object inside its own equal square cell, fully contained. Each prop takes 80 percent of the cell with generous transparent gutters on all 4 sides, no overlap, NO lines, NO backgrounds. Full colour clean cut-out shapes. Style strictly as in the reference: Japanese-Korean preschool paper theatre, physical CUT COLOURED PAPER at straight-on camera, one saturated matte colour per cutout, fine identical subtle cardstock fibre, tiny warm paper shadows between overlapping layers. Broad rounded confident scissor-cut silhouettes, no characters, no eyes, no faces or hands on any object. No shiny gloss, no outline or sticker edge, no edge darkening, no knitted surface, no text, no frame, absolutely NO cast or ground shadow outside the cutout. The same small preschool wooden block set, absolute straight-on front view with just a sliver of top edge showing. In red #D9483B, sunshine yellow #F2C14E, royal blue #3E7CB1, and leafy green #5BAA5B. Top LEFT: ONE tall narrow tower built up with seven big RED BLUE GREEN ONLY wooden blocks in different combinations (do not include yellow on the tower). Stable narrow base arch block, a set of cubes, a horizontal rectangular brick and more blocks. Flat TOP so a special block can be glued on afterwards. Top CENTER: EXACT SAME blocks as that tower, but now tipped over into a low wide heap, clearly recognizable cubes, rectangles and arch and no horizontal base, red blue green only. Top RIGHT: One isolated horizontal bright golden yellow wooden building brick, a long 2 by 1 rectangle aligned to grid, slightly softened corners. Bottom row: three isolated duplicate bricks exactly like the yellow brick, centered individually: one tomato red long rectangular block in lower LEFT, one royal blue long rectangular block lower middle, one green long rectangular block lower RIGHT. All identical sizes. NO marks or pictures on blocks. Childlike hand cut paper, not real wood or 3D.",
+  "frames": {
+   "xt_tower": [
+    155,
+    69,
+    235,
+    434
+   ],
+   "xt_tower_fall": [
+    546,
+    210,
+    430,
+    279
+   ],
+   "xt_block_yellow": [
+    1071,
+    225,
+    366,
+    150
+   ],
+   "xt_block_red": [
+    86,
+    686,
+    384,
+    154
+   ],
+   "xt_block_blue": [
+    576,
+    686,
+    385,
+    154
+   ],
+   "xt_block_green": [
+    1067,
+    686,
+    384,
+    154
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_faces",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_baby_stand.png",
+   "assets/raw/xmas_tree/xt_atlas_baby_a.png"
+  ],
+  "size": [
+   2172,
+   724
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_faces.png",
+  "prompt": "Matching game sprites. Transparent PNG WIDE HORIZONTAL 3:1 strip. Exactly THREE separate equal-sized HEADS left to right in a single straight row, with generous transparent margins on all sides and clear gaps, facing straight to camera. One centered in each third. The identical Eunwoo, the toddler from reference one. Preserve EXACTLY the short dark hair, uneven short straight chopped fringe and soft wispy ends curling out just below the ears, peach round cheeks, curved brows, dot eyes with tiny lash corners, small nose, delighted laughing mouth, proportions, age and character. An adorable Korean two-year-old toddler with a full head of hair and NO bow or hair accessories. Only the same toddler's three FACES in a row. No clothing, neck, hands or body. LEFT: match the bottom left child in reference TWO, crying and sad with eyes scrunched, brows slanting UP toward center, open frowning mouth like an upside down arch, one big vivid blue cut-paper teardrop on each cheek. MIDDLE: laughing joyfully with smiling crescent eyes and a big grin, same as bottom right in reference TWO. RIGHT: hungry, happy wide open dot eyes and a rounded wide open O mouth ready to eat. All faces have the identical outline, ears, hair and rosy cheeks. No yellow, no cards. All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_baby_face_sad": [
+    53,
+    93,
+    629,
+    530
+   ],
+   "xt_baby_face_happy": [
+    779,
+    93,
+    626,
+    530
+   ],
+   "xt_baby_face_yum": [
+    1504,
+    93,
+    624,
+    529
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_family",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/source/v1/xt_atlas_family.png"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_family.png",
+  "prompt": "Edit this reference as a production transparent PNG, matching the same proportions, the same 3 columns and 2 rows, all six isolated full figures and the exact same poses, expressions, directions and positions, same empty hands, clear transparent margin around each. Retain all details of mother in the TOP row exactly. Change ONE THING: the seated curly-haired friend in the BOTTOM row must wear the following Christmas pullover in all three frames (building to the left, hurt with a tear and Stop palm to the left, smiling to the left). The friend wears a winter NIGHT NAVY blue Nordic Christmas pullover, long sleeves, light icy blue ribbed collar, cuffs and hem. A wide continuous band of bold large pale glacier-blue eight-point geometric snow crystals bordered above and below with crisp ivory zigzag Fair Isle bands all around chest and upper arms and smaller snow dot motifs lower sleeves. The pullover is predominantly navy blue. No red, no yellow or orange in the clothes. Keep the sage green trousers and cream socks. All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_mom_stand": [
+    161,
+    9,
+    193,
+    505
+   ],
+   "xt_mom_call": [
+    650,
+    9,
+    230,
+    505
+   ],
+   "xt_mom_clap": [
+    1142,
+    9,
+    219,
+    505
+   ],
+   "xt_friend_build": [
+    84,
+    560,
+    341,
+    458
+   ],
+   "xt_friend_stop": [
+    585,
+    559,
+    351,
+    457
+   ],
+   "xt_friend_smile": [
+    1095,
+    563,
+    363,
+    452
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_food",
+  "kind": "atlas",
+  "pass": 1,
+  "refs": [],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_food.png",
+  "prompt": "A production-quality child’s paper theatre PROP sheet. Wide landscape, EXACTLY SIX separate objects in a rigid, even THREE columns by TWO rows atlas. Center each object inside its own equal square cell, fully contained. Each prop takes 80 percent of the cell with generous transparent gutters on all 4 sides, no overlap, NO lines, NO backgrounds. Full colour clean cut-out shapes. Style strictly as in the reference: Japanese-Korean preschool paper theatre, physical CUT COLOURED PAPER at straight-on camera, one saturated matte colour per cutout, fine identical subtle cardstock fibre, tiny warm paper shadows between overlapping layers. Broad rounded confident scissor-cut silhouettes, no characters, no eyes, no faces or hands on any object. No shiny gloss, no outline or sticker edge, no edge darkening, no knitted surface, no text, no frame, absolutely NO cast or ground shadow outside the cutout. A cozy Korean breakfast. Exactly as follows in reading order. 1. Top LEFT, on a shallow honey maple wood tray, a small coral bowl with ivory rim brimming with a mound of fluffy white rice and beside it a small cream ceramic saucer with a sunny-side-up fried egg. NO vegetables or cutlery. 2. Top CENTER, exactly duplicate the same tray and same dishes in same places in the top left sprite, but both completely EMPTY, after breakfast. 3. Top RIGHT, one single large simple bright green broccoli floret upright like a little Christmas tree with three round rich green paper canopies and a thick pale green stem, no other food. 4. Bottom LEFT, just one long horizontal small child's spoon in perfect side view with shallow pale blue-grey metal bowl at the LEFT end and a sky blue handle extending horizontally to the RIGHT. No food in it. 5. Bottom center, one high wooden baby chair seen from the FRONT at child eye-level, its backrest turquoise and legs beechwood, a tiny low tray. No food or baby! 6. Bottom RIGHT, a long simple wooden kitchen dining table in straight-on front view, round edges, width at least 3 times the height, with broad smooth pale honey top and dark walnut legs, flat perspective so the tray can be placed on it. Clear transparent gutters between every object. No white border.",
+  "frames": {
+   "xt_breakfast": [
+    24,
+    147,
+    461,
+    284
+   ],
+   "xt_breakfast_empty": [
+    534,
+    147,
+    462,
+    284
+   ],
+   "xt_broccoli": [
+    1058,
+    58,
+    438,
+    416
+   ],
+   "xt_spoon": [
+    24,
+    708,
+    463,
+    129
+   ],
+   "xt_highchair": [
+    593,
+    542,
+    326,
+    440
+   ],
+   "xt_table": [
+    1022,
+    663,
+    494,
+    259
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_furniture",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_atlas_tree.png"
+  ],
+  "size": [
+   1774,
+   887
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_furniture.png",
+  "prompt": "One carefully spaced production prop atlas for a children's pop-up book. A WIDE landscape canvas with FOUR isolated sprites, equally divided in TWO rows and TWO columns. Each independent object takes the center of a 1/4 cell with 10 percent clean transparent space on all four sides of its cell. Complete props, no touching or cropping, no dividing lines, no labels. Style strictly as in the reference: Japanese-Korean preschool paper theatre, physical CUT COLOURED PAPER at straight-on camera, one saturated matte colour per cutout, fine identical subtle cardstock fibre, tiny warm paper shadows between overlapping layers. Broad rounded confident scissor-cut silhouettes, no characters, no eyes, no faces or hands on any object. No shiny gloss, no outline or sticker edge, no edge darkening, no knitted surface, no text, no frame, absolutely NO cast or ground shadow outside the cutout. TOP LEFT a single continuous string consisting of EIGHT interlocking paper chain links, strictly alternating bright RED and GREEN, red green red green red green red green, suspended in a shallow smiling curve. Fat loops of curled construction paper just like top left and top center objects of the reference illustration, no ornaments. TOP RIGHT a simple squat wide wooden two-step stepstool for small children climbing up to reach a sink, honey wood with teal inset sides, front view with clearly horizontal top step, no objects on it. BOTTOM LEFT a wide freestanding pale aqua and white bathtub in straight front view, white rim across the top filled with a few clouds of white soap suds sitting on a line of pale blue water. Smooth unadorned front, two dark teal feet. No person, no plumbing, no accessories. Width 2.8 times height. BOTTOM RIGHT a straight front view of a freestanding white porcelain wash basin with silver swan-neck tap, two little mint handles and a small teal two-door cabinet directly below, no cups, NO mirror. Each of these four items on TRANSPARENT alpha. Nothing else.",
+  "frames": {
+   "xt_tree_chain": [
+    58,
+    117,
+    772,
+    249
+   ],
+   "xt_stool": [
+    1080,
+    65,
+    499,
+    351
+   ],
+   "xt_tub": [
+    83,
+    505,
+    721,
+    345
+   ],
+   "xt_sink": [
+    1142,
+    463,
+    372,
+    400
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_gifts",
+  "kind": "atlas",
+  "pass": 1,
+  "refs": [],
+  "size": [
+   1254,
+   1254
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_gifts.png",
+  "prompt": "One carefully spaced production prop atlas for a children's pop-up book. A WIDE landscape canvas with FOUR isolated sprites, equally divided in TWO rows and TWO columns. Each independent object takes the center of a 1/4 cell with 10 percent clean transparent space on all four sides of its cell. Complete props, no touching or cropping, no dividing lines, no labels. Style strictly as in the reference: Japanese-Korean preschool paper theatre, physical CUT COLOURED PAPER at straight-on camera, one saturated matte colour per cutout, fine identical subtle cardstock fibre, tiny warm paper shadows between overlapping layers. Broad rounded confident scissor-cut silhouettes, no characters, no eyes, no faces or hands on any object. No shiny gloss, no outline or sticker edge, no edge darkening, no knitted surface, no text, no frame, absolutely NO cast or ground shadow outside the cutout. Square canvas. Four festive Christmas gift box props, straight front view, camera just above eye level. Top left a big wide rich purple #7B4F99 gift wrapped in a broad cranberry red satin paper ribbon with a red folded bow on top. Lid and base, simple elegant solid color paper, no patterns. Width 1.25 times overall height. Top RIGHT a smaller square sky blue #75C5F2 gift wrapped in a sunny yellow ribbon, golden bow on top. Bottom LEFT same big purple rectangular open box base with lid and ribbon removed, empty and dark plum inside with a little fold of ivory tissue paper, no lid, no bow. Bottom RIGHT same matching wide purple box LID ONLY, with the red ribbon and red full bow on it, as if lifted off the big gift in animation. No objects touching, each image centered in its own quarter with a wide transparent margin. No tags. No ornaments.",
+  "frames": {
+   "xt_gift_big": [
+    31,
+    108,
+    601,
+    436
+   ],
+   "xt_gift_small": [
+    757,
+    126,
+    364,
+    418
+   ],
+   "xt_gift_open": [
+    37,
+    756,
+    559,
+    340
+   ],
+   "xt_gift_lid": [
+    641,
+    788,
+    589,
+    260
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_kid_a",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/source/v1/xt_atlas_kid_a.png",
+   "assets/raw/xmas_tree/xt_kid_stand.png"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_kid_a.png",
+  "prompt": "Production sprite atlas, transparent LANDSCAPE canvas 1536 x 1024 of exactly SIX separate poses in 3 equal columns × 2 equal rows, one intact full figure in the center of EACH cell with clear transparent margins at edges AND gutters, no overlap, no touching, no frames or gridlines. Each character's hair, hands and socks are completely inside its cell. Nothing held in the hands. No props. Edit the FIRST reference exactly keeping ALL the same poses, directions, gestures, expressions, proportional size, full limb positions and shape. Keep empty hands. Top row thinking to right, cheering front with fists at chest, whispering front with palms at mouth. Bottom row seated eating with empty fist raised to mouth on viewer left, leaning back forcefully pulling an invisible toy with two fists stretched out straight toward viewer RIGHT, sitting sulking angrily with arms crossed looking LEFT. The ONLY change is to replace the yellow sweaters with the exact same Nordic RED sweater as reference TWO on every child. Ihyun wears a rich true Christmas CRANBERRY RED Nordic pullover on the ENTIRE torso and both long sleeves, forest-green ribbed crew neck, cuffs and hem with a narrow ivory stripe. A classic Fair Isle Scandinavian yoke: across the center chest an unmistakable band of two facing ivory reindeer with a little eight-point snowflake between them, one crisp ivory geometric zigzag and diamond border row above and below. The ivory Nordic motifs repeat around both red sleeves and the back, flat cut-paper inlay with bold simple clean shapes, readable from far away. Crimson red remains dominant. Full length dark cobalt blue trousers and warm ivory socks. No yellow or gold in ANY clothing.All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_kid_think": [
+    136,
+    7,
+    241,
+    495
+   ],
+   "xt_kid_shout": [
+    649,
+    7,
+    240,
+    497
+   ],
+   "xt_kid_whisper": [
+    1161,
+    7,
+    240,
+    497
+   ],
+   "xt_kid_eat": [
+    135,
+    532,
+    261,
+    488
+   ],
+   "xt_kid_pull": [
+    565,
+    530,
+    358,
+    485
+   ],
+   "xt_kid_sulk": [
+    1140,
+    535,
+    275,
+    481
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_kid_b",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/source/v1/xt_atlas_kid_b.png",
+   "assets/raw/xmas_tree/xt_kid_stand.png"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_kid_b.png",
+  "prompt": "Production sprite atlas, transparent LANDSCAPE canvas 1536 x 1024 of exactly SIX separate poses in 3 equal columns × 2 equal rows, one intact full figure in the center of EACH cell with clear transparent margins at edges AND gutters, no overlap, no touching, no frames or gridlines. Each character's hair, hands and socks are completely inside its cell. Nothing held in the hands. No props. Edit the FIRST reference exactly keeping ALL the same poses, directions, gestures, expressions, proportional size, full limb positions and shape. Keep empty hands. Top row kneeling giving a hug to someone on right, offering an invisible toy with both hands extended to the right, seated and reaching to the floor to play on the right. Bottom row reaching both arms UP high above to the LEFT looking up on tiptoes, amazed O mouth arms wide, running toward RIGHT. The ONLY change is to replace the yellow sweaters with the exact same Nordic RED sweater as reference TWO on every child. Ihyun wears a rich true Christmas CRANBERRY RED Nordic pullover on the ENTIRE torso and both long sleeves, forest-green ribbed crew neck, cuffs and hem with a narrow ivory stripe. A classic Fair Isle Scandinavian yoke: across the center chest an unmistakable band of two facing ivory reindeer with a little eight-point snowflake between them, one crisp ivory geometric zigzag and diamond border row above and below. The ivory Nordic motifs repeat around both red sleeves and the back, flat cut-paper inlay with bold simple clean shapes, readable from far away. Crimson red remains dominant. Full length dark cobalt blue trousers and warm ivory socks. No yellow or gold in ANY clothing.All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_kid_hug": [
+    76,
+    21,
+    387,
+    471
+   ],
+   "xt_kid_give": [
+    627,
+    9,
+    312,
+    491
+   ],
+   "xt_kid_play": [
+    1102,
+    47,
+    357,
+    435
+   ],
+   "xt_kid_reach_up": [
+    95,
+    531,
+    314,
+    479
+   ],
+   "xt_kid_wow": [
+    570,
+    517,
+    375,
+    493
+   ],
+   "xt_kid_run": [
+    1091,
+    532,
+    345,
+    478
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_kid_c",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/source/v1/xt_atlas_kid_c.png"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_kid_c.png",
+  "prompt": "Production sprite atlas, transparent LANDSCAPE canvas 1536 x 1024 of exactly SIX separate poses in 3 equal columns × 2 equal rows, one intact full figure in the center of EACH cell with clear transparent margins at edges AND gutters, no overlap, no touching, no frames or gridlines. Each character's hair, hands and socks are completely inside its cell. Nothing held in the hands. No props. Edit the FIRST reference exactly keeping ALL the same poses, directions, gestures, expressions, proportional size, full limb positions and shape. Keep empty hands. Top row unsure with finger on lips, cheering front, putting on sock in blue pants. Bottom row facing left brushing with empty fist, running, kneeling to open an invisible gift. No objects in hands. The ONLY change: on the existing sky blue pajama tops change the color of the three small five-point stars from yellow to pure snow white. Nothing else should be different. The little kid has a sky blue pajama set with THREE small white five-point stars on chest, ivory socks. Absolutely no yellow or gold on any clothing. All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_kid_pj_think": [
+    154,
+    2,
+    245,
+    509
+   ],
+   "xt_kid_pj_shout": [
+    637,
+    1,
+    253,
+    507
+   ],
+   "xt_kid_pj_dress": [
+    1146,
+    4,
+    252,
+    504
+   ],
+   "xt_kid_pj_brush": [
+    146,
+    514,
+    264,
+    504
+   ],
+   "xt_kid_pj_run": [
+    576,
+    520,
+    351,
+    485
+   ],
+   "xt_kid_pj_kneel": [
+    1068,
+    553,
+    355,
+    442
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_kid_d",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/source/v1/xt_atlas_kid_d.png"
+  ],
+  "size": [
+   2172,
+   724
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_kid_d.png",
+  "prompt": "Transparent ultra wide horizontal 3:1 PNG strip. Exactly THREE frames in THREE equal columns and ONE row. Keep all content intact with clear transparent margin between all figures. Edit the FIRST reference exactly keeping ALL the same poses, directions, gestures, expressions, proportional size, full limb positions and shape. Keep empty hands. Cheering child, seated child arm horizontally extended out to right, then HEAD ONLY in small white paper cloud of soap bubbles under chin. The ONLY change: on the existing sky blue pajama tops change the color of the three small five-point stars from yellow to pure snow white. Nothing else should be different. The little kid has a sky blue pajama set with THREE small white five-point stars on chest, ivory socks. Absolutely no yellow or gold on any clothing. All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_kid_pj_joy": [
+    114,
+    5,
+    505,
+    649
+   ],
+   "xt_kid_pj_sit": [
+    837,
+    34,
+    524,
+    666
+   ],
+   "xt_kid_tub": [
+    1571,
+    119,
+    468,
+    497
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_kidg_a",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_atlas_kid_a.png",
+   "assets/raw/xmas_tree/xt_kidg_stand.png"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_kidg_a.png",
+  "prompt": "Production sprite atlas, transparent LANDSCAPE canvas 1536 x 1024 of exactly SIX separate poses in 3 equal columns × 2 equal rows, one intact full figure in the center of EACH cell with clear transparent margins at edges AND gutters, no overlap, no touching, no frames or gridlines. Each character's hair, hands and socks are completely inside its cell. Nothing held in the hands. No props. Edit the FIRST reference exactly keeping ALL the same poses, directions, gestures, expressions, proportional size, full limb positions and shape. Keep empty hands. Top row thinking to right, cheering front with fists at chest, whispering front with palms at mouth. Bottom row seated eating with empty fist raised to mouth on viewer left, leaning back forcefully pulling an invisible toy with two fists stretched out straight toward viewer RIGHT, sitting sulking angrily with arms crossed looking LEFT. For all frames use the identical GIRL from reference TWO, changing ONLY the hair from a boy to a straight black chin-length bob with neat straight-cut bangs and one little coral red bow near the top on the right. Preserve reference ONE expressions, gestures, positions, and clothing. Ihyun wears a rich true Christmas CRANBERRY RED Nordic pullover on the ENTIRE torso and both long sleeves, forest-green ribbed crew neck, cuffs and hem with a narrow ivory stripe. A classic Fair Isle Scandinavian yoke: across the center chest an unmistakable band of two facing ivory reindeer with a little eight-point snowflake between them, one crisp ivory geometric zigzag and diamond border row above and below. The ivory Nordic motifs repeat around both red sleeves and the back, flat cut-paper inlay with bold simple clean shapes, readable from far away. Crimson red remains dominant. Full length dark cobalt blue trousers and warm ivory socks. No yellow or gold in ANY clothing.All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_kidg_think": [
+    127,
+    13,
+    244,
+    489
+   ],
+   "xt_kidg_shout": [
+    640,
+    13,
+    251,
+    489
+   ],
+   "xt_kidg_whisper": [
+    1153,
+    13,
+    250,
+    489
+   ],
+   "xt_kidg_eat": [
+    124,
+    541,
+    259,
+    479
+   ],
+   "xt_kidg_pull": [
+    575,
+    543,
+    348,
+    473
+   ],
+   "xt_kidg_sulk": [
+    1134,
+    541,
+    273,
+    475
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_kidg_b",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_atlas_kid_b.png",
+   "assets/raw/xmas_tree/xt_kidg_stand.png"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_kidg_b.png",
+  "prompt": "Production sprite atlas, transparent LANDSCAPE canvas 1536 x 1024 of exactly SIX separate poses in 3 equal columns × 2 equal rows, one intact full figure in the center of EACH cell with clear transparent margins at edges AND gutters, no overlap, no touching, no frames or gridlines. Each character's hair, hands and socks are completely inside its cell. Nothing held in the hands. No props. Edit the FIRST reference exactly keeping ALL the same poses, directions, gestures, expressions, proportional size, full limb positions and shape. Keep empty hands. Top row kneeling giving a hug to someone on right, offering an invisible toy with both hands extended to the right, seated and reaching to the floor to play on the right. Bottom row reaching both arms UP high above to the LEFT looking up on tiptoes, amazed O mouth arms wide, running toward RIGHT. For all frames use the identical GIRL from reference TWO, changing ONLY the hair from a boy to a straight black chin-length bob with neat straight-cut bangs and one little coral red bow near the top on the right. Preserve reference ONE expressions, gestures, positions, and clothing. Ihyun wears a rich true Christmas CRANBERRY RED Nordic pullover on the ENTIRE torso and both long sleeves, forest-green ribbed crew neck, cuffs and hem with a narrow ivory stripe. A classic Fair Isle Scandinavian yoke: across the center chest an unmistakable band of two facing ivory reindeer with a little eight-point snowflake between them, one crisp ivory geometric zigzag and diamond border row above and below. The ivory Nordic motifs repeat around both red sleeves and the back, flat cut-paper inlay with bold simple clean shapes, readable from far away. Crimson red remains dominant. Full length dark cobalt blue trousers and warm ivory socks. No yellow or gold in ANY clothing.All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_kidg_hug": [
+    74,
+    30,
+    381,
+    463
+   ],
+   "xt_kidg_give": [
+    614,
+    14,
+    319,
+    487
+   ],
+   "xt_kidg_play": [
+    1102,
+    52,
+    358,
+    431
+   ],
+   "xt_kidg_reach_up": [
+    94,
+    535,
+    308,
+    475
+   ],
+   "xt_kidg_wow": [
+    567,
+    528,
+    377,
+    482
+   ],
+   "xt_kidg_run": [
+    1090,
+    538,
+    346,
+    471
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_kidg_c",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_atlas_kid_c.png",
+   "assets/raw/xmas_tree/xt_kidg_stand.png"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_kidg_c.png",
+  "prompt": "Production sprite atlas, transparent LANDSCAPE canvas 1536 x 1024 of exactly SIX separate poses in 3 equal columns × 2 equal rows, one intact full figure in the center of EACH cell with clear transparent margins at edges AND gutters, no overlap, no touching, no frames or gridlines. Each character's hair, hands and socks are completely inside its cell. Nothing held in the hands. No props. Edit the FIRST reference exactly keeping ALL the same poses, directions, gestures, expressions, proportional size, full limb positions and shape. Keep empty hands. Top row unsure with finger on lips, cheering front, putting on sock in blue pants. Bottom row facing left brushing with empty fist, running, kneeling to open an invisible gift. No objects in hands. For all frames use the identical GIRL from reference TWO, changing ONLY the hair from a boy to a straight black chin-length bob with neat straight-cut bangs and one little coral red bow near the top on the right. Preserve reference ONE expressions, gestures, positions, and clothing. The little kid has a sky blue pajama set with THREE small white five-point stars on chest, ivory socks. Absolutely no yellow or gold on any clothing. All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_kidg_pj_think": [
+    136,
+    13,
+    250,
+    497
+   ],
+   "xt_kidg_pj_shout": [
+    620,
+    13,
+    261,
+    496
+   ],
+   "xt_kidg_pj_dress": [
+    1129,
+    15,
+    258,
+    495
+   ],
+   "xt_kidg_pj_brush": [
+    120,
+    525,
+    264,
+    490
+   ],
+   "xt_kidg_pj_run": [
+    565,
+    528,
+    359,
+    475
+   ],
+   "xt_kidg_pj_kneel": [
+    1053,
+    544,
+    363,
+    449
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_kidg_d",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_atlas_kid_d.png",
+   "assets/raw/xmas_tree/xt_kidg_stand.png"
+  ],
+  "size": [
+   2172,
+   724
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_kidg_d.png",
+  "prompt": "Transparent ultra wide horizontal 3:1 PNG strip. Exactly THREE frames in THREE equal columns and ONE row. Keep all content intact with clear transparent margin between all figures. Edit the FIRST reference exactly keeping ALL the same poses, directions, gestures, expressions, proportional size, full limb positions and shape. Keep empty hands. Cheering child, seated child arm horizontally extended out to right, then HEAD ONLY in small white paper cloud of soap bubbles under chin. For all frames use the identical GIRL from reference TWO, changing ONLY the hair from a boy to a straight black chin-length bob with neat straight-cut bangs and one little coral red bow near the top on the right. Preserve reference ONE expressions, gestures, positions, and clothing. The little kid has a sky blue pajama set with THREE small white five-point stars on chest, ivory socks. Absolutely no yellow or gold on any clothing. All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_kidg_pj_joy": [
+    108,
+    10,
+    514,
+    647
+   ],
+   "xt_kidg_pj_sit": [
+    838,
+    28,
+    526,
+    673
+   ],
+   "xt_kidg_tub": [
+    1578,
+    120,
+    476,
+    498
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_room",
+  "kind": "atlas",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/source/v1/xt_atlas_room.png",
+   "assets/raw/xmas_tree/xt_kid_stand.png"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_room.png",
+  "prompt": "An extremely precise partial edit to the FIRST reference sprite sheet. Leave the 3 equal columns x 2 rows, all margins and negative space, six objects, dimensions and placement as in the first picture. Change ONLY the folded clothes in the upper LEFT, keeping their silhouette. The neat folded stack of cobalt BLUE pants, with on top the FOLDED RED Nordic sweater matching the reference TWO child exactly. Clearly show its deep forest-green ribbed neck with an ivory stripe, two facing ivory reindeer, a central white snow crystal, an ivory chevron and diamond band on the cranberry red. No yellow whatsoever ON THE SWEATER. Keep all the OTHER objects exactly, including original golden-yellow QUILT, toy basket, house plant, blocks and single foot with their original colors. No child, no extra object and no changes to other items. Keep ample transparent gutters between figures. All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_clothes": [
+    51,
+    70,
+    412,
+    413
+   ],
+   "xt_quilt": [
+    507,
+    141,
+    489,
+    299
+   ],
+   "xt_layer_toys": [
+    1029,
+    63,
+    463,
+    417
+   ],
+   "xt_layer_plant": [
+    39,
+    529,
+    442,
+    457
+   ],
+   "xt_layer_blocks": [
+    522,
+    548,
+    465,
+    421
+   ],
+   "xt_foot": [
+    1030,
+    650,
+    471,
+    232
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_socks",
+  "kind": "atlas",
+  "pass": 1,
+  "refs": [],
+  "size": [
+   2172,
+   724
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_socks.png",
+  "prompt": "One production sprite sheet, a horizontal strip in a wide 3:1 aspect, precisely THREE isolated animation frames arranged in a single row in three equally spaced columns. One illustration centered in EACH third, generous TRANSPARENT gutters between, identical head diameter; no text, marks, frames or external shadows. Three independent sprites on transparent background. Style strictly as in the reference: Japanese-Korean preschool paper theatre, physical CUT COLOURED PAPER at straight-on camera, one saturated matte colour per cutout, fine identical subtle cardstock fibre, tiny warm paper shadows between overlapping layers. Broad rounded confident scissor-cut silhouettes, no characters, no eyes, no faces or hands on any object. No shiny gloss, no outline or sticker edge, no edge darkening, no knitted surface, no text, no frame, absolutely NO cast or ground shadow outside the cutout. Three identical creamy ivory child socks for a preschool shape matching game, like three copies of a single cut paper sock. Entire short sock in profile, cuff perfectly horizontal across top, toe points left, standing upright. EXACT same size, design, direction, chunky silhouette, ivory cuff, ivory rounded heels and toes, warm ivory background paper of each sock. Very simple bold high contrast cobalt blue #2858AC motif in each. Only the blue PATTERN changes. LEFT sock has exactly THREE thick horizontal blue stripes. MIDDLE sock has THREE or FOUR large BLUE FIVE POINT STARS. RIGHT sock has SIX large BLUE POLKA DOTS. Keep patterns bold, easy to tell apart, each pattern takes the same fraction of the sock. No two socks touching or overlapping and no pairs. Do not draw any other objects. NO extra colors.",
+  "frames": {
+   "xt_sock_stripe": [
+    53,
+    64,
+    596,
+    610
+   ],
+   "xt_sock_star": [
+    774,
+    64,
+    602,
+    610
+   ],
+   "xt_sock_dot": [
+    1492,
+    64,
+    609,
+    610
+   ]
+  }
+ },
+ {
+  "id": "xt_atlas_tree",
+  "kind": "atlas",
+  "pass": 1,
+  "refs": [],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_atlas_tree.png",
+  "prompt": "A production-quality child’s paper theatre PROP sheet. Wide landscape, EXACTLY SIX separate objects in a rigid, even THREE columns by TWO rows atlas. Center each object inside its own equal square cell, fully contained. Each prop takes 80 percent of the cell with generous transparent gutters on all 4 sides, no overlap, NO lines, NO backgrounds. Full colour clean cut-out shapes. Style strictly as in the reference: Japanese-Korean preschool paper theatre, physical CUT COLOURED PAPER at straight-on camera, one saturated matte colour per cutout, fine identical subtle cardstock fibre, tiny warm paper shadows between overlapping layers. Broad rounded confident scissor-cut silhouettes, no characters, no eyes, no faces or hands on any object. No shiny gloss, no outline or sticker edge, no edge darkening, no knitted surface, no text, no frame, absolutely NO cast or ground shadow outside the cutout. Six separate Christmas decorations for a child's cut paper storybook in the exact following order, high-quality clean edges, generous gutters. TOP LEFT: One chunky crafted paper chain link. Bright cranberry red #D93632, a single continuous loop of curled paper strip, seen slightly from the side like a wide oval ring. Thick rim, transparent hole in center, inner surface slightly darker red. TOP MIDDLE: an IDENTICAL shape and same size, this time emerald green #28A65F. TOP RIGHT: one chunky 5-point golden yellow paper tree-top star with softly rounded tips, made of two cut-out layers in buttercup yellow and darker honey gold, NO face, NO hole, NO string, NO stand. BOTTOM ROW: three matching round paper Christmas tree baubles with small gold cap and loop. LEFT cherry red with cream simple zigzag band, MIDDLE golden yellow with ivory decorative dots, RIGHT royal blue with one large white paper snowflake. No outside shine, no text, no branches, no additional objects.",
+  "frames": {
+   "xt_ring_red": [
+    53,
+    80,
+    422,
+    366
+   ],
+   "xt_ring_green": [
+    551,
+    78,
+    415,
+    369
+   ],
+   "xt_star": [
+    1037,
+    40,
+    451,
+    418
+   ],
+   "xt_orn_red": [
+    69,
+    509,
+    389,
+    486
+   ],
+   "xt_orn_gold": [
+    565,
+    511,
+    389,
+    486
+   ],
+   "xt_orn_blue": [
+    1063,
+    511,
+    400,
+    487
+   ]
+  }
+ },
+ {
+  "id": "xt_baby_stand",
+  "kind": "sprite",
+  "pass": 2,
+  "refs": [
+   "assets/v3w/cf4_agi_lookup.webp",
+   "assets/v3w/cf4_agi_clap.webp",
+   "assets/raw/xmas_tree/xt_kid_stand.png"
+  ],
+  "size": [
+   1024,
+   1536
+  ],
+  "out": "assets/raw/xmas_tree/xt_baby_stand.png",
+  "prompt": "Edit our existing children's book paper character from the first reference. Only change the clothes for Christmas Eve. The identical Eunwoo, the toddler from reference one. Preserve EXACTLY the short dark hair, uneven short straight chopped fringe and soft wispy ends curling out just below the ears, peach round cheeks, curved brows, dot eyes with tiny lash corners, small nose, delighted laughing mouth, proportions, age and character. An adorable Korean two-year-old toddler with a full head of hair and NO bow or hair accessories. Keep the pose of the first image exactly looking up to the right. Hands empty. Stand full body head to toes. Eunwoo wears a deep EVERGREEN green Fair Isle Christmas sweater, full long sleeves, ivory ribbed crew collar/cuffs/hem. Across the chest a bold white paper Nordic pattern in continuous rows of three white geometric fir trees, with a thin row of icy mint diamonds and chevron bands above and below. Same bands wrap the sleeves and back. Clear pine green base, no reindeer. Full length light oatmeal taupe pants and ivory socks. No hint of yellow, mustard or gold in any clothes.  Do not retain the yellow collar or printed shirt from the first image. The second reference is for the character's hair and face as well. The third picture is the older sibling's costume, just for the style of making paper sweaters. The toddler's outfit must be DIFFERENT, forest green with three white Nordic Christmas trees and the pants are oatmeal. One small child only, isolated in the middle with a good amount of clear space on every side including sides, no cropping. Portrait 2:3 transparent sprite. All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_baby_stand": [
+    54,
+    50,
+    937,
+    1449
+   ]
+  }
+ },
+ {
+  "id": "xt_back_tall",
+  "kind": "cover",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_back_wide.png"
+  ],
+  "size": [
+   1169,
+   1345
+  ],
+  "out": "assets/raw/xmas_tree/xt_back_tall.png",
+  "prompt": "Make a slightly VERTICAL adaptation of the same cut-paper scene. Target portrait 20:23 almost square. Balanced composition. Preserve the beautiful matte cardstock papercraft texture and lovely tree, morning window and snowy winter sky. Keep the spiral track the SAME SHAPE with its blue support and platform, and BOTH toy cars with a little gap between them side by side, on the cream rug in the lower left, entirely visible in frame. More of the winter sky at top and the cream rug below. The full car ramp and BOTH cars must fit inside the middle 80 percent of the frame with clear space at bottom and all sides. No people or characters, no extra cars or toys, no text, no border."
+ },
+ {
+  "id": "xt_back_wide",
+  "kind": "cover",
+  "pass": 2,
+  "refs": [
+   "assets/v3w/xt_track.webp",
+   "assets/v3w/rc_red_run.webp",
+   "assets/v3w/xt_car_blue.webp",
+   "assets/raw/xmas_tree/xt_cut_lights.png"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_back_wide.png",
+  "prompt": "Create the final back page of the same children's Christmas picture book. FOR A LANDSCAPE 3:2 window, opaque, full bleed. A small intimate view down at the carpet by a Christmas tree, the next morning, calm and bright. The perfectly matching little orange spiral toy car track with teal supports in reference ONE, entirely visible, is the focus large centered slightly to right. On the soft warm cream oval scalloped rug in front of the ramp, place the exact two tiny wooden toy cars of references TWO and THREE together side by side, one red, one blue, similar size, with their black round wheels and little dot eyes as in the references. The two cars are a matched pair, one of each. Lower branches of the layered green Christmas tree and woven basket on left, with same red and green paper chain, gold paper lanterns and red round decorations as FOUR. Behind, a snowy Korean apartment window with snowflakes visible in a clear light blue morning sky. A single delicate white paper snowflake visible near the window, echoing the turning spiral. Gentle warm sun on the playthings. All scenery in the style of FOUR in daylight, rich saturated textured layers of matte cut paper collaged, tactile little shadows. The track and toy cars fully visible in the central safe area. NO people or children at all, no animals, no Santa, no visible silhouettes, no additional cars. A quiet still life, no text or digits, no border, no header."
+ },
+ {
+  "id": "xt_bed_tall",
+  "kind": "scene",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/source/v1/xt_bed_tall.png",
+   "assets/v3w/cf4_agi_lie.webp",
+   "assets/raw/xmas_tree/xt_atlas_baby_b.png"
+  ],
+  "size": [
+   1024,
+   1536
+  ],
+  "out": "assets/raw/xmas_tree/xt_bed_tall.png",
+  "prompt": "Precise edit to the FIRST winter nighttime cut paper picture, keep exactly its tall vertical portrait 2:3 composition with all original margins, colors, dark blue moonlight, rich layered paper, window, objects, both wooden beds and the two golden yellow quilts. Two siblings ASLEEP with eyes CLOSED, quiet tiny smiles, small hands resting on top of blankets. No words, no marks. The child in the LEFT bed keeps original age, proportions, dark tousled hair, all unchanged except that the little star decorations on sky blue pajama top must now be pure white. In the RIGHT bed replace the bald baby with the sleeping TODDLER of reference TWO, keeping same pose, size and gentle restful expression. Reproduce the exact hair and gentle face of that toddler: full deep brown layered hair, uneven short cut bangs, ends curling out just around the ears. Eyes CLOSED with little curved brows, rosy cheeks. No lone hair curl. No hair clip or bow. Dress the toddler in a pale mint green pajama top with a white crescent moon like the lower middle in THREE, completely covered from the chest down by the original golden yellow quilt. No yellow on any clothing. No other change. "
+ },
+ {
+  "id": "xt_bed_wide",
+  "kind": "scene",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/source/v1/xt_bed_wide.png",
+   "assets/v3w/cf4_agi_lie.webp",
+   "assets/raw/xmas_tree/xt_atlas_baby_b.png"
+  ],
+  "size": [
+   1672,
+   941
+  ],
+  "out": "assets/raw/xmas_tree/xt_bed_wide.png",
+  "prompt": "Precise edit to the FIRST winter nighttime cut paper picture, keep exactly its horizontal wide landscape 16:9 composition with all original margins, colors, dark blue moonlight, rich layered paper, window, objects, both wooden beds and the two golden yellow quilts. Two siblings ASLEEP with eyes CLOSED, quiet tiny smiles, small hands resting on top of blankets. No words, no marks. The child in the LEFT bed keeps original age, proportions, dark tousled hair, all unchanged except that the little star decorations on sky blue pajama top must now be pure white. In the RIGHT bed replace the bald baby with the sleeping TODDLER of reference TWO, keeping same pose, size and gentle restful expression. Reproduce the exact hair and gentle face of that toddler: full deep brown layered hair, uneven short cut bangs, ends curling out just around the ears. Eyes CLOSED with little curved brows, rosy cheeks. No lone hair curl. No hair clip or bow. Dress the toddler in a pale mint green pajama top with a white crescent moon like the lower middle in THREE, completely covered from the chest down by the original golden yellow quilt. No yellow on any clothing. No other change. "
+ },
+ {
+  "id": "xt_bedg_tall",
+  "kind": "scene",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_bed_tall.png",
+   "assets/raw/xmas_tree/xt_cutg_idea.png"
+  ],
+  "size": [
+   1024,
+   1536
+  ],
+  "out": "assets/raw/xmas_tree/xt_bedg_tall.png",
+  "prompt": "Precise edit to the FIRST winter nighttime cut paper picture, keep exactly its tall vertical portrait 2:3 composition with all original margins, colors, dark blue moonlight, rich layered paper, window, objects, both wooden beds and the two golden yellow quilts. Two siblings ASLEEP with eyes CLOSED, quiet tiny smiles, small hands resting on top of blankets. No words, no marks. Change ONLY the hair of the OLDER child in the LEFT bed to match the little girl from picture TWO. Same neat straight dark bob down to chin, neat straight-cut short bangs, small coral bow on top to the viewer right. Leave the tiny toddler on the right exactly as in picture ONE without any change and no bow, shoulders in MINT green. Keep both eyes closed, slight smiles, arms, hands and head poses exactly the same as the first picture. Both already wearing pajamas."
+ },
+ {
+  "id": "xt_bedg_wide",
+  "kind": "scene",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_bed_wide.png",
+   "assets/raw/xmas_tree/xt_cutg_idea.png"
+  ],
+  "size": [
+   1671,
+   941
+  ],
+  "out": "assets/raw/xmas_tree/xt_bedg_wide.png",
+  "prompt": "Precise edit to the FIRST winter nighttime cut paper picture, keep exactly its horizontal wide landscape 16:9 composition with all original margins, colors, dark blue moonlight, rich layered paper, window, objects, both wooden beds and the two golden yellow quilts. Two siblings ASLEEP with eyes CLOSED, quiet tiny smiles, small hands resting on top of blankets. No words, no marks. Change ONLY the hair of the OLDER child in the LEFT bed to match the little girl from picture TWO. Same neat straight dark bob down to chin, neat straight-cut short bangs, small coral bow on top to the viewer right. Leave the tiny toddler on the right exactly as in picture ONE without any change and no bow, shoulders in MINT green. Keep both eyes closed, slight smiles, arms, hands and head poses exactly the same as the first picture. Both already wearing pajamas."
+ },
+ {
+  "id": "xt_bg_bath",
+  "kind": "bg",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_bg_living_night.png"
+  ],
+  "size": [
+   1672,
+   941
+  ],
+  "out": "assets/raw/xmas_tree/xt_bg_bath.png",
+  "prompt": "A beautiful premium Korean interactive pop-up picture book background, one horizontal FULL BLEED landscape illustration in extra wide 16:9 aspect ratio. Handmade layered cut-paper theatre flat orthographic front elevation at a preschooler's eye level. The back wall with its paper furniture is perfectly parallel to the picture plane, minimal floor perspective as in reference. Bold softly rounded scissor cut silhouettes on every object, rich layered craftsmanship, subtle fine-grained matte cardstock fibres. A single saturated flat color per piece. Very thin soft warm dark umber #2E241C contact shadows between overlapping cut layers giving tactile shallow relief. No drawn outlines, no borders, no words, letters, text, signs, frames around the image, interfaces, watermarks or typography. No painted gradients. Nobody in the entire illustration. No extra characters, animals or faces. This is a stage: large quiet open floor and space in the middle and lower thirds. Everything reads legibly at small screen size. Design charming cut paper details and festive winter accents high on the outer edges, while the center has calm large shapes to preserve focus on the animation that will be added later. The warmly lit bathroom glimpsed at the right edge of this Korean apartment in the reference, now viewed from inside the bathroom. One WIDE clean winter-evening bathroom interior. Background of handsome large sky blue and aqua paper tiles, with a cream square tiled floor beginning at 70 percent down. A large horizontal rectangle MIRROR with very rounded corners and a honey-oak rim on the LEFT wall centered at x 29%, y 34% of frame, approximately 30 percent of frame width. The mirror has an EMPTY uniform pale duck-egg surface for characters to reflect later, no fixtures. Empty wall below the mirror where a sink will be added in software. Small rack with one apricot bath towel on the RIGHT at x=88%, an ivory shelf with a duck toy and a small plant top right. A short sky blue and white striped shower curtain gathered to the extreme right. A slim snowy transom window high on the back wall toward the right shows indigo night. Ivory and apricot fluffy floor mat at center right. Make sure all of the lower middle foreground is completely empty. ESSENTIAL: No tub, NO washbasin, no faucet, no bottles and no toothbrushes! They are separate props already. Interior only, no doorway, no human or animal characters, do not show the other room. No living room furniture. Warm glow in bathroom at night. Paper colors chosen for this scene: #BFE3EA #9CC9D2 #F4F6FA #FDFDFB #E3EEF3 #E8A0B8 #F6D27A #2F8F8A #D9483B #7B4F8C #F6ECD8 #A7ADB3 . Seasonal palette, natural warm daylight unless noted. Use supplied reference for the paper material, lighting and illustration language, following the written composition."
+ },
+ {
+  "id": "xt_bg_daycare",
+  "kind": "bg",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_bg_room.png"
+  ],
+  "size": [
+   1672,
+   941
+  ],
+  "out": "assets/raw/xmas_tree/xt_bg_daycare.png",
+  "prompt": "A beautiful premium Korean interactive pop-up picture book background, one horizontal FULL BLEED landscape illustration in extra wide 16:9 aspect ratio. Handmade layered cut-paper theatre flat orthographic front elevation at a preschooler's eye level. The back wall with its paper furniture is perfectly parallel to the picture plane, minimal floor perspective as in reference. Bold softly rounded scissor cut silhouettes on every object, rich layered craftsmanship, subtle fine-grained matte cardstock fibres. A single saturated flat color per piece. Very thin soft warm dark umber #2E241C contact shadows between overlapping cut layers giving tactile shallow relief. No drawn outlines, no borders, no words, letters, text, signs, frames around the image, interfaces, watermarks or typography. No painted gradients. Nobody in the entire illustration. No extra characters, animals or faces. This is a stage: large quiet open floor and space in the middle and lower thirds. Everything reads legibly at small screen size. Design charming cut paper details and festive winter accents high on the outer edges, while the center has calm large shapes to preserve focus on the animation that will be added later. An inviting snowy morning at a bright modern Korean preschool PLAY ROOM, distinctly a different place to the bedroom in reference. Warm light peach back wall and windows across the upper third with frosted winter view of pastel apartments and snowy trees, several delightful large six-point WHITE hand cut paper snowflakes glued to the windows, a looping garland of alternating red and green linked paper rings at top. Little wooden cubbies with storybooks and tidy toys ONLY at the very left and far right, a few simple paper children's artworks above the cubbies. NO writing or lettering. The whole middle from 25% to 78% must stay OPEN from the floor up to the window for actors to be composited, no furniture in the center. A shallow perspective soft puzzle foam mat of interchangeable pale mustard, robin's egg blue, dusty carnation pink and sage squares on the lower third, center of the floor unobstructed and very calm, where a toy car will roll. NO children, NO blocks or cars anywhere on the mat, NO christmas tree. Beautiful winter picture book set with colors like a box of pastels. Paper colors chosen for this scene: #F9D9C2 #F2C14E #8FC1E3 #E8A0B8 #9FD38A #D9483B #F2C94E #3E7CB1 #5BAA5B #E8703A #3F6B4F #C8372D #3E9B5A #BFD9EE #F4F6FA #C9A574 . Seasonal palette, natural warm daylight unless noted. Use supplied reference for the paper material, lighting and illustration language, following the written composition."
+ },
+ {
+  "id": "xt_bg_kitchen",
+  "kind": "bg",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_bg_living_day.png"
+  ],
+  "size": [
+   1672,
+   941
+  ],
+  "out": "assets/raw/xmas_tree/xt_bg_kitchen.png",
+  "prompt": "A beautiful premium Korean interactive pop-up picture book background, one horizontal FULL BLEED landscape illustration in extra wide 16:9 aspect ratio. Handmade layered cut-paper theatre flat orthographic front elevation at a preschooler's eye level. The back wall with its paper furniture is perfectly parallel to the picture plane, minimal floor perspective as in reference. Bold softly rounded scissor cut silhouettes on every object, rich layered craftsmanship, subtle fine-grained matte cardstock fibres. A single saturated flat color per piece. Very thin soft warm dark umber #2E241C contact shadows between overlapping cut layers giving tactile shallow relief. No drawn outlines, no borders, no words, letters, text, signs, frames around the image, interfaces, watermarks or typography. No painted gradients. Nobody in the entire illustration. No extra characters, animals or faces. This is a stage: large quiet open floor and space in the middle and lower thirds. Everything reads legibly at small screen size. Design charming cut paper details and festive winter accents high on the outer edges, while the center has calm large shapes to preserve focus on the animation that will be added later. Different ROOM in the apartment of the reference, a cheerful little KITCHEN at Christmas breakfast time. Soft clear morning. The left third from x=0 to x=.34 is a large open doorless arch opening through which we can see into the softly lit yellow living room in the reference, distant snow-covered apartment window, ivory curtain, bit of plum sofa, leave open patch at x=.20 for a small Christmas tree we will add ourselves (do NOT paint a tree). From x=.35 up to right edge we see pale blue tile kitchen wall, warm honey wood, cream and muted mint-teal kitchen cabinets and sink pushed far back against the wall with a shelf of colorful crockery, coral teapot, at far right a mint refrigerator with simple rounded handle and tiny red holly decoration. Paper-cut take on a cozy Korean kitchen. Clean cream sky blue and honey tones. A flat uninterrupted light warm wood floor as bottom 34% of frame and gentle midtones in central lower half for two actors. ABSOLUTELY NO dining table or chairs. No foreground island, breakfast, plates, people or Christmas tree. Props will be placed separately. No letters or numbers. Paper colors chosen for this scene: #E6EEF2 #F7E3B5 #C68E5A #FBF6EA #F4B63F #4E8F3A #8CBF5A #2F8F8A #7B4F8C #F6ECD8 #7A5233 #2F6B4A #1E4D3A #C9A574 #BFD9EE . Seasonal palette, natural warm daylight unless noted. Use supplied reference for the paper material, lighting and illustration language, following the written composition."
+ },
+ {
+  "id": "xt_bg_living_day",
+  "kind": "bg",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_bg_room.png"
+  ],
+  "size": [
+   1672,
+   941
+  ],
+  "out": "assets/raw/xmas_tree/xt_bg_living_day.png",
+  "prompt": "A beautiful premium Korean interactive pop-up picture book background, one horizontal FULL BLEED landscape illustration in extra wide 16:9 aspect ratio. Handmade layered cut-paper theatre flat orthographic front elevation at a preschooler's eye level. The back wall with its paper furniture is perfectly parallel to the picture plane, minimal floor perspective as in reference. Bold softly rounded scissor cut silhouettes on every object, rich layered craftsmanship, subtle fine-grained matte cardstock fibres. A single saturated flat color per piece. Very thin soft warm dark umber #2E241C contact shadows between overlapping cut layers giving tactile shallow relief. No drawn outlines, no borders, no words, letters, text, signs, frames around the image, interfaces, watermarks or typography. No painted gradients. Nobody in the entire illustration. No extra characters, animals or faces. This is a stage: large quiet open floor and space in the middle and lower thirds. Everything reads legibly at small screen size. Design charming cut paper details and festive winter accents high on the outer edges, while the center has calm large shapes to preserve focus on the animation that will be added later. One inviting winter apartment LIVING ROOM in modern Korea on a snowy Christmas morning. Strict composition, no bed, no tree. Wide stage view. Honey butter colored wall. Honey oak plank floor begins 67 percent down. Very broad plain pale oatmeal rug with tiny ivory scalloped edge laid in the lower center, reaching bottom of frame. The entire center left area from 19 to 46 percent horizontally MUST REMAIN OPEN, floor to ceiling, no objects there, as we will position our own separate movable Christmas tree later. Place a large lovely framed snowy window in UPPER LEFT beyond this space with ivory drapes at its edges. Snow over modern Korean apartment rooftops and snowy hills, no snow indoors. A walnut shelf of colorful storybooks with a small plant only at extreme left. Against the back wall, a low rounded PLUM-purple sofa occupies only x 48 to 74 percent right of center, with one dusty pink cushion, a teal cushion and cream throw. Two little framed cut-paper pictures above it. A floor lamp beyond it. On the far RIGHT (83-98 percent across) there is a tall fully OPEN door showing a glimpse of pale aqua bathroom tiles and a peach towel, no people. Beside that door a sprig of holly, elegant pine fronds at top corner. Sophisticated uncluttered breathing room for actors who are on the rug. Empty rug is important. NO CHRISTMAS TREE, absolutely NO gifts or toys, no coffee table. Different room from supplied reference but same home. Paper colors chosen for this scene: #F7E3B5 #F6ECD8 #B98A5A #E9DCC0 #7A5233 #7B4F8C #E8A0B8 #2F8F8A #2F6B4A #1E4D3A #C9A574 #BFD9EE #F4F6FA #9CCB5B #A93B32 #F2C94E . Seasonal palette, natural warm daylight unless noted. Use supplied reference for the paper material, lighting and illustration language, following the written composition."
+ },
+ {
+  "id": "xt_bg_living_night",
+  "kind": "bg",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_bg_living_day.png"
+  ],
+  "size": [
+   1672,
+   941
+  ],
+  "out": "assets/raw/xmas_tree/xt_bg_living_night.png",
+  "prompt": "A precise LIGHTING EDIT of the supplied paper stage. Use the same 16:9 horizontal frame with the exact same camera, same layout of the living room and all the same objects in exactly the same places, sizes, colors and paper cut textures as the original. Only change the TIME OF DAY from daylight to BLUE HOUR AT CHRISTMAS EVE. This will be a cross dissolve. It is already deep sapphire and indigo twilight outside the snowy window; a few amber dots of lights in the distant apartments, softly falling pure white snow. Switch on the standing lamp at the right to create a beautiful small pool of warm honey-colored light with a little backlit paper glow around the shade. Keep luminous light aqua tiles and softly lit floor through the door at far right. Living room interior now cooler and about 30% darker, wide darkening plum sofa, ochre-butter walls, warm wood floor. Not too dark. Gorgeous intimate evening lightbox theatre. Preserve precisely the same open area in center left of room, no tree or figures or extra items of any kind. Do NOT add presents, letters, illustrations, text or lights to the empty wall. Full bleed landscape 16:9. Palette #D9C49A #8E6A46 #5B6FA8 #1F2A56 #2F6B4A #1E4D3A #C8372D #3E9B5A #F2C94E #D9A94E #3E7CB1 #C9A574 #FBE3A0 #F2B366 #7B4F8C"
+ },
+ {
+  "id": "xt_bg_room",
+  "kind": "bg",
+  "pass": 2,
+  "refs": [
+   "assets/v3w/rc_bg_room_v2.webp"
+  ],
+  "size": [
+   1672,
+   941
+  ],
+  "out": "assets/raw/xmas_tree/xt_bg_room.png",
+  "prompt": "A beautiful premium Korean interactive pop-up picture book background, one horizontal FULL BLEED landscape illustration in extra wide 16:9 aspect ratio. Handmade layered cut-paper theatre flat orthographic front elevation at a preschooler's eye level. The back wall with its paper furniture is perfectly parallel to the picture plane, minimal floor perspective as in reference. Bold softly rounded scissor cut silhouettes on every object, rich layered craftsmanship, subtle fine-grained matte cardstock fibres. A single saturated flat color per piece. Very thin soft warm dark umber #2E241C contact shadows between overlapping cut layers giving tactile shallow relief. No drawn outlines, no borders, no words, letters, text, signs, frames around the image, interfaces, watermarks or typography. No painted gradients. Nobody in the entire illustration. No extra characters, animals or faces. This is a stage: large quiet open floor and space in the middle and lower thirds. Everything reads legibly at small screen size. Design charming cut paper details and festive winter accents high on the outer edges, while the center has calm large shapes to preserve focus on the animation that will be added later. A colorful cozy winter morning child's room, modern Korean family apartment. Mint pastel wall and honey oak floor boards in the bottom third. On the LEFT a complete little child's wooden bed extending sideways from pixel 6% to 44% across the picture. Very important a clear side view, wooden headboard at 7% left, feet toward center right. Thick cream mattress at about 66 percent down, SINGLE white pillow at left edge. The bed is EMPTY, just the cream sheet, absolutely NO quilt, no clothes or socks on the bed. Immediately above bed left, winter window with pulled-back soft pink paper curtain. Layers of snow falling on modern Korean apartments and snowy trees outside. Top left a little red and green paper ring swag. Center wall mostly clear mint, a tiny framed paper picture of a snowman high up. On far RIGHT only (85–100 percent) walnut shelf of story books, a wicker bin and a potted plant. Large soft plain pale blue circular rug on the floor mid-right with a cream border, MUST stay empty for our little actors and socks. No toys in the center. No snow inside. No Christmas tree. No text. Paper colors chosen for this scene: #CFE8DC #F6ECD8 #B98A5A #F6D27A #8FC1E3 #F2C94E #3E7CB1 #BFD9EE #F4F6FA #D8DCE0 #E8A0B8 #D9A94E #C8372D #8CBF5A #7A5233 . Seasonal palette, natural warm daylight unless noted. Use supplied reference for the paper material, lighting and illustration language, following the written composition."
+ },
+ {
+  "id": "xt_bg_window",
+  "kind": "bg",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_bg_room.png"
+  ],
+  "size": [
+   1672,
+   941
+  ],
+  "out": "assets/raw/xmas_tree/xt_bg_window.png",
+  "prompt": "Design a special wordless immersive spread from an original Korean children's picture book, full bleed 16:9 very wide landscape. Photo of a handcrafted layered cut paper LIGHT BOX seen straight on in a very dim bedroom. We are a small child lying in bed, looking up and out of the very big wooden window at Christmas Eve night, inspired by the pink curtains in the supplied morning room. Only the window, not the child. Soothing rich layers of navy, indigo, moon blue, dusky mulberry, soft cobalt and ivory. Window opening occupies roughly the central 70% of wide image with gathered dark mauve and pink cut-paper curtains flowing on both sides as a framing device, fine handmade paper fibers. Clear uninterrupted large view, no mullions through center. Night sky behind the center has a LARGE round softly glowing pale butter full moon at x=52 percent and y=33 percent, small bright paper stars and unevenly scattered white circular snowflakes slowly floating down. An exquisite view of modern Korean urban apartment rooftops in receding blue cut-paper layers, lit amber squares of windows, snowy hills and three-dimensional scallops of snow on the trees far below in bottom 38 percent. All central objects in middle third if we crop to portrait. Substantial visual depth, delicately cut flat color shapes, magical warm light transmitted BETWEEN overlapping layers, intimate theatrical blue silk darkness around the edges, quiet and peaceful Christmas nostalgia. A thin warm window sill across the bottom and small corner of a quilt. No Christmas tree, no characters, no sleigh, no people or text, no numbers, no pencil edges, NO outlines. Edges of the picture are filled with the story, no extra frame, white border or lettering. Palette #141B3A #1F2A56 #F6ECD8 #F4F6FA #D8E2EC #8FC1E3 #F6D27A #F2C94E #F2B366 #FBE3A0 #7A5233 #7B4F8C #2E241C"
+ },
+ {
+  "id": "xt_car_blue",
+  "kind": "sprite",
+  "pass": 2,
+  "refs": [
+   "assets/v3w/rc_red_run.webp"
+  ],
+  "size": [
+   1629,
+   966
+  ],
+  "out": "assets/raw/xmas_tree/xt_car_blue.png",
+  "prompt": "Make a matching second toy car for my story. The reference image is MY own illustration of a little RED paper toy car. Recolor ONLY its red body to bright cornflower blue #318AE4 and make the bumpers a darker royal blue. Keep exactly the original shape and viewing direction toward the RIGHT, cut-paper design, cream windows with two black dot eyes in the forward window, no new shapes, cream round headlight, exactly the same deep navy wheels with ivory hubs, same size and location, nothing else. It should be a clear duplicate of the original paper cutout. Clean transparent alpha background, no shadows or floor, small margins all round so no cropping. Full car visible.",
+  "frames": {
+   "xt_car_blue": [
+    4,
+    2,
+    1621,
+    961
+   ]
+  }
+ },
+ {
+  "id": "xt_card",
+  "kind": "cover",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_santa_wide.png"
+  ],
+  "size": [
+   1448,
+   1086
+  ],
+  "out": "assets/raw/xmas_tree/xt_card.png",
+  "prompt": "Our Christmas book's little landscape thumbnail, a **4:3 horizontal** illustration that will be seen very small. Recompose the supplied scene with the SAME Santa and decorated tree. Important design constraint: the upper 40 percent across the whole width is empty midnight blue wall/negative space for the app to overlay its own title later. All important details are in the LOWER HALF. In lower center, a LARGE close-up of jolly Santa's face in a red hat, smiling at the viewer, cheeks/paper nose/beard identical to reference, torn-paper-style shadow and cozy warm light. Santa is delightfully peeking out from behind a Christmas fir tree on his LEFT. He holds a plum present with red bow. Big green branches with bright red, gold, blue balls and arcing red and green chains. Golden tree star near the left edge below the top margin. Warm and endearing, rich and legible. A few tiny snow dots near far edges only. Remove all other objects. No other people or animals. No extra Santas or text of any kind. All faces MUST be below halfway down the image. A single original premium preschool storybook illustration. FULL BLEED, handmade layered cut-cardstock Christmas light box viewed perfectly square-on. Luminous but soft quiet true midnight. Carefully separated bent paper layers, softly rounded clean silhouettes, perceptible subtle paper fibers, incredibly fine hand-cut details and tiny warm brown contact shadows. Each piece of matte cut paper is a single flat color. The only glow is diffuse real light from behind translucent sheets near an actual light source. Rich inky blue shadows and muted highlights. Harmonious contemporary Korean preschool book design, bold enough to read on a small screen. NO typography, no visible words, no emblems, no borders or frames, no watermarks, no UI, no props with faces. No montage, no outline, no artificial gradients, no blotches. "
+ },
+ {
+  "id": "xt_cover_tall",
+  "kind": "cover",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/source/v1/xt_cover_tall.png",
+   "assets/raw/xmas_tree/xt_kid_stand.png",
+   "assets/raw/xmas_tree/xt_baby_stand.png"
+  ],
+  "size": [
+   1086,
+   1448
+  ],
+  "out": "assets/raw/xmas_tree/xt_cover_tall.png",
+  "prompt": "Edit the FIRST picture, keeping exactly the hand-cut colored paper storybook cover illustration, holly corner decorations and warm cream plain solid paper background. OPAQUE VERTICAL portrait 3:4. Perfectly round circular diecut at the TOP, centered horizontally occupying the top 72 percent with bottom quarter completely blank cream. Preserve the exact composition and same distance, circle size, camera framing. Keep everything inside the circular window. Two happy Korean siblings holding the same big golden five-point star together with their little hands in front of a warm lit decorated Christmas tree against deep midnight blue. Golden glow on the star, preserve handmade paper shapes, fine tactile cardstock tooth and tiny warm shadows between layers. No words, no text, no lettering, no logos, no new objects, no lines. Change the children to match the characters and their NEW CLOTHES in references TWO and THREE. Older child on the LEFT, same cheerful little boy as reference TWO, black tousled fringe. His new sweater must match reference TWO exactly. Ihyun wears a rich true Christmas CRANBERRY RED Nordic pullover on the ENTIRE torso and both long sleeves, forest-green ribbed crew neck, cuffs and hem with a narrow ivory stripe. A classic Fair Isle Scandinavian yoke: across the center chest an unmistakable band of two facing ivory reindeer with a little eight-point snowflake between them, one crisp ivory geometric zigzag and diamond border row above and below. The ivory Nordic motifs repeat around both red sleeves and the back, flat cut-paper inlay with bold simple clean shapes, readable from far away. Crimson red remains dominant. Full length dark cobalt blue trousers and warm ivory socks. No yellow or gold in ANY clothing. On RIGHT replace the baby with the toddler from reference THREE including the same FULL head of dark brown hair with short uneven fringe and little locks that turn out just below the ears, smiling mouth open, tiny dot eyes, curved brows, peach cheeks and tiny nose. The toddler is smaller than the older child and looks happily up at the older sibling. No single curl or bow. Eunwoo wears a deep EVERGREEN green Fair Isle Christmas sweater, full long sleeves, ivory ribbed crew collar/cuffs/hem. Across the chest a bold white paper Nordic pattern in continuous rows of three white geometric fir trees, with a thin row of icy mint diamonds and chevron bands above and below. Same bands wrap the sleeves and back. Clear pine green base, no reindeer. Full length light oatmeal taupe pants and ivory socks. No hint of yellow, mustard or gold in any clothes.  Extra attention to the anatomy and craft: both children lift the star between them with just the ONE near hand and arm each, their far arms hang naturally relaxed at the outer sides. Exactly TWO hands holding the star, one from each child. Do not put an arm across a chest. Make the two sweaters visible on chests and sleeves. Do not draw legs, keep the framing just above the waist. "
+ },
+ {
+  "id": "xt_cover_wide",
+  "kind": "cover",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_cover_tall.png"
+  ],
+  "size": [
+   1672,
+   941
+  ],
+  "out": "assets/raw/xmas_tree/xt_cover_wide.png",
+  "prompt": "Make a perfectly matching HORIZONTAL WIDE LANDSCAPE 16:9 full-bleed version of this exact cut-paper cover art. Crop off the empty bottom quarter and extend the unmarked warm ivory paper background to the left and right to accommodate wide format. The beautiful perfectly round die cut circle and holly and children with their hands are now CENTERED on the exact middle of the canvas both vertically and horizontally with very slim cream space above and below, covering ~94% of image height. Large open uninterrupted smooth cream margins on LEFT AND RIGHT. Keep the circle truly round. Preserve the two happy sibling faces, clothes, hair, tree, large star and ALL three layers EXACTLY as they are. Both have ONE inside hand each holding the star from below in the middle. One outer hand each down straight at side, chest fully visible, sleeves as in reference, no extra limbs. Same red sweater with two ivory reindeer and green sweater with three ivory trees. Preserve delicate cardstock details and colors as in the image. No text, no words, no lettering, no marks. Output aspect 16:9."
+ },
+ {
+  "id": "xt_coverg_tall",
+  "kind": "cover",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_cover_tall.png",
+   "assets/raw/xmas_tree/xt_kidg_stand.png"
+  ],
+  "size": [
+   1086,
+   1448
+  ],
+  "out": "assets/raw/xmas_tree/xt_coverg_tall.png",
+  "prompt": "Edit the FIRST picture, keeping exactly the hand-cut colored paper storybook cover illustration, holly corner decorations and warm cream plain solid paper background. OPAQUE VERTICAL portrait 3:4. Perfectly round circular diecut at the TOP, centered horizontally occupying the top 72 percent with bottom quarter completely blank cream. Preserve the exact composition and same distance, circle size, camera framing. Keep the little hands and sleeves on the outside of the lower edge of the circle exactly like the first picture. Two happy Korean siblings holding the same big golden five-point star together with their little hands in front of a warm lit decorated Christmas tree against deep midnight blue. Golden glow on the star, preserve handmade paper shapes, fine tactile cardstock tooth and tiny warm shadows between layers. No words, no text, no lettering, no logos, no new objects, no lines. Make only ONE small adjustment on the LEFT-hand child in this finished artwork. Only change the OLDER CHILD's HAIR to the little girl's hair from reference TWO, a neat glossy-black matte-paper chin length straight bob flaring slightly around the ears, a straight fringe across the forehead, and a tiny coral-red paper ribbon bow high on the VIEWER RIGHT. Same face, age, eyes, mouth, expression, and proportions as first. No change to outfit at all, absolutely no yellow. Do not change anything on the younger child on RIGHT, including hair and green Christmas sweater with white Nordic fir trees. Keep the older child red pullover with facing white reindeer, white zigzag bands and dark green cuffs exact. Preserve the positions of both children and the star, faces, hands, circle shape and size. "
+ },
+ {
+  "id": "xt_coverg_wide",
+  "kind": "cover",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_coverg_tall.png"
+  ],
+  "size": [
+   1672,
+   941
+  ],
+  "out": "assets/raw/xmas_tree/xt_coverg_wide.png",
+  "prompt": "Make a perfectly matching HORIZONTAL WIDE LANDSCAPE 16:9 full-bleed version of this exact cut-paper cover art. Crop off the empty bottom quarter and extend the unmarked warm ivory paper background to the left and right to accommodate wide format. The beautiful perfectly round die cut circle and holly and children with their hands are now CENTERED on the exact middle of the canvas both vertically and horizontally with very slim cream space above and below, covering ~94% of image height. Large open uninterrupted smooth cream margins on LEFT AND RIGHT. Keep the circle truly round. Preserve the two happy sibling faces, clothes, hair, tree, large star and ALL three layers EXACTLY as they are. Both have ONE inside hand each holding the star from below in the middle. One outer hand each down straight at side, chest fully visible, sleeves as in reference, no extra limbs. Same red sweater with two ivory reindeer and green sweater with three ivory trees. Preserve delicate cardstock details and colors as in the image. No text, no words, no lettering, no marks. Output aspect 16:9."
+ },
+ {
+  "id": "xt_cut_gift",
+  "kind": "cut",
+  "pass": 2,
+  "refs": [
+   "assets/v3w/xt_track.webp",
+   "assets/v3w/xt_letter.webp",
+   "assets/raw/xmas_tree/xt_atlas_gifts.png",
+   "assets/raw/xmas_tree/xt_santa_wide.png"
+  ],
+  "size": [
+   1448,
+   1086
+  ],
+  "out": "assets/raw/xmas_tree/xt_cut_gift.png",
+  "prompt": "Make one single premium picture spread in HORIZONTAL 4:3, a close, cinematic pop-up scene from this preschool picture book, edge to edge / full bleed with no border. No text, no words, no watermarks, no graphic panels. Style strictly as in the reference: Japanese-Korean preschool paper theatre, physical CUT COLOURED PAPER at straight-on camera, one saturated matte colour per cutout, fine identical subtle cardstock fibre, tiny warm paper shadows between overlapping layers. Broad rounded confident scissor-cut silhouettes, simple dot eyes and peach cheek circles on people, tiny round nose. No shiny gloss, no outline or sticker edge, no edge darkening, no knitted surface, no text, no frame, absolutely NO cast or ground shadow outside the cutout. A JOYFUL Christmas morning surprise in a sunlit South Korean living room. A bright, full-frame, large centered close-up of just ONE big gift being opened, a dramatic burst of holiday paper confetti & stars and curling ribbons in the air. One big plum purple present with a deep red satin PAPER bow like top-left illustration in reference 3, the SEPARATE purple lid with its red bow just popped off and is flying up to the top left, tilted. Springing out of the open purple box with cream tissue paper is the delightful, dominant, ENTIRE spiral toy car ramp from reference 1: wide golden yellow road with white dotted center line and orange-red edges which spiral down around a single blue column. Keep the shape exactly the same. A small cream rectangular note card, ONLY ONE, tipped forward on the front right edge of the box, with a simple little picture matching reference 2 perfectly: one red car LEFT one blue car RIGHT side by side both facing right, under a flat yellow rectangular tunnel built of three chunky blocks. NO alphabet, numerals or words. NO other cars, characters, no extra gift boxes. A glimpse of green Christmas tree with red and green paper chains at the upper right. Buttercream gold felt rug, the background is clean, quiet pale golden sunlight, a few playful flecks of confetti. Magical anticipation and surprise. Do not crop the toy's top. Use the same exact shapes and colors as refs."
+ },
+ {
+  "id": "xt_cut_idea",
+  "kind": "cut",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/source/v1/xt_cut_idea.png"
+  ],
+  "size": [
+   1448,
+   1086
+  ],
+  "out": "assets/raw/xmas_tree/xt_cut_idea.png",
+  "prompt": "Edit exactly this full bleed landscape 4:3 paper-cut illustration, preserving everything else exactly with one tiny change. On the sky blue pajama top ONLY, change the color of all THREE little stars decorating the chest to pure WHITE like snow. Keep the exact sky blue shirt, all three white five-point stars. The separate large GOLDEN star and little golden glints floating ABOVE the head must remain gold. Preserve the exact golden-yellow quilt with small diamonds and the happy expression, pose, face, composition, proportions, background, snowy apartment window and tactile cut colored paper. Absolutely no words, no border or lettering. "
+ },
+ {
+  "id": "xt_cut_lights",
+  "kind": "cut",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/source/v1/xt_cut_lights.png",
+   "assets/raw/xmas_tree/xt_kid_stand.png",
+   "assets/raw/xmas_tree/xt_baby_stand.png",
+   "assets/v3w/cf4_agi_back.webp"
+  ],
+  "size": [
+   1448,
+   1086
+  ],
+  "out": "assets/raw/xmas_tree/xt_cut_lights.png",
+  "prompt": "Edit this FIRST landscape 4:3 picture. Preserve absolutely the same composition, camera, scene, midnight apartment, tree, hand position, child sizes, shadows, warm enchanted lights, layered colored matte paper and subtle fibres, without words or text. Keep the two small Korean children standing and holding hands, seen from BEHIND, looking up at the glowing Christmas tree. The only changes are their new Nordic sweaters and the younger child's hair. LEFT, the older boy still has the same tousled hair, his outfit is from reference TWO viewed from BACK. Ihyun wears a rich true Christmas CRANBERRY RED Nordic pullover on the ENTIRE torso and both long sleeves, forest-green ribbed crew neck, cuffs and hem with a narrow ivory stripe. A classic Fair Isle Scandinavian yoke: across the center chest an unmistakable band of two facing ivory reindeer with a little eight-point snowflake between them, one crisp ivory geometric zigzag and diamond border row above and below. The ivory Nordic motifs repeat around both red sleeves and the back, flat cut-paper inlay with bold simple clean shapes, readable from far away. Crimson red remains dominant. Full length dark cobalt blue trousers and warm ivory socks. No yellow or gold in ANY clothing.RIGHT, the younger, clearly smaller toddler is the child in THREE, viewed from BEHIND with the exact full deep brown short wispy layered hair of FOUR from behind. Absolutely NO baldness or single curl. Eunwoo wears a deep EVERGREEN green Fair Isle Christmas sweater, full long sleeves, ivory ribbed crew collar/cuffs/hem. Across the chest a bold white paper Nordic pattern in continuous rows of three white geometric fir trees, with a thin row of icy mint diamonds and chevron bands above and below. Same bands wrap the sleeves and back. Clear pine green base, no reindeer. Full length light oatmeal taupe pants and ivory socks. No hint of yellow, mustard or gold in any clothes. Keep both hands clasped and lovingly lit from tree. The full uninterrupted classic Nordic bands on both backs must be prominent. Only the backs of their heads, absolutely no visible faces. The new clothes have no yellow in them. Full bleed."
+ },
+ {
+  "id": "xt_cut_santa_shh",
+  "kind": "cut",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_santa_wide.png",
+   "assets/raw/xmas_tree/xt_bed_wide.png"
+  ],
+  "size": [
+   1448,
+   1086
+  ],
+  "out": "assets/raw/xmas_tree/xt_cut_santa_shh.png",
+  "prompt": "Make one single premium picture spread in HORIZONTAL 4:3, a close, cinematic pop-up scene from this preschool picture book, edge to edge / full bleed with no border. No text, no words, no watermarks, no graphic panels. A single original premium preschool storybook illustration. FULL BLEED, handmade layered cut-cardstock Christmas light box viewed perfectly square-on. Luminous but soft quiet true midnight. Carefully separated bent paper layers, softly rounded clean silhouettes, perceptible subtle paper fibers, incredibly fine hand-cut details and tiny warm brown contact shadows. Each piece of matte cut paper is a single flat color. The only glow is diffuse real light from behind translucent sheets near an actual light source. Rich inky blue shadows and muted highlights. Harmonious contemporary Korean preschool book design, bold enough to read on a small screen. NO typography, no visible words, no emblems, no borders or frames, no watermarks, no UI, no props with faces. No montage, no outline, no artificial gradients, no blotches. A new close up of the same Santa from the first picture, much later on Christmas Eve. From INSIDE the dark blue children's bedroom we now see him leaning and peeking through a slightly ajar tall wooden door, a ribbon of soft amber light illuminating his face. Important: it is a very clear \"Shhh\" gesture. His one raised index finger held vertically, fingertip touching the center of his smiling lips, below his round red nose. Rest of hand curled, natural and simple. His other hand gently holds the vertical door edge. His twinkling eyes are looking down a little to the left at the sleeping children. Identical rosy cheeks, fluffy clean white cut-paper eyebrows and beard, star next to his eye, a red hat with cream trim, cozy red sleeve. Huge endearing face glowing from the crack of the door, no sack visible. The wooden door panel is on the right with a small red Christmas stocking hanging on it as in reference 2. The dark navy room in the bottom foreground has only two soft little mounds of golden quilts on separate beds seen from behind. No visible children or little faces at all, no hair or hands under the quilts. Deepest bedtime blues. No text, no lettering, no speech bubbles. A moving moment of tenderness."
+ },
+ {
+  "id": "xt_cut_sleigh",
+  "kind": "cut",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_bg_window.png"
+  ],
+  "size": [
+   1448,
+   1086
+  ],
+  "out": "assets/raw/xmas_tree/xt_cut_sleigh.png",
+  "prompt": "Make one single premium picture spread in HORIZONTAL 4:3, a close, cinematic pop-up scene from this preschool picture book, edge to edge / full bleed with no border. No text, no words, no watermarks, no graphic panels. A single original premium preschool storybook illustration. FULL BLEED, handmade layered cut-cardstock Christmas light box viewed perfectly square-on. Luminous but soft quiet true midnight. Carefully separated bent paper layers, softly rounded clean silhouettes, perceptible subtle paper fibers, incredibly fine hand-cut details and tiny warm brown contact shadows. Each piece of matte cut paper is a single flat color. The only glow is diffuse real light from behind translucent sheets near an actual light source. Rich inky blue shadows and muted highlights. Harmonious contemporary Korean preschool book design, bold enough to read on a small screen. NO typography, no visible words, no emblems, no borders or frames, no watermarks, no UI, no props with faces. No montage, no outline, no artificial gradients, no blotches. Pushing through the window of our reference, we are now OUTDOORS, above a cluster of snow-covered South Korean apartments and paper bare trees at the very bottom of the illustration, amber lit paper cut square windows and layers of snow on roofs, long scalloped clouds. No window frame or curtains. Huge perfectly round buttery pale moon softly illuminated through translucent warm cream paper hanging over this small sleeping town. A tiny delicate deep navy silhouette of Santa's sleigh with reindeer flies directly across the moon from left to right, pitched ever so slightly upwards. The silhouetted sleigh and the little cluster of distant, overlapping reindeer silhouettes are a single DARK cut-paper shape ON THE MOON, fully contained in its disk with moonlight to spare on all sides. Accurately suggested tiny runners, fine cut reins and branching antlers. A trail of tiny scattered glimmers in a curving arc across the sky. Dreamy deep blue night, snowflakes like soft punched dots of white stationery, peaceful and secret Christmas magic. Keep cloud edges, apartment windows and the foreground trees in bold simplified cut paper. No text, no humans in foreground."
+ },
+ {
+  "id": "xt_cutg_idea",
+  "kind": "cut",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_cut_idea.png",
+   "assets/raw/xmas_tree/xt_atlas_kidg_c.png"
+  ],
+  "size": [
+   1448,
+   1086
+  ],
+  "out": "assets/raw/xmas_tree/xt_cutg_idea.png",
+  "prompt": "Edit exactly this full bleed landscape 4:3 paper-cut illustration, preserving everything else exactly with one tiny change. Change just the HAIR of the kid waking up in bed to the neat straight bob, cut straight bangs and little coral paper bow in picture TWO. Keep the pajamas of picture ONE exactly with the THREE white stars on them. The separate large GOLDEN star and little golden glints floating ABOVE the head must remain gold. Preserve the exact golden-yellow quilt with small diamonds and the happy expression, pose, face, composition, proportions, background, snowy apartment window and tactile cut colored paper. Absolutely no words, no border or lettering. "
+ },
+ {
+  "id": "xt_cutg_lights",
+  "kind": "cut",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_cut_lights.png",
+   "assets/raw/xmas_tree/xt_kidg_stand.png"
+  ],
+  "size": [
+   1448,
+   1086
+  ],
+  "out": "assets/raw/xmas_tree/xt_cutg_lights.png",
+  "prompt": "Precise edit to FIRST landscape 4:3 paper cutout illustration: change only the taller child's hair as seen from behind. Keep exact same pose, handhold, proportions, paper textures, Christmas tree and lights. Both children still seen strictly FROM BEHIND, looking up at the tree, no faces at all. The older child in the red reindeer sweater now has a smooth rounded neat short black bob to the jaw, very slightly flared tips, and a single coral-pink bow seen near the TOP RIGHT of that bob as in reference TWO. The smaller toddler at RIGHT in evergreen fir-tree Nordic sweater must be unchanged including the slightly tousled short layered dark brown hair, no bow on toddler. Preserve every detail of the two Nordic sweaters, exact colors, light, composition and positions as FIRST. No words, no letters."
+ },
+ {
+  "id": "xt_kid_stand",
+  "kind": "sprite",
+  "pass": 2,
+  "refs": [
+   "assets/v3w/rc_child_stand.webp"
+  ],
+  "size": [
+   858,
+   1833
+  ],
+  "out": "assets/raw/xmas_tree/xt_kid_stand.png",
+  "prompt": "Costume redesign of our own original cut-paper illustrated boy, same preschool age. Maintain his face, silhouette, hair, proportions, eyes and expression EXACTLY like the reference. Main focus is his beautiful new Christmas red NORDIC FAIR ISLE SWEATER, strongly designed repeated geometric Scandinavian motif in crisp ivory paper on bright red. Ihyun wears a rich true Christmas CRANBERRY RED Nordic pullover on the ENTIRE torso and both long sleeves, forest-green ribbed crew neck, cuffs and hem with a narrow ivory stripe. A classic Fair Isle Scandinavian yoke: across the center chest an unmistakable band of two facing ivory reindeer with a little eight-point snowflake between them, one crisp ivory geometric zigzag and diamond border row above and below. The ivory Nordic motifs repeat around both red sleeves and the back, flat cut-paper inlay with bold simple clean shapes, readable from far away. Crimson red remains dominant. Full length dark cobalt blue trousers and warm ivory socks. No yellow or gold in ANY clothing. Full body standing straight, facing viewer with both hands OPEN naturally just beside his hips so the Nordic band is clearly visible. Arms slightly apart from torso. No props, no accessories, no shoes. Whole head to both feet, portrait format, generous clear margin on a genuinely transparent background. All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_kid_stand": [
+    6,
+    4,
+    847,
+    1824
+   ]
+  }
+ },
+ {
+  "id": "xt_kidg_stand",
+  "kind": "sprite",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_kid_stand.png",
+   "assets/raw/xmas_tree/source/v1/xt_kidg_stand.png"
+  ],
+  "size": [
+   858,
+   1832
+  ],
+  "out": "assets/raw/xmas_tree/xt_kidg_stand.png",
+  "prompt": "Edit the first picture, keeping exactly the same little happy 5-year-old child. Only change the OLDER CHILD's HAIR to the little girl's hair from reference TWO, a neat glossy-black matte-paper chin length straight bob flaring slightly around the ears, a straight fringe across the forehead, and a tiny coral-red paper ribbon bow high on the VIEWER RIGHT. Same face, age, eyes, mouth, expression, and proportions as first. No change to outfit at all, absolutely no yellow. Keep exactly the red pullover with the facing reindeer centered on her chest, its geometric upper and lower borders and sleeve bands, forest green ribbing, cobalt blue trousers and ivory socks of reference ONE. Same pose with both open empty hands out, same scale, original full figure from bow to soles with a transparent margin around. All must be genuine tactile hand-cut matte colored paper as in references. Subtle fine cardstock tooth, a few simple joined paper layers and tiny warm shadows between layers, no knitted texture, no yarn, no printed gradient, no dark outlines, no drop shadow on background, no stickers, no labels, no typography. One clean transparent plane. ",
+  "frames": {
+   "xt_kidg_stand": [
+    9,
+    23,
+    841,
+    1780
+   ]
+  }
+ },
+ {
+  "id": "xt_letter",
+  "kind": "sprite",
+  "pass": 2,
+  "refs": [
+   "assets/v3w/rc_red_run.webp",
+   "assets/raw/xmas_tree/xt_car_blue.png",
+   "assets/raw/xmas_tree/xt_atlas_blocks.png"
+  ],
+  "size": [
+   1448,
+   1086
+  ],
+  "out": "assets/raw/xmas_tree/xt_letter.png",
+  "prompt": "A single illustrated Christmas letter from Santa, a prop for my Korean children's book. Entire landscape RECTANGULAR SHEET of warmly off-white stationery, 4:3, slightly rounded corners, horizontal straight on, ALL FOUR EDGES visible and generously inset from the canvas on a perfectly transparent alpha background. Nothing outside the sheet. No writing at all, no letters, no logo or stamp. The picture on this warm ivory paper is a charming simple hand-made illustration using layered paper scraps, only 3 subjects. Two side-view little paper cars, exactly one RED car on the left and one BLUE car on the right (match supplied images 1 and 2, navy wheels and two tiny black dot eyes on cream front windows, absolutely no smiles). The two cars face slightly toward one another, side by side with a very small gap, on the same baseline in foreground. Directly BEHIND the two cars unobscured and large: a bright marigold YELLOW rectangular tunnel constructed of EXACTLY THREE chunky toy blocks like the gold block in image 3: two identical short upright solid yellow side posts and one long horizontal solid identical yellow block bridging the top. Empty open gap in center between the two posts. This structure reads like Π. Only these three yellow blocks. A few tiny paper stars high in the corners and a tiny hand-cut holly sprig at one top corner of stationery. Warm natural cut edges, no borders, adorable, authentic preschool picture letter. Center all this ON the sheet. No envelopes or ribbon, no people.",
+  "frames": {
+   "xt_letter": [
+    56,
+    56,
+    1335,
+    979
+   ]
+  }
+ },
+ {
+  "id": "xt_santa_tall",
+  "kind": "scene",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_santa_wide.png"
+  ],
+  "size": [
+   1024,
+   1536
+  ],
+  "out": "assets/raw/xmas_tree/xt_santa_tall.png",
+  "prompt": "Design a matching PORTRAIT format illustration 2:3, a vertical re-composition of this landscape reference for the portrait edition of the same picture book. All subjects are identical to the reference. Do NOT warp, compress or change proportions. Add height by illustrating more atmosphere ABOVE and more floor BELOW the original subject, removing some empty wall on the left and shortening the wall on the right. Use the entire portrait canvas. Center the composition carefully. Important faces and actions and subjects must be kept within the middle 56% of HEIGHT as the book can be cropped to nearly square. We must see the full face of Santa and his hands placing the purple present on the LEFT and the small blue one on the RIGHT. Keep the entire Santa, both presents and tree star within the center of the image, at y=23-75% of height. More gorgeous blue evening wall and paper fir branches along the top, and more of the clean rug and moonlit wooden floor at the bottom. An illustration of this same secret Christmas gift delivery. No additional presents, no other people. A sliver of the warm light of the bedroom door on the right. A single original premium preschool storybook illustration. FULL BLEED, handmade layered cut-cardstock Christmas light box viewed perfectly square-on. Luminous but soft quiet true midnight. Carefully separated bent paper layers, softly rounded clean silhouettes, perceptible subtle paper fibers, incredibly fine hand-cut details and tiny warm brown contact shadows. Each piece of matte cut paper is a single flat color. The only glow is diffuse real light from behind translucent sheets near an actual light source. Rich inky blue shadows and muted highlights. Harmonious contemporary Korean preschool book design, bold enough to read on a small screen. NO typography, no visible words, no emblems, no borders or frames, no watermarks, no UI, no props with faces. No montage, no outline, no artificial gradients, no blotches. "
+ },
+ {
+  "id": "xt_santa_wide",
+  "kind": "scene",
+  "pass": 2,
+  "refs": [
+   "assets/v3w/nb_santa_stand_pack.webp",
+   "assets/raw/xmas_tree/xt_bg_living_night.png",
+   "assets/raw/xmas_tree/xt_atlas_gifts.png",
+   "assets/raw/xmas_tree/xt_tree.png"
+  ],
+  "size": [
+   1672,
+   941
+  ],
+  "out": "assets/raw/xmas_tree/xt_santa_wide.png",
+  "prompt": "A single original premium preschool storybook illustration. FULL BLEED, handmade layered cut-cardstock Christmas light box viewed perfectly square-on. Luminous but soft quiet true midnight. Carefully separated bent paper layers, softly rounded clean silhouettes, perceptible subtle paper fibers, incredibly fine hand-cut details and tiny warm brown contact shadows. Each piece of matte cut paper is a single flat color. The only glow is diffuse real light from behind translucent sheets near an actual light source. Rich inky blue shadows and muted highlights. Harmonious contemporary Korean preschool book design, bold enough to read on a small screen. NO typography, no visible words, no emblems, no borders or frames, no watermarks, no UI, no props with faces. No montage, no outline, no artificial gradients, no blotches. Extra wide HORIZONTAL 16:9. Center the star, Santa, both presents and entire action across the middle 62% of width of this illustration leaving atmospheric space to the left and right for the window and door. Use reference 1 as the Santa design: dear gentle little grandfather, childlike large-headed proportions, eyes looking left/down, round red nose, peach paper cheeks, wide clean snowy white scalloped beard, white eyebrows and a tiny five-point golden star beside one eye, identical scarlet Christmas coat, hat with ivory trim and pom-pom, boots and buckle. Absolutely pristine clothes, REMOVE the gray soot spots. His bulging brown toy sack with a golden tie peeking from behind. In the living room of the second image very late on Christmas Eve, long after the lights are out. The camera comes in very close to capture the moment Santa, who is in the center-right facing left, kneels down and gently puts one of the two presents next to the other under the lit tree. Huge softly glowing fir to his left made of tiers of cut scalloped dappled green paper, vivid red and green INTERLOCKED PAPER RING CHAINS, warm little paper lantern bulbs, round ball ornaments, a single golden yellow star topper. Important two and ONLY TWO presents on cream oval rug directly in front of Santa. Reference 3 is a design sheet: ONLY USE THE TWO CLOSED BOXES IN THE TOP ROW of that image. Arrange gifts from left to right in this order. One large wide rectangular deep plum-purple present with a deep RED bow to the LEFT, and to the RIGHT one very small sky blue present with a golden YELLOW bow, half the height. No other presents, no boxes on top of each other, no toys on the floor. Warm glow from the tree candles illuminates Santa's cheeks. Immaculate dark blue wall, snow gently falling outside left window, cool deep blue moonlit paper cut apartment rooftops. A plum sofa silhouetted towards right edge, and far right a slightly ajar wooden bedroom door with a sliver of warm light from its crack and hint of yellow blankets beyond. Cozy, hushed, secret. NO fireplace or chimney. No children, no visible people except Santa, no animals."
+ },
+ {
+  "id": "xt_tile",
+  "kind": "cover",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_card.png",
+   "assets/raw/xmas_tree/xt_santa_wide.png"
+  ],
+  "size": [
+   1448,
+   1086
+  ],
+  "out": "assets/raw/xmas_tree/xt_tile.png",
+  "prompt": "A matching 4:3 landscape version of our first thumbnail illustration for this book on a shelf. Adjust the composition to bring Santa higher up and more central and larger than in image 1. Fill the entire image with joyful color like image 2. Eliminate the empty space above Santa. Show all of his hands holding the full plum gift with its deep red bow at the bottom center, and the decorated tree with its golden star rising to the top on his left, hang some extra gold stars near the top right. Keep Santa's entire head and beard and shoulders, red cap and pompom in the image. The top of Santa's red cap almost touches the top. Make Santa turning with joy to the reader with eyes CLOSED in a happy arc smile, mouth open laughing. Tiny star by one eye stays. Lovely warm light on his cheeks. Only Santa, tree and one plum present. Feel like a delightful simple jigsaw puzzle for a three year old. No lines, no puzzle pieces, no letters, no UI or logos, no borders. A single original premium preschool storybook illustration. FULL BLEED, handmade layered cut-cardstock Christmas light box viewed perfectly square-on. Luminous but soft quiet true midnight. Carefully separated bent paper layers, softly rounded clean silhouettes, perceptible subtle paper fibers, incredibly fine hand-cut details and tiny warm brown contact shadows. Each piece of matte cut paper is a single flat color. The only glow is diffuse real light from behind translucent sheets near an actual light source. Rich inky blue shadows and muted highlights. Harmonious contemporary Korean preschool book design, bold enough to read on a small screen. NO typography, no visible words, no emblems, no borders or frames, no watermarks, no UI, no props with faces. No montage, no outline, no artificial gradients, no blotches. "
+ },
+ {
+  "id": "xt_title",
+  "kind": "wordmark",
+  "pass": 2,
+  "refs": [
+   "assets/thumbs/night_before_lt.webp"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_title.png",
+  "prompt": "A perfectly readable, single die-cut lettering title for our children's Christmas picture book, isolated on a transparent background. Horizontal 3:2 or 2:1 canvas, generous clear margin on all sides. Same series and craft as reference, but the words are CHANGED COMPLETELY. Big chunky rounded joyful hand-scissored paper letters with very subtle grain, flat single-color per word, tiny contact shadows. An even connected warm vanilla/cream paper backing hugs the silhouette of both lines as a single irregular sticker. All other pixels are transparent, no outer cast shadow, no background, no box, no watermarks. A little snug cluster of holly leaves and red berries in a corner, and a tiny golden star or single gold Christmas tree ornament on one outer edge. Decorations absolutely minimal, no clutter or snow on the letters, no Santa image. Huge bold precise letters with proper word spaces, very legible at thumbnail size. No other writing, no quote marks. Replace ALL text! Exact Korean title to set is \"산타 할아버지가 선물 준대!\" on exactly two lines. Upper line \"산타 할아버지가\" (산타 in Christmas red, 할아버지가 in dark pine green). Lower line \"선물 준대!\" (larger, 선물 in deep indigo blue, 준대! in Christmas red, include exclamation mark). Make sure the last word is 준대 not 준데, and the final letter of 할아버지가 is 가. It reads:\n산타 할아버지가\n선물 준대!",
+  "frames": {
+   "xt_title": [
+    20,
+    52,
+    1495,
+    895
+   ]
+  }
+ },
+ {
+  "id": "xt_title_en",
+  "kind": "wordmark",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_title.png",
+   "assets/thumbs/night_before_lt_en.webp"
+  ],
+  "size": [
+   1536,
+   1024
+  ],
+  "out": "assets/raw/xmas_tree/xt_title_en.png",
+  "prompt": "A perfectly readable, single die-cut lettering title for our children's Christmas picture book, isolated on a transparent background. Horizontal 3:2 or 2:1 canvas, generous clear margin on all sides. Same series and craft as reference, but the words are CHANGED COMPLETELY. Big chunky rounded joyful hand-scissored paper letters with very subtle grain, flat single-color per word, tiny contact shadows. An even connected warm vanilla/cream paper backing hugs the silhouette of both lines as a single irregular sticker. All other pixels are transparent, no outer cast shadow, no background, no box, no watermarks. A little snug cluster of holly leaves and red berries in a corner, and a tiny golden star or single gold Christmas tree ornament on one outer edge. Decorations absolutely minimal, no clutter or snow on the letters, no Santa image. Huge bold precise letters with proper word spaces, very legible at thumbnail size. No other writing, no quote marks. Make the matching English title for this Korean title. Use the SAME decorative detail, the cut-paper holly with red berries, and tiny golden bauble, shapes and cream paper backing as reference 1. Very readable English lettering like reference 2. Replace ALL text. Exact English title is \"Santa Brings Presents!\" Two rows centered and airy. First line \"Santa Brings\" (Santa in Christmas red, Brings in evergreen). Second line \"Presents!\" (much larger, deep indigo with a red exclamation mark). No Korean or punctuation other than the exclamation mark. Spell perfectly. The text must read:\nSanta Brings\nPresents!",
+  "frames": {
+   "xt_title_en": [
+    16,
+    56,
+    1495,
+    845
+   ]
+  }
+ },
+ {
+  "id": "xt_track",
+  "kind": "sprite",
+  "pass": 2,
+  "refs": [
+   "assets/raw/xmas_tree/xt_atlas_blocks.png"
+  ],
+  "size": [
+   1254,
+   1254
+  ],
+  "out": "assets/raw/xmas_tree/xt_track.png",
+  "prompt": "Style strictly as in the reference: Japanese-Korean preschool paper theatre, physical CUT COLOURED PAPER at straight-on camera, one saturated matte colour per cutout, fine identical subtle cardstock fibre, tiny warm paper shadows between overlapping layers. Broad rounded confident scissor-cut silhouettes, no characters, no eyes, no faces or hands on any object. No shiny gloss, no outline or sticker edge, no edge darkening, no knitted surface, no text, no frame, absolutely NO cast or ground shadow outside the cutout. A single beautiful toy car spiral ramp as a child's Christmas present. Standalone prop on transparent alpha, NO cars and NO accessories. In a Korean children's pop-up storybook. Front view looking a little down, as wide as tall. A visually CRYSTAL CLEAR, single lane helical road makes two big sweeping oval spirals around a sturdy royal blue central post, supported on a calm blue oval base. A single wide warm golden yellow spiralling ramp surface with bright tangerine sidewalls wrapping clockwise down, little ivory dashed lane marks, NOT separate rings. One continuous run. Clearly show the very top STARTING ledge at dead center of the silhouette, short and horizontal, with an open space for only one small car before the road turns to the right. This ledge is the highest point of the entire structure, no other structures above it. One visible ramp exit curves down to the lower RIGHT at floor level. Thick broad smooth scissor cut paper pieces assembled with shallow layer shadows, bold simple iconic silhouette. Minimal design, no signs, flags, text or logos. No textiles or gradients. Use these blocks as a color and texture reference only.",
+  "frames": {
+   "xt_track": [
+    58,
+    46,
+    1139,
+    1205
+   ]
+  }
+ },
+ {
+  "id": "xt_tree",
+  "kind": "sprite",
+  "pass": 1,
+  "refs": [],
+  "size": [
+   1024,
+   1536
+  ],
+  "out": "assets/raw/xmas_tree/xt_tree.png",
+  "prompt": "Style strictly as in the reference: Japanese-Korean preschool paper theatre, physical CUT COLOURED PAPER at straight-on camera, one saturated matte colour per cutout, fine identical subtle cardstock fibre, tiny warm paper shadows between overlapping layers. Broad rounded confident scissor-cut silhouettes, no characters, no eyes, no faces or hands on any object. No shiny gloss, no outline or sticker edge, no edge darkening, no knitted surface, no text, no frame, absolutely NO cast or ground shadow outside the cutout. A single tall indoor green fir Christmas tree prop for a pop-up story book, portrait image, tree width 2/3 of its height. Front view. A child will decorate it later. Bare tree. Beautiful lush boughs made from multiple tiers of overlapping individually hand-cut scalloped paper sprays of evergreen, pine, forest green #1E4D3A, moss #3D8154 and lighter sage, each with a few fine decorative cuts. Graceful taper from broad bottom to a single neat tip, appealing simple conical shape with soft round scissor-cut tips, uncluttered. A short rich brown trunk goes into one small warm ochre woven cylindrical wicker basket pot. A discreet deep green wire with very tiny unlit dark moss green bulbs woven almost invisibly into the dark underside of branch edges. VERY important no ornaments, no star, no ribbons or gifts, unlit, no snow, no sparkles. Intact silhouette from very top down to the base with generous clear margin at all sides. Transparent alpha background, high resolution digital cut-out.",
+  "frames": {
+   "xt_tree": [
+    43,
+    40,
+    935,
+    1468
+   ]
+  }
+ }
+]

@@ -103,14 +103,28 @@
     const scTxt = await getText(dir + (EN ? 'read_script_en.json' : 'read_script_el.json'));
     let sc = null; try { sc = scTxt && JSON.parse(scTxt); } catch (e) { /* 아래에서 건너뜀 */ }
     const files = ['narration.js'].concat(EN ? ['narration_en.js'] : []);
-    if (!voiceTc) files.push('narration_el.js', 'read_narration_el.js', ...(EN ? ['narration_el_en.js', 'read_narration_el_en.js'] : []));
+    if (!voiceTc || t.id === 'xmas_tree') files.push('narration_el.js', 'read_narration_el.js', ...(EN ? ['narration_el_en.js', 'read_narration_el_en.js'] : []));
     const ns = { ko: {}, en: {} };
     for (const f of files) {
       const txt = await getText(dir + f); if (!txt) continue;
       try {
-        const fn = new Function('NARRATION_CLIPS', 'NARRATION_CLIPS_EN', txt.replace(/^const (NARRATION_CLIPS(?:_EN)?) =/mg, '$1 =') + '\n;return [NARRATION_CLIPS, NARRATION_CLIPS_EN];');
-        const [a, b] = fn(ns.ko, ns.en); ns.ko = a; ns.en = b;
+        // 녹음 맵 끝의 합창용 VOICE_LINES도 이 편의 임시 객체 안에서만 채운다.
+        const code = txt.replace(/^const ((?:NARRATION_CLIPS|VOICE_LINES)(?:_EN)?) =/mg, '$1 =');
+        const fn = new Function('NARRATION_CLIPS', 'NARRATION_CLIPS_EN', 'VOICE_LINES', 'VOICE_LINES_EN',
+          code + '\n;return [NARRATION_CLIPS, NARRATION_CLIPS_EN];');
+        const [a, b] = fn(ns.ko, ns.en, {}, {}); ns.ko = a; ns.en = b;
       } catch (e) { console.warn('[bedtime] 녹음 맵 오류', dir + f, e); }
+    }
+    // 이어 듣기는 동화 페이지를 열지 않아 모습에 맞는 아이 목소리도 이 편의 맵에만 덮는다.
+    if (t.id === 'xmas_tree' && typeof Names !== 'undefined' && Names.look(t.id, 'B') === 'g') {
+      const txt = await getText(dir + 'narration_el_look_Bg.js');
+      if (txt) {
+        const scope = {};
+        new Function('window', txt)(scope);
+        const voice = scope.NARRATION_LOOK_CLIPS.Bg;
+        Object.assign(ns.ko, voice.ko);
+        if (EN) Object.assign(ns.en, voice.en);
+      }
     }
     if (sc && Array.isArray(sc.scenes)) { pickRounds(sc, t.id); try { B.sndPre = B.sndPre || {}; B.sndPre[t.id] = SND.preload(t.id, sc); } catch (e) { /* 소리 미리 받기 없이 */ } }
     return { sc, ns };
@@ -167,7 +181,7 @@
     const num = (v, d) => (v !== undefined && v !== '' && isFinite(+v) ? +v : d);
     const later = (ms, f) => { if (ms > 0 && !document.hidden) setTimeout(() => { if (!stopped && !held) f(); }, ms); else f(); };
     /* 동화마다 깔 배경음악(동화 js 읽기 분기와 같은 곡). null = 대본 동사나 장면이 고른다 */
-    const BGM_OF = { ant_grasshopper: null, nutcracker: null, witch_candy: 'mountain_king_box', night_before: 'el_nb_silent_box',
+    const BGM_OF = { xmas_tree: null, ant_grasshopper: null, nutcracker: null, witch_candy: 'mountain_king_box', night_before: 'el_nb_silent_box',
       gingerbread: 'el_gb_jingle_bake_orch', elves_shoemaker: 'el_es_deck_day_orch' };
     const bgmOf = id => (id in BGM_OF ? BGM_OF[id] : 'el_' + id + '_bgm');
     /* 잠을 깨우는 큰 소리: 뺀다 / 더 줄인다(배율) */
@@ -301,6 +315,7 @@
         case 'daeg': dipBgm(7); return amb('daegeum', { vol: .18, loop: false, fadeIn: .3, dur: 6.5 });
         case 'lullaby': if (id !== 'frog') return; dipBgm(22); return amb('frog_lullaby_long', { vol: .2, loop: false, fadeIn: .5, dur: 21.5 });   // 개구리 자장가
         case 'music': { try { AudioFX.music(a[0], { vol: num(a[1], .3) * K, dur: num(a[2], undefined), fade: num(a[3], .8) }); } catch (e) { /* 무시 */ } return; }   // three_pigs music:pigs_band_long:.35:22:2
+        case 'carol': return bgmOn(a[0], a[0] === 'el_nb_silent_box' ? .08 : .11);
         case 'bgm': return id === 'red_hen' ? rhBgm(a[0]) : id === 'nutcracker' ? ncBgm(a[0], a[1]) : undefined;
         case '&bgm': return id === 'nutcracker' ? ncBgm(a[0], a[1]) : undefined;
         case 'bell':   // 종: 신데렐라 bell:3(땡 셋), 꿀떡 bell:ring(셋), 잠자는 숲속 bell:ring(둘), 까치 bell:strike:N(범종 하나)
@@ -330,7 +345,7 @@
           else if (n === 'classical' && a[0] !== 'off') add('classical_' + a[0]);
           else if (n === 'daeg') add('daegeum');
           else if (n === 'lullaby' && id === 'frog') add('frog_lullaby_long');
-          else if (n === 'music') mus.add(a[0]);
+          else if (n === 'music' || n === 'carol') mus.add(a[0]);
           else if ((n === 'bgm' || n === '&bgm') && id === 'red_hen' && RH_BGM[a[0]]) add(RH_BGM[a[0]]);
           else if ((n === 'bgm' || n === '&bgm') && id === 'nutcracker' && !['off', 'dip'].includes(a[0])) mus.add('el_nc_' + (a[0] === 'next' ? a[1] : a[0]) + '_orch');
           else if (n === 'bell') add(id === 'magpie' ? (a[0] === 'strike' ? 'beomjong' : '') : 'bell');

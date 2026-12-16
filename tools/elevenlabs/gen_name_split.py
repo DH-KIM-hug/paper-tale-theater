@@ -456,7 +456,8 @@ def apply_cmd():
             if r['keyOld'] != r['key']: rep_ko.setdefault(tale, {})[r['keyOld']] = r['key']
             if r['enOld'] != r['en']: rep_en.setdefault(tale, {})[r['enOld']] = r['en']
     for k in man['kids']: rep_ko.setdefault('kkultteok', {})[k['old']] = k['new']
-    for tale in ['kkultteok', 'red_car', 'unicorn', 'witch_candy']:
+    for tale in man['tales']:
+        if tale == 'home': continue  # 홈은 동화별 대본이 없다
         td = os.path.join(ROOT, 'tales', tale); rows = man['tales'][tale]
         RK, RE = rep_ko.get(tale, {}), rep_en.get(tale, {})
         segrep = {}   # (lang, 옛 조각 글) → 새 조각 글 (대본 segs)

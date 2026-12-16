@@ -460,4 +460,16 @@ const STICKERS = {
     { k: 'ea_dance', img: 'assets/v3w/es_ea_dressed_dance.webp', ko: '요정(새 옷 춤)', en: 'Elf (dancing in new clothes)', sh: .56 },
     { k: 'eb_sing', img: 'assets/v3w/es_eb_dressed_sing.webp', ko: '요정(새 옷 노래)', en: 'Elf (singing in new clothes)', sh: .56 },
   ],
+  xmas_tree: [
+    { k: 'kid_shout', img: 'assets/v3w/xt_kid_shout.webp', ko: '빨간 순록 스웨터', en: 'Red reindeer sweater' },
+    { k: 'sock_stripe', img: 'assets/v3w/xt_sock_stripe.webp', ko: '줄무늬 양말', en: 'Striped sock', sh: .56 },
+    { k: 'broccoli', img: 'assets/v3w/xt_broccoli.webp', ko: '숟가락 위 작은 트리', en: 'Tiny broccoli tree', sh: .56 },
+    { k: 'friend_smile', img: 'assets/v3w/xt_friend_smile.webp', ko: '눈꽃 스웨터를 입은 친구', en: 'Friend in a snowflake sweater' },
+    { k: 'baby_star', img: 'assets/v3w/xt_baby_star.webp', ko: '까치발을 든 아가', en: 'Baby on tiptoe' },
+    { k: 'star', img: 'assets/v3w/xt_star.webp', ko: '트리 꼭대기의 별', en: 'Star for the tree', sh: .56 },
+    { k: 'letter', img: 'assets/v3w/xt_letter.webp', ko: '산타의 그림 편지', en: 'Santa’s picture letter', sh: .56 },
+    { k: 'red_car', img: 'assets/v3w/rc_red_run.webp', ko: '빨간 자동차', en: 'Red car', sh: .56 },
+    { k: 'blue_car', img: 'assets/v3w/xt_car_blue.webp', ko: '파란 자동차', en: 'Blue car', sh: .56 },
+    { k: 'track', img: 'assets/v3w/xt_track.webp', ko: '빙글빙글 자동차 길', en: 'Twisty car track' },
+  ],
 };

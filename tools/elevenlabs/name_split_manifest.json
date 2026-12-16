@@ -10761,6 +10761,1009 @@
      }
     }
    }
+  ],
+  "xmas_tree": [
+   {
+    "n": 1,
+    "id": "k244d59f5",
+    "mode": "both",
+    "keyOld": "이현아, 일어나! 오늘은 크리스마스이브야.",
+    "key": "이현아, 일어나! 오늘은 크리스마스이브야.",
+    "keyEn": "이현아, 일어나! 오늘은 크리스마스이브야.",
+    "enOld": "Ihyun, wake up! It’s Christmas Eve.",
+    "en": "Ihyun, wake up! It’s Christmas Eve.",
+    "g": [],
+    "parts": {
+     "ko": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.3,
+       "similarity_boost": 0.75
+      },
+      "tag": "[warm]",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/name/0f26533ddb.mp3",
+      "urlLook": {},
+      "orig": {},
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B:아/야},",
+        "gap": 0.16
+       },
+       {
+        "k": "S",
+        "tpl": "일어나! 오늘은 크리스마스이브야.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/ko_314dd647712a.mp3"
+       }
+      ]
+     },
+     "en": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "hpp4J3VqNfWAUOO0d1Us",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.3,
+       "similarity_boost": 0.75
+      },
+      "tag": "[warm]",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/en/name/877e609406.mp3",
+      "urlLook": {},
+      "orig": {
+       "B_en": "Ee-hyun"
+      },
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B_en},",
+        "gap": 0.16
+       },
+       {
+        "k": "S",
+        "tpl": "wake up! It’s Christmas Eve.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/en_cd17618ebf89.mp3"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "n": 2,
+    "id": "k42a107b7",
+    "mode": "both",
+    "keyOld": "이현이는 다시 이불 속으로 쏙 들어갔어요.",
+    "key": "이현이는 다시 이불 속으로 쏙 들어갔어요.",
+    "keyEn": "이현이는 다시 이불 속으로 쏙 들어갔어요.",
+    "enOld": "Ihyun slipped right back under the covers.",
+    "en": "Ihyun slipped right back under the covers.",
+    "g": [],
+    "parts": {
+     "ko": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/name/05a864a594.mp3",
+      "urlLook": {},
+      "orig": {},
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B:이는/는}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "다시 이불 속으로 쏙 들어갔어요.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/ko_58b3b3d369dd.mp3"
+       }
+      ]
+     },
+     "en": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/en/name/0da0b1091b.mp3",
+      "urlLook": {},
+      "orig": {
+       "B_en": "Ee-hyun"
+      },
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B_en}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "slipped right back under the covers.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/en_cdcdd8de5771.mp3"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "n": 3,
+    "id": "k31a87758",
+    "mode": "both",
+    "keyOld": "이현이는 브로콜리를 숟가락으로 콕콕 밀었어요.",
+    "key": "이현이는 브로콜리를 숟가락으로 콕콕 밀었어요.",
+    "keyEn": "이현이는 브로콜리를 숟가락으로 콕콕 밀었어요.",
+    "enOld": "Ihyun poked the broccoli with a spoon.",
+    "en": "Ihyun poked the broccoli with a spoon.",
+    "g": [],
+    "parts": {
+     "ko": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/name/5dfc0b5f44.mp3",
+      "urlLook": {},
+      "orig": {},
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B:이는/는}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "브로콜리를 숟가락으로 콕콕 밀었어요.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/ko_876523d376d4.mp3"
+       }
+      ]
+     },
+     "en": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/en/name/fcd768e85f.mp3",
+      "urlLook": {},
+      "orig": {
+       "B_en": "Ee-hyun"
+      },
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B_en}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "poked the broccoli with a spoon.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/en_a6b613db12b2.mp3"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "n": 4,
+    "id": "kdac837ce",
+    "mode": "both",
+    "keyOld": "이현이는 제일 아끼는 빨간 자동차를 꺼냈지요.",
+    "key": "이현이는 제일 아끼는 빨간 자동차를 꺼냈지요.",
+    "keyEn": "이현이는 제일 아끼는 빨간 자동차를 꺼냈지요.",
+    "enOld": "Ihyun took out a favorite little red car.",
+    "en": "Ihyun took out a favorite little red car.",
+    "g": [],
+    "parts": {
+     "ko": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/name/1d71f94756.mp3",
+      "urlLook": {},
+      "orig": {},
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B:이는/는}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "제일 아끼는 빨간 자동차를 꺼냈지요.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/ko_b548a963ac1c.mp3"
+       }
+      ]
+     },
+     "en": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/en/name/2d320db81b.mp3",
+      "urlLook": {},
+      "orig": {
+       "B_en": "Ee-hyun"
+      },
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B_en}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "took out a favorite little red car.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/en_7a407af6f80d.mp3"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "n": 5,
+    "id": "k8b2fba31",
+    "mode": "both",
+    "keyOld": "이현이가 살짝 돌아보자 아가도 고개를 들었어요.",
+    "key": "이현이가 살짝 돌아보자 아가도 고개를 들었어요.",
+    "keyEn": "이현이가 살짝 돌아보자 아가도 고개를 들었어요.",
+    "enOld": "Ihyun turned around just as Baby looked up.",
+    "en": "Ihyun turned around just as Baby looked up.",
+    "g": [],
+    "parts": {
+     "ko": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/name/6a413b7581.mp3",
+      "urlLook": {},
+      "orig": {},
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B:이가/가}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "살짝 돌아보자 아가도 고개를 들었어요.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/ko_781f9a8773b8.mp3"
+       }
+      ]
+     },
+     "en": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/en/name/bc2345a107.mp3",
+      "urlLook": {},
+      "orig": {
+       "B_en": "Ee-hyun"
+      },
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B_en}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "turned around just as Baby looked up.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/en_466fb2193136.mp3"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "n": 6,
+    "id": "k62028c43",
+    "mode": "both",
+    "keyOld": "이현이가 두 팔을 벌리자 아가가 품에 쏙 안겼어요.",
+    "key": "이현이가 두 팔을 벌리자 아가가 품에 쏙 안겼어요.",
+    "keyEn": "이현이가 두 팔을 벌리자 아가가 품에 쏙 안겼어요.",
+    "enOld": "Ihyun opened both arms and Baby snuggled right in.",
+    "en": "Ihyun opened both arms and Baby snuggled right in.",
+    "g": [],
+    "parts": {
+     "ko": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/name/68825959b3.mp3",
+      "urlLook": {},
+      "orig": {},
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B:이가/가}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "두 팔을 벌리자 아가가 품에 쏙 안겼어요.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/ko_a69e0e250def.mp3"
+       }
+      ]
+     },
+     "en": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/en/name/9e18fe20b6.mp3",
+      "urlLook": {},
+      "orig": {
+       "B_en": "Ee-hyun"
+      },
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B_en}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "opened both arms and Baby snuggled right in.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/en_fd33705c0ad7.mp3"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "n": 7,
+    "id": "kfdf450ab",
+    "mode": "both",
+    "keyOld": "이현이는 별을 받아 들고 발판에 올라섰어요.",
+    "key": "이현이는 별을 받아 들고 발판에 올라섰어요.",
+    "keyEn": "이현이는 별을 받아 들고 발판에 올라섰어요.",
+    "enOld": "Ihyun took the star and stepped up on the stool.",
+    "en": "Ihyun took the star and stepped up on the stool.",
+    "g": [],
+    "parts": {
+     "ko": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/name/8149df66c2.mp3",
+      "urlLook": {},
+      "orig": {},
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B:이는/는}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "별을 받아 들고 발판에 올라섰어요.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/ko_57873deb2ea9.mp3"
+       }
+      ]
+     },
+     "en": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/en/name/6a0f66eceb.mp3",
+      "urlLook": {},
+      "orig": {
+       "B_en": "Ee-hyun"
+      },
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B_en}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "took the star and stepped up on the stool.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/en_b1b01794ec4d.mp3"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "n": 8,
+    "id": "kbb0683f7",
+    "mode": "both",
+    "keyOld": "이현이가 먼저 욕실로 쪼르르!",
+    "key": "이현이가 먼저 욕실로 쪼르르!",
+    "keyEn": "이현이가 먼저 욕실로 쪼르르!",
+    "enOld": "Ihyun dashed into the bathroom first!",
+    "en": "Ihyun dashed into the bathroom first!",
+    "g": [],
+    "parts": {
+     "ko": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/name/ab2e7a3935.mp3",
+      "urlLook": {},
+      "orig": {},
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B:이가/가}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "먼저 욕실로 쪼르르!",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/ko_79dd9a0d7663.mp3"
+       }
+      ]
+     },
+     "en": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/en/name/4328d3314c.mp3",
+      "urlLook": {},
+      "orig": {
+       "B_en": "Ee-hyun"
+      },
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B_en}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "dashed into the bathroom first!",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/en_ee132346496e.mp3"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "n": 9,
+    "id": "k56b61d0b",
+    "mode": "both",
+    "keyOld": "이현이는 눈을 동그랗게 뜨고 창밖을 보았어요.",
+    "key": "이현이는 눈을 동그랗게 뜨고 창밖을 보았어요.",
+    "keyEn": "이현이는 눈을 동그랗게 뜨고 창밖을 보았어요.",
+    "enOld": "Ihyun looked out the window, eyes wide open.",
+    "en": "Ihyun looked out the window, eyes wide open.",
+    "g": [],
+    "parts": {
+     "ko": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "[softly]",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/name/15739e5109.mp3",
+      "urlLook": {},
+      "orig": {},
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B:이는/는}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "눈을 동그랗게 뜨고 창밖을 보았어요.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/ko_2e9d3ad73f6a.mp3"
+       }
+      ]
+     },
+     "en": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "[softly]",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/en/name/2986a1dc43.mp3",
+      "urlLook": {},
+      "orig": {
+       "B_en": "Ee-hyun"
+      },
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B_en}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "looked out the window, eyes wide open.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/en_a69695dbbd86.mp3"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "n": 10,
+    "id": "kd010e80d",
+    "mode": "both",
+    "keyOld": "이현이는 먼저 눈을 꼭 감았어요. 새근새근.",
+    "key": "이현이는 먼저 눈을 꼭 감았어요. 새근새근.",
+    "keyEn": "이현이는 먼저 눈을 꼭 감았어요. 새근새근.",
+    "enOld": "Ihyun closed both eyes first. In and out, soft and slow.",
+    "en": "Ihyun closed both eyes first. In and out, soft and slow.",
+    "g": [],
+    "parts": {
+     "ko": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "[whispers]",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/name/8e62eae896.mp3",
+      "urlLook": {},
+      "orig": {},
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B:이는/는}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "먼저 눈을 꼭 감았어요. 새근새근.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/ko_1d180b1a32aa.mp3"
+       }
+      ]
+     },
+     "en": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "[whispers]",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/en/name/d33a082353.mp3",
+      "urlLook": {},
+      "orig": {
+       "B_en": "Ee-hyun"
+      },
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B_en}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "closed both eyes first. In and out, soft and slow.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/en_e8a5de9eb699.mp3"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "n": 11,
+    "id": "kbfa31a08",
+    "mode": "both",
+    "keyOld": "이현이는 좋아서 깡충깡충 뛰었어요.",
+    "key": "이현이는 좋아서 깡충깡충 뛰었어요.",
+    "keyEn": "이현이는 좋아서 깡충깡충 뛰었어요.",
+    "enOld": "Ihyun jumped up and down with joy.",
+    "en": "Ihyun jumped up and down with joy.",
+    "g": [],
+    "parts": {
+     "ko": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/name/a89cc65fea.mp3",
+      "urlLook": {},
+      "orig": {},
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B:이는/는}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "좋아서 깡충깡충 뛰었어요.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/ko_60f8fd3c0313.mp3"
+       }
+      ]
+     },
+     "en": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/en/name/cf72aa7f23.mp3",
+      "urlLook": {},
+      "orig": {
+       "B_en": "Ee-hyun"
+      },
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B_en}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "jumped up and down with joy.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/en_ab023c98a346.mp3"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "n": 12,
+    "id": "k988bfd9b",
+    "mode": "both",
+    "keyOld": "이현이가 슬쩍, 빨간 자동차를 뒤로 뺐어요.",
+    "key": "이현이가 슬쩍, 빨간 자동차를 뒤로 뺐어요.",
+    "keyEn": "이현이가 슬쩍, 빨간 자동차를 뒤로 뺐어요.",
+    "enOld": "Ihyun gently pulled the red car back.",
+    "en": "Ihyun gently pulled the red car back.",
+    "g": [],
+    "parts": {
+     "ko": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/name/18e0e55dd7.mp3",
+      "urlLook": {},
+      "orig": {},
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B:이가/가}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "슬쩍, 빨간 자동차를 뒤로 뺐어요.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/ko_491af3707dab.mp3"
+       }
+      ]
+     },
+     "en": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/en/name/be6cd568ae.mp3",
+      "urlLook": {},
+      "orig": {
+       "B_en": "Ee-hyun"
+      },
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B_en}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "gently pulled the red car back.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/en_e4be62bed01f.mp3"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "n": 13,
+    "id": "kb6928793",
+    "mode": "play",
+    "keyOld": "이현이를 톡 눌러 인사해요.",
+    "key": "이현이를 톡 눌러 인사해요.",
+    "keyEn": "이현이를 톡 눌러 인사해요.",
+    "enOld": "Tap Ihyun to wave goodbye.",
+    "en": "Tap Ihyun to wave goodbye.",
+    "g": [],
+    "parts": {
+     "ko": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "[warm]",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/name/adaaf47d25.mp3",
+      "urlLook": {},
+      "orig": {},
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "{B:이를/를}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "톡 눌러 인사해요.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/ko_370e7cc0cbbf.mp3"
+       }
+      ]
+     },
+     "en": {
+      "kind": "split",
+      "seg": null,
+      "segs": 1,
+      "voice": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_v4",
+      "settings": {
+       "stability": 0.5,
+       "style": 0.35,
+       "similarity_boost": 0.75
+      },
+      "tag": "[warm]",
+      "urlOld": null,
+      "url": "audio/el/xmas_tree/en/name/7a97624716.mp3",
+      "urlLook": {},
+      "orig": {
+       "B_en": "Ee-hyun"
+      },
+      "look": null,
+      "pieces": [
+       {
+        "k": "N",
+        "tpl": "Tap {B_en}",
+        "gap": 0.05
+       },
+       {
+        "k": "S",
+        "tpl": "to wave goodbye.",
+        "gap": 0,
+        "url": "audio/el/xmas_tree/parts/en_34c9d845415d.mp3"
+       }
+      ]
+     }
+    }
+   }
   ]
  },
  "kids": [

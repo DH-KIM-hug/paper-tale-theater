@@ -44,8 +44,8 @@ STAGE = {  # 스티커북 '내 무대 꾸미기' 안내 (docs/STICKER_STAGE_PLAN
   '무대가 가득 찼어요': 'The stages are full', '처음부터 해요': 'Starting over', '지웠어요': 'Deleted',
 }
 
-XMAS = {  # 크리스마스 줄 이름(칩 say)과 크리스마스 동화 네 편 제목 (2026-11-28 사용자 결정)
-  '크리스마스': 'Christmas',
+XMAS = {  # 크리스마스 줄 이름(칩 say)과 크리스마스 동화 제목 (2026-11-28 사용자 결정)
+  '크리스마스': 'Christmas', '산타 할아버지가 선물 준대!': 'Santa Brings Presents!',
   '호두까기 인형': 'The Nutcracker', '크리스마스 전날 밤': 'The Night Before Christmas',
   '진저브레드맨': 'The Gingerbread Man', '구두장이와 요정': 'The Elves and the Shoemaker',
 }

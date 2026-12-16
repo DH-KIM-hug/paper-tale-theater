@@ -5623,5 +5623,553 @@
     "chars": 38
    }
   }
+ ],
+ "xmas_tree": [
+  {
+   "id": "k244d59f5",
+   "mode": "both",
+   "key": "이현아, 일어나! 오늘은 크리스마스이브야.",
+   "keyEn": "이현아, 일어나! 오늘은 크리스마스이브야.",
+   "en": "Ihyun, wake up! It’s Christmas Eve.",
+   "tpl": "{B:아/야}, 일어나! 오늘은 크리스마스이브야.",
+   "tplEn": "{B_en}, wake up! It’s Christmas Eve.",
+   "g": [],
+   "ko": {
+    "seg": null,
+    "segs": 1,
+    "voice": "hpp4J3VqNfWAUOO0d1Us",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.3,
+     "similarity_boost": 0.75
+    },
+    "send": "[warm] {B:아/야}, 일어나! 오늘은 크리스마스이브야.",
+    "orig": {},
+    "url": null,
+    "chars": 30
+   },
+   "enRec": {
+    "seg": null,
+    "segs": 1,
+    "voice": "hpp4J3VqNfWAUOO0d1Us",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.3,
+     "similarity_boost": 0.75
+    },
+    "send": "[warm] {B_en}, wake up! It’s Christmas Eve.",
+    "orig": {
+     "B_en": "Ee-hyun"
+    },
+    "url": null,
+    "chars": 42
+   }
+  },
+  {
+   "id": "k42a107b7",
+   "mode": "both",
+   "key": "이현이는 다시 이불 속으로 쏙 들어갔어요.",
+   "keyEn": "이현이는 다시 이불 속으로 쏙 들어갔어요.",
+   "en": "Ihyun slipped right back under the covers.",
+   "tpl": "{B:이는/는} 다시 이불 속으로 쏙 들어갔어요.",
+   "tplEn": "{B_en} slipped right back under the covers.",
+   "g": [],
+   "ko": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B:이는/는} 다시 이불 속으로 쏙 들어갔어요.",
+    "orig": {},
+    "url": null,
+    "chars": 23
+   },
+   "enRec": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B_en} slipped right back under the covers.",
+    "orig": {
+     "B_en": "Ee-hyun"
+    },
+    "url": null,
+    "chars": 42
+   }
+  },
+  {
+   "id": "k31a87758",
+   "mode": "both",
+   "key": "이현이는 브로콜리를 숟가락으로 콕콕 밀었어요.",
+   "keyEn": "이현이는 브로콜리를 숟가락으로 콕콕 밀었어요.",
+   "en": "Ihyun poked the broccoli with a spoon.",
+   "tpl": "{B:이는/는} 브로콜리를 숟가락으로 콕콕 밀었어요.",
+   "tplEn": "{B_en} poked the broccoli with a spoon.",
+   "g": [],
+   "ko": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B:이는/는} 브로콜리를 숟가락으로 콕콕 밀었어요.",
+    "orig": {},
+    "url": null,
+    "chars": 25
+   },
+   "enRec": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B_en} poked the broccoli with a spoon.",
+    "orig": {
+     "B_en": "Ee-hyun"
+    },
+    "url": null,
+    "chars": 38
+   }
+  },
+  {
+   "id": "kdac837ce",
+   "mode": "both",
+   "key": "이현이는 제일 아끼는 빨간 자동차를 꺼냈지요.",
+   "keyEn": "이현이는 제일 아끼는 빨간 자동차를 꺼냈지요.",
+   "en": "Ihyun took out a favorite little red car.",
+   "tpl": "{B:이는/는} 제일 아끼는 빨간 자동차를 꺼냈지요.",
+   "tplEn": "{B_en} took out a favorite little red car.",
+   "g": [],
+   "ko": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B:이는/는} 제일 아끼는 빨간 자동차를 꺼냈지요.",
+    "orig": {},
+    "url": null,
+    "chars": 25
+   },
+   "enRec": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B_en} took out a favorite little red car.",
+    "orig": {
+     "B_en": "Ee-hyun"
+    },
+    "url": null,
+    "chars": 41
+   }
+  },
+  {
+   "id": "k8b2fba31",
+   "mode": "both",
+   "key": "이현이가 살짝 돌아보자 아가도 고개를 들었어요.",
+   "keyEn": "이현이가 살짝 돌아보자 아가도 고개를 들었어요.",
+   "en": "Ihyun turned around just as Baby looked up.",
+   "tpl": "{B:이가/가} 살짝 돌아보자 아가도 고개를 들었어요.",
+   "tplEn": "{B_en} turned around just as Baby looked up.",
+   "g": [],
+   "ko": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B:이가/가} 살짝 돌아보자 아가도 고개를 들었어요.",
+    "orig": {},
+    "url": null,
+    "chars": 26
+   },
+   "enRec": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B_en} turned around just as Baby looked up.",
+    "orig": {
+     "B_en": "Ee-hyun"
+    },
+    "url": null,
+    "chars": 43
+   }
+  },
+  {
+   "id": "k62028c43",
+   "mode": "both",
+   "key": "이현이가 두 팔을 벌리자 아가가 품에 쏙 안겼어요.",
+   "keyEn": "이현이가 두 팔을 벌리자 아가가 품에 쏙 안겼어요.",
+   "en": "Ihyun opened both arms and Baby snuggled right in.",
+   "tpl": "{B:이가/가} 두 팔을 벌리자 아가가 품에 쏙 안겼어요.",
+   "tplEn": "{B_en} opened both arms and Baby snuggled right in.",
+   "g": [],
+   "ko": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B:이가/가} 두 팔을 벌리자 아가가 품에 쏙 안겼어요.",
+    "orig": {},
+    "url": null,
+    "chars": 28
+   },
+   "enRec": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B_en} opened both arms and Baby snuggled right in.",
+    "orig": {
+     "B_en": "Ee-hyun"
+    },
+    "url": null,
+    "chars": 50
+   }
+  },
+  {
+   "id": "kfdf450ab",
+   "mode": "both",
+   "key": "이현이는 별을 받아 들고 발판에 올라섰어요.",
+   "keyEn": "이현이는 별을 받아 들고 발판에 올라섰어요.",
+   "en": "Ihyun took the star and stepped up on the stool.",
+   "tpl": "{B:이는/는} 별을 받아 들고 발판에 올라섰어요.",
+   "tplEn": "{B_en} took the star and stepped up on the stool.",
+   "g": [],
+   "ko": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B:이는/는} 별을 받아 들고 발판에 올라섰어요.",
+    "orig": {},
+    "url": null,
+    "chars": 24
+   },
+   "enRec": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B_en} took the star and stepped up on the stool.",
+    "orig": {
+     "B_en": "Ee-hyun"
+    },
+    "url": null,
+    "chars": 48
+   }
+  },
+  {
+   "id": "kbb0683f7",
+   "mode": "both",
+   "key": "이현이가 먼저 욕실로 쪼르르!",
+   "keyEn": "이현이가 먼저 욕실로 쪼르르!",
+   "en": "Ihyun dashed into the bathroom first!",
+   "tpl": "{B:이가/가} 먼저 욕실로 쪼르르!",
+   "tplEn": "{B_en} dashed into the bathroom first!",
+   "g": [],
+   "ko": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B:이가/가} 먼저 욕실로 쪼르르!",
+    "orig": {},
+    "url": null,
+    "chars": 16
+   },
+   "enRec": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B_en} dashed into the bathroom first!",
+    "orig": {
+     "B_en": "Ee-hyun"
+    },
+    "url": null,
+    "chars": 37
+   }
+  },
+  {
+   "id": "k56b61d0b",
+   "mode": "both",
+   "key": "이현이는 눈을 동그랗게 뜨고 창밖을 보았어요.",
+   "keyEn": "이현이는 눈을 동그랗게 뜨고 창밖을 보았어요.",
+   "en": "Ihyun looked out the window, eyes wide open.",
+   "tpl": "{B:이는/는} 눈을 동그랗게 뜨고 창밖을 보았어요.",
+   "tplEn": "{B_en} looked out the window, eyes wide open.",
+   "g": [],
+   "ko": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "[softly] {B:이는/는} 눈을 동그랗게 뜨고 창밖을 보았어요.",
+    "orig": {},
+    "url": null,
+    "chars": 34
+   },
+   "enRec": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "[softly] {B_en} looked out the window, eyes wide open.",
+    "orig": {
+     "B_en": "Ee-hyun"
+    },
+    "url": null,
+    "chars": 53
+   }
+  },
+  {
+   "id": "kd010e80d",
+   "mode": "both",
+   "key": "이현이는 먼저 눈을 꼭 감았어요. 새근새근.",
+   "keyEn": "이현이는 먼저 눈을 꼭 감았어요. 새근새근.",
+   "en": "Ihyun closed both eyes first. In and out, soft and slow.",
+   "tpl": "{B:이는/는} 먼저 눈을 꼭 감았어요. 새근새근.",
+   "tplEn": "{B_en} closed both eyes first. In and out, soft and slow.",
+   "g": [],
+   "ko": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "[whispers] {B:이는/는} 먼저 눈을 꼭 감았어요. 새근새근.",
+    "orig": {},
+    "url": null,
+    "chars": 35
+   },
+   "enRec": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "[whispers] {B_en} closed both eyes first. In and out, soft and slow.",
+    "orig": {
+     "B_en": "Ee-hyun"
+    },
+    "url": null,
+    "chars": 67
+   }
+  },
+  {
+   "id": "kbfa31a08",
+   "mode": "both",
+   "key": "이현이는 좋아서 깡충깡충 뛰었어요.",
+   "keyEn": "이현이는 좋아서 깡충깡충 뛰었어요.",
+   "en": "Ihyun jumped up and down with joy.",
+   "tpl": "{B:이는/는} 좋아서 깡충깡충 뛰었어요.",
+   "tplEn": "{B_en} jumped up and down with joy.",
+   "g": [],
+   "ko": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B:이는/는} 좋아서 깡충깡충 뛰었어요.",
+    "orig": {},
+    "url": null,
+    "chars": 19
+   },
+   "enRec": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B_en} jumped up and down with joy.",
+    "orig": {
+     "B_en": "Ee-hyun"
+    },
+    "url": null,
+    "chars": 34
+   }
+  },
+  {
+   "id": "k988bfd9b",
+   "mode": "both",
+   "key": "이현이가 슬쩍, 빨간 자동차를 뒤로 뺐어요.",
+   "keyEn": "이현이가 슬쩍, 빨간 자동차를 뒤로 뺐어요.",
+   "en": "Ihyun gently pulled the red car back.",
+   "tpl": "{B:이가/가} 슬쩍, 빨간 자동차를 뒤로 뺐어요.",
+   "tplEn": "{B_en} gently pulled the red car back.",
+   "g": [],
+   "ko": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B:이가/가} 슬쩍, 빨간 자동차를 뒤로 뺐어요.",
+    "orig": {},
+    "url": null,
+    "chars": 24
+   },
+   "enRec": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "{B_en} gently pulled the red car back.",
+    "orig": {
+     "B_en": "Ee-hyun"
+    },
+    "url": null,
+    "chars": 37
+   }
+  },
+  {
+   "id": "kb6928793",
+   "mode": "play",
+   "key": "이현이를 톡 눌러 인사해요.",
+   "keyEn": "이현이를 톡 눌러 인사해요.",
+   "en": "Tap Ihyun to wave goodbye.",
+   "tpl": "{B:이를/를} 톡 눌러 인사해요.",
+   "tplEn": "Tap {B_en} to wave goodbye.",
+   "g": [],
+   "ko": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "[warm] {B:이를/를} 톡 눌러 인사해요.",
+    "orig": {},
+    "url": null,
+    "chars": 22
+   },
+   "enRec": {
+    "seg": null,
+    "segs": 1,
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "model": "eleven_v4",
+    "settings": {
+     "stability": 0.5,
+     "style": 0.35,
+     "similarity_boost": 0.75
+    },
+    "send": "[warm] Tap {B_en} to wave goodbye.",
+    "orig": {
+     "B_en": "Ee-hyun"
+    },
+    "url": null,
+    "chars": 33
+   }
+  }
  ]
 }

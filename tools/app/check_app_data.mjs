@@ -13,9 +13,15 @@ for (const t of TALES) {
   const d = join(root, 'tales', t.folder || t.id);
   const ko = existsSync(join(d, 'read_script_el.json')) && existsSync(join(d, 'read_narration_el.js'));
   const en = existsSync(join(d, 'read_script_en.json')) && existsSync(join(d, 'read_narration_el_en.js'));
-  const acts = existsSync(join(d, (t.folder || t.id) + '.js')) && /T\.readPlay(\.call)?\(/.test(readFileSync(join(d, (t.folder || t.id) + '.js'), 'utf8'));
+  const file = join(d, (t.folder || t.id) + '.js');
+  const code = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  // 「구두장이와 요정」처럼 읽기 모드에서 같은 장면을 직접 연출하는 편도 있다.
+  const mode = code.match(/\bconst\s+(\w+)\s*=\s*T\.reading\(\)/)?.[1];
+  const direct = mode && /Tale\.mount\(\{[^}]*\bread:\s*true\b/.test(code) &&
+    new RegExp('if\\s*\\(\\s*' + mode + '\\s*\\)').test(code);
+  const acts = /T\.readPlay(\.call)?\(/.test(code) || direct;
   const wantKo = ko && acts, wantEn = wantKo && en;
-  if (!!t.read !== wantKo) { console.log(`어긋남 ${t.id}: read=${!!t.read}, 파일·readPlay=${wantKo}`); bad++; }
+  if (!!t.read !== wantKo) { console.log(`어긋남 ${t.id}: read=${!!t.read}, 파일·읽기 연출=${wantKo}`); bad++; }
   if (t.read) for (const k of ['key_wide', 'key_tall', 'tile']) if (!existsSync(join(root, 'assets/thumbs', `${t.id}_${k}.webp`))) { console.log(`없음 ${t.id}: 잠자리 플레이어 표지 ${t.id}_${k}.webp`); bad++; }
   if (!!t.readEn !== wantEn) { console.log(`어긋남 ${t.id}: readEn=${!!t.readEn}, 영어 파일=${wantEn}`); bad++; }
 }

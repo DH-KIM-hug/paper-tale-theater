@@ -101,7 +101,8 @@
     ugly_duckling: 'a:duck', three_pigs: 'a:pig', wolf_goats: 'knock_2', kongjwi: 'splash', kkultteok: 'bubbles', hansel: 'crunch',
     cinderella: 'magic_wand', heungbu: 'coins_2', red_hood: 'knock', magpie: 'bell', magic_jar: 'cork', snow_white: 'chomp',
     little_mermaid: 'splash_big', beauty_beast: 'harp_gliss', red_car: 'car_horn', unicorn: 'horse_neigh_1', princess_pea: 'cushion',
-    rapunzel: 'slide_down', frog_prince: 'ball_bounce', sleeping_beauty: 'yawn', witch_candy: 'theremin_wobble', byeoljubu: 'bubbles'
+    rapunzel: 'slide_down', frog_prince: 'ball_bounce', sleeping_beauty: 'yawn', witch_candy: 'theremin_wobble', byeoljubu: 'bubbles',
+    xmas_tree: 'xm_star_twinkle'
   };
   setTimeout(() => { try { AudioFX.preloadSfx(Object.values(THEME_SFX).filter(n => !n.startsWith('a:'))); } catch (e) { /* 무시 */ } }, 1500);
   function themeSfx(id) {
