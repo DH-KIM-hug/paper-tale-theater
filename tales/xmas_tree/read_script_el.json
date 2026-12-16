@@ -1,0 +1,2814 @@
+{
+ "mode": "read",
+ "tale": "xmas_tree",
+ "lang": "ko",
+ "title": "산타 할아버지가 선물 준대!",
+ "voices_from": "voice_script_el.json",
+ "moral": "내가 먼저 손을 내밀면 같이 놀 수 있어요.",
+ "acts": {
+  "set:<n>": "장면과 시점",
+  "carol:<file>": "배경음악 교체",
+  "snd:<file>:<vol>[:<ms>]": "효과음",
+  "pose:<n.i>": "기획서의 장과 줄에 맞춘 동작. 고르기와 누르기는 자동 진행",
+  "cut:<name>": "큰 그림 한 장",
+  "quiet:<ms>": "숨 고르기",
+  "bath": "욕실로 이동"
+ },
+ "scenes": [
+  {
+   "key": "R01",
+   "card": "이불 밖으로 쏙!",
+   "set": "1",
+   "lines": [
+    {
+     "key": "1.1",
+     "text": "창밖에는 하얀 눈이 펑펑. 노란 이불 속에서는 뭔가가 꿈틀꿈틀.",
+     "segs": [
+      [
+       "nar",
+       "창밖에는 하얀 눈이 펑펑. 노란 이불 속에서는 뭔가가 꿈틀꿈틀.",
+       null,
+       "[warm]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_snow_wind_soft:.13",
+      "pose:1.1"
+     ]
+    },
+    {
+     "key": "1.2",
+     "text": "이현아, 일어나! 오늘은 크리스마스이브야.",
+     "segs": [
+      [
+       "mom",
+       "이현아, 일어나! 오늘은 크리스마스이브야.",
+       null,
+       "[warm]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:1.2"
+     ],
+     "name_split": true
+    },
+    {
+     "key": "1.3",
+     "text": "크리스마스엔 산타 할아버지가 선물을 준대.",
+     "segs": [
+      [
+       "mom",
+       "크리스마스엔 산타 할아버지가 선물을 준대.",
+       null,
+       "[warm]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:1.3"
+     ]
+    },
+    {
+     "key": "1.4",
+     "text": "선물?",
+     "segs": [
+      [
+       "child",
+       "선물?",
+       null,
+       "[curious]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:1.4"
+     ]
+    },
+    {
+     "key": "1.5",
+     "text": "이불 밖으로 까만 머리가 쏙 나왔어요.",
+     "segs": [
+      [
+       "nar",
+       "이불 밖으로 까만 머리가 쏙 나왔어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:peek_pop:.29",
+      "pose:1.5"
+     ]
+    },
+    {
+     "key": "1.6",
+     "text": "엄마는 어린이집에 입고 갈 옷을 꺼내 놓고 동생을 깨우러 갔어요.",
+     "segs": [
+      [
+       "nar",
+       "엄마는 어린이집에 입고 갈 옷을 꺼내 놓고 동생을 깨우러 갔어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:1.6"
+     ]
+    },
+    {
+     "key": "1.7",
+     "text": "엄마가 입혀 줘…",
+     "segs": [
+      [
+       "child",
+       "엄마가 입혀 줘…",
+       null,
+       "[sleepy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:1.7"
+     ]
+    },
+    {
+     "key": "1.8",
+     "text": "이현이는 다시 이불 속으로 쏙 들어갔어요.",
+     "segs": [
+      [
+       "nar",
+       "이현이는 다시 이불 속으로 쏙 들어갔어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_nc_cloth_swish:.32",
+      "pose:1.8"
+     ],
+     "name_split": true
+    },
+    {
+     "key": "1.9",
+     "text": "발만 삐죽 내밀어 파란 바지를 살살 끌어당겼지요.",
+     "segs": [
+      [
+       "nar",
+       "발만 삐죽 내밀어 파란 바지를 살살 끌어당겼지요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_es_dress_rustle:.25:320",
+      "pose:1.9"
+     ]
+    },
+    {
+     "key": "1.10",
+     "text": "가만있자. 내가 혼자 입으면…",
+     "segs": [
+      [
+       "child",
+       "가만있자. 내가 혼자 입으면…",
+       null,
+       "[curious]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:1.10"
+     ]
+    },
+    {
+     "key": "1.11",
+     "text": "그때, 반짝! 좋은 생각이 났어요.",
+     "segs": [
+      [
+       "nar",
+       "그때, 반짝! 좋은 생각이 났어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_star_twinkle:.36",
+      "pose:1.11"
+     ],
+     "after": [
+      "cut:idea"
+     ]
+    },
+    {
+     "key": "1.12",
+     "text": "산타 할아버지가… 내가 혼자 옷 입으면 선물 준대!",
+     "segs": [
+      [
+       "child",
+       "산타 할아버지가… 내가 혼자 옷 입으면 선물 준대!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:1.12"
+     ]
+    },
+    {
+     "key": "1.13",
+     "text": "바지에 한 발 쑥, 또 한 발 쑥!",
+     "segs": [
+      [
+       "nar",
+       "바지에 한 발 쑥, 또 한 발 쑥!",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_es_dress_rustle:.33",
+      "pose:1.13"
+     ]
+    },
+    {
+     "key": "1.14",
+     "text": "줄무늬 양말도 한 짝 쏙.",
+     "segs": [
+      [
+       "nar",
+       "줄무늬 양말도 한 짝 쏙.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_boop_soft:.35",
+      "pose:1.14"
+     ]
+    },
+    {
+     "key": "1.19",
+     "text": "여기 있네! 똑같은 줄무늬 양말을 다른 발에도 쏙!",
+     "segs": [
+      [
+       "nar",
+       "여기 있네! 똑같은 줄무늬 양말을 다른 발에도 쏙!",
+       null
+      ]
+     ],
+     "src": "new",
+     "before": [
+      "snd:xm_boop_soft:.29:310",
+      "pose:1.19"
+     ]
+    },
+    {
+     "key": "1.20",
+     "text": "빨간 크리스마스 스웨터 밖으로 머리가 쏙, 두 손이 짠!",
+     "segs": [
+      [
+       "nar",
+       "빨간 크리스마스 스웨터 밖으로 머리가 쏙, 두 손이 짠!",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_gb_jump_out:.26",
+      "pose:1.20"
+     ]
+    },
+    {
+     "key": "1.21",
+     "text": "엄마, 나 혼자 다 입었어!",
+     "segs": [
+      [
+       "child",
+       "엄마, 나 혼자 다 입었어!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:1.21"
+     ]
+    },
+    {
+     "key": "1.22",
+     "text": "어머, 벌써 다 입었네!",
+     "segs": [
+      [
+       "mom",
+       "어머, 벌써 다 입었네!",
+       null,
+       "[happy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:1.22"
+     ]
+    }
+   ],
+   "enter": [
+    "carol:el_gb_jingle_snow"
+   ]
+  },
+  {
+   "key": "R02",
+   "card": "숟가락 위의 트리",
+   "set": "2",
+   "lines": [
+    {
+     "key": "2.1",
+     "text": "식탁에는 따끈한 밥이랑 달걀, 초록 브로콜리.",
+     "segs": [
+      [
+       "nar",
+       "식탁에는 따끈한 밥이랑 달걀, 초록 브로콜리.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:ding_glock:.21",
+      "pose:2.1"
+     ]
+    },
+    {
+     "key": "2.2",
+     "text": "거실 한쪽에는 아직 아무것도 달지 않은 트리가 서 있었어요.",
+     "segs": [
+      [
+       "nar",
+       "거실 한쪽에는 아직 아무것도 달지 않은 트리가 서 있었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:2.2"
+     ]
+    },
+    {
+     "key": "2.3",
+     "text": "나 지금 트리 꾸밀래!",
+     "segs": [
+      [
+       "child",
+       "나 지금 트리 꾸밀래!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:2.3"
+     ]
+    },
+    {
+     "key": "2.4",
+     "text": "트리는 저녁에 다 같이 꾸미자.",
+     "segs": [
+      [
+       "mom",
+       "트리는 저녁에 다 같이 꾸미자.",
+       null,
+       "[warm]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:2.4"
+     ]
+    },
+    {
+     "key": "2.5",
+     "text": "브로콜리는 먹기 싫은데…",
+     "segs": [
+      [
+       "child",
+       "브로콜리는 먹기 싫은데…",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:2.5"
+     ]
+    },
+    {
+     "key": "2.6",
+     "text": "이현이는 브로콜리를 숟가락으로 콕콕 밀었어요.",
+     "segs": [
+      [
+       "nar",
+       "이현이는 브로콜리를 숟가락으로 콕콕 밀었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:paper_tap:.26:250",
+      "pose:2.6"
+     ],
+     "name_split": true
+    },
+    {
+     "key": "2.7",
+     "text": "그러다 한 송이를 떠서 눈높이까지 올려 보았지요.",
+     "segs": [
+      [
+       "nar",
+       "그러다 한 송이를 떠서 눈높이까지 올려 보았지요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:slide_up:.15:420",
+      "pose:2.7"
+     ]
+    },
+    {
+     "key": "2.8",
+     "text": "어? 내 숟가락에도 트리가 있네!",
+     "segs": [
+      [
+       "child",
+       "어? 내 숟가락에도 트리가 있네!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_star_twinkle:.21",
+      "pose:2.8"
+     ]
+    },
+    {
+     "key": "2.9",
+     "text": "산타 할아버지가 밥 잘 먹으면 선물 준대!",
+     "segs": [
+      [
+       "child",
+       "산타 할아버지가 밥 잘 먹으면 선물 준대!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:2.9"
+     ]
+    },
+    {
+     "key": "2.10",
+     "text": "작은 트리를 한입에 쏙. 아삭아삭!",
+     "segs": [
+      [
+       "nar",
+       "작은 트리를 한입에 쏙. 아삭아삭!",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_carrot_crunch:.36:1050",
+      "pose:2.10"
+     ]
+    },
+    {
+     "key": "2.11",
+     "text": "옆에 앉은 아가도 입을 아 벌렸어요.",
+     "segs": [
+      [
+       "nar",
+       "옆에 앉은 아가도 입을 아 벌렸어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:2.11"
+     ]
+    },
+    {
+     "key": "2.12",
+     "text": "나도 냠냠!",
+     "segs": [
+      [
+       "baby",
+       "나도 냠냠!",
+       null,
+       "[playful]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:2.12"
+     ]
+    },
+    {
+     "key": "2.13",
+     "text": "밥이랑 달걀도 냠냠. 어느새 밥그릇이 싹 비었어요.",
+     "segs": [
+      [
+       "nar",
+       "밥이랑 달걀도 냠냠. 어느새 밥그릇이 싹 비었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:chomp_2:.23:180",
+      "pose:2.13"
+     ]
+    },
+    {
+     "key": "2.14",
+     "text": "다녀오겠습니다!",
+     "segs": [
+      [
+       "child",
+       "다녀오겠습니다!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_gb_woodblock_run:.2",
+      "pose:2.14"
+     ]
+    }
+   ],
+   "enter": []
+  },
+  {
+   "key": "R03",
+   "card": "빨간 자동차, 멈춰!",
+   "set": "3",
+   "lines": [
+    {
+     "key": "3.1",
+     "text": "어린이집에서 친구가 블록 탑을 높이높이 쌓고 있었어요.",
+     "segs": [
+      [
+       "nar",
+       "어린이집에서 친구가 블록 탑을 높이높이 쌓고 있었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_woodblock_tok3:.31:230",
+      "pose:3.1"
+     ]
+    },
+    {
+     "key": "3.2",
+     "text": "이현이는 제일 아끼는 빨간 자동차를 꺼냈지요.",
+     "segs": [
+      [
+       "nar",
+       "이현이는 제일 아끼는 빨간 자동차를 꺼냈지요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:3.2"
+     ],
+     "name_split": true
+    },
+    {
+     "key": "3.3",
+     "text": "빨간 자동차 출동! 부릉부릉!",
+     "segs": [
+      [
+       "child",
+       "빨간 자동차 출동! 부릉부릉!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:car_drive:.19:190",
+      "pose:3.3"
+     ]
+    },
+    {
+     "key": "3.4",
+     "text": "빨간 자동차가 탑에 콩! 블록이 와르르!",
+     "segs": [
+      [
+       "nar",
+       "빨간 자동차가 탑에 콩! 블록이 와르르!",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_gb_woodblock_slow:.42:470",
+      "pose:3.4"
+     ]
+    },
+    {
+     "key": "3.5",
+     "text": "싫어! 하지 마!",
+     "segs": [
+      [
+       "friend",
+       "싫어! 하지 마!",
+       null,
+       "[sad]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:3.5"
+     ]
+    },
+    {
+     "key": "3.6",
+     "text": "끼익! 빨간 자동차가 딱 멈췄어요.",
+     "segs": [
+      [
+       "nar",
+       "끼익! 빨간 자동차가 딱 멈췄어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:car_brake:.24",
+      "pose:3.6"
+     ]
+    },
+    {
+     "key": "3.7",
+     "text": "난 그냥 장난친 건데…",
+     "segs": [
+      [
+       "child",
+       "난 그냥 장난친 건데…",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:3.7"
+     ]
+    },
+    {
+     "key": "3.8",
+     "text": "입을 삐죽 내밀고 고개를 홱 돌렸어요.",
+     "segs": [
+      [
+       "nar",
+       "입을 삐죽 내밀고 고개를 홱 돌렸어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:3.8"
+     ]
+    },
+    {
+     "key": "3.9",
+     "text": "그때 노란 블록 하나가 발끝에 톡.",
+     "segs": [
+      [
+       "nar",
+       "그때 노란 블록 하나가 발끝에 톡.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_woodblock_tok:.4:390",
+      "pose:3.9"
+     ]
+    },
+    {
+     "key": "3.10",
+     "text": "슬쩍 돌아보니 친구 눈에 눈물이 그렁그렁 맺혀 있었어요.",
+     "segs": [
+      [
+       "nar",
+       "슬쩍 돌아보니 친구 눈에 눈물이 그렁그렁 맺혀 있었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:3.10"
+     ]
+    },
+    {
+     "key": "3.11",
+     "text": "입가에 두 손을 모으고 혼자서 소곤소곤.",
+     "segs": [
+      [
+       "nar",
+       "입가에 두 손을 모으고 혼자서 소곤소곤.",
+       null,
+       "[whispers]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:3.11"
+     ]
+    },
+    {
+     "key": "3.12",
+     "text": "산타 할아버지가 미안하다고 말하면 선물 준대.",
+     "segs": [
+      [
+       "child",
+       "산타 할아버지가 미안하다고 말하면 선물 준대.",
+       null,
+       "[whispers]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:3.12"
+     ]
+    },
+    {
+     "key": "3.13",
+     "text": "노란 블록을 주워 친구에게 내밀었어요.",
+     "segs": [
+      [
+       "nar",
+       "노란 블록을 주워 친구에게 내밀었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:paper_up:.22",
+      "pose:3.13"
+     ]
+    },
+    {
+     "key": "3.14",
+     "text": "네 탑을 무너뜨려서 미안해. 같이 다시 쌓을까?",
+     "segs": [
+      [
+       "child",
+       "네 탑을 무너뜨려서 미안해. 같이 다시 쌓을까?",
+       null,
+       "[gentle]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:3.14"
+     ]
+    },
+    {
+     "key": "3.15",
+     "text": "응! 노란 건 네가 올려 줘.",
+     "segs": [
+      [
+       "friend",
+       "응! 노란 건 네가 올려 줘.",
+       null,
+       "[happy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:3.15"
+     ]
+    },
+    {
+     "key": "3.16",
+     "text": "맨 꼭대기에 노란 블록이 쏙. 둘이 쌓은 탑은 아까보다 더 높았어요.",
+     "segs": [
+      [
+       "nar",
+       "맨 꼭대기에 노란 블록이 쏙. 둘이 쌓은 탑은 아까보다 더 높았어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_woodblock_tok3:.4:130",
+      "pose:3.16"
+     ]
+    }
+   ],
+   "enter": []
+  },
+  {
+   "key": "R04",
+   "card": "나도! 나도!",
+   "set": "4",
+   "lines": [
+    {
+     "key": "4.1",
+     "text": "어린이집에서 돌아온 오후, 거실에 자동차 소리가 울렸어요.",
+     "segs": [
+      [
+       "nar",
+       "어린이집에서 돌아온 오후, 거실에 자동차 소리가 울렸어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:car_drive:.2:120",
+      "pose:4.1"
+     ]
+    },
+    {
+     "key": "4.2",
+     "text": "부릉부릉!",
+     "segs": [
+      [
+       "child",
+       "부릉부릉!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.2"
+     ]
+    },
+    {
+     "key": "4.3",
+     "text": "나도! 나도!",
+     "segs": [
+      [
+       "baby",
+       "나도! 나도!",
+       null,
+       "[playful]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.3"
+     ]
+    },
+    {
+     "key": "4.4",
+     "text": "아가가 빨간 자동차를 덥석 잡았어요.",
+     "segs": [
+      [
+       "nar",
+       "아가가 빨간 자동차를 덥석 잡았어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:paper_tap:.22",
+      "pose:4.4"
+     ]
+    },
+    {
+     "key": "4.5",
+     "text": "안 돼, 내 거야!",
+     "segs": [
+      [
+       "child",
+       "안 돼, 내 거야!",
+       null,
+       "[upset]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.5"
+     ]
+    },
+    {
+     "key": "4.6",
+     "text": "이쪽에서 쭉, 저쪽에서 쭉.",
+     "segs": [
+      [
+       "nar",
+       "이쪽에서 쭉, 저쪽에서 쭉.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:pull_pop_2:.29:240",
+      "pose:4.6"
+     ]
+    },
+    {
+     "key": "4.7",
+     "text": "쿵! 아가가 엉덩방아를 찧었어요.",
+     "segs": [
+      [
+       "nar",
+       "쿵! 아가가 엉덩방아를 찧었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:thud:.24",
+      "pose:4.7"
+     ]
+    },
+    {
+     "key": "4.8",
+     "text": "으앙!",
+     "segs": [
+      [
+       "baby",
+       "으앙!",
+       null,
+       "[sad]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.8"
+     ]
+    },
+    {
+     "key": "4.9",
+     "text": "흥!",
+     "segs": [
+      [
+       "child",
+       "흥!",
+       null,
+       "=[upset] 흐응!"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.9"
+     ]
+    },
+    {
+     "key": "4.10",
+     "text": "둘은 서로 등을 돌리고 앉았어요.",
+     "segs": [
+      [
+       "nar",
+       "둘은 서로 등을 돌리고 앉았어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.10"
+     ]
+    },
+    {
+     "key": "4.11",
+     "text": "훌쩍.",
+     "segs": [
+      [
+       "nar",
+       "훌쩍.",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.11"
+     ]
+    },
+    {
+     "key": "4.12",
+     "text": "이현이가 살짝 돌아보자 아가도 고개를 들었어요.",
+     "segs": [
+      [
+       "nar",
+       "이현이가 살짝 돌아보자 아가도 고개를 들었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_nc_cloth_swish:.2",
+      "pose:4.12"
+     ],
+     "name_split": true
+    },
+    {
+     "key": "4.16",
+     "text": "아가의 두 볼에 눈물이 방울방울 맺혀 있었어요.",
+     "segs": [
+      [
+       "nar",
+       "아가의 두 볼에 눈물이 방울방울 맺혀 있었어요.",
+       null
+      ]
+     ],
+     "src": "new",
+     "before": [
+      "pose:4.16"
+     ]
+    },
+    {
+     "key": "4.17",
+     "text": "아가가 슬프구나…",
+     "segs": [
+      [
+       "child",
+       "아가가 슬프구나…",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.17"
+     ]
+    },
+    {
+     "key": "4.18",
+     "text": "무릎 위에서 손가락이 꼼지락꼼지락.",
+     "segs": [
+      [
+       "nar",
+       "무릎 위에서 손가락이 꼼지락꼼지락.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.18"
+     ]
+    },
+    {
+     "key": "4.19",
+     "text": "산타 할아버지가… 화해하면 선물 준대!",
+     "segs": [
+      [
+       "child",
+       "산타 할아버지가… 화해하면 선물 준대!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.19"
+     ]
+    },
+    {
+     "key": "4.20",
+     "text": "아가야, 아팠지? 미안해. 우리 화해하자.",
+     "segs": [
+      [
+       "child",
+       "아가야, 아팠지? 미안해. 우리 화해하자.",
+       null,
+       "[gentle]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.20"
+     ]
+    },
+    {
+     "key": "4.21",
+     "text": "이현이가 두 팔을 벌리자 아가가 품에 쏙 안겼어요.",
+     "segs": [
+      [
+       "nar",
+       "이현이가 두 팔을 벌리자 아가가 품에 쏙 안겼어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_boop_soft:.27:400",
+      "pose:4.21"
+     ],
+     "name_split": true
+    },
+    {
+     "key": "4.22",
+     "text": "헤헤.",
+     "segs": [
+      [
+       "baby",
+       "헤헤.",
+       null,
+       "[playful]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.22"
+     ]
+    },
+    {
+     "key": "4.23",
+     "text": "그런데 아가의 눈이 자꾸만 빨간 자동차로 가요.",
+     "segs": [
+      [
+       "nar",
+       "그런데 아가의 눈이 자꾸만 빨간 자동차로 가요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.23"
+     ]
+    },
+    {
+     "key": "4.24",
+     "text": "내가 제일 좋아하는 자동차인데…",
+     "segs": [
+      [
+       "child",
+       "내가 제일 좋아하는 자동차인데…",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.24"
+     ]
+    },
+    {
+     "key": "4.25",
+     "text": "자동차를 꼭 끌어안았다가, 아가를 한 번 더 봤어요.",
+     "segs": [
+      [
+       "nar",
+       "자동차를 꼭 끌어안았다가, 아가를 한 번 더 봤어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.25"
+     ]
+    },
+    {
+     "key": "4.26",
+     "text": "산타 할아버지가 동생한테 양보하면 선물 준대!",
+     "segs": [
+      [
+       "child",
+       "산타 할아버지가 동생한테 양보하면 선물 준대!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.26"
+     ]
+    },
+    {
+     "key": "4.27",
+     "text": "준대!",
+     "segs": [
+      [
+       "baby",
+       "준대!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.27"
+     ]
+    },
+    {
+     "key": "4.28",
+     "text": "자, 아가 먼저 해. 난 길 만들게!",
+     "segs": [
+      [
+       "child",
+       "자, 아가 먼저 해. 난 길 만들게!",
+       null,
+       "[gentle]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:paper_up:.19:160",
+      "pose:4.28"
+     ]
+    },
+    {
+     "key": "4.29",
+     "text": "고마워!",
+     "segs": [
+      [
+       "baby",
+       "고마워!",
+       null,
+       "[happy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:4.29"
+     ]
+    },
+    {
+     "key": "4.30",
+     "text": "뚝딱뚝딱, 둘이 블록으로 길을 쭉 이었어요.",
+     "segs": [
+      [
+       "nar",
+       "뚝딱뚝딱, 둘이 블록으로 길을 쭉 이었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_woodblock_tok3:.32:170",
+      "pose:4.30"
+     ]
+    },
+    {
+     "key": "4.31",
+     "text": "노란 블록으로 터널도 만들었지요.",
+     "segs": [
+      [
+       "nar",
+       "노란 블록으로 터널도 만들었지요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_woodblock_tok:.36:420",
+      "pose:4.31"
+     ]
+    },
+    {
+     "key": "4.32",
+     "text": "아가가 빨간 자동차를 굴렸어요. 터널 속으로 쏙, 반대쪽으로 짠!",
+     "segs": [
+      [
+       "nar",
+       "아가가 빨간 자동차를 굴렸어요. 터널 속으로 쏙, 반대쪽으로 짠!",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:car_drive:.19:350",
+      "pose:4.32"
+     ]
+    }
+   ],
+   "enter": []
+  },
+  {
+   "key": "R05",
+   "card": "별은 둘이서",
+   "set": "5",
+   "lines": [
+    {
+     "key": "5.1",
+     "text": "창밖이 어둑어둑해졌어요.",
+     "segs": [
+      [
+       "nar",
+       "창밖이 어둑어둑해졌어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:5.1"
+     ]
+    },
+    {
+     "key": "5.2",
+     "text": "자, 이제 다 같이 트리를 꾸미자!",
+     "segs": [
+      [
+       "mom",
+       "자, 이제 다 같이 트리를 꾸미자!",
+       null,
+       "[happy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:5.2"
+     ]
+    },
+    {
+     "key": "5.3",
+     "text": "와, 드디어!",
+     "segs": [
+      [
+       "child",
+       "와, 드디어!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:5.3"
+     ]
+    },
+    {
+     "key": "5.4",
+     "text": "먼저 종이 고리를 이어요. 빨강, 초록, 빨강, 초록.",
+     "segs": [
+      [
+       "nar",
+       "먼저 종이 고리를 이어요. 빨강, 초록, 빨강, 초록.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:paper_turn:.25:80",
+      "pose:5.4"
+     ]
+    },
+    {
+     "key": "5.8",
+     "text": "빨강 다음은 초록, 초록 다음은 빨강. 고리가 줄줄이 이어졌어요.",
+     "segs": [
+      [
+       "nar",
+       "빨강 다음은 초록, 초록 다음은 빨강. 고리가 줄줄이 이어졌어요.",
+       null
+      ]
+     ],
+     "src": "new",
+     "before": [
+      "snd:xm_boop_soft:.28",
+      "pose:5.8"
+     ]
+    },
+    {
+     "key": "5.9",
+     "text": "고리 줄을 트리에 빙글빙글, 방울을 가지마다 대롱대롱.",
+     "segs": [
+      [
+       "nar",
+       "고리 줄을 트리에 빙글빙글, 방울을 가지마다 대롱대롱.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_es_bells_ring:.25:650",
+      "pose:5.9"
+     ]
+    },
+    {
+     "key": "5.10",
+     "text": "어? 꼭대기에 꽂을 별은 어디 있지?",
+     "segs": [
+      [
+       "child",
+       "어? 꼭대기에 꽂을 별은 어디 있지?",
+       null,
+       "[curious]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:5.10"
+     ]
+    },
+    {
+     "key": "5.11",
+     "text": "여기!",
+     "segs": [
+      [
+       "baby",
+       "여기!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:5.11"
+     ]
+    },
+    {
+     "key": "5.12",
+     "text": "아가가 까치발을 하고 노란 별을 번쩍 들어 올렸어요.",
+     "segs": [
+      [
+       "nar",
+       "아가가 까치발을 하고 노란 별을 번쩍 들어 올렸어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:slide_up:.18:190",
+      "pose:5.12"
+     ]
+    },
+    {
+     "key": "5.13",
+     "text": "고마워, 아가야.",
+     "segs": [
+      [
+       "child",
+       "고마워, 아가야.",
+       null,
+       "[gentle]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:5.13"
+     ]
+    },
+    {
+     "key": "5.14",
+     "text": "이현이는 별을 받아 들고 발판에 올라섰어요.",
+     "segs": [
+      [
+       "nar",
+       "이현이는 별을 받아 들고 발판에 올라섰어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:step_wood:.26:210",
+      "pose:5.14"
+     ],
+     "name_split": true
+    },
+    {
+     "key": "5.15",
+     "text": "트리 맨 꼭대기에 별을 쏙!",
+     "segs": [
+      [
+       "nar",
+       "트리 맨 꼭대기에 별을 쏙!",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_ding_bell:.33:400",
+      "pose:5.15"
+     ]
+    },
+    {
+     "key": "5.16",
+     "text": "맨 아래 가지에 불이 반짝. 그 위에도 반짝, 반짝반짝!",
+     "segs": [
+      [
+       "nar",
+       "맨 아래 가지에 불이 반짝. 그 위에도 반짝, 반짝반짝!",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:chime_up:.32:80",
+      "pose:5.16"
+     ]
+    },
+    {
+     "key": "5.17",
+     "text": "우와…",
+     "segs": [
+      [
+       "child",
+       "우와…",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:5.17"
+     ],
+     "after": [
+      "cut:lights"
+     ]
+    },
+    {
+     "key": "5.18",
+     "text": "둘은 나란히 서서 한참 동안 트리를 올려다보았어요.",
+     "segs": [
+      [
+       "nar",
+       "둘은 나란히 서서 한참 동안 트리를 올려다보았어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_nb_sparkle_part:.16",
+      "pose:5.18"
+     ]
+    }
+   ],
+   "enter": [
+    "carol:el_es_deck_day"
+   ]
+  },
+  {
+   "key": "R06",
+   "card": "거품 수염",
+   "set": "6",
+   "lines": [
+    {
+     "key": "6.1",
+     "text": "이제 목욕할 시간이야!",
+     "segs": [
+      [
+       "mom",
+       "이제 목욕할 시간이야!",
+       null,
+       "[warm]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:6.1"
+     ]
+    },
+    {
+     "key": "6.2",
+     "text": "싫어, 싫어!",
+     "segs": [
+      [
+       "baby",
+       "싫어, 싫어!",
+       null,
+       "[upset]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:6.2"
+     ]
+    },
+    {
+     "key": "6.3",
+     "text": "트리 불빛 더 보고 싶은데…",
+     "segs": [
+      [
+       "child",
+       "트리 불빛 더 보고 싶은데…",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:6.3"
+     ]
+    },
+    {
+     "key": "6.4",
+     "text": "반짝이는 트리 한 번, 활짝 열린 욕실 문 한 번.",
+     "segs": [
+      [
+       "nar",
+       "반짝이는 트리 한 번, 활짝 열린 욕실 문 한 번.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:sparkle:.2",
+      "pose:6.4"
+     ]
+    },
+    {
+     "key": "6.5",
+     "text": "산타 할아버지가 목욕 먼저 하면 선물 준대!",
+     "segs": [
+      [
+       "child",
+       "산타 할아버지가 목욕 먼저 하면 선물 준대!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:6.5"
+     ]
+    },
+    {
+     "key": "6.6",
+     "text": "이현이가 먼저 욕실로 쪼르르!",
+     "segs": [
+      [
+       "nar",
+       "이현이가 먼저 욕실로 쪼르르!",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_gb_woodblock_run:.28:150",
+      "pose:6.6"
+     ],
+     "name_split": true
+    },
+    {
+     "key": "6.7",
+     "text": "나도 먼저!",
+     "segs": [
+      [
+       "baby",
+       "나도 먼저!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:boing_steps_2:.22:190",
+      "pose:6.7"
+     ]
+    },
+    {
+     "key": "6.8",
+     "text": "욕조에 따뜻한 물이 찰랑찰랑.",
+     "segs": [
+      [
+       "nar",
+       "욕조에 따뜻한 물이 찰랑찰랑.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "bath",
+      "snd:water_pour_2:.19",
+      "pose:6.8"
+     ]
+    },
+    {
+     "key": "6.10",
+     "text": "퐁, 퐁, 퐁! 하얀 거품이 몽글몽글 피어올랐어요.",
+     "segs": [
+      [
+       "nar",
+       "퐁, 퐁, 퐁! 하얀 거품이 몽글몽글 피어올랐어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:bubbles:.42",
+      "pose:6.10"
+     ]
+    },
+    {
+     "key": "6.11",
+     "text": "내 머리엔 거품 모자!",
+     "segs": [
+      [
+       "child",
+       "내 머리엔 거품 모자!",
+       null,
+       "[playful]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:pop_appear:.27",
+      "pose:6.11"
+     ]
+    },
+    {
+     "key": "6.12",
+     "text": "아가의 턱 밑에는 하얀 거품 수염이 덥수룩.",
+     "segs": [
+      [
+       "nar",
+       "아가의 턱 밑에는 하얀 거품 수염이 덥수룩.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:pop_out:.23:200",
+      "pose:6.12"
+     ]
+    },
+    {
+     "key": "6.13",
+     "text": "어? 우리 집에 벌써 산타 할아버지가 오셨네?",
+     "segs": [
+      [
+       "child",
+       "어? 우리 집에 벌써 산타 할아버지가 오셨네?",
+       null,
+       "[curious]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:6.13"
+     ]
+    },
+    {
+     "key": "6.14",
+     "text": "호호호!",
+     "segs": [
+      [
+       "baby",
+       "호호호!",
+       null,
+       "[playful]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:splash:.23:420",
+      "pose:6.14"
+     ]
+    }
+   ],
+   "enter": [
+    "carol:el_es_wish_xmas"
+   ]
+  },
+  {
+   "key": "R07",
+   "card": "치카치카!",
+   "set": "7",
+   "lines": [
+    {
+     "key": "7.1",
+     "text": "보송보송 잠옷으로 갈아입었어요.",
+     "segs": [
+      [
+       "nar",
+       "보송보송 잠옷으로 갈아입었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_es_dress_rustle:.28",
+      "pose:7.1"
+     ]
+    },
+    {
+     "key": "7.2",
+     "text": "이제 침대로 점프!",
+     "segs": [
+      [
+       "child",
+       "이제 침대로 점프!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:7.2"
+     ]
+    },
+    {
+     "key": "7.3",
+     "text": "그런데 세면대에 칫솔 두 개가 나란히 서 있었어요.",
+     "segs": [
+      [
+       "nar",
+       "그런데 세면대에 칫솔 두 개가 나란히 서 있었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:ding_glock_2:.26:210",
+      "pose:7.3"
+     ]
+    },
+    {
+     "key": "7.4",
+     "text": "치카는… 내일 할까?",
+     "segs": [
+      [
+       "child",
+       "치카는… 내일 할까?",
+       null,
+       "[sleepy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:7.4"
+     ]
+    },
+    {
+     "key": "7.5",
+     "text": "아가가 칫솔을 번쩍 들고 입을 오물오물했어요.",
+     "segs": [
+      [
+       "nar",
+       "아가가 칫솔을 번쩍 들고 입을 오물오물했어요.",
+       null,
+       "[playful]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:paper_up:.23",
+      "pose:7.5"
+     ]
+    },
+    {
+     "key": "7.6",
+     "text": "산타 할아버지가 치카 먼저 하면…",
+     "segs": [
+      [
+       "child",
+       "산타 할아버지가 치카 먼저 하면…",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:7.6"
+     ]
+    },
+    {
+     "key": "7.7",
+     "text": "선물 준대!",
+     "segs": [
+      [
+       "child",
+       "선물 준대!",
+       null,
+       "[excited]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:7.7"
+     ]
+    },
+    {
+     "key": "7.8",
+     "text": "끝말은 아가랑 딱 맞았어요.",
+     "segs": [
+      [
+       "nar",
+       "끝말은 아가랑 딱 맞았어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:7.8"
+     ]
+    },
+    {
+     "key": "7.9",
+     "text": "윗니도 치카치카, 아랫니도 치카치카, 앞니도 쓱쓱!",
+     "segs": [
+      [
+       "nar",
+       "윗니도 치카치카, 아랫니도 치카치카, 앞니도 쓱쓱!",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_es_knit_clicks:.19:90",
+      "pose:7.9"
+     ]
+    },
+    {
+     "key": "7.10",
+     "text": "입에 물을 머금고, 퉤!",
+     "segs": [
+      [
+       "nar",
+       "입에 물을 머금고, 퉤!",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:bubbles:.2:50",
+      "snd:water_drip:.19:730",
+      "pose:7.10"
+     ]
+    },
+    {
+     "key": "7.11",
+     "text": "아가야, 나처럼 해 봐. 이이이!",
+     "segs": [
+      [
+       "child",
+       "아가야, 나처럼 해 봐. 이이이!",
+       null,
+       "[playful]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:7.11"
+     ]
+    },
+    {
+     "key": "7.12",
+     "text": "이이이!",
+     "segs": [
+      [
+       "baby",
+       "이이이!",
+       null,
+       "[playful]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:7.12"
+     ]
+    },
+    {
+     "key": "7.13",
+     "text": "거울 속에서 둘이 나란히 웃자 하얀 이가 반짝반짝!",
+     "segs": [
+      [
+       "nar",
+       "거울 속에서 둘이 나란히 웃자 하얀 이가 반짝반짝!",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_star_twinkle:.29:330",
+      "pose:7.13"
+     ]
+    }
+   ],
+   "enter": []
+  },
+  {
+   "key": "R08",
+   "card": "꼭 봐야지",
+   "set": "8",
+   "lines": [
+    {
+     "key": "8.1",
+     "text": "크리스마스이브 밤이에요. 아가는 아직도 이불 위에서 데굴데굴.",
+     "segs": [
+      [
+       "nar",
+       "크리스마스이브 밤이에요. 아가는 아직도 이불 위에서 데굴데굴.",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_nc_cloth_swish:.16",
+      "pose:8.1"
+     ]
+    },
+    {
+     "key": "8.2",
+     "text": "우리 집엔 굴뚝이 없는데, 산타 할아버지는 어디로 오실까?",
+     "segs": [
+      [
+       "child",
+       "우리 집엔 굴뚝이 없는데, 산타 할아버지는 어디로 오실까?",
+       null,
+       "[curious]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:8.2"
+     ]
+    },
+    {
+     "key": "8.3",
+     "text": "안 자고 기다렸다가 꼭 봐야지.",
+     "segs": [
+      [
+       "child",
+       "안 자고 기다렸다가 꼭 봐야지.",
+       null,
+       "[sleepy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:8.3"
+     ]
+    },
+    {
+     "key": "8.4",
+     "text": "이현이는 눈을 동그랗게 뜨고 창밖을 보았어요.",
+     "segs": [
+      [
+       "nar",
+       "이현이는 눈을 동그랗게 뜨고 창밖을 보았어요.",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:8.4"
+     ],
+     "name_split": true
+    },
+    {
+     "key": "8.5",
+     "text": "하얀 눈송이가 하늘하늘 내려와요.",
+     "segs": [
+      [
+       "nar",
+       "하얀 눈송이가 하늘하늘 내려와요.",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_snow_wind_soft:.1",
+      "pose:8.5"
+     ]
+    },
+    {
+     "key": "8.6",
+     "text": "무거운 눈꺼풀도 스르르 내려와요.",
+     "segs": [
+      [
+       "nar",
+       "무거운 눈꺼풀도 스르르 내려와요.",
+       null,
+       "[whispers]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_es_yawn_slide:.13:180",
+      "pose:8.6"
+     ]
+    },
+    {
+     "key": "8.7",
+     "text": "산타 할아버지가… 잠 잘 자면… 오늘 선물 준대…",
+     "segs": [
+      [
+       "child",
+       "산타 할아버지가… 잠 잘 자면… 오늘 선물 준대…",
+       null,
+       "[whispers] [sleepy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:8.7"
+     ]
+    },
+    {
+     "key": "8.8",
+     "text": "이현이는 먼저 눈을 꼭 감았어요. 새근새근.",
+     "segs": [
+      [
+       "nar",
+       "이현이는 먼저 눈을 꼭 감았어요. 새근새근.",
+       null,
+       "[whispers]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:ding_glock:.17:460",
+      "pose:8.8"
+     ],
+     "name_split": true
+    },
+    {
+     "key": "8.9",
+     "text": "데굴데굴하던 아가도 어느새 새근새근.",
+     "segs": [
+      [
+       "nar",
+       "데굴데굴하던 아가도 어느새 새근새근.",
+       null,
+       "[whispers]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:8.9"
+     ],
+     "after": [
+      "quiet:900"
+     ]
+    }
+   ],
+   "enter": [
+    "carol:el_nb_silent_box"
+   ]
+  },
+  {
+   "key": "R09",
+   "card": "쉿!",
+   "set": "9",
+   "lines": [
+    {
+     "key": "9.1",
+     "text": "딸랑.",
+     "segs": [
+      [
+       "nar",
+       "딸랑.",
+       null,
+       "[whispers]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_sleigh_bells:.16",
+      "pose:9.1"
+     ]
+    },
+    {
+     "key": "9.2",
+     "text": "커다란 달 앞으로 작은 썰매가 스윽 지나갔어요.",
+     "segs": [
+      [
+       "nar",
+       "커다란 달 앞으로 작은 썰매가 스윽 지나갔어요.",
+       null,
+       "[whispers]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:9.2"
+     ],
+     "after": [
+      "cut:sleigh"
+     ]
+    },
+    {
+     "key": "9.3",
+     "text": "잠시 뒤, 거실에선 살금살금 발소리가 났어요.",
+     "segs": [
+      [
+       "nar",
+       "잠시 뒤, 거실에선 살금살금 발소리가 났어요.",
+       null,
+       "[whispers]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_es_tiny_footsteps_away:.14:260",
+      "pose:9.3"
+     ]
+    },
+    {
+     "key": "9.4",
+     "text": "트리 옆으로 하얀 수염이 쏙!",
+     "segs": [
+      [
+       "nar",
+       "트리 옆으로 하얀 수염이 쏙!",
+       null,
+       "[whispers]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:9.4"
+     ]
+    },
+    {
+     "key": "9.5",
+     "text": "빨간 모자에 커다란 선물 자루. 진짜 산타 할아버지예요!",
+     "segs": [
+      [
+       "nar",
+       "빨간 모자에 커다란 선물 자루. 진짜 산타 할아버지예요!",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:9.5"
+     ]
+    },
+    {
+     "key": "9.6",
+     "text": "굴뚝도 없는데 어디로 들어오셨을까요?",
+     "segs": [
+      [
+       "nar",
+       "굴뚝도 없는데 어디로 들어오셨을까요?",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:9.6"
+     ]
+    },
+    {
+     "key": "9.7",
+     "text": "그건 산타 할아버지만 아는 비밀이에요.",
+     "segs": [
+      [
+       "nar",
+       "그건 산타 할아버지만 아는 비밀이에요.",
+       null,
+       "[whispers]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:9.7"
+     ]
+    },
+    {
+     "key": "9.8",
+     "text": "산타 할아버지는 트리 아래에 선물 두 개를 살며시 놓았어요.",
+     "segs": [
+      [
+       "nar",
+       "산타 할아버지는 트리 아래에 선물 두 개를 살며시 놓았어요.",
+       null,
+       "[whispers]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:paper_down:.22:410",
+      "pose:9.8"
+     ]
+    },
+    {
+     "key": "9.9",
+     "text": "그리고 방문 틈으로 잠든 두 아이를 가만히 들여다보았지요.",
+     "segs": [
+      [
+       "nar",
+       "그리고 방문 틈으로 잠든 두 아이를 가만히 들여다보았지요.",
+       null,
+       "[whispers]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:9.9"
+     ]
+    },
+    {
+     "key": "9.10",
+     "text": "쉿… 잘 자렴. 메리 크리스마스.",
+     "segs": [
+      [
+       "santa",
+       "쉿… 잘 자렴. 메리 크리스마스.",
+       null,
+       "[whispers]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:9.10"
+     ],
+     "after": [
+      "cut:santa_shh"
+     ]
+    },
+    {
+     "key": "9.11",
+     "text": "딸랑. 창밖엔 다시 눈만 소복소복 내렸어요.",
+     "segs": [
+      [
+       "nar",
+       "딸랑. 창밖엔 다시 눈만 소복소복 내렸어요.",
+       null,
+       "[whispers]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_bells_fade_away:.18",
+      "pose:9.11"
+     ]
+    }
+   ],
+   "enter": []
+  },
+  {
+   "key": "R10",
+   "card": "산타 할아버지의 그림 편지",
+   "set": "10",
+   "lines": [
+    {
+     "key": "10.1",
+     "text": "크리스마스 아침이에요!",
+     "segs": [
+      [
+       "nar",
+       "크리스마스 아침이에요!",
+       null,
+       "[happy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_nc_morning_birds:.17",
+      "pose:10.1"
+     ]
+    },
+    {
+     "key": "10.2",
+     "text": "아가야, 일어나! 트리 보러 가자!",
+     "segs": [
+      [
+       "child",
+       "아가야, 일어나! 트리 보러 가자!",
+       null,
+       "[happy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_gb_woodblock_run:.18:540",
+      "pose:10.2"
+     ]
+    },
+    {
+     "key": "10.3",
+     "text": "트리 아래에 커다란 보라색 상자와 조그만 하늘색 상자가 놓여 있었어요.",
+     "segs": [
+      [
+       "nar",
+       "트리 아래에 커다란 보라색 상자와 조그만 하늘색 상자가 놓여 있었어요.",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:10.3"
+     ]
+    },
+    {
+     "key": "10.4",
+     "text": "산타 할아버지가 진짜 오셨어!",
+     "segs": [
+      [
+       "child",
+       "산타 할아버지가 진짜 오셨어!",
+       null,
+       "[happy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:10.4"
+     ]
+    },
+    {
+     "key": "10.6",
+     "text": "리본을 쏙 풀고 뚜껑을 열었더니…",
+     "segs": [
+      [
+       "nar",
+       "리본을 쏙 풀고 뚜껑을 열었더니…",
+       null,
+       "[warm]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_nc_box_rustle:.24",
+      "pose:10.6"
+     ]
+    },
+    {
+     "key": "10.7",
+     "text": "빙글빙글 자동차 길이다!",
+     "segs": [
+      [
+       "child",
+       "빙글빙글 자동차 길이다!",
+       null,
+       "[happy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_nb_gift_pop_2:.24",
+      "pose:10.7"
+     ],
+     "after": [
+      "cut:gift"
+     ]
+    },
+    {
+     "key": "10.8",
+     "text": "이현이는 좋아서 깡충깡충 뛰었어요.",
+     "segs": [
+      [
+       "nar",
+       "이현이는 좋아서 깡충깡충 뛰었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:ball_bounce:.21:330",
+      "pose:10.8"
+     ],
+     "name_split": true
+    },
+    {
+     "key": "10.9",
+     "text": "아가도 작은 상자를 뽁 열었어요.",
+     "segs": [
+      [
+       "nar",
+       "아가도 작은 상자를 뽁 열었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_nb_gift_pop_1:.25:410",
+      "pose:10.9"
+     ]
+    },
+    {
+     "key": "10.10",
+     "text": "파란 자동차!",
+     "segs": [
+      [
+       "baby",
+       "파란 자동차!",
+       null,
+       "[happy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:10.10"
+     ]
+    },
+    {
+     "key": "10.11",
+     "text": "자동차 길 위에는 산타 할아버지의 그림 편지가 한 장 놓여 있었어요.",
+     "segs": [
+      [
+       "nar",
+       "자동차 길 위에는 산타 할아버지의 그림 편지가 한 장 놓여 있었어요.",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:paper_turn:.23:160",
+      "pose:10.11"
+     ]
+    },
+    {
+     "key": "10.12",
+     "text": "어? 이 노란 터널… 어제 우리가 만든 길이잖아!",
+     "segs": [
+      [
+       "child",
+       "어? 이 노란 터널… 어제 우리가 만든 길이잖아!",
+       null,
+       "[curious]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:10.12"
+     ]
+    },
+    {
+     "key": "10.13",
+     "text": "내 차도!",
+     "segs": [
+      [
+       "baby",
+       "내 차도!",
+       null,
+       "[happy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:10.13"
+     ]
+    },
+    {
+     "key": "10.14",
+     "text": "노란 터널 앞에 빨간 자동차와 파란 자동차가 나란히 그려져 있었어요.",
+     "segs": [
+      [
+       "nar",
+       "노란 터널 앞에 빨간 자동차와 파란 자동차가 나란히 그려져 있었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_star_twinkle:.16:320",
+      "pose:10.14"
+     ]
+    }
+   ],
+   "enter": [
+    "carol:el_es_wish_xmas"
+   ]
+  },
+  {
+   "key": "R11",
+   "card": "빙그르르, 빙그르르",
+   "set": "11",
+   "lines": [
+    {
+     "key": "11.1",
+     "text": "빙글빙글 자동차 길 맨 위엔 딱 한 대만 설 수 있었어요.",
+     "segs": [
+      [
+       "nar",
+       "빙글빙글 자동차 길 맨 위엔 딱 한 대만 설 수 있었어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:11.1"
+     ]
+    },
+    {
+     "key": "11.2",
+     "text": "빨간 자동차를 올려놓고 막 손을 떼려는데…",
+     "segs": [
+      [
+       "nar",
+       "빨간 자동차를 올려놓고 막 손을 떼려는데…",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:paper_down:.2:210",
+      "pose:11.2"
+     ]
+    },
+    {
+     "key": "11.3",
+     "text": "나도! 나도!",
+     "segs": [
+      [
+       "baby",
+       "나도! 나도!",
+       null,
+       "[playful]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:11.3"
+     ]
+    },
+    {
+     "key": "11.4",
+     "text": "아가가 파란 자동차를 쏙 내밀었지요.",
+     "segs": [
+      [
+       "nar",
+       "아가가 파란 자동차를 쏙 내밀었지요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:11.4"
+     ]
+    },
+    {
+     "key": "11.5",
+     "text": "이현이가 슬쩍, 빨간 자동차를 뒤로 뺐어요.",
+     "segs": [
+      [
+       "nar",
+       "이현이가 슬쩍, 빨간 자동차를 뒤로 뺐어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:paper_up:.24:340",
+      "pose:11.5"
+     ],
+     "name_split": true
+    },
+    {
+     "key": "11.6",
+     "text": "아가 먼저, 그다음 나!",
+     "segs": [
+      [
+       "child",
+       "아가 먼저, 그다음 나!",
+       null,
+       "[gentle]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:11.6"
+     ]
+    },
+    {
+     "key": "11.7",
+     "text": "파란 차가 빙그르르. 빨간 차도 뒤따라 빙그르르!",
+     "segs": [
+      [
+       "nar",
+       "파란 차가 빙그르르. 빨간 차도 뒤따라 빙그르르!",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:car_drive:.21:110",
+      "pose:11.7"
+     ]
+    },
+    {
+     "key": "11.8",
+     "text": "한 번 더!",
+     "segs": [
+      [
+       "child",
+       "한 번 더!",
+       null,
+       "[happy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:11.8"
+     ]
+    },
+    {
+     "key": "11.9",
+     "text": "이번엔 아가가 슬쩍, 파란 자동차를 뒤로 뺐어요.",
+     "segs": [
+      [
+       "nar",
+       "이번엔 아가가 슬쩍, 파란 자동차를 뒤로 뺐어요.",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:paper_up:.24:260",
+      "pose:11.9"
+     ]
+    },
+    {
+     "key": "11.10",
+     "text": "빨간 차가 빙그르르. 파란 차도 뒤따라 빙그르르!",
+     "segs": [
+      [
+       "nar",
+       "빨간 차가 빙그르르. 파란 차도 뒤따라 빙그르르!",
+       null
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:car_drive:.21:110",
+      "pose:11.10"
+     ]
+    },
+    {
+     "key": "11.11",
+     "text": "둘이 깔깔 웃는 소리에 엄마도 활짝 웃었어요.",
+     "segs": [
+      [
+       "nar",
+       "둘이 깔깔 웃는 소리에 엄마도 활짝 웃었어요.",
+       null,
+       "[warm]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:11.11"
+     ]
+    },
+    {
+     "key": "11.12",
+     "text": "메리 크리스마스, 얘들아!",
+     "segs": [
+      [
+       "mom",
+       "메리 크리스마스, 얘들아!",
+       null,
+       "[happy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:11.12"
+     ]
+    },
+    {
+     "key": "11.14",
+     "text": "산타 할아버지, 고맙습니다! 메리 크리스마스!",
+     "segs": [
+      [
+       "child",
+       "산타 할아버지, 고맙습니다! 메리 크리스마스!",
+       null,
+       "[happy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:el_nb_wave_bell:.21:170",
+      "pose:11.14"
+     ]
+    },
+    {
+     "key": "11.15",
+     "text": "메리 크리스마스!",
+     "segs": [
+      [
+       "baby",
+       "메리 크리스마스!",
+       null,
+       "[happy]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "pose:11.15"
+     ]
+    },
+    {
+     "key": "11.16",
+     "text": "창밖에선 하얀 눈송이들도 빙그르르, 빙그르르.",
+     "segs": [
+      [
+       "nar",
+       "창밖에선 하얀 눈송이들도 빙그르르, 빙그르르.",
+       null,
+       "[softly]"
+      ]
+     ],
+     "src": "reuse",
+     "before": [
+      "snd:xm_bells_fade_away:.19:410",
+      "pose:11.16"
+     ]
+    }
+   ],
+   "enter": []
+  }
+ ]
+}

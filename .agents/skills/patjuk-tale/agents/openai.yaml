@@ -1,0 +1,4 @@
+interface:
+  display_name: "톡톡 동화극장 제작"
+  short_description: "유아 동화 기획, 대본, 종이 그림, 놀이와 읽어 주기 제작 및 검수"
+  default_prompt: "$patjuk-tale 스킬로 이 프로젝트의 동화 기획서를 검토하고, 확정한 줄거리를 지키면서 제작 전에 고칠 부분을 알려줘."

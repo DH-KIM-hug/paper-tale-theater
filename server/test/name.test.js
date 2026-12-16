@@ -191,14 +191,14 @@ describe('템플릿 파일: 모습(look) 줄', () => {
 });
 
 describe('템플릿 파일', () => {
-  it('동화 4편 + home, 줄 수', () => {
-    expect(Object.keys(NAME_LINES).sort()).toEqual(['home', 'kkultteok', 'red_car', 'unicorn', 'witch_candy']);
+  it('동화 5편 + home, 줄 수', () => {
+    expect(Object.keys(NAME_LINES).sort()).toEqual(['home', 'kkultteok', 'red_car', 'unicorn', 'witch_candy', 'xmas_tree']);
     const counts = Object.fromEntries(Object.entries(NAME_LINES).map(([t, l]) => [t, l.length]));
-    expect(counts).toEqual({ kkultteok: 45, red_car: 23, unicorn: 38, witch_candy: 34, home: 3 });
+    expect(counts).toEqual({ kkultteok: 45, red_car: 23, unicorn: 38, witch_candy: 34, xmas_tree: 13, home: 3 });
     expect(NAME_LINES_VERSION).toMatch(/^nl3-[0-9a-f]{10}$/);
-    // 강아지를 뺀 아이 이름 한국어 녹음 줄 = 부록 A 95줄 + 홈 3줄
+    // 강아지를 뺀 아이 이름 한국어 녹음 줄 = 부록 A 95줄 + 크리스마스 13줄 + 홈 3줄
     const kids = Object.values(NAME_LINES).flat().filter((l) => l.ko && /\{[ABC][:}]/.test(l.ko.send)).length;
-    expect(kids).toBe(98);
+    expect(kids).toBe(111);
   });
   it('조각(2026-11-22): 이름 조각은 줄마다 하나 이하, 고정 조각에는 이름이 없고 앱 묶음 파일이 있다, 긴 이름도 글자 상한 안', () => {
     const long = { A: '가나다라', B: '가나다라', C: '가나다라', D: '가나다라', A_en: 'Abcdefghijkl', B_en: 'Abcdefghijkl', C_en: 'Abcdefghijkl', D_en: 'Abcdefghijkl' };
@@ -292,7 +292,8 @@ const legacyFirstRun = (env, a, tales = ['unicorn']) => {
   setName(env, a, (n) => ({ ...n, first: tales, tickets: Number(n.tickets) || 0, run: { id: 'f'.repeat(22), tales, exp: NOW + 3600 * 1000, kind: 'first' } }));
   return { runId: 'f'.repeat(22), tales };
 };
-const ALL = ['kkultteok', 'red_car', 'unicorn', 'witch_candy'];
+const LAUNCH = ['kkultteok', 'red_car', 'unicorn', 'witch_candy'];
+const ALL = [...LAUNCH, 'xmas_tree'];
 const NAMES = { A: '서아', A_en: 'Seoa' };
 
 beforeEach(() => _resetZeroRetention());
@@ -339,11 +340,11 @@ describe('POST /v1/name/run (이용권 실행, 2026-11-24 무료 첫 설정 없�
     expect(t.status).toBe(402);
     expect(t.json.error).toBe('no_credit');
   });
-  it('구매자도 { tale } 로 새 실행을 만들지 못한다(first 가 늘지 않음), 변경권 실행은 된다', async () => {
+  it('구매자도 출시 동화는 { tale } 로 새 실행을 만들지 못한다(first 가 늘지 않음), 변경권 실행은 된다', async () => {
     const { env, deps } = setup();
     const a = await newAccount(env, deps);
     await own(env, a);
-    for (const tale of ALL) {
+    for (const tale of LAUNCH) {
       const r = await raw(env, 'POST', '/v1/name/run', { auth: a, body: { tale }, deps });
       expect(r.status, tale).toBe(402);
       expect(r.json.error).toBe('no_credit');
@@ -354,7 +355,7 @@ describe('POST /v1/name/run (이용권 실행, 2026-11-24 무료 첫 설정 없�
     expect((await raw(env, 'POST', '/v1/name/run', { auth: a, body: { tale: 'witch_candy' }, deps })).json).toMatchObject({ runId: run.runId, resumed: true });
     expect((await raw(env, 'GET', '/v1/name/quota', { auth: a, deps })).json).toMatchObject({ first: [], firstLeft: [], tickets: 0 });
   });
-  it('미구매 + 이용권: 네 편 실행·줄 받기·미리 듣기가 되고, 실행이 끝나면 { tale } 은 402', async () => {
+  it('미구매 + 이용권: 다섯 편 실행·줄 받기·미리 듣기가 되고, 실행이 끝나면 { tale } 은 402', async () => {
     const { env, deps } = setup();
     const a = await newAccount(env, deps);
     setName(env, a, (n) => ({ ...n, tickets: 1 }));
@@ -413,7 +414,7 @@ describe('POST /v1/name/run (이용권 실행, 2026-11-24 무료 첫 설정 없�
     }
     expect((await raw(env, 'GET', '/v1/name/quota', { auth: a, deps })).json.first).toEqual([]);
   });
-  it('이용권 실행: 1장으로 네 편 + home, 이용권 0장이면 402, 도는 중에는 이어 쓴다', async () => {
+  it('이용권 실행: 1장으로 다섯 편 + home, 이용권 0장이면 402, 도는 중에는 이어 쓴다', async () => {
     const { env, deps, clock } = setup();
     const a = await newAccount(env, deps);
     await own(env, a);
@@ -428,7 +429,7 @@ describe('POST /v1/name/run (이용권 실행, 2026-11-24 무료 첫 설정 없�
     // 이용권 실행 안의 동화는 {tale} 로 불러도 같은 실행(첫 설정이 남아 있어도 아끼지 않는다)
     expect((await raw(env, 'POST', '/v1/name/run', { auth: a, body: { tale: 'red_car' }, deps })).json).toMatchObject({ runId: r.json.runId, resumed: true });
     expect((await raw(env, 'GET', '/v1/name/quota', { auth: a, deps })).json.tickets).toBe(1);
-    // 네 편 모두 줄을 받을 수 있다
+    // 다섯 편 모두 줄을 받을 수 있다
     for (const tale of ALL) {
       const l = NAME_LINES[tale].find((x) => x.ko);
       expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body: { runId: r.json.runId, tale, id: l.id, lang: 'ko', names: NAMES }, deps })).status, tale).toBe(200);

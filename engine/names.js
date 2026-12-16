@@ -30,8 +30,8 @@
 const Names = (() => {
   const K_SET = 'paperTheater.names', K_CAT = 'paperTheater.names.cat';
   const SLOTS = ['A', 'B', 'C', 'D'], KIDS = ['A', 'B', 'C'];
-  const TALES = ['unicorn', 'witch_candy', 'red_car', 'kkultteok'];          // 설정 화면 순서
-  const TALE_SLOTS = { unicorn: ['A'], witch_candy: ['A'], red_car: ['B'], kkultteok: ['A', 'B', 'C', 'D'], home: ['A'] };
+  const TALES = ['unicorn', 'witch_candy', 'red_car', 'kkultteok', 'xmas_tree'];          // 설정 화면 순서
+  const TALE_SLOTS = { unicorn: ['A'], witch_candy: ['A'], red_car: ['B'], xmas_tree: ['B'], kkultteok: ['A', 'B', 'C', 'D'], home: ['A'] };
   const HOME_OWNER = 'witch_candy';
   const owner = t => (t === 'home' ? HOME_OWNER : t);
   /* 반대 모습 그림(G2 생성 → G3 끼우기, tools/app/gen/post_look.py): 동화 → 자리 → 모습 → [원래 id 규칙, 바꿀 글]. 여기 없는 그림은 원래 그림 그대로.
@@ -40,16 +40,17 @@ const Names = (() => {
   const LOOK_ART = {
     unicorn: { A: { b: [[/^uc_kid2_/, 'uc_kid2b_'], [/^uc_cut2_/, 'uc_cut2b_'], [/^uc_bed_(wide|tall)$/, 'uc_bedb_$1']] } },
     witch_candy: { A: { b: [[/^wc_kid_/, 'wc_kidb_'], [/^wc_cut_(?!tf_frame$)/, 'wc_cutb_']] } },
+    xmas_tree: { B: { g: [[/^xt_kid_/, 'xt_kidg_'], [/^xt_bed_(wide|tall)$/, 'xt_bedg_$1'], [/^xt_cut_(idea|lights)$/, 'xt_cutg_$1'], [/^rc_child_face$/, 'rc_childg_face']] } },
     red_car: { B: { g: [[/^rc_child_/, 'rc_childg_'], [/^rc_bed_(wide|tall)$/, 'rc_bedg_$1']] } },
     kkultteok: { A: { b: [[/^(cf4_)?nuna_/, '$1nunab_']] }, B: { g: [[/^(cf4_)?oppa_/, '$1oppag_']] }, C: { g: [[/^(cf4_)?agi_/, '$1agig_']] } },
   };
   /* 아이 본인 대사 반대 모습 녹음이 들어온 동화와 자리·모습(tales/<동화>/narration_el_look_<자리><모습>.js) */
-  const LOOK_CLIPS = { red_car: ['Bg'], unicorn: ['Ab'], witch_candy: ['Ab'], kkultteok: ['Ab', 'Bg', 'Cg'] };
+  const LOOK_CLIPS = { red_car: ['Bg'], xmas_tree: ['Bg'], unicorn: ['Ab'], witch_candy: ['Ab'], kkultteok: ['Ab', 'Bg', 'Cg'] };
   /* 영어 대명사 줄의 반대 모습 벌(tales/<동화>/narration_el_pron_<자리><모습>.js, gen_name_split.py apply) */
   const MAPV = '20261202nm';   // 반대 모습·대명사 맵 캐시 버전(맵을 다시 만들면 올린다)
   const PRON_CLIPS = { red_car: ['Bg'], unicorn: ['Ab'], witch_candy: ['Ab'], kkultteok: ['Bg'] };
   /* 설정 화면 미리보기 그림(원래 모습 id). 반대 모습은 sprite() 규칙(…_stand → …b_stand / …g_stand) */
-  const PREVIEW_ART = { unicorn: { A: 'uc_kid2_stand' }, witch_candy: { A: 'wc_kid_stand' }, red_car: { B: 'rc_child_stand' }, kkultteok: { A: 'cf4_nuna_wave', B: 'cf4_oppa_walk', C: 'cf4_agi_wave', D: 'cf4_dog_wag' } };
+  const PREVIEW_ART = { unicorn: { A: 'uc_kid2_stand' }, witch_candy: { A: 'wc_kid_stand' }, red_car: { B: 'rc_child_stand' }, xmas_tree: { B: 'xt_kid_stand' }, kkultteok: { A: 'cf4_nuna_wave', B: 'cf4_oppa_walk', C: 'cf4_agi_wave', D: 'cf4_dog_wag' } };
 
   const NF = () => (typeof NameForm !== 'undefined' ? NameForm : null);
   const OLOOK = () => (NF() && NF().ORIGINAL_LOOK) || { A: 'g', B: 'b', C: 'b' };
@@ -569,6 +570,7 @@ const Names = (() => {
   const COVER_SPOTS = ['card', 'tile', 'banner', 'key_wide', 'key_tall', 'back_wide', 'back_tall'];
   const COVER_LOOK = {
     unicorn: { A: { b: COVER_SPOTS } }, witch_candy: { A: { b: COVER_SPOTS } },
+    xmas_tree: { B: { g: ['key_wide', 'key_tall'] } },
     red_car: { B: { g: ['banner', 'back_wide', 'back_tall'] } },   // 카드·타일·표지는 자동차만 있어 그대로
   };
   /* 구름 공장 합성: 자리 → [자세(원래 모습 id, cf4_ 뺌), 가운데 x, 발끝 y, 높이(그림 높이 비율), 좌우 뒤집기] — 그리는 순서(뒤 → 앞) */

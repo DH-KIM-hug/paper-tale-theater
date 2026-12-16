@@ -24,7 +24,7 @@ from gen_name_split import fill, ko_tpl, en_tpl, slots_of, gslots, MANIFEST
 def main():
     man = json.load(open(MANIFEST))
     tales, report = {}, []
-    ORDER = ['kkultteok', 'red_car', 'unicorn', 'witch_candy', 'home']   # 옛 파일과 같은 순서(서버 TALE_IDS·첫 설정 목록 순서)
+    ORDER = ['kkultteok', 'red_car', 'unicorn', 'witch_candy', 'xmas_tree', 'home']   # 옛 파일과 같은 순서(서버 TALE_IDS·첫 설정 목록 순서)
     for tale, rows in sorted(man['tales'].items(), key=lambda x: ORDER.index(x[0])):
         lines = []
         for r in rows:

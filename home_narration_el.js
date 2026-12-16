@@ -462,7 +462,8 @@ const NARRATION_CLIPS = {
  "할아버지 손님": "audio/el/home/nar_ded6c9d654.mp3",
  "빨간 구두": "audio/el/home/nar_35b31fb52e.mp3",
  "요정(새 옷 춤)": "audio/el/home/nar_ec835c79c0.mp3",
- "요정(새 옷 노래)": "audio/el/home/nar_4a432aa3ba.mp3"
+ "요정(새 옷 노래)": "audio/el/home/nar_4a432aa3ba.mp3",
+ "산타 할아버지가 선물 준대!": "audio/el/home/nar_98fef2dc84.mp3"
 };
 const NARRATION_CLIPS_EN = {
  "이솝 우화": {
@@ -2604,5 +2605,9 @@ const NARRATION_CLIPS_EN = {
  "Elf (singing in new clothes)": {
   "t": "Elf (singing in new clothes)",
   "c": "audio/el/home/en/nar_f6a7282e0d.mp3"
+ },
+ "산타 할아버지가 선물 준대!": {
+  "t": "Santa Brings Presents!",
+  "c": "audio/el/home/en/nar_645183e121.mp3"
  }
 };

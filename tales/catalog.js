@@ -430,5 +430,9 @@ const TALES = (() => {
     line: '가난한 구두장이의 구두를 밤마다 누가 만들어 줄까요? 짝이 맞는 구두를 찾고 크고 작은 것을 견주어요. 숨어서 지켜본 부부는 작은 요정들에게 고마움을 갚아요.',
     en: { title: 'The Elves and the Shoemaker', line: 'Who makes the poor shoemaker\'s shoes every night? Find the matching pairs and compare big and small. The shoemaker and his wife hide and watch, then thank the little elves.' },
     art: `<rect width="160" height="110" fill="${c.bk}"/><g class="pc"><rect x="96" y="14" width="40" height="34" rx="16" fill="${c.ind}"/><circle cx="122" cy="26" r="5" fill="${c.cr}"/><rect y="78" width="160" height="32" fill="#8A5232"/><path d="M40 78 q0 -14 18 -14 h14 q10 0 10 14z" fill="${c.rd}"/><rect x="104" y="60" width="6" height="18" fill="${c.cr}"/><path d="M107 52 q4 4 0 8 q-4 -4 0 -8z" fill="${c.am}"/></g>` },
+  { id: 'xmas_tree', title: '산타 할아버지가 선물 준대!', origin: 'original', also: ['christmas'], skills: ['heart', 'spot', 'order'], ready: true, read: true, readEn: true, readMin: 12,
+    line: '“산타 할아버지가 선물 준대!” 혼자 양말을 신을 때도, 아가에게 자동차를 건넬 때도 힘이 나는 말이에요. 크리스마스 아침, 빙글빙글 자동차 길 맨 위에 자리가 딱 하나예요. 누가 먼저 달릴까요?',
+    en: { title: 'Santa Brings Presents!', line: '“Santa brings presents!” Those magic words help a little one put on socks and share a car with Baby. On Christmas morning, there’s room for just one car at the top of the twisty track. Who goes first?' },
+    art: `<image href="assets/thumbs/xmas_tree_tile.webp" width="160" height="110" preserveAspectRatio="xMidYMid slice"/>` },
   ];
 })();

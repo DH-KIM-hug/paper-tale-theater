@@ -249,7 +249,8 @@ def piece_check(path, sent, lang, model=None, texts=None):
             allowed = max(allowed, sum(1 for x in toks_a if difflib.SequenceMatcher(None, p, x).ratio() >= 0.6))
             for kk in (2, 3, 4):   # 대본 한 낱말이 같은 덩어리의 되풀이(삐뽀삐뽀)
                 if len(a) % kk == 0 and a[:len(a) // kk] * kk == a and difflib.SequenceMatcher(None, p, a[:len(a) // kk]).ratio() >= 0.5: allowed = max(allowed, kk)
-            if len(grp) > allowed: why.append(f'같은 조각 {len(grp)}번(대본 {allowed}번): {texts[i][2]!r}')
+            # 비슷한 두 절의 색·순서만 다를 수 있다. 조각을 이은 받아쓰기가 대본과 일치하면 중복이 아니다.
+            if len(grp) > allowed and ''.join(ns) != a: why.append(f'같은 조각 {len(grp)}번(대본 {allowed}번): {texts[i][2]!r}')
     # ①-2 낱말 단위: 조각 받아쓰기 전체에서 같은 낱말이 대본 횟수보다 많이(조각 하나 안에 되풀이가 든 경우: 'Quack! Huh?' 앞의 Quack 둘)
     import collections
     def _w(t, ln):

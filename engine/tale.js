@@ -1856,7 +1856,7 @@ const Tale = (() => {
   preload(ROOT_URL + 'assets/v3w/cm_cut_bg.webp');   // 만화 컷 바탕은 첫 컷에 바로 보이게 미리
   /* 동화 id = 폴더 이름 (tales/<id>/index.html) */
   /* thumbs.js 캐시 버전: index.html 의 thumbs.js?v= 와 같이 올린다 */
-  const THUMBS_V = '20261022e';
+  const THUMBS_V = '20261216xt1';
   const taleId = () => { const m = location.pathname.match(/\/tales\/([^/]+)\//); return m ? decodeURIComponent(m[1]) : ''; };
   /* 읽어 주기 단추의 펼친 책 (종이 두 장) */
   /* 단추 그림은 앱 UI 생성 그림(assets/ui/*.webp)을 쓴다(2026-10-29 사용자 지시: SVG 그림 → 이미지) */
@@ -2413,7 +2413,7 @@ const Tale = (() => {
     if (typeof STICKERS !== 'undefined') return Promise.resolve();
     return new Promise(res => {
       const sc = document.createElement('script');
-      sc.src = ROOT_URL + 'tales/stickers.js?v=20261128xst1';
+      sc.src = ROOT_URL + 'tales/stickers.js?v=20261216xt1';
       sc.onload = sc.onerror = () => res();
       document.head.appendChild(sc);
       setTimeout(res, 2500);
@@ -2519,7 +2519,7 @@ const Tale = (() => {
     /* 보상 말(퍼즐 조각·스티커·종이별)은 홈과 같은 Lily 녹음(home_narration_el.js)을 받아 합친다. 녹음이 없으면 브라우저 말하기(TTS)라 감정 없이 들렸다 (2026-10-29) */
     const rewardClips = (async () => {
       try {
-        const m = new Function((await (await fetch(ROOT_URL + 'home_narration_el.js?v=20261031fs2')).text()) + '; return [NARRATION_CLIPS, NARRATION_CLIPS_EN];')();
+        const m = new Function((await (await fetch(ROOT_URL + 'home_narration_el.js?v=20261216xt1')).text()) + '; return [NARRATION_CLIPS, NARRATION_CLIPS_EN];')();
         if (typeof NARRATION_CLIPS === 'undefined') window.NARRATION_CLIPS = {};
         ['퍼즐 조각을 받았어요!', '그림이 완성됐어요!', '동화 스티커를 받았어요!', '스티커를 받았어요!', '별 조각 하나 받았어요!', '별이 완성됐어요! 동화를 하나 열 수 있어요'].forEach(ko => {
           if (m[0][ko] && !NARRATION_CLIPS[ko]) NARRATION_CLIPS[ko] = ROOT_URL + m[0][ko];
