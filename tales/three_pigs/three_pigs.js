@@ -562,7 +562,7 @@
     })();
     /* 늑대 장면(짚 집·나무 집에 늑대가 옴, 벽돌 집 밖, 굴뚝)은 살금살금 변주(el_wolf_goats_tense, 늑대와 일곱 마리 아기 염소와 같은 곡). 놀이는 장면 카드 이름, 읽어 주기는 set 배경 키로 고른다
        (읽어 주기 strawlot·woodlot 는 처음은 집 짓기, 두 번째가 늑대 장면) */
-    { const TENSE = ['후~ 짚 집', '후~ 나무 집', '쿵쿵쿵!', '보글보글'], sc1 = T.sceneCard;
+    { const TENSE = ['늑대와 짚 집', '늑대와 나무 집', '쿵쿵쿵!', '보글보글'], sc1 = T.sceneCard;
       if (!T.reading()) T.sceneCard = function (label, ...a) { try { BGK.to(TENSE.includes(label) ? 'el_wolf_goats_tense' : BGK.main); } catch (e) { /* 무시 */ } return sc1.call(this, label, ...a); }; }
     if (READ_ACTS && READ_ACTS.set) { const set0 = READ_ACTS.set, seen = {}; READ_ACTS.set = function (k) { try { seen[k] = (seen[k] || 0) + 1; const t = k === 'brick_out' || k === 'chimney' || ((k === 'strawlot' || k === 'woodlot') && seen[k] > 1); BGK.to(t ? 'el_wolf_goats_tense' : BGK.main); } catch (e) { /* 무시 */ } return set0.apply(this, arguments); }; }
     if (T.reading() && READ_ACTS && READ_ACTS._line) { const say0 = T.say; T.say = function (t, o) { try { READ_ACTS._line(String(t)); } catch (e) { /* 시점이 틀려도 낭독은 그대로 */ } return say0.call(this, t, o); }; } // 줄마다 읽기 직전에 세로 시점
@@ -811,10 +811,10 @@
       if (stopX) pg.forEach((p, i) => setTimeout(() => p.hop(16, 280), i * 120));
       await say(lines[3]);
     }
-    await blow({ label: '후~ 짚 집', bgKey: 'strawlot', houseKey: 'house_straw', ruinKey: 'house_straw_ruin', cutKey: 'cut_strawhat', pigKeys: ['pig1_base'], arrive: '첫째는 짚 집에서 놀고 있었어요.',
+    await blow({ label: '늑대와 짚 집', bgKey: 'strawlot', houseKey: 'house_straw', ruinKey: 'house_straw_ruin', cutKey: 'cut_strawhat', pigKeys: ['pig1_base'], arrive: '첫째는 짚 집에서 놀고 있었어요.',
       lines: ['그때 배고픈 늑대가 킁킁 냄새를 맡으며 왔어요. "아기 돼지야, 문 열어라!"', '첫째가 말했어요. "싫어요, 싫어요!" 늑대가 말했어요. "그럼 후~ 불어서 날려 버릴 테야!"',
         '짚 집이 훨훨 날아가 버렸어요!', '첫째는 둘째네 집으로 달려갔어요.'] });
-    await blow({ label: '후~ 나무 집', bgKey: 'woodlot', houseKey: 'house_wood', ruinKey: 'house_wood_ruin', cutKey: 'cut_planks', pigKeys: ['pig1_base', 'pig2_base'], arrive: '첫째가 나무 집 안으로 후다닥 들어갔어요.',
+    await blow({ label: '늑대와 나무 집', bgKey: 'woodlot', houseKey: 'house_wood', ruinKey: 'house_wood_ruin', cutKey: 'cut_planks', pigKeys: ['pig1_base', 'pig2_base'], arrive: '첫째가 나무 집 안으로 후다닥 들어갔어요.',
       lines: ['늑대가 나무 집에도 왔어요. "아기 돼지야, 문 열어라!"', '첫째와 둘째가 말했어요. "싫어요, 싫어요!" 늑대가 말했어요. "그럼 후~ 후~ 불어 주지!"',
         '나무 집이 와르르 무너졌어요!', '두 형이 무너지는 집에서 뛰어나왔어요!'], stopX: 760 });
 

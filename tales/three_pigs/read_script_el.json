@@ -501,7 +501,7 @@
   },
   {
    "key": "R06_huff_straw",
-   "card": "후~ 짚 집",
+   "card": "늑대와 짚 집",
    "set": "strawlot",
    "enter": [
     "house:reveal:straw",
@@ -634,7 +634,7 @@
   },
   {
    "key": "R07_huff_wood",
-   "card": "후~ 나무 집",
+   "card": "늑대와 나무 집",
    "set": "woodlot",
    "enter": [
     "house:reveal:wood",

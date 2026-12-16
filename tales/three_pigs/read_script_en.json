@@ -476,7 +476,7 @@
   },
   {
    "key": "R06_huff_straw",
-   "card": "Huff! Straw House",
+   "card": "The Wolf and the Straw House",
    "set": "strawlot",
    "enter": [
     "house:reveal:straw",
@@ -600,7 +600,7 @@
   },
   {
    "key": "R07_huff_wood",
-   "card": "Huff! Wood House",
+   "card": "The Wolf and the Wood House",
    "set": "woodlot",
    "enter": [
     "house:reveal:wood",

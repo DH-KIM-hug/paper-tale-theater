@@ -256,8 +256,8 @@ const TEXT_EN = {
  "톡": "Tap",
  "튼튼한 집은 어떤 집일까요?": "Which house is the strongest?",
  "튼튼한 집은 하나씩 정성껏 쌓아서 만들어요!": "Strong houses are built carefully, one piece at a time!",
- "후~ 나무 집": "Huff! Wood house",
- "후~ 짚 집": "Huff! Straw house",
+ "늑대와 나무 집": "The wolf and the wood house",
+ "늑대와 짚 집": "The wolf and the straw house",
  "후~!": "Huff!",
  "후우~": "Whoosh~"
 };
