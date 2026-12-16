@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f3f1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>동화 제목 둘러보기 · 톡톡 동화극장</title>
+  <link rel="icon" href="../../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <header>
+    <div class="tools">
+      <h1><img src="../../../assets/icons/favicon-192.png" alt="">동화 제목 <small id="count"></small></h1>
+      <fieldset class="version">
+        <legend>비교 방식</legend>
+        <label><input type="radio" name="view" value="pair" checked>나란히</label>
+        <label><input type="radio" name="view" value="new">새 글씨</label>
+        <label><input type="radio" name="view" value="old">기존 글씨</label>
+      </fieldset>
+      <fieldset class="surface">
+        <legend>표지 그림</legend>
+        <label><input type="radio" name="surface" value="cover" checked>표지</label>
+        <label><input type="radio" name="surface" value="paper">글씨만</label>
+      </fieldset>
+      <fieldset class="language">
+        <legend>동화 언어</legend>
+        <label><input type="radio" name="lang" value="ko" checked>한국어</label>
+        <label lang="en"><input type="radio" name="lang" value="en">English</label>
+      </fieldset>
+    </div>
+    <div class="key" aria-hidden="true">
+      <div><span>기존 글씨</span><span>새 글씨</span></div>
+      <div><span>기존 글씨</span><span>새 글씨</span></div>
+      <div><span>기존 글씨</span><span>새 글씨</span></div>
+    </div>
+  </header>
+  <main id="shelf" aria-label="동화 표지를 누르면 크게 볼 수 있어요"></main>
+  <p hidden id="problem" role="alert"></p>
+  <noscript>표지를 비교하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+  <dialog id="detail" aria-labelledby="name">
+    <div class="reader">
+      <div class="detail-bar">
+        <h2 id="name"></h2>
+        <button id="close" autofocus aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m-14 0L19 5"/></svg></button>
+      </div>
+      <div id="spread"></div>
+      <div class="detail-bar">
+        <button id="previous" aria-label="앞 동화"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+        <output id="position"></output>
+        <button id="next" aria-label="다음 동화"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+        <div class="spacer"></div>
+        <button id="switchSurface"></button>
+        <button id="switchLang"></button>
+      </div>
+    </div>
+  </dialog>
+  <script src="../../../tales/catalog.js?v=20261216xt1"></script>
+  <script src="placement.js"></script>
+  <script src="type/paper.js"></script>
+  <script src="review.js"></script>
+</body>
+</html>
