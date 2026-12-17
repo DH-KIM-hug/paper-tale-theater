@@ -15,6 +15,7 @@
   --edge: clamp(12px, 3vw, 48px);
   --radius: clamp(8px, 1.1vw, 16px);
   --columns: 2;
+  --panels: 2;
   --single: 4;
   color-scheme: light;
   font: 500 16px/1.36 Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif;
@@ -26,8 +27,8 @@
 body, h1, h2, fieldset, button, figure { margin: 0 }
 body:has(dialog[open]) { overflow: hidden }
 button, fieldset { padding: 0; border: 0; background: none; font: inherit; color: inherit }
-button, label { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
-button:focus-visible, label:has(:focus-visible) { outline: 3px solid #147bbe; outline-offset: 3px }
+button, label, select { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+button:focus-visible, select:focus-visible, label:has(:focus-visible) { outline: 3px solid #147bbe; outline-offset: 3px }
 button:active { opacity: .82 }
 img { display: block; pointer-events: none; user-select: none; -webkit-user-drag: none }
 legend, input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
@@ -46,16 +47,33 @@ h1 small { color: var(--dim); font-size: 15px; font-weight: 600; letter-spacing:
 fieldset { min-width: 0; display: flex; background: #e4e6e8; padding: 3px; border-radius: 12px }
 label { display: grid; place-items: center; min-height: 38px; min-width: 53px; padding-inline: 14px; color: var(--dim); font-size: 15px; font-weight: 640; border-radius: 9px; white-space: nowrap }
 label:has(:checked) { background: #fff; color: var(--ink); box-shadow: 0 1px 3px #20273316 }
-.version label:has(:checked) { background: var(--accent); color: white }
+.version { position: relative }
+.version select {
+  display: block;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 660;
+  min-height: 44px;
+  border: none;
+  border-radius: 12px;
+  padding: 0 39px 0 16px;
+  background: var(--accent);
+  color: white;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.version svg { position: absolute; top: calc(50% - 8px); right: 13px; width: 16px; fill: none; stroke: white; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none }
 .key, main { display: grid; gap: var(--gap); grid-template-columns: repeat(var(--columns), minmax(0, 1fr)) }
 .key { font-size: 14px; color: var(--dim); font-weight: 650; padding-block: 2px 9px }
-.key div, .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pair-gap); text-align: center }
+.key div, .pair { display: grid; grid-template-columns: repeat(var(--panels), minmax(0, 1fr)); gap: var(--pair-gap); text-align: center }
 .key div span:last-child { color: var(--accent) }
 main { padding-block: 1px max(48px, env(safe-area-inset-bottom)); row-gap: calc(var(--gap) * .8) }
 main button { min-width: 0; border-radius: var(--radius); scroll-margin-block: 150px 20px }
-.key div:nth-child(3), body:not([data-view=pair]) .key { display: none }
-body:not([data-view=pair]) main { grid-template-columns: repeat(var(--single), minmax(0, 1fr)); gap: calc(var(--gap) * .6) }
-body:not([data-view=pair]) .pair { display: block }
+.key div:nth-child(3), body[data-panels="1"] .key { display: none }
+body[data-panels="1"] main { grid-template-columns: repeat(var(--single), minmax(0, 1fr)); gap: calc(var(--gap) * .6) }
+body[data-panels="1"] .pair { display: block }
+body[data-panels="3"] { --columns: 1; --panels: 3 }
+body[data-panels="3"] .key div:nth-child(n+2) { display: none }
 .picture {
   display: block;
   position: relative;
@@ -109,9 +127,13 @@ h2 { font-size: clamp(18px, 1.7vw, 25px); line-height: 1.25; text-wrap: balance 
 .detail-bar button svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round }
 .spacer { flex: 1 }
 #position { font-size: 15px; min-width: 55px; text-align: center; font-variant-numeric: tabular-nums }
-#spread { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center }
+#spread { display: grid; grid-template-columns: repeat(var(--panels), minmax(0, 1fr)); gap: 12px; text-align: center }
 figcaption { font-size: 15px; margin-block: 7px 15px; font-weight: 650; color: var(--dim) }
 figure:last-child figcaption { color: var(--accent) }
+@media (min-width: 1100px) {
+  body[data-panels="3"] { --columns: 2 }
+  body[data-panels="3"] .key div:nth-child(2) { display: grid }
+}
 @media (min-width: 1460px) {
   :root { --columns: 3; --single: 6 }
   .key div:nth-child(3) { display: grid }
@@ -128,16 +150,15 @@ figure:last-child figcaption { color: var(--accent) }
   .language { order: 2 }
   .version { order: 3; margin-right: auto }
   .surface { order: 4 }
-  .tools h1 { flex: 1 0 53% }
-}
-@media (max-width: 745px) {
+  .version select { font-size: 14px; padding-inline: 13px 33px }
+  .version svg { right: 10px }
   :root { --columns: 1; --single: 2; --edge: 12px; --gap: 15px }
   .key div:nth-child(2) { display: none }
   .key { font-size: 13px; padding-block: 0 7px }
   label { min-width: 40px; padding-inline: clamp(7px, 2.2vw, 12px); font-size: 14px }
   h1 small { font-size: 13px }
   h1 img { width: 29px; height: 29px }
-  .tools h1 { flex-basis: 46% }
+  .tools h1 { flex: 1 0 46% }
   .detail-bar { gap: 4px }
   .detail-bar button { padding-inline: 7px; font-size: 14px }
   #position { min-width: 46px; font-size: 13px }
@@ -145,6 +166,8 @@ figure:last-child figcaption { color: var(--accent) }
 @media (max-aspect-ratio: 4 / 5) {
   dialog { width: min(96vw, calc((96dvh - 155px) * .66)); min-width: min(96vw, 338px); border-radius: 16px }
   body[data-surface=cover] #spread .picture { width: min(100%, calc((96dvh - 190px) * .666)); margin-inline: auto }
+  body[data-panels="3"] #spread .picture { width: min(100%, calc((96dvh - 220px) * .444)); margin-inline: auto }
+  body[data-panels="3"][data-surface=paper] #spread .picture { width: min(100%, calc((96dvh - 220px) * .7)) }
   #spread { grid-template-columns: 1fr; gap: 0 }
   figcaption { font-size: 13px; margin-block: 3px 7px }
   .reader { padding: 8px 9px 10px }
@@ -155,6 +178,7 @@ figure:last-child figcaption { color: var(--accent) }
   .tools h1 { flex: 0 1 auto; font-size: 17px; margin-right: auto }
   h1 img, h1 small { display: none }
   .language, .version, .surface { order: initial; margin: 0 }
+  .version select { min-height: 40px; font-size: 13px }
   label { padding-inline: 7px; min-height: 34px; font-size: 13px }
   dialog { width: min(97vw, calc((96dvh - 115px) * 2.62)); border-radius: 13px }
   .reader { padding: 4px 10px }
@@ -168,5 +192,6 @@ figure:last-child figcaption { color: var(--accent) }
 @media (max-width: 360px) {
   h1 { font-size: 17px }
   h1 small { display: none }
+  .version select { font-size: 13px }
   label { padding-inline: 6px; font-size: 13px }
 }
