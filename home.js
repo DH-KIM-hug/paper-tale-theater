@@ -176,9 +176,10 @@
   const PIC2L = new Set(window.THUMBS2L || []);
   const PIC = new Set(window.THUMBS || []);
   const TILE = new Set(window.TILES || []);
-  const CARD = new Set(window.CARDS || []), CARD_EN = new Set(window.CARDS_EN || []);   // 새 카드 썸네일 + 동화별 레터링(assets/thumbs/<id>_card · _lt, post_thumb2.py, 2026-10-31)
+  const CARD = new Set(window.CARDS || []), CARD_EN = new Set(window.CARDS_EN || []);   // 카드 그림과 기본 레터링 목록
   const BAN = new Set(window.BANNERS || []), TTL = new Set(window.TITLES || []), TTL_EN = new Set(window.TITLES_EN || []);   // 맨 위 배너 그림 · 제목 레터링 (assets/banner, post_banner.py)
   const ltOn = id => CARD.has(id) && (lang === 'ko' || CARD_EN.has(id));
+  const lettering = id => PTLettering.src(id, lang === 'en');
   const imgAttrs = 'class="art" alt="" loading="lazy" decoding="async"';
   const imgNow = 'class="art" alt="" decoding="async"';   // 배너 큰 그림은 바로 받는다
 
@@ -234,7 +235,11 @@
     // 밝은 종이 한 가지만 쓴다 (다크 모드 없음). 밝은 판이 없으면 남색 판이라도
     /* 새 카드: 위쪽을 비워 그린 그림 + 동화별 레터링(영어 모드는 영어 레터링이 있을 때만, 없으면 아래 글자 제목) */
     const ia = big ? imgNow : imgAttrs;
-    if (CARD.has(t.id)) return `<span class="thumb full tile card2"><img ${ia} src="${coverOf(t.id, `assets/thumbs/${t.id}_card.webp?v=c2`)}">${ltOn(t.id) ? `<img class="lt" src="assets/thumbs/${t.id}_lt${lang === 'en' ? '_en' : ''}.webp?v=c2" alt="" aria-hidden="true" draggable="false"${big ? '' : ' loading="lazy"'} decoding="async">` : ''}${plug}</span>`;
+    if (CARD.has(t.id)) {
+      const lt = ltOn(t.id) && lettering(t.id);
+      const title = lt ? `<img class="lt" src="${lt}" style="${PTLettering.cardStyle(lt)}" alt="" aria-hidden="true" draggable="false"${big ? '' : ' loading="lazy"'} decoding="async">` : '';
+      return `<span class="thumb full tile card2"><img ${ia} src="${coverOf(t.id, `assets/thumbs/${t.id}_card.webp?v=c2`)}">${title}${plug}</span>`;
+    }
     if (TILE.has(t.id)) return `<span class="thumb full tile"><img ${ia} src="${coverOf(t.id, `assets/thumbs/${t.id}_tile.webp`)}">${plug}</span>`;
     const dk = PIC2.has(t.id), lt = PIC2L.has(t.id), base = `assets/thumbs/${t.id}`;
     if (lt || dk) return `<span class="thumb full"><img ${ia} src="${base}${lt ? '_light' : ''}.webp">${plug}</span>`;
@@ -313,10 +318,15 @@
      제목은 60ms 늦게 16px 이동하며 바뀐다. 움직임 줄이기 = 160ms 크로스페이드 */
   let heroLock = 0;
   /* 배너 제목도 카드와 같은 동화별 콘셉트 레터링(2026-10-31 사용자). 없으면 옛 흰 레터링, 그것도 없으면 글자 */
-  const heroTitleHTML = t => ltOn(t.id)
-    ? `<img class="hero-tl lt2" src="assets/thumbs/${t.id}_lt${lang === 'en' ? '_en' : ''}.webp?v=c2" alt="${shown(t).title}" draggable="false" decoding="async">`
-    : (lang === 'en' ? TTL_EN : TTL).has(t.id)   // 영어 모드는 영어 레터링(<id>_title_en.webp, 2026-10-31)
-    ? `<img class="hero-tl" src="assets/banner/${t.id}_title${lang === 'en' ? '_en' : ''}.webp" alt="${shown(t).title}" draggable="false" decoding="async">` : shown(t).title;
+  function heroTitleHTML(t) {
+    const title = shown(t).title;
+    if (ltOn(t.id)) {
+      const src = lettering(t.id);
+      return `<img class="hero-tl lt2 ${PTLettering.bannerClass(src)}" src="${src}" alt="${title}" draggable="false" decoding="async">`;
+    }
+    if (!(lang === 'en' ? TTL_EN : TTL).has(t.id)) return title;
+    return `<img class="hero-tl" src="assets/banner/${t.id}_title${lang === 'en' ? '_en' : ''}.webp" alt="${title}" draggable="false" decoding="async">`;
+  }
   function renderHero() {
     const hero = $('#hero');
     hero.hidden = heroList.length === 0;
@@ -574,7 +584,7 @@
     const id = card.dataset.id, m = (card.getAttribute('href') || '').match(/tales\/([^/]+)\//);
     if (!id || !m || !(window.THUMBSKEY || []).includes(id)) return null;
     const pt = innerHeight > innerWidth, abs = u => new URL(u, location.href).href;
-    return { seq: START_SEQ, board: (window.BACKACCENT || {})[id] || '', id, folder: m[1], art: abs(coverOf(id, `assets/thumbs/${id}_key_${pt ? 'tall' : 'wide'}.webp`)), lt: abs(`assets/thumbs/${id}_lt${lang === 'en' ? '_en' : ''}.webp?v=c2`) };
+    return { seq: START_SEQ, board: (window.BACKACCENT || {})[id] || '', id, folder: m[1], art: abs(coverOf(id, `assets/thumbs/${id}_key_${pt ? 'tall' : 'wide'}.webp`)), lt: abs(lettering(id)) };
   }
   const b2Give = (h, ltAr) => { try { sessionStorage.setItem('startSeqHandoff', JSON.stringify({ ...h, ltAr, t: Date.now() })); } catch (e) { /* 넘겨주지 못하면 동화 쪽은 지금 시작 화면 */ } };
   async function openBook2(card, h, go) {

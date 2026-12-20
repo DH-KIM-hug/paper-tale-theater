@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>이야기를 담은 글씨 · 톡톡 동화극장</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="shelf.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  </svg>
+  <header>
+    <div class="mast">
+      <svg class="book" width="38" height="32" viewBox="0 0 38 32" aria-hidden="true">
+        <path fill="#21483d" d="M1 6Q9 3 19 9Q29 3 37 6V29Q28 26 19 31Q10 26 1 29Z"/>
+        <path fill="#d4a057" d="M4 1Q13 2 18 8V28Q12 23 4 23Z"/>
+        <path fill="#c7472f" d="M34 1Q25 2 20 8V28Q26 23 34 23Z"/>
+      </svg>
+      <h1>이야기를 담은 글씨</h1>
+    </div>
+    <nav aria-label="보기 방식">
+      <button data-view="new" aria-pressed="true">새 표지</button>
+      <button data-view="pair" aria-pressed="false">나란히</button>
+      <button data-view="shelf" aria-pressed="false">책장 크기</button>
+      <button data-view="ink" aria-pressed="false">글씨만</button>
+    </nav>
+    <div class="actions">
+      <button id="filter" aria-pressed="false"><svg aria-hidden="true"><use href="#bookmark"/></svg>다시 볼 책 <span id="count">0</span></button>
+      <select id="find" aria-label="책 바로 찾기"><option value="">책 찾기</option></select>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <p id="summary" aria-live="polite"></p>
+      <button id="copy" hidden>책 목록 복사</button>
+    </div>
+    <div id="rows"></div>
+    <noscript>브라우저에서 자바스크립트를 켜면 표지 글씨를 비교할 수 있어요.</noscript>
+  </main>
+  <footer><span>톡톡 동화극장</span><button id="top">맨 위로 ↑</button></footer>
+  <dialog aria-labelledby="detail">
+    <div class="bar">
+      <h2 id="detail"></h2>
+      <button id="keep" aria-pressed="false" aria-label="다시 볼 책에 표시"><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <button id="close" aria-label="닫기" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+    </div>
+    <div id="preview"></div>
+    <div class="bar controls">
+      <button id="back" aria-label="이전 책"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+      <div class="versions" role="group" aria-label="표지 비교">
+        <button data-kind="old">기존 표지</button><button data-kind="new">새 표지</button><button data-kind="ink">글씨만</button>
+      </div>
+      <button id="next" aria-label="다음 책"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+    </div>
+    <p id="note" aria-live="polite"></p>
+  </dialog>
+  <script src="../../../../engine/lettering.js"></script>
+  <script src="books.js"></script>
+  <script src="shelf.js"></script>
+</body>
+</html>

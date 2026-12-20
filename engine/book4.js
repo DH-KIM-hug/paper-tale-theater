@@ -65,7 +65,9 @@ window.PTBook = (() => {
     board = board || '#A93B32';
     const root = document.createElement('div'); root.id = id;
     root.style.cssText = `position:fixed;left:0;top:0;width:100%;height:100%;z-index:${z};overflow:hidden;touch-action:none;-webkit-tap-highlight-color:transparent;${bg ? 'background:' + PAPER : 'pointer-events:none'}`;
-    const ltCard = coverLt ? `<img alt="" draggable="false" decoding="sync" src="${coverLt}" style="position:absolute;left:50%;top:3%;max-width:84%;max-height:36%;width:auto;height:auto;transform:translateX(-50%)">` : '';
+    const placement = window.PTLettering ? PTLettering.cardStyle(coverLt) : 'left:50%;top:3%;max-width:84%;max-height:36%;';
+    const paper = window.PTLettering ? PTLettering.paperStyle(lt) : '';
+    const ltCard = coverLt ? `<img alt="" draggable="false" decoding="sync" src="${coverLt}" style="position:absolute;${placement}width:auto;height:auto;transform:translateX(-50%)">` : '';
     root.innerHTML = `<i class="drop" style="position:absolute;border-radius:6px"></i>
       <i class="bd" style="position:absolute;background:${board};border-radius:0 4px 4px 0"></i>
       <i class="er" style="position:absolute;background:${EDGE('90deg')};box-shadow:inset 1px 0 0 rgba(${SH},.18)"></i>
@@ -74,7 +76,7 @@ window.PTBook = (() => {
       <i class="tc" style="position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none;background:linear-gradient(90deg,rgba(${SH},.42),rgba(${SH},.12) 60%,rgba(${SH},.04))"></i>
       <div class="tp" style="position:absolute;overflow:hidden;background:${LEAF};box-shadow:inset 0 0 0 1px rgba(${SH},.1)">
         ${key ? `<img class="tk" alt="" draggable="false" decoding="sync" src="${key}" style="position:absolute;object-fit:contain;-webkit-mask:${MASK};-webkit-mask-composite:source-in;mask:${MASK};mask-composite:intersect">` : ''}
-        <img class="tl" alt="" draggable="false" decoding="sync" src="${lt}" style="position:absolute;object-fit:contain">
+        <img class="tl" alt="" draggable="false" decoding="sync" src="${lt}" style="position:absolute;object-fit:contain;${paper}">
         <i class="gt" style="position:absolute;left:0;top:0;bottom:0;width:5%;background:linear-gradient(90deg,rgba(${SH},.18),rgba(${SH},0))"></i>
         <i class="lf" style="position:absolute;inset:0;background:rgb(${SH});opacity:0"></i>
         <i class="cast" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(${SH},.45),rgba(${SH},0) 70%);opacity:0"></i></div>

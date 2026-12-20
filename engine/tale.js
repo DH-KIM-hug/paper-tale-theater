@@ -1155,7 +1155,7 @@ const Tale = (() => {
       if (cover === 'handoff') {
         const g = b2Geo(W, H, ltAr);
         cv.innerHTML = `<img alt="" draggable="false" decoding="sync" src="${art}" style="${b2Box(g.art, `object-fit:contain;-webkit-mask:${B2_MASK};-webkit-mask-composite:source-in;mask:${B2_MASK};mask-composite:intersect`)}">`
-          + `<img alt="" draggable="false" decoding="sync" src="${lt}" style="${b2Box(g.lt, 'object-fit:contain')}">`;
+          + `<img alt="" draggable="false" decoding="sync" src="${lt}" style="${b2Box(g.lt, 'object-fit:contain;' + titleOnPaper(lt))}">`;
       } else {   // 시작 화면을 그대로 표지로(단추·집 아이콘은 숨김 — 8판과 같은 asCover)
         ss = $('#startScreen'); ssHome = ss.parentNode; ssNext = ss.nextSibling;
         ss.classList.add('asCover'); cv.appendChild(ss);
@@ -1241,7 +1241,7 @@ const Tale = (() => {
     // 제목 쪽 레터링: 다 다가갔을 때 실제로 보이는 화면(W×H, 쪽 가운데)에 맞춘 크기 — 세로 화면은 쪽 양옆이 잘리므로 쪽 폭이 아니라 화면 폭 기준
     const g = b2Geo(VW, VH, ltAr), th = Math.min(H * .42, W * .74 / ltAr), tw = th * ltAr;
     const coverHTML = `<img alt="" draggable="false" decoding="sync" src="${art}" style="${b2Box(g.art, `object-fit:contain;-webkit-mask:${B2_MASK};-webkit-mask-composite:source-in;mask:${B2_MASK};mask-composite:intersect`)}">`
-      + `<img alt="" draggable="false" decoding="sync" src="${lt}" style="${b2Box(g.lt, 'object-fit:contain')}">`;
+      + `<img alt="" draggable="false" decoding="sync" src="${lt}" style="${b2Box(g.lt, 'object-fit:contain;' + titleOnPaper(lt))}">`;
     const titleHTML = `<img alt="" draggable="false" decoding="sync" src="${lt}" style="${b2Box({ x: (VW - tw) / 2, y: VH / 2 - H * .02 - th / 2, w: tw, h: th }, 'object-fit:contain')}">`;
     const lines = (x, y, w, h, vert) => [.2, .38, .55, .72, .88].map(f => vert
       ? `<rect x="${(x + w * f).toFixed(1)}" y="${y}" width="1" height="${h}" fill="${LINE}"/>` : `<rect x="${x}" y="${(y + h * f).toFixed(1)}" width="${w}" height="1" fill="${LINE}"/>`).join('');
@@ -1857,6 +1857,11 @@ const Tale = (() => {
   /* 동화 id = 폴더 이름 (tales/<id>/index.html) */
   /* thumbs.js 캐시 버전: index.html 의 thumbs.js?v= 와 같이 올린다 */
   const THUMBS_V = '20261216xt1';
+  const titleOnPaper = url => window.PTLettering ? PTLettering.paperStyle(url) : '';
+  const titleImage = () => {
+    const id = taleId(), en = englishOn();
+    return ROOT_URL + (window.PTLettering ? PTLettering.src(id, en) : `assets/thumbs/${id}_lt${en ? '_en' : ''}.webp?v=c2`);
+  };
   const taleId = () => { const m = location.pathname.match(/\/tales\/([^/]+)\//); return m ? decodeURIComponent(m[1]) : ''; };
   /* 읽어 주기 단추의 펼친 책 (종이 두 장) */
   /* 단추 그림은 앱 UI 생성 그림(assets/ui/*.webp)을 쓴다(2026-10-29 사용자 지시: SVG 그림 → 이미지) */
@@ -2150,7 +2155,13 @@ const Tale = (() => {
     if (hint) { if (hintSeen) hint.classList.add('gone'); hint.onpointerdown = e => { e.stopPropagation(); hint.classList.add('gone'); }; setTimeout(() => hint.classList.add('gone'), 6000); }
     /* 세로 휴대폰: 무대 위에 동화 레터링(홈 카드와 같은 그림), 아래에 대사(2026-10-31 사용자). CSS 가 세로일 때만 보인다 */
     const ptT = $('#ptTitle');
-    if (ptT && taleId()) { const im = new Image(); im.alt = ''; im.draggable = false; im.onload = () => { ptT.appendChild(im); document.body.classList.add('pt-title'); }; im.src = ROOT_URL + 'assets/thumbs/' + taleId() + '_lt' + (englishOn() ? '_en' : '') + '.webp?v=c2'; } cam = $('#cam'); bgL = $('#bgL'); world = $('#world'); fxL = $('#fxL'); handEl = $('#hand');
+    if (ptT && taleId()) {
+      const im = new Image(), src = titleImage();
+      im.alt = ''; im.draggable = false; im.style.cssText = titleOnPaper(src);
+      im.onload = () => { ptT.appendChild(im); document.body.classList.add('pt-title'); };
+      im.src = src;
+    }
+    cam = $('#cam'); bgL = $('#bgL'); world = $('#world'); fxL = $('#fxL'); handEl = $('#hand');
     /* 세로 휴대폰 바탕(2026-10-31 사용자 '가'): 지금 장면 배경 그림을 크게·흐리게 깔아 위 레터링·아래 대사 자리까지 장면 색으로 잇는다 */
     { const back = document.createElement('div'); back.id = 'ptBack'; back.setAttribute('aria-hidden', 'true'); document.body.prepend(back);
       let last = '';
@@ -2205,7 +2216,7 @@ const Tale = (() => {
         const sq = startSeq();
         if (sq) {   // 2판: 시작 화면 표지 → 제목 쪽 → 첫 장면 (책장 4장·물러남 없음). 3판: 시작 화면이 걷히고 책 한 권이 내려앉아 열린다
           const li = $('#startScreen .ttl-lt'), ar = li && li.naturalWidth ? li.naturalWidth / li.naturalHeight : 1.5;
-          const ltU = ROOT_URL + 'assets/thumbs/' + taleId() + '_lt' + (englishOn() ? '_en' : '') + '.webp?v=c2', ki = $('#startScreen .keyimg');
+          const ltU = titleImage(), ki = $('#startScreen .keyimg');
           if ((sq === 'book3' || sq === 'book4') && ki && ki.getAttribute('src')) { b3Make({ art: ki.currentSrc || ki.src, lt: ltU, ltAr: ar }); $('#startScreen').hidden = true; b2.flipCover(); }
           else b2Make({ cover: 'start', lt: ltU, ltAr: ar }).flipCover();
           b2.arm();
@@ -2262,9 +2273,9 @@ const Tale = (() => {
     /* 시작 화면 제목 = 홈 배너와 같은 제목 레터링(assets/banner/<id>_title.webp, 흰 글자 — 2026-10-30 사용자).
        글자 모양만 빌려 오고 색은 시작 화면 글자색(--let-top·--let-bot, 키아트에 따라 크림 또는 갈색)으로 칠한다. 그림이 없으면 글자 그대로 */
     if (taleId()) {   // 영어 모드는 영어 레터링(_title_en, 2026-10-31). 그림이 없으면 글자 그대로
-      /* 2026-10-31 사용자: 홈 카드·배너와 같은 동화별 색지 레터링(assets/thumbs/<id>_lt(_en).webp)을 색 그대로 얹는다. 없으면 옛 흰 레터링 */
+      /* 카드와 같은 제목 그림을 쓴다. 불러오지 못하면 예전 흰 레터링을 쓴다. */
       const h = $('#startScreen .ttl'), en = englishOn() ? '_en' : '';
-      const lt = ROOT_URL + 'assets/thumbs/' + taleId() + '_lt' + en + '.webp?v=c2', src = ROOT_URL + 'assets/banner/' + taleId() + (en ? '_title_en' : '_title') + '.webp';
+      const lt = titleImage(), src = ROOT_URL + 'assets/banner/' + taleId() + (en ? '_title_en' : '_title') + '.webp';
       const old = () => { const im = new Image(); im.onload = () => {
         const ar = im.naturalWidth / im.naturalHeight;
         h.classList.add('art');
@@ -2273,7 +2284,7 @@ const Tale = (() => {
       if (h) { const im = new Image(); im.onload = () => {
         const ar = im.naturalWidth / im.naturalHeight;
         h.classList.add('art', 'art2');
-        h.innerHTML = `<img class="ttl-lt" src="${lt}" alt="" draggable="false" style="--ar:${ar.toFixed(3)};--th:${ar < 2.2 ? 3.2 : 2.3}em">`;
+        h.innerHTML = `<img class="ttl-lt" src="${lt}" alt="" draggable="false" style="--ar:${ar.toFixed(3)};--th:${ar < 2.2 ? 3.2 : 2.3}em;${titleOnPaper(lt)}">`;
       }; im.onerror = old; im.src = lt; }
     }
     /* 시작 화면: 제목을 톡 하면 한 번 읽어 준다 (홈 제목 녹음이 있으면 그 목소리, 없으면 브라우저 말하기) */
