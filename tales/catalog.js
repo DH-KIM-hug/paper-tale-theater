@@ -195,7 +195,7 @@ const TALES = (() => {
 
   /* ───────── 계획된 동화 (TALES_PLAN_2) ───────── */
   { id: 'three_pigs', title: '아기 돼지 삼형제', origin: 'world', also: ['animal'], skills: ['count', 'order', 'size'], ready: true, read: true, readEn: true, readMin: 7,
-    line: '짚 집, 나무 집, 벽돌 집. 벽돌을 톡톡 쌓아 막내 집을 지켜요.',
+    line: '짚으로 만든 집, 나무 집, 벽돌 집. 벽돌을 톡톡 쌓아 막내 집을 지켜요.',
     en: { title: 'The Three Little Pigs', line: 'A straw house, a wood house, a brick house. Stack the bricks tap by tap to keep the youngest pig safe.' },
     art: `<rect width="160" height="110" fill="${c.cr}"/>
       <g class="pc"><rect y="88" width="160" height="22" fill="${c.lf}"/>
