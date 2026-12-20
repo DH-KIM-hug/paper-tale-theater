@@ -1,11 +1,14 @@
 // 2026-11-24 사용자 결정: 새 창작 동화가 추가되면 자격 있는 계정(모든 동화 열기 구매, 변경권을 사거나 받은 적 있음)은
 // 그 새 동화에만 변경권 없이 이름 설정 1번. 첫 추가작인 「산타 할아버지가 선물 준대!」의 실제 B 자리로 검사한다.
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+// 2026-12-20: xmas_tree 는 내년으로 미뤄 출시 전 목록(UNRELEASED_TALES)에 있다. 규칙 시험은 그 목록을 비워(_setUnreleased([])) 돌리고,
+// 숨긴 상태는 맨 아래 describe 에서 따로 시험한다.
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { makeEnv, newAccount } from './helpers/kv.js';
 import { goodPayload, makeChain, signTransaction } from './helpers/pki.js';
 
 import { handle } from '../src/app.js';
 import { NAME_LINES } from '../src/name_lines.js';
+import { _setUnreleased, UNRELEASED_TALES } from '../src/name.js';
 
 const NOW = Date.UTC(2026, 11, 1, 12);
 const ALL = ['kkultteok', 'red_car', 'unicorn', 'witch_candy', 'xmas_tree'];
@@ -30,6 +33,8 @@ const quota = async (env, a, deps) => (await raw(env, 'GET', '/v1/name/quota', {
 const LINE = { tale: 'xmas_tree', id: NAME_LINES.xmas_tree[0].id, lang: 'ko', names: { B: '서아' } };
 
 describe('새 창작 동화 무료 설정 1번(2026-11-24, xmas_tree)', () => {
+  beforeAll(() => _setUnreleased([]));   // 출시한 것처럼
+  afterAll(() => _setUnreleased());
   it('구매자: 변경권 없이 새 동화만 한 번, 같은 동화 두 번째와 출시 동화는 402', async () => {
     const { env, clock, deps } = setup();
     const a = await newAccount(env, deps);
@@ -117,5 +122,45 @@ describe('새 창작 동화 무료 설정 1번(2026-11-24, xmas_tree)', () => {
     const code = (await raw(env, 'POST', '/v1/link/create', { auth: a, body: {}, deps })).json.code;
     const m = (await raw(env, 'POST', '/v1/link/redeem', { auth: b, body: { code }, deps })).json;
     expect((await quota(env, { accountId: m.accountId, token: m.token }, deps)).newFree).toEqual([]);
+  });
+});
+
+// 2026-12-20 사용자 결정: 내년 크리스마스까지 xmas_tree 를 이름 대상에서 뺀다(name_lines.js 데이터는 그대로)
+describe('출시 전 동화는 이름 대상이 아니다(2026-12-20, xmas_tree)', () => {
+  const LAUNCH = ALL.filter((t) => t !== 'xmas_tree');
+  const preview = (env, a, deps) => raw(env, 'POST', '/v1/name/line', { auth: a, body: { preview: true, ...LINE }, deps });
+  it('기본 목록에 xmas_tree 가 있다', () => {
+    expect(UNRELEASED_TALES).toEqual(['xmas_tree']);
+  });
+  it('자격 계정도 quota newFree 가 비고, xmas_tree 실행·미리 듣기는 400, 카탈로그에도 없다', async () => {
+    const { env, deps } = setup();
+    const a = await newAccount(env, deps);
+    edit(env, a, (r) => { r.state.owned = true; r.name = { first: [], tickets: 0, eligible: true, covered: [...LAUNCH] }; });
+    expect(await quota(env, a, deps)).toMatchObject({ tickets: 0, newFree: [] });
+    const r = await run(env, a, deps, { tale: 'xmas_tree' });
+    expect(r.status).toBe(400);
+    expect((await preview(env, a, deps)).status).toBe(400);
+    const cat = (await raw(env, 'GET', '/v1/name/catalog', { auth: a, deps })).json;
+    expect(Object.keys(cat.tales)).not.toContain('xmas_tree');
+    expect(Object.keys(cat.tales)).toEqual(expect.arrayContaining([...LAUNCH, 'home']));
+  });
+  it('변경권 실행은 출시 네 편 + home 만, covered 에 xmas_tree 가 들어가지 않는다 → 내년에 켜면 무료 설정 1번', async () => {
+    const { env, deps } = setup();
+    const a = await newAccount(env, deps);
+    edit(env, a, (r) => { r.state.owned = true; r.name = { first: [], tickets: 1, eligible: true }; });
+    const t = await run(env, a, deps, { ticket: true });
+    expect(t.json.tales).toEqual([...LAUNCH, 'home']);
+    expect((await run(env, a, deps, { tale: 'xmas_tree' })).status).toBe(400);
+    const rec = JSON.parse(env.ACCOUNTS.map.get('acct:' + a.accountId));
+    expect(rec.name.covered).not.toContain('xmas_tree');
+    _setUnreleased([]);
+    try { expect((await quota(env, a, deps)).newFree).toEqual(['xmas_tree']); } finally { _setUnreleased(); }
+  });
+  it('예전 서버가 만든 실행에 xmas_tree 가 들어 있어도 그 줄은 받지 않는다', async () => {
+    const { env, deps } = setup();
+    const a = await newAccount(env, deps);
+    edit(env, a, (r) => { r.state.owned = true; r.name = { first: [], tickets: 0, eligible: true, covered: [...ALL], run: { id: 'x'.repeat(22), tales: [...ALL, 'home'], exp: NOW + 3600 * 1000, kind: 'ticket' } }; });
+    expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body: { runId: 'x'.repeat(22), ...LINE }, deps })).status).toBe(400);
+    expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body: { runId: 'x'.repeat(22), tale: 'unicorn', id: NAME_LINES.unicorn[0].id, lang: 'ko', names: { A: '서아' } }, deps })).status).toBe(200);
   });
 });

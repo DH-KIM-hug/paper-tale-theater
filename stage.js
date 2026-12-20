@@ -78,6 +78,7 @@
   }).forEach(([v, ks]) => ks.split(' ').forEach(k => { if (k) SCALE[k] = +v; }));
   function info(key) {
     const i = key.indexOf('.'), tale = key.slice(0, i), k = key.slice(i + 1);
+    if (typeof TALES !== 'undefined' && !TALES.some(t => t.id === tale)) return null;   // 출시를 미룬 동화(catalog hidden)의 스티커는 꾸미기 판에도 안 보인다(2026-12-20)
     const set = (typeof STICKERS !== 'undefined' && STICKERS[tale]) || [];
     const c = set.find(x => x.k === k);
     /* 사탕 마녀 아이 스티커는 주인공 모습에 맞춘 그림(Names.artSrc, 2026-11-24) */

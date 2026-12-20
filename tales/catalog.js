@@ -17,6 +17,10 @@
      read    true  = 읽어 주기(잠자리 탭)가 준비된 동화: tales/<id>/read_script_el.json + read_narration_el.js 가 있고 동화 js 가 T.readPlay(...) 로 갈라진다.
              readMin = 읽는 데 걸리는 분(녹음 길이 합 + 줄 사이 쉼, 녹음 없는 줄은 글자 수로 어림). 잠자리 탭 타일의 작은 글자.
              readEn: true = 영어 읽기 대본·녹음(read_script_en.json + read_narration_el_en.js)도 있다. 확인: node tools/app/check_app_data.mjs
+     hidden  true  = 출시를 미룬 동화. 파일·그림·녹음은 그대로 두고 TALES 에서 아예 빠진다(맨 아래 filter).
+             목록·선반·배너·검색·태그·잠자리 탭·스티커북·퍼즐·이름 설정 어디에도 안 나온다. ready:false 와 달리 "곧 열려요" 카드도 없다.
+             다시 켜려면 hidden: true 한 줄만 지우고 index.html·bedtime.html 의 catalog.js ?v= 를 올린다
+             (서버 이름 대상은 server/src/name.js UNRELEASED_TALES 에서 같이 뺀다). 2026-12-20: xmas_tree 를 내년 크리스마스로 미룸.
      making  true  = 지금 만드는 중. 홈이 열릴 때 tales/<folder>/index.html 과 <folder>.js 가
                      둘 다 있는지 확인해서, 있으면 저절로 열린다. (없는 폴더는 확인하지 않는다 —
                      404 로그를 남기지 않기 위해서.) 새 동화를 만들기 시작하면 making: true 로 바꾼다.
@@ -430,9 +434,10 @@ const TALES = (() => {
     line: '가난한 구두장이의 구두를 밤마다 누가 만들어 줄까요? 짝이 맞는 구두를 찾고 크고 작은 것을 견주어요. 숨어서 지켜본 부부는 작은 요정들에게 고마움을 갚아요.',
     en: { title: 'The Elves and the Shoemaker', line: 'Who makes the poor shoemaker\'s shoes every night? Find the matching pairs and compare big and small. The shoemaker and his wife hide and watch, then thank the little elves.' },
     art: `<rect width="160" height="110" fill="${c.bk}"/><g class="pc"><rect x="96" y="14" width="40" height="34" rx="16" fill="${c.ind}"/><circle cx="122" cy="26" r="5" fill="${c.cr}"/><rect y="78" width="160" height="32" fill="#8A5232"/><path d="M40 78 q0 -14 18 -14 h14 q10 0 10 14z" fill="${c.rd}"/><rect x="104" y="60" width="6" height="18" fill="${c.cr}"/><path d="M107 52 q4 4 0 8 q-4 -4 0 -8z" fill="${c.am}"/></g>` },
-  { id: 'xmas_tree', title: '산타 할아버지가 선물 준대!', origin: 'original', also: ['christmas'], skills: ['heart', 'spot', 'order'], ready: true, read: true, readEn: true, readMin: 12,
+  /* 2026-12-20 사용자 결정: 내년 크리스마스에 낸다. hidden: true 를 지우면 다시 보인다(서버 UNRELEASED_TALES 도 함께) */
+  { id: 'xmas_tree', hidden: true, title: '산타 할아버지가 선물 준대!', origin: 'original', also: ['christmas'], skills: ['heart', 'spot', 'order'], ready: true, read: true, readEn: true, readMin: 12,
     line: '“산타 할아버지가 선물 준대!” 혼자 양말을 신을 때도, 아가에게 자동차를 건넬 때도 힘이 나는 말이에요. 크리스마스 아침, 빙글빙글 자동차 길 맨 위에 자리가 딱 하나예요. 누가 먼저 달릴까요?',
     en: { title: 'Santa Brings Presents!', line: '“Santa brings presents!” Those magic words help a little one put on socks and share a car with Baby. On Christmas morning, there’s room for just one car at the top of the twisty track. Who goes first?' },
     art: `<image href="assets/thumbs/xmas_tree_tile.webp" width="160" height="110" preserveAspectRatio="xMidYMid slice"/>` },
-  ];
+  ].filter(t => !t.hidden);   // 출시를 미룬 동화(hidden)는 앱 어디에도 내보내지 않는다
 })();

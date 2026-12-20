@@ -293,7 +293,7 @@ const legacyFirstRun = (env, a, tales = ['unicorn']) => {
   return { runId: 'f'.repeat(22), tales };
 };
 const LAUNCH = ['kkultteok', 'red_car', 'unicorn', 'witch_candy'];
-const ALL = [...LAUNCH, 'xmas_tree'];
+const ALL = [...LAUNCH]; // 2026-12-20: xmas_tree 는 출시 전(UNRELEASED_TALES)이라 이름 대상이 아니다. 새 동화 규칙은 name_newtale.test.js
 const NAMES = { A: '서아', A_en: 'Seoa' };
 
 beforeEach(() => _resetZeroRetention());

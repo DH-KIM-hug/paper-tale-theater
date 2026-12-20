@@ -38,20 +38,34 @@ export const NE = {
 // ---------- 템플릿 색인 ----------
 const INDEX = new Map(); // `${tale}|${id}` → line
 for (const [tale, lines] of Object.entries(NAME_LINES)) for (const l of lines) INDEX.set(tale + '|' + l.id, l);
-export const NAME_TALES = Object.keys(NAME_LINES);
-const TALE_IDS = NAME_TALES.filter((t) => t !== 'home');
+// 2026-12-20 사용자 결정: 「산타 할아버지가 선물 준대!」(xmas_tree)는 내년 크리스마스에 낸다.
+// 출시 전 동화는 name_lines.js 데이터를 그대로 두고 이름 대상(카탈로그·quota newFree·실행·줄 녹음·grantTicket covered)에서만 뺀다.
+// 다시 켜려면 이 목록에서 지운다(앱은 tales/catalog.js 의 hidden: true 를 함께 지운다).
+export const UNRELEASED_TALES = ['xmas_tree'];
+let unreleased = UNRELEASED_TALES;
+export let NAME_TALES = [];   // 이름 대상(출시된 동화 + home)
+let TALE_IDS = [];
 // 2026-11-24 사용자 결정(새 창작 동화 규칙): 출시 때의 네 편. 이 목록에 없는 창작 동화가 name_lines.js 에 들어오면 '새 동화'다.
 // 자격(eligible: '모든 동화 열기'를 샀거나 변경권을 사거나 받은 적 있음)이 있고 covered 에 그 동화가 없으면,
 // 그 새 동화만 대상으로 하는 실행(kind 'new')을 변경권 없이 한 번 만들 수 있다. 출시 네 편은 언제나 변경권이 필요하다.
 export const LAUNCH_TALES = ['kkultteok', 'red_car', 'unicorn', 'witch_candy'];
-const NEW_TALES = TALE_IDS.filter((t) => !LAUNCH_TALES.includes(t));
+let NEW_TALES = [];
 const hasPiece = (p) => !!(p && p.n != null && p.pieces && p.pieces[p.n]);
 const piecesOf = (t) => NAME_LINES[t].reduce((m, l) => m + (hasPiece(l.ko) ? 1 : 0) + (hasPiece(l.enRec) ? 1 : 0), 0);
-const RECORDINGS = NAME_TALES.reduce((n, t) => n + piecesOf(t), 0);
+const RECORDINGS = Object.keys(NAME_LINES).reduce((n, t) => n + piecesOf(t), 0); // 데이터 전체(출시 전 동화 포함)
 // 앱에 내보낼 조각 모양(목소리 등 녹음 내부 값은 빼고): 고정 조각 주소(앱 묶음)·간격·이름 조각 자리
 const pubPieces = (p) => (p ? p.pieces.map((x) => ({ k: x.k, tpl: x.tpl, ...(x.gap != null ? { gap: x.gap } : {}), ...(x.url ? { url: x.url } : {}), ...(x.urls ? { urls: x.urls } : {}), ...(x.slots ? { slots: x.slots, g: x.g || [] } : {}) })) : null);
 
 let catalogCache = null;
+function setTaleLists() {
+  NAME_TALES = Object.keys(NAME_LINES).filter((t) => !unreleased.includes(t));
+  TALE_IDS = NAME_TALES.filter((t) => t !== 'home');
+  NEW_TALES = TALE_IDS.filter((t) => !LAUNCH_TALES.includes(t));
+  catalogCache = null;
+}
+setTaleLists();
+// 시험용: 출시 전 목록을 바꾼다(빈 목록 = 모두 출시한 것처럼). 인자 없이 부르면 원래 목록으로
+export function _setUnreleased(list = UNRELEASED_TALES) { unreleased = [...list]; setTaleLists(); }
 export function catalog() {
   if (catalogCache) return catalogCache;
   const tales = {};
@@ -410,7 +424,7 @@ export async function nameRun(env, me, body, now, putAccount) {
 export async function nameLine(env, me, body, now, deps, cors, getAccount, putAccount) {
   const { tale, id, lang } = body;
   if (typeof tale !== 'string' || typeof id !== 'string' || (lang !== 'ko' && lang !== 'en')) throw E.badRequest();
-  const line = INDEX.get(tale + '|' + id);
+  const line = NAME_TALES.includes(tale) ? INDEX.get(tale + '|' + id) : null; // 출시 전 동화(UNRELEASED_TALES)의 줄은 받지 않는다
   if (!line) throw E.badRequest();
   const { names } = checkNames(body.names);
   const look = checkLook(body.look);
