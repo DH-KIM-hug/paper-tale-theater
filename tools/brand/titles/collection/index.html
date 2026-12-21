@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>동화 표지 비교 · 톡톡 동화극장</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="collection.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5Z"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5M7 10.5h7M10.5 7v7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <header id="mast">
+    <div class="top">
+      <h1>동화 표지 비교</h1>
+      <div id="languages"></div>
+      <button class="saved" id="saved" type="button" aria-haspopup="dialog">
+        <svg class="icon"><use href="#bookmark"/></svg><span>고른 표지</span> <b id="count">0</b>
+      </button>
+    </div>
+    <div class="rail">
+      <nav aria-label="표지 보기">
+        <button data-mode="pair">나란히</button>
+        <button data-mode="new">새 표지</button>
+        <button data-mode="shelf">책장 크기</button>
+        <button data-mode="ink">글씨만</button>
+      </nav>
+      <div class="pickers">
+        <label class="select">
+          <span id="section-name"></span><svg class="icon"><use href="#down"/></svg>
+          <select id="section" aria-label="책 묶음"></select>
+        </label>
+        <label class="select">
+          <span>책 찾기</span><svg class="icon"><use href="#down"/></svg>
+          <select id="jump" aria-label="책 찾기"></select>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p id="instruction"></p>
+    <div id="books"></div>
+    <noscript>이 파일을 Safari나 Chrome으로 열면 표지와 글씨를 비교할 수 있어요.</noscript>
+  </main>
+  <footer><span>톡톡 동화극장</span><button type="button" id="up">맨 위로 ↑</button></footer>
+  <dialog id="spread" aria-labelledby="title">
+    <div class="bar">
+      <div id="spread-languages"></div>
+      <button class="close" type="button" aria-label="큰 표지 닫기" autofocus>
+        <svg class="icon"><use href="#cross"/></svg>
+      </button>
+    </div>
+    <div class="turn">
+      <button id="previous" type="button" aria-label="이전 책"><svg class="icon"><use href="#left"/></svg></button>
+      <div><h2 id="title"></h2><span id="position"></span></div>
+      <button id="next" type="button" aria-label="다음 책"><svg class="icon"><use href="#left"/></svg></button>
+    </div>
+    <div id="big" class="duo"></div>
+    <p id="idea"></p>
+  </dialog>
+  <dialog id="choices" aria-labelledby="list-name">
+    <div class="bar">
+      <h2 id="list-name">고른 표지</h2>
+      <button class="close" type="button" aria-label="목록 닫기" autofocus>
+        <svg class="icon"><use href="#cross"/></svg>
+      </button>
+    </div>
+    <div class="details">
+      <p id="storage"></p>
+      <p id="review-help">책 제목을 누르면 선택을 바꿀 수 있어요. 고른 쪽을 다시 누르면 선택이 풀려요.</p>
+      <div id="summary"></div>
+    </div>
+    <div class="actions">
+      <button id="save-txt" type="button">선택 목록 저장</button>
+    </div>
+  </dialog>
+  <div id="status" class="silent" aria-live="polite"></div>
+  <script src="books.js"></script>
+  <script src="collection.js"></script>
+</body>
+</html>

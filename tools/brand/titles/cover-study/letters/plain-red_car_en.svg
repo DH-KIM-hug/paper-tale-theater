@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="825" viewBox="0 0 512 275" fill-rule="evenodd" role="img" aria-label="My Red Car">
+  <title>My Red Car</title>
+  <defs>
+    <g id="type">
+      <g transform="translate(20 0) skewX(-6)">
+        <path fill="#142f49" transform="translate(31 26) scale(0.695 0.72)" d="M0 0H30L50 46L71 0H101V100H76V44L57 86H43L25 44V100H0Z"/>
+        <path fill="#142f49" transform="translate(105.36 26) scale(0.695 0.72)" d="M0 0H31L48 38L64 0H93L61 63V100H33V63Z"/>
+        <path fill="#d32a21" transform="translate(184 7) scale(0.9815 0.93)" d="M0 0H53Q86 0 86 32Q86 55 69 62L88 100H57L42 68H28V100H0Z M28 22V46H46Q58 46 58 34Q58 22 46 22Z"/>
+        <path fill="#d32a21" transform="translate(279.2 7) scale(0.9815 0.93)" d="M0 0H76V22H28V39H68V60H28V78H76V100H0Z"/>
+        <path fill="#d32a21" transform="translate(362.63 7) scale(0.9815 0.93)" d="M0 0H50Q88 0 88 41V60Q88 100 50 100H0Z M28 23V77H43Q59 77 59 60V40Q59 23 43 23Z"/>
+        <path fill="#d32a21" transform="translate(26 112) scale(1.5488 1.12)" d="M91 41H62Q62 22 46 22Q28 22 28 43V58Q28 78 46 78Q62 78 62 60H91Q91 101 47 101Q0 101 0 59V41Q0 -1 47 -1Q91 -1 91 41Z"/>
+        <path fill="#d32a21" transform="translate(182.43 112) scale(1.5488 1.12)" d="M0 100L31 0H69L99 100H69L65 82H33L29 100Z M39 61H60L50 23Z"/>
+        <path fill="#d32a21" transform="translate(349.7 112) scale(1.5488 1.12)" d="M0 0H53Q86 0 86 32Q86 55 69 62L88 100H57L42 68H28V100H0Z M28 22V46H46Q58 46 58 34Q58 22 46 22Z"/>
+      </g>
+      <circle cx="94" cy="238" r="29" fill="#142f49"/>
+      <circle cx="94" cy="238" r="13.34" fill="#fff5de"/>
+      <circle cx="395" cy="238" r="29" fill="#142f49"/>
+      <circle cx="395" cy="238" r="13.34" fill="#fff5de"/>
+    </g>
+  </defs>
+  <use href="#type" stroke="#fff4d9" stroke-width="12" stroke-linejoin="round"/>
+  <use href="#type"/>
+</svg>

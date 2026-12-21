@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3120" height="564" viewBox="0 0 1040 188" role="img" aria-label="아기 돼지 삼형제" fill-rule="evenodd" stroke-linejoin="round" stroke-linecap="round">
+  <title>아기 돼지 삼형제</title>
+  <defs>
+    <!-- No text or borrowed glyphs. The whole title fits between the two clouds. -->
+    <g id="pigs" fill="#bf384d">
+      <!-- 아 -->
+      <g transform="translate(13 39) rotate(-7 56 65)">
+        <path d="M40 12C65 11 80 30 80 60C80 91 66 110 41 110C16 110 2 91 2 62C2 32 15 14 40 12ZM41 35C29 35 24 46 24 61C24 79 31 88 41 88C52 88 58 77 58 61C58 44 52 35 41 35Z"/>
+        <path d="M86 8Q86 1 93 1L106 0Q114 0 114 8L114 48L125 48Q132 48 132 55V67Q132 74 125 74H114V117Q114 126 106 127L93 128Q86 128 86 120Z"/>
+      </g>
+      <!-- 기 -->
+      <g transform="translate(151 33) rotate(-4 50 62)">
+        <path d="M0 11Q0 6 5 6L60 4Q70 4 70 15C70 60 56 88 18 110Q10 114 6 108L-1 94Q-4 88 3 84Q37 64 40 32L7 33Q0 33 0 27Z"/>
+        <path d="M81 5Q81 0 88 0L103 1Q109 2 109 9L108 115Q108 124 101 125L86 126Q79 126 79 118Z"/>
+      </g>
+      <!-- 돼 -->
+      <g transform="translate(293 25) rotate(-2 65 70)">
+        <path d="M7 15Q7 8 13 8L65 7Q70 7 70 13L70 25Q70 31 65 31L32 32V49L63 48Q69 47 69 54V65Q69 71 62 71L47 72V86L67 83Q72 82 73 89L74 102Q74 108 69 109Q41 116 8 116Q2 116 2 110L0 96Q0 90 6 90L23 89V72L14 72Q7 72 7 66Z"/>
+        <path d="M79 9Q79 3 84 3L96 2Q103 2 103 9V49H114V6Q114 0 120 0L133 0Q140 0 140 7L139 123Q139 130 133 131L120 131Q114 131 114 125V74H103V121Q103 127 97 128H84Q78 128 78 121Z"/>
+      </g>
+      <!-- 지 -->
+      <g transform="translate(451 23) rotate(1 56 65)">
+        <path d="M1 14Q1 8 8 8L74 7Q81 7 81 14V27Q81 34 75 34H58Q56 44 53 55L81 85Q86 91 80 97L69 108Q64 113 59 108L40 83Q30 99 16 110Q10 115 5 109L-5 96Q-9 90-3 85Q21 64 28 34H8Q1 34 1 28Z"/>
+        <path d="M88 6Q88 0 95 0L110 1Q117 2 117 9L117 123Q117 131 110 132H94Q87 132 87 125Z"/>
+      </g>
+    </g>
+    <!-- 삼. The edge of the straw eave is the ㅅ itself. -->
+    <g id="straw" transform="translate(588 14) rotate(-2 62 76)">
+      <path fill="#be6a25" d="M94 12Q94 5 100 5H113Q120 5 120 12V34H131Q137 34 137 40V52Q137 58 131 58H120V78Q120 83 114 83H100Q94 83 94 77Z"/>
+      <path fill="#b85c25" d="M29 89L115 90Q121 90 121 97L120 139Q120 147 112 147L28 146Q20 146 20 138V97Q20 89 29 89ZM45 109V127H96V109Z"/>
+      <path fill="#e48821" d="M39 13Q45 5 52 11C59 30 74 51 90 62Q94 66 90 71L83 79Q78 84 73 80Q54 68 43 52Q31 72 12 82Q5 85 2 79L-4 69Q-7 65-1 61Q25 41 39 13Z"/>
+      <path fill="#e48821" d="M40 19L30 9Q26 3 33 2Q39 1 43 10Q47 -1 54 2Q61 4 55 10L49 18Z"/>
+    </g>
+    <!-- 형. The two crossbars must remain visible below the eave. -->
+    <g id="timber" transform="translate(733 16) rotate(2 66 76)" fill="#77412b">
+      <path d="M25 8Q26 2 31 2H55Q61 2 62 8L63 17L84 20Q89 21 88 27L87 35Q86 41 81 40Q44 31 6 40Q0 41 0 35L-1 25Q-1 20 5 19L25 16Z"/>
+      <path d="M43 40C68 40 80 49 80 65S67 89 43 89S7 80 7 65S19 40 43 40ZM43 56Q30 56 30 65Q30 73 43 73Q57 73 57 65Q57 56 43 56Z"/>
+      <path d="M111 9Q111 3 117 3H129Q136 3 136 10L136 86Q136 91 130 91H117Q111 91 111 86V77L92 77Q87 77 87 72V63Q87 58 92 58H111V43H98Q93 43 93 38V29Q93 24 98 24H111Z"/>
+      <path d="M80 94C119 94 137 102 137 123C137 142 117 153 80 153C43 153 23 143 23 123C23 103 43 94 80 94ZM80 111C58 111 50 115 50 123C50 132 58 136 80 136C102 136 110 132 110 123C110 115 102 111 80 111Z"/>
+    </g>
+    <!-- 제. The second stem of ㅔ is the top course of the chimney. -->
+    <g id="brick" fill="#b5302c" transform="translate(889 26) rotate(3 55 71) scale(.96 .987)">
+      <path d="M0 27Q0 22 5 20L37 8Q42 6 47 8L76 19Q81 21 81 26L80 40Q80 46 74 44L54 37L50 61Q54 74 78 97Q83 103 79 108L68 119Q63 125 58 119Q44 103 37 91Q26 111 13 123Q8 127 3 122L-6 111Q-11 105-5 100Q22 75 27 37L6 45Q0 47 0 41Z"/>
+      <path d="M83 15Q83 9 89 9H100Q107 9 107 16V130Q107 136 100 136H88Q83 136 83 130V79H69Q64 79 64 73V62Q64 56 69 56H83Z"/>
+      <path d="M110 3Q110-3 116-3H137Q142 -3 142 3V13Q142 18 138 18V135Q138 142 132 142H120Q114 142 114 136V18Q110 18 110 13Z"/>
+    </g>
+    <g id="ink"><use href="#pigs"/><use href="#straw"/><use href="#timber"/><use href="#brick"/></g>
+  </defs>
+  <use href="#ink" transform="translate(0 3)" stroke="#844a30" stroke-width="16" opacity=".5"/>
+  <use href="#ink" stroke="#fff4d9" stroke-width="16"/>
+  <use href="#ink"/>
+  <g transform="translate(588 14) rotate(-2 62 76)">
+    <path fill="none" stroke="#ffc34d" stroke-width="4.5" d="M41 23Q32 51 9 65M48 27Q55 48 76 65M38 47L25 66M61 59L73 73"/>
+    <path fill="#b85c25" d="M68 107H73V129H68Z"/>
+  </g>
+  <g transform="translate(733 16) rotate(2 66 76)">
+
+    <path d="M6 30L43 11L83 30" fill="none" stroke="#a95d34" stroke-width="15"/>
+    <path d="M16 29L43 15L66 27M42 101Q67 96 97 101M131 22V69" fill="none" stroke="#cf8853" stroke-width="3"/>
+  </g>
+  <g transform="translate(889 26) rotate(3 55 71) scale(.96 .987)">
+    <path d="M1 27L41 12L78 26" fill="none" stroke="#d95237" stroke-width="14"/>
+    <path d="M114 25H138M114 50H138M114 76H138M114 101H138M83 36H107M83 63H107M83 89H107M83 116H107M126 26V49M126 77V99M95 90V115" fill="none" stroke="#ef9268" stroke-width="3" stroke-linecap="butt"/>
+    <path d="M111 11V3Q111-3 116-3H137Q142 -3 142 3V12Z" fill="#df5a3b"/>
+  </g>
+</svg>
