@@ -5,6 +5,31 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
+// 창의 resize가 먼저 일어나고 무대의 meet/slice가 나중에 바뀌는 경우를 확인한다.
+async function checkNightRotation(page) {
+  await page.clock.resume();
+  await page.evaluate(() => {
+    window.nightStage = XmasStage(Tale.api);
+    nightStage.stage(9, 'window', 515);
+    nightStage.nightPage('santa');
+  });
+  for (const [width, height, layout] of [
+    [390, 844, 'tall'], [844, 390, 'wide'], [834, 1194, 'wide'],
+    [1194, 834, 'wide'], [390, 844, 'tall'],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForFunction(({ width, layout }) => {
+      const images = document.querySelectorAll('[data-lightbox] image');
+      const w = Tale.api.viewWidth();
+      return innerWidth === width && images.length === 1 &&
+        images[0].href.baseVal.endsWith('xt_santa_' + layout + '.webp') &&
+        Math.abs(images[0].width.baseVal.value - w) < .01;
+    }, { width, layout }, { timeout: 2500 });
+  }
+  await page.evaluate(() => nightStage.finish());
+  console.log('PASS 산타 그림 가로와 세로 전환');
+}
+
 async function check(browser, width, height, roll, miss, look) {
   const page = await browser.newPage({ viewport: { width, height }, hasTouch: true, reducedMotion: 'reduce' });
   const errors = [];
@@ -108,6 +133,7 @@ async function check(browser, width, height, roll, miss, look) {
     assert.equal(state.look, look);
     assert.equal(state.cuts.length, 5);
     assert.equal(state.cuts.filter(p => p.includes('xt_cutg_')).length, look === 'g' ? 2 : 0);
+    if (width === 390 && look === 'b') await checkNightRotation(page);
     assert.deepEqual(errors, []);
     console.log('PASS', width, height, look, miss ? '오답 두 번' : '시간 경과', roll);
   } finally { await page.close(); }

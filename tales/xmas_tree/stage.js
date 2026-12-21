@@ -128,20 +128,25 @@ function XmasStage(T) {
   function nightPage(id) {
     // 세로 휴대폰은 세로 전용 원화, 가로와 폭이 넓은 태블릿은 가로 원화를 쓴다.
     page = id;
-    const narrow = T.viewWidth() < 700;
+    const w = T.viewWidth();
     let node = T.fx.querySelector('[data-lightbox]');
     if (!node) {
       node = group(T.fx, { 'data-lightbox': id, 'pointer-events': 'none' });
       fade(node, 1000);
     }
     node.replaceChildren();
-    const w = T.viewWidth();
-    image(node, id + (narrow ? '_tall' : '_wide'), 500 - w / 2, 0, w, 560, 'xMidYMid slice');
+    image(node, id + (w < 700 ? '_tall' : '_wide'), 500 - w / 2, 0, w, 560, 'xMidYMid slice');
     aim();
   }
+  let resizeFrame = 0;
   function resize() {
-    if (page) nightPage(page);
-    else aim(...focus);
+    // 회전할 때 엔진이 무대의 meet/slice를 바꾼 뒤에 실제로 보이는 폭을 잰다.
+    if (resizeFrame) return;
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+      if (page) nightPage(page);
+      else aim(...focus);
+    });
   }
   window.addEventListener('resize', resize);
 
@@ -250,6 +255,7 @@ function XmasStage(T) {
     AudioFX.stopBgm(2);
     T.faces(null);
     window.removeEventListener('resize', resize);
+    cancelAnimationFrame(resizeFrame);
   }
   return {
     A, src, shape, put, hide, front, kid, baby, mom, car,
