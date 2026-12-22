@@ -9,10 +9,9 @@ import { fill, valid, validLook, ORIGINAL, ORIGINAL_LOOK } from './name_form.js'
 import { isBanned } from './banned_names.js';
 import { NAME_LINES, NAME_LINES_VERSION } from './name_lines.js';
 
-export const RUN_TTL_MS = 48 * 3600 * 1000;
 export const PREVIEWS_PER_DAY = 10;
 // 2026-11-22 이름 조각 + 고정 조각: 서버는 줄 전체가 아니라 이름 조각(pieces[n])만 녹음한다. 상한은 모두 조각 단위.
-export const PER_PIECE_LIMIT = 2;           // 실행 하나에서 이름 조각 하나·한 언어를 만들 수 있는 횟수(재시도 여유) → 실행당 상한 = 이름 조각 수 × 언어 수 × 2
+export const PER_PIECE_LIMIT = 2; // 확정한 같은 설정의 녹음 재시도 여유(조각·언어별, UTC 하루 단위)
 export const PER_LINE_LIMIT = PER_PIECE_LIMIT; // 옛 이름(줄마다 이름 조각은 하나뿐이라 같은 값)
 export const MAX_LEGACY_CHARS = 600;        // 옛 앱 요청(조각 번호 없음): 줄 전체 글 상한
 export const MAX_PIECE_CHARS = 160;         // 이름 조각 보낼 글 상한(통째 줄 포함, 긴 이름 4자·12자를 넣어도 넘지 않는 값)
@@ -29,7 +28,6 @@ export const NE = {
   nameBanned: () => new ApiError(400, 'name_banned'),
   lookInvalid: () => new ApiError(400, 'look_invalid'),
   runMissing: () => new ApiError(404, 'run_invalid'),
-  runExpired: () => new ApiError(410, 'run_invalid'),
   quota: () => new ApiError(429, 'quota_exceeded'),
   tts: () => new ApiError(502, 'tts_failed'),
   busy: () => new ApiError(503, 'busy'),
@@ -86,7 +84,15 @@ export function catalog() {
 }
 
 // ---------- 계정 안의 이름 기능 상태 ----------
-// 2판(docs/NAME_SETUP_V2_PLAN.md §5): { first: [첫 설정을 쓴 동화], tickets: 남은 아이 이름 변경권(1.99) 장수, run, pv, tx, eligible, covered }.
+// tickets는 아직 쓰지 않은 변경권, remaining은 사용한 변경권에서 동화별로 남은 횟수다.
+// changes는 동화마다 마지막으로 확정한 녹음이다. 날짜와 관계없이 다른 동화를 바꿔도 이어 받을 수 있다.
+const owner = t => t === 'home' ? 'witch_candy' : t;
+const scope = t => t === 'witch_candy' ? [t, 'home'] : [t];
+const addCredits = (left, tales) => {
+  const next = { ...left };
+  for (const t of tales) if (t !== 'home') next[t] = (next[t] || 0) + 1;
+  return next;
+};
 // 2026-11-24: 동화마다 무료 첫 설정을 없앴다. first 는 예전 기록을 깨지 않게 읽고 합치기만 하고 새로 늘리지 않는다.
 // 2026-11-24: eligible = 변경권을 사거나 받은 적 있음(구매 owned 도 자격으로 친다), covered = 실행을 만들 때 대상이던 동화(이름이 아니라 동화 id 만).
 // 옛 기록에 covered 가 없으면 first 를 covered 로 읽는다.
@@ -105,17 +111,46 @@ export function nameState(rec) {
     tickets = Math.max(0, (Number(n.tickets) || 0) - Math.max(0, used - 1));
     covered = first;
   }
-  let run = n.run || null; // { id, tales, exp, kind: 'ticket'|'new'|'first'(예전 서버) } 진행 중인 실행 하나
-  if (run && !run.kind) run = { id: run.id, tales: run.tales, exp: run.exp, kind: run.backfill ? 'first' : 'ticket' };
+  let run = n.run || null;
+  if (run && !run.kind) run = { id: run.id, tales: run.tales, kind: run.backfill ? 'first' : 'ticket' };
+  // 옛 서버에는 마지막 실행 범위만 남는다. 남은 횟수 표를 한 번만 만들고, 옛 만료 시각은 무시한다.
+  const remaining = n.remaining || (run?.kind === 'ticket' ? addCredits({}, run.tales) : {});
   return {
     first,
     tickets,
     run,
+    remaining,
+    changes: n.changes || {},
     pv: n.pv || null,                    // { d: 'YYYY-MM-DD', n } 미리 듣기
     tx: Array.isArray(n.tx) ? n.tx : [], // 이 계정이 쓴 이용권 거래의 해시(삭제·연결 때 정리용)
     eligible: n.eligible === true || tickets > 0 || (Array.isArray(n.tx) && n.tx.length > 0),
     covered,
   };
+}
+
+// 구판은 동화별 사용 기록을 따로 남기지 않았다. 마지막 변경권에서 성공한 녹음의 키가
+// 아직 남아 있으면 사용한 것으로 옮긴다. 기록이 이미 지워졌으면 남은 한 번을 보장한다.
+export async function migrateNameUsage(env, rec) {
+  if (!rec.name?.run || rec.name.remaining) return false;
+  const n = nameState(rec);
+  const run = n.run;
+  delete run.exp;
+  if (run.kind === 'ticket') {
+    const prefix = 'nl:' + run.id + ':';
+    let cursor;
+    do {
+      const page = await env.ACCOUNTS.list({ prefix, cursor });
+      for (const { name } of page.keys) {
+        const t = owner(name.slice(prefix.length).split(':')[0]);
+        if (!run.tales.includes(t)) continue;
+        n.remaining[t] = 0;
+        n.changes[t] = { id: run.id, kind: run.kind, legacy: true };
+      }
+      cursor = page.list_complete ? null : page.cursor;
+    } while (cursor);
+  }
+  rec.name = n;
+  return true;
 }
 // 변경권 1장을 새로 받을 때('모든 동화 열기' 구매 보너스, 아이 이름 변경권 구매).
 // 2026-12-15 사용자 결정: 새 동화가 나온 뒤에 사거나 받은 사람은 그 변경권으로 전체를 정하므로 그 동화의 무료 설정이 필요 없다.
@@ -133,17 +168,24 @@ export function newFreeTales(rec, newTales = NEW_TALES) {
 
 const day = (now) => new Date(now).toISOString().slice(0, 10);
 
-export function quota(rec, now) {
+export function quota(rec, now, legacyDisplay = false) {
   const n = nameState(rec);
   const owned = !!(rec.state && rec.state.owned);
-  const run = n.run && n.run.exp > now ? { runId: n.run.id, tales: n.run.tales, kind: n.run.kind, expiresAt: new Date(n.run.exp).toISOString() } : null;
+  const run = n.run && runOut(n.run);
+  // 1.0의 화면은 날짜가 없으면 이미 사용한 변경권까지 잠근다. 구판 표시용 날짜만
+  // 제공하고 실제 사용 권한과 녹음 이어 받기는 시간에 관계없이 동화별 기록으로 판정한다.
+  if (legacyDisplay && run && (run.kind === 'new' || (run.kind === 'ticket' && TALE_IDS.some(t => n.remaining[t] > 0)))) {
+    run.expiresAt = new Date(now + 2 * 86400000).toISOString();
+  }
   return {
     owned,
     first: n.first,                                            // 첫 설정을 쓴 동화
     firstLeft: [],                                             // 2026-11-24 무료 첫 설정 없앰. 옛 앱 빌드가 읽어도 깨지지 않게 빈 목록으로 둔다
-    tickets: n.tickets,                                        // 남은 아이 이름 변경권(1.99) 장수(한 장 = 네 편 한 번에)
+    tickets: n.tickets,                                        // 남은 아이 이름 변경권(1.99) 장수(한 장 = 동화별 한 번)
     newFree: newFreeTales(rec),                                // 2026-11-24 새 창작 동화 무료 설정 1번(지금은 빈 목록)
     activeRun: run,
+    remaining: Object.fromEntries(TALE_IDS.map(t => [t, n.remaining[t] || 0])),
+    changes: Object.fromEntries(TALE_IDS.filter(t => n.changes[t]).map(t => [t, n.changes[t].id])),
     previewsLeftToday: Math.max(0, PREVIEWS_PER_DAY - (n.pv && n.pv.d === day(now) ? n.pv.n : 0)),
   };
 }
@@ -151,10 +193,14 @@ export function quota(rec, now) {
 // 연결 코드로 두 계정을 합칠 때(target 이 남는다).
 export function mergeName(target, other) {
   const a = nameState(target), b = nameState(other);
+  const remaining = { ...a.remaining };
+  for (const [t, count] of Object.entries(b.remaining)) remaining[t] = (remaining[t] || 0) + count;
   return {
     first: [...new Set([...a.first, ...b.first])],
     tickets: a.tickets + b.tickets,
-    run: a.run,
+    run: a.run || b.run,
+    remaining,
+    changes: { ...b.changes, ...a.changes },
     pv: a.pv,
     tx: [...new Set([...a.tx, ...b.tx])],
     eligible: a.eligible || b.eligible,
@@ -374,47 +420,80 @@ function audio(buf, cors) {
   });
 }
 
-const activeRun = (n, now) => (n.run && n.run.exp > now ? n.run : null);
-const runOut = (run, extra) => ({ runId: run.id, tales: run.tales, kind: run.kind, expiresAt: new Date(run.exp).toISOString(), ...extra });
+const runOut = (run, extra) => ({ runId: run.id, tales: run.tales.filter(t => NAME_TALES.includes(t)), kind: run.kind, expiresAt: null, ...extra });
 
-// 실행 만들기(2판).
-//  { ticket: true }  아이 이름 변경권(1.99) 1장 = 네 편 + home 을 48시간 안에 한 번에. 이용권이 없으면 no_credit.
-//  { tale }          도는 실행 이어 받기, 또는 새 창작 동화(출시 네 편 밖)의 무료 설정 1번(kind 'new', 아래).
-// 2026-11-22 A안: 이용권은 '모든 동화 열기'를 사지 않은 계정도 사고 쓴다.
-// 2026-11-24: 구매자와 아닌 사람의 흐름이 같다. '모든 동화 열기' 구매 = 변경권 1장(원 거래마다 한 번).
+// 기기가 확정할 때 만든 임의 키는 그 기기에만 남긴다. 계정에는 이번 녹음 ID만 저장한다.
+// 매번 키가 달라 이름이 같아도 ID는 다르다. 같은 설정으로 재시도할 때만 ID가 다시 일치한다.
+async function changeId(key, tale, names, look) {
+  if (typeof key !== 'string' || !/^[0-9a-f]{48}$/.test(key)) throw E.badRequest();
+  return sha256Hex(JSON.stringify([key, tale, NAME_KEYS.map(k => names[k] || ''), ['A', 'B', 'C'].map(k => look[k] || ORIGINAL_LOOK[k])]));
+}
+const changeOut = (t, change, resumed) => runOut({ ...change, tales: scope(t) }, resumed ? { resumed: true } : {});
+
+// 변경권을 쓰면 각 동화에 한 번씩 더한다. 같은 동화를 다시 바꾸려고 새 장을 쓸 때만 forTale을 보낸다.
 export async function nameRun(env, me, body, now, putAccount) {
   const rec = me.rec;
   const hasTale = body.tale !== undefined, hasTicket = body.ticket !== undefined;
-  if (hasTale === hasTicket || (hasTicket && body.ticket !== true) || (hasTale && (typeof body.tale !== 'string' || !TALE_IDS.includes(body.tale)))) throw E.badRequest();
+  if (hasTale === hasTicket || (hasTicket && (body.ticket !== true || body.changeKey !== undefined)) || (hasTale && (!TALE_IDS.includes(body.tale) || body.forTale !== undefined))) throw E.badRequest();
   const n = nameState(rec);
-  const cur = activeRun(n, now);
-
+  const cur = n.run;
   if (hasTicket) {
-    if (cur && cur.kind === 'ticket') return runOut(cur, { resumed: true }); // 이미 도는 이용권 실행은 이어서 쓴다(이용권을 또 쓰지 않음)
+    const t = body.forTale;
+    if (t !== undefined && !TALE_IDS.includes(t)) throw E.badRequest();
+    const available = t ? n.remaining[t] > 0 : TALE_IDS.some(id => n.remaining[id] > 0);
+    if (available && cur) {
+      // 같은 계정에 연결한 1.0 기기는 확정 키를 보낼 수 없다. 구판 요청에만 별도의
+      // 이어 받기 ID를 발급한다. 이미 확정한 동화의 ID와 잔여 횟수는 보존한다.
+      if (cur.perTale && body.perTale !== true) {
+        n.run = { ...cur, id: randomToken().slice(0, 22), perTale: false };
+        rec.name = n;
+        await putAccount(env, me.id, rec);
+      }
+      return runOut(n.run, { resumed: true });
+    }
     if (n.tickets < 1) throw NE.noCredit();
     const tales = [...TALE_IDS, 'home'];
     await reserveGlobal(env, now, tales.reduce((s, t) => s + piecesOf(t), 0));
-    const run = { id: randomToken().slice(0, 22), tales, exp: now + RUN_TTL_MS, kind: 'ticket' };
-    rec.name = { ...n, tickets: n.tickets - 1, run, eligible: true, covered: [...new Set([...n.covered, ...TALE_IDS])] };
+    const run = { id: randomToken().slice(0, 22), tales, kind: 'ticket', perTale: body.perTale === true, reservedDay: day(now) };
+    rec.name = { ...n, tickets: n.tickets - 1, remaining: addCredits(n.remaining, TALE_IDS), run,
+      eligible: true, covered: [...new Set([...n.covered, ...TALE_IDS])] };
     await putAccount(env, me.id, rec);
     return runOut(run);
   }
 
-  // 2026-11-24 사용자 결정: 동화마다 무료 첫 설정은 없앴다. '모든 동화 열기'에는 변경권 1장이 들어 있다(app.js applyReceipt).
-  // { tale } 은 도는 실행을 이어 받거나(이용권 실행, 새 동화 실행, 예전 서버가 만든 첫 설정 실행 kind 'first' 는 구매가 있을 때),
-  // 새 창작 동화의 무료 설정 1번에만 쓴다. 출시 네 편은 새 실행을 만들지 않고 변경권이 필요하다(402 no_credit).
-  const tale = body.tale;
-  if (cur && cur.kind === 'ticket' && cur.tales.includes(tale)) return runOut(cur, { resumed: true });
-  if (cur && cur.kind === 'first' && cur.tales.includes(tale) && rec.state.owned) return runOut(cur, { resumed: true });
-  if (cur && cur.kind === 'new' && cur.tales.includes(tale)) return runOut(cur, { resumed: true });
-  // 새 창작 동화(출시 네 편 밖) 무료 설정 1번. 그 동화 하나만 대상이다(출시 동화는 여기로 오지 못한다).
-  if (newFreeTales(rec).includes(tale)) {
-    await reserveGlobal(env, now, piecesOf(tale));
-    // 도는 'new' 실행이 있으면 같은 실행에 보태 앞 동화의 줄 받기가 끊기지 않게 한다. 이용권 실행 중이면 그 실행에 이미 들어 있다(위).
-    const run = cur && cur.kind === 'new'
-      ? { id: cur.id, tales: [...new Set([...cur.tales, tale])], exp: now + RUN_TTL_MS, kind: 'new' }
-      : { id: randomToken().slice(0, 22), tales: [tale], exp: now + RUN_TTL_MS, kind: 'new' };
-    rec.name = { ...n, run, covered: [...new Set([...n.covered, tale])] };
+  const t = body.tale;
+  const prev = n.changes[t];
+  const free = newFreeTales(rec).includes(t);
+  // 새 앱은 '완성하기'를 누를 때 동화별로 한 번 확정한다. 모습만 바꿔 녹음할 줄이 없어도 한 번이다.
+  if (body.changeKey !== undefined) {
+    const { names } = checkNames(body.names);
+    const look = checkLook(body.look);
+    if (!Object.keys(names).length && !Object.keys(look).some(k => look[k] !== ORIGINAL_LOOK[k])) throw E.badRequest();
+    const id = await changeId(body.changeKey, t, names, look);
+    if (prev?.id === id) return changeOut(t, prev, true);
+    if (!free && !(n.remaining[t] > 0)) throw NE.noCredit();
+    // 다른 기기에서 먼저 바꿨거나 이전 요청을 뒤늦게 다시 보내면 다음 횟수까지 쓰지 않는다.
+    if ((body.previous || null) !== (prev?.id || null)) throw NE.runMissing();
+    // 당일 사용한 변경권 한 장에는 각 동화 한 번이 이미 예약돼 있다. 이월분은 확정한 날에 예약한다.
+    const reservedDay = day(now);
+    if (free || cur?.reservedDay !== reservedDay || n.remaining[t] > 1) {
+      await reserveGlobal(env, now, scope(t).reduce((sum, id) => sum + piecesOf(id), 0));
+    }
+    const change = { id, kind: free ? 'new' : 'ticket', reservedDay };
+    if (!free) n.remaining[t]--;
+    n.changes[t] = change;
+    rec.name = { ...n, covered: [...new Set([...n.covered, t])] };
+    await putAccount(env, me.id, rec);
+    return changeOut(t, change);
+  }
+
+  // 구판의 이어 받기 요청. 이미 확정한 동화는 새 변경권을 쓰기 전까지 다시 열지 않는다.
+  if (!cur?.perTale && cur?.tales.includes(t) && (cur.kind !== 'first' || rec.state.owned) &&
+      (!prev || prev.id === cur.id || (cur.kind === 'ticket' && n.remaining[t] > 0))) return runOut(cur, { resumed: true });
+  if (free) {
+    await reserveGlobal(env, now, piecesOf(t));
+    const run = { id: randomToken().slice(0, 22), tales: [t], kind: 'new', reservedDay: day(now) };
+    rec.name = { ...n, run, covered: [...new Set([...n.covered, t])] };
     await putAccount(env, me.id, rec);
     return runOut(run);
   }
@@ -442,28 +521,55 @@ export async function nameLine(env, me, body, now, deps, cors, getAccount, putAc
 
   if (body.preview === true) {
     // 미리 듣기: 구매(owned)했거나, 이용권이 남았거나, 이용권 실행 중일 때만(아무것도 사지 않은 계정의 무료 생성을 막는다)
-    const cur = activeRun(n, now);
+    const cur = n.run;
     if (!rec.state.owned && n.tickets < 1 && !(cur && (cur.kind === 'ticket' || cur.kind === 'new')) && !newFreeTales(rec).length) throw NE.notOwned();
     const today = day(now);
     const used = n.pv && n.pv.d === today ? n.pv.n : 0;
     if (used >= PREVIEWS_PER_DAY) throw NE.quota();
     await reserveGlobal(env, now, 1);
     const buf = await record();
-    rec.name = { ...n, pv: { d: today, n: used + 1 } };
-    await putAccount(env, me.id, rec);
+    // 음성을 기다리는 사이 다른 동화를 확정했어도 최신 변경 횟수를 덮어쓰지 않는다.
+    const latest = await getAccount(env, me.id);
+    if (!latest) throw E.unauthorized();
+    await migrateNameUsage(env, latest);
+    const state = nameState(latest);
+    const count = state.pv?.d === today ? state.pv.n : 0;
+    latest.name = { ...state, pv: { d: today, n: count + 1 } };
+    await putAccount(env, me.id, latest);
     return audio(buf, cors);
   }
 
-  if (typeof body.runId !== 'string' || !n.run || body.runId !== n.run.id) throw NE.runMissing();
-  if (n.run.exp <= now) throw NE.runExpired();
-  if (!n.run.tales.includes(tale)) throw NE.runMissing();
-  if (n.run.kind === 'first' && !rec.state.owned) throw NE.notOwned(); // 예전 서버가 만든 첫 설정 실행은 구매가 있어야 한다(환불 등)
-  // 이름 조각·언어마다 카운터 키를 따로 둔다(같은 키 초당 1회 쓰기 제한을 피하고, 계정 기록을 조각마다 쓰지 않게)
-  const ck = `nl:${n.run.id}:${tale}:${id}:${lang}:${part.n}`;
+  const t = owner(tale);
+  const change = n.changes[t];
+  const current = n.run;
+  let ck, reservedDay;
+  if (typeof body.runId !== 'string') throw NE.runMissing();
+  if (body.changeKey !== undefined) {
+    if (!change || change.id !== body.runId || change.id !== await changeId(body.changeKey, t, names, look)) throw NE.runMissing();
+    reservedDay = change.reservedDay;
+    ck = `nl:${change.id}:${tale}:${id}:${lang}:${part.n}:${day(now)}`;
+  } else {
+    // 구판은 동화 확정 요청이 따로 없다. 첫 줄에서 그 동화 몫만 쓰고, 이후 같은 실행으로만 받는다.
+    const continuing = change?.legacy && change.id === body.runId;
+    if (!continuing && (!current || current.perTale || current.id !== body.runId || !current.tales.includes(tale))) throw NE.runMissing();
+    if ((continuing ? change : current).kind === 'first' && !rec.state.owned) throw NE.notOwned();
+    if (!continuing) {
+      if (current.kind === 'ticket') {
+        if (!(n.remaining[t] > 0)) throw NE.noCredit();
+        n.remaining[t]--;
+      } else if (change) throw NE.noCredit();
+      n.changes[t] = { id: current.id, kind: current.kind, legacy: true, reservedDay: current.reservedDay };
+      rec.name = n;
+      await putAccount(env, me.id, rec);
+    }
+    reservedDay = n.changes[t].reservedDay;
+    ck = `nl:${body.runId}:${tale}:${id}:${lang}:${part.n}`;
+  }
   const count = Number(await env.ACCOUNTS.get(ck)) || 0;
-  if (count >= PER_PIECE_LIMIT) throw NE.quota();
+  if (count >= (body.changeKey ? PER_PIECE_LIMIT : 1)) throw NE.quota();
+  if (reservedDay !== day(now) || count > 0) await reserveGlobal(env, now, 1);
   const buf = await record();
-  await env.ACCOUNTS.put(ck, String(count + 1), { expirationTtl: Math.max(60, Math.ceil((n.run.exp - now) / 1000) + 3600) });
+  await env.ACCOUNTS.put(ck, String(count + 1), body.changeKey ? { expirationTtl: 2 * 86400 } : undefined);
   return audio(buf, cors);
 }
 

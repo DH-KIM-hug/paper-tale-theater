@@ -1,5 +1,5 @@
 /* 톡톡 동화극장 — 동화 이용권 (앱 모드에서만 잠긴다) · 정책: docs/MONETIZATION.md · 서버 규칙: docs/SYNC_API.md
-   · 항상 무료 4편 + 창작 동화(origin 'original') 전부 + 매주 무료 4편(월요일 시작, 기기 날짜 기준 순환)
+   · 기본 4편과 창작·크리스마스 동화는 항상 무료. 매주 4편 더 무료(월요일 시작, 기기 날짜 기준 순환)
    · 기다무: 첫 실행 7일 뒤 1편, 14일 뒤 +1편을 골라 연다 (부모 확인은 홈 화면이 한다)
    · 종이별(Paper Star): 놀이로 동화를 끝까지 하면 하루 1개(앱 모드만), 5개를 모으면 1편을 골라 연다
    · 스티커: 놀이로 처음 끝까지 한 동화마다 1장(웹 공개판에서도 기기 안에 모은다). 읽어 주기·자동 재생 완주는 둘 다 주지 않는다(엔진이 finishPlay 를 부르지 않는다)
@@ -150,11 +150,13 @@ const Entitlements = (() => {
 
   /* ───────── 무료·잠금 계산 ───────── */
   const listed = id => typeof TALES !== 'undefined' ? TALES.find(t => t.id === id) : null;
-  const isOriginal = id => { const t = listed(id); return !!t && t.origin === 'original'; };
-  /* 항상 무료 = 고정 4편 + 창작 동화 (로테이션·잠금에서 빠진다) */
-  const isFree = id => FREE_ALWAYS.includes(id) || isOriginal(id);
+  // 홈의 크리스마스 분류와 같은 기준을 쓴다. 창작 동화와 겹쳐도 한 편으로 센다.
+  const isFree = id => {
+    const t = listed(id);
+    return FREE_ALWAYS.includes(id) || t?.origin === 'original' || !!t?.also?.includes('christmas');
+  };
 
-  /* 로테이션 후보 = 공개된(ready) 동화 중 항상 무료·창작이 아닌 것, 카탈로그 순서 */
+  /* 로테이션 후보 = 공개된(ready) 동화 중 상시 무료를 제외한 카탈로그 순서 */
   function pool() {
     if (typeof TALES === 'undefined') return [];
     return TALES.filter(t => t.ready && !isFree(t.id)).map(t => t.id);
@@ -163,8 +165,10 @@ const Entitlements = (() => {
   function freeThisWeek(d) {
     const p = pool(), n = p.length;
     if (!n) return [];
-    const w = weekNumber(d), out = [];
-    for (let k = 0; k < Math.min(PER_WEEK, n); k++) out.push(p[(((w * PER_WEEK + k) % n) + n) % n]);
+    // 네 편을 상시 무료로 옮겨도 업데이트 주간(12월 21일 시작)에 열려 있던 동화가 다시 잠기지 않게 한다.
+    const w = weekNumber(d), anchor = p.indexOf('beauty_beast'), out = [];
+    const start = anchor < 0 ? w * PER_WEEK : anchor + (w - weekNumber(new Date(2026, 11, 21))) * PER_WEEK;
+    for (let k = 0; k < Math.min(PER_WEEK, n); k++) out.push(p[(((start + k) % n) + n) % n]);
     return out;
   }
 

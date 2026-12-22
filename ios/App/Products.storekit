@@ -8,13 +8,13 @@
       "internalID": "6740000001",
       "localizations": [
         {
-          "description": "앱의 모든 동화(향후 추가되는 동화 포함)를 볼 수 있고 창작동화 아이이름 변경권 1회 제공됩니다",
-          "displayName": "모든 동화 열기(아이이름 변경권 1회 포함)",
+          "description": "앞으로 나올 동화까지 모두 열리고 아이 이름 변경권 1장을 받아요",
+          "displayName": "모든 동화 열기(아이 이름 변경권 1장 포함)",
           "locale": "ko"
         },
         {
-          "description": "All tales (incl. future ones) + one child-name change",
-          "displayName": "All tales + 1 name change",
+          "description": "All tales, including future ones, plus 1 pass",
+          "displayName": "All tales + 1 name change pass",
           "locale": "en_US"
         }
       ],
@@ -28,12 +28,12 @@
       "internalID": "6740000002",
       "localizations": [
         {
-          "description": "창작 동화 4편의 아이 이름·모습을 한 번에 정하거나 바꿔요",
+          "description": "창작 동화마다 아이 이름과 모습을 한 번씩 바꿔요",
           "displayName": "아이 이름 변경권",
           "locale": "ko"
         },
         {
-          "description": "Set or change names & looks in all 4 original tales",
+          "description": "Change the name and look once per tale.",
           "displayName": "Child Name Change Pass",
           "locale": "en_US"
         }

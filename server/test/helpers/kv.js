@@ -1,4 +1,4 @@
-// 시험용 메모리 KV. 실제 KV 의 get(key, 'json')·put(expirationTtl)·delete 만 흉내 낸다.
+// 시험용 메모리 KV. 실제 KV 의 get(key, 'json')·put(expirationTtl)·delete·list 를 흉내 낸다.
 export class FakeKV {
   constructor() {
     this.map = new Map();
@@ -13,6 +13,9 @@ export class FakeKV {
   }
   async delete(key) {
     this.map.delete(key);
+  }
+  async list({ prefix }) {
+    return { keys: this.keys().filter(k => k.startsWith(prefix)).map(name => ({ name })), list_complete: true };
   }
   keys() {
     return [...this.map.keys()];

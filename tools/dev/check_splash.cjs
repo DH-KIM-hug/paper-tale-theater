@@ -7,13 +7,46 @@ const base = process.env.SPLASH_BASE || 'http://127.0.0.1:8879';
   const errors = [];
   async function run(name, task, options = {}) {
     if (process.env.SPLASH_CASE && !name.includes(process.env.SPLASH_CASE)) return;
-    const context = await browser.newContext({ viewport: { width: 1024, height: 768 }, ...options });
+    const context = await browser.newContext({ locale: 'ko-KR', viewport: { width: 1024, height: 768 }, ...options });
+    await context.addInitScript(() => { window.PAPERTALE_API_BASE = location.origin; });
     const page = await context.newPage();
     page.on('pageerror', e => errors.push(`${name}: ${e.message}`));
     try { await task(page, context); console.log('PASS ' + name); }
     finally { await context.close(); }
   }
   try {
+    await run('studio logo fades in and out, ignores taps and survives rotation', async page => {
+      // Hold the real Web Animation at its midpoint while Chrome rotates the viewport.
+      await page.addInitScript(() => {
+        const animate = Element.prototype.animate;
+        Element.prototype.animate = function (...args) {
+          const a = animate.apply(this, args);
+          if (this.matches('.studio-logo')) {
+            a.pause();
+            a.currentTime = 800;
+            Element.prototype.animate = animate;
+          }
+          return a;
+        };
+      });
+      await page.goto(base + '/?splash=short');
+      const logo = page.locator('#splash .studio-logo');
+      await page.waitForFunction(() => document.querySelector('.studio-logo')?.getAnimations().length, null, { timeout: 6000 });
+      const animation = await logo.evaluate(img => {
+        const a = img.getAnimations()[0];
+        return { loaded: img.naturalWidth > 0, duration: a.effect.getTiming().duration,
+          frames: a.effect.getKeyframes().map(f => [f.computedOffset, Number(f.opacity)]) };
+      });
+      assert.deepEqual(animation, { loaded: true, duration: 1600, frames: [[0, 0], [.1875, 1], [.8125, 1], [1, 0]] });
+      await page.touchscreen.tap(195, 422);
+      await page.setViewportSize({ width: 844, height: 390 });
+      await page.touchscreen.tap(422, 195);
+      const box = await logo.boundingBox({ timeout: 1000 });
+      assert.ok(box && box.x > 0 && box.y > 0 && box.x + box.width < 844 && box.y + box.height < 390);
+      await logo.evaluate(img => img.getAnimations()[0].play());
+      await page.locator('#splash .splash-wordmark').waitFor({ state: 'attached', timeout: 3000 });
+      await page.locator('#splash').waitFor({ state: 'hidden', timeout: 3000 });
+    }, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     await run('skip, release background, and restore home', async page => {
       await page.goto(base + '/?splash=1');
       await page.locator('#splash.splash-ready').waitFor({ timeout: 15000 });
@@ -25,7 +58,7 @@ const base = process.env.SPLASH_BASE || 'http://127.0.0.1:8879';
       assert.equal(await page.locator('[inert]').count(), 0);
       assert.ok(await page.locator('#hero').isVisible());
     });
-    await run('automatic finish, again on reload', async page => {
+    await run('automatic finish and shorter replay on same-day reload', async page => {
       await page.addInitScript(() => {
         window.__splashTiming = {};
         new MutationObserver(() => {
@@ -38,15 +71,20 @@ const base = process.env.SPLASH_BASE || 'http://127.0.0.1:8879';
       await page.locator('#splash.splash-ready').waitFor({ timeout: 15000 });
       await page.locator('#splash').waitFor({ state: 'hidden', timeout: 12000 });
       const elapsed = await page.evaluate(() => window.__splashTiming.ended - window.__splashTiming.ready);
-      assert.ok(elapsed >= 6100 && elapsed < 8600, `Expected native-speed 6.35s playback, got ${elapsed}ms`);
+      // The 6.35-second scene plays at 1.3 times the original duration.
+      assert.ok(elapsed >= 8050 && elapsed < 9450, `Expected 8.26s playback, got ${elapsed}ms`);
       console.log(`  Playback measured: ${(elapsed / 1000).toFixed(2)}s`);
       assert.equal(await page.locator('#splash canvas').count(), 0);
-      await page.reload();
-      await page.locator('#splash.splash-ready').waitFor({ timeout: 15000 });
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.locator('.studio-logo').waitFor({ timeout: 2000 });
+      await page.locator('#splash .splash-wordmark').waitFor({ timeout: 4000 });
+      await page.locator('#splash').waitFor({ state: 'hidden', timeout: 3000 });
+      assert.equal(await page.evaluate(() => window.__splashTiming.ready), undefined);
     });
     await run('tap during module loading never starts late', async page => {
       await page.route('**/engine/splash/start.js*', async route => { await new Promise(r => setTimeout(r, 800)); await route.continue(); });
       await page.goto(base + '/?splash=1');
+      await page.locator('#splash .splash-fallback').waitFor();
       await page.locator('#splash').click({ position: { x: 100, y: 100 } });
       await page.locator('#splash').waitFor({ state: 'hidden' });
       await page.waitForTimeout(1000);

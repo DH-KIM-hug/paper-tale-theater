@@ -1,13 +1,13 @@
 # 심사 노트 (App Review Information > Notes)
 
-작성일 2026-11-06, 2026-11-07 갱신(이름 설정 2판·뒤로 가기·무음 모드·서버 주소 반영), 2026-11-13 갱신(공지사항·의견 보내기). 아래 영어 본문(3959자, 2026-11-22 A안(이용권 누구나 구매)·아이 이름 변경권 1.99 반영 뒤 스크립트로 다시 셈 — ``` 안 본문 글자 수, 칸 한도 4000자 이내)을 'Notes' 칸에 그대로 붙여 넣고, 한국어는 사용자 확인용입니다. 로그인 정보 칸은 **'로그인 필요 없음'** 으로 체크(Sign-in required 끄기). 연락처는 hello@ddoystory.com (전화번호는 사용자가 입력).
+1.01의 무료 동화와 변경권 규칙을 반영했습니다. 아래 영어 본문은 3801자입니다(한도 4000자). Notes에 영어 본문을 입력하고 로그인 필요 없음을 선택하세요. 연락처는 hello@ddoystory.com입니다.
 
 ## English (paste this)
 ```
-Toki Toki Tale (working title): interactive storybooks for ages 2-5 (Kids, 5 and under). No account or login, so no demo account. Tales, art and voices are bundled; the app works offline.
+Toki Toki Tale offers interactive storybooks for ages 2-5 (Kids, 5 and under). No account or login, so no demo account. Tales, art and voices are bundled; the app works offline.
 
 REVIEW
-1. Home lists the tales. Always free: Rabbit and Turtle, Giant Turnip, Cinderella, Tiger and Red Bean Porridge; the 4 original tales are free; 4 more are free each week. Others show a lock.
+1. Twelve tales are always free (4 classics, 4 originals, 4 Christmas tales). Four more are free each week. Other tales show a lock.
 2. Open a free tale and tap Start. The child taps highlighted objects or picks an answer (counting, sizes, order, colors, sounds, feelings).
 3. To leave a tale: tap the small house button (top left), then tap again within 3 s.
 4. "Read to Me" tab: bedtime read-aloud, keeps playing with the screen off (UIBackgroundModes audio, only for this). Tale sound also plays with the silent switch on (playback session).
@@ -17,11 +17,11 @@ PARENT AREA AND GATE
 - Hold the gear (top right of Home) 1 s. Menu: Sound & text, Play time, Language, Find tales, Access, Link devices, Child's name, Notices, About, Records.
 - Purchasing, restoring, device linking, privacy policy, picking a locked tale, erasing records, opening Child's name and About > Send feedback each open a parental gate: a multiplication question (e.g. 7 x 8); press and HOLD the right answer 1.5 s. Wrong answer locks it for 30 s. Send feedback opens the Mail app (pre-filled: app version, device type, language); no other external links or web views.
 
-SERVER (live): https://paper-tale-sync.papertale.workers.dev (Cloudflare Workers + KV). Used only for StoreKit 2 receipt verification (Apple Root CA G3), optional device linking (8-digit code, 10 min, single use), optional name recordings and a read-only notice list (GET /v1/notices: no ID sent, nothing stored; shown only in the grown-up menu). It stores a random ID + secret hash, progress, purchase result (hashes), first-setup flags and pass count. No IP or device type stored. No ads, analytics or tracking SDKs. No coupon or redeem-code feature.
+SERVER (live): https://paper-tale-sync.papertale.workers.dev (Cloudflare Workers + KV). Used only for StoreKit 2 receipt verification (Apple Root CA G3), optional device linking (8-digit code, 10 min, single use), optional name recordings and a read-only notice list (GET /v1/notices: no ID sent, nothing stored; shown only in the grown-up menu). It stores a random ID + secret hash, progress, purchase result (hashes), pass and per-tale balances. No IP or device type stored. No ads, analytics or tracking SDKs. No coupon or redeem-code feature.
 
 IN-APP PURCHASES (parent area, behind the gate; test with a Sandbox tester: grown-up menu > Access)
-- com.papertale.theater.unlockall, non-consumable $4.99, "Unlock all tales": all tales + one first name-and-look setup for each of the 4 original tales.
-- com.papertale.theater.rename, consumable $1.99, "Child Name Change Pass": one pass sets or redoes names and looks of all 4 original tales at once (48 h). Anyone can buy it, Unlock All not needed: Child's name > Set names. Each transaction ID is accepted once; unused passes stay on the server account (consumables cannot be restored). Not promoted.
+- com.papertale.theater.unlockall, non-consumable $4.99, "Unlock all tales" includes one Child Name Change Pass.
+- com.papertale.theater.rename, consumable $1.99, "Child Name Change Pass" lets parents change the name and look once per original tale. Unused changes carry over and never expire. Anyone can buy one via Child's name > Buy a pass. We count transactions once and store balances on the server. Not promoted.
 
 CHILD'S NAME AND HERO LOOK (optional; grown-up menu > Child's name)
 - Per original tale a parent sets the hero's name and look (girl/boy, prepared illustrations; no uploads).
@@ -36,10 +36,10 @@ Contact: hello@ddoystory.com
 ```
 
 ## 한국어 번역 (확인용)
-톡톡 동화극장(가제)은 2~5세용 인터랙티브 동화 앱입니다(Kids 5세 이하, 1차 교육·2차 도서). 가입·로그인이 없어 데모 계정이 필요 없고, 동화·그림·목소리가 모두 앱 안에 들어 있어 오프라인으로 작동합니다.
+톡톡 동화극장은 2~5세용 인터랙티브 동화 앱입니다(Kids 5세 이하, 1차 교육·2차 도서). 가입·로그인이 없어 데모 계정이 필요 없고, 동화·그림·목소리가 모두 앱 안에 들어 있어 오프라인으로 작동합니다.
 
 **심사 방법**
-1. 홈에 동화 목록. 항상 무료 4편(토끼와 거북이, 커다란 순무, 신데렐라, 팥죽할멈과 호랑이), 창작 동화 4편, 매주 바뀌는 무료 4편이 열리고 나머지는 잠겨 있습니다.
+1. 홈에 동화 목록. 기본·창작·크리스마스 동화가 각각 4편씩 항상 무료입니다. 매주 4편이 추가로 열리고 나머지는 잠겨 있습니다.
 2. 무료 동화를 눌러 시작하면 아이가 강조된 물건을 누르거나 알맞은 답을 고르며(수 세기·크기·순서·색·소리·마음) 이야기를 진행합니다. 5초 동안 안 누르면 손가락 힌트.
 3. 동화 도중 나가기: 왼쪽 위 작은 집 단추를 누르고 3초 안에 한 번 더 누름(아이가 실수로 나가지 않게 두 번). 소리·녹음이 멈추고 홈으로 갑니다.
 4. '읽어 주기' 탭(달 아이콘): 상호작용 없이 잠자리 동화를 읽어 줍니다. 화면을 꺼도 계속 재생(백그라운드 오디오는 이 기능에만 씀). 무음 스위치가 무음이어도 동화 소리가 납니다(오디오 세션 playback).
@@ -54,13 +54,13 @@ Contact: hello@ddoystory.com
 **서버**
 - 서버는 켜져 있습니다: https://paper-tale-sync.papertale.workers.dev (구매 검증, 선택 기기 연결, 선택 이름 녹음, 공지 목록 읽기). 로그인 없음.
 - 공지: `GET /v1/notices` 는 인증 없는 공개 읽기입니다. 요청에 ID·토큰을 싣지 않고 서버는 아무것도 저장하지 않습니다. 새 공지 표시는 보호자 메뉴 '공지사항' 줄의 작은 점뿐(홈·아이 화면에는 없음). 서버가 없어도 앱은 작동.
-- 저장: 무작위 ID와 비밀값 해시, 진행 기록, 구매 결과(소유 여부·영수증과 거래 ID 해시), 동화별 첫 설정 사용 표시와 남은 이용권 장수. IP·기기 종류는 저장 안 함.
+- 저장: 무작위 ID와 비밀값 해시, 진행 기록, 구매 결과(소유 여부·영수증과 거래 ID 해시), 동화별 남은 횟수와 미사용 변경권 장수. IP·기기 종류는 저장 안 함.
 - 구매 검증은 StoreKit 2 거래를 서버에서 Apple Root CA G3 기준으로 확인. 광고·제3자 분석·추적 없음. 이번 빌드에는 쿠폰·코드 입력 기능이 없습니다(제출 전 반드시 확인: README 체크리스트).
 
 **인앱 구입**
-- `com.papertale.theater.unlockall`(비소모성 4.99달러, 모든 동화 열기): 모든 동화 해제 + 창작 동화 4편 각각의 이름·모습 첫 설정 1번씩 포함.
-- `com.papertale.theater.rename`(소모성 1.99달러, 아이 이름 변경권): 한 장으로 창작 동화 4편의 이름·모습을 48시간 안에 한꺼번에 정하거나 다시 바꿈. 2026-11-22부터 '모든 동화 열기'를 사지 않아도 누구나 삼(우리 아이 이름 > '이름 정하기'). 서버는 거래 ID를 한 번만 받음. 안 쓴 이용권은 서버 계정에 기록. 홍보용 구입 끔.
-- 시험: Sandbox 계정으로 보호자 메뉴 > 이용권에서 구매 → 보호자 메뉴 > 우리 아이 이름에서 한 편 설정 → '다시 바꾸기 (변경권 $1.99)'. 구매 없이도 우리 아이 이름 > '이름 정하기 (변경권 $1.99)'로 변경권을 바로 삼.
+- `com.papertale.theater.unlockall`(비소모성 4.99달러)은 모든 동화를 열고 아이 이름 변경권 1장을 제공합니다.
+- `com.papertale.theater.rename`(소모성 1.99달러)은 창작 동화마다 한 번씩 기한 없이 이름과 모습을 바꿀 수 있습니다. 같은 동화의 횟수를 다 쓰면 새 변경권이 필요합니다. 다른 동화에 남은 횟수는 이월됩니다. 거래 ID는 한 번만 인정하며 잔여 횟수와 미사용 변경권은 서버 계정에 기록합니다.
+- Sandbox에서 보호자 메뉴 → 우리 아이 이름 → 변경권 구매를 누릅니다. 모든 동화 열기를 구매한 경우에는 포함된 변경권을 사용해 한 편을 바꾸고 해당 편에서 다시 구매할 수 있습니다.
 
 **이름·주인공 모습** (선택, 보호자 전용)
 - 창작 동화 4편마다 주인공 이름과 모습(여자아이/남자아이 그림)을 정합니다. 구름 공장은 아이 셋·강아지를 따로, 어떤 조합도 가능. 준비된 그림 중 고르는 것이며 사진 업로드나 실행 중 그림 생성은 없습니다.

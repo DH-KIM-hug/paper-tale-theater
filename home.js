@@ -298,8 +298,37 @@
   /* ── 맨 위 추천 배너(홈 UI 2판, 2026-10-30): 좌우 꽉 찬 16:9 장면 그림 + 제목 레터링 + 감빛 알약(시작하기 / 잠기면 열어 보기) + 아래 점.
      좌우로 쓸면 다음 추천 동화, 위아래 스크롤은 목록과 같이 내려간다. 그림을 톡 해도 알약과 같다 ── */
   let heroId = null, heroList = [], heroDir = 0;
+  const phoneWide = matchMedia('(orientation: landscape) and (max-height: 520px)');
+  const heroToggle = $('#heroToggle');
+  let shelfBeforeHero = 0;
+  // 가로에서는 기존 배너를 필요할 때만 펼친다. 접힌 동안에는 자동 넘김도 멈춘다.
+  function syncHeroVisibility(expanded = heroToggle.getAttribute('aria-expanded') === 'true') {
+    const compact = phoneWide.matches && heroList.length > 0;
+    heroToggle.hidden = !compact;
+    heroToggle.setAttribute('aria-expanded', String(compact && expanded));
+    $('#hero').hidden = !heroList.length || (compact && !expanded);
+  }
+  function toggleHero(open) {
+    const shelf = $('#view-tales');
+    if (open) shelfBeforeHero = shelf.scrollTop;
+    syncHeroVisibility(open);
+    shelf.scrollTop = open ? 0 : shelfBeforeHero;
+  }
+  heroToggle.addEventListener('click', () => {
+    paper('tap');
+    toggleHero($('#hero').hidden);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || heroToggle.getAttribute('aria-expanded') !== 'true' || modalTop()) return;
+    toggleHero(false);
+    heroToggle.focus({ preventScroll: true });
+  });
+  phoneWide.addEventListener('change', () => {
+    syncHeroVisibility(false);
+    restoreShelf(rotationSpots.get(viewOf(curTab)));
+  });
   const lastKey = 'paperTheater.last', recentKey = 'paperTheater.recent', recentReadKey = 'paperTheater.recentRead';
-  const APP_VERSION = '1.0.0';   // package.json 과 같게 (보호자 영역 '정보'에 보임)
+  const APP_VERSION = '1.01';   // 보호자 영역 ‘정보’와 문의 메일에 표시하는 출시 버전
   const readList = k => { try { const a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string') : []; } catch (e) { return []; } };
   function pushRecent(id) {
     try { localStorage.setItem(recentKey, JSON.stringify([id, ...readList(recentKey).filter(x => x !== id)].slice(0, 8))); } catch (e) { /* 기억 못 해도 동화는 열린다 */ }
@@ -329,7 +358,7 @@
   }
   function renderHero() {
     const hero = $('#hero');
-    hero.hidden = heroList.length === 0;
+    syncHeroVisibility();
     if (!heroList.length) return;
     const fa = document.activeElement, fIn = fa && hero.contains(fa) ? (fa.classList.contains('hd') ? 'dot' : fa.closest('.card') ? 'card' : '') : '';   // 넘길 때 포커스를 잃지 않게
     if (!heroList.some(t => t.id === heroId)) heroId = heroList[0].id;
@@ -358,6 +387,10 @@
       slot.innerHTML = cardHTML(t, { big: true });
       tt.innerHTML = heroTitleHTML(t);
     }
+    const preview = heroToggle.querySelector('img');
+    const art = slot.querySelector('.card:not(.hero-old) img.art');
+    preview.hidden = !art;
+    if (art && preview.src !== art.src) preview.src = art.src;
     const locked = isOpen(t) && Entitlements.status(t.id) === 'locked';
     $('#heroPlayL').textContent = locked ? L('열어 보기', 'Unlock') : L('시작하기', 'Start');
     $('#heroPlay').classList.toggle('lock', locked);
@@ -507,6 +540,47 @@
   let emptySaid = false;
   const requestRender = () => render({ anim: false });
 
+  // 최근 본 줄이 생기거나 가로·세로의 열 수가 바뀌어도 같은 분류에서 같은 표지를 찾는다.
+  const shelfReturnKey = 'paperTheater.shelfReturn';
+  const rotationSpots = new Map();
+  function shelfSpot(card) {
+    const row = card?.closest('[data-row]');
+    if (!row || Math.min(innerWidth, innerHeight) > 520) return null;
+    const view = row.closest('.view'), box = view.getBoundingClientRect(), r = card.getBoundingClientRect();
+    if (!box.width || !box.height) return null;
+    return { view: view.id, row: row.dataset.row, id: card.dataset.id,
+      x: (r.left - box.left) / box.width, y: (r.top - box.top) / box.height };
+  }
+  function restoreShelf(spot) {
+    if (!spot) return;
+    const view = viewOf(curTab);
+    if (view.id !== spot.view) return;
+    const row = [...view.querySelectorAll('[data-row]')].find(el => el.dataset.row === spot.row);
+    const card = row && [...row.querySelectorAll('.card')].find(el => el.dataset.id === spot.id);
+    if (!card) return;
+    const box = view.getBoundingClientRect(), r = card.getBoundingClientRect();
+    const strip = card.closest('.row-scroll');
+    if (strip) strip.scrollLeft += r.left - box.left - clamp(spot.x * box.width, 0, box.width - r.width);
+    view.scrollTop += r.top - box.top - clamp(spot.y * box.height, 0, box.height - r.height);
+  }
+  // 넘기는 동안 매 프레임 재지 않고, 멈춘 뒤 첫 번째로 보이는 표지를 기억한다.
+  for (const view of [$('#view-tales'), $('#view-night')]) {
+    let idle;
+    view.addEventListener('scroll', () => {
+      clearTimeout(idle);
+      idle = setTimeout(() => {
+        if (view.hidden || Math.min(innerWidth, innerHeight) > 520) return;
+        if (view.scrollTop <= 0) { rotationSpots.delete(view); return; }
+        const box = view.getBoundingClientRect();
+        const first = [...view.querySelectorAll('[data-row] .card')].find(el => {
+          const r = el.getBoundingClientRect();
+          return r.bottom > box.top + r.height / 2 && r.top < box.bottom && r.right > box.left + r.width / 2 && r.left < box.right;
+        });
+        rotationSpots.set(view, shelfSpot(first));
+      }, 90);
+    }, { capture: true, passive: true });
+  }
+
   /* ── 언어: 영어 자료가 있는 동화만 영어로 (나머지는 한국어 그대로). 바꾸는 곳은 보호자 영역 ── */
   function paintLang() {
     document.documentElement.lang = lang;
@@ -516,6 +590,7 @@
     set('#tabs', L('메뉴', 'Menu'));
     set('#parentBtn', L('보호자 메뉴: 1초 동안 누르세요. 화면 읽기 기능을 쓰면 두 번 탭해도 열려요', 'Grown-up menu: press and hold for 1 second. With a screen reader, double-tap'));
     set('#hero', L('오늘의 동화', 'Featured tale'));
+    heroToggle.querySelector('span').textContent = L('오늘의 추천', "Today's picks");
     set('#heroDots', L('추천 동화', 'Featured tales'));
     set('#view-tales', L('동화 놀이', 'Tale Play'));
     set('#view-night', L('읽어 주기', 'Read to Me'));
@@ -722,6 +797,7 @@
   function openTale(card) {
     const href = card.getAttribute('href');
     if (leavingPage) return;
+    try { sessionStorage.setItem(shelfReturnKey, JSON.stringify(shelfSpot(card))); } catch (e) { /* 저장소 없이도 동화 열기 */ }
     try { localStorage.setItem(lastKey, card.dataset.id); } catch (e) { /* 무시 */ }
     if (!card.dataset.night) pushRecent(card.dataset.id);
     leavingPage = true;
@@ -1079,7 +1155,7 @@
     other: ['결제를 확인하지 못했습니다. \'구매 복원\'을 눌러 주세요.', 'Could not confirm the purchase. Please tap Restore purchase.']
   };
   const buyErr = r => L(...(BUY_ERR[r] || BUY_ERR.other));
-  const RENAME_NOTE = () => L('창작 동화 네 편에 나오는 아이의 이름과 모습(여자아이, 남자아이)을 우리 아이에 맞게 바꿉니다. 1장으로 네 편을 한 번에 바꾸고, 녹음은 48시간 안에 받습니다.', 'Change the child’s name and look (girl or boy) in the four original tales to match your child. One pass changes all four tales at once; recordings download within 48 hours.');
+  const RENAME_NOTE = () => L('변경권 한 장으로 창작 동화마다 아이의 이름과 모습을 한 번씩 바꿀 수 있습니다.', 'One pass lets you change the child’s name and look once in each original tale.');
   const renameBtn = act => namesOn() ? `<button type="button" class="ticket alt" data-act="${act}">${L(`아이 이름 변경권${pr(Entitlements.RENAME_PRICE)}`, `Child Name Change Pass${pr(Entitlements.RENAME_PRICE)}`)}</button>` : '';
   function passHTML() {
     const s = Entitlements.state(), names = ids => ids.length ? ids.map(title).join(', ') : L('없음', 'None');
@@ -1102,11 +1178,11 @@
   }
   /* ── 우리 아이 이름 2판(docs/NAME_SETUP_V2_PLAN.md §2·§5-2, 확정 사항): 앱 모드 + 서버가 켜져 있을 때만. 보호자 화면 글은 소리로 읽지 않는다(녹음 없음) ──
      화면 셋: 동화 목록(nm.view='list') → 동화 한 편(아이 한 명) / 구름 공장(아이 셋 + 강아지). 동화마다 이름 + 주인공 모습(여자아이/남자아이).
-     2026-11-24 사용자 결정(하나의 흐름): 이름 설정은 누구나 아이 이름 변경권 1장 = 네 편을 한 번에 정하거나 바꾸는 48시간 실행 1번(목록의 단추 하나).
+     2026-12-21: 변경권 한 장으로 동화마다 한 번씩, 사용 기한 없음. 다른 동화의 남은 횟수는 이월한다.
      '모든 동화 열기'를 사면 서버가 변경권 1장을 넣어 준다(원 거래마다 한 번). 동화마다 무료 첫 설정은 없앴다. 모습만 바꾸는 것도 설정 1번.
      새 창작 동화 규칙(2026-11-24): 구매자와 변경권을 산(받은) 사람은 새로 추가된 창작 동화에만 무료 설정 1번(서버 quota.newFree, nmNewFree 아래).
      이름·모습은 이 기기에만 두고 서버에 남기지 않는다. 1차 행동(감빛)은 화면당 하나.
-     받기(2026-11-24, 푸시 없음): 앱으로 돌아오거나 이 화면에 들어오면 살아 있는 실행의 남은 줄을 저절로 이어 받고(nmAutoResume),
+     받기(푸시 없음): 앱으로 돌아오거나 이 화면에 들어오면 동화별로 남은 줄을 저절로 이어 받고(nmAutoResume),
      받는 동안 화면 켜 두기(Wake Lock, 없으면 넘어감)와 남은 시간 안내, 다 받으면 토스트와 효과음(nmWatch). */
   const namesOn = () => { try { return isApp && typeof Names !== 'undefined' && Names.supported(); } catch (e) { return false; } };
   const nm = { q: null, loading: false, err: '', msg: '', view: 'list', form: null, ask: '', prevBusy: false, enOpen: false, paused: false, t0: 0, got0: 0 };
@@ -1118,9 +1194,10 @@
     look_invalid: ['주인공 모습을 다시 골라 주세요.', 'Please choose the look again.'],
     name_banned: ['다른 이름을 적어 주세요.', 'Please choose a different name.'],
     name_same: ['아이마다 다른 이름을 적어 주세요.', 'Please use a different name for each one.'],
+    unchanged: ['지금과 같은 이름과 모습입니다.', 'The name and look are unchanged.'],
     empty: ['이름을 적거나 주인공 모습을 바꿔 주세요.', 'Enter a name or change the look.'],
     need_agree: ['아래 동의에 먼저 체크해 주세요.', 'Please tick the agreement first.'],
-    run_invalid: ['녹음 받을 시간(48시간)이 지났습니다. 지원 이메일(hello@ddoystory.com)로 알려 주세요.', 'The 48-hour recording window has passed. Please email hello@ddoystory.com.'],
+    run_invalid: ['이 동화의 설정이 달라졌습니다. 목록에서 다시 확인해 주세요.', 'This tale’s settings have changed. Please check the list again.'],
     quota_exceeded: ['오늘은 더 만들 수 없습니다. 내일 다시 해 주세요.', 'The daily limit is reached. Please try again tomorrow.'],
     tts_failed: ['녹음을 만들지 못했습니다. 잠시 뒤 \'이어 받기\'를 눌러 주세요.', 'Recording failed. Please tap Continue a little later.'],
     busy: ['지금은 만들 수 없습니다. 나중에 다시 눌러 주세요.', 'Not available right now. Please try again later.'],
@@ -1147,28 +1224,26 @@
     back: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
   };
-  /* 지금 이용권 실행(48시간)이 살아 있는지 */
-  const nmTicketRun = () => { const a = nm.q && nm.q.activeRun; return a && a.kind === 'ticket' && new Date(a.expiresAt).getTime() > Date.now() ? a : null; };
-  const nmProg = t => Names.progress([t])[0] || { total: 0, got: 0, done: false, on: false };
-  /* 새 창작 동화 무료 설정 1번(2026-11-24 규칙, 서버 quota.newFree). 지금은 새 동화가 없어 언제나 false.
-     새 동화가 Names.TALES 에 들어오면: 그 동화 화면이 edit 가 되고(nmMode), '이렇게 완성'은 Names.start → runFor({ tale }) 로
-     서버가 그 동화 하나만 대상인 실행(kind 'new')을 변경권 없이 만든다. 출시 네 편은 여기 해당하지 않는다(변경권 필요). */
-  const nmNewFree = t => !!(nm.q && (nm.q.newFree || []).includes(t));
-  const nmNewRun = t => { const a = nm.q && nm.q.activeRun; return !!(a && a.kind === 'new' && (a.tales || []).includes(t) && new Date(a.expiresAt).getTime() > Date.now()); };
-  /* 새 동화 화면의 안내 단추 자리: 그 동화가 무료 설정을 받을 수 있으면 '새 동화 이름 넣기 (무료)' 표시(지금은 빈 글) */
-  const nmNewFreeTag = t => (nmNewFree(t) && !nmTicketRun() ? `<span class="nm-tag todo">${L('새 동화 이름 넣기 (무료)', 'New tale: set names free')}</span>` : '');
-  /* 동화 한 편의 상태: locked(서버 못 읽음), prog(받는 중, 멈춤), edit(변경권 실행 중, 또는 새 동화 무료 설정), done, need(변경권 필요) */
+  const nmLeft = t => Number(nm.q?.remaining?.[t]) || 0;
+  const nmNewFree = t => !!nm.q?.newFree?.includes(t);
+  const nmCount = t => nmNewFree(t) ? L('무료 1회', '1 free change') : L(`${nmLeft(t)}회 남음`, `${nmLeft(t)} left`);
+  // 사탕 마녀와 홈의 이름 대사는 같은 변경 횟수와 진행 표시를 쓴다.
+  function nmProg(t) {
+    const rows = Names.progress(t === 'witch_candy' ? [t, 'home'] : [t]);
+    return { total: rows.reduce((n, r) => n + r.total, 0), got: rows.reduce((n, r) => n + r.got, 0),
+      done: rows.every(r => !r.on || r.done) };
+  }
   function nmMode(t) {
-    const q = nm.q, c = Names.tale(t), p = nmProg(t);
-    if (!q) return 'locked';
-    if (c.on && p.total && !p.done) return 'prog';
-    if (nmTicketRun() || nmNewRun(t) || (!c.on && nmNewFree(t))) return 'edit';
-    return c.on ? 'done' : 'need';
+    if (!nm.q) return 'locked';
+    const c = Names.tale(t), p = nmProg(t);
+    if (Names.pending(t) || (c.on && p.total && !p.done && c.runId && (!nm.q.changes?.[t] || nm.q.changes[t] === c.runId))) return 'prog';
+    if (nmLeft(t) || nmNewFree(t)) return 'edit';
+    return c.on || nm.q.changes?.[t] ? 'done' : 'need';
   }
   function nmFormFor(t) {
     const c = Names.tale(t), slots = Names.TALE_SLOTS[t], names = {}, look = {};
     slots.forEach(s => { if (c.on && c.names[s]) names[s] = c.names[s]; if (c.on && c.names[s + '_en']) names[s + '_en'] = c.names[s + '_en']; });
-    nmKids(t).forEach(s => { look[s] = Names.look(t, s); });
+    nmKids(t).forEach(s => { look[s] = c.look[s] || Names.look(t, s); });
     return { tale: t, names, look };
   }
   async function nmLoad() {
@@ -1176,7 +1251,7 @@
     nm.loading = true; nm.err = ''; if (curGuard === 'names') drawGuardPane();
     const [c, q] = await Promise.all([Names.fetchCatalog(), Names.quota()]);
     nm.loading = false;
-    if (!c.ok || !q.ok) nm.err = (!q.ok ? q.error : c.error) || 'offline';
+    if (!c.ok || !q.ok) { nm.q = null; nm.err = (!q.ok ? q.error : c.error) || 'offline'; }
     else nm.q = q.data;
     if (curGuard === 'names' && !guardEl.hidden) drawGuardPane();
   }
@@ -1193,7 +1268,13 @@
     }
     const anyName = slots.some(s => (f.names[s] || '').trim() || (f.names[s + '_en'] || '').trim());
     const lookChanged = nmKids(f.tale).some(s => f.look[s] && f.look[s] !== NameForm.ORIGINAL_LOOK[s]);
-    return anyName || lookChanged ? '' : 'empty';
+    if (!anyName && !lookChanged) return 'empty';
+    const c = Names.tale(f.tale);
+    if (c.on && (!nm.q?.changes?.[f.tale] || nm.q.changes[f.tale] === c.runId) &&
+        slots.every(s => (f.names[s] || '').trim() === (c.names[s] || '') &&
+          (f.names[s + '_en'] || '').trim().replace(/^./, ch => ch.toUpperCase()) === (c.names[s + '_en'] || '')) &&
+        nmKids(f.tale).every(s => f.look[s] === (c.look[s] || NameForm.ORIGINAL_LOOK[s]))) return 'unchanged';
+    return '';
   }
   const nmArt = (t, s, lk) => { const a = Names.previewArt(t, s, lk); return a ? `assets/v3w/${a.id}.webp` : ''; };   // 반대 모습 그림이 아직 없으면(a.pending) 원래 그림 — TODO(G2·G3): 그림이 들어오면 Names.LOOK_ART 에 동화를 넣는다
   /* 목록 카드의 상태 한 줄 */
@@ -1204,34 +1285,35 @@
       : (() => { const s = nmKids(t)[0]; return c.on ? `<b>${nameOf(s)}</b> · ${nmLookName(Names.look(t, s))}` : `${L('주인공', 'Hero')} ${nameOf(s)} · ${nmLookName(NameForm.ORIGINAL_LOOK[s])}`; })();
     let tag;
     if (m === 'locked') tag = `<span class="nm-tag">${L('잠김', 'Locked')}</span>`;
+    else if (Names.pending(t)) tag = `<span class="nm-tag">${L('확인 중', 'Confirming')}</span>`;
     else if (m === 'prog') tag = `<span class="nm-tag">${Names.busy() ? L('녹음 중', 'Recording') : L('멈춤', 'Paused')} ${p.got} / ${p.total}</span>`;
-    else if (c.on) tag = `<span class="nm-tag done">${L('완료', 'Done')}</span>`;
+    else if (m === 'edit') tag = `<span class="nm-tag todo">${nmCount(t)}</span>`;
+    else if (m === 'done') tag = `<span class="nm-tag done">${L('사용 완료', 'Used')}</span>`;
     else tag = `<span class="nm-tag todo">${L('아직', 'Not yet')}</span>`;
     return tag + who;
   }
   function nmListHTML(name) {
-    const q = nm.q, owned = !!(q && q.owned && Entitlements.owned()), run = nmTicketRun();
+    const q = nm.q, owned = !!(q && q.owned && Entitlements.owned());
     let h = `<h3>${name}</h3><p class="how nm-lead">${L('동화마다 주인공의 이름과 모습을 우리 아이로 바꿉니다. 바꾸고 싶은 동화를 눌러 주세요.', 'Make each tale\'s hero your child — name and look. Tap a tale to change it.')}</p>`;
     if (!q && !nm.err) return h + `<p class="how">${L('불러오는 중…', 'Loading…')}</p>`;
     if (nm.err && !q) return h + `<p class="how buy-msg">${nmErr(nm.err)}</p><div class="g-btns"><button type="button" class="ticket alt" data-act="nm-reload">${L('다시 불러오기', 'Reload')}</button></div>`;
     h += `<div class="nm-tales">` + Names.TALES.filter(t => TALES.some(x => x.id === t)).map(t => `<button type="button" class="nm-card" data-act="nm-open" data-tale="${t}">
         <img src="${coverOf(t, `assets/thumbs/${t}_tile.webp`)}" alt="" draggable="false"><span class="nm-ct"><span class="nm-t">${nmEsc(title(t))}</span><span class="nm-s">${nmCardState(t)}</span></span>${nmIco.chev}</button>`).join('') + `</div>`;
     h += nm.msg ? `<p class="how buy-msg" id="nmMsg">${nmEsc(nm.msg)}</p>` : '';
-    const tk = +q.tickets || 0, hrs = run ? Math.max(1, Math.ceil((new Date(run.expiresAt).getTime() - Date.now()) / 3600000)) : 0;
-    /* 2026-11-24 하나의 흐름: 구매자든 아니든 변경권 1장 = 네 편 한 번에(정하기와 바꾸기가 같다) */
-    const foot = run ? L(`이름 정하는 중, 네 편 모두, 남은 시간 ${hrs}시간. 남은 변경권 ${tk}장.`, `Setting names for all four tales, ${hrs} h left. Passes left: ${tk}.`)
-      : L(`아이 이름 변경권 한 장${par(Entitlements.RENAME_PRICE)}으로 48시간 동안 네 편의 이름과 모습을 한 번에 정하거나 바꿉니다. 남은 변경권 ${tk}장.`, `One Child Name Change Pass${pr(par(Entitlements.RENAME_PRICE))} sets or changes names and looks for all four tales at once, within 48 hours. Passes left: ${tk}.`);
+    const tk = +q.tickets || 0;
+    const available = Names.TALES.some(t => nmLeft(t) > 0 && TALES.some(x => x.id === t));
+    const foot = L(`변경권 한 장으로 동화마다 한 번씩 바꿀 수 있습니다. 아직 쓰지 않은 변경권 ${tk}장.`, `One change per tale per pass. You have ${tk} unused ${tk === 1 ? "pass" : "passes"}.`);
     h += nmAskTicket();
-    if (!run && nm.ask !== 'ticket') h += `<div class="g-btns nm-again">${nmAgainBtn()}</div>`;
-    h += `<p class="nm-foot"><b>${foot}</b><br>${Names.busy() ? `${nmEtaText()}<br>` : ''}${!owned ? L('\'모든 동화 열기\'에는 아이 이름 변경권 1장이 들어 있습니다. ', 'Unlock all tales includes 1 Child Name Change Pass. ') : ''}${L('이름은 녹음을 만들 때만 보내고 서버에 남기지 않습니다.', 'Names are sent only to make the recordings and are not kept on the server.')}</p>`;
+    if (!available && nm.ask !== 'ticket') h += `<div class="g-btns nm-again">${nmAgainBtn()}</div>`;
+    h += `<p class="nm-foot"><b>${foot}</b><br>${Names.busy() ? `${nmEtaText()}<br>` : ''}${!owned ? L('‘모든 동화 열기’에는 아이 이름 변경권 1장이 들어 있습니다. ', 'Unlock all tales includes 1 Child Name Change Pass. ') : ''}${L('이름은 녹음을 만들 때만 보내고 서버에 남기지 않습니다.', 'Names are sent only to make the recordings and are not kept on the server.')}</p>`;
     return h;
   }
-  /* 단추 이름: 이미 이름을 넣은 동화가 있으면 '다시 바꾸기', 없으면 '이름 정하기'. 구매 여부와 상관없다(2026-11-24) */
-  const nmAnySet = () => Names.TALES.some(t => Names.tale(t).on);
-  const nmAgainBtn = () => { const tk = +(nm.q && nm.q.tickets) || 0, again = nmAnySet(); return `<button type="button" class="ticket alt" data-act="nm-again">${again
-    ? (tk ? L('다시 바꾸기 (변경권 1장 씀)', 'Change again (use 1 pass)') : L(`다시 바꾸기 (변경권${pr(Entitlements.RENAME_PRICE)})`, `Change again (pass${pr(Entitlements.RENAME_PRICE)})`))
-    : (tk ? L('이름 정하기 (변경권 1장 씀)', 'Set names (use 1 pass)') : L(`이름 정하기 (변경권${pr(Entitlements.RENAME_PRICE)})`, `Set names (pass${pr(Entitlements.RENAME_PRICE)})`))}</button>`; };
-  const nmAskTicket = () => nm.ask === 'ticket' ? `<div class="g-ask"><p class="how">${L('변경권 한 장으로 48시간 동안 네 편의 이름과 모습을 한 번에 정하거나 바꿀 수 있습니다. 지금 쓰시겠습니까?', 'One pass lets you set or change names and looks for all four tales for 48 hours. Use it now?')}</p><div class="g-btns"><button type="button" class="ticket alt" data-act="nm-no">${L('그만두기', 'Cancel')}</button><button type="button" class="ticket pri" data-act="nm-ticket">${L('변경권 쓰기', 'Use pass')}</button></div></div>` : '';
+  function nmAgainBtn() {
+    const label = nm.q.tickets > 0 ? L('변경권 1장 쓰기', 'Use 1 pass')
+      : L(`변경권 구매${pr(Entitlements.RENAME_PRICE)}`, `Buy a pass${pr(Entitlements.RENAME_PRICE)}`);
+    return `<button type="button" class="ticket alt" data-act="nm-again">${label}</button>`;
+  }
+  const nmAskTicket = () => nm.ask === 'ticket' ? `<div class="g-ask"><p class="how">${L('변경권 한 장을 쓰면 동화마다 변경 횟수가 한 번씩 늘어납니다. 지금 쓰시겠습니까?', 'Add one change to each tale? Unused changes carry over.')}</p><div class="g-btns"><button type="button" class="ticket alt" data-act="nm-no">${L('그만두기', 'Cancel')}</button><button type="button" class="ticket pri" data-act="nm-ticket">${L('변경권 쓰기', 'Use pass')}</button></div></div>` : '';
   /* 동화 화면 공통: 들어 보기 · 동의 · 1차 행동(또는 진행·완료) */
   function nmPrevLabel(t) {
     if (nm.prevBusy) return L('들려주는 중…', 'Playing…');
@@ -1243,25 +1325,29 @@
   const nmPrevOff = t => nm.prevBusy || !Names.agree() || !(Names.TALE_SLOTS[t] || []).some(s => nm.form.names[s] || nm.form.names[s + '_en']) || !!nmValidate(nm.form) && nmValidate(nm.form) !== 'empty';
   const nmAgreeHTML = (extra = '') => `<label class="nm-agree"><input type="checkbox" data-opt="nm-agree"${Names.agree() ? ' checked' : ''}><i aria-hidden="true"></i><span>${L('보호자인 제가 적은 이름을 녹음을 만드는 데만 쓰는 것에 동의합니다. 저장하지 않습니다.', 'As the parent, I let these names be used only to make the recordings. They are not stored.')}${extra}</span></label>`;
   function nmActions(t, m) {
-    const c = Names.tale(t), p = nmProg(t), run = nmTicketRun();
     if (m === 'prog') {
       const live = Names.busy();
       return `<div class="nm-actions">${live ? `<button type="button" class="ticket alt" data-act="nm-stop">${L('멈추기', 'Pause')}</button>`
         : `<button type="button" class="ticket pri" data-act="nm-resume">${L('이어 받기', 'Continue')}</button>`}<small>${live ? nmEtaText() : L('다 받기 전에는 원래 녹음으로 나옵니다.', 'Until finished, the tale plays the original recordings.')}</small></div>`;
     }
     if (m === 'done' || m === 'need') {
-      return `<div class="nm-actions">${m === 'done' ? `<span class="nm-tag done big">${L('완료', 'Done')}</span>` : ''}${nm.ask === 'ticket' ? '' : nmAgainBtn()}</div>${nmAskTicket()}
-        ${m === 'need' ? `<p class="how nm-note">${L(`아이 이름 변경권 한 장${par(Entitlements.RENAME_PRICE)}으로 48시간 동안 네 편의 이름과 모습을 한 번에 정하거나 바꿀 수 있습니다.`, `One Child Name Change Pass${pr(par(Entitlements.RENAME_PRICE))} sets or changes names and looks for all four tales at once, within 48 hours.`)}</p>` : ''}`;
+      const note = m === 'done' ? L('이 동화의 변경 횟수를 모두 썼습니다. 다시 바꾸려면 새 변경권이 필요합니다. 다른 동화의 남은 횟수는 유지됩니다.', 'You’ve used all changes for this tale. Use another pass to change it again. Your other tales keep their unused changes.') : RENAME_NOTE();
+      return `<p class="how nm-note">${note}</p>${nmAskTicket() || `<div class="nm-actions">${nmAgainBtn()}</div>`}`;
     }
     const err = nmValidate(nm.form);
-    if (nm.ask === 'make') return `<div class="g-ask"><p class="how">${run ? L('이 이름과 모습으로 새로 녹음하시겠습니까? 변경권 실행(48시간) 안에서 만듭니다.', 'Record with this name and look? It is made within the pass window (48 h).') : L(`이 이름과 모습으로 완성하시겠습니까? 새 동화 무료 설정 1번을 씁니다. 다시 바꾸려면 아이 이름 변경권${par(Entitlements.RENAME_PRICE)}이 필요합니다.`, `Finish with this name and look? This uses the free setup for the new tale. Changing again needs a Child Name Change Pass${pr(par(Entitlements.RENAME_PRICE))}.`)}</p><div class="g-btns"><button type="button" class="ticket alt" data-act="nm-no">${L('그만두기', 'Cancel')}</button><button type="button" class="ticket pri" data-act="nm-go">${L('완성하기', 'Finish')}</button></div></div>`;
-    return `<div class="nm-actions"><button type="button" class="ticket pri" data-act="nm-make"${!Names.agree() || err ? ' disabled' : ''}>${L('이렇게 완성', 'Finish')}</button><small>${run ? L('변경권 실행 중, 48시간 동안 네 편 모두 정하거나 바꿀 수 있습니다', 'Pass active, all four tales can be set or changed for 48 hours') : L('새 동화 무료 설정 1번, 다시 바꾸기는 아이 이름 변경권', 'Free setup for the new tale, changing again needs a Child Name Change Pass')}</small>${nmNewFreeTag(t)}</div>`;
+    if (nm.ask === 'make') {
+      const note = nmNewFree(t) ? L('이 이름과 모습으로 새 동화의 무료 설정 1회를 쓰시겠습니까?', 'Use your free change for this new tale with this name and look?')
+        : L('이 이름과 모습으로 완성하면 이 동화의 변경 횟수가 한 번 줄어듭니다. 이렇게 완성하시겠습니까?', 'Use one change for this tale with the selected name and look?');
+      return `<div class="g-ask"><p class="how">${note}</p><div class="g-btns"><button type="button" class="ticket alt" data-act="nm-no">${L('그만두기', 'Cancel')}</button><button type="button" class="ticket pri" data-act="nm-go">${L('완성하기', 'Finish')}</button></div></div>`;
+    }
+    return `<div class="nm-actions"><button type="button" class="ticket pri" data-act="nm-make"${!Names.agree() || err || nm.submitting ? ' disabled' : ''}>${L('이렇게 완성', 'Finish')}</button><small>${nmCount(t)}</small></div>`;
   }
   const nmSegHTML = (t, s, lk, dis) => `<div class="nm-seg" role="group" aria-label="${L('주인공 모습', 'Hero look')}">${['g', 'b'].map(v => `<button type="button" data-act="nm-look" data-slot="${s}" data-look="${v}" class="${lk === v ? 'on' : ''}" aria-pressed="${lk === v}"${dis ? ' disabled' : ''}>${nmLookName(v)}</button>`).join('')}</div>`;
   const nmInput = (s, dis, en) => { const o = nmOrig(s), v = nm.form.names[en ? s + '_en' : s] || ''; return en
     ? `<input class="nm-in en" data-slot="${s}_en" type="text" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="${nmEsc(o.en)} (${L('영어, 선택', 'English, optional')})" aria-label="${L('영어 이름', 'English name')} — ${nmEsc(o.en)}" value="${nmEsc(v)}"${dis ? ' disabled' : ''}>`
     : `<input class="nm-in" id="nm_${s}" data-slot="${s}" type="text" maxlength="4" autocomplete="off" spellcheck="false" placeholder="${L('한글 이름', 'Korean name')}" aria-label="${nmEsc(nmRole(s) || '')} ${L('이름', 'name')} — ${L('지금은', 'now')} ${nmEsc(o.ko)}" value="${nmEsc(v)}"${dis ? ' disabled' : ''}>`; };
   function nmProgHTML(t) {
+    if (Names.pending(t)) return `<div class="nm-prog">${L('설정 확인 중', 'Confirming changes')}</div>`;
     const p = nmProg(t), pc = p.total ? Math.round(100 * p.got / p.total) : 0;
     return `<div class="nm-prog"><span class="nm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${p.got}"><i style="width:${pc}%"></i></span><span class="nm-n">${Names.busy() ? L('녹음 받는 중', 'Recording') : L('멈춤', 'Paused')} ${p.got} / ${p.total}</span></div>`;
   }
@@ -1281,7 +1367,7 @@
           ${nmActions(t, m)}
         </div>
       </div>
-      ${c.on && m !== 'edit' ? switchHTML('nm-orig', c.original, L('원래 이름·모습으로 듣기', 'Play with the original name and look'), L('받은 녹음은 지우지 않고, 원래 녹음으로 들려줍니다.', 'Keeps the new recordings and plays the original ones.')) : ''}`;
+      ${c.on && m !== 'prog' ? switchHTML('nm-orig', c.original, L('원래 이름·모습으로 듣기', 'Play with the original name and look'), L('받은 녹음은 지우지 않고, 원래 녹음으로 들려줍니다.', 'Keeps the new recordings and plays the original ones.')) : ''}`;
   }
   function nmFamilyHTML(t) {
     const m = nmMode(t), dis = m !== 'edit', c = Names.tale(t), en = nmEnShown(t), err = c.err;
@@ -1295,7 +1381,7 @@
         ${dis ? '' : `<button type="button" class="ticket alt nm-pbtn" data-act="nm-prev"${nmPrevOff(t) ? ' disabled' : ''}>${nmIco.play}<span>${nmPrevLabel(t)}</span></button>`}</div>
       ${nm.msg ? `<p class="how buy-msg" id="nmMsg">${nmEsc(nm.msg)}</p>` : m === 'prog' && err ? `<p class="how buy-msg">${nmErr(err)}</p>` : ''}
       <div class="nm-barrow">${dis ? '' : nmAgreeHTML(en || lang === 'en' ? '' : ` · <button type="button" class="nm-link" data-act="nm-en">${L('영어 이름 적기', 'Add English names')}</button>`)}${nmActions(t, m)}</div>
-      ${c.on && m !== 'edit' ? switchHTML('nm-orig', c.original, L('원래 이름·모습으로 듣기', 'Play with the original names and looks'), L('받은 녹음은 지우지 않고, 원래 녹음으로 들려줍니다.', 'Keeps the new recordings and plays the original ones.')) : ''}`;
+      ${c.on && m !== 'prog' ? switchHTML('nm-orig', c.original, L('원래 이름·모습으로 듣기', 'Play with the original names and looks'), L('받은 녹음은 지우지 않고, 원래 녹음으로 들려줍니다.', 'Keeps the new recordings and plays the original ones.')) : ''}`;
   }
   function namesHTML(name) {
     const t = nm.view;
@@ -1307,7 +1393,7 @@
   guardPane.addEventListener('input', e => {
     const s = e.target.dataset && e.target.dataset.slot; if (!s || !e.target.classList.contains('nm-in') || !nm.form) return;
     nm.form.names[s] = e.target.value.trim();
-    const t = nm.form.tale, mk = guardPane.querySelector('[data-act="nm-make"]'); if (mk) mk.disabled = !Names.agree() || !!nmValidate(nm.form);
+    const t = nm.form.tale, mk = guardPane.querySelector('[data-act="nm-make"]'); if (mk) mk.disabled = nm.submitting || !Names.agree() || !!nmValidate(nm.form);
     const pb = guardPane.querySelector('[data-act="nm-prev"]'); if (pb) { pb.disabled = nmPrevOff(t); const sp = pb.querySelector('span'); if (sp) sp.innerHTML = nmPrevLabel(t); }
   });
   if (typeof Names !== 'undefined') Names.onChange(() => { if (curGuard === 'names' && !guardEl.hidden && !nm.ask && !guardPane.querySelector('.nm-in:focus')) drawGuardPane(); });
@@ -1344,13 +1430,11 @@
     }, () => { if (nmWatching === p) { nmWatching = null; nmWake(false); } });
     return p;
   }
-  /* 앱으로 돌아오거나 '우리 아이 이름'에 들어오면: 실행(48시간)이 살아 있고 덜 받은 줄이 있으면 저절로 이어 받는다.
+  /* 앱으로 돌아오거나 '우리 아이 이름'에 들어오면 아직 안 받은 녹음을 이어 받는다.
      이 화면에서 '멈추기'를 눌렀으면(nm.paused) 앱을 다시 열 때까지는 저절로 잇지 않는다 */
   function nmAutoResume() {
     if (!namesOn() || nm.paused || Names.busy() || document.visibilityState !== 'visible') return;
-    const run = (Names.settings() || {}).run;
-    if (!run || !run.runId || (run.expiresAt && new Date(run.expiresAt).getTime() <= Date.now())) return;
-    if (!Names.progress().some(p => p.on && p.total && p.got < p.total)) return;
+    if (!Names.pending() && !Names.progress().some(p => p.on && p.total && p.got < p.total)) return;
     const p = nmWatch(Names.resume());
     if (curGuard === 'names' && !guardEl.hidden) drawGuardPane();
     p.then(r => { if (r && r.ok) { nm.msg = L('새 녹음이 다 준비됐습니다.', 'All new recordings are ready.'); render({ anim: false }); } nmLoadQuiet(); });
@@ -1364,13 +1448,17 @@
     setTimeout(nmAutoResume, 2500);   // 앱을 처음 열 때(홈이 뜬 뒤)
   }
   /* 이용권 쓰기 → (이 동화 화면이면) 바로 편집 상태 */
-  async function nmUseTicket() {
-    const r = await Names.useTicket();
-    nm.ask = '';
-    if (!r.ok) { nm.msg = nmErr(r.error); drawGuardPane(); return; }
-    nm.msg = L('48시간 동안 네 편의 이름과 모습을 정하거나 바꿀 수 있습니다.', 'For 48 hours, names and looks can be set or changed for all four tales.');
-    nm.form = null;
-    await nmLoadQuiet();
+  async function nmUseTicket(forTale) {
+    if (nm.activating) return;
+    nm.activating = true;
+    try {
+      const r = await Names.useTicket(forTale);
+      nm.ask = '';
+      if (!r.ok) { nm.msg = nmErr(r.error); await nmLoadQuiet(); return; }
+      nm.msg = L('동화마다 변경 횟수가 한 번씩 늘었습니다.', 'One change has been added to each tale.');
+      nm.form = null;
+      await nmLoadQuiet();
+    } finally { nm.activating = false; }
   }
   async function nmAct(act, b) {
     nm.msg = '';
@@ -1383,16 +1471,17 @@
     if (act === 'nm-look') { if (!nm.form) return; paper('tap'); nm.form.look[b.dataset.slot] = b.dataset.look; drawGuardPane(); return; }
     if (act === 'nm-make') { const e = nmValidate(nm.form); if (e) { nm.msg = nmErr(e); drawGuardPane(); return; } if (!Names.agree()) { nm.msg = nmErr('need_agree'); drawGuardPane(); return; } paper('tap'); nm.ask = 'make'; drawGuardPane(); return; }
     if (act === 'nm-again') {
+      const target = nm.view === 'list' ? undefined : nm.view;
       paper('tap');
       if (+(nm.q && nm.q.tickets) > 0) { nm.ask = 'ticket'; drawGuardPane(); return; }
       parentCheck('buy', async () => {   // 이용권 0장: 결제(어른 확인) → 바로 이용권 실행 → 편집
         const r = await Entitlements.purchaseRename();
         if (!r.ok) { nm.msg = nmErr(r.error); drawGuardPane(); return; }
-        await nmLoadQuiet(); await nmUseTicket();
+        await nmLoadQuiet(); await nmUseTicket(target);
       });
       return;
     }
-    if (act === 'nm-ticket') { paper('tap'); await nmUseTicket(); return; }
+    if (act === 'nm-ticket') { paper('tap'); await nmUseTicket(nm.view === 'list' ? undefined : nm.view); return; }
     if (act === 'nm-prev') {
       const t = nm.form.tale, s0 = Names.TALE_SLOTS[t][0], lg = !nm.form.names[s0] && nm.form.names[s0 + '_en'] ? 'en' : 'ko';
       paper('tap'); nm.prevBusy = true; drawGuardPane();
@@ -1403,12 +1492,15 @@
       return;
     }
     if (act === 'nm-go') {
+      if (nm.submitting || nm.ask !== 'make' || !nm.form) return;
+      nm.submitting = true;
       paper('tap'); nm.ask = '';
       const t = nm.form.tale, p = nmWatch(Names.start(t, nm.form));
       nm.paused = false;
       drawGuardPane();
       const r = await p;
-      nm.form = null;
+      nm.submitting = false;
+      if (r.ok) nm.form = null;
       if (!r.ok) nm.msg = nmErr(r.error);
       else nm.msg = L('새 녹음이 다 준비됐습니다.', 'All new recordings are ready.');
       render({ anim: false });
@@ -1418,7 +1510,7 @@
     if (act === 'nm-resume') {
       paper('tap');
       nm.paused = false;
-      const p = nmWatch(Names.resume()); drawGuardPane();
+      const p = nmWatch(Names.resume(nm.view)); drawGuardPane();
       const r = await p;
       nm.msg = r.ok ? L('새 녹음이 다 준비됐습니다.', 'All new recordings are ready.') : nmErr(r.error);
       render({ anim: false }); nmLoadQuiet();
@@ -1505,7 +1597,7 @@
     const ok = !!(r && r.ok), why = (r && r.reason) || 'error';
     afterBuy(ok, msgEl, ...(BUY_ERR[why] || BUY_ERR.other));
   }
-  /* 아이 이름 변경권 사기(2026-11-24: 이용권 화면 두 곳에서도). 흐름은 nm-again 과 같은 Entitlements.purchaseRename. 실행(48시간)은 '우리 아이 이름'에서 쓸 때 시작한다 */
+  /* 아이 이름 변경권 사기(2026-11-24: 이용권 화면 두 곳에서도). 흐름은 nm-again 과 같은 Entitlements.purchaseRename. '우리 아이 이름'에서 쓸 때 동화별 횟수가 늘어난다 */
   async function doRename(msgEl) {
     if (busyBuy) return;
     busyBuy = true; paper('tap');
@@ -1931,7 +2023,7 @@
   const obImg = (src, cls = '') => `<img class="${cls}" src="${src}" alt="" aria-hidden="true" draggable="false" decoding="async">`;
   function introCards() {
     const E = Entitlements, nm = namesOn();
-    const orig = TALES.filter(t => t.origin === 'original' && t.ready).length;
+    const always = TALES.filter(t => t.ready && E.isFree(t.id)).length;
     const menu = isApp
       ? (nm ? L('소리·자막, 놀이 시간, 언어, 아이 이름, 이용권을 정합니다.', 'Sound, captions, play time, language, your child\'s name and access.')
             : L('소리·자막, 놀이 시간, 언어, 이용권을 정합니다.', 'Sound, captions, play time, language and access.'))
@@ -1945,8 +2037,8 @@
         d: [L('같은 목소리가 영어로도 천천히 읽어 줍니다. 언어는 보호자 메뉴에서 바꿉니다.', 'The same voice reads slowly in both languages. Switch in the grown-up menu.')] },
       { panel: true, t: L('오른쪽 위 톱니로 보호자 설정', 'Grown-up settings: the gear'),
         d: [L('톱니를 1초 꾹 누르면 열립니다. ', 'Hold the gear at the top right for 1 second. ') + menu,
-          ...(isApp ? [L(`무료: 항상 무료 ${E.FREE_ALWAYS.length}편, 창작 동화 ${orig}편, 매주 바뀌는 ${E.PER_WEEK}편. 별 조각 ${E.STAR_NEED}개로 잠긴 동화 한 편을 엽니다.`,
-            `${enNum(E.FREE_ALWAYS.length, true)} tales are always free, the ${enNum(orig)} original tales are free, and ${enNum(E.PER_WEEK)} more are free each week. ${enNum(E.STAR_NEED, true)} star pieces open one locked tale.`)] : [])] }
+          ...(isApp ? [L(`창작·크리스마스 동화를 포함해 ${always}편이 항상 무료이고, 매주 ${E.PER_WEEK}편이 더 열립니다. 별 조각 ${E.STAR_NEED}개로 잠긴 동화 한 편을 엽니다.`,
+            `Enjoy ${always} free tales, including all original and Christmas tales, plus ${enNum(E.PER_WEEK)} more each week. ${enNum(E.STAR_NEED, true)} star pieces open one locked tale.`)] : [])] }
     ];
   }
   function introPanel() {   // 넷째 카드 그림: 톱니(1초 꾹 고리) · 소리·시간·언어 기호 · (앱) 별 조각 5개 = 잠긴 동화 한 편
@@ -2711,6 +2803,7 @@
     if (!TABS[k]) k = 'tales';
     const prev = curTab;
     if (k === prev && !o.force) return;
+    if (k !== 'tales' && heroToggle.getAttribute('aria-expanded') === 'true') toggleHero(false);
     curTab = k;
     paintTabs();
     placePill(!!o.silent || !prev || !motion());
@@ -2932,13 +3025,40 @@
     } catch (e) { return false; }
   }
 
-  function intro() {
+  // 또이스토리 로고는 앱을 열 때 한 번만 재생한다. 다음 화면부터 건너뛰기를 받는다.
+  async function studioIntro() {
+    const logo = $('#splash .studio-logo');
+    if (!logo) return;
+    try {
+      if (!logo.complete) await Promise.race([logo.decode(), new Promise(resolve => setTimeout(resolve, 1000))]);
+      if (!logo.naturalWidth) return;
+      const fade = logo.animate([
+        { opacity: 0 }, { opacity: 1, offset: 0.1875 },
+        { opacity: 1, offset: 0.8125 }, { opacity: 0 }
+      ], { duration: 1600, easing: 'linear' }); // 300ms 등장, 1000ms 유지, 300ms 퇴장
+      await fade.finished;
+    } catch (e) { /* 로고 파일이나 애니메이션을 읽지 못해도 동화극장을 연다. */ }
+  }
+  async function intro() {
     const q = new URLSearchParams(location.search).get('splash');
-    let first = q === '0' ? false : !backFromApp();
+    const returning = backFromApp();
+    let first = q !== '0' && !returning;
     if (['1', '2', 'full', 'short'].includes(q)) first = true;
     update({ anim: false });
-    if (first && location.hash !== '#parent') splash(() => { update({ intro: true, delay: .04, step: .035 }); homeReveal(); }, introAuto, splashMode(q));   // 처음 안내는 스플래시가 끝난 뒤에만
-    else { update({ intro: true, delay: .02, step: .03 }); homeReveal(); }
+    if (first && location.hash !== '#parent') {
+      await studioIntro();
+      splash(() => { update({ intro: true, delay: .04, step: .035 }); homeReveal(); }, introAuto, splashMode(q));
+    } else {
+      $('#splash').hidden = true;
+      update({ intro: true, delay: .02, step: .03 }); homeReveal();
+      if (returning) {
+        try {
+          const spot = JSON.parse(sessionStorage.getItem(shelfReturnKey) || 'null');
+          sessionStorage.removeItem(shelfReturnKey);
+          restoreShelf(spot);
+        } catch (e) { /* 위치를 읽을 수 없으면 책장 처음부터 */ }
+      }
+    }
   }
 
   /* 처음 탭: 주소의 해시 → 마지막으로 본 탭 → 동화 */
@@ -2948,7 +3068,7 @@
   requestAnimationFrame(() => requestAnimationFrame(() => $('#tabs').classList.add('ready')));   // 첫 그림 뒤부터 탭 구멍이 움직인다
 
   /* ── 누름 반응 (§5-3): pointerdown 에서 .is-pressed, pointerup·cancel 에서 뗀다. 모양은 CSS 가 정한다 ── */
-  const PRESS = '.star-open, .star-chip, .tab, .card, .pz-b, .pick, .pl-tile, .round, .pz-pb, .pz-open, .b-go, .b-play, .b-chip, .hero-play, .hd, .ticket, .pl-top, .pl-b, .g-item, .gate-opt, .b-edit';
+  const PRESS = '.star-open, .star-chip, .tab, .card, .pz-b, .pick, .pl-tile, .round, .pz-pb, .pz-open, .b-go, .b-play, .b-chip, .hero-toggle, .hero-play, .hd, .ticket, .pl-top, .pl-b, .g-item, .gate-opt, .b-edit';
   let pressed = null, pressX = 0, pressY = 0;
   const unpress = () => { if (pressed) { pressed.classList.remove('is-pressed'); pressed = null; } };
   addEventListener('pointermove', e => { if (pressed && Math.hypot(e.clientX - pressX, e.clientY - pressY) > 8) unpress(); }, true);   // 스크롤하려고 끈 손가락은 누름으로 치지 않는다

@@ -27,11 +27,36 @@ const D = (y, m, d) => new Date(y, m - 1, d, 12);
 let n = 0; const ok = (name, f) => { f(); n++; console.log('  통과  ' + name); };
 const okA = async (name, f) => { await f(); n++; console.log('  통과  ' + name); };
 
-ok('항상 무료 4편 · 창작 동화는 잠기지 않는다', () => {
+ok('기본 무료 4편 · 창작 동화는 잠기지 않는다', () => {
   const { E } = boot({ ready: READY });
   for (const id of ['rabbit', 'turnip', 'cinderella', 'patjuk']) assert.strictEqual(E.status(id), 'free');
   assert.strictEqual(E.status('kkultteok'), 'free'); assert.strictEqual(E.status('red_car'), 'free');
   assert.strictEqual(E.isFree('unicorn'), true);
+});
+
+ok('크리스마스 4편은 계속 열리고 주간 무료 4편과 별·기다무 선택에서 빠진다', () => {
+  const { E, ctx } = boot();
+  const titles = ctx.TALES.filter(t => t.also?.includes('christmas'));
+  assert.deepEqual(titles.map(t => t.id), ['nutcracker', 'night_before', 'gingerbread', 'elves_shoemaker']);
+  assert.ok(!ctx.TALES.some(t => t.id === 'xmas_tree'));
+  assert.deepEqual(E.freeThisWeek(D(2026, 12, 22)), ['beauty_beast', 'red_hen', 'princess_pea', 'rapunzel']);
+  for (let i = 0; i < 54; i++) {
+    const d = D(2026, 12, 21 + i * 7), week = E.freeThisWeek(d);
+    assert.equal(new Set(week).size, 4);
+    for (const t of titles) {
+      assert.ok(t.read && t.readEn && E.canPlay(t.id, d));
+      assert.equal(E.status(t.id, d), 'free');
+      assert.ok(!week.includes(t.id) && !E.lockedChoices(d).includes(t.id));
+    }
+  }
+  E._reset({ firstRun: '2026-11-01' });
+  for (let i = 1; i <= 5; i++) E.earnStar('rabbit', D(2026, 11, i));
+  for (const t of titles) {
+    assert.equal(E.starUnlock(t.id), false);
+    assert.equal(E.waitUnlock(t.id, D(2026, 12, 22)), false);
+  }
+  assert.equal(E.starBalance(), 5);
+  assert.equal(E.waitAvailable(D(2026, 12, 22)), 2);
 });
 
 ok('주간 로테이션: 4편, 월요일에 바뀌고 같은 주엔 같다, 항상 무료·창작은 안 뽑힘', () => {

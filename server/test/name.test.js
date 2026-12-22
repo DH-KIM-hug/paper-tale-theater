@@ -323,7 +323,7 @@ describe('GET /v1/name/catalog·quota', () => {
   it('quota: 미구매·구매 모두 firstLeft 는 빈 목록(2026-11-24 무료 첫 설정 없앰)', async () => {
     const { env, deps } = setup();
     const a = await newAccount(env, deps);
-    expect((await raw(env, 'GET', '/v1/name/quota', { auth: a, deps })).json).toEqual({ owned: false, first: [], firstLeft: [], tickets: 0, newFree: [], activeRun: null, previewsLeftToday: 10 });
+    expect((await raw(env, 'GET', '/v1/name/quota', { auth: a, deps })).json).toEqual({ owned: false, first: [], firstLeft: [], tickets: 0, newFree: [], activeRun: null, remaining: Object.fromEntries(ALL.map(t => [t, 0])), changes: {}, previewsLeftToday: 10 });
     await own(env, a);
     expect((await raw(env, 'GET', '/v1/name/quota', { auth: a, deps })).json).toMatchObject({ owned: true, first: [], firstLeft: [], tickets: 0 });
   });
@@ -355,7 +355,7 @@ describe('POST /v1/name/run (이용권 실행, 2026-11-24 무료 첫 설정 없�
     expect((await raw(env, 'POST', '/v1/name/run', { auth: a, body: { tale: 'witch_candy' }, deps })).json).toMatchObject({ runId: run.runId, resumed: true });
     expect((await raw(env, 'GET', '/v1/name/quota', { auth: a, deps })).json).toMatchObject({ first: [], firstLeft: [], tickets: 0 });
   });
-  it('미구매 + 이용권: 다섯 편 실행·줄 받기·미리 듣기가 되고, 실행이 끝나면 { tale } 은 402', async () => {
+  it('미구매 + 변경권: 옛 만료 시각 이후에도 남은 동화와 미리 듣기를 쓴다', async () => {
     const { env, deps } = setup();
     const a = await newAccount(env, deps);
     setName(env, a, (n) => ({ ...n, tickets: 1 }));
@@ -369,12 +369,13 @@ describe('POST /v1/name/run (이용권 실행, 2026-11-24 무료 첫 설정 없�
     expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body: { preview: true, ...LINE, lang: 'ko', names: NAMES }, deps })).status).toBe(200); // 실행 중 미리 듣기
     // 실행 안의 동화로 { tale } 을 부르면 그 이용권 실행을 돌려받는다
     expect((await raw(env, 'POST', '/v1/name/run', { auth: a, body: { tale: 'unicorn' }, deps })).json).toMatchObject({ runId: run.json.runId, resumed: true });
-    // 실행이 끝나고 이용권도 없으면: { tale } 402, 미리 듣기 403
     setName(env, a, (n) => ({ ...n, run: { ...n.run, exp: NOW - 1 } }));
-    expect((await raw(env, 'POST', '/v1/name/run', { auth: a, body: { tale: 'unicorn' }, deps })).status).toBe(402);
-    expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body: { preview: true, ...LINE, lang: 'ko', names: NAMES }, deps })).status).toBe(403);
+    const later = (await raw(env, 'GET', '/v1/name/quota?perTale=1', { auth: a, deps })).json;
+    expect(later.activeRun).toMatchObject({ runId: run.json.runId, expiresAt: null });
+    expect(later.remaining).toMatchObject({ unicorn: 0, red_car: 1 });
+    expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body: { preview: true, ...LINE, lang: 'ko', names: NAMES }, deps })).status).toBe(200);
   });
-  it('예전 서버의 첫 설정 실행(kind first)이 남은 계정: 이어 받기·줄 받기는 되고, 만료 뒤에는 402, first 는 그대로 읽힌다', async () => {
+  it('예전 첫 설정은 구매자 본래 범위에서만 이어 받는다', async () => {
     const { env, deps, clock } = setup();
     const a = await newAccount(env, deps);
     await own(env, a);
@@ -385,7 +386,7 @@ describe('POST /v1/name/run (이용권 실행, 2026-11-24 무료 첫 설정 없�
     expect((await raw(env, 'POST', '/v1/name/run', { auth: a, body: { tale: 'kkultteok' }, deps })).status).toBe(402); // 실행 밖 동화는 새로 열지 않는다
     expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body: { runId: run.runId, ...LINE, lang: 'ko', names: NAMES }, deps })).status).toBe(200);
     clock.t += 2 * 3600 * 1000;
-    expect((await raw(env, 'POST', '/v1/name/run', { auth: a, body: { tale: 'unicorn' }, deps })).status).toBe(402);
+    expect((await raw(env, 'POST', '/v1/name/run', { auth: a, body: { tale: 'unicorn' }, deps })).json.runId).toBe(run.runId);
     // 변경권 실행은 first 와 상관없이 네 편 모두
     expect((await ticketRun(env, a, deps)).tales).toEqual([...ALL, 'home']);
     q = (await raw(env, 'GET', '/v1/name/quota', { auth: a, deps })).json;
@@ -414,7 +415,7 @@ describe('POST /v1/name/run (이용권 실행, 2026-11-24 무료 첫 설정 없�
     }
     expect((await raw(env, 'GET', '/v1/name/quota', { auth: a, deps })).json.first).toEqual([]);
   });
-  it('이용권 실행: 1장으로 다섯 편 + home, 이용권 0장이면 402, 도는 중에는 이어 쓴다', async () => {
+  it('한 장으로 네 편 + home, 모두 쓴 뒤에만 다음 장을 연다', async () => {
     const { env, deps, clock } = setup();
     const a = await newAccount(env, deps);
     await own(env, a);
@@ -435,13 +436,16 @@ describe('POST /v1/name/run (이용권 실행, 2026-11-24 무료 첫 설정 없�
       expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body: { runId: r.json.runId, tale, id: l.id, lang: 'ko', names: NAMES }, deps })).status, tale).toBe(200);
     }
     expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body: { runId: r.json.runId, tale: 'home', id: NAME_LINES.home[0].id, lang: 'ko', names: NAMES }, deps })).status).toBe(200);
-    // 만료 뒤 두 번째 장으로 다시, 그다음은 402
+    // 각 동화를 한 번씩 모두 써 두 번째 장을 연다
     clock.t += 49 * 3600 * 1000;
     const second = await raw(env, 'POST', '/v1/name/run', { auth: a, body: { ticket: true }, deps });
     expect(second.status).toBe(200);
     expect(second.json.runId).not.toBe(r.json.runId);
     clock.t += 49 * 3600 * 1000;
-    const none = await raw(env, 'POST', '/v1/name/run', { auth: a, body: { ticket: true }, deps });
+    const resumed = await raw(env, 'POST', '/v1/name/run', { auth: a, body: { ticket: true }, deps });
+    expect(resumed.json).toMatchObject({ runId: second.json.runId, expiresAt: null, resumed: true });
+    await raw(env, 'POST', '/v1/name/line', { auth: a, body: { runId: second.json.runId, ...LINE, lang: 'ko', names: NAMES }, deps });
+    const none = await raw(env, 'POST', '/v1/name/run', { auth: a, body: { ticket: true, forTale: 'unicorn' }, deps });
     expect(none.status).toBe(402);
     expect(none.json.error).toBe('no_credit');
   });
@@ -493,6 +497,152 @@ describe('POST /v1/name/run (이용권 실행, 2026-11-24 무료 첫 설정 없�
   });
 });
 
+describe('아이 이름 변경권 한 장으로 기한 없이 동화별 한 번', () => {
+  const year = 365 * 86400000;
+  const change = { tale: 'unicorn', changeKey: 'a'.repeat(48), names: NAMES };
+  const pass = { ticket: true, perTale: true };
+  async function account() {
+    const { env, clock, deps } = setup();
+    const auth = await newAccount(env, deps);
+    setName(env, auth, () => ({ first: [], tickets: 2 }));
+    const run = body => raw(env, 'POST', '/v1/name/run', { auth, body, deps });
+    const line = body => raw(env, 'POST', '/v1/name/line', { auth, body: { ...LINE, lang: 'ko', ...body }, deps });
+    const quota = async () => (await raw(env, 'GET', '/v1/name/quota?perTale=1', { auth, deps })).json;
+    return { env, auth, clock, deps, run, line, quota };
+  }
+
+  it('1.0 화면과 새 앱에서 같은 변경권을 쓸 때 남은 횟수와 녹음 ID를 보존한다', async () => {
+    const { env, auth, deps, clock, run, line, quota } = await account();
+    const ticket = (await run(pass)).json;
+    const recording = (await run(change)).json;
+    clock.t += year;
+    const old = (await raw(env, 'GET', '/v1/name/quota', { auth, deps })).json;
+    expect(Date.parse(old.activeRun.expiresAt)).toBeGreaterThan(clock.t);
+    expect((await quota()).activeRun.expiresAt).toBeNull();
+    const legacy = (await run({ ticket: true })).json;
+    expect(legacy.resumed).toBe(true);
+    expect(legacy.runId).not.toBe(ticket.runId);
+    expect((await line({ runId: legacy.runId, names: NAMES })).status).toBe(402);
+    expect((await line({ runId: legacy.runId, tale: 'red_car', id: NAME_LINES.red_car[0].id, names: { B: '하루' } })).status).toBe(200);
+    expect((await line({ ...change, runId: recording.runId })).status).toBe(200);
+    expect(await quota()).toMatchObject({ tickets: 1, remaining: { unicorn: 0, red_car: 0, kkultteok: 1 } });
+  });
+
+  it('미리 듣기와 확정 재시도는 무료다. 1년 뒤에도 다른 동화를 바꾸고 같은 설정을 이어 받는다', async () => {
+    const { env, clock, run, line, quota } = await account();
+    const activation = (await run(pass)).json;
+    expect((await run(pass)).json).toMatchObject({ resumed: true, runId: activation.runId });
+    expect((await line({ preview: true, names: NAMES })).status).toBe(200);
+    expect(await quota()).toMatchObject({ tickets: 1, remaining: { unicorn: 1 } });
+    expect((await line({ runId: activation.runId, names: NAMES })).status).toBe(404);
+    const { runId } = (await run(change)).json;
+    const download = { ...change, runId };
+    expect((await run(change)).json).toMatchObject({ resumed: true, runId });
+    expect((await run({ ...change, changeKey: 'b'.repeat(48), previous: runId })).status).toBe(402);
+    expect((await line({ ...download, names: { A: '하늘' } })).status).toBe(404);
+    expect((await line({ ...download, look: { A: 'b' } })).status).toBe(404);
+    expect((await line({ ...download, changeKey: undefined })).status).toBe(404);
+    for (const expected of [200, 200, 429]) expect((await line(download)).status).toBe(expected);
+    clock.t += year;
+    expect((await line(download)).status).toBe(200);
+    expect((await run({ tale: 'red_car', changeKey: 'c'.repeat(48), look: { B: 'g' } })).status).toBe(200);
+    expect((await quota()).remaining).toEqual({ unicorn: 0, red_car: 0, witch_candy: 1, kkultteok: 1 });
+    const saved = JSON.stringify([...env.ACCOUNTS.map]);
+    for (const secret of [change.changeKey, NAMES.A, NAMES.A_en]) expect(saved).not.toContain(secret);
+  });
+
+  it('새 변경권은 남은 횟수에 합산한다. 이전 설정의 늦은 응답이나 중복 요청으로 두 번 줄지 않는다', async () => {
+    const { run, line, quota } = await account();
+    await run(pass);
+    const first = (await run(change)).json.runId;
+    const again = { ...pass, forTale: 'unicorn' };
+    expect((await run(again)).status).toBe(200);
+    expect((await run(again)).json.resumed).toBe(true);
+    expect(await quota()).toMatchObject({ tickets: 0, remaining: { unicorn: 1, red_car: 2, kkultteok: 2, witch_candy: 2 } });
+    expect((await line({ ...change, runId: first })).status).toBe(200);
+    const next = { ...change, changeKey: 'd'.repeat(48), names: { A: '도윤' } };
+    expect((await run(next)).status).toBe(404);
+    expect((await run({ ...next, previous: first })).status).toBe(200);
+    expect((await line({ ...change, runId: first })).status).toBe(404);
+    const car = { tale: 'red_car', names: { B: '소라' }, changeKey: 'e'.repeat(48) };
+    const carId = (await run(car)).json.runId;
+    expect((await run({ ...car, changeKey: 'f'.repeat(48) })).status).toBe(404);
+    expect((await quota()).remaining.red_car).toBe(1);
+    expect((await run({ ...car, changeKey: 'f'.repeat(48), previous: carId, names: { B: '하루' } })).status).toBe(200);
+    expect((await run(car)).status).toBe(402);
+    expect((await quota()).remaining).toEqual({ unicorn: 0, red_car: 0, kkultteok: 2, witch_candy: 2 });
+  });
+
+  it('사탕 마녀와 홈 녹음에는 한 번만 쓴다. 잘못된 요청은 횟수를 쓰지 않는다', async () => {
+    const { run, line, quota } = await account();
+    await run(pass);
+    const witch = { ...change, tale: 'witch_candy' };
+    for (const bad of [{ changeKey: 'x' }, { names: {} }, { look: { A: 'x' } }, { tale: 'home' }, { tale: 'xmas_tree' }]) {
+      expect((await run({ ...witch, ...bad })).status).toBe(400);
+    }
+    const { runId, tales } = (await run(witch)).json;
+    expect(tales).toEqual(['witch_candy', 'home']);
+    for (const tale of tales) {
+      expect((await line({ ...witch, runId, tale, id: NAME_LINES[tale][0].id })).status).toBe(200);
+    }
+    expect((await quota()).remaining).toEqual({ unicorn: 1, red_car: 1, kkultteok: 1, witch_candy: 0 });
+  });
+
+  it('이전 변경권에서 녹음을 받은 동화만 사용 처리하고 서버 기록이 지워진 뒤에도 유지한다', async () => {
+    const { env, auth, run, quota } = await account();
+    const id = 'x'.repeat(22);
+    setName(env, auth, () => ({ first: [], tickets: 0, run: { id, kind: 'ticket', exp: NOW - 1, tales: [...ALL, 'home'] } }));
+    const key = 'nl:' + id + ':home:' + NAME_LINES.home[0].id + ':ko:0';
+    await env.ACCOUNTS.put(key, '1');
+    expect(await quota()).toMatchObject({ remaining: { witch_candy: 0, unicorn: 1 }, changes: { witch_candy: id } });
+    await env.ACCOUNTS.delete(key);
+    expect((await run({ ...change, tale: 'witch_candy', previous: id })).status).toBe(402);
+    expect((await run(change)).status).toBe(200);
+    expect((await quota()).remaining).toEqual({ unicorn: 0, red_car: 1, kkultteok: 1, witch_candy: 0 });
+  });
+
+  it('계정을 연결하면 두 계정의 남은 장수와 동화별 횟수를 각각 더한다', async () => {
+    const { env, deps, auth, run, quota } = await account();
+    await run(pass);
+    const first = (await run(change)).json.runId;
+    const other = await newAccount(env, deps);
+    await ticketRun(env, other, deps);
+    const code = (await call(env, 'POST', '/v1/link/create', { auth, deps, body: {} })).json.code;
+    expect((await call(env, 'POST', '/v1/link/redeem', { auth: other, deps, body: { code } })).status).toBe(200);
+    expect(await quota()).toMatchObject({ tickets: 1, remaining: { unicorn: 1, red_car: 2, kkultteok: 2, witch_candy: 2 }, changes: { unicorn: first } });
+  });
+
+  it('다른 날에 서버 한도가 차면 횟수를 남겨 두고 같은 설정으로 나중에 이어 받는다', async () => {
+    const { env, clock, run, line, quota } = await account();
+    await run(pass);
+    clock.t += year;
+    env.NAME_DAILY_LINE_CAP = '1';
+    expect((await run(change)).status).toBe(503);
+    expect((await quota()).remaining.unicorn).toBe(1);
+    delete env.NAME_DAILY_LINE_CAP;
+    const { runId } = (await run(change)).json;
+    clock.t += year;
+    env.NAME_DAILY_LINE_CAP = '1';
+    expect((await line({ ...change, runId })).status).toBe(200);
+    expect((await line({ ...change, runId })).status).toBe(503);
+    clock.t += 86400000;
+    expect((await line({ ...change, runId })).status).toBe(200);
+    expect((await quota()).remaining.unicorn).toBe(0);
+  });
+
+  it('미리 듣기가 늦게 끝나도 그 사이에 확정한 변경 횟수를 되돌리지 않는다', async () => {
+    const { deps, run, line, quota } = await account();
+    await run(pass);
+    const fetch = deps.fetch;
+    deps.fetch = async (...args) => {
+      expect((await run(change)).status).toBe(200);
+      return fetch(...args);
+    };
+    expect((await line({ preview: true, names: NAMES })).status).toBe(200);
+    expect(await quota()).toMatchObject({ remaining: { unicorn: 0 }, previewsLeftToday: 9 });
+  });
+});
+
 describe('POST /v1/name/line', () => {
   it('mp3 를 돌려주고 ElevenLabs 에는 템플릿 값 그대로 보낸다', async () => {
     const { env, deps, fetch } = setup();
@@ -527,7 +677,7 @@ describe('POST /v1/name/line', () => {
     expect(fetch.calls.length).toBe(0);
     const l = NAME_LINES.witch_candy[0]; // Dahyun ‖ and {A_g:his/her} friends …
     expect(l.enRec.pieces[1].tpl).toMatch(/\{A_g:his\/her\}/);
-    const send = (look) => raw(env, 'POST', '/v1/name/line', { auth: a, body: { runId: run.runId, tale: 'witch_candy', id: l.id, lang: 'en', piece: l.enRec.n, names: { A_en: 'Seoa' }, ...(look === undefined ? {} : { look }) }, deps });
+    const send = (look) => raw(env, 'POST', '/v1/name/line', { auth: a, body: { preview: true, tale: 'witch_candy', id: l.id, lang: 'en', piece: l.enRec.n, names: { A_en: 'Seoa' }, ...(look === undefined ? {} : { look }) }, deps });
     expect((await send({ A: 'b' })).status).toBe(200);
     expect(fetch.calls[0].body).toMatchObject({ text: 'Seoa', language_code: 'en' });
     expect(fetch.calls[0].body.next_text).toMatch(/^and his friends/);
@@ -580,9 +730,8 @@ describe('POST /v1/name/line', () => {
     const { env, deps, fetch } = setup();
     const a = await newAccount(env, deps);
     await own(env, a);
-    const run = await ticketRun(env, a, deps);
     const l = NAME_LINES.kkultteok.find((x) => x.ko && x.ko.look) || NAME_LINES.kkultteok.find((x) => x.ko); // 아이 목소리 줄이 없으면(2026-11-07) 아무 한국어 줄로 같은 규칙을 본다
-    const send = (look) => raw(env, 'POST', '/v1/name/line', { auth: a, body: { runId: run.runId, tale: 'kkultteok', id: l.id, lang: 'ko', names: NAMES, look }, deps });
+    const send = (look) => raw(env, 'POST', '/v1/name/line', { auth: a, body: { preview: true, tale: 'kkultteok', id: l.id, lang: 'ko', names: NAMES, look }, deps });
     await send({ A: 'b', B: 'g', C: 'b' });
     await send({ A: 'g', B: 'b', C: 'b' });
     expect(fetch.calls[0].body.text).toBe(fetch.calls[1].body.text);
@@ -597,16 +746,18 @@ describe('POST /v1/name/line', () => {
     const l = NAME_LINES.red_car.find((x) => x.enRec && x.enRec.orig.B_en);
     await raw(env, 'POST', '/v1/name/line', { auth: a, body: { runId: run.runId, tale: 'red_car', id: l.id, lang: 'en', names: { B: '지민' } }, deps });
     expect(fetch.calls[0].body.text).toContain('Ee-hyun');
-    await raw(env, 'POST', '/v1/name/line', { auth: a, body: { runId: run.runId, tale: 'red_car', id: l.id, lang: 'en', names: { B_en: 'Jimin' } }, deps });
+    await raw(env, 'POST', '/v1/name/line', { auth: a, body: { preview: true, tale: 'red_car', id: l.id, lang: 'en', names: { B_en: 'Jimin' } }, deps });
     expect(fetch.calls[1].body.text).toContain('Jimin');
     expect(fetch.calls[1].body.text).not.toContain('hyun');
   });
-  it('실행 범위·만료·줄 수 한도', async () => {
+  it('확정한 동화만 녹음, 한도는 언어와 날짜별로 분리하고 실행은 만료되지 않는다', async () => {
     const { env, deps, clock } = setup();
     const a = await newAccount(env, deps);
     await own(env, a);
-    const run = await ticketRun(env, a, deps);
-    const body = { runId: run.runId, ...LINE, lang: 'ko', names: NAMES };
+    await ticketRun(env, a, deps);
+    const changeKey = 'a'.repeat(48);
+    const { json: run } = await raw(env, 'POST', '/v1/name/run', { auth: a, body: { tale: 'unicorn', changeKey, names: NAMES }, deps });
+    const body = { runId: run.runId, changeKey, ...LINE, lang: 'ko', names: NAMES };
     expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body: { ...body, runId: 'x'.repeat(22) }, deps })).status).toBe(404);
     expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body: { ...body, id: 'nope' }, deps })).status).toBe(400);
     expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body: { ...body, lang: 'ja' }, deps })).status).toBe(400);
@@ -620,11 +771,11 @@ describe('POST /v1/name/line', () => {
     expect(third.status).toBe(429);
     expect(third.json.error).toBe('quota_exceeded');
     expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body: { ...body, lang: 'en' }, deps })).status).toBe(200); // 다른 언어는 따로
-    // 만료
+    // 며칠이 지나도 같은 설정을 이어 받는다
     clock.t += 48 * 3600 * 1000 + 1;
     const exp = await raw(env, 'POST', '/v1/name/line', { auth: a, body: { ...body, lang: 'en' }, deps });
-    expect(exp.status).toBe(410);
-    expect(exp.json.error).toBe('run_invalid');
+    expect(exp.status).toBe(200);
+    expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body, deps })).status).toBe(200);
   });
   it('ElevenLabs 실패는 502 tts_failed, 한도를 세지 않는다', async () => {
     const { env, deps } = setup();
@@ -806,16 +957,13 @@ describe('아이 이름 변경권(1.99) 영수증', () => {
     // 새 거래는 또 +1
     const two = await call(env, 'POST', '/v1/receipt/apple', { auth: a, body: { signedTransaction: await signTransaction(chain, rename('2000000000000002')) }, deps: d });
     expect(two.json.quota.tickets).toBe(3);
-    // 이용권 3장 = 이용권 실행 3번(한 번에 네 편), 그다음은 402. 구매자도 { tale } 로 따로 열 수 없다
+    // 시간이 지나도 남은 동화와 미사용 변경권 수는 그대로다.
     const t1 = await raw(env, 'POST', '/v1/name/run', { auth: a, body: { ticket: true }, deps: d });
     expect(t1.json.tales).toEqual([...ALL, 'home']);
-    for (let k = 0; k < 2; k++) {
-      clock2.t += 49 * 3600 * 1000;
-      expect((await raw(env, 'POST', '/v1/name/run', { auth: a, body: { ticket: true }, deps: d })).status).toBe(200);
-    }
-    clock2.t += 49 * 3600 * 1000;
-    expect((await raw(env, 'POST', '/v1/name/run', { auth: a, body: { ticket: true }, deps: d })).status).toBe(402);
-    expect((await raw(env, 'POST', '/v1/name/run', { auth: a, body: { tale: 'unicorn' }, deps: d })).status).toBe(402);
+    clock2.t += 365 * 86400 * 1000;
+    const resumed = await raw(env, 'POST', '/v1/name/run', { auth: a, body: { ticket: true }, deps: d });
+    expect(resumed.json).toMatchObject({ runId: t1.json.runId, resumed: true });
+    expect((await raw(env, 'GET', '/v1/name/quota', { auth: a, deps: d })).json.tickets).toBe(2);
     // 거래 번호 원문은 KV 에 없다
     expect([...env.ACCOUNTS.map.keys(), ...env.ACCOUNTS.map.values()].join('')).not.toContain('2000000000000001');
     // 계정을 지워도 '쓴 거래' 표시는 남아 다른 계정에서 다시 못 쓴다

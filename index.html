@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=moon1">
 <meta name="copyright" content="Copyright © 2026 DH-KIM-hug. All rights reserved. Not open source.">
 <title>톡톡 동화극장</title>
-<link rel="stylesheet" href="home.css?v=20261220lt1">
+<link rel="stylesheet" href="home.css?v=20261222wide1">
 <link rel="stylesheet" href="stage.css?v=20261112sb1">
 </head>
 <body>
@@ -105,6 +105,10 @@
   <header class="brand">
     <h1 class="logo"><span class="sr">톡톡 동화극장</span><span class="lt" aria-hidden="true">톡</span><span class="lt" aria-hidden="true">톡</span><span class="lt gap" aria-hidden="true">동</span><span class="lt" aria-hidden="true">화</span><span class="lt" aria-hidden="true">극</span><span class="lt" aria-hidden="true">장</span></h1>
     <span class="filter-on" id="filterOn" hidden></span>
+    <button type="button" class="hero-toggle" id="heroToggle" aria-controls="hero" aria-expanded="false" hidden>
+      <img alt="" draggable="false"><span>오늘의 추천</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
   </header>
 
   <!-- 아이용 탭 3개: 단색 기호 + 이름. 선택 = 진한 먹색 + 흰 알약(2026-10-30 홈 UI 2판). 가로 = 왼쪽 레일, 세로 = 아래 막대 -->
@@ -218,7 +222,9 @@
 </div>
 
 <!-- 앱 시작 화면: 실제 종이 풍경, 아무 곳이나 톡하면 홈으로 -->
-<div id="splash" class="splash" hidden aria-hidden="true"></div>
+<div id="splash" class="splash" aria-hidden="true">
+  <img class="studio-logo" src="assets/brand/ddoystory-logo-light.png" width="1196" height="326" alt="ddoystory" fetchpriority="high" draggable="false">
+</div>
 
 <!-- 카드 → 무대 전환 (JS 가 채운다) -->
 <div id="stageOut" class="stage-out" hidden aria-hidden="true"><div class="so-veil"></div><div class="so-box"></div><div class="so-iris"></div></div>
@@ -227,9 +233,9 @@
 <div id="bubble" hidden><p id="bubbleText"></p></div>
 
 <script src="audio.js?v=20261125en1"></script>
-<script src="tales/catalog.js?v=20261220tp1"></script>
+<script src="tales/catalog.js?v=20261222free1"></script>
 <script src="tales/stickers.js?v=20261216xt1"></script>
-<script src="entitlements.js?v=20261126store4"></script>
+<script src="entitlements.js?v=20261222free1"></script>
 <script src="assets/thumbs/thumbs.js?v=20261216xt1"></script>
 <script src="assets/thumbs/tiles.js?v=20261216xt1"></script>
 <script src="assets/thumbs/cards.js?v=20261216xt1"></script>
@@ -238,11 +244,11 @@
 <script src="assets/banner/banners.js?v=20261216xt1"></script>
 <script src="home_narration_el.js?v=20261216xt1"></script>
 <script src="engine/name_form.js?v=20261107nm2"></script>
-<script src="engine/names.js?v=20261216xt1"></script>
+<script src="engine/names.js?v=20261222nm1"></script>
 <script src="review.js?v=20261024lb2"></script>
 <script src="stage.js?v=20261220xh1"></script>
 <script src="engine/lettering.js?v=20261220lt1"></script>
 <script src="engine/book4.js?v=20261220lt1"></script>
-<script src="home.js?v=20261220lt1"></script>
+<script src="home.js?v=20261222wide1"></script>
 </body>
 </html>

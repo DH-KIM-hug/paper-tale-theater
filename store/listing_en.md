@@ -1,14 +1,14 @@
 # App Store Connect listing (English)
 
-작성일 2026-11-06, 2026-11-07 갱신. 앱 이름은 **후보**입니다(상표·App Store 중복 확인 전). 글자 수는 공백·쉼표 포함으로 센 값입니다.
+1.01 업데이트용 초안입니다. 2026-12-22 기준 [한국 App Store](https://apps.apple.com/kr/app/id6837749717) 등록명은 톡톡 그림동화이며 앱 안에는 톡톡 동화극장으로 표시됩니다. 영어 이름은 [Toki Toki Tale](https://apps.apple.com/us/app/id6837749717)입니다.
 
 | 칸 | 내용 | 글자 수 / 한도 |
 |---|---|---|
-| 이름 (후보) | Toki Toki Tale | 14 / 30 |
+| 현재 등록명 | Toki Toki Tale | 14 / 30 |
 | 부제 | Stories & learning, ages 2-5 | 28 / 30 |
 | 홍보 문구 | Paper-cut storybooks for reading and learning. Bedtime read-aloud stories. Every tale in Korean and English. No ads. Some tales are free always; four more each week. | 165 / 170 |
 | 키워드 (쉼표, 공백 없이) | `toddler,preschool,kids,bedtime,read aloud,storybook,learning,folktale,aesop,princess,sticker,korean` | 99 / 100 |
-| 설명 | 아래 본문 | 2253 / 4000 |
+| 설명 | 아래 본문 | 2301 / 4000 |
 
 Words already in the name and subtitle (Tok, Tale, Theater, Interactive, ages) are left out of the keywords on purpose. Keywords are comma-separated with no spaces.
 
@@ -48,14 +48,15 @@ Toki Toki Tale — storybook app for ages 2 to 5
 
 ■ How it works
 - Free to download
-- Free: four basic tales and four original tales always, plus four more tales free each week
+- Four classic tales, four original tales and four Christmas tales are always free. Four more tales are free each week.
 - Finish a tale to earn a star piece; five star pieces open one locked tale
 - Unlock All Tales ($4.99, one-time purchase)
   · All tales open (including tales added later)
-  · First name-and-look setup for each original tale included
+  · Includes one Child Name Change Pass
 - Child Name Change Pass ($1.99)
   · Available without Unlock All Tales
-  · One pass sets or changes the names and looks of all four original tales
+  · Change the name and look once per original tale
+  · Use another pass when a tale runs out of changes. Unused changes carry over.
 - No ads, no sign-up, no login
 - Tales can be enjoyed offline
   · Internet is used for device linking, purchase checks, name recordings and notices
@@ -67,9 +68,11 @@ Toki Toki Tale — storybook app for ages 2 to 5
 - Contact: hello@ddoystory.com
 ```
 
-## What's New
-Leave empty for 1.0 (Apple does not require it for a first release). If you want a line:
-- Toki Toki Tale opens its doors for the first time.
+## What's New (1.01)
+
+- All four Christmas tales are now free to play and listen to.
+- Turn your iPhone sideways to see four covers per row. In Read to Me, you can see how long each story takes right below its cover.
+- Each Child Name Change Pass lets you change the name and look once in each original tale. Check the parent menu to see how many changes you have left for each tale.
 
 ## Category (decided 2026-11-07)
 - Primary: **Education**. Secondary: **Books**. **Games is not chosen anywhere** (no scores, wins or levels; the app is read-aloud tales plus learning taps). No game-rating logo is needed.
@@ -86,5 +89,5 @@ Leave empty for 1.0 (Apple does not require it for a first release). If you want
 ## Copyright
 `© 2026 DH-KIM-hug` (same as COPYRIGHT.md; change to a legal name if you prefer)
 
-## English name candidates (all unverified)
+## English name
 Toki Toki Tale (확정 2026-11-06, 14)

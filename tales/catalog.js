@@ -416,7 +416,7 @@ const TALES = (() => {
       <rect x="72" y="56" width="52" height="12" rx="3" fill="${c.ck}"/>
       <circle cx="136" cy="60" r="14" fill="none" stroke="${c.bk}" stroke-width="4"/>${[0, 60, 120].map(a => `<path d="M136 46 v28" stroke="${c.bk}" stroke-width="2.5" transform="rotate(${a} 136 60)"/>`).join('')}<path d="M126 48 l-10 -14" stroke="${c.gy}" stroke-width="3" stroke-linecap="round"/>
       <circle cx="22" cy="30" r="7" fill="${c.rd}"/><circle cx="14" cy="42" r="5" fill="${c.rd}"/><path d="M10 50 q10 -22 24 -28" stroke="${c.pn}" stroke-width="3" fill="none"/></g>` },
-  /* 크리스마스 명작 4편(2026-11-28 홈 등록). origin 은 world 그대로(퍼즐판·무료 순환이 origin 을 본다), also: ['christmas'] 로 홈 '크리스마스' 줄에 나오고 '세계 옛이야기' 줄에서는 빠진다. 무료·잠금은 다른 외국 전래와 같다(항상 무료 아님, 매주 무료 순환 후보).
+  /* 크리스마스 명작 4편. 퍼즐판을 위해 origin은 world로 두고, also: ['christmas']로 홈의 크리스마스 줄과 상시 무료 대상을 정한다.
      카드·배너 그림은 tools/app/gen/mk_jobs_xmas_home.py. art 는 카드 그림이 없을 때만 쓰는 예비 조각 */
   { id: 'nutcracker', title: '호두까기 인형', origin: 'world', also: ['christmas'], skills: ['spot', 'position', 'heart'], ready: true, read: true, readEn: true, readMin: 3,
     line: '같은 색을 찾고 위치말을 배워요. 크리스마스이브에 선물 받은 호두까기 인형의 턱이 삐끗하자 클라라가 손수건으로 묶어 주고, 한밤에 살아난 인형을 따라 눈송이 숲을 지나 과자 나라로 가요.',

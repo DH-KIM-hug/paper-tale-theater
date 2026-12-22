@@ -62,7 +62,10 @@ const own = (env, a) => {
 };
 const ticketRun = async (env, a, deps) => {
   setName(env, a, (n) => ({ ...n, tickets: (Number(n.tickets) || 0) + 1 }));
-  return (await raw(env, 'POST', '/v1/name/run', { auth: a, body: { ticket: true }, deps })).json;
+  await raw(env, 'POST', '/v1/name/run', { auth: a, body: { ticket: true }, deps });
+  const changeKey = crypto.randomUUID().replaceAll('-', '') + '1'.repeat(16);
+  const r = await raw(env, 'POST', '/v1/name/run', { auth: a, body: { tale: 'unicorn', changeKey, names: NAMES }, deps });
+  return { runId: r.json.runId, changeKey };
 };
 const line = (env, a, deps, body) => raw(env, 'POST', '/v1/name/line', { auth: a, body, deps });
 const newKeys = (env) => env.NAME_CACHE.keys().filter((k) => k.startsWith('new/'));
@@ -112,7 +115,7 @@ describe('POST /v1/name/line + 재사용 저장소', () => {
     const a = await newAccount(env, deps);
     own(env, a);
     const run = await ticketRun(env, a, deps);
-    const body = { runId: run.runId, ...LINE, lang: 'ko', piece: NAME_LINES.unicorn[0].ko.n, names: NAMES };
+    const body = { ...run, ...LINE, lang: 'ko', piece: NAME_LINES.unicorn[0].ko.n, names: NAMES };
     const r1 = await line(env, a, deps, body);
     expect(r1.status).toBe(200);
     expect(r1.headers.get('content-type')).toBe('audio/mpeg');
@@ -144,14 +147,14 @@ describe('POST /v1/name/line + 재사용 저장소', () => {
     own(env, a);
     const runA = await ticketRun(env, a, deps);
     const piece = NAME_LINES.unicorn[0].ko.n;
-    const first = await line(env, a, deps, { runId: runA.runId, ...LINE, lang: 'ko', piece, names: NAMES });
+    const first = await line(env, a, deps, { ...runA, ...LINE, lang: 'ko', piece, names: NAMES });
     await promoteAll(env);
     expect(okKeys(env)).toHaveLength(1);
     expect(newKeys(env)).toHaveLength(0);
     // 다른 집(다른 계정)이 같은 이름·같은 줄
     const b = await newAccount(env, deps);
     const runB = await ticketRun(env, b, deps);
-    const body = { runId: runB.runId, ...LINE, lang: 'ko', piece, names: { A: '서아' } };
+    const body = { ...runB, ...LINE, lang: 'ko', piece, names: NAMES };
     const hit = await line(env, b, deps, body);
     expect(hit.status).toBe(200);
     expect(fetch.calls.length).toBe(1); // 첫 녹음 한 번뿐
@@ -186,7 +189,7 @@ describe('POST /v1/name/line + 재사용 저장소', () => {
     expect(q.previewsLeftToday).toBe(10 - 4);
     // 옛 앱 실행 경로도 적중
     const run = await ticketRun(env, a, deps);
-    expect((await line(env, a, deps, { runId: run.runId, ...LINE, lang: 'ko', names: NAMES })).status).toBe(200);
+    expect((await line(env, a, deps, { ...run, ...LINE, lang: 'ko', names: NAMES })).status).toBe(200);
     expect(fetch.calls.length).toBe(2);
   });
 

@@ -679,18 +679,34 @@ body.app .hero[hidden] { display: none; }
   .rows { gap: 4px; padding-top: 14px; }
   body.app { --row-ic: 22px; }
 }
-/* pL 아이폰 가로: 왼쪽 반 = 배너(둥근 창, 꽉 차지 않음), 오른쪽 반 = 분류 카드(세로 넘김) */
+/* 휴대폰 가로에서는 추천을 접고 책장 너비를 네 칸으로 나눈다. 세로와 같은 영역에서 스크롤한다. */
+.hero-toggle { display: none; }
 @media (orientation: landscape) and (max-height: 520px) {
-  body.app { --hero-ar: 16 / 9; --hero-px: 14px; --hero-pb: 26px; --tl-h: 52px; --play: 56px; --tile-w: 132px; --tile-gap: 12px; }
+  body.app {
+    --hero-ar: 16 / 9; --hero-px: 14px; --hero-pb: 34px; --tl-h: 52px; --play: 52px;
+    --tile-gap: clamp(10px, 1.9vw, 16px); --tile-w: calc((100% - 3 * var(--tile-gap)) / 4);
+  }
   body.app #view-tales { margin: 0; }
-  body.app .shelf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); column-gap: var(--s-4); overflow: hidden; padding-bottom: 6px; }
-  body.app .hero { grid-column: 1; grid-row: 1; align-self: start; margin-top: 4px; }
+  body.app .hero { width: min(100%, 126vh); align-self: center; margin: 4px 0 10px; }
   .hero-win { border-radius: var(--r-l); max-height: none; }
   .hero-t { font-size: 20px; }
-  .rows { grid-column: 2; grid-row: 1; overflow-y: auto; min-height: 0; padding: 4px 0 8px; scrollbar-width: none; --rowx: 0px; --vr: 0px; }
-  .rows::-webkit-scrollbar { display: none; }
-  .shelf:has(> .hero[hidden]) .rows { grid-column: 1 / -1; }
-  .empty { grid-column: 1 / -1; }
+  .rows { --rowx: 0px; --vr: 0px; padding-top: 0; gap: 3px; }
+  .row { position: relative; padding: 0; }
+  .row-h { height: 28px; gap: 8px; }
+  .row-scroll { padding: 3px 0 4px; }
+  .row .label:empty { padding: 0; }
+  .row .thumb { border-radius: 17px; }
+  .row-bar { position: absolute; inset: auto 0 0; height: 3px; }
+  #home[data-tab="tales"] .hero-toggle:not([hidden]) {
+    display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 4px 12px 4px 5px;
+    border: 0; border-radius: var(--r-pill); color: var(--ink); background: var(--card); box-shadow: var(--sh-1);
+    font: 750 15px/1 var(--font); white-space: nowrap; cursor: pointer; touch-action: manipulation;
+  }
+  .hero-toggle img { width: 44px; height: 34px; border-radius: 17px; object-fit: cover; }
+  .hero-toggle svg { width: 15px; height: 15px; color: var(--act-dn); }
+  .hero-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+  .hero-toggle.is-pressed { transform: scale(.97); }
+  .hero-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 }
 
 /* ═════════ 잠자리 탭 (S2, UI_REDESIGN §4-2·§7-7): 머리 창 112 + 제목, 남색 카드 둘, 격자(타일 규칙은 동화 탭과 같다) ═════════ */
@@ -716,14 +732,13 @@ body.app .n-grid .card { height: 100%; }
   .n-hole { width: 80px; height: 80px; }
   .n-grid { gap: var(--s-3); }
 }
-/* pL: 왼쪽 반 = 남색 카드 둘 위아래, 오른쪽 반 = 격자 1열 */
+/* 휴대폰 가로에서는 이어 듣기 아래에 읽는 시간과 표지를 네 편씩 보여 준다. */
 @media (orientation: landscape) and (max-height: 520px) {
-  body.app { --ncols: 1; }
-  .n-head { padding-bottom: 6px; } .n-hole { width: 56px; height: 56px; }
-  .n-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-4); align-items: start; }
-  .n-body > .b-cards { grid-column: 1; grid-row: 1 / span 3; }
-  .n-body > .n-sec { grid-column: 2; margin-bottom: var(--s-4); }
-  .n-grid { gap: var(--s-3); }
+  body.app { --ncols: 4; }
+  .n-head { display: none; }
+  .n-body { container: night / inline-size; }
+  .n-sec .row-h { height: 34px; }
+  .n-grid { gap: var(--tile-gap); padding: 0 0 5px; }
 }
 
 /* ═════════ 스티커북 탭 (S3, UI_REDESIGN §4-3·§7-4~7-6): 판 선택 위 한 줄 → 퍼즐판 창 한 겹(바탕에 뚫린 창, 안은 크래프트) → 판 이름·화살표·접시 한 줄 ═════════ */
@@ -955,10 +970,15 @@ body.app { --pz-c: 88px; --pz-arr: 80px; --pz-pw: 280px; --pz-ph: 104px; --pz-st
 
 /* ═════════ 종이 풍경 스플래시 ═════════ */
 .splash { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: #F5EFE9; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }   /* 화면 어디를 눌러도 넘어감 — 누름 반짝임·선택 없음 */
+.studio-logo {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(68vw, 50vmax, 90vh, 540px); height: auto;
+  opacity: 0; pointer-events: none;
+}
 .splash-stage { position: absolute; inset: 0; }
 .splash-stage canvas { display: block; width: 100%; height: 100%; }
 .splash-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; color: #65513F; font-family: var(--font); }
-/* 정지 첫 화면 로고 = iOS 실행 화면 로고 크기(2732 정사각 꽉 채움 안의 900px) = engine/splash/scene.js logoWidth() */
+/* 동화극장 정지 로고 크기는 engine/splash/scene.js logoWidth()와 맞춘다. */
 .splash-wordmark { display: block; width: min(32.94vmax, 84vw, 70vh); height: auto; object-fit: contain; }
 .splash-fallback strong { font-size: clamp(25px, 5vw, 52px); font-weight: 750; }
 .splash-ready .splash-fallback { display: none; }
@@ -1206,10 +1226,16 @@ body.app .view[hidden] { display: none; }
 /* 아이폰 가로: 좁은 레일 */
 @media (orientation: landscape) and (max-height: 520px) {
   :root { --rail: 80px; --hole-w: 52px; --hole-h: 34px; --tab-ic: 28px; }
+  .brand { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 6px; padding-right: calc(96px + max(var(--pad), env(safe-area-inset-right))); }
   .tabs { gap: var(--s-3); }
   .tab { min-width: 0; width: 100%; min-height: 66px; }
   .tab::after { content: ''; position: absolute; inset: -7px 0; }   /* 낮은 가로 화면: 보이는 칸은 66, 누름 영역은 위아래로 늘려 80 */
   .gear { top: max(10px, env(safe-area-inset-top)); }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 699px) {
+  .hero-toggle img { display: none; }
+  .hero-toggle span { padding-left: 7px; }
+  .brand .filter-on { margin: 0; padding-inline: 6px; }
 }
 /* 폰 200% 확대(CSS 폭 약 200~320): 탭 넷이 모두 보이게 줄인다 */
 @media (max-width: 320px) {
@@ -1516,8 +1542,8 @@ pre.g-doc { overflow: auto; padding: 12px; font: var(--fs-caption)/1.6 var(--fon
 .n-grid .card, .n-grid .card img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 .n-grid .thumb > .hold-ring { --ring-r: calc(var(--r-m) + 6px); z-index: 5; }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) { .b-cards { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } }
-/* 아이폰(세로·가로): 이어 듣기 = 제목 한 줄(글자 크기를 맞춤) + 아래 왼쪽에 큰 감빛 ▶, 오른쪽에 편 수 */
-@media (orientation: portrait) and (max-width: 699px), (orientation: landscape) and (max-height: 520px) {
+/* 아이폰 세로: 제목 한 줄, 아래 왼쪽에 큰 감빛 ▶, 오른쪽에 편 수 */
+@media (orientation: portrait) and (max-width: 699px) {
   .b-cards { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); margin-bottom: var(--s-5); }
   .b-card { --chip: 44px; padding: var(--s-4); column-gap: var(--s-3); row-gap: var(--s-2); }
   .b-rand { --play: 80px; padding: var(--s-4); grid-template-columns: 40px 80px minmax(0, 1fr); grid-template-areas: "art title title" "play play set"; row-gap: var(--s-3); }
@@ -1530,18 +1556,41 @@ pre.g-doc { overflow: auto; padding: 12px; font: var(--fs-caption)/1.6 var(--fon
   .b-th { width: 48px; height: 36px; }
   .b-edit { min-height: 44px; }
 }
-/* pL 아이폰 가로: 남색 카드 둘이 한 화면 높이(390) 안에 들어오게 줄인다 */
+/* 휴대폰 가로. 편 수와 재생목록 편집 버튼은 작은 화면에서도 44px 이상으로 둔다. */
 @media (orientation: landscape) and (max-height: 520px) {
-  .n-head { padding: 0 0 4px; }
-  .b-cards { gap: var(--s-2); margin-bottom: var(--s-3); }
-  .b-card { --chip: 38px; padding: 10px 14px; row-gap: 4px; }
-  .b-rand { --play: 64px; grid-template-columns: 32px 64px minmax(0, 1fr); }
-  .b-rand .b-art { width: 32px; height: 32px; }
-  .b-rand .b-t { font-size: 17px; }
-  .b-pl { --play: 44px; }
-  .b-chip { font-size: 15px; }
-  .b-set { gap: 2px; }
-  .b-thumbs { min-height: 36px; }
+  .b-cards { grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 14px; margin: 3px 0 10px; }
+  .b-card { --chip: 44px; border-radius: 22px; min-height: 80px; padding: 12px 16px; gap: 6px 12px; }
+  .b-rand { --play: 54px; grid-template-columns: var(--play) minmax(0, 1fr) auto; grid-template-areas: "play title counts" "play info counts"; }
+  .b-card .b-t { font-size: 16px; letter-spacing: 0; }
+  .b-rand .b-t { align-self: end; }
+  .b-art, .b-thumbs { display: none; }
+  .b-set { display: contents; }
+  .b-lb { grid-area: info; align-self: start; font-size: 14px; letter-spacing: 0; }
+  .b-chips { grid-area: counts; gap: 6px; }
+  .b-chip { font-size: 17px; }
+  .b-pl { --play: 44px; align-content: center; padding: 10px 14px; gap: 6px;
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title hold"; }
+  .b-pl:has(.b-play) { grid-template-columns: var(--play) minmax(0, 1fr) auto; grid-template-areas: "play title hold"; padding-inline: 10px; }
+  .b-edit { justify-self: end; min-height: 44px; padding: 0 12px; letter-spacing: 0; }
+}
+/* 홈 표시 막대와 카메라 여백을 뺀 실제 책장 너비에 맞춘다. */
+@container night (max-width: 690px) {
+  .b-cards { gap: 10px; }
+  .b-card { padding: 9px 10px; column-gap: 8px; }
+  .b-card .b-t { font-size: 15px; }
+  .b-rand { --play: 48px; }
+  .b-chips { gap: 4px; }
+  .b-edit { padding-inline: 9px; font-size: 15px; }
+  .b-pl:has(.b-play) { grid-template-columns: auto auto; grid-template-areas: "title title" "play hold"; justify-content: center; text-align: center; }
+}
+@container night (max-width: 620px) {
+  .b-rand { grid-template-columns: var(--play) 1fr; grid-template-areas: "play title" "play info" "play counts"; gap: 4px 10px; }
+  .b-pl { grid-template-columns: 1fr; grid-template-areas: "title" "hold"; justify-items: center; text-align: center; }
+  .b-edit { justify-self: center; }
+}
+@container night (max-width: 415px) {
+  .b-cards { grid-template-columns: 1fr; }
+  .b-pl, .b-pl:has(.b-play) { grid-template-columns: auto 1fr auto; grid-template-areas: "play title hold"; }
 }
 
 /* 재생목록 편집 쪽지 (보호자, §7-9·§7-10): 크림 쪽지 r32 + --sh-3. 닫기 = 보호자 테두리 단추, 저장 = 보호자 1차(감빛). 순서 단추 56 = 올린 크림 원(위·아래·빼기 기호) */

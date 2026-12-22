@@ -4,7 +4,7 @@ import { ApiError, E, jsonResponse, randomToken, sha256Hex, timingSafeEqual } fr
 import { emptyState, mergeStates, sanitizeClientState } from './state.js';
 import { APPLE_ROOT_CA_G3_PEM } from './apple_root.js';
 import { DEFAULT_BUNDLE_ID, PRODUCT_ID, RENAME_PRODUCT_ID, ReceiptConfigError, ReceiptInvalid, verifyAppleTransaction } from './apple.js';
-import { MAX_NAME_BODY, applyRenameReceipt, catalog, grantTicket, mergeName, nameCheck, nameLine, nameRun, nameState, quota } from './name.js';
+import { MAX_NAME_BODY, applyRenameReceipt, catalog, grantTicket, mergeName, migrateNameUsage, nameCheck, nameLine, nameRun, nameState, quota } from './name.js';
 import { ADMIN_PREFIX as NAME_CACHE_ADMIN_PREFIX, nameCacheAdmin } from './name_cache.js';
 import { notices } from './notices.js';
 import { PRIVACY_HTML } from './privacy_page.js';
@@ -123,6 +123,7 @@ async function linkRedeem(env, me, body, now) {
   }
   if (rec.accountId === me.id) throw E.codeSelf(); // 자기 코드는 쓰지 않고 남겨 둔다
   const target = await getAccount(env, rec.accountId);
+  if (target) await migrateNameUsage(env, target);
   await env.ACCOUNTS.delete('link:' + code); // 1회용
   if (!target) throw E.codeInvalid();
 
@@ -246,7 +247,8 @@ export async function handle(request, env, deps = {}) {
   const respond = (body, status = 200) => jsonResponse(body, status, cors);
   try {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    const path = new URL(request.url).pathname.replace(/\/+$/, '');
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '');
     const route = `${request.method} ${path}`;
 
     if (route === 'POST /v1/account') {
@@ -270,6 +272,10 @@ export async function handle(request, env, deps = {}) {
     if (!known.includes(route)) throw new ApiError(404, 'not_found');
 
     const me = await authenticate(request, env);
+    if (path.startsWith('/v1/name/') || path.startsWith('/v1/receipt/') || path === '/v1/link/redeem') {
+      const migrated = await migrateNameUsage(env, me.rec);
+      if (migrated && route === 'GET /v1/name/quota') await putAccount(env, me.id, me.rec);
+    }
     switch (route) {
       case 'GET /v1/state':
         return respond({ state: me.rec.state });
@@ -293,7 +299,7 @@ export async function handle(request, env, deps = {}) {
       case 'GET /v1/name/catalog':
         return respond(catalog());
       case 'GET /v1/name/quota':
-        return respond(quota(me.rec, now));
+        return respond(quota(me.rec, now, url.searchParams.get('perTale') !== '1'));
       case 'POST /v1/name/run':
         return respond(await nameRun(env, me, await readJson(request, MAX_NAME_BODY), now, putAccount));
       case 'POST /v1/name/line':

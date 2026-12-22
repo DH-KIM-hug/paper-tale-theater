@@ -4,8 +4,7 @@
    · 동화별 개별 아이: 동화마다 이름(한글·영어) + 주인공 모습 look('b' 남자아이 / 'g' 여자아이). 구름 공장은 아이 셋 A·B·C 각각 + 강아지 D 이름.
      홈 스티커 줄('home')은 사탕 마녀의 핼러윈(witch_candy) 아이 설정을 따른다(서버도 witch_candy 실행에 home 을 붙인다).
    · 설정은 이 기기 localStorage 'paperTheater.names' 에만(서버 state 에 넣지 않는다):
-       { v: 2, agree, run: { runId, tales, kind: 'first'|'ticket', expiresAt },
-         tales: { <동화>: { names: { A, A_en, … }, look: { A: 'b' }, en, on, original, dir, done: { ko, en }, got: { '<lang>/<id>': 'wav'|'mp3' }, err } } }
+       { v: 2, agree, pending, tales: { <동화>: { names, look, runId, changeKey, en, on, original, dir, done, got, err } } }
      옛 1판(공통 이름 { names, on, version, done, got, run })은 처음 읽을 때 네 편 + home 에 나눠 옮긴다(모습은 원래 모습, 받은 녹음 경로도 그대로 쓴다)
    · 받은 녹음: 앱 = Capacitor Filesystem  Directory.Data/names/<dir>/<lang>/<id>.(wav|mp3)
                 웹(시험) = IndexedDB 'paperTheaterNames' (Filesystem 플러그인이 없을 때)
@@ -19,8 +18,8 @@
      apply() 가 모습이 원래와 다른 자리의 맵을 읽어 이름 덮어쓰기보다 먼저 덮는다. 맵의 vl 은 VOICE_LINES(말풍선 없는 소리 대사)를 덮는다
    · 화면 글자: Names.view(글, 동화id) — 원래 이름을 받침 규칙으로 바꾸고, 영어 대명사 줄은 서버 템플릿(tplEn)을 모습으로 채운다
    · 서버 호출은 Entitlements.nameCall(인증 Bearer) 로만. 이름·모습은 요청 본문에만 실리고 서버에 남지 않는다
-   · 이용권(2026-11-24 하나의 흐름): 아이 이름 변경권(1.99) 1장 = 네 편 한 번에(run { ticket: true }, 48시간). '모든 동화 열기' 구매에 1장이 들어 있다(서버가 넣음).
-     run { tale } 은 도는 실행 이어 받기와 새 창작 동화 무료 설정 1번(서버 kind 'new')에만 쓴다. 동화마다 무료 첫 설정은 없앴다
+   · 2026-12-21 변경권 한 장은 각 동화의 변경 횟수를 한 번씩 늘린다. 사용 기한은 없다.
+     동화별로 최종 확인한 설정에만 한 번 쓴다. 홈과 사탕 마녀는 같은 설정과 녹음 ID를 쓴다.
    · TTS 없음: 녹음이 다 받아지지 않은 동화는 원래 녹음을 그대로 쓴다
    · 이름 조각 + 고정 조각(2026-11-22 사용자 확정): 서버는 이름 조각(catalog pieces[n])만 녹음해 돌려준다. 고정 조각은 앱 묶음
      (audio/el/<동화>/parts/, 다듬기 전)에 있고, 기기가 assemble() 로 한 파일로 합쳐(앞뒤 무음 자르기 → 이름 조각 음량을 고정 조각에 맞춤 →
@@ -55,7 +54,7 @@ const Names = (() => {
   const NF = () => (typeof NameForm !== 'undefined' ? NameForm : null);
   const OLOOK = () => (NF() && NF().ORIGINAL_LOOK) || { A: 'g', B: 'b', C: 'b' };
   const rd = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? f : v; } catch (e) { return f; } };
-  const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 못 하면 이번 실행만 */ } };
+  const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
   const blankTale = () => ({ names: {}, look: {}, en: false, on: false, original: false, dir: '', done: {}, got: {}, err: '' });
 
   /* 옛 1판 → 2판: 공통 이름을 네 편(+home)에 복사, 모습은 원래 모습, 받은 녹음은 옛 경로(<version>/<동화>) 그대로 */
@@ -72,10 +71,18 @@ const Names = (() => {
       Object.keys(old.got || {}).forEach(k => { if (k.startsWith(t + '/')) c.got[k.slice(t.length + 1)] = old.got[k]; });
       S.tales[t] = c;
     });
-    if (old.run && old.run.runId) S.run = { runId: old.run.runId, tales: old.run.tales, kind: 'ticket', expiresAt: old.run.expiresAt };
+    if (old.run && old.run.runId) S.run = { runId: old.run.runId, tales: old.run.tales, kind: 'ticket' };
     return S;
   }
   let S = (() => { const o = rd(K_SET, {}); return o && o.v === 2 ? Object.assign({ v: 2, agree: false, tales: {}, run: null }, o) : migrate(o || {}); })();
+  // 구판의 진행 중 녹음도 동화별로 이어 받는다. 이후 다른 변경권을 써도 덮어쓰지 않는다.
+  if (S.run?.runId) {
+    for (const t of S.run.tales || []) {
+      const c = S.tales[owner(t)];
+      if (c?.on && !c.runId) c.runId = S.run.runId;
+    }
+    delete S.run;
+  }
   const save = () => wr(K_SET, S);
   save();
   const cat = () => rd(K_CAT, null);
@@ -87,7 +94,6 @@ const Names = (() => {
   const tc = t => S.tales[t] || blankTale();                                   // 저장된 칸(home 은 받은 녹음만)
   /* 이름·모습은 owner(home → witch_candy) 의 것 */
   const cfgOf = t => { const c = tc(t), o = tc(owner(t)); return Object.assign({}, c, { names: o.names || {}, look: o.look || {}, en: !!o.en, on: !!(c.on && o.on), original: !!o.original }); };
-  const live = r => !!(r && r.runId && (!r.expiresAt || new Date(r.expiresAt).getTime() > Date.now()));
   function look(tale, slot) {
     const c = cfgOf(tale), o = OLOOK()[slot];
     if (!o) return null;
@@ -318,16 +324,13 @@ const Names = (() => {
     if (r.ok && r.data && r.data.tales) { wr(K_CAT, { version: r.data.version, slots: r.data.slots, originalLook: r.data.originalLook, tales: r.data.tales }); enIdx = null; }
     return r;
   }
-  /* 남은 횟수(2판): { owned, first, firstLeft, tickets, activeRun, previewsLeftToday } */
+  /* 남은 변경권과 동화별 횟수는 서버가 관리한다. 다른 기기의 녹음 ID로 이 기기의 설정을 바꾸지 않는다. */
   let lastQ = null;
   async function quota() {
-    const r = await call('GET', '/name/quota');
-    if (r.ok && r.data) {
-      lastQ = r.data;
-      const a = r.data.activeRun;   // 서버 실행이 기기 기록과 다르면 서버 것을 따른다(다른 기기에서 만든 실행·만료)
-      if (a && a.runId) { if (!S.run || S.run.runId !== a.runId || String(S.run.tales) !== String(a.tales)) { S.run = { runId: a.runId, tales: a.tales, kind: a.kind, expiresAt: a.expiresAt }; save(); } }
-      else if (S.run && !busy) { S.run = null; save(); }
-    }
+    const r = await call('GET', '/name/quota?perTale=1');
+    // 구판 서버에서는 동화별 잔여 횟수를 확인할 수 없으므로 구매나 확정을 진행하지 않는다.
+    if (r.ok && (!r.data?.remaining || !r.data.changes)) { lastQ = null; return { ok: false, error: 'busy' }; }
+    if (r.ok) lastQ = r.data;
     return r;
   }
   const check = (names, lk) => call('POST', '/name/check', { names: clean(names), look: cleanLook(lk) });
@@ -440,28 +443,36 @@ const Names = (() => {
     ls.forEach(l => { if (needed(t, l).every(x => c.got[keyOf(l, x.id)])) c.done[l] = true; });
     if (!ls.length) c.done = { ko: true };   // 받을 줄이 없는 설정(모습만 바꾸고 한국어에 모습 줄이 없음): 완료로 본다
   }
-  /* 실행(S.run) 안의 켜진 동화들에서 아직 안 받은 줄을 두 줄씩 받는다. 받는 동안 다른 동화를 설정하면 다음 바퀴에 함께 받는다 */
-  function pump() {
+  /* 새 동화를 시작할 때는 그 동화만, 앱으로 돌아왔을 때는 이 기기에 남은 녹음을 이어 받는다. */
+  function pump(only) {
     if (pumpP) return pumpP;
     pumpP = (async () => {
       busy = true; stopReq = false; emit();
+      await Promise.resolve(); // 받을 줄이 없어도 pumpP를 설정한 뒤 정리한다.
       let error = '';
       try {
         for (;;) {
-          const run = S.run;
-          if (!live(run)) { if (TALES.concat('home').some(t => tc(t).on && progress([t]).some(p => p.total && p.got < p.total))) error = 'run_invalid'; break; }
           const jobs = [];
-          (run.tales || []).forEach(t => { const cf = cfgOf(t); if (!cf.on || !cat() || !cat().tales[t]) return; langsFor(t).forEach(l => needed(t, l).forEach(x => { if (!cf.got[keyOf(l, x.id)]) jobs.push({ t, l, x, dir: cf.dir }); })); });
+          for (const t of TALES.concat('home')) {
+            if (only && owner(t) !== only) continue;
+            const cf = cfgOf(t), run = tc(owner(t));
+            if (!cf.on || !cat()?.tales[t] || !run.runId) continue;
+            const latest = lastQ?.changes[owner(t)];
+            if (latest && latest !== run.runId) continue;
+            for (const l of langsFor(t)) for (const x of needed(t, l)) {
+              if (!cf.got[keyOf(l, x.id)]) jobs.push({ t, l, x, dir: cf.dir, runId: run.runId, changeKey: run.changeKey });
+            }
+          }
           if (!jobs.length || error || stopReq) break;
           let i = 0;
           const one = async () => {
             while (!error && !stopReq && i < jobs.length) {
-              const { t, l, x, dir } = jobs[i++];
+              const { t, l, x, dir, runId, changeKey } = jobs[i++];
               const cf = cfgOf(t);
               if (cf.dir !== dir) continue;   // 받는 사이 그 동화를 다시 설정했다 → 다음 바퀴에서 새 설정으로
               const kids = (TALE_SLOTS[owner(t)] || []).filter(s => KIDS.includes(s));
               const lk = cleanLook(cf.look, kids);
-              const r = await fetchLine({ runId: run.runId, tale: t, id: x.id, lang: l, piece: l === 'en' ? x.nEn : x.n, names: clean(cf.names, TALE_SLOTS[owner(t)]), look: lk });
+              const r = await fetchLine({ runId, changeKey, tale: t, id: x.id, lang: l, piece: l === 'en' ? x.nEn : x.n, names: clean(cf.names, TALE_SLOTS[owner(t)]), look: lk });
               if (!r.ok) { if (!error) error = r.error || 'server_error'; break; }
               let bytes = r.bytes, ext = 'mp3', type = 'audio/mpeg';
               try { bytes = await assemble(x, l, r.bytes, lk, t); ext = 'wav'; type = 'audio/wav'; }
@@ -479,7 +490,7 @@ const Names = (() => {
           if (error || stopReq) break;
         }
         if (!error && stopReq) error = 'stopped';
-        TALES.concat('home').forEach(t => { markDone(t); if (S.tales[t] && S.tales[t].on) S.tales[t].err = progress([t]).some(p => !p.done) ? error : ''; });
+        TALES.concat('home').forEach(t => { if (only && owner(t) !== only) return; markDone(t); if (S.tales[t] && S.tales[t].on) S.tales[t].err = progress([t]).some(p => !p.done) ? error : ''; });
         save();
       } finally { busy = false; pumpP = null; emit(); }
       try { await apply(); } catch (e) { /* 원래 녹음으로 */ }
@@ -487,43 +498,71 @@ const Names = (() => {
     })();
     return pumpP;
   }
-  /* 실행을 얻는다: 이용권 실행이 살아 있으면 그것을, 아니면 그 동화의 첫 설정. 서버가 이어 주기(resumed)·보태기를 한다 */
-  async function runFor(tale) {
-    const q = lastQ, a = live(S.run) ? S.run : q && live(q.activeRun) ? q.activeRun : null;
-    const body = a && a.kind === 'ticket' ? { ticket: true } : { tale };
-    const r = await call('POST', '/name/run', body);
-    if (!r.ok) return r;
-    S.run = { runId: r.data.runId, tales: r.data.tales || [tale], kind: r.data.kind, expiresAt: r.data.expiresAt }; save();
-    return r;
+  // 서버 응답이 끊겨도 같은 키로 재시도한다. 확인받기 전에는 기존 설정과 녹음을 건드리지 않는다.
+  let confirming = false;
+  const pending = t => !!(S.pending && (!t || S.pending.tale === t));
+  async function confirmChange() {
+    if (confirming || busy) return { ok: false, error: 'busy' };
+    confirming = true;
+    const body = S.pending;
+    try {
+      const r = await call('POST', '/name/run', body);
+      if (!r.ok) {
+        if ([400, 402, 403, 404].includes(r.status)) { delete S.pending; save(); }
+        return { ok: false, error: r.error };
+      }
+      const { tale, names, look: lk, changeKey } = body;
+      const runId = r.data?.runId;
+      if (!runId) return { ok: false, error: 'offline' };
+      if (lastQ && lastQ.changes[tale] !== runId) {
+        lastQ.changes[tale] = runId;
+        if (r.data.kind === 'new') lastQ.newFree = lastQ.newFree.filter(t => t !== tale);
+        else lastQ.remaining[tale] = Math.max(0, (lastQ.remaining[tale] || 0) - 1);
+      }
+      const v = cat()?.version || 'v', stamp = Date.now().toString(36);
+      const code = TALE_SLOTS[tale].filter(s => KIDS.includes(s)).map(s => lk[s] || OLOOK()[s]).join('');
+      const old = [];
+      const before = S.tales;
+      S.tales = { ...before };
+      for (const t of tale === HOME_OWNER ? [tale, 'home'] : [tale]) {
+        const dir = `${v}/${t}/${code}${stamp}`;
+        if (tc(t).dir && tc(t).dir !== dir) old.push(tc(t).dir);
+        S.tales[t] = { ...blankTale(), on: true, dir };
+      }
+      Object.assign(S.tales[tale], { names, look: lk, runId, changeKey, en: langNow() === 'en' || setSlots(names, 'en').length > 0 });
+      delete S.pending;
+      markDone(tale); if (tale === HOME_OWNER) markDone('home');
+      if (!save()) {
+        S.tales = before;
+        S.pending = body;
+        return { ok: false, error: 'save_failed' };
+      }
+      old.forEach(dropDir); restore(); emit();
+      return pump(tale);
+    } finally { confirming = false; }
   }
-  /* 동화 한 편 완성: form = { names: { A, A_en, … }, look: { A: 'b', … } }. 이름을 비우고 모습만 바꿔도 설정 1번으로 센다 */
   async function start(tale, form) {
-    if (!TALES.includes(tale)) return { ok: false, error: 'bad_request' };
-    const slots = TALE_SLOTS[tale], kids = slots.filter(s => KIDS.includes(s));
-    const names = clean(form && form.names, slots), lk = cleanLook(form && form.look, kids);
+    if (!TALES.includes(tale) || !cat()?.tales[tale]) return { ok: false, error: 'bad_request' };
+    if (pending() || busy || confirming) return { ok: false, error: 'busy' };
+    const slots = TALE_SLOTS[tale];
+    const names = clean(form && form.names, slots), lk = cleanLook(form && form.look, slots);
     if (!Object.keys(names).length && !changedLook(lk, tale).length) return { ok: false, error: 'empty' };
     const ck = await check(names, lk);
     if (!ck.ok) return { ok: false, error: ck.error, errors: ck.data && ck.data.errors };
     if (ck.data && ck.data.ok === false) return { ok: false, error: ck.data.errors && ck.data.errors.look ? 'look_invalid' : 'name_invalid', errors: ck.data.errors };
-    const r = await runFor(tale);
-    if (!r.ok) return { ok: false, error: r.error };
-    const c = cat(), v = (c && c.version) || 'v', stamp = Date.now().toString(36);
-    const code = kids.map(s => lk[s] || OLOOK()[s]).join('');
-    const reset = (t, dir) => { const old = S.tales[t]; if (old && old.dir && old.dir !== dir) dropDir(old.dir); return dir; };
-    S.tales[tale] = Object.assign(blankTale(), { names, look: lk, en: langNow() === 'en' || setSlots(names, 'en').length > 0, on: true, dir: reset(tale, `${v}/${tale}/${code}${stamp}`) });
-    if (tale === HOME_OWNER) S.tales.home = Object.assign(blankTale(), { on: true, dir: reset('home', `${v}/home/${code}${stamp}`) });
-    markDone(tale); if (tale === HOME_OWNER) markDone('home');
-    save(); restore(); emit();
-    return pump();
+    if (pending() || busy || confirming) return { ok: false, error: 'busy' };
+    const changeKey = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('');
+    S.pending = { tale, names, look: lk, changeKey, previous: lastQ?.changes?.[tale] || null };
+    if (!save()) { delete S.pending; return { ok: false, error: 'save_failed' }; }
+    return confirmChange();
   }
-  /* 아이 이름 변경권(1.99) 1장 쓰기: 네 편 + home 을 48시간 안에 다시 바꿀 수 있는 실행. 이미 도는 이용권 실행이면 그것을 돌려받는다 */
-  async function useTicket() {
-    const r = await call('POST', '/name/run', { ticket: true });
+  async function useTicket(forTale) {
+    if (!lastQ || pending() || confirming) return { ok: false, error: 'busy' };
+    const r = await call('POST', '/name/run', { ticket: true, perTale: true, forTale });
     if (!r.ok) return { ok: false, error: r.error };
-    S.run = { runId: r.data.runId, tales: r.data.tales, kind: r.data.kind, expiresAt: r.data.expiresAt }; save(); emit();
-    return { ok: true, run: S.run, resumed: !!r.data.resumed };
+    return { ok: true, run: r.data, resumed: !!r.data.resumed };
   }
-  const resume = () => (live(S.run) ? pump() : Promise.resolve({ ok: false, error: 'run_invalid' }));
+  const resume = tale => pending() ? confirmChange() : pump(tale);
   /* 미리 듣기 줄: 그 동화에서 바꾼 자리가 모두 든 가장 짧은 줄(구름 공장 = 네 이름이 한 줄에 다 나오는 줄) */
   function previewLine(tale, lang = 'ko', want) {
     const c = cat(), t = c && c.tales && c.tales[tale]; if (!t) return null;
@@ -656,8 +695,8 @@ const Names = (() => {
   const ready = (async () => { try { return await apply(); } catch (e) { return 0; } })();
   return {
     SLOTS, KIDS, TALES, TALE_SLOTS, LOOK_ART, LOOK_CLIPS, supported, settings, tale, catalog: cat, fetchCatalog, quota, lastQuota: () => lastQ, check,
-    preview, previewText, previewLine, previewArt, start, resume, useTicket, progress, needed, setOriginal, setAgree, agree: () => !!S.agree,
-    look, looks, lookTag, sprite, art, artSrc, cover, apply, view, templatize, active, ready, busy: () => busy, stop: () => { stopReq = true; },
+    preview, previewText, previewLine, previewArt, start, resume, pending, useTicket, progress, needed, setOriginal, setAgree, agree: () => !!S.agree,
+    look, looks, lookTag, sprite, art, artSrc, cover, apply, view, templatize, active, ready, busy: () => busy || confirming, stop: () => { stopReq = true; },
     onChange: f => { listeners.add(f); return () => listeners.delete(f); }, _polish: polish, _assemble: assemble, _native: !!FS, PRON_CLIPS
   };
 })();

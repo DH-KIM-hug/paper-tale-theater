@@ -35,7 +35,20 @@ const LINE = { tale: 'xmas_tree', id: NAME_LINES.xmas_tree[0].id, lang: 'ko', na
 describe('새 창작 동화 무료 설정 1번(2026-11-24, xmas_tree)', () => {
   beforeAll(() => _setUnreleased([]));   // 출시한 것처럼
   afterAll(() => _setUnreleased());
-  it('구매자: 변경권 없이 새 동화만 한 번, 같은 동화 두 번째와 출시 동화는 402', async () => {
+  it('새 동화 무료 설정도 동화별 확정과 이어 받기를 쓰고 다른 동화의 횟수는 그대로 둔다', async () => {
+    const { env, clock, deps } = setup();
+    const a = await newAccount(env, deps);
+    edit(env, a, r => { r.name = { first: [], eligible: true, remaining: { unicorn: 1 }, covered: ['unicorn'] }; });
+    const body = { tale: LINE.tale, names: LINE.names, changeKey: 'f'.repeat(48) };
+    const r = await run(env, a, deps, body);
+    expect(r.json).toMatchObject({ kind: 'new', tales: [LINE.tale], expiresAt: null });
+    clock.t += 365 * 86400000;
+    expect((await run(env, a, deps, body)).json).toMatchObject({ resumed: true, runId: r.json.runId });
+    expect((await run(env, a, deps, { ...body, changeKey: 'a'.repeat(48), previous: r.json.runId })).status).toBe(402);
+    expect(await quota(env, a, deps)).toMatchObject({ newFree: [], tickets: 0, remaining: { unicorn: 1, xmas_tree: 0 } });
+    expect((await raw(env, 'POST', '/v1/name/line', { auth: a, body: { runId: r.json.runId, ...LINE, changeKey: body.changeKey }, deps })).status).toBe(200);
+  });
+  it('구매자: 새 동화만 무료 한 번, 기간 제한 없이 같은 녹음을 이어 받는다', async () => {
     const { env, clock, deps } = setup();
     const a = await newAccount(env, deps);
     edit(env, a, (r) => { r.state.owned = true; r.name = { first: [], tickets: 0, eligible: true, covered: ['kkultteok', 'red_car', 'unicorn', 'witch_candy'] }; });
@@ -49,7 +62,8 @@ describe('새 창작 동화 무료 설정 1번(2026-11-24, xmas_tree)', () => {
     expect((await run(env, a, deps, { tale: 'xmas_tree' })).json).toMatchObject({ runId: r.json.runId, resumed: true });
     expect(await quota(env, a, deps)).toMatchObject({ tickets: 0, newFree: [] });
     clock.t += 49 * 3600 * 1000;
-    expect((await run(env, a, deps, { tale: 'xmas_tree' })).status).toBe(402); // 한 번 쓰면 끝
+    expect((await run(env, a, deps, { tale: 'xmas_tree' })).json).toMatchObject({ runId: r.json.runId, resumed: true });
+    expect((await run(env, a, deps, { tale: 'xmas_tree', changeKey: '1'.repeat(48), names: { B: '지민' } })).status).toBe(402);
     expect((await run(env, a, deps, { ticket: true })).status).toBe(402);
   });
   it('구매 없이 변경권을 산 적 있는 계정(남은 0장)도 자격이 있다, 자격 없는 계정은 402', async () => {
@@ -73,7 +87,10 @@ describe('새 창작 동화 무료 설정 1번(2026-11-24, xmas_tree)', () => {
     expect((await run(env, a, deps, { tale: 'xmas_tree' })).json).toMatchObject({ runId: t.json.runId, resumed: true, kind: 'ticket' });
     clock.t += 49 * 3600 * 1000;
     expect((await quota(env, a, deps)).newFree).toEqual([]);
-    expect((await run(env, a, deps, { tale: 'xmas_tree' })).status).toBe(402);
+    expect((await quota(env, a, deps)).remaining.xmas_tree).toBe(1);
+    const set = await run(env, a, deps, { tale: 'xmas_tree', changeKey: '2'.repeat(48), names: LINE.names });
+    expect(set.json).toMatchObject({ kind: 'ticket', expiresAt: null, tales: ['xmas_tree'] });
+    expect((await quota(env, a, deps)).remaining.xmas_tree).toBe(0);
   });
   // 2026-12-15 사용자 결정: 새 동화가 나온 뒤에 산 사람은 변경권으로 전체를 정하므로 무료 설정이 없다.
   describe('새 동화가 나온 뒤에 산 사람(2026-12-15)', () => {
