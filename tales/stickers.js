@@ -407,34 +407,23 @@ const STICKERS = {
     { k: 'king_joy', img: 'assets/v3w/sb_king_joy.webp', ko: '왕(좋아함)', en: 'King (happy)' },
     { k: 'fairy_blue_wand', img: 'assets/v3w/sb_fairy_blue_wand.webp', ko: '파랑 요정', en: 'Blue fairy' },
     { k: 'queen_joy', img: 'assets/v3w/sb_queen_joy.webp', ko: '왕비(좋아함)', en: 'Queen (happy)' },
-    { k: 'pr_baby_giggle', img: 'assets/v3w/sb_pr_baby_giggle.webp', ko: '아기 공주', en: 'Baby princess' },
+    { k: 'pr_baby_giggle', img: 'assets/v3w/sb_prop_cradle_sleep.webp', ko: '아기 공주', en: 'Baby princess', sh: .72 },
     { k: 'pr_lie', img: null, plan: true, ko: '공주(쿨쿨)', en: 'Princess (sleeping)' },  // 새 그림: 침대에 누워 잠든 공주
     { k: 'fairy_red', img: null, plan: true, ko: '빨강 요정', en: 'Red fairy' },  // 새 그림: 빨간 모자 요정
     { k: 'granny_spin', img: null, plan: true, ko: '할머니(물레)', en: 'Old woman (spinning)' },  // 새 그림: 물레를 돌리는 할머니
   ],
   nutcracker: [   // 기존 동화 스프라이트(2026-11-28)
     { k: 'clara_stretch', img: 'assets/v3w/nc_clara_stretch.webp', ko: '클라라(만세)', en: 'Clara (cheering)', sh: .86 },
-    { k: 'doll_relax', img: 'assets/v3w/nc_doll_relax.webp', ko: '호두까기 인형', en: 'Nutcracker', sh: .86 },
-    { k: 'godfather_smile', img: 'assets/v3w/nc_godfather_smile.webp', ko: '드로셀마이어 대부', en: 'Godfather Drosselmeyer' },
-    { k: 'fritz_show', img: 'assets/v3w/nc_fritz_show.webp', ko: '프리츠 오빠', en: 'Fritz', sh: .86 },
+    { k: 'doll_relax', img: 'assets/v3w/nc_doll_relax_scarf.webp', ko: '호두까기 인형', en: 'Nutcracker', sh: .86 },
+    { k: 'godfather_smile', img: 'assets/v3w/nc_godfather_smile.webp', ko: '삼촌', en: 'Uncle' },
+    // 네 번째 칸은 이미 받은 스티커와 반짝이, 저장한 무대의 키를 유지한다.
+    { k: 'fritz_show', img: 'assets/v3w/nc_mouse_brown_sniff.webp', ko: '갈색 생쥐', en: 'Brown mouse', sh: .56 },
     { k: 'king_call', img: 'assets/v3w/nc_king_call.webp', ko: '생쥐 왕', en: 'Mouse King', sh: .72 },
     { k: 'clara_tie', img: 'assets/v3w/nc_clara_tie.webp', ko: '클라라(손수건 매기)', en: 'Clara (tying the hanky)', sh: .86 },
     { k: 'guard_round_stand', img: 'assets/v3w/nc_guard_round_stand.webp', ko: '장난감 병정', en: 'Toy soldier', sh: .86 },
     { k: 'mouse_grey_ear', img: 'assets/v3w/nc_mouse_grey_ear.webp', ko: '회색 생쥐', en: 'Grey mouse', sh: .56 },
-    { k: 'prince_bow', img: 'assets/v3w/nc_prince_bow.webp', ko: '왕자', en: 'Prince' },
+    { k: 'prince_bow', img: 'assets/v3w/nc_prince_bow_scarf.webp', ko: '왕자', en: 'Prince' },
     { k: 'fairy_curtsy', img: 'assets/v3w/nc_fairy_curtsy.webp', ko: '사탕 요정', en: 'Sugar Plum Fairy' },
-  ],
-  night_before: [   // 기존 동화 스프라이트(2026-11-28)
-    { k: 'santa_laugh', img: 'assets/v3w/nb_santa_laugh.webp', ko: '산타 할아버지(하하)', en: 'St. Nick (laughing)', sh: .86 },
-    { k: 'dad_wave', img: 'assets/v3w/nb_dad_wave.webp', ko: '아빠(손 흔들기)', en: 'Dad (waving)' },
-    { k: 'deer_fly', img: 'assets/v3w/nb_deer_fly.webp', ko: '순록(하늘 날기)', en: 'Reindeer (flying)', sh: .72 },
-    { k: 'kid1_smile', img: 'assets/v3w/nb_kid1_smile.webp', ko: '아이(새근새근)', en: 'Child (sleeping)', sh: .86 },
-    { k: 'mouse_sleep', img: 'assets/v3w/nb_mouse_sleep.webp', ko: '생쥐(쿨쿨)', en: 'Mouse (sleeping)', sh: .56 },
-    { k: 'santa_wink', img: 'assets/v3w/nb_santa_wink.webp', ko: '산타 할아버지(윙크)', en: 'St. Nick (winking)', sh: .86 },
-    { k: 'sleigh', img: 'assets/v3w/nb_prop_sleigh.webp', ko: '조그만 썰매', en: 'Tiny sleigh', sh: .86 },
-    { k: 'deer_stand', img: 'assets/v3w/nb_deer_stand.webp', ko: '순록', en: 'Reindeer', sh: .72 },
-    { k: 'stocking', img: 'assets/v3w/nb_prop_stocking_red_full.webp', ko: '선물 양말', en: 'Christmas stocking', sh: .56 },
-    { k: 'santa_fill', img: 'assets/v3w/nb_santa_fill.webp', ko: '산타 할아버지(선물 넣기)', en: 'St. Nick (filling stockings)', sh: .86 },
   ],
   gingerbread: [   // 기존 동화 스프라이트(2026-11-28)
     { k: 'man_cheer', img: 'assets/v3w/gb_man_cheer_front.webp', ko: '진저브레드맨(만세)', en: 'Gingerbread Man (cheering)', sh: .72 },

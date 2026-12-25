@@ -1,0 +1,263 @@
+{
+  "tool": "image_gen",
+  "transparent_background": true,
+  "reference_max_px": 420,
+  "prompt_template": {
+    "doll": "Use case: original storybook sprite, transparent character cutout. Local edit to IMAGE 1, the exact target single wooden nutcracker toy paper puppet in this image. Keep it exactly as it is except for the following small costume change. IMAGE 2 is only a color and shape reference for the already tied handkerchief on the same character. Do NOT use the room or the other characters, text, lighting, camera angle or any pose from image 2. Render {pose}. Integrate the soft cobalt blue paper handkerchief from image 2 directly into the character art. A single slim band of blue fabric follows the slope of the collar and cradles JUST BELOW the chin, wraps behind the neck out of sight, with a very small simple side knot and two short tapered tails over one shoulder. The jaw and entire smile are fully visible above the cloth. Follow the angle and anatomy of this exact pose, with natural layered occlusion. No bow loops, no ring or hole, nothing across face or mouth, no mask, no extra accessories. Keep every other detail and proportions as in image 1. 머리·몸 크기를 기준 그림과 똑같이. Preserve current head, expression, gaze, arms and legs, original matte cut colored cardstock, fine paper fiber, clean scissor-cut shapes with a single solid color each and subtle warm contact shadows only BETWEEN layers. No glossy material, gradients, painted shading, outlines, glow, sticker edge, ground shadow, scenery, props or lettering. One isolated FULL BODY only, with clear transparent padding on all sides. Match first image framing, orientation and proportions, all hair, hat if present, hands and feet intact. True transparent alpha background.",
+    "prince": "Use case: original storybook sprite, transparent character cutout. Local edit to IMAGE 1, the exact target single young prince paper puppet in this image. Keep it exactly as it is except for the following small costume change. IMAGE 2 is only a color and shape reference for the already tied handkerchief on the same character. Do NOT use the room or the other characters, text, lighting, camera angle or any pose from image 2. Render {pose}. Integrate the soft cobalt blue paper handkerchief from image 2 directly into the character art. A single slim band of blue fabric follows the slope of the collar and cradles JUST BELOW the chin, wraps behind the neck out of sight, with a very small simple side knot and two short tapered tails over one shoulder. The jaw and entire smile are fully visible above the cloth. Follow the angle and anatomy of this exact pose, with natural layered occlusion. No bow loops, no ring or hole, nothing across face or mouth, no mask, no extra accessories. Keep every other detail and proportions as in image 1. 머리·몸 크기를 기준 그림과 똑같이. Preserve current head, expression, gaze, arms and legs, original matte cut colored cardstock, fine paper fiber, clean scissor-cut shapes with a single solid color each and subtle warm contact shadows only BETWEEN layers. No glossy material, gradients, painted shading, outlines, glow, sticker edge, ground shadow, scenery, props or lettering. One isolated FULL BODY only, with clear transparent padding on all sides. Match first image framing, orientation and proportions, all hair, hat if present, hands and feet intact. True transparent alpha background."
+  },
+  "sprites": [
+    {
+      "template": "doll",
+      "pose": "the same fully dressed wooden toy as the FIRST image, its head tilting slightly, looking to our LEFT, arms hanging at sides, in the instant AFTER Clara has secured the little hinged jaw with her blue handkerchief. The chin sits safely back in place. Keep the tall navy hat with a blue band and round brass button, red coat, gold buttons and belt buckle, navy trousers, brown boots",
+      "references": [
+        "assets/v3w/nc_doll_loose.webp",
+        "assets/v3w/nc_cut_knot.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_doll_tied.png",
+      "output": "assets/v3w/nc_doll_tied.webp",
+      "size": [
+        226,
+        600
+      ]
+    },
+    {
+      "template": "prince",
+      "pose": "the prince in the first image bowing slightly to our LEFT, his right hand across his chest and his other arm at his side; keep the exact visible fingers. The knot goes on the shoulder on the viewer’s RIGHT above the red jacket. Keep brown hair, freckles, face, gold epaulettes and buttons, blue trousers, brown boots",
+      "references": [
+        "assets/v3w/nc_prince_bow.webp",
+        "assets/v3w/nc_cut_prince.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_prince_bow_scarf.png",
+      "output": "assets/v3w/nc_prince_bow_scarf.webp",
+      "size": [
+        280,
+        600
+      ]
+    },
+    {
+      "template": "doll",
+      "pose": "the SAME wooden nutcracker LYING DOWN HORIZONTALLY ASLEEP as in the FIRST image. This is a landscape full length sprite with its navy hat and sleeping face at far LEFT, eyes closed, red coat in middle, feet together pointing to far RIGHT. Rotate the blue scarf with the entire body, spanning the little neck vertically between the sleeping face and coat. No bed",
+      "references": [
+        "assets/v3w/nc_doll_tucked.webp",
+        "assets/v3w/nc_cut_knot.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_doll_tucked_scarf.png",
+      "output": "assets/v3w/nc_doll_tucked_scarf.webp",
+      "size": [
+        900,
+        520
+      ]
+    },
+    {
+      "template": "doll",
+      "pose": "the toy on his hands and knees with one eye winking, looking to our LEFT, exactly as in image 1. Keep the asymmetrical kneeling silhouette, the tall hat and the wink",
+      "references": [
+        "assets/v3w/nc_doll_rise.webp",
+        "assets/v3w/nc_cut_knot.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_doll_rise_scarf.png",
+      "output": "assets/v3w/nc_doll_rise_scarf.webp",
+      "size": [
+        406,
+        600
+      ]
+    },
+    {
+      "template": "doll",
+      "pose": "the small toy leading a parade with only one arm raised and reaching toward the LEFT. He looks LEFT, eyebrows determined, mouth open in a call. The other arm hangs down. Both boots planted",
+      "references": [
+        "assets/v3w/nc_doll_lead.webp",
+        "assets/v3w/nc_cut_knot.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_doll_lead_scarf.png",
+      "output": "assets/v3w/nc_doll_lead_scarf.webp",
+      "size": [
+        302,
+        600
+      ]
+    },
+    {
+      "template": "doll",
+      "pose": "the little wooden toy standing very straight, bracing himself with both arms straight down, eyes looking to our RIGHT and feet together",
+      "references": [
+        "assets/v3w/nc_doll_brace.webp",
+        "assets/v3w/nc_cut_knot.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_doll_brace_scarf.png",
+      "output": "assets/v3w/nc_doll_brace_scarf.webp",
+      "size": [
+        207,
+        600
+      ]
+    },
+    {
+      "template": "doll",
+      "pose": "the little toy standing straight with both arms down, relaxed shoulders, happy smile, feet together, gazing to our RIGHT",
+      "references": [
+        "assets/v3w/nc_doll_relax.webp",
+        "assets/v3w/nc_cut_knot.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_doll_relax_scarf.png",
+      "output": "assets/v3w/nc_doll_relax_scarf.webp",
+      "size": [
+        208,
+        600
+      ]
+    },
+    {
+      "template": "doll",
+      "pose": "the little wooden toy bowing his head towards the LEFT gratefully with one hand on his heart, the other arm straight down",
+      "references": [
+        "assets/v3w/nc_doll_thanks.webp",
+        "assets/v3w/nc_cut_knot.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_doll_thanks_scarf.png",
+      "output": "assets/v3w/nc_doll_thanks_scarf.webp",
+      "size": [
+        234,
+        600
+      ]
+    },
+    {
+      "template": "doll",
+      "pose": "the wooden toy leaning back to the RIGHT with head tilted and both arms folded across the chest exactly as in image one, gazing up and to the LEFT, ready to be cuddled",
+      "references": [
+        "assets/v3w/nc_doll_nestle.webp",
+        "assets/v3w/nc_cut_knot.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_doll_nestle_scarf.png",
+      "output": "assets/v3w/nc_doll_nestle_scarf.webp",
+      "size": [
+        314,
+        600
+      ]
+    },
+    {
+      "template": "prince",
+      "pose": "the prince looking to our LEFT, visibly touching his new blue scarf gently with the fingertips of one hand, as in the target image. His fingers and hand MUST be visible in FRONT of the fabric just below the chin; the other arm is down. Knot on viewer's right",
+      "references": [
+        "assets/v3w/nc_prince_knot.webp",
+        "assets/v3w/nc_cut_prince.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_prince_knot_scarf.png",
+      "output": "assets/v3w/nc_prince_knot_scarf.webp",
+      "size": [
+        267,
+        600
+      ]
+    },
+    {
+      "template": "prince",
+      "pose": "the prince leaning and inviting his friend, looking to our LEFT with one arm extended fully to the left, horizontal open palm, the other arm down",
+      "references": [
+        "assets/v3w/nc_prince_invite.webp",
+        "assets/v3w/nc_cut_prince.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_prince_invite_scarf.png",
+      "output": "assets/v3w/nc_prince_invite_scarf.webp",
+      "size": [
+        372,
+        600
+      ]
+    },
+    {
+      "template": "prince",
+      "pose": "the prince looking to our LEFT holding one hand out, PALM UP with elbow slightly bent as in image 1, warmly offering his hand, other arm down",
+      "references": [
+        "assets/v3w/nc_prince_guide.webp",
+        "assets/v3w/nc_cut_prince.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_prince_guide_scarf.png",
+      "output": "assets/v3w/nc_prince_guide_scarf.webp",
+      "size": [
+        350,
+        600
+      ]
+    },
+    {
+      "template": "prince",
+      "pose": "the prince standing facing FORWARD glancing UP at the sky, wearing a happy smile with one hand on his heart and the other down",
+      "references": [
+        "assets/v3w/nc_prince_follow_flake.webp",
+        "assets/v3w/nc_cut_prince.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_prince_follow_flake_scarf.png",
+      "output": "assets/v3w/nc_prince_follow_flake_scarf.webp",
+      "size": [
+        234,
+        600
+      ]
+    },
+    {
+      "template": "prince",
+      "pose": "the prince looking to our LEFT gently leaning to his left and extending one hand slightly DOWN towards the LEFT in a guiding gesture. Do not shorten the arm or show any other character",
+      "references": [
+        "assets/v3w/nc_prince_cross.webp",
+        "assets/v3w/nc_cut_prince.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_prince_cross_scarf.png",
+      "output": "assets/v3w/nc_prince_cross_scarf.webp",
+      "size": [
+        341,
+        600
+      ]
+    },
+    {
+      "template": "prince",
+      "pose": "the prince standing upright smiling and looking RIGHT pointing one extended index finger up towards the RIGHT, other arm down",
+      "references": [
+        "assets/v3w/nc_prince_gate.webp",
+        "assets/v3w/nc_cut_prince.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_prince_gate_scarf.png",
+      "output": "assets/v3w/nc_prince_gate_scarf.webp",
+      "size": [
+        352,
+        600
+      ]
+    },
+    {
+      "template": "prince",
+      "pose": "the prince, a polite guest, looking to our RIGHT and bowing, hands joined at his waist",
+      "references": [
+        "assets/v3w/nc_prince_guest.webp",
+        "assets/v3w/nc_cut_prince.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_prince_guest_scarf.png",
+      "output": "assets/v3w/nc_prince_guest_scarf.webp",
+      "size": [
+        273,
+        600
+      ]
+    },
+    {
+      "template": "prince",
+      "pose": "the prince leaning left, head raised, cupping one hand beside his cheek near his mouth as if about to whisper toward our LEFT",
+      "references": [
+        "assets/v3w/nc_prince_listen.webp",
+        "assets/v3w/nc_cut_prince.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_prince_listen_scarf.png",
+      "output": "assets/v3w/nc_prince_listen_scarf.webp",
+      "size": [
+        324,
+        600
+      ]
+    },
+    {
+      "template": "prince",
+      "pose": "the prince with knees bent a little, leaning forward to our RIGHT, eyes down, both arms hanging toward the ground, looking down curiously",
+      "references": [
+        "assets/v3w/nc_prince_petal.webp",
+        "assets/v3w/nc_cut_prince.webp"
+      ],
+      "source": "assets/raw/restyle/nutcracker/nc_prince_petal_scarf.png",
+      "output": "assets/v3w/nc_prince_petal_scarf.webp",
+      "size": [
+        296,
+        600
+      ]
+    }
+  ]
+}

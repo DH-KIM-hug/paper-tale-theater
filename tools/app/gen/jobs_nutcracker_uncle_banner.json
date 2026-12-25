@@ -1,0 +1,12 @@
+{
+  "tool": "image_gen",
+  "reference": "assets/raw/banner/nutcracker_before_uncle.webp",
+  "transparent_background": false,
+  "prompt": "Use case: exact local edit to the existing wide 16:9 banner for our original paper theatre storybook. Remove ONLY the small curly-haired boy in an orange waistcoat peeking from behind the red armchair at the upper left of this reference. Where he was, complete the same plain warm brown wall and the unobstructed red armchair back, with its original small cream antimacassar and yellow cushion. Leave NO person, hand, shadow or extra object behind the armchair. Preserve EVERYTHING else from this artwork as closely as possible. Preserve the smiling girl Clara in her peach pinafore and mauve skirt kneeling by the tree with arms out, her kind elderly uncle in his purple coat on the right offering her the little RED wood nutcracker with NAVY blue top hat, the green Christmas tree and ornaments, the dark snowy night window, red curtains, small table, candle, and wooden floor, exactly the same positions, sizes, directions, shadows, expression, original warm colours, soft textured layered real cut-paper style. Only two people plus one toy, no other children. Fill the entire rectangular landscape frame edge to edge with the same 16 by 9 full-bleed composition using the exact crop of the source, no text, no letters, no decorative border, no margins.",
+  "source": "assets/raw/banner/nutcracker_uncle_banner.png",
+  "output": "assets/banner/nutcracker.webp",
+  "size": [
+    1600,
+    900
+  ]
+}

@@ -1,11 +1,12 @@
 # 안드로이드 출시 준비 (2차 출시 — iOS 먼저)
 
-상태: `android/` 폴더와 Play Billing 플러그인 초안까지 만들었다. 이 컴퓨터에는 JDK·Android SDK가 없어서 `./gradlew assembleDebug` 빌드는 **확인하지 못했다.** 첫 빌드에서 오류가 나면 이 문서 아래 "확인할 곳"부터 본다.
+2026-12-25에 JDK 21과 Android SDK 36으로 `./gradlew :app:testDebugUnitTest :app:assembleDebug`가 통과했다. 실제 기기에서의 화면 회전과 결제는 별도로 확인한다.
 
 ## 구성
 - 앱 ID `com.papertale.theater`, 이름 "톡톡 동화극장", 최소 SDK 24, 대상 SDK 36.
 - 권한은 `INTERNET` 하나(연결 서버용). 광고·분석 SDK 없음. `allowBackup=false`.
-- 상태바 숨김(전체 화면), 가로·세로 모두 허용, 아이콘은 iOS `AppIcon-512@2x.png`를 줄여 쓴 일반 아이콘(적응형 아이콘은 아직 없음), 시작 화면은 크림 단색 `#F5EFE9`.
+- 휴대폰은 가로 양방향만 허용하고 태블릿은 시스템의 회전 설정을 따른다. `MainActivity`가 시작할 때와 화면 구성이 바뀔 때 최소 너비(`smallestScreenWidthDp`)를 확인한다. 600dp 미만이면 휴대폰으로 보고, 600dp 이상이거나 너비를 알 수 없으면 방향 제한을 해제한다.
+- 상태바 숨김(전체 화면), 아이콘은 iOS `AppIcon-512@2x.png`를 줄여 쓴 일반 아이콘(적응형 아이콘은 아직 없음), 시작 화면은 크림 단색 `#F5EFE9`.
 - 결제 플러그인: `android/app/src/main/java/com/papertale/theater/StorePlugin.java` (JS 이름 `Store`), `MainActivity`에서 등록. Play Billing Library 8.0.0, 상품 `com.papertale.theater.unlockall`(INAPP, 비소모성).
 - 동기화: `npm run sync`는 `www` 복사 후 있는 플랫폼(ios, android)만 `cap sync` 한다.
 
@@ -26,7 +27,7 @@ iOS는 `purchaseToken` 대신 `signedTransaction`(JWS)을 준다. JS는 둘 중 
 - 서버 전송에 실패하면(오프라인 등) `isOwned()`/`restore()`가 `acknowledged:false`인 `purchaseToken`을 계속 돌려준다. JS는 앱을 켤 때마다 `isOwned()`를 호출해 `acknowledged === false`면 서버에 다시 보내야 한다. 서버가 acknowledge 하면 다음부터 `acknowledged:true`.
 
 ## 사용자가 해야 할 일 (순서대로)
-1. **Android Studio 설치** (JDK 17 포함). SDK Platform 36, Build-Tools 설치.
+1. **Android Studio 설치**. 빌드에 JDK 21을 지정하고 SDK Platform 36과 Build-Tools를 설치한다.
 2. 터미널에서 `npm install` → `npm run sync` → Android Studio로 `android/` 열기 → 에뮬레이터에서 실행. 또는 `cd android && ./gradlew assembleDebug`.
 3. **Google Play Console 개발자 계정** 등록($25 1회, 본인 확인).
 4. 앱 만들기: 이름, 기본 언어 한국어, "앱", "무료", 가족용 대상 연령 선택.

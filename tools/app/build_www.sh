@@ -9,11 +9,15 @@ mkdir -p www/assets/brand
 cp assets/brand/ddoystory-logo-light.png www/assets/brand/
 mkdir -p www/vendor/gsap && cp vendor/gsap/gsap.min.js vendor/gsap/LICENSE.txt www/vendor/gsap/   # GSAP 3.15.1(2026-11-24 첫 제출부터 모션 기본 켬). 이미 줄여진 파일이라 esbuild 목록에는 넣지 않는다
 # 개발용: 원고 초안·ASP 표(*.txt)·sed 백업(*-e)·맞춤 확인 페이지(_*.html)·꿀떡이 원고(source/)·녹음 생성 입력(voice_script*.json)·안 읽는 표(sfx_types.json, tiles.json, 백설공주 narration_tc.js, 옛 썸네일 patjuk.png)는 넣지 않는다 (2026-11-02 출시 점검)
-for d in engine tales sounds; do rsync -a --exclude='*.md' --exclude='*.py' --exclude='__pycache__' --exclude='.DS_Store' --exclude='*.txt' --exclude='*-e' --exclude='_*.html' --exclude='tales/kkultteok/source' --exclude='kkultteok/source' --exclude='voice_script*.json' --exclude='sfx_types.json' --exclude='snow_white/narration_tc.js' "$d" www/; done
+# 「크리스마스 전날 밤」 전용 음원은 빼고, 산타 이야기에서도 쓰는 다섯 파일은 남긴다.
+for d in engine tales sounds; do
+  rsync -a --exclude='*.md' --exclude='*.py' --exclude='__pycache__' --exclude='.DS_Store' --exclude='*.txt' --exclude='*-e' --exclude='_*.html' --exclude='tales/kkultteok/source' --exclude='kkultteok/source' --exclude='voice_script*.json' --exclude='sfx_types.json' --exclude='snow_white/narration_tc.js' --exclude='tales/night_before' \
+    --include='el_nb_silent_box.mp3' --include='el_nb_gift_pop_[12].mp3' --include='el_nb_sparkle_part.mp3' --include='el_nb_wave_bell.mp3' --exclude='el_nb_*.mp3' "$d" www/
+done
 # v3w 그림은 코드가 한 번도 부르지 않는 것(옛 자세·옛 배경·시험 그림)을 뺀다 (2026-11-04 용량 줄이기). 목록 기준은 tools/app/unused_v3w.mjs (규칙 설명은 그 파일 머리). 원본 assets/v3w 는 그대로
 node tools/app/unused_v3w.mjs > www/.v3w_raw && sed 's#^#/v3w/#' www/.v3w_raw > www/.v3w_exclude
 for d in fonts home icons thumbs thumb ui v3w stickers banner stage; do   # stage = 스티커북 내 무대 배경(2026-11-06). banner = 홈 맨 위 추천 배너(2026-11-02 출시 점검: 빠져 있어 앱 홈 배너가 404)
-   [ -d assets/$d ] && rsync -a --exclude='.DS_Store' --exclude='*_raw.png' --exclude='thumb/patjuk.png' --exclude='tiles.json' $([ "$d" = v3w ] && echo --exclude-from=www/.v3w_exclude) assets/$d www/assets/; done
+   [ -d assets/$d ] && rsync -a --exclude='.DS_Store' --exclude='*_raw.png' --exclude='thumb/patjuk.png' --exclude='tiles.json' --exclude='night_before*.webp' --exclude='nb_*.webp' --exclude='nc_fritz_*.webp' $([ "$d" = v3w ] && echo --exclude-from=www/.v3w_exclude) assets/$d www/assets/; done
 rm -f www/.v3w_exclude www/.v3w_raw
 # 이름 바꾸기(2026-11-06, docs/NAME_CHANGE_PLAN.md): engine/name_form.js(받침 함수)·engine/names.js(기기 파일 덮어쓰기·보호자 화면 도우미)는 위 engine 복사와 아래 engine/*.js 줄이기에 함께 들어간다. 빠지면 앱에서 이름 바꾸기가 조용히 꺼지므로 확인한다. 녹음 파일은 기기(Filesystem Directory.Data/names)에만 생기고 www 에는 없다
 for f in engine/name_form.js engine/names.js; do [ -f "www/$f" ] || { echo "빠짐: www/$f"; exit 1; }; done

@@ -13,23 +13,23 @@ import json, os, re
 D = os.path.dirname(os.path.abspath(__file__))
 
 # 배역 → ElevenLabs 목소리(audio/el/audition/choices.json 원칙. 녹음 전 확정 필요)
-VOICE_NAME = {'nar': 'Huelyn', 'clara': 'Annie', 'fritz': 'Sparkles', 'godfather': 'Namchun', 'doll': 'Eric', 'prince': 'Eric', 'king': 'Callum', 'fairy': 'Lily'}
-VOICE_ID = {'Annie': 'Lb7qkOn5hF8p7qfCDH8q', 'Sparkles': 'tapn1QwocNXk3viVSowa', 'Namchun': '5ON5Fnz24cnOozEQfGAm', 'Eric': 'cjVigY5qzO86Huf0OWal',
+VOICE_NAME = {'nar': 'Huelyn', 'clara': 'Annie', 'godfather': 'Namchun', 'doll': 'Eric', 'prince': 'Eric', 'king': 'Callum', 'fairy': 'Lily'}
+VOICE_ID = {'Annie': 'Lb7qkOn5hF8p7qfCDH8q', 'Namchun': '5ON5Fnz24cnOozEQfGAm', 'Eric': 'cjVigY5qzO86Huf0OWal',
             'Callum': 'N2lVS1w4EtoT3dr4eOWO', 'Lily': 'pFZP5JQG7iQjIQuC4Bku', 'Huelyn': 'gnWujHp24oqX3I03lRbU'}
 
 # 키: (배역, 감정, 한국어, 영어). 감정 태그는 gen_tale.py(happy·sad·toneup·tonedown·whisper)
 L = {
  'A1': ('nar', None, '크리스마스이브예요. 초록 나무 아래서 잔치가 열렸어요.', 'It was Christmas Eve. There was a party around the green tree.'),
- 'A2': ('clara', 'toneup', '대부님이 오셨어!', "Godfather's here!"),
- 'A3': ('godfather', 'happy', '메리 크리스마스, 얘들아.', 'Merry Christmas, children.'),
+ 'A2': ('clara', 'toneup', '와, 삼촌이 오셨어!', "Uncle's here!"),
+ 'A3': ('godfather', 'happy', '메리 크리스마스, 우리 클라라!', 'Merry Christmas, Clara.'),
  'B1': ('godfather', 'happy', '클라라, 이 선물은 네 거란다.', 'Clara, this present is for you.'),
  'B_ASK': ('nar', None, '선물 상자를 톡 열어 봐요.', 'Tap the present to open it.'),
  'B_READ': ('nar', None, '상자 뚜껑이 열렸어요.', 'The lid of the box opened.'),
  'B2': ('godfather', None, '호두 껍데기를 톡 깨 주는 인형이야.', 'This little doll can crack a nut for you.'),
  'B3': ('clara', 'happy', '안녕? 내 옆에 앉을래?', 'Hello! Want to sit by me?'),
- 'C1': ('fritz', 'toneup', '이 큰 호두도 깰 수 있을까?', 'Can he crack this big nut, too?'),
- 'C2': ('clara', 'sad', '아, 턱이 빠졌어!', 'Oh! His chin came off!'),
- 'C3': ('fritz', 'sad', '내가 너무 세게 눌렀어. 미안해.', "I pushed too hard. I'm sorry."),
+ 'C1': ('clara', 'toneup', '이 큰 호두도 깰 수 있을까?', 'Can you crack this big nut, too?'),
+ 'C2': ('clara', 'sad', '어머, 턱이 삐뚤어졌어!', 'Oh! Your chin is crooked!'),
+ 'C3': ('clara', 'sad', '내가 너무 세게 눌렀어. 미안해.', "I pushed too hard. I'm sorry."),
  'D1': ('clara', 'tonedown', '가만있어. 내가 턱을 감싸 줄게.', "Hold still. I'll wrap your chin."),
  'D_ASK': ('nar', None, '모자띠랑 같은 파란 손수건을 찾아봐요.', "Find the scarf that's the same blue as his hat band."),
  'D_OK': ('nar', 'happy', '파란색이 꼭 같네!', "It's the same blue!"),
@@ -38,7 +38,6 @@ L = {
  'D2': ('clara', 'whisper', '이제 내 옆에서 쉬어.', 'Now you can rest beside me.'),
  'D3': ('nar', 'tonedown', '인형은 바구니에, 클라라는 그 곁 의자에 포근히 누웠어요.', 'The doll rested in his basket. Clara curled up in the chair beside him.'),
  'E1': ('nar', 'whisper', '한밤중, 시계가 뎅 울렸어요.', 'At midnight, the clock went bong.'),
- 'E2': ('clara', 'toneup', '어? 나무가 천장에 닿겠어!', 'Oh! The tree can almost touch the ceiling!'),
  'E3': ('doll', 'happy', '클라라, 나야!', "Clara, it's me!"),
  'F1': ('nar', None, '바스락. 왕관을 쓴 생쥐가 코를 내밀었어요.', 'Rustle, rustle. A mouse in a crown poked out his nose.'),
  'F2': ('king', 'toneup', '찍찍! 우리도 잔치에 왔다!', 'Squeak! We came to the party, too!'),
@@ -55,7 +54,6 @@ L = {
  'I1': ('nar', None, '나뭇가지 사이로 하얀 숲길이 열렸어요.', 'A snowy path opened between the branches.'),
  'I2': ('prince', None, '내 손 잡아. 다리를 건너자.', "Take my hand. Let's cross the bridge."),
  'I_ASK': ('nar', None, '다리 위에 앉은 눈송이를 톡 눌러 봐요.', 'Tap the snowflake on the bridge.'),
- 'I_OK': ('nar', 'happy', '그래, 다리 위에 앉았지!', 'Yes, it landed on the bridge!'),
  'I_NO': ('nar', None, '거기는 다리 아래야. 위를 볼까?', "That's under the bridge. Let's look up."),
  'I_READ': ('nar', None, '다리 위에 앉았던 눈송이가 사뿐 떠올랐어요.', 'The snowflake on the bridge floated up.'),
  'I3': ('clara', 'toneup', '눈송이가 내 손에 앉았어!', 'A snowflake landed on my hand!'),
@@ -66,7 +64,7 @@ L = {
  'K1': ('nar', None, '창으로 아침 햇살이 들어왔어요. 클라라가 눈을 떴어요.', 'Morning light came through the window. Clara opened her eyes.'),
  'K2': ('clara', 'tonedown', '여기 있었구나. 좋은 아침, 호두까기 인형아.', 'There you are. Good morning, Nutcracker.'),
 }
-PLAY_ONLY = {'B_ASK', 'D_ASK', 'D_OK', 'D_NO', 'G_ASK', 'I_ASK', 'I_OK', 'I_NO'}
+PLAY_ONLY = {'B_ASK', 'D_ASK', 'D_OK', 'D_NO', 'G_ASK', 'I_ASK', 'I_NO'}
 READ_ONLY = {'B_READ', 'D_READ', 'G_READ', 'I_READ'}
 
 TITLE = ('호두까기 인형', 'The Nutcracker')
@@ -75,19 +73,19 @@ MORAL = ('친구가 곤란할 때 곁에서 도와줄 수 있어요.', 'When a f
 # 장면: (번호, 한국어 카드, 영어 카드, 순서)
 SC = [
  (1, '이브의 문소리', 'A Knock on Christmas Eve', [
-   '&bgm:march_light', 'say:A1', '&sfx:door_knock', 'wait:700', 'look:fritz:nudge:left', 'door_open', 'look:clara:wave', '&hop:clara',
-   'say:A2', '&bgm:dip:5', 'look:godfather:nod', 'say:A3', 'look:fritz:wait:right', 'wait:600']),
+   '&bgm:march_light', 'say:A1', '&sfx:door_knock', 'wait:700', 'door_open', 'look:clara:wave', '&hop:clara',
+   'say:A2', '&bgm:dip:5', 'look:godfather:nod', 'say:A3', 'wait:600']),
  (2, '상자 안의 친구', 'A Friend in the Box', [
-   'look:godfather:offer', 'box_down', 'look:clara:receive', 'say:B1', 'look:godfather:pause', 'look:fritz:peek',
+   'look:godfather:offer', 'box_down', 'look:clara:receive', 'say:B1', 'look:godfather:pause',
    'ask:box', 'look:godfather:point', 'say:B2', 'look:clara:laugh', '&hop:clara', 'say:B3', 'look:godfather:smile', 'wait:900']),
  (3, '너무 큰 호두', 'A Nut Too Big', [
-   '&bgm:reedflutes', 'say:C1', 'stand_turn', 'look:fritz:press', 'nut_press', '&bgm:off:0.4', 'jaw_crack', 'look:clara:worry', 'say:C2',
-   'look:fritz:sorry', 'say:C3', '&bgm:reedflutes', 'wait:700']),
+   '&bgm:reedflutes', 'say:C1', 'stand_turn', 'nut_press', '&bgm:off:0.4', 'jaw_crack', 'look:clara:worry', 'say:C2',
+   'say:C3', '&bgm:reedflutes', 'wait:700']),
  (4, '파란 손수건', 'The Blue Scarf', [
-   '&bgm:waltz_box', 'look:fritz:listen', 'look:clara:tie', 'say:D1', 'ask:cloth', 'cut:nc_cut_knot:3000', 'to_chair', 'say:D2',
+   '&bgm:waltz_box', 'look:clara:tie', 'say:D1', 'ask:cloth', 'cut:nc_cut_knot:3000', 'to_chair', 'say:D2',
    '&bgm:off:4', 'basket_tuck', 'clara_sit', 'say:D3', 'look:clara:doze', 'wait:1200']),
  (5, '한밤의 눈짓', 'A Midnight Wink', [
-   'sfx:clock_bong', 'wait:500', 'look:clara:listen', 'say:E1', '&bgm:sugarplum_night', 'tree_grow', 'look:clara:amaze', 'say:E2',
+   'sfx:clock_bong', 'wait:500', 'look:clara:listen', 'say:E1', '&bgm:sugarplum_night', 'tree_grow', 'look:clara:amaze', 'wait:450',
    'pan:basket', 'doll_rise', 'say:E3', 'pan:home', 'look:clara:turn', 'wait:700']),
  (6, '마루의 작은 행진', 'A Little March', [
    'king_peek', 'say:F1', 'mice_peek', 'look:king:call', '&hop:king', 'say:F2', 'pan:home', 'look:doll:lead', 'say:F3', '&bgm:march_parade', 'march',
@@ -138,8 +136,8 @@ def main():
     # 녹음 대본
     voices = {r: VOICE_ID[VOICE_NAME[r]] for r in VOICE_NAME}
     used = [k for k in L]
-    vs_el = {'notes': '호두까기 인형 녹음 대본(2026-11-28 코드와 함께, build_scripts.py 가 만든다). ElevenLabs 만, 아직 녹음 전. 배역 목소리(audio/el/audition/choices.json 원칙): '
-                      'nar=Huelyn(요정 Lily·여자아이 Annie 와 겹치지 않는 해설), clara=Annie(여자아이), fritz=Sparkles(남자아이), godfather=Namchun(할아버지), '
+    vs_el = {'notes': '호두까기 인형 녹음 대본(2026-11-28 코드와 함께, build_scripts.py 가 만든다). ElevenLabs 녹음. 배역 목소리(audio/el/audition/choices.json 원칙): '
+                      'nar=Huelyn(요정 Lily·여자아이 Annie 와 겹치지 않는 해설), clara=Annie(여자아이), godfather=Namchun(삼촌), '
                       'doll·prince=Eric(젊은 남성, 인형과 왕자는 한 배역 한 목소리 PLAN §3), king=Callum(우스운 악역, 통통 튀는 중저음), fairy=Lily(요정). '
                       '크리스마스 다른 세 편(gb_·es_·nb_)의 내레이터와 voice_id 가 겹치지 않는지 녹음 전에 확인. 영어는 앱에서 0.9배로 들어 본다.',
              'voices': voices, 'voice_names': VOICE_NAME,

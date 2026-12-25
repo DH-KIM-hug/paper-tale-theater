@@ -1,0 +1,94 @@
+{
+  "tool": "image_gen",
+  "transparent_background": true,
+  "reference": "assets/raw/_work/pp_mattress_20261225/quilt.png",
+  "reference_max_px": 1000,
+  "base_sheet_prompt": "Create ONE transparent game art sprite sheet of THREE DIFFERENT COLOUR VARIANTS OF A SINGLE SIDE-FACING FAIRYTALE MATTRESS asset for the children's picture-book The Princess and the Pea. Landscape composition. The attached game's existing cut paper art is for general texture, proportions and side view only. Replace the old pattern with the new design described below. No labels or letters. This MUST be an isolated transparent PNG. \nIMPORTANT geometry: there are EXACTLY THREE SOUTH-FACING PARALLEL HORIZONTAL ROWS, one complete super long thin softly rounded mattress in each row, each with the same silhouette, spanning nearly the entire canvas width. Very wide, flat, thin rounded rectangle, aspect 12:1 per mattress side; fully visible and isolated, DO NOT TOUCH EACH OTHER. Generous TRANSPARENT AIR GAPS between rows, about twice the thickness of each. Orthographic *side elevation*, symmetric. Absolutely straight-on, so you see just the long front fabric edge, NO top face, no perspective, no end face, no diagonal angle. Flat horizontal bottom, almost level top, corners soft and rounded to allow perfect stacking. No sheet, frame, bed, shadow, feet, pillow, background panel or extraneous objects.\nSame art direction as references: warm tactile paper theatre with lightly painted watercolor washes over toothy cut cotton paper, delicately hand-cut edges and tasteful soft highlight on upper rim, slightly darker lower rim, luminous without gloss. No black outline, no photorealism, no digital gradients or drop shadow. Unlike the references, nothing printed on it. Top row is warm pale honey-apricot, middle row is soft clear seafoam mint blue, bottom row is muted warm blush rose. Preserve enough colour contrast to distinguish the three when stacked. The following design must be exactly consistent across the three colourways, including scale and spacing of details. \nDESIGN: Plush hand-quilted mattresses. Softly pillowy with 6 evenly spaced, round, fabric-covered buttons just a shade darker than the fabric. Each button sits in a deep cozy tuft with four short delicate tapered folds forming a loose diamond lattice, barely-there seams and softly scalloped cushion edges. Tiny tone-on-tone piping. The tufts should read clearly, no embossed dot prints, no contrasting patterns.",
+  "base_sheet_references": [
+    "assets/v3w/pp_prop_mattress_gold.webp",
+    "assets/v3w/pp_prop_mattress_rose.webp",
+    "assets/v3w/pp_prop_mattress_mint.webp"
+  ],
+  "base_reference_max_px": 480,
+  "prompt_prefix": "Use case: same exact picture-book mattress game asset, colour change only. Create a new transparent PNG sheet. Copy the provided extra-wide landscape PNG down to the smallest detail. Change ONLY the fabric colour as specified below. Keep the 3 separated, perfectly horizontal, SUPER-LONG THIN 12:1 front side views, all roughly 98% of canvas width, one above another with TRANSPARENT SPACE BETWEEN, symmetric and evenly sized, flat bottoms, same softly scalloped top edge, exact same 6 fabric buttons per strip, same diagonal stitch work and quilting design, same proportions, texture and gentle shading. Each mattress fully visible end to end with intact round corners. Buttons are covered in the same fabric colour as their mattress. Original subtle paper fibre. True clear alpha around and between them. STRICTLY no added elements, no border, no text, no ground shadow. Match the brightness and softly painted pastel paper look of the original. The only difference should be colour. NEW PALETTE:\n",
+  "palette_sheets": [
+    {
+      "source": "assets/raw/_work/pp_mattress_20261225/sky.png",
+      "prompt_suffix": "TOP: powdery sky blue (#89c6ed). MIDDLE: light creamy warm ivory, palest buttery vanilla (#fff0c6). BOTTOM: rich grape lavender purple (#bf96df)."
+    },
+    {
+      "source": "assets/raw/_work/pp_mattress_20261225/leaf.png",
+      "prompt_suffix": "TOP: light spring pistachio green (#b0d780). MIDDLE: saturated tangerine peach apricot (#fa9969). BOTTOM: soft but vivid cornflower periwinkle blue (#8699df)."
+    },
+    {
+      "source": "assets/raw/_work/pp_mattress_20261225/berry.png",
+      "prompt_suffix": "TOP: clear deep raspberry rose (#d85c84). MIDDLE: medium-rich turquoise lagoon teal (#4bbebd). BOTTOM: soft pale lemon yellow (#fff38a)."
+    }
+  ],
+  "size": [
+    900,
+    75
+  ],
+  "color_wheel": [
+    {
+      "color": "산딸기",
+      "source": "assets/raw/_work/pp_mattress_20261225/berry.png",
+      "row": 1,
+      "output": "assets/v3w/pp_prop_mattress_tuft_berry.webp"
+    },
+    {
+      "color": "분홍",
+      "source": "assets/raw/_work/pp_mattress_20261225/quilt.png",
+      "row": 3,
+      "output": "assets/v3w/pp_prop_mattress_tuft_rose.webp"
+    },
+    {
+      "color": "살구",
+      "source": "assets/raw/_work/pp_mattress_20261225/leaf.png",
+      "row": 2,
+      "output": "assets/v3w/pp_prop_mattress_tuft_peach.webp"
+    },
+    {
+      "color": "꿀빛",
+      "source": "assets/raw/_work/pp_mattress_20261225/quilt.png",
+      "row": 1,
+      "output": "assets/v3w/pp_prop_mattress_tuft_honey.webp"
+    },
+    {
+      "color": "크림",
+      "source": "assets/raw/_work/pp_mattress_20261225/sky.png",
+      "row": 2,
+      "output": "assets/v3w/pp_prop_mattress_tuft_cream.webp"
+    },
+    {
+      "color": "연두",
+      "source": "assets/raw/_work/pp_mattress_20261225/leaf.png",
+      "row": 1,
+      "output": "assets/v3w/pp_prop_mattress_tuft_leaf.webp"
+    },
+    {
+      "color": "민트",
+      "source": "assets/raw/_work/pp_mattress_20261225/quilt.png",
+      "row": 2,
+      "output": "assets/v3w/pp_prop_mattress_tuft_mint.webp"
+    },
+    {
+      "color": "하늘",
+      "source": "assets/raw/_work/pp_mattress_20261225/sky.png",
+      "row": 1,
+      "output": "assets/v3w/pp_prop_mattress_tuft_sky.webp"
+    },
+    {
+      "color": "수레국화",
+      "source": "assets/raw/_work/pp_mattress_20261225/leaf.png",
+      "row": 3,
+      "output": "assets/v3w/pp_prop_mattress_tuft_cornflower.webp"
+    },
+    {
+      "color": "라일락",
+      "source": "assets/raw/_work/pp_mattress_20261225/sky.png",
+      "row": 3,
+      "output": "assets/v3w/pp_prop_mattress_tuft_lavender.webp"
+    }
+  ]
+}

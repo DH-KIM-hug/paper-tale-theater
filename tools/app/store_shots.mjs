@@ -1,6 +1,5 @@
 // App Store 스크린샷 만들기 (2026-11-07)
-// 실제 앱 코드를 헤드리스 크롬으로 기기 크기(아이패드 13" 가로 1376×1032@2, 아이폰 6.9" 1320×2868 = 440×956@3,
-// iPhone Duo 바깥 1398×2034 = 466×678@3, 안쪽 2007×2853 = 669×951@3 — 2026-11-18)에서 찍고,
+// 실제 앱 코드를 헤드리스 크롬으로 기기별 가로 크기(아이패드 13", 아이폰 6.9", iPhone Duo 바깥·안쪽)에서 찍고,
 // 위에 문구 띠를 붙여 정확한 픽셀 크기의 PNG(알파 없음)로 저장한다.
 //
 // 준비: 저장소 루트를 정적 서버로 연다(8791 은 쓰지 않는다).
@@ -31,11 +30,10 @@ const SHEET_DIR = process.env.SHEET_DIR || '';
 
 const DEVICES = {
   ipad13: { vw: 1376, vh: 1032, dpr: 2, W: 2752, H: 2064 },
-  iphone69: { vw: 440, vh: 956, dpr: 3, W: 1320, H: 2868 },
-  /* iPhone Duo(접는 아이폰, 2026-11-18 사용자 결정: 필수로 올림). 바깥 화면 1398×2034, 펼친 안쪽 화면 2007×2853, 둘 다 세로(아이폰 세트와 같은 방향).
-     like: 장면 고르기의 기기별 바꿈(s.iphone69 등)을 그대로 물려받는다. frac: 문구 띠 아래 화면 높이 비율 */
-  duo_outer: { vw: 466, vh: 678, dpr: 3, W: 1398, H: 2034, like: 'iphone69', frac: 0.76 },
-  duo_inner: { vw: 669, vh: 951, dpr: 3, W: 2007, H: 2853, like: 'iphone69', frac: 0.78 },
+  iphone69: { vw: 956, vh: 440, dpr: 3, W: 2868, H: 1320 },
+  // iPhone Duo 바깥·안쪽 모두 일반 아이폰과 같은 장면을 찍는다.
+  duo_outer: { vw: 678, vh: 466, dpr: 3, W: 2034, H: 1398, like: 'iphone69' },
+  duo_inner: { vw: 951, vh: 669, dpr: 3, W: 2853, H: 2007, like: 'iphone69' },
 };
 const BANNED = ['kkultteok', 'red_car', 'unicorn', 'witch_candy'];
 
@@ -47,7 +45,7 @@ const SHOTS = [
   /* 1. 이야기 장면 — 인어공주 첫 장면(바다 밑 인어 나라) */
   { id: 'story', kind: 'tale', tale: 'little_mermaid', skipto: '깊고 깊은 바다 밑에 인어 나라가 있었어요. 바다 왕님과 할머니, 여섯 공주가 살았지요.', wait: 3500,
     cap: { ko: ['종이로 오린 그림 동화', '명작 동화 30편이 종이 무대로 펼쳐져요'], en: ['Paper-cut storybooks', '30 classic tales on a layered paper stage'] } },
-  /* 2. 고르기 — 아이패드: 인어공주 '바다에 사는 친구'(분류), 아이폰: 해와 달 '진짜 엄마 손'(세로에서 인어공주 장면은 인물이 흐리게 눌려 보여 바꿈) */
+  /* 2. 고르기 — 아이패드 인어공주 '바다에 사는 친구', 아이폰 해와 달 '진짜 엄마 손' */
   { id: 'choose', kind: 'tale', tale: 'little_mermaid', skipto: '바다에 사는 친구는 누구일까요?', go: 1, wait: 6500, say: true,
     iphone69: { tale: 'sunmoon', skipto: '진짜 엄마 손은 뭘까요? 잘 보고 골라 봐요!' },
     cap: { ko: ['고르며 배워요', '이야기 속 문제를 톡 눌러 풀어요'], en: ['Think and choose', 'Tap to answer questions inside the story'] } },
@@ -165,23 +163,22 @@ async function compose(browser, dev, lang, raw, cap) {
   const d = DEVICES[dev];
   const ctx = await browser.newContext({ viewport: { width: d.W, height: d.H }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
-  const tall = d.H > d.W;   // 세로 기기(아이폰·iPhone Duo)
-  const k = tall ? d.W / 1320 : 1;   // 글자 크기: 아이폰 6.9" 폭 기준으로 늘린다(아이폰은 1 그대로)
-  // 화면 크기: 높이의 ~80% (가로 아이패드는 폭이 남으니 높이 기준, 세로 아이폰도 높이 기준). Duo 는 d.frac
-  const sh = Math.round(d.H * (d.frac || 0.80));
+  // 가로 화면 높이의 80%를 캡처에 쓰고 문구와 여백도 높이에 맞춰 줄인다.
+  const px = n => Math.round(n * d.H / DEVICES.ipad13.H);
+  const sh = Math.round(d.H * 0.80);
   const sw = Math.round(sh * d.vw / d.vh);
-  const top = d.H - sh - Math.round(d.H * (tall ? 0.035 : 0.04));
-  const radius = Math.round(sw * (tall ? 0.07 : 0.025));
-  const hs = tall ? Math.round(104 * k) : 118, ss = tall ? Math.round(50 * k) : 54;
+  const top = d.H - sh - Math.round(d.H * 0.04);
+  const radius = Math.round(sw * 0.025);
+  const hs = px(118), ss = px(54);
   const fontUrl = BASE + '/assets/fonts/PretendardVariable.woff2';
   const b64 = raw.toString('base64');
   await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>
     @font-face{font-family:P;src:url(${fontUrl}) format('woff2');font-weight:45 920}
     html,body{margin:0;width:${d.W}px;height:${d.H}px;background:#F3F3F1;overflow:hidden;font-family:P,sans-serif}
-    .cap{position:absolute;left:0;right:0;top:0;height:${top}px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 ${tall ? 70 : 120}px;box-sizing:border-box}
-    .bar{width:${tall ? 64 : 72}px;height:${tall ? 12 : 12}px;border-radius:6px;background:#D9622F;margin-bottom:${tall ? 30 : 34}px}
+    .cap{position:absolute;left:0;right:0;top:0;height:${top}px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 ${px(120)}px;box-sizing:border-box}
+    .bar{width:${px(72)}px;height:${px(12)}px;border-radius:6px;background:#D9622F;margin-bottom:${px(34)}px}
     h1{margin:0;font-size:${hs}px;font-weight:850;letter-spacing:${lang === 'ko' ? '.02em' : '-.01em'};color:#2B2622;line-height:1.15;word-break:keep-all}
-    p{margin:${tall ? 22 : 24}px 0 0;font-size:${ss}px;font-weight:560;color:#6E6760;letter-spacing:${lang === 'ko' ? '.02em' : '0'};line-height:1.3;word-break:keep-all}
+    p{margin:${px(24)}px 0 0;font-size:${ss}px;font-weight:560;color:#6E6760;letter-spacing:${lang === 'ko' ? '.02em' : '0'};line-height:1.3;word-break:keep-all}
     .shot{position:absolute;left:${Math.round((d.W - sw) / 2)}px;top:${top}px;width:${sw}px;height:${sh}px;border-radius:${radius}px;overflow:hidden;
       background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.06),0 18px 50px rgba(40,36,32,.16)}
     .shot img{display:block;width:100%;height:100%}
@@ -216,7 +213,7 @@ async function runSet(browser, lang, dev, only) {
   for (const s of SHOTS) {
     n++;
     if (only && !only.includes(s.id)) continue;
-    const like = DEVICES[dev].like;   // Duo 는 아이폰 세로의 장면 바꿈을 물려받는다
+    const like = DEVICES[dev].like;
     const ss = Object.assign({}, s, (like && s[like]) || {}, (s[dev] || {}), (s[lang] || {}), ((like && s[like]) || {})[lang] || {}, ((s[dev] || {})[lang] || {}));
     const file = path.join(dir, `${String(n).padStart(2, '0')}_${s.id}.png`);
     process.stdout.write(`${lang}/${dev}/${path.basename(file)} … `);

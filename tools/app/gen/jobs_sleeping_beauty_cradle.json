@@ -1,0 +1,12 @@
+{
+  "tool": "image_gen",
+  "references": [
+    "assets/v3w/sb_prop_cradle.webp",
+    "assets/v3w/sb_pr_baby_sleep.webp"
+  ],
+  "reference_max_px": 415,
+  "transparent_background": true,
+  "prompt": "Use case: edit the two provided cut-paper storybook sprites into ONE unified original sprite for the exact same scene. Preserve the warm honey walnut paper cradle of IMAGE 1 with its two curved rocker rails, gold leaf sprig appliques, scalloped ends, the same composition in three-quarter view and looking slightly down into the crib. Render the exact tiny fully clothed, white-swaddled sleeping blonde newborn princess of IMAGE 2 lying comfortably INSIDE the cradle with her little head at the LEFT (on the mattress at the curved headboard), body horizontal, bundled feet to the RIGHT. Her head rests low and she is lying on her back, not sitting or leaning upright. Show clearly her whole face turned very slightly towards us, relaxed tiny smile, both eyes firmly CLOSED, peach cheeks, little blond fringe peeking from a cream wrap, and small gold paper tiara detail at the top left of her head as in image 2. Her white swaddle follows the length of the mattress towards the right. The solid near-side wooden panel correctly OCCLUDES the lower half of her swaddled body in perspective. Lower this wooden front rim just enough for the entire face to be clearly readable, face diameter about 35 percent of the entire cradle width. Keep the baby fully snug within the bed, no dangling limbs. No loose pillow, no toys, no extra blankets, no extra baby. Same handcrafted softly textured real cut paper, subtle relief shadows between stacked paper layers, clean bold readable shapes. No lettering, stars, zzzs, marks, floating fragments, or background, no floor or cast ground shadow. A single entire isolated object, opaque paper, crisp perfect silhouette with transparent alpha outside, both long bottom rockers and both end boards fully in frame with a small transparent safety margin on all sides. Landscape image.",
+  "source": "assets/raw/restyle/sleeping_beauty/sb_prop_cradle_sleep.png",
+  "output": "assets/v3w/sb_prop_cradle_sleep.webp"
+}

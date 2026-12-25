@@ -25,7 +25,7 @@ VOICE_NAMES = {
     'mowb': 'Liam',      # 풀 베는 b(남)
     'cow': 'Haemi',      # 소: 낮고 느린 여성(순한 동물)
     'pig': 'Austin',     # 돼지: 굵고 빠른 남성
-    'fox': 'Callum',     # 여우: 우스운 악역(여우 = Callum)
+    'fox': 'Mithi',      # 해설과 구별되는 장난기 있는 여자아이
 }
 VID = json.load(open(os.path.join(HERE, '..', '..', 'audio', 'el', 'audition', 'choices.json')))['voice_ids']
 
@@ -33,11 +33,11 @@ VID = json.load(open(os.path.join(HERE, '..', '..', 'audio', 'el', 'audition', '
 # 배역 'chorus:thresh' = 두 사람 합창(extra 에 사람마다 따로 녹음 → mix_chorus_el.py 가 겹침)
 L = [
     # 1 눈 내리는 부엌
-    ('S1-1', 'nar', '눈이 펄펄 내리는 크리스마스 전날이에요. 숲가 작은 집에 할머니와 할아버지가 살았어요.', 'It is the day before Christmas, and snow is falling softly. In a little house at the edge of the woods lived a little old woman and a little old man.', None, 'b'),
-    ('S1-2', 'nar', '두 사람은 사이좋게 지냈지만, 집에 아이가 없어 늘 조금 쓸쓸했어요.', 'They were happy together, but they had no little child, and that made them a little lonely.', 'tonedown', 'b'),
-    ('S1-3', 'granny', '오늘은 진저브레드 아이를 하나 만들어 볼까?', 'Shall I make a little gingerbread boy today?', 'happy', 'b'),
+    ('S1-1', 'nar', '눈이 펄펄 내리는 크리스마스 전날이에요. 숲가 작은 집에 할머니와 할아버지가 살았어요.', 'It is the day before Christmas. Snow is falling softly. A little old woman and a little old man lived in a little house at the edge of the woods.', None, 'b'),
+    ('S1-2', 'nar', '두 사람은 사이좋게 지냈지만, 집에 아이가 없어 늘 조금 쓸쓸했어요.', 'They were happy together. But they had no little child. That made them a little lonely.', 'tonedown', 'b'),
+    ('S1-3', 'granny', '오늘은 진저브레드 아이를 하나 만들어 볼까?', 'Shall we make a little gingerbread boy today?', 'happy', 'b'),
     ('S1-4', 'grandpa', '좋지! 달콤한 생강 냄새가 집 안에 가득하겠구나.', 'Oh yes! The whole house will smell of sweet ginger.', 'happy', 'b'),
-    ('S1-5', 'nar', '할머니는 반죽을 밀고, 아이 모양 틀로 꾹 찍었어요.', 'The little old woman rolled out the dough and pressed down the boy-shaped cutter.', None, 'b'),
+    ('S1-5', 'nar', '할머니는 반죽을 밀고, 아이 모양 틀로 꾹 찍었어요.', 'The little old woman rolled out the dough. She pressed a boy-shaped cookie cutter into it.', None, 'b'),
     # 2 얼굴 꾸미기
     ('S2-1', 'granny', '눈은 건포도, 단추는 사탕, 신발은 설탕으로 해야지.', 'Raisins for the eyes, candies for the buttons, and sugar for the shoes.', 'happy', 'b'),
     ('S2-2', 'granny', '입은 할머니가 먼저. 설탕으로 활짝 웃는 입!', "I'll do the mouth first. A big sugar smile!", 'happy', 'b'),
@@ -50,14 +50,14 @@ L = [
     ('S2-W1', 'granny', '거기는 아니야. 눈은 얼굴, 위쪽이지.', 'Not there. Eyes go on the face, up at the top.', 'tonedown', 'p'),
     ('S2-W2', 'granny', '단추는 배, 가운데란다.', 'Buttons go on the tummy, in the middle.', 'tonedown', 'p'),
     ('S2-W3', 'granny', '신발은 발, 맨 아래지.', 'Shoes go on the feet, right at the bottom.', 'tonedown', 'p'),
-    ('S2-R', 'nar', '할머니는 건포도 눈을 위에, 사탕 단추를 가운데, 설탕 신발을 아래에 붙였어요.', 'She put the raisin eyes on top, the candy buttons in the middle, and the sugar shoes at the bottom.', None, 'r'),
+    ('S2-R', 'nar', '할머니는 건포도 눈을 위에, 사탕 단추를 가운데, 설탕 신발을 아래에 붙였어요.', 'She put the raisin eyes on top. The candy buttons went in the middle. The sugar shoes went at the bottom.', None, 'r'),
     ('S2-6', 'grandpa', '허허, 꼭 살아 있는 아이 같구나.', 'Ho ho, he looks just like a real little boy.', 'happy', 'b'),
     # 3 오븐에서 폴짝
     ('S3-1', 'nar', '할머니는 쟁반을 오븐에 넣었어요. 생강 냄새가 솔솔 퍼졌어요.', 'She slid the tray into the oven. Soon the smell of ginger filled the kitchen.', None, 'b'),
     ('S3-2', 'grandpa', '킁킁, 다 됐나 보네!', "Sniff, sniff. I think he's done!", 'happy', 'b'),
     ('S3-A', 'nar', '오븐 문을 톡 눌러 열어 봐요.', 'Tap the oven door to open it.', None, 'p'),
     ('S3-R', 'nar', '할머니가 오븐 문을 열었어요.', 'The little old woman opened the oven door.', None, 'r'),
-    ('S3-3', 'nar', '덜컥! 문이 열리자마자, 진저브레드맨이 폴짝 뛰어나왔어요!', 'Clunk! The moment the door opened, out jumped the Gingerbread Man!', 'toneup', 'b'),
+    ('S3-3', 'nar', '덜컥! 문이 열리자마자, 진저브레드맨이 폴짝 뛰어나왔어요!', 'Clunk! The door opened, and the Gingerbread Man jumped out!', 'toneup', 'b'),
     ('S3-4', 'man', '안녕! 나는 진저브레드맨!', "Hello! I'm the Gingerbread Man!", 'toneup', 'b'),
     ('S3-5', 'granny', '어머나!', 'Oh my!', 'toneup', 'b'),
     ('S3-6', 'grandpa', '아이고! 저기 간다!', 'Goodness! There he goes!', 'toneup', 'b'),
@@ -65,57 +65,57 @@ L = [
     # 4 할머니 할아버지 쫓아요
     ('S4-1', 'granny', '얘야, 거기 서!', 'Little boy, stop right there!', 'toneup', 'b'),
     ('S4-2', 'grandpa', '돌아오너라!', 'Come back here!', 'toneup', 'b'),
-    ('S4-A', 'nar', '진저브레드맨을 톡 눌러요. 같이 외쳐 봐요!', 'Tap the Gingerbread Man. Shout it with him!', 'happy', 'p'),
+    ('S4-A', 'nar', '진저브레드맨을 톡 눌러요. 같이 외쳐 봐요!', 'Tap the Gingerbread Man. Shout with him!', 'happy', 'p'),
     ('RUN', 'man', '달려라 달려, 날 잡아 봐! 나는 진저브레드맨!', "Run, run, as fast as you can! You can't catch me, I'm the Gingerbread Man!", 'toneup', 'b'),
-    ('S4-3', 'nar', '할머니와 할아버지가 헐떡헐떡 뒤를 쫓았어요. 하지만 진저브레드맨이 훨씬 빨랐어요.', 'The little old woman and the little old man ran after him, huffing and puffing. But the Gingerbread Man was much faster.', None, 'b'),
+    ('S4-3', 'nar', '할머니와 할아버지가 헐떡헐떡 뒤를 쫓았어요. 하지만 진저브레드맨이 훨씬 빨랐어요.', 'The little old woman and the little old man ran after him, huffing and puffing. But he was much faster!', None, 'b'),
     # 5 헛간
-    ('S5-1', 'nar', '진저브레드맨은 헛간 앞을 지났어요. 사람들이 도리깨로 탁탁 곡식을 털고 있었어요.', 'He ran past a barn, where threshers were beating the grain, thump, thump.', None, 'b'),
+    ('S5-1', 'nar', '진저브레드맨은 헛간 앞을 지났어요. 사람들이 도리깨로 탁탁 곡식을 털고 있었어요.', 'He ran past a barn. Farmers called threshers were beating the grain with flails, thump, thump!', None, 'b'),
     ('S5-2', 'chorus:thresh', '어? 진저브레드맨이다! 거기 서, 잡아라!', 'Look! A gingerbread man! Stop him, catch him!', 'toneup', 'b'),
-    ('S5-3', 'man', '할머니한테서도, 할아버지한테서도 도망쳤는데, 너희한테서도 도망칠 수 있지!', "I've run away from a little old woman, and a little old man, and I can run away from you, I can!", 'happy', 'b'),
-    ('S5-4', 'nar', '탈곡하는 사람들도 도리깨를 던지고 뒤를 쫓았어요. 하지만 따라잡을 수 없었어요.', 'The threshers dropped their flails and ran after him. But they could not catch him.', None, 'b'),
+    ('S5-3', 'man', '할머니한테서도, 할아버지한테서도 도망쳤는데, 너희한테서도 도망칠 수 있지!', 'I ran away from a little old woman and a little old man. I can run away from you too!', 'happy', 'b'),
+    ('S5-4', 'nar', '탈곡하는 사람들도 도리깨를 던지고 뒤를 쫓았어요. 하지만 따라잡을 수 없었어요.', 'The threshers dropped their flails, their beating sticks, and ran after him. But they could not catch him.', None, 'b'),
     # 6 들판
     ('S6-1', 'nar', '눈 덮인 들판에서는 사람들이 마른 풀을 베고 있었어요.', 'In a snowy field, mowers were cutting the dry grass.', None, 'b'),
     ('S6-2', 'chorus:mow', '저기 봐! 진저브레드맨이야! 거기 서!', 'Look there! A gingerbread man! Stop!', 'toneup', 'b'),
-    ('S6-3', 'man', '할머니, 할아버지, 탈곡하는 사람들한테서도 도망쳤는데, 너희한테서도 도망칠 수 있지!', "I've run away from a little old woman, a little old man, and a barn full of threshers, and I can run away from you, I can!", 'happy', 'b'),
-    ('S6-4', 'nar', '풀 베는 사람들도 낫을 내려놓고 뒤를 쫓았어요. 줄이 점점 길어졌어요.', 'The mowers put down their scythes and ran after him too. The line grew longer and longer.', None, 'b'),
+    ('S6-3', 'man', '할머니, 할아버지, 탈곡하는 사람들한테서도 도망쳤는데, 너희한테서도 도망칠 수 있지!', 'I ran away from a little old woman, a little old man, and the threshers. I can run away from you too!', 'happy', 'b'),
+    ('S6-4', 'nar', '풀 베는 사람들도 낫을 내려놓고 뒤를 쫓았어요. 줄이 점점 길어졌어요.', 'The mowers put down their scythes, their big grass knives, and ran after him too. The line grew longer and longer.', None, 'b'),
     # 7 소
     ('S7-1', 'nar', '길가 울타리 안에서 소가 건초를 우물우물 먹고 있었어요.', 'By the road, a cow was munching hay behind a fence.', None, 'b'),
     ('S7-2', 'cow', '음매! 진저브레드맨, 거기 서!', 'Moo! Gingerbread Man, stop right there!', None, 'b'),
-    ('S7-3', 'man', '할머니, 할아버지, 탈곡하는 사람들, 풀 베는 사람들한테서도 도망쳤는데, 너한테서도 도망칠 수 있지!', "I've run away from a little old woman, a little old man, a barn full of threshers, and a field full of mowers, and I can run away from you, I can!", 'happy', 'b'),
-    ('S7-4', 'nar', '소는 느릿느릿 쫓아왔어요. 진저브레드맨은 쌩쌩 달렸어요.', 'The cow plodded along slowly. The Gingerbread Man zipped ahead.', None, 'b'),
+    ('S7-3', 'man', '할머니, 할아버지, 탈곡하는 사람들, 풀 베는 사람들한테서도 도망쳤는데, 너한테서도 도망칠 수 있지!', 'I ran away from a little old woman, a little old man, the threshers, and the mowers. I can run away from you too!', 'happy', 'b'),
+    ('S7-4', 'nar', '소는 느릿느릿 쫓아왔어요. 진저브레드맨은 쌩쌩 달렸어요.', 'The cow followed slowly. The Gingerbread Man zipped ahead.', None, 'b'),
     ('S7-A', 'nar', '누가 더 빨라요? 더 빠른 쪽을 톡 눌러요.', 'Who is faster? Tap the faster one.', None, 'p'),
     ('S7-5', 'nar', '그래요, 진저브레드맨이 훨씬 빨라요. 소는 느릿느릿.', 'Yes, the Gingerbread Man is much faster. The cow is slow, slow, slow.', 'happy', 'p'),
     ('S7-W', 'nar', '소는 느릿느릿 걸어요. 쌩쌩 달리는 쪽은 누구일까요?', 'The cow walks slowly. Who is the one zipping along?', None, 'p'),
     # 8 돼지, 긴 줄
-    ('S8-1', 'nar', '돼지 우리 옆을 지날 때, 돼지가 꿀꿀 고개를 내밀었어요.', 'As he passed the pigpen, a pig poked its head over the fence. Oink!', None, 'b'),
+    ('S8-1', 'nar', '돼지 우리 옆을 지날 때, 돼지가 꿀꿀 고개를 내밀었어요.', 'As he passed the pigpen, a pig popped its head over the fence. Oink!', None, 'b'),
     ('S8-2', 'pig', '꿀꿀! 진저브레드맨, 나도 잡을 거야!', "Oink, oink! Gingerbread Man, I'll catch you too!", 'toneup', 'b'),
-    ('S8-3', 'man', '할머니, 할아버지, 탈곡하는 사람들, 풀 베는 사람들, 소한테서도 도망쳤는데, 너한테서도 도망칠 수 있지!', "I've run away from a little old woman, a little old man, a barn full of threshers, a field full of mowers, and a cow, and I can run away from you, I can!", 'happy', 'b'),
+    ('S8-3', 'man', '할머니, 할아버지, 탈곡하는 사람들, 풀 베는 사람들, 소한테서도 도망쳤는데, 너한테서도 도망칠 수 있지!', 'I ran away from a little old woman, a little old man, the threshers, the mowers, and a cow. I can run away from you too!', 'happy', 'b'),
     ('S8-4', 'nar', '돼지도 뒤따라 달렸어요. 이제 줄이 아주 길어졌어요.', 'The pig ran after him too. Now the line was very, very long.', None, 'b'),
-    ('S8-A', 'nar', '줄 맨 뒤에서 달리는 건 누구일까요? 톡 눌러요.', 'Who is running at the very back of the line? Tap them.', None, 'p'),
-    ('S8-5', 'nar', '맞아요, 맨 뒤는 할머니예요. 맨 앞은 물론 진저브레드맨!', "That's right, the little old woman is at the back. And at the front, of course, the Gingerbread Man!", 'happy', 'p'),
+    ('S8-A', 'nar', '줄 맨 뒤에서 달리는 건 누구일까요? 톡 눌러요.', 'Who is running at the very back of the line? Tap that one!', None, 'p'),
+    ('S8-5', 'nar', '맞아요, 맨 뒤는 할머니예요. 맨 앞은 물론 진저브레드맨!', "That's right! The little old woman is at the back. The Gingerbread Man is at the front!", 'happy', 'p'),
     ('S8-W', 'nar', '그건 줄 가운데에 있어요. 맨 뒤, 끝에 있는 건 누구일까요?', 'That one is in the middle. Who is at the very back, at the end?', None, 'p'),
-    ('S8-R', 'nar', '맨 앞은 진저브레드맨, 맨 뒤는 할머니였어요.', 'The Gingerbread Man was at the front, and the little old woman was at the very back.', None, 'r'),
+    ('S8-R', 'nar', '맨 앞은 진저브레드맨, 맨 뒤는 할머니였어요.', 'The Gingerbread Man was at the front. The little old woman was at the very back.', None, 'r'),
     # 9 여우를 만나요
-    ('S9-1', 'nar', '진저브레드맨은 숲가까지 달려왔어요. 나무 아래 여우가 느긋하게 누워 있었어요.', 'The Gingerbread Man ran all the way to the edge of the woods. Under a tree, a fox was lying lazily.', None, 'b'),
+    ('S9-1', 'nar', '진저브레드맨은 숲가까지 달려왔어요. 나무 아래 여우가 느긋하게 누워 있었어요.', 'The Gingerbread Man ran to the edge of the woods. Under a tree, a fox was lying lazily.', None, 'b'),
     ('S9-2', 'man', '어, 여우다!', 'Oh, a fox!', 'toneup', 'b'),
-    ('S9-3', 'man', '할머니, 할아버지, 탈곡하는 사람들, 풀 베는 사람들, 소, 돼지한테서도 도망쳤는데, 너한테서도 도망칠 수 있지!', "I've run away from a little old woman, a little old man, a barn full of threshers, a field full of mowers, a cow, and a pig, and I can run away from you, I can!", 'happy', 'b'),
+    ('S9-3', 'man', '할머니, 할아버지, 탈곡하는 사람들, 풀 베는 사람들, 소, 돼지한테서도 도망쳤는데, 너한테서도 도망칠 수 있지!', 'I ran away from a little old woman, a little old man, the threshers, the mowers, a cow, and a pig. I can run away from you too!', 'happy', 'b'),
     ('S9-4', 'fox', '흐음, 세상에서 네가 가장 빠르다고?', "Hmm. So you're the fastest in the whole world?", 'tonedown', 'b'),
     ('S9-5', 'man', '그럼!', 'Of course!', 'toneup', 'b'),
-    ('S9-6', 'fox', '그래? 한번 보자.', "Is that so? Let's see.", 'tonedown', 'b'),
+    ('S9-6', 'fox', '그래? 한번 보자.', "Oh, really? Let's see!", 'tonedown', 'b'),
     ('S9-7', 'nar', '여우는 천천히 일어나 기지개를 쭉 폈어요.', 'The fox got up slowly and stretched, long and lazy.', None, 'b'),
     # 10 여우가 가장 빨랐어요
-    ('S10-1', 'nar', '여우가 달리기 시작했어요. 여우는 소보다, 돼지보다, 누구보다 빨랐어요!', 'Then the fox began to run. He was faster than the cow, faster than the pig, faster than anyone!', 'toneup', 'b'),
+    ('S10-1', 'nar', '여우가 달리기 시작했어요. 여우는 소보다, 돼지보다, 누구보다 빨랐어요!', 'Then the fox began to run. She was faster than the cow, faster than the pig, faster than anyone!', 'toneup', 'b'),
     ('S10-2', 'man', '어어?', 'Uh oh?', None, 'b'),
     ('S10-3', 'nar', '휙! 여우가 진저브레드맨 바로 앞을 가로막았어요.', 'Whoosh! The fox leaped right in front of the Gingerbread Man.', None, 'b'),
     ('S10-4', 'fox', '잡았다!', 'Got you!', 'happy', 'b'),
-    ('S10-5', 'man', '어? 조금 없어졌네.', "Oh dear! I'm quarter gone!", None, 'b'),
+    ('S10-5', 'man', '어? 조금 없어졌네.', 'Oh dear! A little bit of me is gone!', None, 'b'),
     ('S10-6', 'man', '반이 없어졌네.', "I'm half gone!", None, 'b'),
     ('S10-7', 'man', '다 없어졌어!', "I'm all gone!", None, 'b'),
-    ('S10-8', 'nar', '그 뒤로 진저브레드맨은 아무 말도 하지 않았어요.', 'And after that, the Gingerbread Man never said another word.', 'tonedown', 'b'),
-    ('S10-9', 'fox', '음, 달콤한 생강 맛이구나.', 'Mmm. Sweet and gingery.', 'tonedown', 'b'),
+    ('S10-8', 'nar', '그 뒤로 진저브레드맨은 아무 말도 하지 않았어요.', 'And after that, the Gingerbread Man did not say a word.', 'tonedown', 'b'),
+    ('S10-9', 'fox', '음, 달콤한 생강 맛이구나.', 'Mmm. It tastes like sweet ginger.', 'tonedown', 'b'),
     # 11 눈 내리는 저녁
-    ('S11-1', 'nar', '여우는 배를 두드리며 숲으로 느릿느릿 사라졌어요.', 'The fox patted his tummy and strolled away into the woods.', None, 'b'),
-    ('S11-2', 'nar', '뒤쫓아 온 사람들과 소, 돼지가 숲가에 멈춰 서서 헐떡였어요.', 'The people, the cow, and the pig all stopped at the edge of the woods, huffing and puffing.', None, 'b'),
+    ('S11-1', 'nar', '여우는 배를 두드리며 숲으로 느릿느릿 사라졌어요.', 'The fox patted her tummy and walked slowly into the woods.', None, 'b'),
+    ('S11-2', 'nar', '뒤쫓아 온 사람들과 소, 돼지가 숲가에 멈춰 서서 헐떡였어요.', 'The people, the cow, and the pig stopped at the edge of the woods. They were huffing and puffing.', None, 'b'),
     ('S11-3', 'grandpa', '하아, 하아. 참 빨랐구나.', 'Huff, puff. He sure was fast.', 'tonedown', 'b'),
     ('S11-4', 'granny', '그래도 참 예쁘게 웃는 아이였지.', "He had such a lovely smile, didn't he?", 'tonedown', 'b'),
     ('S11-5', 'nar', '눈이 소리 없이 내렸어요. 모두 천천히 집으로 돌아갔어요.', 'Snow fell quietly. Slowly, everyone went back home.', 'tonedown', 'b'),
@@ -162,11 +162,19 @@ def main():
         o.insert(o.index(cum) + 1, 'RUN')
     D = {k: (r, ko, en, emo, m) for k, r, ko, en, emo, m in L}
 
+    fox_direction = {
+        'S9-4': '[playful young girl, teasing, curious]',
+        'S9-6': '[young girl, quietly confident, playful]',
+        'S10-4': '[playful young girl, delighted]',
+        'S10-9': '[young girl, soft, satisfied smile]',
+    }
+
     def segs(k, lang):
         r, ko, en, emo, m = D[k]
         t = ko if lang == 'ko' else en
         if r.startswith('chorus:'): return None
-        return [[r, t, emo]]
+        if r == 'fox' and lang == 'ko': return [[r, t, emo, fox_direction[k]]]
+        return [[r, t, emo if lang == 'ko' else None]]
     # ---- narration.js ----
     nl = {k: D[k][1] for k in D}
     with open(os.path.join(HERE, 'narration.js'), 'w') as f:
@@ -218,14 +226,14 @@ def main():
             ln = {'text': ko, 'src': 'new', 'key': k, 'before': [f'go:{k}']}
             if lang == 'en': ln['en'] = en
             if r.startswith('chorus:'): ln['src'] = 'chorus'; ln['segs'] = [[w, ko if lang == 'ko' else en, None] for w in CHORUS[r.split(':')[1]]]
-            else: ln['segs'] = [[r, ko if lang == 'ko' else en, emo if lang == 'ko' else None]]
+            else: ln['segs'] = segs(k, lang)
             if m == 'b': ln['src'] = 'reuse' if not r.startswith('chorus:') else 'chorus'
             if i == len(ks) - 1: ln['after'] = [f'tail:{n}'] + (['finale'] if n == len(SCENES) else [])   # finale: 맨 끝 캐럴 축하 음악(2026-12-08)
             out.append(ln)
         return out
     for lang in ('ko', 'en'):
         rs = {'mode': 'read', 'tale': 'gingerbread', 'lang': lang, 'title': TITLE[0] if lang == 'ko' else TITLE[1], 'voices_from': 'voice_script_el.json',
-              'moral': MORAL[0],
+              'moral': MORAL[0 if lang == 'ko' else 1],
               'notes': '읽어 주기 대본(docs/READ_MODE.md, 2026-11-28, mk_script.py). 놀이판 11장 그대로. 조작을 뺀 자리: 2장 위치어 3회 → S2-R, 3장 오븐 톡 → S3-R, 4장 진저브레드맨 톡 → 바로 반복 구절, '
                        '7장 빠른 쪽 고르기 → 없음(S7-4 가 비교를 말함), 8장 맨 뒤 고르기 → S8-R. 정답·오답 줄은 뺐다. 반복 구절(RUN)은 한 클립, 합창(S5-2, S6-2)은 chorus_el.js 의 겹친 클립. '
                        '먹는 장면은 놀이와 같게 눈가루로 가린다(PLAN 판단 1). 녹음 없는 줄은 말풍선만 읽을 만큼 띄우고 넘어간다(gingerbread.js 가 readPlay 의 say 를 감쌈, TTS 없음).',

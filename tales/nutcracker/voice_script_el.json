@@ -1,9 +1,8 @@
 {
- "notes": "호두까기 인형 녹음 대본(2026-11-28 코드와 함께, build_scripts.py 가 만든다). ElevenLabs 만, 아직 녹음 전. 배역 목소리(audio/el/audition/choices.json 원칙): nar=Huelyn(요정 Lily·여자아이 Annie 와 겹치지 않는 해설), clara=Annie(여자아이), fritz=Sparkles(남자아이), godfather=Namchun(할아버지), doll·prince=Eric(젊은 남성, 인형과 왕자는 한 배역 한 목소리 PLAN §3), king=Callum(우스운 악역, 통통 튀는 중저음), fairy=Lily(요정). 크리스마스 다른 세 편(gb_·es_·nb_)의 내레이터와 voice_id 가 겹치지 않는지 녹음 전에 확인. 영어는 앱에서 0.9배로 들어 본다.",
+ "notes": "호두까기 인형 녹음 대본(2026-11-28 코드와 함께, build_scripts.py 가 만든다). ElevenLabs 녹음. 배역 목소리(audio/el/audition/choices.json 원칙): nar=Huelyn(요정 Lily·여자아이 Annie 와 겹치지 않는 해설), clara=Annie(여자아이), godfather=Namchun(삼촌), doll·prince=Eric(젊은 남성, 인형과 왕자는 한 배역 한 목소리 PLAN §3), king=Callum(우스운 악역, 통통 튀는 중저음), fairy=Lily(요정). 크리스마스 다른 세 편(gb_·es_·nb_)의 내레이터와 voice_id 가 겹치지 않는지 녹음 전에 확인. 영어는 앱에서 0.9배로 들어 본다.",
  "voices": {
   "nar": "gnWujHp24oqX3I03lRbU",
   "clara": "Lb7qkOn5hF8p7qfCDH8q",
-  "fritz": "tapn1QwocNXk3viVSowa",
   "godfather": "5ON5Fnz24cnOozEQfGAm",
   "doll": "cjVigY5qzO86Huf0OWal",
   "prince": "cjVigY5qzO86Huf0OWal",
@@ -13,7 +12,6 @@
  "voice_names": {
   "nar": "Huelyn",
   "clara": "Annie",
-  "fritz": "Sparkles",
   "godfather": "Namchun",
   "doll": "Eric",
   "prince": "Eric",
@@ -34,22 +32,22 @@
   },
   {
    "key": "A2",
-   "text": "대부님이 오셨어!",
+   "text": "와, 삼촌이 오셨어!",
    "segs": [
     [
      "clara",
-     "대부님이 오셨어!",
+     "와, 삼촌이 오셨어!",
      "toneup"
     ]
    ]
   },
   {
    "key": "A3",
-   "text": "메리 크리스마스, 얘들아.",
+   "text": "메리 크리스마스, 우리 클라라!",
    "segs": [
     [
      "godfather",
-     "메리 크리스마스, 얘들아.",
+     "메리 크리스마스, 우리 클라라!",
      "happy"
     ]
    ]
@@ -103,7 +101,7 @@
    "text": "이 큰 호두도 깰 수 있을까?",
    "segs": [
     [
-     "fritz",
+     "clara",
      "이 큰 호두도 깰 수 있을까?",
      "toneup"
     ]
@@ -111,11 +109,11 @@
   },
   {
    "key": "C2",
-   "text": "아, 턱이 빠졌어!",
+   "text": "어머, 턱이 삐뚤어졌어!",
    "segs": [
     [
      "clara",
-     "아, 턱이 빠졌어!",
+     "어머, 턱이 삐뚤어졌어!",
      "sad"
     ]
    ]
@@ -125,7 +123,7 @@
    "text": "내가 너무 세게 눌렀어. 미안해.",
    "segs": [
     [
-     "fritz",
+     "clara",
      "내가 너무 세게 눌렀어. 미안해.",
      "sad"
     ]
@@ -205,17 +203,6 @@
      "nar",
      "한밤중, 시계가 뎅 울렸어요.",
      "whisper"
-    ]
-   ]
-  },
-  {
-   "key": "E2",
-   "text": "어? 나무가 천장에 닿겠어!",
-   "segs": [
-    [
-     "clara",
-     "어? 나무가 천장에 닿겠어!",
-     "toneup"
     ]
    ]
   },
@@ -385,17 +372,6 @@
    ]
   },
   {
-   "key": "I_OK",
-   "text": "그래, 다리 위에 앉았지!",
-   "segs": [
-    [
-     "nar",
-     "그래, 다리 위에 앉았지!",
-     "happy"
-    ]
-   ]
-  },
-  {
    "key": "I_NO",
    "text": "거기는 다리 아래야. 위를 볼까?",
    "segs": [
@@ -487,7 +463,6 @@
  "models": {
   "nar": "eleven_v4",
   "clara": "eleven_v4",
-  "fritz": "eleven_v4",
   "godfather": "eleven_v4",
   "doll": "eleven_v4",
   "prince": "eleven_v4",
@@ -497,7 +472,6 @@
  "settings": {
   "nar": {},
   "clara": {},
-  "fritz": {},
   "godfather": {},
   "doll": {},
   "prince": {},

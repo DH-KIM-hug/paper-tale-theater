@@ -3,7 +3,6 @@
  "voices": {
   "nar": "gnWujHp24oqX3I03lRbU",
   "clara": "Lb7qkOn5hF8p7qfCDH8q",
-  "fritz": "tapn1QwocNXk3viVSowa",
   "godfather": "5ON5Fnz24cnOozEQfGAm",
   "doll": "cjVigY5qzO86Huf0OWal",
   "prince": "cjVigY5qzO86Huf0OWal",
@@ -25,24 +24,24 @@
   },
   {
    "key": "A2",
-   "text": "대부님이 오셨어!",
-   "en": "Godfather's here!",
+   "text": "와, 삼촌이 오셨어!",
+   "en": "Uncle's here!",
    "segs": [
     [
      "clara",
-     "Godfather's here!",
+     "Uncle's here!",
      "toneup"
     ]
    ]
   },
   {
    "key": "A3",
-   "text": "메리 크리스마스, 얘들아.",
-   "en": "Merry Christmas, children.",
+   "text": "메리 크리스마스, 우리 클라라!",
+   "en": "Merry Christmas, Clara.",
    "segs": [
     [
      "godfather",
-     "Merry Christmas, children.",
+     "Merry Christmas, Clara.",
      "happy"
     ]
    ]
@@ -98,23 +97,23 @@
   {
    "key": "C1",
    "text": "이 큰 호두도 깰 수 있을까?",
-   "en": "Can he crack this big nut, too?",
+   "en": "Can you crack this big nut, too?",
    "segs": [
     [
-     "fritz",
-     "Can he crack this big nut, too?",
+     "clara",
+     "Can you crack this big nut, too?",
      "toneup"
     ]
    ]
   },
   {
    "key": "C2",
-   "text": "아, 턱이 빠졌어!",
-   "en": "Oh! His chin came off!",
+   "text": "어머, 턱이 삐뚤어졌어!",
+   "en": "Oh! Your chin is crooked!",
    "segs": [
     [
      "clara",
-     "Oh! His chin came off!",
+     "Oh! Your chin is crooked!",
      "sad"
     ]
    ]
@@ -125,7 +124,7 @@
    "en": "I pushed too hard. I'm sorry.",
    "segs": [
     [
-     "fritz",
+     "clara",
      "I pushed too hard. I'm sorry.",
      "sad"
     ]
@@ -212,18 +211,6 @@
      "nar",
      "At midnight, the clock went bong.",
      "whisper"
-    ]
-   ]
-  },
-  {
-   "key": "E2",
-   "text": "어? 나무가 천장에 닿겠어!",
-   "en": "Oh! The tree can almost touch the ceiling!",
-   "segs": [
-    [
-     "clara",
-     "Oh! The tree can almost touch the ceiling!",
-     "toneup"
     ]
    ]
   },
@@ -404,18 +391,6 @@
      "nar",
      "Tap the snowflake on the bridge.",
      null
-    ]
-   ]
-  },
-  {
-   "key": "I_OK",
-   "text": "그래, 다리 위에 앉았지!",
-   "en": "Yes, it landed on the bridge!",
-   "segs": [
-    [
-     "nar",
-     "Yes, it landed on the bridge!",
-     "happy"
     ]
    ]
   },

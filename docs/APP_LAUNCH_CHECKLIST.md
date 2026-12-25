@@ -45,11 +45,11 @@
 | 번들 ID | 개발 | 끝 | `com.papertale.theater` — capacitor.config, pbxproj, 서버 `wrangler.toml`이 같음 | 없음 |
 | 버전·빌드 번호 | 개발 | 끝 | `MARKETING_VERSION = 1.0`, `CURRENT_PROJECT_VERSION = 1` | TestFlight 올릴 때마다 빌드 번호 올리기 |
 | 앱 아이콘 1024 | 개발 | 일부 | `AppIcon-512@2x.png` 1024×1024, 단일 아이콘 1장 | 투명 배경·모서리가 없는지 확인(App Store는 알파 채널을 거부). 최종 로고가 맞는지 사용자 확인 |
-| 실행 화면(LaunchScreen) | 개발 | 끝(파일) | `Splash.imageset` 2732×2732 3장, `LaunchScreen.storyboard` | 아이패드·아이폰 세로·가로에서 잘림 없는지 실기기 확인 |
+| 실행 화면(LaunchScreen) | 개발 | 끝(파일) | `Splash.imageset` 2732×2732 3장, `LaunchScreen.storyboard` | 아이폰 가로 양방향과 아이패드 가로·세로에서 잘림 없는지 실기기 확인 |
 | `Info.plist` `UIRequiredDeviceCapabilities`가 `armv7` | 개발 | 확인 필요 | `Info.plist:56` | Capacitor 기본값이라 보통 통과하지만, 업로드 때 경고가 나면 `arm64`로 바꾸기 |
 | 수출 규정 `ITSAppUsesNonExemptEncryption = false` | 개발 | 끝 | `Info.plist` | 없음 |
 | 개인정보 매니페스트 `PrivacyInfo.xcprivacy` | 개발 | 확인 필요 | 앱 폴더에서 못 찾음(`find ios -name PrivacyInfo*`는 앱 자체 파일 없음). Capacitor·SPM 패키지 쪽 매니페스트는 확인 못 함 | 보관 후 Xcode에서 Archive > Privacy Report로 확인. 앱이 쓰는 UserDefaults·파일 시간 등 '필수 사유 API'가 있으면 앱 매니페스트 추가 |
-| 최소 iOS 15.0, 기기 아이폰+아이패드 | 개발 | 끝 | pbxproj:318, 329 | 아이패드 가로·세로, 아이폰 세로 모두 지원 선언됨. 아이폰 가로 화면은 시험 확인 필요 |
+| 최소 iOS 15.0, 기기 아이폰+아이패드 | 개발 | 끝 | `Info.plist`, `AppViewController.swift` | 시뮬레이터에서 iPhone 17e는 세로로 들고 실행해도 가로를 유지하고 iPad mini는 가로·세로로 전환됨(2026-12-25) |
 | 백그라운드 오디오(`UIBackgroundModes: audio`) | 개발 | 끝(선언) | `Info.plist`, `BedtimeAudioPlugin.swift` | 심사 노트에 이유 한 줄(잠자리 읽어 주기를 화면 끄고 듣기) |
 | 앱 용량 | 개발 | 일부 | `www` 610MB(`du -sh`), 녹음 64kbps 유지 결정(메모 app-bundle-size) | App Store 앱 크기 한도 안이지만 셀룰러 다운로드 경고(200MB 초과)가 뜸. 동화별 내려받기는 출시 후로 미룬다고 결정됨 |
 | `build_www.sh` 후 `npx cap copy ios` | 개발 | 규칙 | 메모 app-bundle-size.md. 지금 `ios/App/App/public` 611MB로 최신 | **Archive 전에 매번** `npm run build:www` → `npx cap copy ios` (또는 `npm run sync`). 안 하면 옛 묶음이 들어감 |
@@ -61,7 +61,7 @@
 | 항목 | 누가 | 상태 | 근거 | 다음 행동 |
 |---|---|---|---|---|
 | 스크린샷: 아이패드 13인치(2064×2752 세로 또는 2752×2064 가로) | 개발+사용자 | 안 함 | 저장소에서 스토어용 스크린샷 폴더를 못 찾음 | 시뮬레이터/실기기로 홈·동화 장면·내 무대·잠자리 5~8장. **아이 캐릭터 스티커가 든 장면은 홍보에 쓰지 않기로 한 결정(STICKER_STAGE_PLAN §1-7)과 CLAUDE.md §1 확인** |
-| 스크린샷: 아이폰 6.9인치(1320×2868) 등 | 개발+사용자 | 안 함 | 같음 | 아이폰 앱 지원을 선언했으므로 필요. Apple의 현재 요구 크기는 업로드 화면에서 확인 필요 |
+| 아이폰 6.9인치 스크린샷(가로 2868×1320) 등 | 개발+사용자 | 다시 촬영 | 휴대폰 앱 가로 전용 | 세로로 찍은 이전 화면을 교체하고 업로드 화면에서 요구 크기를 확인 |
 | 앱 미리보기 영상(선택) | 사용자 | 안 함 | 3D 광고 영상은 `~/Movies/paper-tale-promo/ad3d`(저장소 밖) | 선택. 앱 화면 녹화여야 함(스토어 규정) |
 | 설명문·키워드·부제·홍보 문구(한국어, 영어는 선택) | 사용자+개발 | 안 함 | 초안 파일 없음 | 방향: "밤에는 잠자리 동화, 낮에는 학습 동화"(app-positioning.md). 학습 주장은 실제 조작만, 가격·출시일 확정 전 적지 않기 |
 | 개인정보 처리방침 공개 주소 | 개발+사용자 | 일부 | `privacy.html` 있음. 공개 주소 후보 `https://paper-tale-sync.papertale.workers.dev/privacy`(README:5). 앱 안에서도 열림(`home.js:957`) | 위 주소가 실제로 열리는지 확인하고 App Store Connect에 입력 |

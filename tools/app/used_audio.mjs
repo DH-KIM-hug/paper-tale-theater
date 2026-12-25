@@ -33,6 +33,7 @@ function evalMaps(texts, pre) {
 }
 const tdir = join(root, 'tales');
 for (const t of readdirSync(tdir)) {
+  if (t === 'night_before') continue;
   const d = join(tdir, t), idx = join(d, 'index.html');
   if (!existsSync(idx)) continue;
   const html = readFileSync(idx, 'utf8');

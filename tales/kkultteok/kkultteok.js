@@ -170,7 +170,13 @@
     const BED = { wide: src('bed_wide'), tall: src('bed_tall'), tallY: .4, focus: { w: [.42, .52], t: [.5, .6] }, moon: { w: [.879, .126], t: [.633, .104] } };
     let bedB = null;
     const bed = {
-      open() { bedOn = true; bgmOff(2); BED.wide = jsrc('bed_wide'); BED.tall = jsrc('bed_tall'); bedB = Bedtime.open(T, BED); },   // 모습 조합이 원래와 다르면 합성 그림
+      open() {
+        // 잠자리는 scene()을 거치지 않는다. 집으로 가는 길의 굴뚝 연기를 여기서 끝낸다.
+        sceneTok++;
+        bedOn = true; bgmOff(2);
+        BED.wide = jsrc('bed_wide'); BED.tall = jsrc('bed_tall');
+        bedB = Bedtime.open(T, BED);
+      },
       cloud() {
         const B = bedB; if (!B) return;
         const h = B.ih * .15, n = B.img(src('baby_sleep'), { w: [BED.moon.w[0], BED.moon.w[1] + .03], t: [BED.moon.t[0], BED.moon.t[1] + .03] }, h, 1.4968);
@@ -322,14 +328,16 @@
     };
     /* 굴뚝에서 연기가 뭉게뭉게 줄지어 올라가 끝자리(p1)에 모이고, 모인 연기가 퐁! 구름(c 배우)이 된다 */
     const smokeToCloud = async (cloud, p0, ctl, p1, ms = 3200, sc = 1, loud = false) => {
-      const N = 18, blobs = []; // 풍성하게: 연기 덩이 열여덟이 줄지어 뭉게뭉게
+      const my = sceneTok, N = 18, blobs = []; // 풍성하게: 연기 덩이 열여덟이 줄지어 뭉게뭉게
       for (let k = 0; k < N; k++) {
+        if (my !== sceneTok) return;
         // 뒤로 갈수록 끝자리 둘레에 조금씩 흩어져 쌓이게 (한 점으로 몰리지 않게)
         const ang = k * 2.4, rr = 20 + (k % 4) * 14, end = [p1[0] + Math.cos(ang) * rr * 1.6 * sc, p1[1] + Math.sin(ang) * rr * .6 * sc];
         blobs.push(puffAlong(p0, ctl, end, { s0: .5, s1: (2.6 + (k % 4) * .45) * sc, ms: ms * .75, op: .9, fade: false }));
         await sleep(ms * .3 / N);
       }
       await Promise.all(blobs.map(b => b.an.finished.catch(() => {})));
+      if (my !== sceneTok) return;
       put(T, cloud, p1[0], p1[1] + (cloud.h || 140) * sc / 2, { s: sc }); // 구름 배우는 발끝 기준이라 가운데에서 높이 절반만큼 아래
       cloud.pos.animate([{ opacity: 0, scale: .85 }, { opacity: 1, scale: 1.08, offset: .6 }, { opacity: 1, scale: 1 }], { duration: 600, easing: 'ease-out' });
       blobs.forEach(b => b.im.animate([{ opacity: .85 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }).onfinish = () => b.im.remove());

@@ -934,11 +934,11 @@
      "before": [
       "go:S10-1"
      ],
-     "en": "Then the fox began to run. He was faster than the cow, faster than the pig, faster than anyone!",
+     "en": "Then the fox began to run. She was faster than the cow, faster than the pig, faster than anyone!",
      "segs": [
       [
        "nar",
-       "Then the fox began to run. He was faster than the cow, faster than the pig, faster than anyone!",
+       "Then the fox began to run. She was faster than the cow, faster than the pig, faster than anyone!",
        null
       ]
      ]
@@ -1089,11 +1089,11 @@
      "before": [
       "go:S11-1"
      ],
-     "en": "The fox patted his tummy and walked slowly into the woods.",
+     "en": "The fox patted her tummy and walked slowly into the woods.",
      "segs": [
       [
        "nar",
-       "The fox patted his tummy and walked slowly into the woods.",
+       "The fox patted her tummy and walked slowly into the woods.",
        null
       ]
      ]

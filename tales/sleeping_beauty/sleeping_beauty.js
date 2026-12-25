@@ -9,13 +9,13 @@
   const FC = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'];
   /* 그림 폭/높이 비율 — 그림이 오기 전엔 SPEC §2-1 의 시작값. preload 가 실제 비율로 덮어쓴다(post_tale.py 값은 ASP.txt) */
   const ASP = {
-    sb_pr_stand: .45, sb_pr_climb: .60, sb_pr_reach: .72, sb_pr_yawn: .47, sb_pr_lie: 2.1, sb_pr_wake: .62, sb_pr_wave: .50, sb_pr_baby_sleep: .78, sb_pr_baby_giggle: .78,
+    sb_pr_stand: .45, sb_pr_climb: .60, sb_pr_reach: .72, sb_pr_yawn: .47, sb_pr_lie: 2.1, sb_pr_wake: .62, sb_pr_wave: .50,
     sb_king_joy: .72, sb_king_surprise: .60, sb_king_command: .50, sb_king_worry: .46, sb_queen_joy: .45, sb_queen_surprise: .48, sb_queen_worry: .45,
     sb_young_stand: .46, sb_young_peek: .75, sb_young_wand: .60,
     sb_old_stand: .50, sb_old_sulk: .50, sb_old_smile: .52, sb_granny_spin: .78, sb_granny_startle: .80, sb_prince_stand: .47, sb_prince_tiptoe: .55, sb_prince_kneel: .72, sb_prince_wave: .50,
     sb_grandpa_point: .70, sb_maid_stand: .44, sb_maid_sleep: .46, sb_guard_a_stand: .46, sb_guard_a_sleep: .46, sb_guard_b_stand: .46, sb_guard_b_sleep: .46, sb_cook_stand: .58, sb_cook_sleep: .58, sb_kid_stand: .46, sb_kid_sleep: .48,
     sb_dog_sleep: 1.6, sb_dog_wag: 1.35, sb_bird_sleep: 1.2,
-    sb_prop_cradle: 1.25, sb_prop_plate: 2.6, sb_prop_door_closed: .52, sb_prop_door_open: .52, sb_prop_curtain: .75, sb_prop_wheel: 1.15, sb_prop_thread_short: .22, sb_prop_thread_mid: .13, sb_prop_thread_long: .09,
+    sb_prop_cradle_sleep: 800 / 619, sb_prop_plate: 2.6, sb_prop_door_closed: .52, sb_prop_door_open: .52, sb_prop_curtain: .75, sb_prop_wheel: 1.15, sb_prop_thread_short: .22, sb_prop_thread_mid: .13, sb_prop_thread_long: .09,
     sb_layer_chandelier: .9733, sb_layer_flower_garland: 2.8302, sb_layer_bunting: 4.918, sb_layer_candle_stand: .4117, sb_layer_vase_roses: .8667, sb_layer_rose_bush: 1.8109, sb_layer_mushrooms: .89,
     sb_layer_cobweb: 1.0317, sb_layer_pot_rack: 2.1077, sb_layer_bread_basket: 1.0633, sb_layer_wake_burst: .9967, sb_layer_thorn_vine: .3483, sb_layer_thorn_top: 2.267,
     sb_prop_bed: 1.45, sb_prop_candle_lit: .35, sb_prop_candle_out: .33, sb_prop_bush_closed: 1.75, sb_prop_bush_open: 1.75, sb_prop_tree_small: .9, sb_prop_tree_big: .8, sb_prop_table: 2.1, sb_prop_shelf: 3.0, sb_prop_bell: .8,
@@ -24,13 +24,13 @@
   ['mirror', 'heart', 'bubble', 'shoes', 'note', 'flute'].forEach(g => { ASP[`sb_prop_gift_${g}`] = 1.0; });
   /* 높이(SPEC §2-2): 사람·요정은 머리 지름 ≈ 80. 그림이 오면 같은 부위(얼굴 폭)를 재서 고친다 */
   const HT = {
-    sb_pr_stand: 205, sb_pr_climb: 205, sb_pr_reach: 205, sb_pr_yawn: 205, sb_pr_wave: 205, sb_pr_wake: 201, sb_pr_lie: 90, sb_pr_baby_sleep: 120, sb_pr_baby_giggle: 120,
+    sb_pr_stand: 205, sb_pr_climb: 205, sb_pr_reach: 205, sb_pr_yawn: 205, sb_pr_wave: 205, sb_pr_wake: 201, sb_pr_lie: 90,
     sb_king_joy: 215, sb_king_surprise: 215, sb_king_command: 215, sb_king_worry: 215, sb_queen_joy: 212, sb_queen_surprise: 212, sb_queen_worry: 212,
     sb_young_stand: 205, sb_young_wand: 215, sb_young_peek: 110, sb_old_stand: 200, sb_old_sulk: 200, sb_old_smile: 205, sb_granny_spin: 165, sb_granny_startle: 175,
     sb_prince_stand: 212, sb_prince_tiptoe: 212, sb_prince_wave: 212, sb_prince_kneel: 165, sb_grandpa_point: 208, sb_maid_stand: 210, sb_maid_sleep: 210,
     sb_guard_a_stand: 215, sb_guard_a_sleep: 215, sb_guard_b_stand: 215, sb_guard_b_sleep: 215, sb_cook_stand: 212, sb_cook_sleep: 212, sb_kid_stand: 195, sb_kid_sleep: 195,
     sb_dog_sleep: 56, sb_dog_wag: 72, sb_bird_sleep: 28,
-    sb_prop_cradle: 150, sb_prop_plate: 26, sb_prop_door_closed: 300, sb_prop_door_open: 300, sb_prop_curtain: 330, sb_prop_wheel: 150,
+    sb_prop_cradle_sleep: 162, sb_prop_plate: 26, sb_prop_door_closed: 300, sb_prop_door_open: 300, sb_prop_curtain: 330, sb_prop_wheel: 150,
     sb_prop_thread_short: 70, sb_prop_thread_mid: 120, sb_prop_thread_long: 176, sb_prop_bed: 240, sb_prop_candle_lit: 90, sb_prop_candle_out: 90,
     /* 레이어 소품(VISUAL_PLAN §5): 배경을 꾸미는 종이 조각. 누름을 받지 않는다 */
     sb_layer_chandelier: 150, sb_layer_flower_garland: 70, sb_layer_bunting: 70, sb_layer_candle_stand: 260, sb_layer_vase_roses: 120, sb_layer_rose_bush: 130, sb_layer_mushrooms: 60,
@@ -45,20 +45,24 @@
     sb_dog_sleep: 'left', sb_dog_wag: 'left', sb_bird_sleep: 'left', sb_layer_cobweb: 'left' };
   const FL = 528;                       // 바닥(발끝 y)
   let TABLE_Y = 207;                    // 2·3·11장 식탁 윗선. 배경마다 잰 값으로 dress() 가 바꾼다(hall_v2 260, chapel_v2 254 — 접시는 띠 윗선에 얹힌다)
-  const BGS = ['sb_bg_room_v2', 'sb_bg_hall_v2', 'sb_bg_stairs', 'sb_bg_tower', 'sb_bg_bedroom_v2', 'sb_bg_outside_v2', 'sb_bg_kitchen_v2', 'sb_bg_chapel_v2', 'sb_bg_outside_v3', 'sb_bg_bedroom_night_lb'];   // outside_v3: 9장 백 년 뒤 크로스페이드(같은 구도)
+  const BGS = ['sb_bg_room_v2', 'sb_bg_hall_v2', 'sb_bg_stairs_low', 'sb_bg_tower', 'sb_bg_bedroom_v2', 'sb_bg_outside_v2', 'sb_bg_kitchen_v2', 'sb_bg_chapel_v2', 'sb_bg_outside_v3', 'sb_bg_bedroom_night_lb'];   // outside_v3: 9장 백 년 뒤 크로스페이드(같은 구도)
   const src = k => AS + k + '.webp';    // 배경·스프라이트 모두 파일 이름 전체(sb_…)로 부른다
   const BGBOX = { x: -40, y: -24, w: 1080, h: 1080 * 992 / 1760 };
+  // 낮은 돌계단 그림에서 잰 바닥, 열 단의 윗면, 문 앞의 발 디딜 자리. 먼 장면의 문 안쪽은 높이가 142다.
+  const STAIRS = [[92, 539], [153, 521], [217, 501], [281, 482], [344, 464], [407, 445],
+    [472, 427], [534, 408], [597, 390], [660, 373], [724, 355], [795, 339]];
+  const STEP_MS = 360;
   const hOf = f => HT[f] || 200;
   const artOK = {}, bgOK = {};
-  const CRADLE_BABY = [0, -72], SPINDLE = [-70, -128], REACH_TIP = [58, -128], BED_TOP = -95, WAND_TIP = [58, -222];
+  const SPINDLE = [-70, -128], REACH_TIP = [58, -128], BED_TOP = -95, WAND_TIP = [58, -222];
   const COLOR = ['#A93B32', '#E8703A', '#D9A94E', '#3F6B4F', '#3E7CB1', '#7A4E86'];
 
   /* ================= 자리표시(그림이 없을 때) ================= */
   const WHO = { pr: '공주', king: '왕', queen: '왕비', fairy_red: '빨강 요정', fairy_orange: '주황 요정', fairy_yellow: '노랑 요정', fairy_green: '초록 요정', fairy_blue: '파랑 요정', fairy_purple: '보라 요정',
     young: '막내 요정', old: '잊힌 요정', granny: '물레 할머니', prince: '왕자', grandpa: '할아버지', maid: '시녀', guard_a: '경비병', guard_b: '경비병', cook: '요리사', kid: '꼬마' };
-  const POSE = { stand: '서기', climb: '오름', reach: '손 뻗음', yawn: '하품', lie: '누움', wake: '깨어남', wave: '인사', baby_sleep: '아기 잠', baby_giggle: '아기 웃음',
+  const POSE = { stand: '서기', climb: '오름', reach: '손 뻗음', yawn: '하품', lie: '누움', wake: '깨어남', wave: '인사',
     joy: '기쁨', surprise: '놀람', command: '명령', worry: '걱정', wand: '지팡이', peek: '내다봄', sulk: '삐죽', smile: '웃음', spin: '실 잣기', startle: '깜짝', tiptoe: '살금', kneel: '무릎', point: '가리킴', sleep: '잠' };
-  const PROPN = { cradle: '요람', plate: '금 접시', door_closed: '문', door_open: '열린 문', curtain: '커튼', wheel: '물레', thread_short: '짧은 실', thread_mid: '중간 실', thread_long: '긴 실',
+  const PROPN = { cradle_sleep: '요람', plate: '금 접시', door_closed: '문', door_open: '열린 문', curtain: '커튼', wheel: '물레', thread_short: '짧은 실', thread_mid: '중간 실', thread_long: '긴 실',
     bed: '침대', candle_lit: '촛대', candle_out: '꺼진 촛대', bush_closed: '가시덤불', bush_open: '열린 덤불', tree_small: '작은 나무', tree_big: '큰 나무', table: '탁자', shelf: '선반', bell: '종',
     gift_mirror: '거울', gift_heart: '마음', gift_bubble: '말', gift_shoes: '춤', gift_note: '노래', gift_flute: '피리' };
   const BODYC = { pr: '#E7A2B2', king: '#A93B32', queen: '#1F2A56', fairy_red: '#A93B32', fairy_orange: '#E8703A', fairy_yellow: '#D9A94E', fairy_green: '#3F6B4F', fairy_blue: '#3E7CB1', fairy_purple: '#7A4E86',
@@ -95,7 +99,7 @@
     if (/^prop_/.test(id)) {
       const k = id.slice(5), nm = PROPN[k] || k;
       switch (k) {
-        case 'cradle': R(w * .08, h * .3, w * .84, h * .42, 14, BARK); Pth(`M${w * .05} ${h * .72} Q${w * .5} ${h * 1.05} ${w * .95} ${h * .72}Z`, '#8a5a38'); label(nm, w / 2, h * .55, CREAM, 14); break;
+        case 'cradle_sleep': R(w * .08, h * .3, w * .84, h * .42, 14, BARK); Pth(`M${w * .05} ${h * .72} Q${w * .5} ${h * 1.05} ${w * .95} ${h * .72}Z`, '#8a5a38'); label(nm, w / 2, h * .55, CREAM, 14); break;
         case 'plate': E(w / 2, h / 2, w * .48, h * .46, GOLD); E(w / 2, h / 2, w * .38, h * .32, '#E9C877'); break;
         case 'door_closed': case 'door_open': Pth(`M${w * .05} ${h} V${h * .3} A${w * .45} ${w * .45} 0 0 1 ${w * .95} ${h * .3} V${h}Z`, BARK);
           if (k === 'door_open') R(w * .3, h * .3, w * .4, h * .7, 0, '#2E241C'); label(nm, w / 2, h * .6, CREAM, 14); break;
@@ -129,16 +133,12 @@
     }
     const m = /^(pr|king|queen|fairy_(?:red|orange|yellow|green|blue|purple)|young|old|granny|prince|grandpa|maid|guard_[ab]|cook|kid)_(.+)$/.exec(id);
     if (!m) { R(0, 0, w, h, 10, GOLD); label(id, w / 2, h / 2, '#2E241C', 13); return g; }
-    const who = m[1], pose = m[2], body = BODYC[who], name = WHO[who] + ' ' + (POSE[pose] || pose), baby = pose.startsWith('baby_'), lying = pose === 'lie', sleepy = /sleep/.test(pose) && !baby || pose === 'baby_sleep';
+    const who = m[1], pose = m[2], body = BODYC[who], name = WHO[who] + ' ' + (POSE[pose] || pose), lying = pose === 'lie', sleepy = /sleep/.test(pose);
     const hairC = { pr: GOLD, queen: BARK, king: '#4a3322', old: '#F4F6FA', prince: '#2E241C', grandpa: '#F4F6FA', granny: CREAM, kid: '#4a3322' }[who] || BARK;
     if (lying) {                                           // 누운 공주: 머리 왼쪽, 몸 가로
       const r = h * .38;
       R(r * 1.6, h * .28, w - r * 1.6 - 4, h * .62, 12, '#E7A2B2'); C(r + 4, h * .5, r, SKIN); Pth(`M${4} ${h * .5} q${r} ${-r * 1.4} ${r * 2} 0 q${-r} ${-r * .3} ${-r * 2} 0Z`, GOLD);
       eyes(r + 4, h * .52, r, true); label(name, w * .6, h * .62, CREAM, 14); return g;
-    }
-    if (baby) {
-      const r = h * .33; E(w / 2, h * .72, w * .42, h * .26, '#F4F6FA'); C(w / 2, r + 3, r, SKIN); Pth(`M${w / 2 - r} ${r} q${r} ${-r * 1.3} ${r * 2} 0 q${-r} ${-r * .2} ${-r * 2} 0Z`, GOLD);
-      eyes(w / 2, r + 5, r, sleepy); if (pose === 'baby_giggle') E(w / 2, r + r * .55, r * .22, r * .14, '#A93B32'); label(name, w / 2, h * .8, '#6B4A32', 12); return g;
     }
     const half = /^(wake|peek|kneel)$/.test(pose), sit = who === 'granny';
     const r = Math.min(h * .195, w * .3), cx = pose === 'peek' ? w * .3 : w / 2, by = 2 * r - 4, bw = Math.min(w * .84, r * 3.1), bh = h - by;
@@ -178,7 +178,7 @@
   const BGPH = {
     sb_bg_room_v2: { sky: CREAM, gnd: GOLD, name: '아기 방', shapes: () => [['path', { d: 'M120 330 V190 A70 70 0 0 1 260 190 V330Z', fill: '#B9D3E4' }], ['rect', { x: 780, y: 20, width: 90, height: 190, fill: '#A93B32' }]] },
     sb_bg_hall_v2: { sky: CREAM, gnd: BARK, name: '잔치 홀', shapes: () => [['rect', { x: -40, y: 207, width: 1080, height: 55, fill: BARK }], ['rect', { x: -40, y: 207, width: 1080, height: 10, fill: GOLD }]] },
-    sb_bg_stairs:  { sky: '#B8AFA3', gnd: '#8f877c', name: '탑 계단', shapes: () => [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => ['rect', { x: 200 + i * 80, y: 470 - i * 48, width: 90, height: 24, fill: '#6f675d' }]) },
+    sb_bg_stairs: { sky: '#B8AFA3', gnd: '#8f877c', name: '탑 계단', shapes: () => STAIRS.slice(1).map(([x, y]) => ['rect', { x: x - 32, y, width: 80, height: 16, fill: '#eed6ad' }]) },
     sb_bg_tower:   { sky: '#B8AFA3', gnd: GOLD, name: '탑 꼭대기 방', shapes: () => [['path', { d: 'M440 300 V150 A60 60 0 0 1 560 150 V300Z', fill: '#B9D3E4' }]] },
     sb_bg_bedroom_v2: { sky: CREAM, gnd: GOLD, name: '공주 침실', shapes: () => [['path', { d: 'M780 330 V190 A70 70 0 0 1 920 190 V330Z', fill: '#B9D3E4' }]] },
     sb_bg_outside_v2: { sky: '#EEF3F7', gnd: '#9DBB7A', name: '성 밖 (덤불 자리 비움)', shapes: () => [['ellipse', { cx: 250, cy: 430, rx: 340, ry: 130, fill: '#3F6B4F' }], ['ellipse', { cx: 800, cy: 450, rx: 320, ry: 130, fill: '#3F6B4F' }], ['rect', { x: 440, y: 170, width: 120, height: 200, fill: CREAM }], ['rect', { x: 400, y: 120, width: 40, height: 250, fill: CREAM }], ['rect', { x: 560, y: 120, width: 40, height: 250, fill: CREAM }], ['rect', { x: 380, y: 480, width: 240, height: 120, fill: '#D9C79C' }]] },
@@ -201,6 +201,7 @@
     return an.finished.then(() => g.remove(), () => g.remove());
   }
   function bgImage(T, key) {
+    if (key === 'sb_bg_stairs' && bgOK.sb_bg_stairs_low) key = 'sb_bg_stairs_low';
     if (bgOK[key]) return T.el('image', { href: src(key), x: BGBOX.x, y: BGBOX.y, width: BGBOX.w, height: BGBOX.h, preserveAspectRatio: 'none' }, T.bg);
     const d = BGPH[key], g = T.el('g', {}, T.bg);
     T.el('rect', { x: BGBOX.x, y: BGBOX.y, width: BGBOX.w, height: BGBOX.h, fill: d.sky }, g);
@@ -444,7 +445,7 @@
     /* 무대 1단위가 화면 몇 px 인지(세로 slice 는 폭·높이 중 큰 쪽) — 누르는 영역 짧은 변 88px(§2) */
     const UPX = () => { try { const sv = T.world.ownerSVGElement, r = sv.getBoundingClientRect(); if (!r.width) return 1; return /meet/.test(sv.getAttribute('preserveAspectRatio') || '') ? Math.min(r.width / 1000, r.height / 560) : Math.max(r.width / 1000, r.height / 560); } catch (e) { return 1; } };
     const HB = n => (P() ? Math.max(n, 88 / UPX()) : n);   // 세로에서만 넓힌다(가로는 그대로)
-    AudioFX.preloadSfx(['intro_magic', 'finale_fairy', 'paper_down', 'paper_up', 'paper_tap', 'swish', 'whoosh', 'rattle', 'knock', 'sparkle', 'tada', 'baby_giggle', 'bell', 'door', 'creak', 'step_wood', 'step_grass', 'blow', 'pop', 'doop', 'hop', 'crowd_murmur_1', 'birds_chirp_1', 'birds_chirp_2', 'marimba_1', 'marimba_2', 'marimba_3', 'marimba_4', 'marimba_5', 'marimba_6', 'marimba_7', 'question', 'ding_glock', 'sleepy_tuba', 'shimmer', 'boing', 'party_horn']);
+    AudioFX.preloadSfx(['intro_magic', 'finale_fairy', 'paper_down', 'paper_up', 'paper_tap', 'swish', 'whoosh', 'rattle', 'knock', 'sparkle', 'tada', 'bell', 'door', 'creak', 'step_wood', 'step_grass', 'blow', 'pop', 'doop', 'hop', 'crowd_murmur_1', 'birds_chirp_1', 'birds_chirp_2', 'marimba_1', 'marimba_2', 'marimba_3', 'marimba_4', 'marimba_5', 'marimba_6', 'marimba_7', 'question', 'ding_glock', 'sleepy_tuba', 'shimmer', 'boing', 'party_horn']);
     /* 클래식 한 토막(2026-10-31 사용자 지시): sounds/sfx/classical_<곡>.mp3 18초, CREDITS.md. 내레이션 동안 엔진이 자동으로 낮춘다(ambient 덕킹). 장면이 바뀌면 이 동화의 배경 소리 정리가 같이 끈다 */
     const classical = n => { try { elDip(18); const o = { vol: T.reading() ? .2 : .27, loop: false, fadeIn: .6, dur: 18 }; if (!AudioFX.ambient('classical_' + n, o)) setTimeout(() => { try { AudioFX.ambient('classical_' + n, o); } catch (e) { /* 무시 */ } }, 900); } catch (e) { /* 무시 */ } };
     try { AudioFX.preloadSfx(['classical_brahms_lullaby_box', 'classical_gymnopedie1']); } catch (e) { /* 무시 */ }
@@ -474,7 +475,7 @@
     const S = {
       L1: "왕과 왕비는 오래오래 아기를 기다렸어요. 드디어 예쁜 공주님이 태어났어요!",
       L2: "온 나라 사람들을 불러 잔치를 열자!",
-      L3: "아기는 까르르 웃었어요.",
+      L3: "아기 공주는 요람에서 새근새근 잠을 잤어요.",
       L4: "요정 일곱 명을 아기의 대모로 모셨어요. 금 접시도 일곱 개 놓았지요.",
       L5: "그런데 저기, 요정이 한 명 더 왔어요!",
       Q1: "요정과 금 접시, 어느 쪽이 더 많아요? 더 많은 쪽을 톡 눌러요.",
@@ -494,7 +495,7 @@
       L14: "사뿐사뿐 춤을 줄게.",
       L15: "꾀꼬리 같은 노래를 줄게.",
       L16: "피리 솜씨를 줄게.",
-      L17: "아기는 쌔근쌔근 웃었어요.",
+      L17: "아기 공주는 잠결에 살짝 웃었어요.",
       L18: "열여섯 살이 되면 물레 바늘에 찔려 영영 깨어나지 않는 깊은 잠에 빠질 거야.",
       L19: "영영이 아니에요. 백 년이 지나면 깨어날 거예요. 그리고 왕자님이 올 거예요.",
       L20: "온 나라의 물레를 모두 치워라!",
@@ -548,7 +549,6 @@
     /* ---- 배우 (자세 이름: [그림, 높이]) ---- */
     const h = f => [f, HT[f]];
     const pr     = mk(T, { stand: h('sb_pr_stand'), climb: h('sb_pr_climb'), reach: h('sb_pr_reach'), yawn: h('sb_pr_yawn'), lie: h('sb_pr_lie'), wake: h('sb_pr_wake'), wave: h('sb_pr_wave') });
-    const baby   = mk(T, { sleep: h('sb_pr_baby_sleep'), giggle: h('sb_pr_baby_giggle') });
     const king   = mk(T, { joy: h('sb_king_joy'), surprise: h('sb_king_surprise'), command: h('sb_king_command'), worry: h('sb_king_worry') });
     const queen  = mk(T, { joy: h('sb_queen_joy'), surprise: h('sb_queen_surprise'), worry: h('sb_queen_worry') });
     const fairies = FC.map(c => mk(T, { stand: h(`sb_fairy_${c}_stand`), wand: h(`sb_fairy_${c}_wand`) }));
@@ -564,7 +564,11 @@
     const kid    = mk(T, { stand: h('sb_kid_stand'), sleep: h('sb_kid_sleep') });
     const dog    = mk(T, { sleep: h('sb_dog_sleep'), wag: h('sb_dog_wag') });
     const bird   = prop(T, 'sb_bird_sleep', HT.sb_bird_sleep);
-    const cradle = prop(T, 'sb_prop_cradle', HT.sb_prop_cradle);
+    // 눈을 감은 아기와 앞판, 흔들다리는 한 그림이다. 바닥에 닿는 지점을 중심으로 흔든다.
+    const cradle = prop(T, 'sb_prop_cradle_sleep', HT.sb_prop_cradle_sleep);
+    const rockCradle = () => T.anim(cradle.body, [0, -3, 2.5, -1.5, .8, 0].map(deg => ({
+      transform: `rotate(${deg}deg)`, easing: 'ease-in-out',
+    })), 2100);
     const plates = Array.from({ length: 8 }, () => prop(T, 'sb_prop_plate', HT.sb_prop_plate));
     const door   = mk(T, { closed: h('sb_prop_door_closed'), open: h('sb_prop_door_open') });
     const curtain = prop(T, 'sb_prop_curtain', HT.sb_prop_curtain);
@@ -576,7 +580,7 @@
     const bush   = mk(T, { closed: h('sb_prop_bush_closed'), open: h('sb_prop_bush_open') });
     const tree   = mk(T, { small: h('sb_prop_tree_small'), big: h('sb_prop_tree_big') });
     const table  = prop(T, 'sb_prop_table', HT.sb_prop_table), shelf = prop(T, 'sb_prop_shelf', HT.sb_prop_shelf), bell = prop(T, 'sb_prop_bell', HT.sb_prop_bell);
-    const ALL = [pr, baby, king, queen, ...fairies, young, old, granny, prince, grandpa, maid, guardA, guardB, cook, kid, dog, bird, cradle, ...plates, door, curtain, ...gifts, wheel, ...Object.values(threads), bed, candle, bush, tree, table, shelf, bell];
+    const ALL = [pr, king, queen, ...fairies, young, old, granny, prince, grandpa, maid, guardA, guardB, cook, kid, dog, bird, cradle, ...plates, door, curtain, ...gifts, wheel, ...Object.values(threads), bed, candle, bush, tree, table, shelf, bell];
     /* 레이어 소품(VISUAL_PLAN §4): 중간 층은 world 맨 뒤(배우보다 먼저), 앞 가림 층은 fx(배우 위). 모두 누름 없음 */
     const L = Object.fromEntries(['chandelier', 'chandelier2', 'bunting', 'bunting2', 'candle_stand', 'candle_stand2', 'vase_roses', 'rose_bush', 'rose_bush2', 'mushrooms', 'cobweb', 'cobweb2', 'pot_rack', 'bread_basket', 'wake_burst', 'thorn_vine', 'thorn_top', 'thorn_top2']
       .map(k => [k, prop(T, 'sb_layer_' + k.replace(/2$/, ''), HT['sb_layer_' + k.replace(/2$/, '')])]));
@@ -615,7 +619,7 @@
     T.director(null);
     T.faces({ king: spk(king), queen: spk(queen), princess: spk(pr), fred: spk(fairies[0]), forange: spk(fairies[1]), fyellow: spk(fairies[2]), fgreen: spk(fairies[3]), fblue: spk(fairies[4]), fpurple: spk(fairies[5]),
       young: spk(young), old: spk(old), granny: spk(granny), prince: spk(prince), grandpa: spk(grandpa) });
-    SEEALL = [pr, baby, king, queen, ...fairies, young, old, granny, prince, grandpa, maid, guardA, guardB, cook, kid, dog, cradle, curtain, wheel, bed, candle, tree];   // 반만 걸리지 않게 볼 인물·소품(가시덤불·선반·부엌 탁자·홀 문처럼 크거나 벽에 붙은 것은 걸려도 괜찮다)
+    SEEALL = [pr, king, queen, ...fairies, young, old, granny, prince, grandpa, maid, guardA, guardB, cook, kid, dog, cradle, curtain, wheel, bed, candle, tree];   // 반만 걸리지 않게 볼 인물·소품(가시덤불·선반·부엌 탁자·홀 문처럼 크거나 벽에 붙은 것은 걸려도 괜찮다)
     const PEEK_DX = -(curtain.w / 2 + 25);
     const hasFace = a => a;   // (자리 맞추기용 훅 — 지금은 쓰지 않음)
 
@@ -627,17 +631,43 @@
       later(1500, () => { see([young, old], [queen], 2600); later(3200, () => see([pr, prince], null, 1400)); });
     };
 
+    const startStairs = () => {
+      put(T, pr, ...STAIRS[0], { look: 'stand', to: 'right', s: .66 });
+      see([pr], [STAIRS[1][0]], 0);
+    };
+    const climbStairs = async () => {
+      pr.look('climb', 'right');
+      const [endX, endY] = STAIRS[STAIRS.length - 1];
+      const instant = () => document.hidden || (T.reading() && T.readInstant());
+      // 카메라는 한 번만 움직인다. 발은 다음 돌 모서리를 넘은 다음 윗면에 디딘다.
+      see([at(pr, endX)], null, instant() ? 0 : (STAIRS.length - 1) * STEP_MS, { skip: [pr] });
+      for (const [x, y] of STAIRS.slice(1)) {
+        if (instant()) break;
+        const step = (dx, dy, offset) => ({
+          translate: `${(x - pr.x) * dx}px ${(y - pr.y) * dy}px`, offset
+        });
+        await T.anim(pr.pos, [
+          step(0, 0, 0), step(.08, .36, .22), step(.48, .97, .5),
+          step(.8, 1.07, .68), step(1, 1, .88), step(1, 1, 1),
+        ], STEP_MS);
+        pr.pos.style.translate = '';
+        pr.place(x, y);
+        if (!instant()) sfx(T, 'step_wood', .15);
+      }
+      pr.look('stand', 'right'); pr.place(endX, endY);
+    };
+
     /* ===== 읽어 주기 (docs/READ_MODE.md §10) — 놀이판 장면·배우 함수를 동사 이름으로 감싼 것. 놀이판 흐름은 아래에서 그대로 ===== */
     const READ_ACTS = (() => {
       const inst = () => T.readInstant();
       const BGMAP = { sb_bg_room: 'sb_bg_room_v2', sb_bg_hall: 'sb_bg_hall_v2', sb_bg_stairs: 'sb_bg_stairs', sb_bg_tower: 'sb_bg_tower', sb_bg_bedroom: 'sb_bg_bedroom_v2', sb_bg_outside: 'sb_bg_outside_v2', sb_bg_kitchen: 'sb_bg_kitchen_v2', sb_bg_chapel: 'sb_bg_chapel_v2' };
       /* 세로 화면(2026-12-08): 대본의 가로 x 를 그대로 쓰고(예전 PCAM·PM·PW 없앰), 장면 첫 시점(HOME)·말하는 배역·움직이는 인물 쪽으로 시점을 옮긴다(see).
          세로 전용으로 남긴 것은 놀이판과 같은 2장 고르기 줄(SX·RS)뿐이다 */
-      const who = { pr, baby, king, queen, young, old, granny, prince, grandpa };
+      const who = { pr, king, queen, young, old, granny, prince, grandpa };
       const BGM = { cur: '', hall: 0, sleepers: 0, set: 0 };
       const rDoorX = P0 ? SX(7) + 160 * RS - 60 : 970;   // 2장 고르기 줄(세로 전용)의 문
       const POPC = { 딸랑: '#D9A94E', 덜컹: '#6B4A32', 쉿: '#1F2A56', 스르륵: '#3F6B4F', 하암: '#8A7A60' };
-      let strips = [], gp = null, curF = null, night = null;
+      let strips = [], gp = null, curF = null, night = null, climbing = null;
       const placeSet = (a, x, y, pose, to, s) => put(T, a, x, FL, { look: pose || undefined, to: to || undefined, s: s || 1 });
       const lieOnBed = () => { if (bed.pos.isConnected) put(T, pr, bed.x - 24, bed.y + BED_TOP, { look: 'lie', to: 'left' }); };
       const sleepRow = [[dog, 590, 'wag'], [maid, 720, 'stand'], [guardA, 790, 'stand'], [cook, 860, 'stand'], [kid, 920, 'stand'], [guardB, 980, 'stand']];
@@ -688,7 +718,7 @@
           if (name === 'young' && pose === 'peek') { a.look('peek', dir || 'left'); if (curtain.pos.isConnected) a.place(curtain.x + PEEK_DX, FL); return; }
           return a.look(pose, dir);
         }
-        if (verb === 'hop') { nudge(a); if (name === 'baby') { a.hop(3, 500); return T.sleep(550).then(() => a.hop(3, 500)); } return a.hop(...hopArgs); }
+        if (verb === 'hop') { nudge(a); return a.hop(...hopArgs); }
         if (verb === 'wiggle') { nudge(a); return a.wiggle(2, 700); }
         const f = extra[verb]; return f ? f(...args) : console.warn('[read] 모르는 ' + name + ' 동사', verb);
       };
@@ -709,7 +739,7 @@
           if (inst()) { change(); freshUntil = performance.now() + 600; return; }
           await veil(T, change); freshUntil = performance.now() + 600;
         },
-        baby: actor('baby'), king: actor('king'), queen: actor('queen', [6, 300]), young: actor('young', [6, 300], {
+        king: actor('king'), queen: actor('queen', [6, 300]), young: actor('young', [6, 300], {
           hide: async () => {
             if (!curtain.pos.isConnected) put(T, curtain, 760, FL);
             see([curtain, old], null, 900, { skip: [young] });   // 세로: 커튼 쪽으로(빼꼼 내다볼 자리와 늙은 요정)
@@ -741,8 +771,10 @@
           },
         }),
         granny: actor('granny', [6, 300]), pr: actor('pr', [8, 300], {
-          climb_stairs: async () => {
-            for (const [sx, sy] of [[320, 452], [500, 376], [680, 300], [860, 224]]) { see([at(pr, sx)], null, 900, { skip: [pr] }); await walk(T, pr, sx, sy, 900, { h: 6, hd: 300 }); }
+          stairs_start: startStairs,
+          climb_stairs: phase => {
+            if (phase === 'start') { climbing = climbStairs(); return; }
+            return phase === 'finish' ? climbing : climbStairs();
           },
           prick: async () => {
             pr.look('reach', 'right');
@@ -778,8 +810,8 @@
           return T.sleep(300);
         },
         cradle(verb) {
-          if (verb === 'set') { put(T, cradle, 500, FL + 4); put(T, baby, cradle.x + CRADLE_BABY[0], cradle.y + CRADLE_BABY[1], { look: 'sleep' }); rPlaced(); }
-          else if (verb === 'rock') { cradle.wiggle(5, 700); return cradle.wiggle(5, 700); }
+          if (verb === 'set') { put(T, cradle, 500, FL + 4); rPlaced(); }
+          else if (verb === 'rock' && !inst()) return rockCradle();
         },
         plates(n) {
           n = +n;
@@ -914,7 +946,6 @@
           if (n === 'sparkle') return sparkleSfx(T);
           if (n === 'bell') return sfx(T, 'bell', .5, () => T.tone([1320, 1760], .25, { type: 'sine', vol: .12 }));
           if (n === 'tada') return sfx(T, 'tada', .5, () => sparkleSfx(T));
-          if (n === 'giggle') return sfx(T, 'baby_giggle', .6, () => AudioFX.sfx('baby_giggle', .6));
           if (n === 'boing' || n === 'hop') return sfx(T, 'hop', .5);
           return sfx(T, n, .4);
         },
@@ -935,7 +966,6 @@
     put(T, king, 360, FL, { look: 'joy' });
     put(T, queen, 640, FL, { look: 'joy' });
     put(T, cradle, 500, FL + 4);
-    put(T, baby, cradle.x + CRADLE_BABY[0], cradle.y + CRADLE_BABY[1], { look: 'sleep' });
     const cradleHit = hitRect(T, 500 - 115, FL + 4 - 180, 230, 180);
     see([cradle, king, queen], null, 0);   // 세로: 왕·왕비와 요람(다 안 들어오면 요람·왕 쪽)
     await T.curtain(true);
@@ -946,15 +976,14 @@
     const l2 = say(S.L2); king.hop(8, 300);
     [[L.bunting, 250], [L.bunting2, 750]].forEach(([g, x]) => { front(g, x, 70); sway(g); g.pos.animate([{ opacity: 0, translate: '0 -40px' }, { opacity: 1, translate: '0 0' }], 600); });
     await l2;
-    bob(cradle.pos);
+    const hintRock = cradle.body.animate([{ transform: 'rotate(-1.4deg)' }, { transform: 'rotate(1.4deg)' }], { duration: 1000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
     see([cradle], [king, queen], 700);   // 세로: 누를 요람
-    await T.tap(cradleHit);
-    cradleHit.remove();
-    sfx(T, 'creak', .3);
-    await cradle.wiggle(5, 700); cradle.wiggle(5, 700);
-    await sleep(400);
-    baby.look('giggle'); sfx(T, 'baby_giggle', .6, () => AudioFX.sfx('baby_giggle', .6)); sfx(T, 'bell', .35, () => T.tone([1320, 1760], .25, { type: 'sine', vol: .12 }));
-    popV(500, FL - 232, tr('까르르')); popV(560, FL - 262, tr('딸랑'), '#D9A94E');
+    try { await T.tap(cradleHit); } finally { hintRock.cancel(); cradleHit.remove(); }
+    sfx(T, 'creak', .2);
+    sfx(T, 'bell', .24);
+    popV(560, FL - 212, tr('딸랑'), '#D9A94E');
+    await rockCradle();
+    popV(500, FL - 210, tr('새근새근'), '#705D89');
     await say(S.L3);
     await sleep(SCENE_END);
 
@@ -1041,7 +1070,6 @@
     await T.sceneCard(tr('여섯 가지 선물'), () => {
       scene('sb_bg_room_v2');
       put(T, cradle, 500, FL + 4);
-      put(T, baby, cradle.x + CRADLE_BABY[0], cradle.y + CRADLE_BABY[1], { look: 'sleep' });
       put(T, king, 720, FL, { look: 'joy' });
       put(T, queen, 820, FL, { look: 'joy' });
       see([cradle, king], [queen], 0);   // 세로: 요람과 왕·왕비
@@ -1069,7 +1097,7 @@
       st.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: i * 120, fill: 'backwards' }).finished.then(() => st.animate([{ opacity: 1 }, { opacity: .45 }, { opacity: 1 }], { duration: 1800, iterations: Infinity }), () => {});
     }
     see([cradle, king, queen], null, 900);   // 세로: 별 아치 아래 요람과 왕·왕비(줄 선 요정들은 한쪽 끝에 걸릴 수 있다)
-    const l17 = say(S.L17); baby.hop(3, 500); await sleep(550); baby.hop(3, 500); await l17;
+    await say(S.L17);
     await sleep(SCENE_END);
 
     /* ===== 5. 백 년 잠 ===== */
@@ -1077,7 +1105,6 @@
       scene('sb_bg_room_v2');
       put(T, wheel, 150, FL);
       put(T, cradle, 500, FL + 4);
-      put(T, baby, cradle.x + CRADLE_BABY[0], cradle.y + CRADLE_BABY[1], { look: 'sleep' });
       put(T, king, 640, FL, { look: 'worry' });
       put(T, queen, 730, FL, { look: 'worry' });
       put(T, curtain, 900, FL);
@@ -1110,18 +1137,11 @@
     /* ===== 6. 탑 꼭대기 물레 (배움 놀이 2: 길고 짧음) ===== */
     await T.sceneCard(tr('탑 꼭대기 물레'), () => {
       scene('sb_bg_stairs');
-      put(T, pr, 140, FL, { look: 'climb', to: 'right' });
-      see([pr], [[320, 420]], 0);   // 세로: 계단 아래 공주
+      startStairs();
     }, pr.pos);
     await say(S.L22);
-    const STEPS = [[320, 452], [500, 376], [680, 300], [860, 224]];
-    const l23 = say(S.L23);
-    for (const [sx, sy] of STEPS) {
-      see([at(pr, sx)], null, 900, { skip: [pr] });   // 세로: 계단을 오르는 공주를 따라
-      const mv = walk(T, pr, sx, sy, 900, { h: 6, hd: 300 });
-      await mv;
-    }
-    await l23; await sleep(400);
+    await Promise.all([say(S.L23), climbStairs()]);
+    await sleep(400);
     const TY = FL - 150;
     const order = ['short', 'mid', 'long'].sort(() => Math.random() - .5);
     const towerSet = () => {

@@ -2014,7 +2014,7 @@ const Tale = (() => {
   function mount({ title, subtitle, run, note = false, endTitle = '끝!', frame = null, transition = 'page', read = false }) /* 2026-10-19: 모든 동화 기본 = 책장 넘기기 (?trans=iris 로 예전 동그라미) */ {
     document.title = tr(title);
     readOpt = !!read; // 읽어 주기(READ_ACTS)를 갖춘 동화만
-    const home = ROOT_URL + 'index.html';
+    const home = ROOT_URL + 'index.html?from=app' + (READ_Q ? '#night' : '');
     /* 시작 화면 두 변형(APP_SCREENS_PLAN S5): 동화 탭에서 = 감빛 '이야기 시작' 하나(읽어 주기는 잠자리 탭이 맡는다, 2026-10-30 사용자), 잠자리 탭에서(?read=1) = 큰 '읽어 주기' + 작은 '놀이' */
     const PLAYB = `<button class="pill go" id="startBtn"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l10.6-6.8a1 1 0 0 0 0-1.7L9.5 4.3A1 1 0 0 0 8 5.2z"/></svg>${tr('이야기 시작')}</button>`;
     const PLAYS = `<button class="pill" id="startBtn">${PLAY_SVG}${tr('놀이')}</button>`;
@@ -2076,8 +2076,8 @@ const Tale = (() => {
       </div>
     </div>
     <div class="aw-tray" id="awTray" hidden>
-      <a class="aw-book" id="awBook" href="${home}#stickers" aria-label="${tr('스티커북')}"><i class="aw-hole"></i></a>
-      <a class="aw-plate" id="awPlate" href="${home}#stickers" aria-label="${tr('별 조각')}" hidden></a>
+      <div class="aw-book" id="awBook" role="img" aria-label="${tr('스티커북')}"><i class="aw-hole"></i></div>
+      <div class="aw-plate" id="awPlate" role="img" aria-label="${tr('별 조각')}" hidden></div>
     </div>
     <div id="endConfetti" class="endconf"></div>
   </div>
@@ -2293,7 +2293,7 @@ const Tale = (() => {
       const loadClips = async () => {
         if (clips) return clips;
         try {
-          const txt = await (await fetch(ROOT_URL + 'home_narration_el.js')).text();
+          const txt = await (await fetch(ROOT_URL + 'home_narration_el.js?v=20261225cast2')).text();
           clips = new Function(txt + '; return { ko: NARRATION_CLIPS, en: (typeof NARRATION_CLIPS_EN !== "undefined" ? NARRATION_CLIPS_EN : {}) };')();
         } catch (e) { clips = { ko: {}, en: {} }; }
         return clips;
@@ -2424,7 +2424,7 @@ const Tale = (() => {
     if (typeof STICKERS !== 'undefined') return Promise.resolve();
     return new Promise(res => {
       const sc = document.createElement('script');
-      sc.src = ROOT_URL + 'tales/stickers.js?v=20261216xt1';
+      sc.src = ROOT_URL + 'tales/stickers.js?v=20261225cast2';
       sc.onload = sc.onerror = () => res();
       document.head.appendChild(sc);
       setTimeout(res, 2500);
@@ -2530,7 +2530,7 @@ const Tale = (() => {
     /* 보상 말(퍼즐 조각·스티커·종이별)은 홈과 같은 Lily 녹음(home_narration_el.js)을 받아 합친다. 녹음이 없으면 브라우저 말하기(TTS)라 감정 없이 들렸다 (2026-10-29) */
     const rewardClips = (async () => {
       try {
-        const m = new Function((await (await fetch(ROOT_URL + 'home_narration_el.js?v=20261216xt1')).text()) + '; return [NARRATION_CLIPS, NARRATION_CLIPS_EN];')();
+        const m = new Function((await (await fetch(ROOT_URL + 'home_narration_el.js?v=20261225cast2')).text()) + '; return [NARRATION_CLIPS, NARRATION_CLIPS_EN];')();
         if (typeof NARRATION_CLIPS === 'undefined') window.NARRATION_CLIPS = {};
         ['퍼즐 조각을 받았어요!', '그림이 완성됐어요!', '동화 스티커를 받았어요!', '스티커를 받았어요!', '별 조각 하나 받았어요!', '별이 완성됐어요! 동화를 하나 열 수 있어요'].forEach(ko => {
           if (m[0][ko] && !NARRATION_CLIPS[ko]) NARRATION_CLIPS[ko] = ROOT_URL + m[0][ko];
@@ -2734,7 +2734,7 @@ const Tale = (() => {
       return true;
     } catch (e) { console.warn('[read] 녹음 맵을 읽지 못함', f, e); return false; }
   }
-  async function readPlay(acts = {}) {
+  async function readPlay(acts = {}, { verbTimeoutMs = {} } = {}) {
     /* T.readPlay(...) 로 불리면 this = 동화가 감싼 T (세로 화면 보정 등으로 sceneCard·say 를 덮어쓴 것)를 그대로 쓴다 */
     const W = this && typeof this.sceneCard === 'function' ? this : api;
     const en = typeof englishOn === 'function' && englishOn();
@@ -2785,7 +2785,7 @@ const Tale = (() => {
       } catch (e) { console.warn('[read] 동사 실패:', v, e); return null; }
     };
     /* ---- 멈추지 않게 (2026-10-23, 화면 끄고 잘 때 듣는 용도) ----
-       ① 기다림마다 시간 제한: 동사 8초, 장면 넘김 4초, 대사는 '녹음 길이 + 3초'(길이를 모르면 글자 수로). 넘기면 경고하고 다음으로.
+       ① 기다림마다 시간 제한: 동사 기본 8초(긴 음악은 동화에서 별도 지정), 장면 넘김 4초, 대사는 '녹음 길이 + 3초'(길이를 모르면 글자 수로). 넘기면 경고하고 다음으로.
        ② 화면이 안 보이면(document.hidden: 화면 꺼짐·탭 가림) rAF 가 멈추고 타이머는 1초 이상으로 늘어진다 →
           끝이 있는 애니메이션은 바로 끝내고, 동사는 기다리지 않고, 줄 사이 쉼도 건너뛰어 오디오 ended 만으로 이어 간다.
        ③ 잠금 화면 '일시정지'(Media Session)·쉬는 화면 동안은 시간 제한을 멈춘다 */
@@ -2826,7 +2826,8 @@ const Tale = (() => {
         const r = verb(v);
         if (!r) continue;
         if (hidden()) { finishAnims(); continue; }   // 안 보일 때: 기다리지 않는다 (화면은 다시 보일 때 다음 장면 차리기로 맞춰진다)
-        await guard(r, '동사 ' + v, () => VERB_MS);
+        const timeout = verbTimeoutMs[v];
+        await guard(r, '동사 ' + v, () => Number.isFinite(timeout) && timeout > 0 ? timeout : VERB_MS);
       }
     };
     /* 대사: 녹음 조각이 시작되면 그 길이 + 3초, 길이를 모르면(브라우저 TTS·받는 중) 글자 수 기반 */

@@ -286,6 +286,11 @@
       'xm_xylo_down3', 'xm_xylo_up_swirl', 'xm_harp_gliss_up', 'xm_wind_chime_snow', 'xm_snare_roll_short', 'xm_sleigh_bells', 'paper_turn', 'ding', 'pop'];
     try { AudioFX.preloadSfx(SFX); } catch (e) { /* 소리 없이 */ }
     const cue = (names, v = .6) => { if (RD && T.readInstant()) return false; for (const n of [].concat(names)) { try { if (AudioFX.sfx(n, RD ? v * .8 : v)) return true; } catch (e) { /* */ } } return false; };
+    // 원래 속도의 녹음 한 번만. pig_2(비명)로 무작위 교체되지 않게 하고 대사 앞에 울음이 끝나게 한다.
+    async function animalCall(name, ms) {
+      if (RD && T.readInstant()) return;
+      if (AudioFX.animalNote(name, 1, RD ? .48 : .6)) await sleep(ms);
+    }
     /* 배경 음악: 장면마다 곡(화려판 *_orch). 내레이션 동안은 엔진이 낮춘다(DUCK) */
     const MUS = { 1: 'el_gb_jingle_bake_orch', 2: 'el_gb_jingle_bake_orch', 3: 'el_gb_jingle_bake_orch', 4: 'el_gb_jingle_chase_orch', 5: 'el_gb_jingle_chase_orch',
       6: 'el_gb_deck_chase_orch', 7: 'el_gb_deck_chase_orch', 8: 'el_gb_deck_chase_orch', 9: 'el_gb_godrest_fox_orch', 10: 'el_gb_godrest_fox_orch', 11: 'el_gb_jingle_snow_orch' };
@@ -754,7 +759,11 @@
     B[7] = [
       async () => { music(MUS[7]); cue('el_gb_cow_munch', .5); enterMan(720, ROAD, false); },
       'S7-1',
-      async () => { cow.look('look_r', 'right'); cue('el_gb_cow_bell', .4); see([[cow.x - 150, cow.x + cow.w * cow.scale / 2]], [man], 1000); },   // 세로: 고개를 든 소(머리는 오른쪽)와 진저브레드맨 쪽
+      async () => {
+        cow.look('look_r', 'right'); cue('el_gb_cow_bell', .25);
+        see([[cow.x - 150, cow.x + cow.w * cow.scale / 2]], [man], 1000);
+        await animalCall('cow_2', 1800);
+      },
       'S7-2',
       async () => { man.look('taunt_stand', 'left'); see([man], [[cow.x + 40, cow.x + cow.w * cow.scale / 2]], 1000, { skip: [cow] }); },   // 세로: 뽐내는 진저브레드맨과 소 머리
       'S7-3',
@@ -810,13 +819,24 @@
     };
     const fenceSpan = () => [185 - 120, 185 + 120];
     B[8] = [
-      async () => { music(MUS[8]); pig.hop(8, 260); enterMan(560, ROAD, false); see([pig], [[560 - 50, 560 + 50]], 1500); },   // 세로: 울타리 너머 돼지와 그 앞에 멈추는 진저브레드맨
+      async () => { music(MUS[8]); enterMan(560, ROAD, false); see([pig], [[560 - 50, 560 + 50]], 1500); },
       'S8-1',
       async () => {
+        const t = tok;
+        pig.hop(8, 260);
+        await animalCall('pig', 1000);
+        if (!alive(t)) return;
         pig.look('jump_over', 'right'); cue('el_gb_fence_hop', .55);
-        const jx = 120;
-        await pig.pos.animate([{ transform: `translate(${pig.x}px,${pig.y}px) scale(-1,1)` }, { transform: `translate(${pig.x + jx / 2}px,${pig.y - 50}px) scale(-1,1)`, offset: .5 }, { transform: `translate(${pig.x + jx}px,${ROAD}px) scale(-1,1)` }], { duration: 700, easing: 'ease-in-out' }).finished;
-        pig.place(pig.x + jx, ROAD); pig.look('run', 'right');
+        const x = pig.x, top = 470 - HT.gb_prop_pigpen_fence - 8;
+        const pose = (x, y) => ({ transform: `translate(${x}px,${y}px) scale(-1,1)` });
+        const peak = pose(x + 60, top);
+        await pig.pos.animate([pose(x, pig.y), peak], { duration: 350, easing: 'ease-out' }).finished;
+        if (!alive(t)) return;
+        // 발이 울타리 위에 있을 때 겹침 순서를 바꿔 내려올 때부터 돼지가 앞에 보인다.
+        T.world.insertBefore(S.fence, pig.pos);
+        await pig.pos.animate([peak, pose(x + 120, ROAD)], { duration: 350, easing: 'ease-in' }).finished;
+        if (!alive(t)) return;
+        pig.place(x + 120, ROAD); pig.look('run', 'right');
         see([pig], [man], 900);
       },
       'S8-2',

@@ -2,15 +2,15 @@
    녹음 전에는 c: null 이라 영어 말풍선만 소리 없이 뜬다(한국어 녹음으로 대신 틀지 않는다) */
 const NARRATION_CLIPS_EN = {
  "눈이 펄펄 내리는 크리스마스 전날이에요. 숲가 작은 집에 할머니와 할아버지가 살았어요.": {
-  "t": "It is the day before Christmas, and snow is falling softly. In a little house at the edge of the woods lived a little old woman and a little old man.",
+  "t": "It is the day before Christmas. Snow is falling softly. A little old woman and a little old man lived in a little house at the edge of the woods.",
   "c": null
  },
  "두 사람은 사이좋게 지냈지만, 집에 아이가 없어 늘 조금 쓸쓸했어요.": {
-  "t": "They were happy together, but they had no little child, and that made them a little lonely.",
+  "t": "They were happy together. But they had no little child. That made them a little lonely.",
   "c": null
  },
  "오늘은 진저브레드 아이를 하나 만들어 볼까?": {
-  "t": "Shall I make a little gingerbread boy today?",
+  "t": "Shall we make a little gingerbread boy today?",
   "c": null
  },
  "좋지! 달콤한 생강 냄새가 집 안에 가득하겠구나.": {
@@ -18,7 +18,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "할머니는 반죽을 밀고, 아이 모양 틀로 꾹 찍었어요.": {
-  "t": "The little old woman rolled out the dough and pressed down the boy-shaped cutter.",
+  "t": "The little old woman rolled out the dough. She pressed a boy-shaped cookie cutter into it.",
   "c": null
  },
  "눈은 건포도, 단추는 사탕, 신발은 설탕으로 해야지.": {
@@ -66,7 +66,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "할머니는 건포도 눈을 위에, 사탕 단추를 가운데, 설탕 신발을 아래에 붙였어요.": {
-  "t": "She put the raisin eyes on top, the candy buttons in the middle, and the sugar shoes at the bottom.",
+  "t": "She put the raisin eyes on top. The candy buttons went in the middle. The sugar shoes went at the bottom.",
   "c": null
  },
  "허허, 꼭 살아 있는 아이 같구나.": {
@@ -90,7 +90,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "덜컥! 문이 열리자마자, 진저브레드맨이 폴짝 뛰어나왔어요!": {
-  "t": "Clunk! The moment the door opened, out jumped the Gingerbread Man!",
+  "t": "Clunk! The door opened, and the Gingerbread Man jumped out!",
   "c": null
  },
  "안녕! 나는 진저브레드맨!": {
@@ -118,7 +118,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "진저브레드맨을 톡 눌러요. 같이 외쳐 봐요!": {
-  "t": "Tap the Gingerbread Man. Shout it with him!",
+  "t": "Tap the Gingerbread Man. Shout with him!",
   "c": null
  },
  "달려라 달려, 날 잡아 봐! 나는 진저브레드맨!": {
@@ -126,11 +126,11 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "할머니와 할아버지가 헐떡헐떡 뒤를 쫓았어요. 하지만 진저브레드맨이 훨씬 빨랐어요.": {
-  "t": "The little old woman and the little old man ran after him, huffing and puffing. But the Gingerbread Man was much faster.",
+  "t": "The little old woman and the little old man ran after him, huffing and puffing. But he was much faster!",
   "c": null
  },
  "진저브레드맨은 헛간 앞을 지났어요. 사람들이 도리깨로 탁탁 곡식을 털고 있었어요.": {
-  "t": "He ran past a barn, where threshers were beating the grain, thump, thump.",
+  "t": "He ran past a barn. Farmers called threshers were beating the grain with flails, thump, thump!",
   "c": null
  },
  "어? 진저브레드맨이다! 거기 서, 잡아라!": {
@@ -138,11 +138,11 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "할머니한테서도, 할아버지한테서도 도망쳤는데, 너희한테서도 도망칠 수 있지!": {
-  "t": "I've run away from a little old woman, and a little old man, and I can run away from you, I can!",
+  "t": "I ran away from a little old woman and a little old man. I can run away from you too!",
   "c": null
  },
  "탈곡하는 사람들도 도리깨를 던지고 뒤를 쫓았어요. 하지만 따라잡을 수 없었어요.": {
-  "t": "The threshers dropped their flails and ran after him. But they could not catch him.",
+  "t": "The threshers dropped their flails, their beating sticks, and ran after him. But they could not catch him.",
   "c": null
  },
  "눈 덮인 들판에서는 사람들이 마른 풀을 베고 있었어요.": {
@@ -154,11 +154,11 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "할머니, 할아버지, 탈곡하는 사람들한테서도 도망쳤는데, 너희한테서도 도망칠 수 있지!": {
-  "t": "I've run away from a little old woman, a little old man, and a barn full of threshers, and I can run away from you, I can!",
+  "t": "I ran away from a little old woman, a little old man, and the threshers. I can run away from you too!",
   "c": null
  },
  "풀 베는 사람들도 낫을 내려놓고 뒤를 쫓았어요. 줄이 점점 길어졌어요.": {
-  "t": "The mowers put down their scythes and ran after him too. The line grew longer and longer.",
+  "t": "The mowers put down their scythes, their big grass knives, and ran after him too. The line grew longer and longer.",
   "c": null
  },
  "길가 울타리 안에서 소가 건초를 우물우물 먹고 있었어요.": {
@@ -170,11 +170,11 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "할머니, 할아버지, 탈곡하는 사람들, 풀 베는 사람들한테서도 도망쳤는데, 너한테서도 도망칠 수 있지!": {
-  "t": "I've run away from a little old woman, a little old man, a barn full of threshers, and a field full of mowers, and I can run away from you, I can!",
+  "t": "I ran away from a little old woman, a little old man, the threshers, and the mowers. I can run away from you too!",
   "c": null
  },
  "소는 느릿느릿 쫓아왔어요. 진저브레드맨은 쌩쌩 달렸어요.": {
-  "t": "The cow plodded along slowly. The Gingerbread Man zipped ahead.",
+  "t": "The cow followed slowly. The Gingerbread Man zipped ahead.",
   "c": null
  },
  "누가 더 빨라요? 더 빠른 쪽을 톡 눌러요.": {
@@ -190,7 +190,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "돼지 우리 옆을 지날 때, 돼지가 꿀꿀 고개를 내밀었어요.": {
-  "t": "As he passed the pigpen, a pig poked its head over the fence. Oink!",
+  "t": "As he passed the pigpen, a pig popped its head over the fence. Oink!",
   "c": null
  },
  "꿀꿀! 진저브레드맨, 나도 잡을 거야!": {
@@ -198,7 +198,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "할머니, 할아버지, 탈곡하는 사람들, 풀 베는 사람들, 소한테서도 도망쳤는데, 너한테서도 도망칠 수 있지!": {
-  "t": "I've run away from a little old woman, a little old man, a barn full of threshers, a field full of mowers, and a cow, and I can run away from you, I can!",
+  "t": "I ran away from a little old woman, a little old man, the threshers, the mowers, and a cow. I can run away from you too!",
   "c": null
  },
  "돼지도 뒤따라 달렸어요. 이제 줄이 아주 길어졌어요.": {
@@ -206,11 +206,11 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "줄 맨 뒤에서 달리는 건 누구일까요? 톡 눌러요.": {
-  "t": "Who is running at the very back of the line? Tap them.",
+  "t": "Who is running at the very back of the line? Tap that one!",
   "c": null
  },
  "맞아요, 맨 뒤는 할머니예요. 맨 앞은 물론 진저브레드맨!": {
-  "t": "That's right, the little old woman is at the back. And at the front, of course, the Gingerbread Man!",
+  "t": "That's right! The little old woman is at the back. The Gingerbread Man is at the front!",
   "c": null
  },
  "그건 줄 가운데에 있어요. 맨 뒤, 끝에 있는 건 누구일까요?": {
@@ -218,11 +218,11 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "맨 앞은 진저브레드맨, 맨 뒤는 할머니였어요.": {
-  "t": "The Gingerbread Man was at the front, and the little old woman was at the very back.",
+  "t": "The Gingerbread Man was at the front. The little old woman was at the very back.",
   "c": null
  },
  "진저브레드맨은 숲가까지 달려왔어요. 나무 아래 여우가 느긋하게 누워 있었어요.": {
-  "t": "The Gingerbread Man ran all the way to the edge of the woods. Under a tree, a fox was lying lazily.",
+  "t": "The Gingerbread Man ran to the edge of the woods. Under a tree, a fox was lying lazily.",
   "c": null
  },
  "어, 여우다!": {
@@ -230,7 +230,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "할머니, 할아버지, 탈곡하는 사람들, 풀 베는 사람들, 소, 돼지한테서도 도망쳤는데, 너한테서도 도망칠 수 있지!": {
-  "t": "I've run away from a little old woman, a little old man, a barn full of threshers, a field full of mowers, a cow, and a pig, and I can run away from you, I can!",
+  "t": "I ran away from a little old woman, a little old man, the threshers, the mowers, a cow, and a pig. I can run away from you too!",
   "c": null
  },
  "흐음, 세상에서 네가 가장 빠르다고?": {
@@ -242,7 +242,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "그래? 한번 보자.": {
-  "t": "Is that so? Let's see.",
+  "t": "Oh, really? Let's see!",
   "c": null
  },
  "여우는 천천히 일어나 기지개를 쭉 폈어요.": {
@@ -250,7 +250,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "여우가 달리기 시작했어요. 여우는 소보다, 돼지보다, 누구보다 빨랐어요!": {
-  "t": "Then the fox began to run. He was faster than the cow, faster than the pig, faster than anyone!",
+  "t": "Then the fox began to run. She was faster than the cow, faster than the pig, faster than anyone!",
   "c": null
  },
  "어어?": {
@@ -266,7 +266,7 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "어? 조금 없어졌네.": {
-  "t": "Oh dear! I'm quarter gone!",
+  "t": "Oh dear! A little bit of me is gone!",
   "c": null
  },
  "반이 없어졌네.": {
@@ -278,19 +278,19 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "그 뒤로 진저브레드맨은 아무 말도 하지 않았어요.": {
-  "t": "And after that, the Gingerbread Man never said another word.",
+  "t": "And after that, the Gingerbread Man did not say a word.",
   "c": null
  },
  "음, 달콤한 생강 맛이구나.": {
-  "t": "Mmm. Sweet and gingery.",
+  "t": "Mmm. It tastes like sweet ginger.",
   "c": null
  },
  "여우는 배를 두드리며 숲으로 느릿느릿 사라졌어요.": {
-  "t": "The fox patted his tummy and strolled away into the woods.",
+  "t": "The fox patted her tummy and walked slowly into the woods.",
   "c": null
  },
  "뒤쫓아 온 사람들과 소, 돼지가 숲가에 멈춰 서서 헐떡였어요.": {
-  "t": "The people, the cow, and the pig all stopped at the edge of the woods, huffing and puffing.",
+  "t": "The people, the cow, and the pig stopped at the edge of the woods. They were huffing and puffing.",
   "c": null
  },
  "하아, 하아. 참 빨랐구나.": {

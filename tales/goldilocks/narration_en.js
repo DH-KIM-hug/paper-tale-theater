@@ -468,8 +468,8 @@ const TEXT_EN = {
  "앗, 치마가!": "My skirt!",
  "곰 세 마리가 한 집에 있어": "Three bears in one house",
  "아빠 곰 엄마 곰 애기 곰": "Papa bear, mama bear, baby bear",
- "아빠 곰은 뚱뚱해": "Papa bear is big and round",
- "엄마 곰은 날씬해": "Mama bear is slim",
+ "아빠 곰은 자상해": "Papa bear is caring",
+ "엄마 곰은 다정해": "Mama bear is kind",
  "애기 곰은 너무 귀여워": "Baby bear is so cute",
  "히쭉히쭉 잘한다": "Grin, grin, well done!"
 };

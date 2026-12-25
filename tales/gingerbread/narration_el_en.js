@@ -226,7 +226,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "흐음, 세상에서 네가 가장 빠르다고?": {
   "t": "Hmm. So you're the fastest in the whole world?",
-  "c": "audio/el/gingerbread/en/fox_a4df342f9f.mp3"
+  "c": "audio/el/gingerbread/en/fox_5463ae76e0.mp3"
  },
  "그럼!": {
   "t": "Of course!",
@@ -234,15 +234,15 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "그래? 한번 보자.": {
   "t": "Oh, really? Let's see!",
-  "c": "audio/el/gingerbread/en/fox_9425a37060.mp3"
+  "c": "audio/el/gingerbread/en/fox_5b0874ba40.mp3"
  },
  "여우는 천천히 일어나 기지개를 쭉 폈어요.": {
   "t": "The fox got up slowly and stretched, long and lazy.",
   "c": "audio/el/gingerbread/en/nar_b170ab5c0a.mp3"
  },
  "여우가 달리기 시작했어요. 여우는 소보다, 돼지보다, 누구보다 빨랐어요!": {
-  "t": "Then the fox began to run. He was faster than the cow, faster than the pig, faster than anyone!",
-  "c": "audio/el/gingerbread/en/nar_fb68e2b27c.mp3"
+  "t": "Then the fox began to run. She was faster than the cow, faster than the pig, faster than anyone!",
+  "c": "audio/el/gingerbread/en/nar_85f2313d96.mp3"
  },
  "어어?": {
   "t": "Uh oh?",
@@ -254,7 +254,7 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "잡았다!": {
   "t": "Got you!",
-  "c": "audio/el/gingerbread/en/fox_8be338b564.mp3"
+  "c": "audio/el/gingerbread/en/fox_ac0dcf3326.mp3"
  },
  "어? 조금 없어졌네.": {
   "t": "Oh dear! A little bit of me is gone!",
@@ -274,11 +274,11 @@ Object.assign(NARRATION_CLIPS_EN, {
  },
  "음, 달콤한 생강 맛이구나.": {
   "t": "Mmm. It tastes like sweet ginger.",
-  "c": "audio/el/gingerbread/en/fox_0cedf05534.mp3"
+  "c": "audio/el/gingerbread/en/fox_6ef283effb.mp3"
  },
  "여우는 배를 두드리며 숲으로 느릿느릿 사라졌어요.": {
-  "t": "The fox patted his tummy and walked slowly into the woods.",
-  "c": "audio/el/gingerbread/en/nar_8edb248a2e.mp3"
+  "t": "The fox patted her tummy and walked slowly into the woods.",
+  "c": "audio/el/gingerbread/en/nar_c84df35d67.mp3"
  },
  "뒤쫓아 온 사람들과 소, 돼지가 숲가에 멈춰 서서 헐떡였어요.": {
   "t": "The people, the cow, and the pig stopped at the edge of the woods. They were huffing and puffing.",

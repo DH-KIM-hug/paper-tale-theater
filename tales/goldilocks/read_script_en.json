@@ -7,6 +7,7 @@
  "moral": "Say \"I'm sorry,\" and you can be friends again.",
  "notes": "영어 읽어 주기 대본. text 는 한국어 줄(키), en 이 읽는 문장. reuse 는 narration_el_en.js 의 영어 녹음 그대로, trim 은 from 줄의 영어 녹음을 같은 문장 경계에서 자른 것, new 만 새로 녹음한다. 배역·연기 지시는 read_script_el.json 의 같은 줄을 따른다.",
  "acts": {
+  "lullaby": "침대에서 브람스 자장가 첫 네 마디 듣기",
   "set:<kitchen|forest|door|table|living|bed_side>": "장면 배경(bgImage 키). scenes[].set 으로 자동 호출, 한 장면 안에서 바꿀 때는 before 에 둔다",
   "bear:<dad|mom|baby>:<stand|wave|blow|walk:x,ms|grumble|cry|hug|peek|at:x,y|hide> | bears:<walk:x,ms|hide|show>": "곰 가족 자세·이동",
   "goldi:<walk:x,ms|face:<smile|hot|brr|sleepy|sorry>|knock|tiptoe|eat:<big|mid|small>|sit:<big|mid|small>|lie:<big|mid|small>|sleep|wake|run|turn|at:x,y|hide>": "골디락스 자세·이동",
@@ -749,6 +750,9 @@
      ],
      "before": [
       "goldi:lie:small"
+     ],
+     "after": [
+      "lullaby"
      ]
     },
     {

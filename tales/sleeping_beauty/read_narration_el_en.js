@@ -16,9 +16,9 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "The cradle rocked back and forth. The little bell went ting-a-ling.",
   "c": "audio/el/sleeping_beauty/en/nar_a4c4ca6d67.mp3"
  },
- "아기는 까르르 웃었어요.": {
-  "t": "The baby giggled, tee-hee!",
-  "c": "audio/el/sleeping_beauty/en/nar_19b910deb5.mp3"
+ "아기 공주는 요람에서 새근새근 잠을 잤어요.": {
+  "t": "The baby princess slept soundly in her cradle.",
+  "c": "audio/el/sleeping_beauty/en/nar_7e32afa30e.mp3"
  },
  "왕비는 아기의 볼을 살살 쓰다듬으며 방긋 웃었어요.": {
   "t": "The queen stroked the baby's cheek, soft, soft, and smiled.",
@@ -112,7 +112,7 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "I give you the gift of playing the flute.",
   "c": "audio/el/sleeping_beauty/en/fpurple_fbb12ff72d.mp3"
  },
- "아기는 쌔근쌔근 웃었어요.": {
+ "아기 공주는 잠결에 살짝 웃었어요.": {
   "t": "The baby smiled softly in her sleep.",
   "c": "audio/el/sleeping_beauty/en/nar_d9ff0c3e74.mp3"
  },

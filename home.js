@@ -231,7 +231,7 @@
     /* 마개는 '만드는 중'에만. 잠김은 크림 반투명 종이(CSS) + 오른쪽 아래 모서리 자물쇠, 이번 주 무료는 오른쪽 위 모서리 별(§7-2) — 얼굴을 가리지 않는다 */
     const making = st !== 'locked' && !open && !(t.making && !probed);
     const plug = (making ? `<span class="plug" aria-hidden="true">${badge('making')}</span>` : '') + (st === 'locked' ? badge('lock') : '') + (st === 'week' ? badge('week') : '');
-    if (big && BAN.has(t.id)) return `<span class="thumb full banner"><img class="art" alt="" decoding="async" src="${coverOf(t.id, `assets/banner/${t.id}.webp`)}">${plug}</span>`;
+    if (big && BAN.has(t.id)) return `<span class="thumb full banner"><img class="art" alt="" decoding="async" src="${coverOf(t.id, `assets/banner/${t.id}.webp${t.id === 'nutcracker' ? '?v=20261225uncle' : ''}`)}">${plug}</span>`;
     // 밝은 종이 한 가지만 쓴다 (다크 모드 없음). 밝은 판이 없으면 남색 판이라도
     /* 새 카드: 위쪽을 비워 그린 그림 + 동화별 레터링(영어 모드는 영어 레터링이 있을 때만, 없으면 아래 글자 제목) */
     const ia = big ? imgNow : imgAttrs;
@@ -1160,7 +1160,7 @@
   function passHTML() {
     const s = Entitlements.state(), names = ids => ids.length ? ids.map(title).join(', ') : L('없음', 'None');
     const wait = Entitlements.waitAvailable(), left = Entitlements.waitDaysLeft(), stars = Entitlements.starBalance(), need = Entitlements.STAR_NEED;
-    const opened = [...new Set([...s.starUnlocked, ...s.waitUnlocked])];
+    const opened = [...new Set([...s.starUnlocked, ...s.waitUnlocked])].filter(id => TALES.some(t => t.id === id));
     const waitTxt = wait ? L(`지금 ${wait}편을 열 수 있습니다.`, `You can open ${wait} now.`) : left ? L(`${left}일 뒤에 한 편을 열 수 있습니다.`, `One more can be opened in ${left} days.`) : L('기다무를 모두 썼습니다.', 'All waiting passes are used.');
     return `<h3>${L('이용권', 'Access')}</h3>
       <dl class="g-dl">
@@ -2757,6 +2757,7 @@
     stickers: { ko: '스티커북', en: 'Sticker Book', say: '스티커북', view: 'stickers' }
   };
   const TAB_KEY = 'paperTheater.tab';
+  const appReturn = new URLSearchParams(location.search).get('from') === 'app';
   let curTab = '';
   const tabBtns = [...document.querySelectorAll('#tabs .tab')];
   const tabFromHash = () => { const h = location.hash.replace('#', ''); return TABS[h] ? h : ''; };
@@ -2839,9 +2840,11 @@
     const stCur = app && sb >= need2;
     // 새로 생긴 점·별 조각만 날아간다(이미 있던 점·조각은 그대로). 날아가는 동안 점은 숨겨 두었다가 들어가는 순간 나타난다
     const pzFresh = rewardFresh(FLY_PZ, pzCur), starPrev = starSeen(sb);
-    if (pzFresh && motion() && !flyBusy.puzzle) { flyBusy.puzzle = true; flyLater(() => flyTo('puzzle', () => { flyBusy.puzzle = false; paintTabBadge(); popBadge('puzzle'); })); }
-    else if (stCur && starPrev < need2 && motion() && !flyBusy.stickers) { flyBusy.stickers = true; flyLater(() => flyTo('stickers', () => { flyBusy.stickers = false; paintTabBadge(); popBadge('stickers'); })); }
-    else if (app && sb > starPrev && motion() && !flyBusy.star && !flyBusy.stickers) { flyBusy.star = true; flyLater(() => flyTo('star', () => { flyBusy.star = false; })); }
+    // 끝 화면에서 이미 보여 준 보상을 홈에서 다시 탭으로 날리지 않는다. 새 소식 점은 남긴다.
+    const fly = !appReturn && motion();
+    if (pzFresh && fly && !flyBusy.puzzle) { flyBusy.puzzle = true; flyLater(() => flyTo('puzzle', () => { flyBusy.puzzle = false; paintTabBadge(); popBadge('puzzle'); })); }
+    else if (stCur && starPrev < need2 && fly && !flyBusy.stickers) { flyBusy.stickers = true; flyLater(() => flyTo('stickers', () => { flyBusy.stickers = false; paintTabBadge(); popBadge('stickers'); })); }
+    else if (app && sb > starPrev && fly && !flyBusy.star && !flyBusy.stickers) { flyBusy.star = true; flyLater(() => flyTo('star', () => { flyBusy.star = false; })); }
     tabBtns.find(b => b.dataset.tab === 'puzzle').querySelector('.tab-badge').hidden = !(pzCur.length > 0) || flyBusy.puzzle;
     tabBtns.find(b => b.dataset.tab === 'stickers').querySelector('.tab-badge').hidden = !stCur || flyBusy.stickers;
     if (MT.on() && !window.gsap) MT.load().then(g => { if (g) paintTabBadge(); });   // GSAP 가 오기 전에 그려졌으면 온 뒤에 한 번 더(점 톡을 놓치지 않게)
@@ -3017,6 +3020,13 @@
 
   /* 앱 안의 다른 화면(동화·잠자리·스티커)에서 홈으로 돌아온 것인가: 링크로 왔거나 뒤로 가기. 새로 켜기·새로고침은 아니다 */
   function backFromApp() {
+    // 앱 안의 이동은 WebView에서 referrer가 비어 있어도 구분한다. 새로고침에는 남기지 않는다.
+    if (appReturn) {
+      const url = new URL(location.href);
+      url.searchParams.delete('from');
+      try { history.replaceState(history.state, '', url.href); } catch (e) { /* 복귀는 그대로 */ }
+      return true;
+    }
     try {
       const nav = performance.getEntriesByType('navigation')[0];
       if (nav && nav.type === 'reload') return false;
@@ -3029,6 +3039,7 @@
   async function studioIntro() {
     const logo = $('#splash .studio-logo');
     if (!logo) return;
+    logo.src = logo.dataset.src;
     try {
       if (!logo.complete) await Promise.race([logo.decode(), new Promise(resolve => setTimeout(resolve, 1000))]);
       if (!logo.naturalWidth) return;
@@ -3046,6 +3057,7 @@
     if (['1', '2', 'full', 'short'].includes(q)) first = true;
     update({ anim: false });
     if (first && location.hash !== '#parent') {
+      $('#splash').hidden = false;
       await studioIntro();
       splash(() => { update({ intro: true, delay: .04, step: .035 }); homeReveal(); }, introAuto, splashMode(q));
     } else {
@@ -3061,8 +3073,8 @@
     }
   }
 
-  /* 처음 탭: 주소의 해시 → 마지막으로 본 탭 → 동화 */
-  let startTab = tabFromHash();
+  // 동화에서 돌아오면 책장으로. 잠자리에서 돌아오는 #night 등 직접 지정한 탭은 지킨다.
+  let startTab = tabFromHash() || (appReturn ? 'tales' : '');
   if (!startTab) try { const m = localStorage.getItem(TAB_KEY); if (TABS[m]) startTab = m; } catch (e) { /* 기억 없음 */ }
   setTab(startTab || 'tales', { silent: true, force: true });
   requestAnimationFrame(() => requestAnimationFrame(() => $('#tabs').classList.add('ready')));   // 첫 그림 뒤부터 탭 구멍이 움직인다

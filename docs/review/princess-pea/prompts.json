@@ -1,0 +1,43 @@
+{
+  "tool": "image_gen",
+  "transparent_background": true,
+  "reference_images": [
+    "assets/v3w/pp_prop_mattress_gold.webp",
+    "assets/v3w/pp_prop_mattress_rose.webp",
+    "assets/v3w/pp_prop_mattress_mint.webp"
+  ],
+  "reference_max_px": 480,
+  "prompt_prefix": "Create ONE transparent game art sprite sheet of THREE DIFFERENT COLOUR VARIANTS OF A SINGLE SIDE-FACING FAIRYTALE MATTRESS asset for the children's picture-book The Princess and the Pea. Landscape composition. The attached game's existing cut paper art is for general texture, proportions and side view only. Replace the old pattern with the new design described below. No labels or letters. This MUST be an isolated transparent PNG. \nIMPORTANT geometry: there are EXACTLY THREE SOUTH-FACING PARALLEL HORIZONTAL ROWS, one complete super long thin softly rounded mattress in each row, each with the same silhouette, spanning nearly the entire canvas width. Very wide, flat, thin rounded rectangle, aspect 12:1 per mattress side; fully visible and isolated, DO NOT TOUCH EACH OTHER. Generous TRANSPARENT AIR GAPS between rows, about twice the thickness of each. Orthographic *side elevation*, symmetric. Absolutely straight-on, so you see just the long front fabric edge, NO top face, no perspective, no end face, no diagonal angle. Flat horizontal bottom, almost level top, corners soft and rounded to allow perfect stacking. No sheet, frame, bed, shadow, feet, pillow, background panel or extraneous objects.\nSame art direction as references: warm tactile paper theatre with lightly painted watercolor washes over toothy cut cotton paper, delicately hand-cut edges and tasteful soft highlight on upper rim, slightly darker lower rim, luminous without gloss. No black outline, no photorealism, no digital gradients or drop shadow. Unlike the references, nothing printed on it. Top row is warm pale honey-apricot, middle row is soft clear seafoam mint blue, bottom row is muted warm blush rose. Preserve enough colour contrast to distinguish the three when stacked. The following design must be exactly consistent across the three colourways, including scale and spacing of details. \nDESIGN: ",
+  "variants": [
+    {
+      "file": "quilt.jpg",
+      "prompt_suffix": "Plush hand-quilted mattresses. Softly pillowy with 6 evenly spaced, round, fabric-covered buttons just a shade darker than the fabric. Each button sits in a deep cozy tuft with four short delicate tapered folds forming a loose diamond lattice, barely-there seams and softly scalloped cushion edges. Tiny tone-on-tone piping. The tufts should read clearly, no embossed dot prints, no contrasting patterns.",
+      "raw": "assets/raw/_work/pp_mattress_20261225/quilt.png",
+      "strips": [
+        "assets/raw/_work/pp_mattress_20261225/quilt0.webp",
+        "assets/raw/_work/pp_mattress_20261225/quilt1.webp",
+        "assets/raw/_work/pp_mattress_20261225/quilt2.webp"
+      ]
+    },
+    {
+      "file": "royal.jpg",
+      "prompt_suffix": "Fairytale royal bed mattresses. An elegant, very fine but visible warm satin-gold piped border following the top and bottom rounded edges. Exactly 4 little widely spaced hand-embroidered five-petal ivory daisy rosettes with golden centers, one tiny pair of soft sage leaves each, no vines or other decoration, no buttons, exquisite delicate embroidery. Flowers are small, about half the thickness of the mattress, beautifully legible. Lovely handmade appliqué and thread.",
+      "raw": "assets/raw/_work/pp_mattress_20261225/royal.png",
+      "strips": [
+        "assets/raw/_work/pp_mattress_20261225/royal0.webp",
+        "assets/raw/_work/pp_mattress_20261225/royal1.webp",
+        "assets/raw/_work/pp_mattress_20261225/royal2.webp"
+      ]
+    },
+    {
+      "file": "plain.jpg",
+      "prompt_suffix": "Calm, minimalist, solid-colour cushions, with a single slightly lighter soft fabric piping seam following the outside edge of the top and bottom. Unadorned centers with subtle natural cotton paper texture. No buttons, no prints, no designs, shapes or symbols, no quilting. A beautifully padded, rounded and gently puffed silhouette, with delicate tonal shading from thick fabric edge to center, like a handmade paper cut-out cushion.",
+      "raw": "assets/raw/_work/pp_mattress_20261225/plain.png",
+      "strips": [
+        "assets/raw/_work/pp_mattress_20261225/plain0.webp",
+        "assets/raw/_work/pp_mattress_20261225/plain1.webp",
+        "assets/raw/_work/pp_mattress_20261225/plain2.webp"
+      ]
+    }
+  ]
+}

@@ -7,7 +7,7 @@
 Toki Toki Tale offers interactive storybooks for ages 2-5 (Kids, 5 and under). No account or login, so no demo account. Tales, art and voices are bundled; the app works offline.
 
 REVIEW
-1. Twelve tales are always free (4 classics, 4 originals, 4 Christmas tales). Four more are free each week. Other tales show a lock.
+1. Eleven tales are always free (4 classics, 4 originals, 3 Christmas tales). Four more are free each week. Other tales show a lock.
 2. Open a free tale and tap Start. The child taps highlighted objects or picks an answer (counting, sizes, order, colors, sounds, feelings).
 3. To leave a tale: tap the small house button (top left), then tap again within 3 s.
 4. "Read to Me" tab: bedtime read-aloud, keeps playing with the screen off (UIBackgroundModes audio, only for this). Tale sound also plays with the silent switch on (playback session).
@@ -39,7 +39,7 @@ Contact: hello@ddoystory.com
 톡톡 동화극장은 2~5세용 인터랙티브 동화 앱입니다(Kids 5세 이하, 1차 교육·2차 도서). 가입·로그인이 없어 데모 계정이 필요 없고, 동화·그림·목소리가 모두 앱 안에 들어 있어 오프라인으로 작동합니다.
 
 **심사 방법**
-1. 홈에 동화 목록. 기본·창작·크리스마스 동화가 각각 4편씩 항상 무료입니다. 매주 4편이 추가로 열리고 나머지는 잠겨 있습니다.
+1. 홈에 동화 목록. 기본 동화 4편, 창작 동화 4편, 크리스마스 동화 3편은 항상 무료입니다. 매주 4편이 추가로 열리고 나머지는 잠겨 있습니다.
 2. 무료 동화를 눌러 시작하면 아이가 강조된 물건을 누르거나 알맞은 답을 고르며(수 세기·크기·순서·색·소리·마음) 이야기를 진행합니다. 5초 동안 안 누르면 손가락 힌트.
 3. 동화 도중 나가기: 왼쪽 위 작은 집 단추를 누르고 3초 안에 한 번 더 누름(아이가 실수로 나가지 않게 두 번). 소리·녹음이 멈추고 홈으로 갑니다.
 4. '읽어 주기' 탭(달 아이콘): 상호작용 없이 잠자리 동화를 읽어 줍니다. 화면을 꺼도 계속 재생(백그라운드 오디오는 이 기능에만 씀). 무음 스위치가 무음이어도 동화 소리가 납니다(오디오 세션 playback).

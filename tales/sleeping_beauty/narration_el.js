@@ -2,7 +2,7 @@
 Object.assign(NARRATION_CLIPS, {
  "왕과 왕비는 오래오래 아기를 기다렸어요. 드디어 예쁜 공주님이 태어났어요!": "audio/el/sleeping_beauty/nar_51a1b0db00.mp3",
  "온 나라 사람들을 불러 잔치를 열자!": "audio/el/sleeping_beauty/king_40b4ec8360.mp3",
- "아기는 까르르 웃었어요.": "audio/el/sleeping_beauty/nar_fda6f76300.mp3",
+ "아기 공주는 요람에서 새근새근 잠을 잤어요.": "audio/el/sleeping_beauty/nar_d25ec4fd82.mp3",
  "요정 일곱 명을 아기의 대모로 모셨어요. 금 접시도 일곱 개 놓았지요.": "audio/el/sleeping_beauty/nar_b69b584ccf.mp3",
  "그런데 저기, 요정이 한 명 더 왔어요!": "audio/el/sleeping_beauty/nar_4876eeedfd.mp3",
  "요정과 금 접시, 어느 쪽이 더 많아요? 더 많은 쪽을 톡 눌러요.": "audio/el/sleeping_beauty/nar_2cc58e835e.mp3",
@@ -22,7 +22,7 @@ Object.assign(NARRATION_CLIPS, {
  "사뿐사뿐 춤을 줄게.": "audio/el/sleeping_beauty/fgreen_583d8e48ff.mp3",
  "꾀꼬리 같은 노래를 줄게.": "audio/el/sleeping_beauty/fblue_f423117963.mp3",
  "피리 솜씨를 줄게.": "audio/el/sleeping_beauty/fpurple_b6d40be2f5.mp3",
- "아기는 쌔근쌔근 웃었어요.": "audio/el/sleeping_beauty/nar_61c3ffe262.mp3",
+ "아기 공주는 잠결에 살짝 웃었어요.": "audio/el/sleeping_beauty/nar_b552ad2690.mp3",
  "열여섯 살이 되면 물레 바늘에 찔려 영영 깨어나지 않는 깊은 잠에 빠질 거야.": "audio/el/sleeping_beauty/old_8bb5d3e5ee.mp3",
  "영영이 아니에요. 백 년이 지나면 깨어날 거예요. 그리고 왕자님이 올 거예요.": "audio/el/sleeping_beauty/young_a97bce16de.mp3",
  "온 나라의 물레를 모두 치워라!": "audio/el/sleeping_beauty/king_0dce895685.mp3",

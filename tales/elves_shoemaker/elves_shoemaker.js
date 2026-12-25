@@ -13,10 +13,10 @@
   const L = typeof ES_LINES !== 'undefined' ? ES_LINES : {};
   const artOK = {};
   /* 볼 크기로 맞춘 자세별 높이(구두장이 서기 225)와 그림 비율(ASP.txt, post_tale.py 2026-11-28). preload 가 실제 비율로 다시 덮는다 */
-  const HT0 = { es_c1_admire: 236, es_c1_leave: 236, es_c1_pay: 236, es_c1_stand: 236, es_c2_admire: 214, es_c2_pay: 214, es_c2_stand: 214, es_c3_admire: 228, es_c3_pay: 220, es_c3_stand: 220, es_ea_dress: 94, es_ea_dressed_dance: 94, es_ea_dressed_jump_chair: 82, es_ea_dressed_run_out: 94, es_ea_dressed_sing: 94, es_ea_dressed_smooth: 94, es_ea_dressed_stand: 94, es_ea_dressed_wave_back: 94, es_ea_hold_shoe_up: 104, es_ea_hop_table: 90, es_ea_joy_jump: 86, es_ea_look_side: 92, es_ea_run: 88, es_ea_sit_hammer: 76, es_ea_sit_hammer_b: 78, es_ea_sit_sew: 78, es_ea_sit_sew_b: 78, es_ea_stand: 94, es_ea_stand_puzzled: 94, es_ea_surprised: 94, es_eb_dress: 94, es_eb_dressed_dance: 94, es_eb_dressed_jump_chair: 84, es_eb_dressed_run_out: 94, es_eb_dressed_sing: 94, es_eb_dressed_smooth: 94, es_eb_dressed_stand: 94, es_eb_dressed_wave_back: 94, es_eb_hold_shoe_up: 102, es_eb_hop_table: 94, es_eb_joy_jump: 86, es_eb_look_side: 94, es_eb_run: 94, es_eb_sit_hammer: 86, es_eb_sit_hammer_b: 86, es_eb_sit_sew: 81, es_eb_sit_sew_b: 84, es_eb_stand: 94, es_eb_stand_puzzled: 94, es_eb_surprised: 94, es_sm_admire: 232, es_sm_coins: 225, es_sm_cut: 207, es_sm_cut_b: 207, es_sm_cut_small: 199, es_sm_greet: 225, es_sm_hammer: 225, es_sm_hammer_b: 225, es_sm_hide_full: 225, es_sm_hide_full_glad: 223, es_sm_hold_pair: 230, es_sm_inspect: 225, es_sm_place_gift: 225, es_sm_point_shelf: 225, es_sm_resolve: 232, es_sm_show_tiny: 232, es_sm_sigh: 225, es_sm_sit_ready: 225, es_sm_sleep: 124, es_sm_stand: 225, es_sm_surprised: 225, es_sm_talk: 225, es_sm_wave: 225, es_sm_wave_side: 225, es_sm_yawn: 225, es_wf_clap: 214, es_wf_clap_b: 214, es_wf_explain: 214, es_wf_hide_full: 214, es_wf_hide_full_glad: 213, es_wf_hold_cloth: 220, es_wf_hold_shirt: 220, es_wf_knit: 214, es_wf_light_candle: 214, es_wf_place_gift: 214, es_wf_sew: 204, es_wf_sew_b: 204, es_wf_shh: 214, es_wf_sleep: 90, es_wf_stand: 214, es_wf_suggest: 214, es_wf_surprised: 218, es_wf_wave: 218, es_wf_wave_side: 214, es_wf_worry: 214 };
-  const ASP = { es_c1_admire: 0.45, es_c1_face: 0.995, es_c1_leave: 0.5083, es_c1_pay: 0.575, es_c1_stand: 0.4083, es_c2_admire: 0.4617, es_c2_face: 0.9983, es_c2_pay: 0.545, es_c2_stand: 0.4133, es_c3_admire: 0.59, es_c3_face: 0.835, es_c3_pay: 0.6267, es_c3_stand: 0.5167, es_ea_dress: 0.5533, es_ea_dressed_dance: 0.715, es_ea_dressed_jump_chair: 0.9267, es_ea_dressed_run_out: 0.69, es_ea_dressed_sing: 0.7783, es_ea_dressed_smooth: 0.4717, es_ea_dressed_stand: 0.4533, es_ea_dressed_wave_back: 0.6133, es_ea_face: 1.0917, es_ea_hold_shoe_up: 0.52, es_ea_hop_table: 0.7017, es_ea_joy_jump: 0.7433, es_ea_look_side: 0.585, es_ea_run: 0.6583, es_ea_sit_hammer: 0.62, es_ea_sit_hammer_b: 0.6217, es_ea_sit_sew: 0.725, es_ea_sit_sew_b: 0.6617, es_ea_stand: 0.45, es_ea_stand_puzzled: 0.5017, es_ea_surprised: 0.48, es_eb_dress: 0.63, es_eb_dressed_dance: 0.7083, es_eb_dressed_jump_chair: 0.885, es_eb_dressed_run_out: 0.66, es_eb_dressed_sing: 0.76, es_eb_dressed_smooth: 0.6383, es_eb_dressed_stand: 0.6267, es_eb_dressed_wave_back: 0.67, es_eb_face: 1.4267, es_eb_hold_shoe_up: 0.575, es_eb_hop_table: 0.7767, es_eb_joy_jump: 0.7817, es_eb_look_side: 0.7017, es_eb_run: 0.7133, es_eb_sit_hammer: 0.7533, es_eb_sit_hammer_b: 0.7533, es_eb_sit_sew: 0.8067, es_eb_sit_sew_b: 0.8067, es_eb_stand: 0.6283, es_eb_stand_puzzled: 0.68, es_eb_surprised: 0.6617, es_fg_coat_rack: 0.5317, es_fg_fir_garland: 3.2143, es_fg_lasts_hanging: 1.26, es_prop_bed: 1.8405, es_prop_bench: 2.2613, es_prop_blanket: 3.01, es_prop_candle_off: 0.885, es_prop_candle_on: 0.84, es_prop_chair: 0.6467, es_prop_clock_12: 0.7967, es_prop_clock_9: 0.7967, es_prop_clock_day: 0.7967, es_prop_cloth_red: 2.4862, es_prop_cloth_white: 2.4862, es_prop_coat_green: 1.095, es_prop_coat_red: 1.095, es_prop_coin_pouch: 0.8267, es_prop_coins: 1.075, es_prop_door_day: 0.9317, es_prop_door_open: 0.9317, es_prop_face_happy: 0.8217, es_prop_face_sad: 0.82, es_prop_fir_branch: 1.8828, es_prop_footprints: 2.3377, es_prop_hammer: 1.8443, es_prop_knitting: 0.8, es_prop_leather_cut_1: 2.069, es_prop_leather_cut_many: 1.6423, es_prop_leather_sheet: 1.17, es_prop_leather_small: 1.24, es_prop_match: 2.6471, es_prop_needle_thread: 1.355, es_prop_pair_brown: 1.833, es_prop_rags: 1.676, es_prop_scissors: 1.7613, es_prop_shelf: 0.9083, es_prop_shirt_l: 1.0867, es_prop_shirt_m: 1.155, es_prop_shirt_s: 1.0933, es_prop_shoe_blue: 1.8109, es_prop_shoe_boot: 1.8145, es_prop_shoe_box: 1.3017, es_prop_shoe_brown: 1.8109, es_prop_shoe_green: 1.8145, es_prop_shoe_last: 1.8634, es_prop_shoe_last_small: 1.5957, es_prop_shoe_red: 1.8109, es_prop_sock_l: 0.9617, es_prop_sock_m: 0.9617, es_prop_sock_s: 0.9617, es_prop_sparkle: 0.8883, es_prop_stool: 1.0167, es_prop_table: 2.069, es_prop_tiny_pair: 1.6917, es_prop_trousers_blue: 0.9033, es_prop_trousers_slate: 1.245, es_prop_vest_red: 0.8317, es_prop_vest_yellow: 0.8517, es_prop_wreath: 0.9183, es_sm_admire: 0.4233, es_sm_coins: 0.515, es_sm_cut: 0.64, es_sm_cut_b: 0.64, es_sm_cut_small: 0.54, es_sm_face: 0.9867, es_sm_greet: 0.6233, es_sm_hammer: 0.535, es_sm_hammer_b: 0.53, es_sm_hide_full: 0.505, es_sm_hide_full_glad: 0.4767, es_sm_hold_pair: 0.645, es_sm_inspect: 0.4867, es_sm_place_gift: 0.6, es_sm_point_shelf: 0.5433, es_sm_resolve: 0.4833, es_sm_show_tiny: 0.4183, es_sm_sigh: 0.4467, es_sm_sit_ready: 0.5067, es_sm_sleep: 1.8367, es_sm_stand: 0.4233, es_sm_surprised: 0.64, es_sm_talk: 0.5667, es_sm_wave: 0.5183, es_sm_wave_side: 0.54, es_sm_yawn: 0.6083, es_wf_clap: 0.4217, es_wf_clap_b: 0.4217, es_wf_explain: 0.575, es_wf_face: 0.9733, es_wf_hide_full: 0.5133, es_wf_hide_full_glad: 0.5133, es_wf_hold_cloth: 0.4317, es_wf_hold_shirt: 0.42, es_wf_knit: 0.5067, es_wf_light_candle: 0.68, es_wf_place_gift: 0.685, es_wf_sew: 0.555, es_wf_sew_b: 0.5483, es_wf_shh: 0.425, es_wf_sleep: 2.1127, es_wf_stand: 0.425, es_wf_suggest: 0.4467, es_wf_surprised: 0.4283, es_wf_wave: 0.4967, es_wf_wave_side: 0.51, es_wf_worry: 0.4133 };
+  const HT0 = { es_c1_admire: 236, es_c1_leave: 236, es_c1_pay: 236, es_c1_stand: 236, es_c2_admire: 214, es_c2_pay: 214, es_c2_stand: 214, es_c3_admire: 228, es_c3_pay: 220, es_c3_stand: 220, es_ea_dress: 94, es_ea_dressed_dance: 94, es_ea_dressed_jump_chair: 82, es_ea_dressed_run_out: 94, es_ea_dressed_sing: 94, es_ea_dressed_smooth: 94, es_ea_dressed_stand: 94, es_ea_dressed_wave_back: 94, es_ea_hold_shoe_up: 104, es_ea_hop_table: 90, es_ea_joy_jump: 86, es_ea_look_side: 92, es_ea_run: 88, es_ea_sit_hammer: 76, es_ea_sit_hammer_b: 78, es_ea_sit_sew: 78, es_ea_sit_sew_b: 78, es_ea_stand: 94, es_ea_stand_puzzled: 94, es_ea_surprised: 94, es_eb_dress: 94, es_eb_dressed_dance: 94, es_eb_dressed_jump_chair: 84, es_eb_dressed_run_out: 94, es_eb_dressed_sing: 94, es_eb_dressed_smooth: 94, es_eb_dressed_stand: 94, es_eb_dressed_wave_back: 94, es_eb_hold_shoe_up: 102, es_eb_hop_table: 94, es_eb_joy_jump: 86, es_eb_look_side: 94, es_eb_run: 94, es_eb_sit_hammer: 86, es_eb_sit_hammer_b: 86, es_eb_sit_sew: 81, es_eb_sit_sew_b: 84, es_eb_stand: 94, es_eb_stand_puzzled: 94, es_eb_surprised: 94, es_sm_admire: 232, es_sm_coins: 225, es_sm_cut: 207, es_sm_cut_b: 207, es_sm_cut_small: 199, es_sm_greet: 225, es_sm_hammer: 225, es_sm_hammer_b: 225, es_sm_hide_full: 225, es_sm_hide_full_glad: 223, es_sm_hold_pair: 230, es_sm_inspect: 225, es_sm_place_gift: 225, es_sm_point_shelf: 225, es_sm_resolve: 232, es_sm_show_tiny: 232, es_sm_sigh: 225, es_sm_sit_ready: 225, es_sm_stand: 225, es_sm_surprised: 225, es_sm_talk: 225, es_sm_wave: 225, es_sm_wave_side: 225, es_sm_yawn: 225, es_wf_clap: 214, es_wf_clap_b: 214, es_wf_explain: 214, es_wf_hide_full: 214, es_wf_hide_full_glad: 213, es_wf_hold_cloth: 220, es_wf_hold_shirt: 220, es_wf_knit: 214, es_wf_light_candle: 214, es_wf_place_gift: 214, es_wf_sew: 204, es_wf_sew_b: 204, es_wf_shh: 214, es_wf_stand: 214, es_wf_suggest: 214, es_wf_surprised: 218, es_wf_wave: 218, es_wf_wave_side: 214, es_wf_worry: 214 };
+  const ASP = { es_c1_admire: 0.45, es_c1_face: 0.995, es_c1_leave: 0.5083, es_c1_pay: 0.575, es_c1_stand: 0.4083, es_c2_admire: 0.4617, es_c2_face: 0.9983, es_c2_pay: 0.545, es_c2_stand: 0.4133, es_c3_admire: 0.59, es_c3_face: 0.835, es_c3_pay: 0.6267, es_c3_stand: 0.5167, es_ea_dress: 0.5533, es_ea_dressed_dance: 0.715, es_ea_dressed_jump_chair: 0.9267, es_ea_dressed_run_out: 0.69, es_ea_dressed_sing: 0.7783, es_ea_dressed_smooth: 0.4717, es_ea_dressed_stand: 0.4533, es_ea_dressed_wave_back: 0.6133, es_ea_face: 1.0917, es_ea_hold_shoe_up: 0.52, es_ea_hop_table: 0.7017, es_ea_joy_jump: 0.7433, es_ea_look_side: 0.585, es_ea_run: 0.6583, es_ea_sit_hammer: 0.62, es_ea_sit_hammer_b: 0.6217, es_ea_sit_sew: 0.725, es_ea_sit_sew_b: 0.6617, es_ea_stand: 0.45, es_ea_stand_puzzled: 0.5017, es_ea_surprised: 0.48, es_eb_dress: 0.63, es_eb_dressed_dance: 0.7083, es_eb_dressed_jump_chair: 0.885, es_eb_dressed_run_out: 0.66, es_eb_dressed_sing: 0.76, es_eb_dressed_smooth: 0.6383, es_eb_dressed_stand: 0.6267, es_eb_dressed_wave_back: 0.67, es_eb_face: 1.4267, es_eb_hold_shoe_up: 0.575, es_eb_hop_table: 0.7767, es_eb_joy_jump: 0.7817, es_eb_look_side: 0.7017, es_eb_run: 0.7133, es_eb_sit_hammer: 0.7533, es_eb_sit_hammer_b: 0.7533, es_eb_sit_sew: 0.8067, es_eb_sit_sew_b: 0.8067, es_eb_stand: 0.6283, es_eb_stand_puzzled: 0.68, es_eb_surprised: 0.6617, es_fg_coat_rack: 0.5317, es_fg_fir_garland: 3.2143, es_fg_lasts_hanging: 1.26, es_prop_bench: 2.2613, es_prop_blanket: 3.01, es_prop_candle_off: 0.885, es_prop_candle_on: 0.84, es_prop_chair: 0.6467, es_prop_clock_12: 0.7967, es_prop_clock_9: 0.7967, es_prop_clock_day: 0.7967, es_prop_cloth_red: 2.4862, es_prop_cloth_white: 2.4862, es_prop_coat_green: 1.095, es_prop_coat_red: 1.095, es_prop_coin_pouch: 0.8267, es_prop_coins: 1.075, es_prop_door_day: 0.9317, es_prop_door_open: 0.9317, es_prop_face_happy: 0.8217, es_prop_face_sad: 0.82, es_prop_fir_branch: 1.8828, es_prop_footprints: 2.3377, es_prop_hammer: 1.8443, es_prop_knitting: 0.8, es_prop_leather_cut_1: 2.069, es_prop_leather_cut_many: 1.6423, es_prop_leather_sheet: 1.17, es_prop_leather_small: 1.24, es_prop_match: 2.6471, es_prop_needle_thread: 1.355, es_prop_pair_brown: 1.833, es_prop_rags: 1.676, es_prop_scissors: 1.7613, es_prop_shelf: 0.9083, es_prop_shirt_l: 1.0867, es_prop_shirt_m: 1.155, es_prop_shirt_s: 1.0933, es_prop_shoe_blue: 1.8109, es_prop_shoe_boot: 1.8145, es_prop_shoe_box: 1.3017, es_prop_shoe_brown: 1.8109, es_prop_shoe_green: 1.8145, es_prop_shoe_last: 1.8634, es_prop_shoe_last_small: 1.5957, es_prop_shoe_red: 1.8109, es_prop_sock_l: 0.9617, es_prop_sock_m: 0.9617, es_prop_sock_s: 0.9617, es_prop_sparkle: 0.8883, es_prop_stool: 1.0167, es_prop_table: 2.069, es_prop_tiny_pair: 1.6917, es_prop_trousers_blue: 0.9033, es_prop_trousers_slate: 1.245, es_prop_vest_red: 0.8317, es_prop_vest_yellow: 0.8517, es_prop_wreath: 0.9183, es_sm_admire: 0.4233, es_sm_coins: 0.515, es_sm_cut: 0.64, es_sm_cut_b: 0.64, es_sm_cut_small: 0.54, es_sm_face: 0.9867, es_sm_greet: 0.6233, es_sm_hammer: 0.535, es_sm_hammer_b: 0.53, es_sm_hide_full: 0.505, es_sm_hide_full_glad: 0.4767, es_sm_hold_pair: 0.645, es_sm_inspect: 0.4867, es_sm_place_gift: 0.6, es_sm_point_shelf: 0.5433, es_sm_resolve: 0.4833, es_sm_show_tiny: 0.4183, es_sm_sigh: 0.4467, es_sm_sit_ready: 0.5067, es_sm_stand: 0.4233, es_sm_surprised: 0.64, es_sm_talk: 0.5667, es_sm_wave: 0.5183, es_sm_wave_side: 0.54, es_sm_yawn: 0.6083, es_wf_clap: 0.4217, es_wf_clap_b: 0.4217, es_wf_explain: 0.575, es_wf_face: 0.9733, es_wf_hide_full: 0.5133, es_wf_hide_full_glad: 0.5133, es_wf_hold_cloth: 0.4317, es_wf_hold_shirt: 0.42, es_wf_knit: 0.5067, es_wf_light_candle: 0.68, es_wf_place_gift: 0.685, es_wf_sew: 0.555, es_wf_sew_b: 0.5483, es_wf_shh: 0.425, es_wf_stand: 0.425, es_wf_suggest: 0.4467, es_wf_surprised: 0.4283, es_wf_wave: 0.4967, es_wf_wave_side: 0.51, es_wf_worry: 0.4133 };
   const HT = Object.assign({}, HT0, {
-    es_prop_table: 135, es_prop_stool: 62, es_prop_chair: 125, es_prop_bench: 62, es_prop_bed: 130, es_prop_shelf: 215,
+    es_prop_table: 135, es_prop_stool: 62, es_prop_chair: 125, es_prop_bench: 62, es_prop_shelf: 215,
     es_prop_leather_sheet: 52, es_prop_leather_cut_1: 30, es_prop_leather_cut_many: 46, es_prop_leather_small: 26,
     es_prop_shoe_brown: 28, es_prop_pair_brown: 30, es_prop_shoe_red: 28, es_prop_shoe_blue: 28, es_prop_shoe_green: 28, es_prop_shoe_boot: 28,
     es_prop_shoe_box: 40, es_prop_coin_pouch: 42, es_prop_coins: 26, es_prop_candle_off: 66, es_prop_candle_on: 70, es_prop_match: 14,
@@ -27,16 +27,16 @@
     es_prop_rags: 30, es_prop_face_happy: 96, es_prop_face_sad: 96, es_prop_door_open: 300, es_prop_door_day: 300, es_prop_wreath: 70, es_prop_fir_branch: 54,
     es_prop_sparkle: 60, es_prop_footprints: 34, es_fg_coat_rack: 290, es_fg_lasts_hanging: 92, es_fg_fir_garland: 110,
   });
-  /* 보는 쪽(그림을 보고 정함, 2026-11-28). 정면은 방향을 못 바꾼다. 손에 든 소품이 있는 자세는 뒤집지 않는다(PLAN §3-3) */
+  /* 보는 쪽(그림을 보고 정함, 2026-11-28). 실제 정면 자세만 front. 일을 할 때도 손과 시선이 탁자 쪽으로 향하게 한다 */
   const NAT = {
-    es_sm_stand: 'front', es_sm_sigh: 'front', es_sm_cut: 'front', es_sm_cut_b: 'front', es_sm_yawn: 'front', es_sm_sit_ready: 'right', es_sm_surprised: 'front', es_sm_inspect: 'right',
-    es_sm_admire: 'front', es_sm_greet: 'left', es_sm_coins: 'right', es_sm_point_shelf: 'right', es_sm_hold_pair: 'front', es_sm_talk: 'left', es_sm_hide_full: 'left', es_sm_hide_full_glad: 'left',
-    es_sm_resolve: 'left', es_sm_cut_small: 'front', es_sm_hammer: 'front', es_sm_hammer_b: 'front', es_sm_show_tiny: 'front', es_sm_place_gift: 'left', es_sm_wave_side: 'left', es_sm_wave: 'front',
-    es_wf_stand: 'front', es_wf_worry: 'right', es_wf_surprised: 'front', es_wf_clap: 'front', es_wf_clap_b: 'front', es_wf_suggest: 'right', es_wf_light_candle: 'right', es_wf_shh: 'left',
-    es_wf_hide_full: 'left', es_wf_hide_full_glad: 'left', es_wf_explain: 'right', es_wf_hold_cloth: 'front', es_wf_sew: 'front', es_wf_sew_b: 'front', es_wf_knit: 'front', es_wf_hold_shirt: 'front',
+    es_sm_stand: 'right', es_sm_sigh: 'right', es_sm_cut: 'right', es_sm_cut_b: 'right', es_sm_yawn: 'right', es_sm_sit_ready: 'right', es_sm_surprised: 'right', es_sm_inspect: 'right',
+    es_sm_admire: 'right', es_sm_greet: 'left', es_sm_coins: 'right', es_sm_point_shelf: 'right', es_sm_hold_pair: 'front', es_sm_talk: 'left', es_sm_hide_full: 'left', es_sm_hide_full_glad: 'left',
+    es_sm_resolve: 'left', es_sm_cut_small: 'right', es_sm_hammer: 'right', es_sm_hammer_b: 'right', es_sm_show_tiny: 'front', es_sm_place_gift: 'left', es_sm_wave_side: 'left', es_sm_wave: 'front',
+    es_wf_stand: 'left', es_wf_worry: 'right', es_wf_surprised: 'left', es_wf_clap: 'left', es_wf_clap_b: 'left', es_wf_suggest: 'right', es_wf_light_candle: 'right', es_wf_shh: 'left',
+    es_wf_hide_full: 'left', es_wf_hide_full_glad: 'left', es_wf_explain: 'right', es_wf_hold_cloth: 'left', es_wf_sew: 'left', es_wf_sew_b: 'left', es_wf_knit: 'left', es_wf_hold_shirt: 'left',
     es_wf_place_gift: 'left', es_wf_wave_side: 'left', es_wf_wave: 'front',
-    es_ea_stand: 'front', es_ea_run: 'right', es_ea_hop_table: 'right', es_ea_look_side: 'right', es_ea_dressed_jump_chair: 'right', es_ea_dressed_run_out: 'left',
-    es_eb_stand: 'front', es_eb_run: 'left', es_eb_hop_table: 'right', es_eb_look_side: 'left', es_eb_dressed_jump_chair: 'right', es_eb_dressed_run_out: 'left',
+    es_ea_stand: 'front', es_ea_run: 'right', es_ea_hop_table: 'right', es_ea_look_side: 'right', es_ea_dressed_jump_chair: 'right', es_ea_dressed_run_out: 'right',
+    es_eb_stand: 'front', es_eb_run: 'right', es_eb_hop_table: 'right', es_eb_look_side: 'left', es_eb_dressed_jump_chair: 'right', es_eb_dressed_run_out: 'right',
     es_c1_stand: 'right', es_c1_admire: 'right', es_c1_pay: 'right', es_c1_leave: 'left', es_c2_stand: 'right', es_c2_admire: 'right', es_c2_pay: 'right',
     es_c3_stand: 'right', es_c3_admire: 'right', es_c3_pay: 'right',
   };
@@ -218,7 +218,7 @@
     const SFX = ['el_es_bells_ring', 'el_es_candle_snuff', 'el_es_chair_hop', 'el_es_clock_midnight', 'el_es_coins_clink', 'el_es_door_creak', 'el_es_door_snow_open', 'el_es_dress_rustle',
       'el_es_elves_harp', 'el_es_elves_run', 'el_es_gift_tok', 'el_es_hammer_tiny', 'el_es_hide_pizz', 'el_es_joy_glock', 'el_es_knit_clicks', 'el_es_match_strike', 'el_es_morning_harp',
       'el_es_oh_whistle_up', 'el_es_puzzled_violin', 'el_es_resolve_triangle', 'el_es_scissors_leather', 'el_es_sew_rhythm', 'el_es_shelf_xylo_up', 'el_es_shoe_fly', 'el_es_shop_bell',
-      'el_es_size_ding', 'el_es_sleep_pizz', 'el_es_snow_door_wind', 'el_es_spring_hop', 'el_es_stitch_tick', 'el_es_surprise_boing', 'el_es_tambourine_dance', 'el_es_tiny_footsteps_away',
+      'el_es_size_ding', 'el_es_snow_door_wind', 'el_es_spring_hop', 'el_es_stitch_tick', 'el_es_surprise_boing', 'el_es_tambourine_dance', 'el_es_tiny_footsteps_away',
       'el_es_window_glow', 'el_es_xylo_three', 'el_es_yawn_slide', 'xm_boop_soft', 'xm_ding_bell', 'xm_star_twinkle', 'xm_triangle_ta_da', 'xm_pizz_tiptoe', 'xm_whistle_slide_up',
       'xm_whistle_slide_down', 'xm_harp_gliss_up', 'xm_snow_wind_soft', 'xm_woodblock_tok', 'xm_woodblock_tok3', 'xm_xylo_up_swirl', 'xm_xylo_down3', 'xm_boing_cartoon', 'xm_wind_chime_snow', 'xm_cymbal_tap', 'xm_bells_fade_away', 'paper_turn'];
     try { AudioFX.preloadSfx(SFX); } catch (e) { /* 소리 없이 */ }
@@ -249,8 +249,7 @@
     const ELF = ['stand', 'run', 'hop_table', 'sit_sew', 'sit_sew_b', 'sit_hammer', 'sit_hammer_b', 'hold_shoe_up', 'stand_puzzled', 'look_side', 'surprised', 'joy_jump', 'dress', 'dressed_stand', 'dressed_smooth', 'dressed_sing', 'dressed_dance', 'dressed_jump_chair', 'dressed_run_out', 'dressed_wave_back'];
     const ea = mk(T, pz('ea', ELF)), eb = mk(T, pz('eb', ELF));
     const c1 = mk(T, pz('c1', ['stand', 'admire', 'pay', 'leave'])), c2 = mk(T, pz('c2', ['stand', 'admire', 'pay'])), c3 = mk(T, pz('c3', ['stand', 'admire', 'pay']));
-    const sleepers = { sm: mk(T, { s: 'es_sm_sleep' }), wf: mk(T, { s: 'es_wf_sleep' }) };
-    const ALL = [sm, wf, ea, eb, c1, c2, c3, sleepers.sm, sleepers.wf];
+    const ALL = [sm, wf, ea, eb, c1, c2, c3];
     [sm, wf, c1, c2, c3].forEach(a => { a.gait = 'walk'; });   // 사람은 종이 인형 걸음(엔진 GSAP), 요정은 통통 뛰기를 동화가 준다
     [ea, eb].forEach(a => { a.gait = false; });
     const FA = k => '../../assets/v3w/es_' + k + '_face.webp';
@@ -330,6 +329,14 @@
        자리는 사진으로 맞춤(옷걸이 가운데에서 70 왼쪽). 높이는 얼굴 폭을 재서 서기와 같게(구두장이 225, 아내 214) */
     const hideX = a => { const [r1, r2] = RACK(); return a === sm ? r2 - 70 : r1 - 70; };
     const hideAt = (a, k) => { return put(T, a, hideX(a), FL + (a === sm ? 40 : 38), { look: k, to: 'left' }); };   // 왼쪽(요정이 일하는 탁자 쪽)을 본다
+    // 옷걸이 쪽으로 걸어가는 동안은 오른쪽, 도착한 뒤에만 왼쪽 작업대를 엿본다.
+    const hideBehindCoats = async (wifeMs, makerMs) => {
+      await Promise.all([[wf, wifeMs], [sm, makerMs]].map(async ([a, ms]) => {
+        a.look('stand', 'right');
+        await a.move(hideX(a), FL + (a === sm ? 40 : 38), ms);
+        hideAt(a, 'hide_full');
+      }));
+    };
     const sparkle = (x, y, s = 70) => { const g = stand(T, T.fx, 'es_prop_sparkle', x, y, s); g.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1.1)', offset: .5 }, { opacity: 0, transform: 'scale(1)' }], { duration: 900, fill: 'forwards' }); g.style.transformBox = 'fill-box'; g.style.transformOrigin = 'center'; setTimeout(() => g.remove(), 1000); };
     /* 눈송이(코드 파티클): 창 안에서만 */
     function snow() {
@@ -378,13 +385,12 @@
     async function s1() {
       room('es_bg_shop_evening', { tint: .14, clock: 9, shelf: 0 });
       snow();
-      S.bed = stand(T, S.back, 'es_prop_bed', 860, FL + 10);
       S.leather = onTop('es_prop_leather_sheet', TX() - 40);
       candle(TX() + 90, true);
       S.stool = stand(T, S.back, 'es_prop_stool', TX() - 70, FL + 22);
       put(T, sm, 440, FL + 30, { look: 'sigh', to: 'left' });
       put(T, wf, 250, FL + 26, { look: 'worry', to: 'right' });
-      see([wf, sm, S.candleX + 30], null, 0);   // 세로: 아내·구두장이·탁자·촛불(침대는 잠잘 때 보인다)
+      see([wf, sm, S.candleX + 30], null, 0);   // 세로: 아내·구두장이·탁자·촛불
       await T.curtain(true);
       music('wish', .2);
       await say('N1');
@@ -397,19 +403,15 @@
       await sayN3;
       sm.look('yawn'); cue('el_es_yawn_slide', .45);
       await say('S2');
-      /* 촛불 끄고 잠 */
+      /* 두 사람이 물러나면 잘라 둔 가죽만 남은 탁자에서 아침으로 넘긴다. */
       cue('el_es_candle_snuff', .5); candle(TX() + 90, false);
       S.tint.animate([{ opacity: .14 }, { opacity: .38 }], { duration: 900, fill: 'forwards' });
       musDip(30, .35);
-      await sleep(500);
+      for (const a of [sm, wf]) a.pos.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 800, fill: 'forwards' });
+      see([TX() - 40, S.candleX], null, 900);
+      await sleep(850);
       [sm, wf].forEach(hide);
-      const bx = 860;
-      put(T, sleepers.wf, bx + 40, FL - 66, { look: 's', to: 'left' });   // 아내는 뒤(위)에, 구두장이는 앞에. 둘 다 머리 왼쪽
-      put(T, sleepers.sm, bx - 15, FL - 26, { look: 's', to: 'left' });
-      [sleepers.wf, sleepers.sm].forEach(a => fadeIn(a.pos, 600));
-      see([sleepers.wf, sleepers.sm], null, 1300);   // 세로: 침대 쪽으로
-      cue('el_es_sleep_pizz', .45);
-      await say('N4', 1200);
+      await say('N4');
     }
 
     /* ================= 2. 아침의 구두 ================= */
@@ -433,9 +435,9 @@
       sm.look('inspect', 'right'); S.pair.remove(); S.pair = onTop('es_prop_shoe_brown', TX() + 10);
       cue('el_es_xylo_three', .45);
       await say('N7');
-      sm.look('admire'); S.pair.remove(); cue('xm_star_twinkle', .4);
+      sm.look('admire', 'left'); S.pair.remove(); cue('xm_star_twinkle', .4);
       await say('S4');
-      wf.look('surprised'); wf.hop(8, 300);
+      wf.look('surprised', 'right'); wf.hop(8, 300);
       await say('W1', 900);
     }
 
@@ -460,22 +462,23 @@
       await say('C1');
       c1.look('pay', 'right');
       await say('C2');
+      // 손님이 돈을 건넨 뒤 바로 상자를 안고 문 쪽으로 떠난다.
+      c1.look('leave', 'left');
+      const leaving = c1.move(-120, FL + 34, 1600).then(() => hide(c1));
+      await sleep(300);
       cue('el_es_coins_clink', .5); sm.look('coins', 'right');
       S.coins = stand(T, T.fx, 'es_prop_coins', sm.x + 55, FL - 120); fadeIn(S.coins);
-      await say('N9');
+      await Promise.all([leaving, say('N9')]);
       S.coins.remove();
       wf.look('clap'); alt(wf, 'clap', 'clap_b', 6, 260);
-      see([sm, wf], [c1], 1000);   // 세로: 손뼉 치는 아내 쪽으로
+      see([sm, wf], null, 1000);   // 세로: 손뼉 치는 아내 쪽으로
       await say('S5');
-      /* 손님이 구두 상자를 안고 나간다 → 저녁 */
-      c1.look('leave', 'left');
-      await c1.move(-120, FL + 34, 1400);
-      hide(c1); S.door.remove();
+      S.door.remove();
       S.tint.setAttribute('fill', '#2A2040');
       S.tint.animate([{ opacity: 0 }, { opacity: .22 }], { duration: 1200, fill: 'forwards' });
       S.cut = onTop('es_prop_leather_cut_many', TX() - 20); fadeIn(S.cut);
       wf.look('stand', 'left');
-      sm.look('cut');
+      sm.look('cut', 'left');
       see([TX() - 60, sm], [wf], 1000);   // 세로: 탁자 위 가죽과 자르는 구두장이
       const n10 = say('N10');
       await alt(sm, 'cut', 'cut_b', 6, 380, null, 'el_es_scissors_leather');
@@ -503,6 +506,7 @@
         c.look('admire', 'right'); cue('el_es_oh_whistle_up', .4);
         await say(k, 300);
         c.look('pay', 'right'); cue('el_es_coins_clink', .45); await sleep(700);
+        c.look('stand', 'left');
         await c.move(-120, FL + 34, 1100); hide(c);
       }
       sm.look('stand', 'right'); wf.look('clap');
@@ -562,11 +566,11 @@
       await T.sceneCard(tr('오늘 밤은 지켜보자'), () => {
         room('es_bg_shop_evening', { tint: .16, clock: 9, shelf: 9, xmas: true, racks: true });
         snow();
-        S.cut = onTop('es_prop_leather_cut_many', TX() - 50);
-        candle(TX() - 110, false);
+        S.cut = onTop('es_prop_leather_cut_many', TX());
+        candle(TX() - 90, false);
         put(T, sm, 560, FL + 30, { look: 'cut', to: 'left' });
-        put(T, wf, 330, FL + 22, { look: 'stand', to: 'right' });
-        see([wf, sm, S.candleX], null, 0);   // 세로: 아내·촛불(누를 것)·구두장이
+        put(T, wf, S.candleX - 110, FL + 22, { look: 'stand', to: 'right' });
+        see([wf, sm, [S.candleX - 48, S.candleX + 48]], null, 0);   // 세로: 아내·촛불(누를 것)·구두장이
       });
       music('noel', .2);
       cue('xm_snow_wind_soft', .3);
@@ -587,18 +591,21 @@
         candle(S.candleX, true); cue('xm_star_twinkle', .45);
         S.tint.animate([{ opacity: .16 }, { opacity: .3 }], { duration: 900, fill: 'forwards' });
       };
-      if (RD) { await lightUp(); await say('R2'); }
-      else { await askTap('A3', cz); await lightUp(); }
+      if (!RD) {
+        cz.appendChild(S.candle);   // 투명한 판과 촛대가 함께 들썩인다.
+        await askTap('A3', cz);
+      }
+      await lightUp();
       cz.remove();
+      if (RD) await say('R2');
       /* 둘이 옷 뒤로 숨는다 */
-      wf.look('shh', 'left'); await sleep(300);
+      wf.look('shh', 'right'); await sleep(300);
       cue('el_es_hide_pizz', .45);
       const [r1, r2] = RACK();
       const n18 = say('N18');
       /* 세로: '촛불이 환해졌어요'까지는 켜진 촛불을 보이고, 그다음 숨는 옷걸이 쪽으로 따라간다(촛불 → 숨은 부부 차례) */
       if (P()) sleep(550).then(() => see([at(hideX(wf), 'es_wf_hide_full'), at(hideX(sm), 'es_sm_hide_full')], [[r1 - 77, r1 + 77]], 1400));
-      await Promise.all([wf.move(hideX(wf), FL + 38, 1500), sm.move(hideX(sm), FL + 40, 1700)]);
-      hideAt(wf, 'hide_full'); hideAt(sm, 'hide_full');
+      await hideBehindCoats(1500, 1700);
       await n18;
       await say('W3', 900);
     }
@@ -792,10 +799,8 @@
       cue('el_es_hide_pizz', .45);
       const [r1, r2] = RACK();
       const n29 = say('N29');
-      wf.look('stand', 'right'); sm.look('stand', 'right');
       if (P()) sleep(700).then(() => see([at(hideX(wf), 'es_wf_hide_full'), at(hideX(sm), 'es_sm_hide_full')], [S.candleX], 1400));   // 세로: 켜진 촛불 → 숨는 옷걸이 쪽
-      await Promise.all([wf.move(hideX(wf), FL + 38, 1700), sm.move(hideX(sm), FL + 40, 1200)]);
-      hideAt(wf, 'hide_full'); hideAt(sm, 'hide_full');
+      await hideBehindCoats(1700, 1200);
       await n29;
       await sleep(700);
     }

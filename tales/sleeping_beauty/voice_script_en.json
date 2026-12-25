@@ -40,13 +40,13 @@
    ]
   },
   {
-   "text": "아기는 까르르 웃었어요.",
-   "en": "The baby giggled, tee-hee!",
+   "text": "아기 공주는 요람에서 새근새근 잠을 잤어요.",
+   "en": "The baby princess slept soundly in her cradle.",
    "segs": [
     [
      "nar",
-     "The baby giggled, tee-hee!",
-     "happy"
+     "The baby princess slept soundly in her cradle.",
+     null
     ]
    ]
   },
@@ -260,7 +260,7 @@
    ]
   },
   {
-   "text": "아기는 쌔근쌔근 웃었어요.",
+   "text": "아기 공주는 잠결에 살짝 웃었어요.",
    "en": "The baby smiled softly in her sleep.",
    "segs": [
     [

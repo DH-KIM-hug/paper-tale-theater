@@ -422,12 +422,11 @@ const NARRATION_CLIPS = {
  "빨간 암탉": "audio/el/home/nar_4f86c1ac2d.mp3",
  "크리스마스": "audio/el/home/nar_106e049cf3.mp3",
  "호두까기 인형": "audio/el/home/nar_14717eec0c.mp3",
- "크리스마스 전날 밤": "audio/el/home/nar_b7aa5806bc.mp3",
  "진저브레드맨": "audio/el/home/nar_94ebb5fb8a.mp3",
  "구두장이와 요정": "audio/el/home/nar_13d52782e3.mp3",
  "클라라(만세)": "audio/el/home/nar_26ef842547.mp3",
- "드로셀마이어 대부": "audio/el/home/nar_95d0f4e4cd.mp3",
- "프리츠 오빠": "audio/el/home/nar_071cd6cd6a.mp3",
+ "삼촌": "audio/el/home/nar_861e9b623e.mp3",
+ "갈색 생쥐": "audio/el/home/nar_9dae1fb057.mp3",
  "생쥐 왕": "audio/el/home/nar_aa0c09cb17.mp3",
  "클라라(손수건 매기)": "audio/el/home/nar_f36007ff39.mp3",
  "장난감 병정": "audio/el/home/nar_720c95c9a9.mp3",
@@ -2438,10 +2437,6 @@ const NARRATION_CLIPS_EN = {
   "t": "The Nutcracker",
   "c": "audio/el/home/en/nar_31425ebd36.mp3"
  },
- "크리스마스 전날 밤": {
-  "t": "The Night Before Christmas",
-  "c": "audio/el/home/en/nar_208665b3e0.mp3"
- },
  "진저브레드맨": {
   "t": "The Gingerbread Man",
   "c": "audio/el/home/en/nar_1374c28e4f.mp3"
@@ -2458,13 +2453,13 @@ const NARRATION_CLIPS_EN = {
   "t": "Nutcracker",
   "c": "audio/el/home/en/nar_34bcdb0dce.mp3"
  },
- "Godfather Drosselmeyer": {
-  "t": "Godfather Drosselmeyer",
-  "c": "audio/el/home/en/nar_edb962cfa3.mp3"
+ "Uncle": {
+  "t": "Uncle",
+  "c": "audio/el/home/en/nar_74a9e935ad.mp3"
  },
- "Fritz": {
-  "t": "Fritz",
-  "c": "audio/el/home/en/nar_fea01c5abd.mp3"
+ "Brown mouse": {
+  "t": "Brown mouse",
+  "c": "audio/el/home/en/nar_11d221d469.mp3"
  },
  "Mouse King": {
   "t": "Mouse King",

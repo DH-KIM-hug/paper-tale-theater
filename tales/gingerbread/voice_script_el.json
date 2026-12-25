@@ -1,5 +1,5 @@
 {
- "notes": "진저브레드맨 녹음 대본(2026-11-28 코드와 함께, mk_script.py 가 만든다). ElevenLabs 만, 모델 eleven_v4, 영어는 앱에서 0.9배. 목소리(audio/el/audition/choices.json 배정 원칙): nar=Annie, man=Sparkles, granny=Huelyn, grandpa=Namchun, thresha=Eric, threshb=Laura, mowa=Chaemong, mowb=Liam, cow=Haemi, pig=Austin, fox=Callum. 반복 구절 RUN 은 한 클립을 장면 4~9 여섯 번 재사용(같은 글자 = 같은 클립). 누적 구절 5줄(S5-3, S6-3, S7-3, S8-3, S9-3)은 길이가 달라 따로 녹음. 합창(S5-2 탈곡 둘, S6-2 풀 베는 둘)은 extra 에 사람마다 따로 녹음해 mix_chorus_el.py 로 겹친 뒤 chorus 의 문장 키로 NARRATION_CLIPS 에 넣는다. S10-5~7(조금, 반, 다 없어졌어)은 보통 크기로 녹음하고 화면에서 말풍선을 점점 작게 한다. 녹음 전 세 크리스마스 편 내레이터 voice_id 가 서로 다른지 확인.",
+ "notes": "진저브레드맨 녹음 대본(2026-11-28 코드와 함께, mk_script.py 가 만든다). ElevenLabs 만, 모델 eleven_v4, 영어는 앱에서 0.9배. 목소리(audio/el/audition/choices.json 배정 원칙): nar=Annie, man=Sparkles, granny=Huelyn, grandpa=Namchun, thresha=Eric, threshb=Laura, mowa=Chaemong, mowb=Liam, cow=Haemi, pig=Austin, fox=Mithi. 반복 구절 RUN 은 한 클립을 장면 4~9 여섯 번 재사용(같은 글자 = 같은 클립). 누적 구절 5줄(S5-3, S6-3, S7-3, S8-3, S9-3)은 길이가 달라 따로 녹음. 합창(S5-2 탈곡 둘, S6-2 풀 베는 둘)은 extra 에 사람마다 따로 녹음해 mix_chorus_el.py 로 겹친 뒤 chorus 의 문장 키로 NARRATION_CLIPS 에 넣는다. S10-5~7(조금, 반, 다 없어졌어)은 보통 크기로 녹음하고 화면에서 말풍선을 점점 작게 한다. 녹음 전 세 크리스마스 편 내레이터 voice_id 가 서로 다른지 확인.",
  "voices": {
   "nar": "Lb7qkOn5hF8p7qfCDH8q",
   "man": "tapn1QwocNXk3viVSowa",
@@ -11,7 +11,7 @@
   "mowb": "TX3LPaxmHKxFdv7VOQHJ",
   "cow": "ZjAPD4f11zlnEnZpKDgo",
   "pig": "4tLzQecqf3Jg3zct76Fm",
-  "fox": "N2lVS1w4EtoT3dr4eOWO"
+  "fox": "MIl0Flub6Sc9KSkX2A42"
  },
  "lines": [
   {
@@ -637,7 +637,8 @@
     [
      "fox",
      "흐음, 세상에서 네가 가장 빠르다고?",
-     "tonedown"
+     "tonedown",
+     "[playful young girl, teasing, curious]"
     ]
    ]
   },
@@ -659,7 +660,8 @@
     [
      "fox",
      "그래? 한번 보자.",
-     "tonedown"
+     "tonedown",
+     "[young girl, quietly confident, playful]"
     ]
    ]
   },
@@ -714,7 +716,8 @@
     [
      "fox",
      "잡았다!",
-     "happy"
+     "happy",
+     "[playful young girl, delighted]"
     ]
    ]
   },
@@ -769,7 +772,8 @@
     [
      "fox",
      "음, 달콤한 생강 맛이구나.",
-     "tonedown"
+     "tonedown",
+     "[young girl, soft, satisfied smile]"
     ]
    ]
   },

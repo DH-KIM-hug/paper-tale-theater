@@ -552,7 +552,12 @@
        숲속 통나무집 곡(el_goldilocks_bgm: 기타·리코더·바순·피치카토)이 시작 음악(intro_cozy) 뒤에 깔려 끝까지 되풀이한다. 자장가 가락 동안 비켜 주고, 끝 노래 〈곰 세 마리〉·끝 음악 앞에서 끈다.
        내레이션 동안 엔진이 낮추고(DUCK), 읽어 주기는 더 작게. 다른 음악(클래식·대금·노래) 동안은 dip 으로 비켜 주고, 끝 음악에서 끈다 */
     const bgmRd = () => { try { return !!T.reading(); } catch (e) { return false; } };
-    try { AudioFX.preloadMusic(['el_goldilocks_bgm']); AudioFX.preloadSfx(['el_hot', 'el_shiver', 'el_snore', 'giggle_xylo']); } catch (e) { /* 무시 */ }
+    const LULLABY = 'el_goldilocks_lullaby';
+    // 브람스 자장가 첫 네 마디. 놀이에서는 두 번째 긴 솔의 여운에서 잠시 멈춘다.
+    const THEME = { offset: 0, dur: 8.8, fade: .45 };
+    const OPENING = { offset: 0, dur: 4.14, fade: .34 };
+    const ANSWER = { offset: 3.88, dur: 4.92, fade: .45 };
+    try { AudioFX.preloadMusic(['el_goldilocks_bgm', LULLABY]); AudioFX.preloadSfx(['el_hot', 'el_shiver', 'el_snore', 'giggle_xylo']); } catch (e) { /* 무시 */ }
     const BGM_VOL = () => (bgmRd() ? 0.21 : 0.26);
     let bgmTok = 0, bgmName = '', bgmDone = false, introDone = false;
     const bgm = (n = 'el_goldilocks_bgm') => { if (bgmDone) return; try { bgmName = n; const tok = ++bgmTok; let k = 0; // 아직 못 불러왔으면 1초마다 다시(최대 12번)
@@ -563,8 +568,17 @@
     const bgmOff = (f = 2) => { bgmDone = true; bgmTok++; try { AudioFX.stopBgm(f); } catch (e) { /* 무시 */ } };
     const elfx = (n, v, alt) => { try { if (bgmRd()) v *= .8; if (AudioFX.sfx(n, v)) return true; } catch (e) { /* 무시 */ } if (alt) try { alt(); } catch (e) { /* 무시 */ } return false; };
     const afterIntro = () => { if (introDone) return; introDone = true; bgm(); }; // 시작 음악이 끝나면 한 번
-    { /* 엔진 가락(자장가·따라 연주) 동안 배경 음악은 비켜 준다 */
-      ['playMelody', 'holdMelody', 'followMelody'].forEach(k => { const f0 = T[k]; if (typeof f0 !== 'function' || f0.__bgm) return; const f = function (...a) { bgmDip(0); const p = f0.apply(this, a); Promise.resolve(p).then(bgmUp, bgmUp); return p; }; f.__bgm = 1; T[k] = f; });
+    // Eleven Music 녹음에 맞춰 음표와 표정만 바꾼다. 첫 박자 앞에는 0.28초 여백이 있다.
+    async function lullaby(section, onBeat) {
+      const h = AudioFX.music(LULLABY, { ...section, vol: bgmRd() ? .34 : .64 });
+      if (!h) return;
+      const timers = [];
+      if (onBeat) {
+        for (let i = 0; i < 6; i++) {
+          timers.push(setTimeout(() => onBeat(i), 280 + i * 650));
+        }
+      }
+      try { await h.done; } finally { timers.forEach(clearTimeout); }
     }
     /* 시작 음악 (2026-10-28): 첫 장면 시작에 12초 깔고, 첫 장면 전환에서 끈다. 읽어 주기는 음량 .25 */
     const intro = (() => {
@@ -1024,6 +1038,11 @@
     };
     READ_ACTS.bear = (k, verb, ...rest) => rBear(k, verb, rest.join(':'));
     Object.assign(READ_ACTS, {
+      async lullaby() {
+        if (rInst()) return;
+        bgmDip(0);
+        try { await lullaby(THEME); } finally { bgmUp(); }
+      },
       bowls: (verb, n) => {
         if (verb === 'steam') {
           if (rs.tag === 'kitchen2' && +n === 1) { const k = Math.floor(rs.steams.length * 2 / 3); rs.steams.splice(0, k).forEach(s => s.animate([{ opacity: .9 }, { opacity: 0 }], { duration: 600, fill: 'forwards' })); AudioFX.sfx('whoosh', .3); }
@@ -1181,7 +1200,13 @@
       finale: () => { finaleMusic(); return null; }, // 끝 음악(2026-10-31). 놀이판은 끝 노래 〈곰 세 마리〉 녹음이 있어 따로 넣지 않음
     });
     if (T.reading()) intro.go(300); // 시작 음악 (읽어 주기)
-    if (T.reading()) { const rr = await T.readPlay(READ_ACTS).finally(() => bgmOff(3)); await finaleWait(); stopAmb(); return rr; } // 끝 음악이 끝날 때까지 기다림(화면을 꺼도 계속)
+    if (T.reading()) {
+      const verbTimeoutMs = { lullaby: THEME.dur * 1000 + 1200 };
+      const rr = await T.readPlay(READ_ACTS, { verbTimeoutMs }).finally(() => bgmOff(3));
+      await finaleWait(); // 끝 음악이 끝날 때까지 기다림(화면을 꺼도 계속)
+      stopAmb();
+      return rr;
+    }
 
     /* ---------- 1. 곰 집 아침 (부엌 와이드) ---------- */
     kitchenBG(T);
@@ -1464,22 +1489,22 @@
     ], { prompt: q7, where: '딱딱하지도, 너무 푹신하지도 않은 침대예요.', who: '작은 침대예요! 반짝이는 침대를 눌러요.' }));
     see([beds[2].span], null, 600);
     lieIn(beds[2]); goldi.setFace('happy');
-    /* 브람스 〈자장가〉(1868, 공개 곡) — 오르골 소리. 한 소절을 들려주고, 침대를 톡 누르면 다음 소절이 이어진다 */
-    const LULL1 = T.parseSong('E4:.5 E4:.5 G4:2 E4:.5 E4:.5 G4:2 E4:.5 G4:.5 C5:1 B4:1 A4:.5 A4:.5 G4:2');
-    const LULL2 = T.parseSong('A4:.5 A4:.5 C5:2 A4:.5 A4:.5 C5:2 A4:.5 C5:.5 F5:1 E5:1 D5:.5 D5:.5 C5:3');
-    const box = T.timbre('box');
-    const lullVoice = (n, d) => box(T.hz(n), d, 0, .22);
     const lullNote = i => pop(beds[2].cx - 50 + (i % 5) * 26, 150 - (i % 3) * 14, '♪', C.indigo);
-    await say('딱 좋아요! 자장가를 들려줄게요. 잘 들어 봐요.');
-    await T.playMelody(LULL1, { beat: .65, voice: lullVoice, onNote: lullNote });
-    await sleep(400);
-    await say('이번에는 침대를 톡 눌러 봐요. 자장가가 이어져요!');
-    let yawned = false, slept = false;
-    await T.holdMelody(LULL2, { beat: .65, tapStart: true, target: beds[2].blanket, voice: lullVoice, onNote: i => {
-      lullNote(i);
-      if (i >= 3 && !yawned) { yawned = true; goldi.setFace('yawn'); pop(beds[2].cx, 180, '하암~', C.indigo); T.tone([500, 300], .8, { type: 'sine', vol: .1 }); }
-      if (i >= 9 && !slept) { slept = true; goldi.setFace('sleep'); }
-    } });
+    bgmDip(0);
+    try {
+      await say('딱 좋아요! 자장가를 들려줄게요. 잘 들어 봐요.');
+      await lullaby(OPENING, lullNote);
+      const blanket = beds[2].blanket;
+      const bob = blanket.animate([{ translate: '0 0' }, { translate: '0 -8px' }, { translate: '0 0' }], { duration: 900, iterations: Infinity, easing: 'ease-in-out' });
+      try {
+        await T.ask('이번에는 침대를 톡 눌러 봐요. 자장가가 이어져요!', () => T.tap(blanket, { timeout: 6000 }));
+      } finally { bob.cancel(); }
+      await lullaby(ANSWER, i => {
+        lullNote(i);
+        if (i === 2) { goldi.setFace('yawn'); pop(beds[2].cx, 180, '하암~', C.indigo); }
+        if (i === 4) goldi.setFace('sleep');
+      });
+    } finally { bgmUp(); }
     goldi.setFace('sleep');
     snore(T); pop(beds[2].cx, 200, '쿨쿨', C.indigo);
     await say('골디락스는 쿨쿨 잠이 들었어요.');
@@ -1730,12 +1755,12 @@
     const LINES = [   // 악보(4/4 12마디) 그대로. 도' = 한 옥타브 위 도
       ['곰세마리가한집에있어', "도:1 도:.5 도:.5 도:1 도:1 미:1 솔:.5 솔:.5 미:1 도:1", null],
       ['아빠곰엄마곰애기곰', '솔:.5 솔:.5 미:1 솔:.5 솔:.5 미:1 도:1 도:1 도:2', [dad, dad, dad, mom, mom, mom, baby, baby, baby]],
-      ['아빠곰은뚱뚱해', '솔:1 솔:1 미:1 도:1 솔:1 솔:1 솔:2', dad],
-      ['엄마곰은날씬해', '솔:1 솔:1 미:1 도:1 솔:1 솔:1 솔:2', mom],
+      ['아빠곰은자상해', '솔:1 솔:1 미:1 도:1 솔:1 솔:1 솔:2', dad],
+      ['엄마곰은다정해', '솔:1 솔:1 미:1 도:1 솔:1 솔:1 솔:2', mom],
       ['애기곰은너무귀여워', '솔:1 솔:1 미:1 도:1 솔:.5 솔:.5 솔:.5 라:.5 솔:2', baby],
       ['히쭉히쭉잘한다', "도':1 솔:1 도':1 솔:1 미:1 레:1 도:2", baby],
     ];
-    const SHOW = ['곰 세 마리가 한 집에 있어', '아빠 곰 엄마 곰 애기 곰', '아빠 곰은 뚱뚱해', '엄마 곰은 날씬해', '애기 곰은 너무 귀여워', '히쭉히쭉 잘한다'];
+    const SHOW = ['곰 세 마리가 한 집에 있어', '아빠 곰 엄마 곰 애기 곰', '아빠 곰은 자상해', '엄마 곰은 다정해', '애기 곰은 너무 귀여워', '히쭉히쭉 잘한다'];
     const BEAT = .5;
     /* 미리 연주해 둔 녹음(sounds/sfx/gom_se_mari.mp3, tools/dev/render_gom_se_mari.py)의 음 시작 시각(초). 글자 색칠·곰 뛰기가 이 시각을 따른다 */
     const ONS = [[0.0,0.5,0.75,1.0,1.5,2.0,2.5,2.75,3.0,3.5],[4.02,4.27,4.52,5.02,5.27,5.52,6.02,6.52,7.02],[8.06,8.56,9.06,9.56,10.06,10.56,11.06],[12.1,12.6,13.1,13.6,14.1,14.6,15.1],[16.14,16.64,17.14,17.64,18.14,18.39,18.64,18.89,19.14],[20.18,20.68,21.18,21.68,22.18,22.68,23.18]];

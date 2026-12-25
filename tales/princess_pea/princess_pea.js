@@ -1,10 +1,10 @@
 /* 완두콩 공주 — 안데르센 「완두콩 위의 공주」. 기획: tales/princess_pea/PLAN.md, 상세: SPEC.md (2026-10-21)
-   톡 3번(1장 배 · 3장 성문 · 9장 유리 상자), 배움 놀이 3개(4장 제일 작은 것·제일 큰 것 · 5장 매트리스 1~20 세기(톡 2번) · 6장 위·아래), 연타 없음, 줄거리 선택 없음. 교훈 대사 없음.
+   톡 3번(1장 배 · 3장 성문 · 9장 유리 상자), 배움 놀이 3개(4장 제일 작은 것·제일 큰 것 · 5장 매트리스 1~20 세기(한 번에 한 장) · 6장 위·아래), 연타 없음, 줄거리 선택 없음. 교훈 대사 없음.
    수 세기는 왕비 목소리 클립(vo('n1'..'n20'))로만, 숫자 글자 없음. 이불 4조각은 세지 않고 자동.
-   탑: 매트리스 한 장 = 240×20 종이 조각(금·크림·감 3색 번갈아 20장 = 400px). 침대·탑·사다리·꼭대기 공주는 rig 묶음에 넣고, 꼭대기를 볼 때 rig 를 +130 내린다(엔진 카메라 y 는 고정).
+   탑: 매트리스 한 장 = 240×20 종이 조각(단추 누빔 10색을 두 번 쌓아 20장 = 400px). 침대·탑·사다리·꼭대기 공주는 rig 묶음에 넣고, 꼭대기를 볼 때 rig 를 +130 내린다(엔진 카메라 y 는 고정).
    크기: 사람 넷은 머리 폭이 같다(HT 표, 공주 서기 기준). 소품은 얼굴 없음. 완두콩은 자리마다 크기가 다르다(PLAN 확정: 판자 12 · 비교 22 · 상자 30).
    시안(목업) 모드: 그림 파일이 아직 없으면 같은 크기·자리에 종이 자리표시(색 도형 + 한글 이름표)를 그린다(beauty_beast.js 와 같은 방식).
-   그림: assets/v3w/pp_*.webp (목록 tools/app/gen/jobs_princess_pea.json) */
+   그림: assets/v3w/pp_*.webp (목록 tools/app/gen/jobs_princess_pea.json, 누빔 매트리스 jobs_princess_pea_mattresses.json) */
 (() => {
   const QUILT = '그 위에 이불도 폭신폭신 덮었어요.';   // 2026-11-24 흐름 수정: 이불은 넉 장만 내려오는데 '이불도 스무 장'이라 하던 줄
   const AS = '../../assets/v3w/';
@@ -18,17 +18,42 @@
     pp_prop_door_closed: .55, pp_prop_door_open: 1.4, pp_prop_case: .5,
     pp_layer_map_table: 1.7682, pp_layer_lantern_post: .2133, pp_layer_puddle: 2.6087, pp_layer_pea_vine: .3883, pp_layer_bunting: 4.4554, pp_layer_rose_arch: .63, pp_layer_flowerbed: 2.2059, pp_layer_fountain: .7183,
   };
-  /* 상자를 폭·높이 둘 다 고정(preload 로 덮어쓰지 않음).
-     매트리스(2026-10-22 다시 그림): 갈색 테두리 띠·누빔선·둥근 단추가 있는 옆모습. 받은 그림은 5.8:1 이라 240×20 에 넣으면 단추가 반으로 눌린다 →
-     민짜 몸통 줄만 빼서 12:1(900×75)로 만든 webp 를 쓴다(단추·테두리 띠는 그대로, 원본 png 는 assets/raw/_work/pp_mattress_try1). 분홍·민트·라일락(v2)도 같은 방식: 윗면 줄을 빼고 테두리 띠를 반으로, 민짜 몸통 줄을 빼 900×75 */
-  const FIXED_ASP = { pp_prop_mattress_gold: 12, pp_prop_mattress_cream: 12, pp_prop_mattress_persimmon: 12, pp_prop_mattress_rose: 12, pp_prop_mattress_mint: 12, pp_prop_mattress_lilac: 12, pp_prop_duvet: 12.2, pp_prop_bed_board: 8.7 };
+  // 색상환 순서. 양쪽 끝의 라일락과 산딸기도 이웃한 색이다.
+  const MATTRESS = {
+    pp_prop_mattress_tuft_berry: '#d66588',
+    pp_prop_mattress_tuft_rose: '#ef9e9b',
+    pp_prop_mattress_tuft_peach: '#fca170',
+    pp_prop_mattress_tuft_honey: '#f6bb67',
+    pp_prop_mattress_tuft_cream: '#fde8ad',
+    pp_prop_mattress_tuft_leaf: '#b3d580',
+    pp_prop_mattress_tuft_mint: '#a0cfc0',
+    pp_prop_mattress_tuft_sky: '#92c8ed',
+    pp_prop_mattress_tuft_cornflower: '#8ca5e8',
+    pp_prop_mattress_tuft_lavender: '#c8a2e1',
+  };
+  const MATF = Object.keys(MATTRESS);
+  // 한 편을 시작할 때만 순서를 정한다. 한 색씩 두 장을 놓고, 다음 색으로 넘어간다.
+  function mattressOrder() {
+    const n = MATF.length, step = Math.random() < .5 ? 1 : -1;
+    const key = 'princess_pea.firstMattress';
+    let last = null;
+    try { last = sessionStorage.getItem(key); } catch (e) { /* 저장소 없이도 재생 */ }
+    const choices = MATF.filter(f => f !== last);
+    const first = choices[Math.floor(Math.random() * choices.length)];
+    try { sessionStorage.setItem(key, first); } catch (e) { /* 이번 순서는 유지 */ }
+    const start = MATF.indexOf(first);
+    return Array.from({ length: 20 }, (_, i) => MATF[(start + step * Math.floor(i / 2) + n) % n]);
+  }
+  const MAT_W = 240, MAT_H = 20;
+  const FIXED_ASP = { pp_prop_duvet: 12.2, pp_prop_bed_board: 8.7 };
+  MATF.forEach(f => { FIXED_ASP[f] = MAT_W / MAT_H; });
   /* 높이 — 같은 부위(얼굴 폭) 크기가 같아지도록 정한 값. 그림이 오면 얼굴 폭을 재서 고친다(SPEC §2-2) */
   const HT = {
     pp_princess_stand: 240, pp_princess_wet: 240, pp_princess_climb: 245, pp_princess_lie_a: 129, pp_princess_lie_b: 129, pp_princess_sleepy: 240, pp_princess_honest: 240, pp_princess_hold: 240, pp_princess_wave: 250,
     pp_prince_sigh: 240, pp_prince_stand: 240, pp_prince_surprise: 245, pp_prince_joy: 255, pp_prince_hold: 240,
     pp_queen_smile: 225, pp_queen_wink: 225, pp_queen_place: 200, pp_queen_lift: 250, pp_queen_hug: 225,
     pp_king_lantern: 225,
-    pp_prop_mattress_gold: 20, pp_prop_mattress_cream: 20, pp_prop_mattress_persimmon: 20, pp_prop_mattress_rose: 20, pp_prop_mattress_mint: 20, pp_prop_mattress_lilac: 20, pp_prop_duvet: 20, pp_prop_pillow: 40, pp_prop_bed_board: 30, pp_prop_ladder: 470,
+    pp_prop_duvet: 20, pp_prop_pillow: 40, pp_prop_bed_board: 30, pp_prop_ladder: 470,
     pp_prop_boat: 44, pp_prop_far_lands: 44, pp_prop_cloud: 70, pp_prop_lightning: 160, pp_prop_door_closed: 300, pp_prop_door_open: 300, pp_prop_case: 150, pp_prop_pea: 12,
     /* 레이어 소품(VISUAL_PLAN §5): 배경을 꾸미는 종이 조각. 누름을 받지 않는다 */
     pp_layer_map_table: 120, pp_layer_lantern_post: 300, pp_layer_puddle: 60, pp_layer_pea_vine: 260, pp_layer_bunting: 80, pp_layer_rose_arch: 300, pp_layer_flowerbed: 110, pp_layer_fountain: 220,
@@ -36,7 +61,7 @@
   /* 그림이 보는 쪽 ('left' | 'right' | 'front') */
   const NAT = { pp_princess_climb: 'left', pp_princess_lie_a: 'left', pp_princess_lie_b: 'left', pp_princess_hold: 'right', pp_prince_hold: 'right', pp_queen_place: 'right', pp_prop_boat: 'right', pp_prop_cloud: 'left' };
   const FL = 505;                       // 바닥(발끝 y)
-  const MAT_W = 240, MAT_H = 20, BOARD_TOP = 475, TOP20 = BOARD_TOP - 20 * MAT_H;   // 탑: 판자 윗면 475, 20장 꼭대기 75
+  const BOARD_TOP = 475, TOP20 = BOARD_TOP - 20 * MAT_H;   // 탑: 판자 윗면 475, 20장 꼭대기 75
   const DUV_STEP = 12, DUV_TOP = TOP20 - 3 * DUV_STEP - HT.pp_prop_duvet;            // 이불 4장 꼭대기 y = 19
   const LIE_DY = 10;                    // 누운 공주를 이불 속으로 내리는 양(그림 아래 여백·들린 머리 보정)
   const RIG_UP = 130;                   // 꼭대기를 볼 때 rig 를 내리는 양(§5-1)
@@ -53,7 +78,7 @@
   const WHO = { princess: '공주', prince: '왕자', queen: '왕비', king: '왕' };
   const POSE = { stand: '서기', wet: '비 맞음', climb: '오르기', lie_a: '누움', lie_b: '돌아누움', sleepy: '하품', honest: '솔직히', hold: '손 뻗음', wave: '손 흔듦',
     sigh: '한숨', surprise: '놀람', joy: '기쁨', smile: '웃음', wink: '찡긋', place: '놓기', lift: '들기', hug: '안기', lantern: '등불' };
-  const PROPN = { pp_prop_pea: '완두콩', pp_prop_mattress_gold: '매트리스', pp_prop_mattress_cream: '매트리스', pp_prop_mattress_persimmon: '매트리스', pp_prop_duvet: '이불',
+  const PROPN = { pp_prop_pea: '완두콩', pp_prop_duvet: '이불',
     pp_prop_pillow: '베개', pp_prop_bed_board: '침대 판자', pp_prop_ladder: '사다리', pp_prop_boat: '배', pp_prop_far_lands: '먼 나라', pp_prop_cloud: '구름', pp_prop_lightning: '번개',
     pp_prop_door_closed: '성문', pp_prop_door_open: '열린 성문', pp_prop_case: '유리 상자' };
   const BODYC = { princess: '#F6ECD8', prince: '#1F2A56', queen: '#A93B32', king: '#6B4A32' };
@@ -113,11 +138,13 @@
       label(name, cx, by + bh * .5, who === 'princess' ? '#6B4A32' : CREAM, Math.max(11, Math.min(15, bw / 5.2)));
       return g;
     }
+    if (MATTRESS[f]) {
+      R(0, 0, w, h, h * .4, MATTRESS[f]);
+      return g;
+    }
     const nm = PROPN[f] || f.replace('pp_prop_', '');
     switch (f) {
       case 'pp_prop_pea': C(w / 2, h / 2, Math.min(w, h) / 2, '#3F6B4F'); C(w * .36, h * .36, Math.min(w, h) * .14, '#5c8b6a'); break;
-      case 'pp_prop_mattress_gold': case 'pp_prop_mattress_cream': case 'pp_prop_mattress_persimmon':
-        R(0, 0, w, h, Math.min(8, h * .4), { pp_prop_mattress_gold: '#D9A94E', pp_prop_mattress_cream: '#F6ECD8', pp_prop_mattress_persimmon: '#E8703A' }[f]); break;
       case 'pp_prop_duvet': R(0, 0, w, h * .75, 5, '#F4F6FA'); Pth(`M0 ${h * .7} Q${w * .125} ${h * 1.1} ${w * .25} ${h * .7} T${w * .5} ${h * .7} T${w * .75} ${h * .7} T${w} ${h * .7} L${w} ${h * .5} L0 ${h * .5}Z`, '#F4F6FA'); break;
       case 'pp_prop_pillow': R(0, 0, w, h, h * .35, CREAM); R(w * .4, 0, w * .2, h, 2, '#3F6B4F'); label(nm, w / 2, h * .62, INK, 12); break;
       case 'pp_prop_bed_board': R(0, 0, w, h * .45, 3, '#6B4A32'); R(w * .08, h * .45, 8, h * .55, 2, '#6B4A32'); R(w * .92 - 8, h * .45, 8, h * .55, 2, '#6B4A32'); R(0, -h * .5, 10, h * 1.4, 2, '#6B4A32'); break;
@@ -131,8 +158,8 @@
       case 'pp_prop_case': R(w * .1, h * .88, w * .8, h * .12, 2, '#6B4A32'); R(w * .12, 0, w * .76, h * .88, 4, 'none', { stroke: '#DCE3EA', 'stroke-width': 4 }); break;
       default: R(0, 0, w, h, Math.min(w, h) * .2, '#D9A94E'); label(nm, w / 2, h / 2, INK, 13);
     }
-    if (h > 40 && f !== 'pp_prop_pillow') label(nm, w / 2, h * .5, f === 'pp_prop_mattress_cream' || f === 'pp_prop_door_open' ? INK : CREAM, f === 'pp_prop_ladder' ? 11 : Math.min(14, h * .12));
-    else if (w > 150 && h >= 18 && /mattress|duvet/.test(f)) label(nm, w / 2, h * .72, INK, 12);
+    if (h > 40 && f !== 'pp_prop_pillow') label(nm, w / 2, h * .5, f === 'pp_prop_door_open' ? INK : CREAM, f === 'pp_prop_ladder' ? 11 : Math.min(14, h * .12));
+    else if (w > 150 && h >= 18 && f === 'pp_prop_duvet') label(nm, w / 2, h * .72, INK, 12);
     return g;
   }
   /* 그림 한 장(있으면 그림, 없으면 자리표시): 위 왼쪽 (x,y), 크기 w×h */
@@ -394,17 +421,30 @@
     const prince = mk(T, Object.fromEntries([['sigh', 'prince_sigh'], ['stand', 'prince_stand'], ['surprise', 'prince_surprise'], ['joy', 'prince_joy'], ['hold', 'prince_hold']].map(([k, f]) => [k, H('pp_' + f)])));
     const queen = mk(T, Object.fromEntries([['smile', 'queen_smile'], ['wink', 'queen_wink'], ['place', 'queen_place'], ['lift', 'queen_lift'], ['hug', 'queen_hug']].map(([k, f]) => [k, H('pp_' + f)])));
     const king = mk(T, { lantern: H('pp_king_lantern') });
-    const MATF = ['pp_prop_mattress_gold', 'pp_prop_mattress_cream', 'pp_prop_mattress_persimmon', 'pp_prop_mattress_rose', 'pp_prop_mattress_mint', 'pp_prop_mattress_lilac'];   // 2026-10-22 VISUAL_PLAN 판단 1: 6색 순환
-    const mats = Array.from({ length: 20 }, (_, i) => prop(T, MATF[i % 6], MAT_H));     // 20장(6색 번갈아)
-    const pile = Array.from({ length: 5 }, (_, i) => prop(T, MATF[i % 6], MAT_H));      // 5장 더미(5장 장면)
+    const order = mattressOrder();
+    const mats = order.map(f => prop(T, f, MAT_H));
+    const PILE_X = 850;
+    // 더미 맨 위의 매트리스가 그대로 날아간다. 남은 다섯 장부터는 더미 높이도 낮아진다.
+    const showPile = start => {
+      const end = Math.min(start + 5, mats.length);
+      for (let i = end - 1; i >= start; i--) put(T, mats[i], PILE_X, FL - (end - 1 - i) * MAT_H);
+    };
+    const placeMattress = i => {
+      const m = mats[i];
+      put(T, m, PILE_X, m.y); inRig(m); rig.appendChild(peaB.pos);
+      m.move(TX, BOARD_TOP - i * MAT_H, 450, 'ease-out');
+      if (i + 5 < mats.length) showPile(i + 1);
+      cue('cushion', .45) || sfx(T, 'paper_down', .35);
+      if (i === 9 || i === 19) setTimeout(towerShake, 450);
+    };
     const duvs = Array.from({ length: 4 }, () => prop(T, 'pp_prop_duvet', HT.pp_prop_duvet));
     const peaB = prop(T, 'pp_prop_pea', 12), peaC = prop(T, 'pp_prop_pea', 22), peaM = prop(T, 'pp_prop_pea', 30);   // 판자 위·비교 놀이·유리 상자
-    const matC = prop(T, 'pp_prop_mattress_gold', MAT_H), pillow = prop(T, 'pp_prop_pillow', HT.pp_prop_pillow);        // 4장 비교 보기
+    const matC = prop(T, order[0], MAT_H), pillow = prop(T, 'pp_prop_pillow', HT.pp_prop_pillow);        // 4장 비교 보기
     const board = prop(T, 'pp_prop_bed_board', HT.pp_prop_bed_board), ladder = prop(T, 'pp_prop_ladder', HT.pp_prop_ladder);
     const boat = prop(T, 'pp_prop_boat', HT.pp_prop_boat), lands = prop(T, 'pp_prop_far_lands', HT.pp_prop_far_lands);
     const cloudA = prop(T, 'pp_prop_cloud', HT.pp_prop_cloud), cloudB = prop(T, 'pp_prop_cloud', HT.pp_prop_cloud), bolt = prop(T, 'pp_prop_lightning', HT.pp_prop_lightning);
     const doorC = prop(T, 'pp_prop_door_closed', HT.pp_prop_door_closed), doorO = prop(T, 'pp_prop_door_open', HT.pp_prop_door_open), kase = prop(T, 'pp_prop_case', HT.pp_prop_case);
-    const ALL = [pea, prince, queen, king, ...mats, ...pile, ...duvs, peaB, peaC, peaM, matC, pillow, board, ladder, boat, lands, cloudA, cloudB, bolt, doorC, doorO, kase];
+    const ALL = [pea, prince, queen, king, ...mats, ...duvs, peaB, peaC, peaM, matC, pillow, board, ladder, boat, lands, cloudA, cloudB, bolt, doorC, doorO, kase];
     /* 레이어 소품(VISUAL_PLAN §4): rig 밖 T.world 맨 뒤(중간 층) 또는 fx(앞 가림 층). 모두 누름 없음 */
     const deco = k => { const a = prop(T, 'pp_layer_' + k, HT['pp_layer_' + k]); a.pos.style.pointerEvents = 'none'; return a; };
     const L = Object.fromEntries(['map_table', 'lantern_post', 'puddle', 'puddle2', 'pea_vine', 'bunting', 'bunting2', 'rose_arch', 'flowerbed', 'fountain'].map(k => [k, deco(k.replace(/2$/, ''))]));
@@ -451,7 +491,7 @@
     hitBox(T, matC, 250, 100); hitBox(T, kase, KASE_W, HB(150));
     T.faceArt({ pea: '../../assets/v3w/pp_pea_face.webp', prince: '../../assets/v3w/pp_prince_face.webp', queen: '../../assets/v3w/pp_queen_face.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
     /* 반 걸림 검사 대상: 사람 넷과 눌리거나 이야기에 나오는 소품. 열린 성문(폭 420)은 넓어 조금만 걸리는 것만 피한다 */
-    CAST = [pea, prince, queen, king, boat, doorC, doorO, kase, matC, pillow, peaC, board, ladder, pile[0]];   // pile[0]: 5장 더미(맨 아래 장, 15장째까지 남는다) — 화면 끝에 실오라기처럼 걸리지 않게
+    CAST = [pea, prince, queen, king, boat, doorC, doorO, kase, matC, pillow, peaC, board, ladder, ...mats];
     doorO.soft = true; board.soft = true;   // 침대 판자(탑 밑, 폭 261)도 넓어 화면 끝에 조금만 걸리는 것만 피한다
     const RIGHT_END = [[990, 1000]], LEFT_END = [[0, 10]];
     const fits = list => { const U = union(list); return !!U && U[1] - U[0] <= T.viewWidth() - 2 * VPAD; };
@@ -606,21 +646,16 @@
         put(T, matC, 180, FL); put(T, pillow, 360, FL); put(T, peaC, 470, FL);
       },
       pile: () => {
-        const PILE_X = 850;
         mats.forEach(hide); duvs.forEach(hide);
-        pile.forEach((p, k) => put(T, p, PILE_X, FL - k * MAT_H));
+        showPile(0);
       },
       tower: (cmd, a) => {
         if (cmd === 'build') { buildTower(); rtowerRig = true; rig.appendChild(peaB.pos); return; }
         if (cmd === 'stack') {
-          const [from, to] = a.split(',').map(Number), PILE_X = 850;
+          const [from, to] = a.split(',').map(Number);
           return (async () => {
             for (let i = from; i < to; i++) {
-              const m = mats[i];
-              put(T, m, PILE_X, FL - 100); inRig(m); rig.appendChild(peaB.pos);
-              m.move(TX, BOARD_TOP - i * MAT_H, 450, 'ease-out'); cue('cushion', .45) || sfx(T, 'paper_down', .35);
-              if (i >= 15) hide(pile[19 - i]);
-              if (i === 9 || i === 19) setTimeout(towerShake, 450);
+              placeMattress(i);
               await sleep(480);
             }
           })();
@@ -788,13 +823,12 @@
     await sleep(SCENE_END);
 
     /* ===== 5. 매트리스 스무 장 (배움 놀이 2: 수 세기 1~20, 한 장에 톡 한 번 — 2026-10-31) ===== */
-    const PILE_X = 850;
     let bedHit;
     await T.sceneCard(tr('매트리스 스무 장'), () => {
       scene('pp_bg_guest_day_v2');
       put(T, board, TX, FL); inRig(board);
       put(T, peaB, TX - 60, BOARD_TOP + 4); inRig(peaB);
-      pile.forEach((p, k) => put(T, p, PILE_X, FL - k * MAT_H));
+      showPile(0);
       put(T, queen, 350, FL, { look: 'lift' });
       bedHit = T.el('g', {}, rig);
       const bedR = T.el('rect', { x: TX - 125, y: BOARD_TOP - 230, width: 250, height: 260, fill: '#000', 'fill-opacity': 0 }, bedHit);
@@ -803,23 +837,19 @@
       if (P()) pileR.style.display = 'none';
       see([queen, board], null, 0);   // 세로: 수를 세는 왕비와 쌓이는 탑을 함께(더미는 화면 오른쪽 밖, 매트리스가 그쪽에서 날아든다)
     }, board.pos);
-    bob(pile[4].pos);
+    bob(mats[0].pos);
     /* 2026-10-31 사용자: 세기는 다시 손으로 — 한 번 톡에 매트리스 한 장, 왕비가 그 수를 말한다(사자와 생쥐 그물 세기와 같은 방식).
        숫자 소리가 끝날 때까지 다음 톡은 받지 않아 숫자가 겹치지 않는다. */
     const MAT_PROMPT = '완두콩 위에 매트리스를 쌓아 볼까? 몇 장일까요? 톡 눌러 봐요.';
     const stackOne = async i => {
-      const m = mats[i];
-      put(T, m, PILE_X, FL - 100); inRig(m); rig.appendChild(peaB.pos); rig.appendChild(bedHit);
-      m.move(TX, BOARD_TOP - i * MAT_H, 450, 'ease-out');
-      cue('cushion', .45) || sfx(T, 'paper_down', .35);
-      if (i >= 15) hide(pile[19 - i]);
+      placeMattress(i);
+      rig.appendChild(bedHit);
       const said = vo('n' + (i + 1));
-      if (i === 9 || i === 19) setTimeout(towerShake, 450);
       await Promise.all([sleep(450), Promise.race([said || sleep(0), sleep(2500)])]);
     };
     for (let i = 0; i < 20; i++) {
       if (i === 0) await T.ask(MAT_PROMPT, () => T.tap(bedHit, { prompt: MAT_PROMPT }));
-      else if (i === 10) { bob(pile[4].pos); await T.ask('열! 아직 더 있어요. 한 번 더 톡!', () => T.tap(bedHit, { prompt: MAT_PROMPT })); }
+      else if (i === 10) { bob(mats[i].pos); await T.ask('열! 아직 더 있어요. 한 번 더 톡!', () => T.tap(bedHit, { prompt: MAT_PROMPT })); }
       else await T.tap(bedHit, { prompt: MAT_PROMPT });
       await stackOne(i);
     }

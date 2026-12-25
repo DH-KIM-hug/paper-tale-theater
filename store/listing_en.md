@@ -48,7 +48,7 @@ Toki Toki Tale — storybook app for ages 2 to 5
 
 ■ How it works
 - Free to download
-- Four classic tales, four original tales and four Christmas tales are always free. Four more tales are free each week.
+- Four classic tales, four original tales and three Christmas tales are always free. Four more tales are free each week.
 - Finish a tale to earn a star piece; five star pieces open one locked tale
 - Unlock All Tales ($4.99, one-time purchase)
   · All tales open (including tales added later)
@@ -70,8 +70,8 @@ Toki Toki Tale — storybook app for ages 2 to 5
 
 ## What's New (1.01)
 
-- All four Christmas tales are now free to play and listen to.
-- Turn your iPhone sideways to see four covers per row. In Read to Me, you can see how long each story takes right below its cover.
+- All three Christmas tales are now free to play and listen to.
+- On iPhone, the app now opens and stays in landscape. You’ll see four covers per row, with story lengths below them in Read to Me. On iPad, you can still use portrait or landscape.
 - Each Child Name Change Pass lets you change the name and look once in each original tale. Check the parent menu to see how many changes you have left for each tale.
 
 ## Category (decided 2026-11-07)

@@ -11,7 +11,7 @@
   "mowb": "TX3LPaxmHKxFdv7VOQHJ",
   "cow": "ZjAPD4f11zlnEnZpKDgo",
   "pig": "4tLzQecqf3Jg3zct76Fm",
-  "fox": "N2lVS1w4EtoT3dr4eOWO"
+  "fox": "MIl0Flub6Sc9KSkX2A42"
  },
  "lines": [
   {
@@ -737,11 +737,11 @@
   {
    "key": "S10-1",
    "text": "여우가 달리기 시작했어요. 여우는 소보다, 돼지보다, 누구보다 빨랐어요!",
-   "en": "Then the fox began to run. He was faster than the cow, faster than the pig, faster than anyone!",
+   "en": "Then the fox began to run. She was faster than the cow, faster than the pig, faster than anyone!",
    "segs": [
     [
      "nar",
-     "Then the fox began to run. He was faster than the cow, faster than the pig, faster than anyone!",
+     "Then the fox began to run. She was faster than the cow, faster than the pig, faster than anyone!",
      null
     ]
    ]
@@ -845,11 +845,11 @@
   {
    "key": "S11-1",
    "text": "여우는 배를 두드리며 숲으로 느릿느릿 사라졌어요.",
-   "en": "The fox patted his tummy and walked slowly into the woods.",
+   "en": "The fox patted her tummy and walked slowly into the woods.",
    "segs": [
     [
      "nar",
-     "The fox patted his tummy and walked slowly into the woods.",
+     "The fox patted her tummy and walked slowly into the woods.",
      null
     ]
    ]

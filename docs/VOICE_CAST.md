@@ -1,5 +1,7 @@
 # 목소리 배역표
 
+**2026년 12월 25일 변경**  호두까기 인형에는 클라라와 삼촌이 나온다. 프리츠는 뺐다. 진저브레드맨의 여우는 두 언어 모두 Mithi로 바꿨다. 아래 편수와 부록은 이전 기록이다.
+
 녹음을 누구 목소리로 했는지 동화별, 배역별로 모아 둔 참고 문서다. 표는 `tales/<동화>/voice_script_el.json` 38개를 스크립트로 읽어 만들었다(손으로 옮기지 않았다). 기준은 커밋 `45da9c2ff`(2026-12-02) 시점의 저장소다. 목소리를 바꾸거나 다시 녹음하면 이 표도 같은 방법으로 다시 만든다.
 
 - 한국어와 영어는 같은 `voice_script_el.json` 의 목소리를 쓴다. 영어만 목소리를 바꾸는 `voices_en` 덮어쓰기는 코드(`tools/elevenlabs/gen_tale.py`)에 있지만, 지금은 38편 어디에도 쓰이지 않는다. 그래서 아래 표의 영어 목소리는 한국어와 모두 같다.
@@ -522,7 +524,6 @@
 |---|---|---|---|---|---|
 | `nar` | Huelyn | Huelyn | eleven_v4 | 0.5 / 0.75 / 0.3 | 사용 |
 | `clara` | Annie | Annie | eleven_v4 | 0.5 / 0.75 / 0.3 | 사용 |
-| `fritz` | Sparkles | Sparkles | eleven_v4 | 0.5 / 0.75 / 0.3 | 사용 |
 | `godfather` | Namchun | Namchun | eleven_v4 | 0.5 / 0.75 / 0.3 | 사용 |
 | `doll` | Eric | Eric | eleven_v4 | 0.5 / 0.75 / 0.3 | 사용 |
 | `prince` | Eric | Eric | eleven_v4 | 0.5 / 0.75 / 0.3 | 사용 |
@@ -550,7 +551,7 @@
 | `mowb` | Liam | Liam | eleven_v4 | 0.45 / 0.75 / 0.45 | 사용 |
 | `cow` | Haemi | Haemi | eleven_v4 | 0.45 / 0.75 / 0.45 | 사용 |
 | `pig` | Austin | Austin | eleven_v4 | 0.45 / 0.75 / 0.45 | 사용 |
-| `fox` | Callum | Callum | eleven_v4 | 0.5 / 0.75 / 0.4 | 사용 |
+| `fox` | Mithi | Mithi | eleven_v4 | 0.5 / 0.75 / 0.4 | 사용 |
 
 - 합창 줄 2개(`chorus`)는 따로 겹쳐 만든다
 
@@ -818,7 +819,7 @@
 
 ### 호두까기 인형 (`nutcracker`)
 
-> 호두까기 인형 녹음 대본(2026-11-28 코드와 함께, build_scripts.py 가 만든다). ElevenLabs 만, 아직 녹음 전. 배역 목소리(audio/el/audition/choices.json 원칙): nar=Huelyn(요정 Lily, 여자아이 Annie 와 겹치지 않는 해설), clara=Annie(여자아이), fritz=Sparkles(남자아이), godfather=Namchun(할아버지), doll, prince=Eric(젊은 남성, 인형과 왕자는 한 배역 한 목소리 PLAN §3), king=Callum(우스운 악역, 통통 튀는 중저음), fairy=Lily(요정). 크리스마스 다른 세 편(gb_, es_, nb_)의 내레이터와 voice_id 가 겹치지 않는지 녹음 전에 확인. 영어는 앱에서 0.9배로 들어 본다.
+> 클라라의 인사와 사과는 Annie, 삼촌의 인사는 Namchun이 맡는다. [현재 배역과 원고](../tales/nutcracker/voice_script_el.json)
 
 ### 크리스마스 전날 밤 (`night_before`)
 
@@ -826,7 +827,7 @@
 
 ### 진저브레드맨 (`gingerbread`)
 
-> 진저브레드맨 녹음 대본(2026-11-28 코드와 함께, mk_script.py 가 만든다). ElevenLabs 만, 모델 eleven_v4, 영어는 앱에서 0.9배. 목소리(audio/el/audition/choices.json 배정 원칙): nar=Annie, man=Sparkles, granny=Huelyn, grandpa=Namchun, thresha=Eric, threshb=Laura, mowa=Chaemong, mowb=Liam, cow=Haemi, pig=Austin, fox=Callum. 반복 구절 RUN 은 한 클립을 장면 4~9 여섯 번 재사용(같은 글자 = 같은 클립). 누적 구절 5줄(S5-3, S6-3, S7-3, S8-3, S9-3)은 길이가 달라 따로 녹음. 합창(S5-2 탈곡 둘, S6-2 풀 베는 둘)은 extra 에 사람마다 따로 녹음해 mix_chorus_el.py 로 겹친 뒤 chorus 의 문장 키로 NARRATION_CLIPS 에 넣는다. S10-5~7(조금, 반, 다 없어졌어)은 보통 크기로 녹음하고 화면에서 말풍선을 점점 작게 한다. 녹음 전 세 크리스마스 편 내레이터 voice_id 가 서로 다른지 확인.
+> 해설은 Annie, 진저브레드맨은 Sparkles, 여우는 Mithi가 맡는다. [현재 배역과 원고](../tales/gingerbread/voice_script_el.json)
 
 ### 구두장이와 요정 (`elves_shoemaker`)
 

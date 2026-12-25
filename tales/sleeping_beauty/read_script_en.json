@@ -9,8 +9,8 @@
  "acts": {
   "set:<sb_bg_room|sb_bg_hall|sb_bg_stairs|sb_bg_tower|sb_bg_bedroom|sb_bg_outside|sb_bg_kitchen|sb_bg_chapel> | veil:<bg>": "장면 배경(scene(key)) / 가림막으로 배경 바꾸기",
   "cam:<x,y,z> | follow:<x>": "카메라",
-  "pr:look:<stand|climb|reach|yawn|lie|wake|wave>[:<dir>] | pr:at:<x,y>[:<look>[:<dir>]] | pr:hop | pr:climb_stairs | pr:prick | pr:wake": "공주. climb_stairs = 계단 네 칸 오르기(6장), prick = 물레에 손을 뻗어 콕!(별빛 한 점), wake = 반짝이며 일어나 앉기",
-  "baby:look:<sleep|giggle> | baby:hop | cradle:set | cradle:rock": "아기·요람(끼익 흔들림, 방울 딸랑)",
+  "pr:look:<stand|climb|reach|yawn|lie|wake|wave>[:<dir>] | pr:at:<x,y>[:<look>[:<dir>]] | pr:hop | pr:stairs_start | pr:climb_stairs:<start|finish> | pr:prick | pr:wake": "공주. climb_stairs = 낮은 계단을 올라 문 앞에 도착하기(6장), prick = 물레에 손을 뻗어 콕!(별빛 한 점), wake = 반짝이며 일어나 앉기",
+  "cradle:set | cradle:rock": "아기·요람(끼익 흔들림, 방울 딸랑)",
   "king:look:<joy|surprise|command|worry> | king:at:<x,y>[:<look>[:<dir>]] | king:hop | queen:look:<joy|surprise|worry> | queen:at:<x,y>[:<look>[:<dir>]] | queen:wiggle | parents:rush": "왕·왕비. rush = 둘이 허둥지둥 달려옴(7장)",
   "fairies:row[:<n>] | fairy:gift:<0-5> | plates:<7|8>": "요정 여섯+막내 줄 세우기(2·11장) / i 번 요정이 걸어와 지팡이 반짝, 선물이 떠오름, 물러남(4장) / 금 접시 n개",
   "young:look:<stand|peek|wand> | young:at:<x,y>[:<look>[:<dir>]] | young:hop | young:hide | young:step_out | young:sleep_all": "막내 요정. hide = 커튼 뒤로 숨어 빼꼼, step_out = 커튼에서 나와 지팡이 반짝, sleep_all = 강아지·하녀·병사·요리사·꼬마를 차례로 재움(쿨쿨 팝)",
@@ -19,7 +19,7 @@
   "prince:look:<stand|tiptoe|kneel|wave>[:<dir>] | prince:at:<x,y>[:<look>[:<dir>]] | prince:walk:<x,ms> | prince:hop | prince:through | grandpa:enter": "왕자·할아버지. through = 열린 덤불 사이로 살금살금 들어가 사라짐",
   "sleepers:set | sleepers:wake | kitchen:set | candle:<lit|out> | bed:set": "잠든 사람들(강아지·하녀·병사·요리사·꼬마) / 부엌 세트(선반 위 새, 탁자 아래 강아지, 요리사 옆 꼬마) / 촛불 / 침대",
   "bush:set | bush:grow | bush:open | tree:big | sunmoon | chapel:set | bell:ring": "가시덤불 자람·열림 / 나무 커짐 / 해와 달이 여러 번 지나감 / 결혼식 세트(접시 여덟, 요정 여덟) / 종 딸랑",
-  "twinkle:<x,y,color> | glow:<old|plates|dog|bird|kid> | sparkle | petals | confetti | fx:<paper_down|paper_up|paper_tap|swish|whoosh|rattle|knock|sparkle|tada|giggle|bell|door|creak|step_wood|step_grass|blow|pop|doop|hop> | pop:<x,y,글자>": "효과"
+  "twinkle:<x,y,color> | glow:<old|plates|dog|bird|kid> | sparkle | petals | confetti | fx:<paper_down|paper_up|paper_tap|swish|whoosh|rattle|knock|sparkle|tada|bell|door|creak|step_wood|step_grass|blow|pop|doop|hop> | pop:<x,y,글자>": "효과"
  },
  "scenes": [
   {
@@ -30,7 +30,6 @@
     "king:at:360,505:joy",
     "queen:at:640,505:joy",
     "cradle:set",
-    "baby:look:sleep",
     "cam:500,280,1"
    ],
    "lines": [
@@ -89,24 +88,23 @@
      "before": [
       "fx:creak",
       "cradle:rock",
+      "fx:bell",
       "pop:560,245,딸랑"
      ]
     },
     {
-     "text": "아기는 까르르 웃었어요.",
+     "text": "아기 공주는 요람에서 새근새근 잠을 잤어요.",
      "src": "reuse",
-     "en": "The baby giggled, tee-hee!",
+     "en": "The baby princess slept soundly in her cradle.",
      "segs": [
       [
        "nar",
-       "The baby giggled, tee-hee!",
-       "happy"
+       "The baby princess slept soundly in her cradle.",
+       null
       ]
      ],
      "before": [
-      "baby:look:giggle",
-      "fx:giggle",
-      "pop:500,275,까르르"
+      "pop:500,275,새근새근"
      ]
     },
     {
@@ -359,7 +357,6 @@
    "set": "sb_bg_room",
    "enter": [
     "cradle:set",
-    "baby:look:sleep",
     "king:at:720,505:joy",
     "queen:at:820,505:joy",
     "cam:500,280,1"
@@ -485,7 +482,7 @@
      ]
     },
     {
-     "text": "아기는 쌔근쌔근 웃었어요.",
+     "text": "아기 공주는 잠결에 살짝 웃었어요.",
      "src": "reuse",
      "en": "The baby smiled softly in her sleep.",
      "segs": [
@@ -494,9 +491,6 @@
        "The baby smiled softly in her sleep.",
        null
       ]
-     ],
-     "before": [
-      "baby:hop"
      ]
     }
    ]
@@ -508,7 +502,6 @@
    "enter": [
     "wheel:set",
     "cradle:set",
-    "baby:look:sleep",
     "king:at:640,505:worry",
     "queen:at:730,505:worry",
     "young:at:900,505:peek:left",
@@ -649,7 +642,7 @@
    "card": "The Spinning Wheel in the Tower",
    "set": "sb_bg_stairs",
    "enter": [
-    "pr:at:140,505:climb:right",
+    "pr:stairs_start",
     "cam:500,280,1"
    ],
    "lines": [
@@ -676,8 +669,8 @@
        null
       ]
      ],
-     "after": [
-      "pr:climb_stairs"
+     "before": [
+      "pr:climb_stairs:start"
      ]
     },
     {
@@ -690,6 +683,9 @@
        "The stairs went round and round, up and up and up!",
        null
       ]
+     ],
+     "after": [
+      "pr:climb_stairs:finish"
      ]
     },
     {
@@ -704,6 +700,11 @@
        null,
        "[calm, warm storytelling]"
       ]
+     ],
+     "before": [
+      "veil:sb_bg_tower",
+      "tower:set",
+      "threads:set"
      ]
     },
     {
@@ -716,11 +717,6 @@
        "Grandma, what are you doing?",
        "toneup"
       ]
-     ],
-     "before": [
-      "veil:sb_bg_tower",
-      "tower:set",
-      "threads:set"
      ]
     },
     {

@@ -1,0 +1,13 @@
+{
+  "tool": "image_gen",
+  "reference": "assets/v3w/sb_bg_stairs.webp",
+  "reference_max_px": 1080,
+  "transparent_background": false,
+  "prompt": "Use case: replace the attached background for an original paper puppet theatre. Render a fresh clean landscape 16:9, full-bleed WIDE 2D side elevation of the inside of a quiet forgotten medieval stone tower. Preserve the same tactile cut cardstock construction, palette, understated flat lighting and handmade warm grey masonry wall and the small blue window at the upper left from the reference. This is a background only, no characters, no text or marks. \nCHANGE the staircase. In the reference it is far too steep and the stone blocks are MUCH too big! Make each step about HALF the height of a step in the reference. A child puppet must be able to go up at a gentle slope like ordinary human stairs. Architectural side view with no perspective or foreshortening. The whole walkable staircase is in frame, going from the left towards the right. Straight perfectly horizontal treads with clean, visible even edges, all the same small rise. Shallow slope about 22 degrees up to the right. The staircase starts on the level floor at about 18 percent in from the LEFT edge and 87 percent down the picture, rises in EXACTLY TEN SMALL REGULAR LOW STEPS across the image, stopping at a broad level stone landing on the right at about halfway up the picture. Only the LOWER HALF of the canvas contains steps! No steps continuing offscreen. The upper half is walls, air and window. Leave generous empty headroom the whole way, especially the last step. On the right-hand landing is ONE simple small old arched honey-brown plank door set in a stone arch, its threshold at the same height as the top step. Bare top landing leading up to this door. \nEach thin tread is an ivory warm pale stone-coloured piece of heavyweight paper, softly uneven hand-cut edges like the reference, casting a very short ambient shadow. NO railing or bannister, no decorative props, no foreground occlusions. The area below the steps can be simple muted kraft stone. Light cream floor extends across the bottom edge. Keep original crisp handmade matte paper fibres and quiet daylit children's picture book aesthetic. No realism, no 3D render, no outline, no colored glow. Minimum 16:9 wide.",
+  "source": "assets/raw/restyle/sleeping_beauty/sb_bg_stairs_low.png",
+  "output": "assets/v3w/sb_bg_stairs_low.webp",
+  "size": [
+    1600,
+    900
+  ]
+}

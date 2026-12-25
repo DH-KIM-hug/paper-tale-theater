@@ -17,7 +17,7 @@ const TEXT_EN = {
  "백 년 뒤": "A Hundred Years Later",
  "잠든 궁전": "The Sleeping Palace",
  "깨어나요": "She Wakes Up",
- "까르르": "Tee-hee",
+ "새근새근": "Zzz…",
  "딸랑": "Ding-a-ling",
  "반짝!": "Sparkle!",
  "콕!": "Prick!",

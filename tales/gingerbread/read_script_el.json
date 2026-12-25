@@ -817,7 +817,8 @@
       [
        "fox",
        "흐음, 세상에서 네가 가장 빠르다고?",
-       "tonedown"
+       "tonedown",
+       "[playful young girl, teasing, curious]"
       ]
      ]
     },
@@ -847,7 +848,8 @@
       [
        "fox",
        "그래? 한번 보자.",
-       "tonedown"
+       "tonedown",
+       "[young girl, quietly confident, playful]"
       ]
      ]
     },
@@ -933,7 +935,8 @@
       [
        "fox",
        "잡았다!",
-       "happy"
+       "happy",
+       "[playful young girl, delighted]"
       ]
      ]
     },
@@ -1008,7 +1011,8 @@
       [
        "fox",
        "음, 달콤한 생강 맛이구나.",
-       "tonedown"
+       "tonedown",
+       "[young girl, soft, satisfied smile]"
       ]
      ],
      "after": [

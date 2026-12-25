@@ -181,7 +181,7 @@
     const num = (v, d) => (v !== undefined && v !== '' && isFinite(+v) ? +v : d);
     const later = (ms, f) => { if (ms > 0 && !document.hidden) setTimeout(() => { if (!stopped && !held) f(); }, ms); else f(); };
     /* 동화마다 깔 배경음악(동화 js 읽기 분기와 같은 곡). null = 대본 동사나 장면이 고른다 */
-    const BGM_OF = { xmas_tree: null, ant_grasshopper: null, nutcracker: null, witch_candy: 'mountain_king_box', night_before: 'el_nb_silent_box',
+    const BGM_OF = { xmas_tree: null, ant_grasshopper: null, nutcracker: null, witch_candy: 'mountain_king_box',
       gingerbread: 'el_gb_jingle_bake_orch', elves_shoemaker: 'el_es_deck_day_orch' };
     const bgmOf = id => (id in BGM_OF ? BGM_OF[id] : 'el_' + id + '_bgm');
     /* 잠을 깨우는 큰 소리: 뺀다 / 더 줄인다(배율) */
@@ -217,7 +217,7 @@
       rapunzel: { cork: ['pull_pop', .8], knock: ['knock', .5], swish: ['swish', .3], pop: ['pop', .4] },
       red_car: { click: ['knock', .4], others: .4 },
       red_hood: { pow: ['thud', .4], whoosh: ['whoosh', .6], others: 'pop' },
-      sleeping_beauty: { giggle: ['baby_giggle', .6], boing: ['hop', .5], others: .4 },
+      sleeping_beauty: { bell: ['bell', .24], boing: ['hop', .5], others: .4 },
       snow_white: { thud: ['surprise_sting', .7], whoosh: ['zip_away', .6], step_wood: ['tiptoe_pizz', .7] },
       sun_wind: { whoosh: ['blow_long', .6] },
       sunmoon: { knock: ['knock', .6, 3, 260] },
@@ -332,6 +332,7 @@
       const sfx = new Set(), mus = new Set(), ani = new Set(), unk = new Set();
       const add = n => { if (!n || LOUD.has(n)) return; if (n.startsWith('animals/')) ani.add(n.slice(8)); else sfx.add(n); };
       const b = bgmOf(id); if (b) mus.add(b);
+      if (id === 'gingerbread') { ani.add('cow_2'); ani.add('pig'); }
       if (id === 'ant_grasshopper') Object.values(AG_MUS).forEach(x => mus.add(x[0]));
       for (const s of sc.scenes || []) {
         if (id === 'ant_grasshopper' && AG_AMB[s.set]) add(AG_AMB[s.set][0]);
@@ -344,6 +345,7 @@
           else if (n === 'amb' && id !== 'red_car') add(a[0]);
           else if (n === 'classical' && a[0] !== 'off') add('classical_' + a[0]);
           else if (n === 'daeg') add('daegeum');
+          else if (n === 'lullaby' && id === 'goldilocks') mus.add('el_goldilocks_lullaby');
           else if (n === 'lullaby' && id === 'frog') add('frog_lullaby_long');
           else if (n === 'music' || n === 'carol') mus.add(a[0]);
           else if ((n === 'bgm' || n === '&bgm') && id === 'red_hen' && RH_BGM[a[0]]) add(RH_BGM[a[0]]);
@@ -364,6 +366,24 @@
         run(id, s.enter, bud);
       },
       line: run,
+      // 음성 전용 재생에서는 다음 대사 전에 자장가나 동물 울음이 끝날 시간을 둔다.
+      pauseAfter(id, line) {
+        if (held || stopped) return 0;
+        if (id === 'goldilocks' && (line.after || []).includes('lullaby')) {
+          const dur = 8.8;
+          musOn('el_goldilocks_lullaby', { offset: 0, dur, fade: .45, vol: .24 }, 0);
+          if (!mus) return 0;
+          dipBgm(dur);
+          return dur * 1000;
+        }
+        if (id !== 'gingerbread') return 0;
+        const call = { 'S7-1': ['cow_2', 1800], 'S8-1': ['pig', 1000] }[line.key];
+        if (!call) return 0;
+        try {
+          if (AudioFX.animalNote(call[0], 1, .6 * K)) { st.fx++; return call[1]; }
+        } catch (e) { /* 효과음 없이 계속 읽는다 */ }
+        return 0;
+      },
       budget: () => ({ n: 0, mar: false }),
       /* 멈춤: 배경음악은 0까지 낮추고 클래식·배경 소리는 끈다 / 다시: 배경음악을 되살린다 */
       hold(on) {
@@ -431,7 +451,7 @@
     msOff();
     nativeCall('end');
   }
-  $('#homeBtn').addEventListener('click', e => { e.preventDefault(); endSession(); location.href = 'index.html#night'; });
+  $('#homeBtn').addEventListener('click', e => { e.preventDefault(); endSession(); location.href = e.currentTarget.href; });
   addEventListener('pagehide', () => { if (!ended) endSession(); });
   (() => { const p = plug(); if (p && p.addListener) try { p.addListener('interruption', ev => { if (ev && ev.state === 'ended' && !held && !ended) AudioFX.narHold(false); }); } catch (e) { /* 무시 */ } })();
 
@@ -480,7 +500,9 @@
         if (!skipFlag && !stopped) SND.line(t.id, l.after, bud);
         if (skipFlag) { skipFlag = false; return; }
         if (stopped) return;
-        await gapShort(j === lines.length - 1 ? GAP_SCENE : GAP_LINE);
+        const pauseMs = SND.pauseAfter(t.id, l);
+        if (pauseMs) await gapLong(pauseMs);
+        else await gapShort(j === lines.length - 1 ? GAP_SCENE : GAP_LINE);
       }
     }
   }

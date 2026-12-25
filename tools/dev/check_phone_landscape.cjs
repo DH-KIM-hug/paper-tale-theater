@@ -11,7 +11,8 @@ const portrait = { width: 390, height: 844 };
 
 async function check(browser, lang) {
   const page = await browser.newPage({ viewport: wide, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
-  const errors = [];
+  const errors = [], intros = [];
+  page.on('request', r => { if (/ddoystory-logo-light|engine\/splash\//.test(r.url())) intros.push(r.url()); });
   page.on('pageerror', e => errors.push(e.message));
   page.setDefaultTimeout(10000);
   await page.addInitScript(lang => {
@@ -24,14 +25,14 @@ async function check(browser, lang) {
     if (url.origin !== origin) return route.abort();
     const file = path.resolve(root, '.' + decodeURIComponent(url.pathname));
     if (!file.startsWith(root + path.sep) || !fs.statSync(file, { throwIfNoEntry: false })?.isFile()) return route.fulfill({ status: 404 });
-    return route.fulfill({ path: file });
+    return route.fulfill({ path: file, headers: { 'Referrer-Policy': 'no-referrer' } });
   });
   const loc = selector => page.locator(selector);
   const tabs = key => loc('.tab[data-tab="' + key + '"]');
-  async function fourAcross(selector) {
+  async function cardsAcross(selector, count = 4) {
     const cards = await loc(selector + ' .card').evaluateAll(els => els.slice(0, 4).map(el => el.getBoundingClientRect().toJSON()));
     const { width, height } = page.viewportSize();
-    assert.equal(cards.length, 4, selector);
+    assert.equal(cards.length, count, selector);
     for (const [i, r] of cards.entries()) {
       assert.ok(r.width > 0 && r.left >= 0 && r.right <= width + 1 && r.top >= 0 && r.bottom <= height + 1, selector + ' clipped at ' + width);
       assert.ok(Math.abs(r.y - cards[0].y) < 1 && (!i || cards[i - 1].right <= r.left), selector);
@@ -58,12 +59,12 @@ async function check(browser, lang) {
   assert.equal(await loc('#heroToggle').innerText(), lang === 'ko' ? '오늘의 추천' : "Today's picks");
   for (const [width, height] of [[568, 320], [667, 375], [932, 430], [844, 390]]) {
     await page.setViewportSize({ width, height });
-    await fourAcross('[data-row="week"]');
-    await fourAcross('[data-row="christmas"]');
+    await cardsAcross('[data-row="week"]');
+    await cardsAcross('[data-row="christmas"]', 3);
     assert.ok(await loc('#hero').isHidden());
     await tabs('night').tap();
     assert.ok(await loc('#heroToggle').isHidden());
-    await fourAcross('.n-sec[data-row="all"]');
+    await cardsAcross('.n-sec[data-row="all"]');
     await controlsFit();
     await tabs('tales').tap();
   }
@@ -89,9 +90,17 @@ async function check(browser, lang) {
   const selected = await original.getAttribute('data-id');
   await original.tap();
   await page.waitForURL('**/tales/**/index.html');
-  await page.evaluate(() => { location.href = '../../index.html'; });
+  // 책이 자동으로 열리는 기기와 표지에서 대기하는 기기 모두 실제 홈 이동 경로를 쓴다.
+  await page.evaluate(() => {
+    if (document.querySelector('#tale').classList.contains('inplay')) {
+      document.querySelector('#backBtn').click();
+      document.querySelector('#backBtn').click();
+    } else document.querySelector('#homeIcon').click();
+  });
   await page.waitForURL(origin + '/index.html');
   await loc('#rows [data-row="recent"]').waitFor();
+  assert.equal(await page.evaluate(() => document.referrer), '');
+  assert.ok(await loc('#splash').isHidden());
   assert.equal(await original.getAttribute('data-id'), selected);
   const box = await original.boundingBox();
   assert.ok(box.y >= 55 && box.y + box.height <= wide.height, 'selected cover lost after return');
@@ -112,6 +121,29 @@ async function check(browser, lang) {
   await tabs('tales').tap();
   assert.ok(await loc('#hero').isVisible());
   assert.ok(await loc('#heroToggle').isHidden());
+  await page.goto(origin + '/bedtime.html?mode=list&ids=night_before,nutcracker');
+  assert.deepEqual(await page.evaluate(() => window.__BED.queue), ['nutcracker']);
+  await loc('#homeBtn').click();
+  await page.waitForURL(origin + '/index.html#night');
+  assert.ok(await loc('#splash').isHidden());
+  // 보상 두 번을 받아도 마지막으로 열었던 퍼즐·스티커북 탭으로 넘어가지 않는다.
+  for (const [i, tab] of ['puzzle', 'stickers'].entries()) {
+    await tabs(tab).tap();
+    assert.equal(await tabs(tab).getAttribute('aria-selected'), 'true');
+    await page.goto(origin + '/tales/nutcracker/index.html?endpreview=2');
+    await loc('#awTray').waitFor();
+    assert.equal(await loc('#awTray a, #awTray button').count(), 0);
+    await loc('#awBook').tap();
+    assert.ok(await loc('#endScreen').isVisible());
+    await loc('#homeBtn').tap();
+    await page.waitForURL(origin + '/index.html');
+    assert.equal(await tabs('tales').getAttribute('aria-selected'), 'true');
+    assert.ok(await loc('#splash').isHidden());
+    assert.deepEqual(await page.evaluate(() => [
+      Entitlements.hasSticker('nutcracker'), Entitlements.hasSticker2('nutcracker'), Entitlements.castCount('nutcracker')
+    ]), [true, i === 1, i + 1]);
+  }
+  assert.deepEqual(intros, []);
   assert.deepEqual(errors, []);
   await page.close();
   console.log('PASS', lang, 'landscape, recommendations, rotation, return, playlist, tablet');

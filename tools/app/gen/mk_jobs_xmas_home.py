@@ -16,10 +16,10 @@ V = 'assets/v3w/'
 # id: (배너 장면, 낮/밤, 카드 장면, 참고 그림(인물), 타일을 참고로 쓸지). 참고 그림은 image_gen 한도 5장 이하
 S = {
  'nutcracker': (
-  'Christmas Eve in a cosy living room beside a decorated Christmas tree: the kind old godfather (bald head with grey side hair, plum-purple long coat, exactly like the reference) bends forward and holds out the wooden nutcracker doll (tall navy-blue top hat, red soldier jacket with gold buttons, navy trousers, black boots) to the girl Clara (brown bob hair, cream blouse, peach apron, mauve skirt), who reaches for it with delight; her brother Fritz (curly brown hair, orange vest, navy trousers) peeks curiously from behind a red armchair. Snowy night outside the window.',
+  'Christmas Eve in a cosy living room beside a decorated Christmas tree: her kind elderly uncle (bald head with grey side hair, plum-purple long coat, exactly like the reference) bends forward and holds out the wooden nutcracker doll (tall navy-blue top hat, red soldier jacket with gold buttons, navy trousers, black boots) to the girl Clara (brown bob hair, cream blouse, peach apron, mauve skirt), who reaches for it with delight. An empty red armchair is on the left. Snowy night outside the window.',
   'night',
   'Clara (brown bob hair, cream blouse, peach apron, mauve skirt) stands smiling beside the wooden nutcracker doll (tall navy-blue top hat, red soldier jacket, navy trousers) in front of a small decorated Christmas tree and a red armchair. The top part is a calm warm living-room wall with one window showing a snowy night.',
-  ['nc_clara_receive', 'nc_doll_rest', 'nc_godfather_offer', 'nc_fritz_peek'], False),
+  ['nc_clara_receive', 'nc_doll_rest', 'nc_godfather_offer'], False),
  'night_before': (
   'A snowy Christmas Eve night: a cosy stone cottage with a snow-covered roof and a red brick chimney under a big pale full moon. A tiny sleigh pulled by eight tiny reindeer is just landing on the roof, and the small, plump, jolly Santa (white beard, red fur suit with white trim, a toy sack, exactly like the reference) waves from the sleigh. Below, through the open shuttered window, the father in a pale-blue nightshirt and red nightcap looks up in wonder. Stockings hang by the warm fireplace inside the other window. Santa is ARRIVING, not leaving.',
   'night',

@@ -44,7 +44,7 @@
 
   /* ── 스티커 자료 ── */
   const castKeys = () => { try { return Entitlements.state().cast.slice(); } catch (e) { return []; } };
-  const castN = () => castKeys().length;
+  const castN = () => castKeys().filter(info).length;
   /* 스티커 배율(사용자 요청 2026-11-06): 칠해진 넓이를 같게 맞춘 뒤, 이야기 속 크기 차이를 살린다.
      어른 사람·어른 크기 동물 = 1(목록에 없으면 1). 아이·중간 동물 .86, 작은 동물 .72, 아주 작은 것 .56, 큰 동물 1.25.
      STICKERS 항목에 sh 가 적혀 있으면 그것이 먼저다 */

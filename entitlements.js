@@ -149,6 +149,9 @@ const Entitlements = (() => {
   }
 
   /* ───────── 무료·잠금 계산 ───────── */
+  // 공개가 끝난 편은 이미 받은 권리와 보상도 화면에서만 숨긴다. 저장 및 동기화 원본은 보존한다.
+  const retired = id => id === 'night_before';
+  const activeCast = key => !retired(String(key).split('.')[0]);
   const listed = id => typeof TALES !== 'undefined' ? TALES.find(t => t.id === id) : null;
   // 홈의 크리스마스 분류와 같은 기준을 쓴다. 창작 동화와 겹쳐도 한 편으로 센다.
   const isFree = id => {
@@ -165,7 +168,7 @@ const Entitlements = (() => {
   function freeThisWeek(d) {
     const p = pool(), n = p.length;
     if (!n) return [];
-    // 네 편을 상시 무료로 옮겨도 업데이트 주간(12월 21일 시작)에 열려 있던 동화가 다시 잠기지 않게 한다.
+    // 크리스마스 동화를 상시 무료로 옮겨도 업데이트 주간(12월 21일 시작)에 열려 있던 동화가 다시 잠기지 않게 한다.
     const w = weekNumber(d), anchor = p.indexOf('beauty_beast'), out = [];
     const start = anchor < 0 ? w * PER_WEEK : anchor + (w - weekNumber(new Date(2026, 11, 21))) * PER_WEEK;
     for (let k = 0; k < Math.min(PER_WEEK, n); k++) out.push(p[(((start + k) % n) + n) % n]);
@@ -177,6 +180,7 @@ const Entitlements = (() => {
 
   /* 'free' 항상 무료 · 'owned' 구매함 · 'unlocked' 종이별·기다무로 엶 · 'week' 이번 주 무료 · 'locked' 잠김 */
   function status(id, d) {
+    if (retired(id)) return 'locked';
     if (!appMode()) return 'free';
     if (isFree(id)) return 'free';
     if (owned()) return 'owned';
@@ -194,7 +198,7 @@ const Entitlements = (() => {
   /* ───────── 종이별 · 스티커 ───────── */
   /* 놀이로 끝까지 한 동화 하나에 종이별 1개. 하루 1개: 오늘 이미 받았으면 false. 앱 모드에서만 모은다 */
   function earnStar(taleId, d) {
-    if (!appMode() || !ID_RE.test(String(taleId))) return false;
+    if (!appMode() || retired(taleId) || !ID_RE.test(String(taleId))) return false;
     const s = load(), day = dateStr(d);
     if (s.earned[day]) return false;
     s.earned[day] = taleId;
@@ -205,7 +209,7 @@ const Entitlements = (() => {
   }
   /* 스티커: 그 동화를 처음 끝까지 했으면 true. 웹 공개판에서도 기기 안에 모은다 */
   function addSticker(taleId) {
-    if (!ID_RE.test(String(taleId))) return false;
+    if (retired(taleId) || !ID_RE.test(String(taleId))) return false;
     const s = load();
     if (s.stickers.includes(taleId) || s.stickers.length >= STICKER_MAX) return false;
     s.stickers.push(taleId);
@@ -215,7 +219,7 @@ const Entitlements = (() => {
   }
   /* 위 조각: 아래 조각이 이미 있는 동화를 또 끝까지 했을 때 1장. 아래 조각이 없으면 false(그때는 addSticker 가 아래 조각을 준다) */
   function addSticker2(taleId) {
-    if (!ID_RE.test(String(taleId))) return false;
+    if (retired(taleId) || !ID_RE.test(String(taleId))) return false;
     const s = load();
     if (!s.stickers.includes(taleId) || s.stickers2.includes(taleId) || s.stickers2.length >= STICKER_MAX) return false;
     s.stickers2.push(taleId);
@@ -226,13 +230,14 @@ const Entitlements = (() => {
   /* ───────── 캐릭터 스티커 세트 ─────────
      STICKERS[동화id] = [{ k, img, ko, en } …] (tales/stickers.js). img 가 없는 칸(그림 준비 중)은 받을 수 없다 */
   const castOf = id => {
+    if (retired(id)) return [];
     try { const a = typeof STICKERS !== 'undefined' && STICKERS && STICKERS[id]; return Array.isArray(a) ? a.filter(c => c && c.img && CAST_RE.test(id + '.' + c.k)) : []; } catch (e) { return []; }
   };
-  const hasCast = (id, k) => load().cast.includes(id + '.' + k);
+  const hasCast = (id, k) => !retired(id) && load().cast.includes(id + '.' + k);
   const castCount = id => castOf(id).filter(c => hasCast(id, c.k)).length;
   /* 다음 캐릭터 스티커 한 장을 준다: 받은 k 를 돌려주고, 세트가 없거나 다 모았으면 null */
   function addCast(taleId) {
-    if (!ID_RE.test(String(taleId))) return null;
+    if (retired(taleId) || !ID_RE.test(String(taleId))) return null;
     const c = castOf(taleId).find(x => !hasCast(taleId, x.k));
     const s = load();
     if (!c || s.cast.length >= CAST_MAX) return null;
@@ -257,11 +262,11 @@ const Entitlements = (() => {
   }
 
   /* 반짝 스티커(2026-10-31 사용자: 다 산 사람에게 별 조각의 쓸 곳): 받은 캐릭터 스티커 한 장을 별 하나로 반짝이게 한다 */
-  const isShiny = key => load().shiny.includes(key);
-  const shineChoices = () => { const s = load(); return s.cast.filter(k => !s.shiny.includes(k)); };
+  const isShiny = key => activeCast(key) && load().shiny.includes(key);
+  const shineChoices = () => { const s = load(); return s.cast.filter(k => activeCast(k) && !s.shiny.includes(k)); };
   function starShine(key) {
     const s = load();
-    if (balanceOf(s) < STAR_NEED || !s.cast.includes(key) || s.shiny.includes(key) || s.shiny.length >= SHINY_MAX) return false;
+    if (!activeCast(key) || balanceOf(s) < STAR_NEED || !s.cast.includes(key) || s.shiny.includes(key) || s.shiny.length >= SHINY_MAX) return false;
     s.shiny.push(key);
     save(true); notify();
     return true;
@@ -504,10 +509,9 @@ const Entitlements = (() => {
 
   /* 동화 페이지 직접 진입 막기 */
   function guard() {
-    if (!appMode()) return;
     const m = location.pathname.match(/\/tales\/([^/]+)\//);
-    if (!m) return;
-    if (!canPlay(m[1])) location.replace(here + 'index.html' + (listed(m[1]) && listed(m[1]).ready ? '?locked=' + encodeURIComponent(m[1]) : ''));
+    if (!m || (!retired(m[1]) && !appMode())) return;
+    if (!canPlay(m[1])) location.replace(here + 'index.html?from=app' + (listed(m[1]) && listed(m[1]).ready ? '&locked=' + encodeURIComponent(m[1]) : ''));
   }
 
   /* 시험용: 메모리 기록을 갈아 끼운다 */
@@ -518,7 +522,7 @@ const Entitlements = (() => {
     appMode, weekNumber, dateStr, freeThisWeek, status, canPlay, isFree, lockedChoices,
     purchase, restore, grantAll, revokeAll, setBridge, guard,
     state: () => load(), merge, normalize, balanceOf,
-    earnStar, addSticker, finishPlay, addCast, hasCast, castCount, castOf, hasSticker: id => load().stickers.includes(id), addSticker2, hasSticker2: id => load().stickers2.includes(id), stickerCount: () => load().stickers.length, sticker2Count: () => load().stickers2.length, starBalance, earnedToday, starUnlock, isShiny, shineChoices, starShine,
+    earnStar, addSticker, finishPlay, addCast, hasCast, castCount, castOf, hasSticker: id => !retired(id) && load().stickers.includes(id), addSticker2, hasSticker2: id => !retired(id) && load().stickers2.includes(id), stickerCount: () => load().stickers.filter(id => !retired(id)).length, sticker2Count: () => load().stickers2.filter(id => !retired(id)).length, starBalance, earnedToday, starUnlock, isShiny, shineChoices, starShine,
     waitAvailable, waitDaysLeft, waitUnlock, daysSinceFirstRun,
     syncEnabled: enabled, sync, createLinkCode, redeemLinkCode, sendReceipt, cleanCode,
     isLinked: () => !!account(),
@@ -533,9 +537,11 @@ const Entitlements = (() => {
     window.addEventListener('online', () => scheduleSync(1000));
   }
 
-  if (typeof document !== 'undefined' && document.currentScript && /\/tales\/[^/]+\//.test(location.pathname) && appMode()) {
+  const currentTale = typeof document !== 'undefined' && document.currentScript && location.pathname.match(/\/tales\/([^/]+)\//);
+  if (currentTale && retired(currentTale[1])) guard();
+  else if (currentTale && appMode()) {
     // 동화 페이지: 카탈로그를 먼저 읽은 뒤(동기) 확인한다
-    if (typeof TALES === 'undefined') document.write('<script src="' + here + 'tales/catalog.js"><\/script><script>Entitlements.guard()<\/script>');
+    if (typeof TALES === 'undefined') document.write('<script src="' + here + 'tales/catalog.js?v=20261225home1"><\/script><script>Entitlements.guard()<\/script>');
     else guard();
   }
   return api;

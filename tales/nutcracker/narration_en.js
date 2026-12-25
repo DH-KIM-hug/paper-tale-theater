@@ -4,12 +4,12 @@ const NARRATION_CLIPS_EN = {
   "t": "It was Christmas Eve. There was a party around the green tree.",
   "c": null
  },
- "대부님이 오셨어!": {
-  "t": "Godfather's here!",
+ "와, 삼촌이 오셨어!": {
+  "t": "Uncle's here!",
   "c": null
  },
- "메리 크리스마스, 얘들아.": {
-  "t": "Merry Christmas, children.",
+ "메리 크리스마스, 우리 클라라!": {
+  "t": "Merry Christmas, Clara.",
   "c": null
  },
  "클라라, 이 선물은 네 거란다.": {
@@ -33,11 +33,11 @@ const NARRATION_CLIPS_EN = {
   "c": null
  },
  "이 큰 호두도 깰 수 있을까?": {
-  "t": "Can he crack this big nut, too?",
+  "t": "Can you crack this big nut, too?",
   "c": null
  },
- "아, 턱이 빠졌어!": {
-  "t": "Oh! His chin came off!",
+ "어머, 턱이 삐뚤어졌어!": {
+  "t": "Oh! Your chin is crooked!",
   "c": null
  },
  "내가 너무 세게 눌렀어. 미안해.": {
@@ -74,10 +74,6 @@ const NARRATION_CLIPS_EN = {
  },
  "한밤중, 시계가 뎅 울렸어요.": {
   "t": "At midnight, the clock went bong.",
-  "c": null
- },
- "어? 나무가 천장에 닿겠어!": {
-  "t": "Oh! The tree can almost touch the ceiling!",
   "c": null
  },
  "클라라, 나야!": {
@@ -142,10 +138,6 @@ const NARRATION_CLIPS_EN = {
  },
  "다리 위에 앉은 눈송이를 톡 눌러 봐요.": {
   "t": "Tap the snowflake on the bridge.",
-  "c": null
- },
- "그래, 다리 위에 앉았지!": {
-  "t": "Yes, it landed on the bridge!",
   "c": null
  },
  "거기는 다리 아래야. 위를 볼까?": {

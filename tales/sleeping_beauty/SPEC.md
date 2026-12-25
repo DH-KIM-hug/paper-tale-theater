@@ -95,7 +95,6 @@ await Promise.race([Promise.all(loads), sleep(4000)]);
 // 배우 (자세 이름: [그림, 높이]) — 높이는 HT[그림]
 const h = f => [f, HT[f]];
 const pr     = mk(T, { stand: h('sb_pr_stand'), climb: h('sb_pr_climb'), reach: h('sb_pr_reach'), yawn: h('sb_pr_yawn'), lie: h('sb_pr_lie'), wake: h('sb_pr_wake'), wave: h('sb_pr_wave') });
-const baby   = mk(T, { sleep: h('sb_pr_baby_sleep'), giggle: h('sb_pr_baby_giggle') });
 const king   = mk(T, { joy: h('sb_king_joy'), surprise: h('sb_king_surprise'), command: h('sb_king_command'), worry: h('sb_king_worry') });
 const queen  = mk(T, { joy: h('sb_queen_joy'), surprise: h('sb_queen_surprise'), worry: h('sb_queen_worry') });
 const FC = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'];
@@ -112,7 +111,7 @@ const cook   = mk(T, { stand: h('sb_cook_stand'), sleep: h('sb_cook_sleep') });
 const kid    = mk(T, { stand: h('sb_kid_stand'), sleep: h('sb_kid_sleep') });
 const dog    = mk(T, { sleep: h('sb_dog_sleep'), wag: h('sb_dog_wag') });
 const bird   = prop(T, 'sb_bird_sleep', HT.sb_bird_sleep);
-const cradle = prop(T, 'sb_prop_cradle', HT.sb_prop_cradle);
+const cradle = prop(T, 'sb_prop_cradle_sleep', HT.sb_prop_cradle_sleep);
 const plates = Array.from({ length: 8 }, () => prop(T, 'sb_prop_plate', HT.sb_prop_plate));
 const door   = mk(T, { closed: h('sb_prop_door_closed'), open: h('sb_prop_door_open') });
 const curtain = prop(T, 'sb_prop_curtain', HT.sb_prop_curtain);
@@ -124,7 +123,7 @@ const candle = mk(T, { lit: h('sb_prop_candle_lit'), out: h('sb_prop_candle_out'
 const bush   = mk(T, { closed: h('sb_prop_bush_closed'), open: h('sb_prop_bush_open') });
 const tree   = mk(T, { small: h('sb_prop_tree_small'), big: h('sb_prop_tree_big') });
 const table  = prop(T, 'sb_prop_table', HT.sb_prop_table), shelf = prop(T, 'sb_prop_shelf', HT.sb_prop_shelf), bell = prop(T, 'sb_prop_bell', HT.sb_prop_bell);
-const ALL = [pr, baby, king, queen, ...fairies, young, old, granny, prince, grandpa, maid, guardA, guardB, cook, kid, dog, bird, cradle, ...plates, door, curtain, ...gifts, wheel, ...Object.values(threads), bed, candle, bush, tree, table, shelf, bell];
+const ALL = [pr, king, queen, ...fairies, young, old, granny, prince, grandpa, maid, guardA, guardB, cook, kid, dog, bird, cradle, ...plates, door, curtain, ...gifts, wheel, ...Object.values(threads), bed, candle, bush, tree, table, shelf, bell];
 ALL.forEach(hide);
 T.director({ cast: { king, queen, princess: pr, fred: fairies[0], forange: fairies[1], fyellow: fairies[2], fgreen: fairies[3], fblue: fairies[4], fpurple: fairies[5], young, old, granny, prince, grandpa },
              noFace: ['king', 'queen', 'princess', 'fred', 'forange', 'fyellow', 'fgreen', 'fblue', 'fpurple', 'young', 'old', 'granny', 'prince', 'grandpa'] });
@@ -148,7 +147,7 @@ T.director({ cast: { king, queen, princess: pr, fred: fairies[0], forange: fairi
 | `sb_maid_*` `sb_guard_*` `sb_cook_*` `sb_kid_*` | 머리 + 몸 직사각(시녀 남색+크림 앞치마, 경비병 빨강+크림 둥근 투구, 요리사 주황+크림 앞치마+흰 높은 모자, 꼬마 초록+크림 앞치마). `*_sleep` 은 눈을 반달 선으로, 머리를 10° 기울임 | 팔레트 토큰 |
 | `sb_dog_*` | 크림 타원 몸 + 갈색 귀 두 조각 + 점 눈(잠은 선) | `#F6ECD8`, `#6B4A32` |
 | `sb_bird_sleep` | 금빛 작은 타원 + 주황 부리 삼각 | `#D9A94E`, `#E8703A` |
-| `sb_prop_cradle` / `plate` / `door_*` / `curtain` / `wheel` / `thread_*` / `bed` / `candle_*` / `bush_*` / `tree_*` / `table` / `shelf` / `bell` / `gift_*` | 갈색 둥근 상자+아래 호 / 금빛 타원+진한 테 / 갈색 아치(열림은 가운데 어두운 띠) / 빨간 세로 직사각+금빛 띠 / 갈색 원 테+바퀴살 6+왼쪽 위로 기운 회색 막대 / 크림 세로 띠+아래 작은 원(길이는 상자 높이) / 갈색 틀+크림 매트+분홍 띠+위 금빛 천개 띠 / 크림 막대+주황 물방울(꺼짐은 회색 작은 선) / 초록 울퉁불퉁 타원 셋+빨간 점 5(열림은 가운데 세로 빈틈) / 갈색 막대+초록 원(큰 나무는 원 셋) / 갈색 윗판+양끝 다리 / 갈색 긴 판+크림 작은 직사각 2 / 금빛 종 모양 사다리꼴 / 각각 작은 색 도형(거울 금빛 타원, 하트 주황, 말풍선 크림 둥근 사각, 꽃신 초록 타원 2, 음표 파랑 원+막대, 피리 보라 막대) | 팔레트 토큰. **얼굴 없음** |
+| `sb_prop_cradle_sleep` / `plate` / `door_*` / `curtain` / `wheel` / `thread_*` / `bed` / `candle_*` / `bush_*` / `tree_*` / `table` / `shelf` / `bell` / `gift_*` | 갈색 둥근 상자+아래 호 / 금빛 타원+진한 테 / 갈색 아치(열림은 가운데 어두운 띠) / 빨간 세로 직사각+금빛 띠 / 갈색 원 테+바퀴살 6+왼쪽 위로 기운 회색 막대 / 크림 세로 띠+아래 작은 원(길이는 상자 높이) / 갈색 틀+크림 매트+분홍 띠+위 금빛 천개 띠 / 크림 막대+주황 물방울(꺼짐은 회색 작은 선) / 초록 울퉁불퉁 타원 셋+빨간 점 5(열림은 가운데 세로 빈틈) / 갈색 막대+초록 원(큰 나무는 원 셋) / 갈색 윗판+양끝 다리 / 갈색 긴 판+크림 작은 직사각 2 / 금빛 종 모양 사다리꼴 / 각각 작은 색 도형(거울 금빛 타원, 하트 주황, 말풍선 크림 둥근 사각, 꽃신 초록 타원 2, 음표 파랑 원+막대, 피리 보라 막대) | 팔레트 토큰. **얼굴 없음** |
 | 배경 `sb_bg_*` | 평평한 종이 한 장 + 바닥 띠(y 412~) + 요소 2~3개 + 위에 "(그림 자리) 배경: 이름" 글자. room: 벽 `#F6ECD8`·바닥 `#D9A94E`·왼쪽 위 아치 창·오른쪽 위 빨간 띠 / hall: 벽 크림·**식탁 띠(y 207~262, 윗면 `#D9A94E`, 앞면 `#6B4A32`)**·바닥 갈색 / stairs: 벽 `#B8AFA3`·왼쪽 아래→오른쪽 위 계단 직사각 9개 / tower: 벽 `#B8AFA3`·가운데 위 아치 창·바닥 금빛 / bedroom: 벽 크림·오른쪽 위 아치 창·바닥 금빛 / outside: 하늘 `#EEF3F7`·초록 언덕 2·가운데 위 크림 성 실루엣(탑 3)·풀 `#9DBB7A`·길 띠 / kitchen: 벽 크림·왼쪽 갈색 아궁이 아치+주황 불빛·바닥 `#B8AFA3` / chapel: 벽 크림·가운데 위 색유리 아치(빨강·금·초록·파랑 조각)·**식탁 띠(hall 과 같은 y)**·바닥 `#B8AFA3` |
 
 자리표시 이름표 글자: 인물은 `WHO[who] + ' ' + POSE[pose]`(예: "공주 하품", "빨강 요정 지팡이"), 소품은 `PROPN[f]`(예: "금 접시"). 글자는 §6 과 무관(녹음 없음).
@@ -157,13 +156,13 @@ T.director({ cast: { king, queen, princess: pr, fred: fairies[0], forange: fairi
 
 ### 2-1. 그림 비율(ASP, 폭/높이) — 시작값(그림이 오면 post_tale.py 값으로 바꾼다; preload 가 실제 비율로 덮어쓴다)
 ```
-sb_pr_stand .45, sb_pr_climb .60, sb_pr_reach .72, sb_pr_yawn .47, sb_pr_lie 2.1, sb_pr_wake .62, sb_pr_wave .50, sb_pr_baby_sleep .78, sb_pr_baby_giggle .78,
+sb_pr_stand .45, sb_pr_climb .60, sb_pr_reach .72, sb_pr_yawn .47, sb_pr_lie 2.1, sb_pr_wake .62, sb_pr_wave .50,
 sb_king_joy .72, sb_king_surprise .60, sb_king_command .50, sb_king_worry .46, sb_queen_joy .45, sb_queen_surprise .48, sb_queen_worry .45,
 sb_fairy_*_stand .46 (여섯 다 같음), sb_fairy_*_wand .60, sb_young_stand .46, sb_young_peek .75, sb_young_wand .60,
 sb_old_stand .50, sb_old_sulk .50, sb_old_smile .52, sb_granny_spin .78, sb_granny_startle .80, sb_prince_stand .47, sb_prince_tiptoe .55, sb_prince_kneel .72, sb_prince_wave .50,
 sb_grandpa_point .70, sb_maid_stand .44, sb_maid_sleep .46, sb_guard_a_stand .46, sb_guard_a_sleep .46, sb_guard_b_stand .46, sb_guard_b_sleep .46, sb_cook_stand .58, sb_cook_sleep .58, sb_kid_stand .46, sb_kid_sleep .48,
 sb_dog_sleep 1.6, sb_dog_wag 1.35, sb_bird_sleep 1.2,
-sb_prop_cradle 1.25, sb_prop_plate 2.6, sb_prop_door_closed .52, sb_prop_door_open .52, sb_prop_curtain .75, sb_prop_wheel 1.15, sb_prop_thread_short .22, sb_prop_thread_mid .13, sb_prop_thread_long .09,
+sb_prop_cradle_sleep 800/619, sb_prop_plate 2.6, sb_prop_door_closed .52, sb_prop_door_open .52, sb_prop_curtain .75, sb_prop_wheel 1.15, sb_prop_thread_short .22, sb_prop_thread_mid .13, sb_prop_thread_long .09,
 sb_prop_bed 1.45, sb_prop_candle_lit .35, sb_prop_candle_out .33, sb_prop_bush_closed 1.75, sb_prop_bush_open 1.75, sb_prop_tree_small .9, sb_prop_tree_big .8, sb_prop_table 2.1, sb_prop_shelf 3.0, sb_prop_bell .8, sb_prop_gift_* 1.0
 ```
 
@@ -175,7 +174,6 @@ sb_prop_bed 1.45, sb_prop_candle_lit .35, sb_prop_candle_out .33, sb_prop_bush_c
 | sb_pr_stand(기준), climb, reach, yawn, wave | **205** | |
 | sb_pr_wake | 150 | 앉은 상체(치마 아래 숨음) |
 | sb_pr_lie | 105 | 누운 상자(머리 왼쪽). 폭 ≈ 220 |
-| sb_pr_baby_sleep, baby_giggle | 120 | 머리 지름은 80 그대로, 포대기 포함 |
 | sb_king_* | 215 | 어른은 키만 조금 큼 |
 | sb_queen_* | 212 | |
 | sb_fairy_<색>_stand ×6, sb_young_stand | 205 | 한 줄 배치용. 여섯 다 같은 키·같은 폭이어야 한다(±5%) |
@@ -195,7 +193,7 @@ sb_prop_bed 1.45, sb_prop_candle_lit .35, sb_prop_candle_out .33, sb_prop_bush_c
 | sb_dog_sleep | **56** | 웅크림. 머리 ≈ 40 |
 | sb_dog_wag | 72 | 머리 폭을 sleep 과 맞춤 |
 | sb_bird_sleep | **28** | |
-| sb_prop_cradle | 150 | 폭 ≈ 190. 아기 자리 `CRADLE_BABY = [0, -72]`(요람 중심·바닥 기준 아기 발끝; 받은 그림의 매트 선에 맞춰 ±10) |
+| sb_prop_cradle_sleep | 162 | 이불을 덮고 누운 아기까지 한 장이다. 바닥 가운데를 축으로 천천히 흔든다. |
 | sb_prop_plate | 26 | 폭 ≈ 68 |
 | sb_prop_door_closed, door_open | 300 | |
 | sb_prop_curtain | 330 | 폭 ≈ 248 |
@@ -232,11 +230,11 @@ sb_prop_bed 1.45, sb_prop_candle_lit .35, sb_prop_candle_out .33, sb_prop_bush_c
 
 ### 2-4. 겹침 순서(z)
 `put()` 은 `T.world` 맨 뒤(가장 앞)에 붙인다. 뒤에 있어야 하는 것을 먼저 `put` 한다.
-- 1장: 왕·왕비 → 요람 → 아기(요람 안, 맨 앞).
+- 1장: 왕·왕비 → 잠든 아기와 요람(맨 앞).
 - 2장: 접시 7 → 요정 7(왼쪽부터) → 문 → 늙은 요정(들어올 때 문 앞). 짝 맞춤 줄은 `T.world` 맨 앞(접시·요정 위에 겹쳐도 띠가 보이게).
 - 3장: 접시 7 → 왕비·왕 → 막내 요정 → 커튼 → 늙은 요정 → 문. (막내 요정이 커튼 뒤로 숨을 때 커튼이 앞에 있어야 한다.)
-- 4장: 요람 → 아기 → 왕·왕비(오른쪽 뒤) → 요정(들어오는 순서대로, 맨 앞) → 선물 그림(맨 앞).
-- 5장: 물레(왼쪽 구석) → 요람 → 아기 → 왕·왕비 → 커튼 → 막내 요정 → 늙은 요정(맨 앞).
+- 4장: 잠든 아기와 요람 → 왕·왕비(오른쪽 뒤) → 요정(들어오는 순서대로, 맨 앞) → 선물 그림(맨 앞).
+- 5장: 물레(왼쪽 구석) → 잠든 아기와 요람 → 왕·왕비 → 커튼 → 막내 요정 → 늙은 요정(맨 앞).
 - 6장: 계단 컷은 공주만. 꼭대기 방: 물레 → 실 셋 → 할머니 → 공주(맨 앞).
 - 7장: 꼭대기 방 같음 + 왕·왕비(달려옴, 맨 앞). 침실 컷: 촛대 → 침대 → 공주 누움 → 왕비·왕.
 - 8장: 촛대 → 침대 → 공주 누움 → 강아지(바닥 앞) → 시녀·경비병 a·요리사·꼬마·경비병 b(왼쪽부터) → 막내 요정(맨 앞, 걸어 다님). 바깥 컷: 나무 → 덤불(맨 앞).
@@ -265,9 +263,9 @@ sb_prop_bed 1.45, sb_prop_candle_lit .35, sb_prop_candle_out .33, sb_prop_bush_c
 표기: `L(x)` 가로, `P(x)` 세로 좌표. 대사는 §6 표의 번호. 효과음 이름은 `sounds/sfx/` 파일명(§7). 모든 장면은 `await T.sceneCard(tr('이름'), () => { … }, focus.pos)` 로 넘어간다(1장만 `T.curtain(true)`). 팝 좌표는 모두 머리 위(`FL - HT - 45`)다.
 
 ### 장면 1. 기다리던 아기 (톡 1 — 요람, 첫 조작)
-- `scene('sb_bg_room')`. 왕 `joy` L360/P395, `FL`; 왕비 `joy` L640/P605, `FL`; 요람 **500**, `FL + 4`; 아기 `sleep` 를 `(cradle.x + CRADLE_BABY[0], cradle.y + CRADLE_BABY[1])`. `hitBox(T, cradle, 230, 180)`. P: `camSnap(500)`. `await T.curtain(true)`.
+- `scene('sb_bg_room')`. 왕 `joy` L360/P395, `FL`; 왕비 `joy` L640/P605, `FL`; 요람 **500**, `FL + 4`; 잠든 아기와 요람을 함께 표시. `hitBox(T, cradle, 230, 180)`. P: `camSnap(500)`. `await T.curtain(true)`.
 - **L1** → `sleep(300)` → **L2**(왕, `hop(8, 300)`) → `bob(cradle.pos)` → `await T.tap(cradle.hit)`(안내 문장 없음 — 손가락 힌트만). 시작 버튼부터 톡 가능까지 ≤ 15초(§11).
-- 톡 뒤: 요람 흔들림 `cradle.wiggle(5, 700)` 두 번(`await` 연속) + `sfx(T, 'creak', .3)`; 400ms 뒤 아기 `look('giggle')` + `sfx(T, 'giggle', .6)` + `sfx(T, 'bell', .35)` + `T.pop(500, FL - 232, tr('까르르'))` + `T.pop(560, FL - 262, tr('딸랑'), '#D9A94E')`(요람 위 하늘 자리, 왕·왕비 얼굴(y ≈ FL-180) 밖) → **L3** → `sleep(SCENE_END)`.
+- 요람을 누르면 나무 소리와 방울 소리가 나고 “딸랑”이 뜬다. `rockCradle()`이 끝나면 “새근새근”이 뜨고 **L3**으로 이어진다.
 
 ### 장면 2. 접시 일곱, 요정 여덟 (배움 놀이 1: 많고 적음, 2문제)
 - `sceneCard(tr('접시 일곱, 요정 여덟'))`, 배경 `sb_bg_hall`(식탁은 배경 안, 윗선 `TABLE_Y`). 자리: `SX = i => X(SLOT(i), SLOTP(i))`, `RS = X(1, S_ROW)`. 접시 7: `put(T, plates[i], SX(i), TABLE_Y + 2, { s: RS })`(i 0..6, 접시 바닥이 식탁 윗선). 요정 7: `put(T, fairies[i], SX(i), FL, { look: 'stand', s: RS })`(i 0..5) + `put(T, young, SX(6), FL, { look: 'stand', s: RS })`. 문 `closed` L970/P650, `FL`, `s: RS`. focus: young. P: `camSnap(500)`.
@@ -287,16 +285,16 @@ sb_prop_bed 1.45, sb_prop_candle_lit .35, sb_prop_candle_out .33, sb_prop_bush_c
 - **L7** → **L8**(늙은 요정, `wiggle(2, 700)` 한 번, 팝 없음) → **L9**(왕, `hop(6, 300)`) → **L10**(막내 요정) 과 동시에 커튼 뒤로: `young.move(curtain.x + 10, FL, 900, 'ease-in')`(커튼이 앞이라 가려진다) → 도착하면 `young.look('peek', 'left')` + `young.place(curtain.x - curtain.w / 2 - 25, FL)`(머리만 커튼 왼쪽으로 내다봄, `PEEK_DX = -(curtain.w / 2 + 25)`) → `sleep(SCENE_END)`.
 
 ### 장면 4. 여섯 가지 선물 (자동)
-- `sceneCard(tr('여섯 가지 선물'))`, 배경 `sb_bg_room`. 요람 500, `FL + 4`; 아기 `sleep` 요람 안; 왕 `joy` L720/P660, `FL`; 왕비 `joy` L820/P740, `FL`. 선물 자리 `GIFT_X = X(400, 410)`(요람 왼쪽, 요정이 오른쪽을 보고 선다 — 앞모습이라 뒤집지 않음). focus: cradle. P: `camSnap(470)`.
+- `sceneCard(tr('여섯 가지 선물'))`, 배경 `sb_bg_room`. 요람 500, `FL + 4`; 왕 `joy` L720/P660, `FL`; 왕비 `joy` L820/P740, `FL`. 선물 자리 `GIFT_X = X(400, 410)`(요람 왼쪽, 요정이 오른쪽을 보고 선다 — 앞모습이라 뒤집지 않음). focus: cradle. P: `camSnap(470)`.
 - i = 0..5 차례로(`for`):
   1. `put(T, fairies[i], X(-80, 250), FL, { look: 'stand' })` → `move(GIFT_X, FL, 1800, 'linear')` + `hop(4, 420)` 반복 + `step_wood` .25.
   2. `fairies[i].look('wand')` → `twinkle(T, fairies[i].x + WAND_TIP[0], FL + WAND_TIP[1], COLOR[i])`(§5-4, `WAND_TIP = [+58, -222]`: 요정 발끝 기준 지팡이 끝, 받은 그림 ±12) + `sparkleSfx(T)` → 선물 그림: `put(T, gifts[i], 500, FL - 120)` `fadeIn(300)` → `gifts[i].move(500, FL - 236, 1600, 'ease-out')` + 끝에 `fadeOut(T, gifts[i], 400)`(아기 머리 위를 지나 올라가 사라진다. 팝 없음 — 선물 이름은 말로만).
   3. **L11~L16**(i 번째 요정, 이동 끝난 뒤 읽는다; 선물 그림이 올라가는 동안 말한다).
   4. `fairies[i].look('stand')` → 대기 자리로: `move(X(50 + 70 * i, -200), FL, 900, 'ease-out')`(가로: 왼쪽에 겹쳐 서 있음 50~400 — 여섯째는 `GIFT_X` 에 그대로 두지 말고 400 으로; 세로: 화면 밖 왼쪽으로 나간다).
-- **L17** + 아기 `hop(3, 500)` 두 번 → `sleep(SCENE_END)`.
+- **L17** 잠든 모습 유지 → `sleep(SCENE_END)`.
 
 ### 장면 5. 백 년 잠 (자동)
-- `sceneCard(tr('백 년 잠'))`, 배경 `sb_bg_room`. 물레 **L150/P330**, `FL`(방 왼쪽 구석); 요람 500, `FL + 4`; 아기 `sleep`; 왕 `worry` L700/P650, `FL`; 왕비 `worry` L800/P720, `FL`; 커튼 L900/P790, `FL`; 막내 요정 `peek` 를 `(curtain.x + PEEK_DX, FL)`(커튼 왼쪽으로 머리만); 늙은 요정 `sulk` L380/P420, `FL`, `to:'right'`(요람을 본다 — NAT left 라 뒤집힘). focus: old. P: `camSnap(540)`.
+- `sceneCard(tr('백 년 잠'))`, 배경 `sb_bg_room`. 물레 **L150/P330**, `FL`(방 왼쪽 구석); 요람 500, `FL + 4`; 왕 `worry` L700/P650, `FL`; 왕비 `worry` L800/P720, `FL`; 커튼 L900/P790, `FL`; 막내 요정 `peek` 를 `(curtain.x + PEEK_DX, FL)`(커튼 왼쪽으로 머리만); 늙은 요정 `sulk` L380/P420, `FL`, `to:'right'`(요람을 본다 — NAT left 라 뒤집힘). focus: old. P: `camSnap(540)`.
 - **L18**(늙은 요정, `wiggle(2, 800)` 한 번. 번개·어두운 틴트 없음) → 막내 요정 나옴: `young.look('stand')` + `young.place(curtain.x + PEEK_DX, FL)` → `move(X(620, 600), FL, 1200, 'ease-out')` + `hop(4, 420)` → `young.look('wand')` + `twinkle(T, young.x + WAND_TIP[0], FL + WAND_TIP[1], '#9CC7DD')` + `sparkleSfx(T)` → **L19**(막내 요정) → `young.look('stand')`.
 - **L20**(왕 `look('command')`, `hop(8, 300)`) → 물레 퇴장: `wheel.wiggle(3, 500)` + `sfx(T, 'rattle', .4)` + `T.pop(wheel.x, FL - 195, tr('덜컹'), '#6B4A32')` → `wheel.move(X(-250, 100), FL, 1800, 'ease-in')` + `rattle` 한 번 더(900ms) → `hide(wheel)` → **L21** → 왕 `look('worry')` → `sleep(SCENE_END)`.
 
@@ -357,7 +355,7 @@ sb_prop_bed 1.45, sb_prop_candle_lit .35, sb_prop_candle_out .33, sb_prop_bush_c
 | 컷 id | 장면 | 앞 장면 → 뒤 장면 | 보여 줄 순간 | 그림 구도(얼굴 규칙 포함) | 컷 위 대사(한국어 / 영어) | 컷 동안 음성 | 효과음 | refs |
 |---|---|---|---|---|---|---|---|---|
 | `sb_cut_eighth` | 2 접시 일곱, 요정 여덟 | 1 기다리던 아기 → 3 잊힌 요정 | 큰 사건: 잔치에 여덟 번째 요정(잊힌 요정)이 문을 열고 들어오는 순간 | 큰 홀. 긴 식탁 위 금 접시 일곱, 그 뒤 한 줄로 선 요정 일곱이 모두 오른쪽을 돌아보며 둥근 입(놀람). 오른쪽 끝 열린 아치문으로 지팡이를 짚은 잿빛 늙은 요정이 작게 들어온다(무섭지 않게, 부드러운 얼굴). 요정 머리 크기 모두 같음. | **L5** 그런데 저기, 요정이 한 명 더 왔어요! / But look, over there! One more fairy has come! | 있음 — 컷 음성 필요: L5 | `door` | sb_fairy_red_stand · sb_old_stand · sb_prop_plate · sb_prop_door_open |
-| `sb_cut_blessing` | 5 백 년 잠 | 4 여섯 가지 선물 → 6 탑 꼭대기 물레 | 막내 요정이 저주를 되돌리는 순간("백 년이 지나면 깨어날 거예요") — 밝고 희망찬 쪽을 컷으로 잡는다 | 가운데 갈색 요람 속 잠든 아기, 그 옆 하늘색 막내 요정이 지팡이를 높이 들고 지팡이 끝에서 하늘색 종이 별과 큰 크림 별이 터진다. 왼쪽 끝 잿빛 늙은 요정은 토라져 등을 반쯤 돌리고 지팡이를 짚는다(무섭지 않음). 오른쪽에 크림 커튼. | **L19** 영영이 아니에요. 백 년이 지나면 깨어날 거예요. 그리고 왕자님이 올 거예요. / Not never. After a hundred years she will wake up. And a prince will come. | 있음 — 컷 음성 필요: L19 | `sparkle` | sb_young_wand · sb_old_sulk · sb_prop_cradle · sb_pr_baby_sleep |
+| `sb_cut_blessing` | 5 백 년 잠 | 4 여섯 가지 선물 → 6 탑 꼭대기 물레 | 막내 요정이 저주를 되돌리는 순간("백 년이 지나면 깨어날 거예요") — 밝고 희망찬 쪽을 컷으로 잡는다 | 가운데 갈색 요람 속 잠든 아기, 그 옆 하늘색 막내 요정이 지팡이를 높이 들고 지팡이 끝에서 하늘색 종이 별과 큰 크림 별이 터진다. 왼쪽 끝 잿빛 늙은 요정은 토라져 등을 반쯤 돌리고 지팡이를 짚는다(무섭지 않음). 오른쪽에 크림 커튼. | **L19** 영영이 아니에요. 백 년이 지나면 깨어날 거예요. 그리고 왕자님이 올 거예요. / Not never. After a hundred years she will wake up. And a prince will come. | 있음 — 컷 음성 필요: L19 | `sparkle` | sb_young_wand · sb_old_sulk · sb_prop_cradle_sleep · sb_pr_baby_sleep |
 | `sb_cut_prick` | 7 콕, 스르르 | 6 탑 꼭대기 물레 → 8 모두 잠들어요 | 큰 사건: 공주가 물레 가락 끝에 손가락을 대는 순간(콕 — 피 없음, 손끝의 작은 별빛만) | 탑 꼭대기 방. 공주가 오른쪽 물레의 가락 끝으로 손가락 하나를 내밀고, 손끝에 작은 크림 별 넷(핏방울·액체 없음). 눈은 벌써 반쯤 감기고 부드러운 졸린 웃음. 오른쪽 걸상의 할머니는 두 손을 들고 깜짝(둥근 입). | **L27** 아야… 졸려요… / Ouch... I'm so sleepy... | 있음 — 컷 음성 필요: L27 | `sparkle` | sb_pr_reach · sb_granny_startle · sb_prop_wheel |
 | `sb_cut_hedge` | 9 백 년 뒤 | 8 모두 잠들어요 → 10 잠든 궁전 | 가시덤불이 왕자에게만 길을 열어 주는 순간(톡 뒤) | 초록 가시덤불이 가운데서 커튼처럼 양쪽으로 갈라져 길이 나고 분홍 꽃잎이 몇 장 날린다. 초록 옷 왕자가 틈으로 들어가는 뒷모습 반측면(한 손 들고 발끝 걸음). 멀리 뒤에 크림 성(금 지붕). 왼쪽에 큰 금색 모자 할아버지가 작게 서서 가리킨다. 낮(세트 A). | **L35** 가시덤불이 왕자님에게만 길을 열어 주었어요. / The thorn hedge opened a path, just for the prince. | 있음 — 컷 음성 필요: L35 | `swish` | sb_prince_tiptoe · sb_prop_bush_open · sb_grandpa_point |
 | `sb_cut_wake` | 11 깨어나요 | 10 잠든 궁전 → (끝: 예배당 컷·인사) | 결말: 백 년이 차서 공주가 스스로 눈을 뜨는 순간 | 침실. 천개 침대에서 공주가 상체를 일으켜 앉아 눈을 크게 뜨고 밝게 웃는다(땋은 머리 어깨 위, 두 손은 크림 이불 위). 머리 위에 앰버 종이 별이 부드럽게 터진다. 오른쪽 침대 옆에 왕자가 무릎을 꿇고 공주를 보며 환히 웃는다. 왼쪽에 켜진 촛대. | **L38** 바로 그때, 백 년이 꽉 찼어요. 공주님이 스스로 눈을 떴어요. / Just then, the hundred years were up. The princess opened her eyes all by herself. | 있음 — 컷 음성 필요: L38 | `sparkle` | sb_pr_wake · sb_prince_kneel · sb_prop_bed |
@@ -403,7 +401,7 @@ red_car.js 와 같다: 크림 종이 `rect`(x -60, y -40, 1120×660, fill `#F5EF
 |---|---|---|---|---|---|
 | L1 | 1 | 해설 | 왕과 왕비는 오래오래 아기를 기다렸어요. 드디어 예쁜 공주님이 태어났어요! | The king and queen waited a long, long time for a baby. At last, a lovely little princess was born! |  |
 | L2 | 1 | 왕 | 온 나라 사람들을 불러 잔치를 열자! | Let's invite the whole kingdom and hold a feast! |  |
-| L3 | 1 | 해설 | 아기는 까르르 웃었어요. | The baby giggled, tee-hee! | 요람 톡 뒤 |
+| L3 | 1 | 해설 | 아기 공주는 요람에서 새근새근 잠을 잤어요. | The baby princess slept soundly in her cradle. | 요람 톡 뒤 |
 | L4 | 2 | 해설 | 요정 일곱 명을 아기의 대모로 모셨어요. 금 접시도 일곱 개 놓았지요. | Seven fairies were invited to be the baby's godmothers. Seven golden plates were set out for them. |  |
 | L5 | 2 | 해설 | 그런데 저기, 요정이 한 명 더 왔어요! | But look, over there! One more fairy has come! | 문 열림·늙은 요정 입장 |
 | Q1 | 2 | 해설 | 요정과 금 접시, 어느 쪽이 더 많아요? 더 많은 쪽을 톡 눌러요. | Fairies or golden plates, which are there more of? Tap the side that has more. | 고르기 안내 ①(prompt) |
@@ -423,7 +421,7 @@ red_car.js 와 같다: 크림 종이 `rect`(x -60, y -40, 1120×660, fill `#F5EF
 | L14 | 4 | 초록 요정 | 사뿐사뿐 춤을 줄게. | I give you light, graceful dancing. |  |
 | L15 | 4 | 파랑 요정 | 꾀꼬리 같은 노래를 줄게. | I give you a song like a songbird. |  |
 | L16 | 4 | 보라 요정 | 피리 솜씨를 줄게. | I give you the gift of playing the flute. |  |
-| L17 | 4 | 해설 | 아기는 쌔근쌔근 웃었어요. | The baby smiled softly in her sleep. |  |
+| L17 | 4 | 해설 | 아기 공주는 잠결에 살짝 웃었어요. | The baby smiled softly in her sleep. |  |
 | L18 | 5 | 잊힌 요정 | 열여섯 살이 되면 물레 바늘에 찔려 영영 깨어나지 않는 깊은 잠에 빠질 거야. | When she turns sixteen, she will prick her finger on a spindle and fall into a deep sleep from which she will never wake. |  |
 | L19 | 5 | 막내 요정 | 영영이 아니에요. 백 년이 지나면 깨어날 거예요. 그리고 왕자님이 올 거예요. | Not never. After a hundred years she will wake up. And a prince will come. | 커튼에서 나옴 |
 | L20 | 5 | 왕 | 온 나라의 물레를 모두 치워라! | Take away every spindle in the whole kingdom! |  |
@@ -475,8 +473,8 @@ red_car.js 와 같다: 크림 종이 `rect`(x -60, y -40, 1120×660, fill `#F5EF
 
 | 장면 | 순간 | 이름 | 비고 |
 |---|---|---|---|
-| 1 | 요람 흔들림 | `creak` (.3) | |
-| 1 | 아기 웃음 | `giggle` (.6) + `bell` (.35) | 팝 '까르르' '딸랑' |
+| 1 | 요람 흔들림 | `creak` (.2) | |
+| 1 | 요람 방울 | `bell` (.24) | 딸랑, 새근새근 |
 | 2 | 문 열림 | `door` (.5) | |
 | 2·4·6·7·9·10 | 걷기 | `step_wood` (.2~.35) / 9장 `step_grass` (.3) | 650~700ms 마다 |
 | 2 | 짝 맞춤 띠 | `paper_tap` (.3) + `vo('countN')` | 띠 하나마다 |

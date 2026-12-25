@@ -34,10 +34,10 @@ ok('기본 무료 4편 · 창작 동화는 잠기지 않는다', () => {
   assert.strictEqual(E.isFree('unicorn'), true);
 });
 
-ok('크리스마스 4편은 계속 열리고 주간 무료 4편과 별·기다무 선택에서 빠진다', () => {
+ok('크리스마스 3편은 계속 열리고 주간 무료 4편과 별·기다무 선택에서 빠진다', () => {
   const { E, ctx } = boot();
   const titles = ctx.TALES.filter(t => t.also?.includes('christmas'));
-  assert.deepEqual(titles.map(t => t.id), ['nutcracker', 'night_before', 'gingerbread', 'elves_shoemaker']);
+  assert.deepEqual(titles.map(t => t.id), ['nutcracker', 'gingerbread', 'elves_shoemaker']);
   assert.ok(!ctx.TALES.some(t => t.id === 'xmas_tree'));
   assert.deepEqual(E.freeThisWeek(D(2026, 12, 22)), ['beauty_beast', 'red_hen', 'princess_pea', 'rapunzel']);
   for (let i = 0; i < 54; i++) {
@@ -57,6 +57,28 @@ ok('크리스마스 4편은 계속 열리고 주간 무료 4편과 별·기다�
   }
   assert.equal(E.starBalance(), 5);
   assert.equal(E.waitAvailable(D(2026, 12, 22)), 2);
+});
+
+ok('공개 종료한 동화는 구매·보상 기록이 남아 있어도 열거나 새로 꾸밀 수 없다', () => {
+  const id = 'night_before', key = id + '.santa_laugh';
+  const state = { owned: true, starUnlocked: [id], stickers: [id, 'rabbit'], stickers2: [id],
+    cast: [key, 'rabbit.a'], earned: { '2026-12-20': 'rabbit' } };
+  const { E, ctx } = boot({ mem: { sync_state: JSON.stringify(state) } });
+  assert.ok(!ctx.TALES.some(t => t.id === id));
+  assert.equal(E.canPlay(id), false);
+  assert.equal(E.stickerCount(), 1);
+  assert.equal(E.sticker2Count(), 0);
+  assert.equal(E.hasSticker(id), false);
+  assert.equal(E.hasSticker2(id), false);
+  assert.equal(E.hasCast(id, 'santa_laugh'), false);
+  assert.deepEqual(E.shineChoices(), ['rabbit.a']);
+  assert.deepEqual(E.finishPlay(id), { sticker: false, sticker2: false, star: false, cast: null });
+  assert.deepEqual(E.state().stickers, state.stickers);
+  assert.deepEqual(E.state().cast, state.cast);
+  assert.deepEqual(E.state().earned, state.earned);
+  ctx.location.search = '?store=0';
+  assert.equal(E.canPlay(id), false);
+  assert.equal(E.canPlay('nutcracker'), true);
 });
 
 ok('주간 로테이션: 4편, 월요일에 바뀌고 같은 주엔 같다, 항상 무료·창작은 안 뽑힘', () => {

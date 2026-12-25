@@ -7,6 +7,7 @@
  "moral": "\"미안해요\" 하면 다시 친구가 될 수 있답니다.",
  "notes": "읽어 주기 대본(docs/READ_MODE.md). 놀이판 12장면을 11장면으로(곰 가족이 왔어요·의자 주인의 주인 찾기 두 장면을 한 장면으로 묶음). 곰 인사 누르기, 죽 불기, 걷기 연타, 문 두드리기, 딱 좋은 죽·의자·침대 고르기(안내·힌트·정답 줄), 자장가 침대 누르기, 이불 누르기, 그릇·의자 주인 찾기 여섯 문제(안내·힌트·정답·\"내 그릇은 더 커요~\" 줄 전부), 의자 고치기 연타, 그릇 차례대로 누르기를 뺐다. 골디락스가 세 그릇·세 의자·세 침대를 차례로 겪는 것은 원작 그대로 묘사로 읽는다. 꼬리 자름 1줄. 그림 컷 6장(뜨거움·차가움·뿌지직·눈 마주침·치마·…)은 그대로. 원작(영국 민화)대로, 골디락스가 사과하고 의자를 함께 고치는 결말은 놀이판 기획을 따른다. 교훈은 끝 화면 문구를 이야기 말투로 바꿔 마지막에 읽는다. 새 문장은 의성어·의태어를 장면마다 2~3개 넣었다(2026-10-22 사용자 지시).",
  "acts": {
+  "lullaby": "침대에서 브람스 자장가 첫 네 마디 듣기",
   "set:<kitchen|forest|door|table|living|bed_side>": "장면 배경(bgImage 키). scenes[].set 으로 자동 호출, 한 장면 안에서 바꿀 때는 before 에 둔다",
   "bear:<dad|mom|baby>:<stand|wave|blow|walk:x,ms|grumble|cry|hug|peek|at:x,y|hide> | bears:<walk:x,ms|hide|show>": "곰 가족 자세·이동",
   "goldi:<walk:x,ms|face:<smile|hot|brr|sleepy|sorry>|knock|tiptoe|eat:<big|mid|small>|sit:<big|mid|small>|lie:<big|mid|small>|sleep|wake|run|turn|at:x,y|hide>": "골디락스 자세·이동",
@@ -769,6 +770,9 @@
      ],
      "before": [
       "goldi:lie:small"
+     ],
+     "after": [
+      "lullaby"
      ]
     },
     {

@@ -4,13 +4,13 @@ Object.assign(NARRATION_CLIPS_EN, {
   "t": "It was Christmas Eve. There was a party around the green tree.",
   "c": "audio/el/nutcracker/en/nar_c32870d053.mp3"
  },
- "대부님이 오셨어!": {
-  "t": "Godfather's here!",
-  "c": "audio/el/nutcracker/en/clara_64ed9ce9c2.mp3"
+ "와, 삼촌이 오셨어!": {
+  "t": "Uncle's here!",
+  "c": "audio/el/nutcracker/en/clara_6e5d6cb8b5.mp3"
  },
- "메리 크리스마스, 얘들아.": {
-  "t": "Merry Christmas, children.",
-  "c": "audio/el/nutcracker/en/godfather_5b162fcb55.mp3"
+ "메리 크리스마스, 우리 클라라!": {
+  "t": "Merry Christmas, Clara.",
+  "c": "audio/el/nutcracker/en/godfather_4b35971c58.mp3"
  },
  "클라라, 이 선물은 네 거란다.": {
   "t": "Clara, this present is for you.",
@@ -29,16 +29,16 @@ Object.assign(NARRATION_CLIPS_EN, {
   "c": "audio/el/nutcracker/en/clara_f2bc57757e.mp3"
  },
  "이 큰 호두도 깰 수 있을까?": {
-  "t": "Can he crack this big nut, too?",
-  "c": "audio/el/nutcracker/en/fritz_1e3aedf990.mp3"
+  "t": "Can you crack this big nut, too?",
+  "c": "audio/el/nutcracker/en/clara_de25ba1d03.mp3"
  },
- "아, 턱이 빠졌어!": {
-  "t": "Oh! His chin came off!",
-  "c": "audio/el/nutcracker/en/clara_7c024600dd.mp3"
+ "어머, 턱이 삐뚤어졌어!": {
+  "t": "Oh! Your chin is crooked!",
+  "c": "audio/el/nutcracker/en/clara_4f717b2075.mp3"
  },
  "내가 너무 세게 눌렀어. 미안해.": {
   "t": "I pushed too hard. I'm sorry.",
-  "c": "audio/el/nutcracker/en/fritz_aa4b0308fa.mp3"
+  "c": "audio/el/nutcracker/en/clara_5af92fd78b.mp3"
  },
  "가만있어. 내가 턱을 감싸 줄게.": {
   "t": "Hold still. I'll wrap your chin.",
@@ -59,10 +59,6 @@ Object.assign(NARRATION_CLIPS_EN, {
  "한밤중, 시계가 뎅 울렸어요.": {
   "t": "At midnight, the clock went bong.",
   "c": "audio/el/nutcracker/en/nar_6cf9a8fe78.mp3"
- },
- "어? 나무가 천장에 닿겠어!": {
-  "t": "Oh! The tree can almost touch the ceiling!",
-  "c": "audio/el/nutcracker/en/clara_55c54e05fd.mp3"
  },
  "클라라, 나야!": {
   "t": "Clara, it's me!",

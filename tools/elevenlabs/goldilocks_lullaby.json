@@ -1,0 +1,83 @@
+{
+  "model_id": "music_v2_5",
+  "composition_plan": {
+    "chunks": [
+      {
+        "text": "",
+        "duration_ms": 8580,
+        "positive_styles": [
+          "instrumental classical lullaby",
+          "gentle music box, solo warm celesta leading with a very clear high single-note melody",
+          "exactly match the notes and timing of the guide melody including the two pickup notes",
+          "very soft, hushed, tender and spacious, putting a tiny child to sleep",
+          "triple meter, slow, regular, 92 bpm",
+          "start on the first beat without an intro",
+          "soft clean natural final decay",
+          "delicate music box alone, crystalline and quiet"
+        ],
+        "negative_styles": [
+          "vocals",
+          "lyrics",
+          "speech",
+          "humming",
+          "drums",
+          "percussion",
+          "ambient noise",
+          "busy accompaniment",
+          "fast runs",
+          "improvisation",
+          "changes to melody",
+          "added ornaments",
+          "harsh bells",
+          "clicking"
+        ],
+        "conditioning_ref": {
+          "song_id": "<sounds/sfx/lullaby_a_2.mp3 + sounds/sfx/lullaby_a.mp3>",
+          "range": {
+            "start_ms": 0,
+            "end_ms": 8580
+          }
+        },
+        "condition_strength": "xhigh"
+      },
+      {
+        "text": "",
+        "duration_ms": 8580,
+        "positive_styles": [
+          "instrumental classical lullaby",
+          "gentle music box, solo warm celesta leading with a very clear high single-note melody",
+          "exactly match the notes and timing of the guide melody including the two pickup notes",
+          "very soft, hushed, tender and spacious, putting a tiny child to sleep",
+          "triple meter, slow, regular, 92 bpm",
+          "start on the first beat without an intro",
+          "soft clean natural final decay",
+          "the same music box tune repeated, a very quiet sustained warm string harmony underneath, fading ending"
+        ],
+        "negative_styles": [
+          "vocals",
+          "lyrics",
+          "speech",
+          "humming",
+          "drums",
+          "percussion",
+          "ambient noise",
+          "busy accompaniment",
+          "fast runs",
+          "improvisation",
+          "changes to melody",
+          "added ornaments",
+          "harsh bells",
+          "clicking"
+        ],
+        "conditioning_ref": {
+          "song_id": "<sounds/sfx/lullaby_a_2.mp3 + sounds/sfx/lullaby_a.mp3>",
+          "range": {
+            "start_ms": 8800,
+            "end_ms": 17380
+          }
+        },
+        "condition_strength": "xhigh"
+      }
+    ]
+  }
+}
