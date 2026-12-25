@@ -1664,10 +1664,12 @@ pre.g-doc { overflow: auto; padding: 12px; font: var(--fs-caption)/1.6 var(--fon
 .ob-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin: -4px -8px 0 0; }
 .ob-top h2 { margin: 0; outline: none; font-size: var(--fs-label); font-weight: 750; letter-spacing: .06em; color: var(--ink-2); }
 .ob-skip { min-height: 48px; font-size: 16px; }
-.ob-view { flex: none; overflow: hidden; touch-action: pan-y; margin: 0 calc(var(--ob-px) * -1); }   /* 카드 좌우 끝까지 넘김 영역: 옆 카드는 카드 밖에서만 들어온다 */
-.ob-rail { display: flex; transition: transform var(--t-3) var(--ease); will-change: transform; }
+/* 가장 긴 카드가 창보다 커져도 위·아래 단추는 제자리에 두고, 각 카드 본문만 세로로 스크롤한다. */
+.ob-top, .ob-foot { flex: none; }
+.ob-view { display: flex; min-height: 0; overflow: hidden; touch-action: pan-y; margin: 0 calc(var(--ob-px) * -1); }
+.ob-rail { flex: 0 0 100%; min-width: 0; display: flex; transition: transform var(--t-3) var(--ease); will-change: transform; }
 .ob-rail.dragging { transition: none; }
-.ob-slide { flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 2px var(--ob-px) var(--s-1); }
+.ob-slide { flex: 0 0 100%; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; align-content: safe center; padding: 2px var(--ob-px) var(--s-1); }
 .ob-pic { position: relative; width: min(100%, calc(36svh * 16 / 9)); aspect-ratio: 16 / 9; margin: 0 auto var(--s-4); border-radius: var(--r-m); overflow: hidden; background: var(--paper-deep); box-shadow: var(--sh-0); }
 .ob-pic .ob-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; user-select: none; pointer-events: none; }
 .ob-chip { position: absolute; left: 12px; bottom: 12px; width: 64px; height: 64px; border-radius: 50%; background: var(--card); box-shadow: var(--sh-1); display: grid; place-items: center; }
@@ -1705,9 +1707,27 @@ pre.g-doc { overflow: auto; padding: 12px; font: var(--fs-caption)/1.6 var(--fon
   .ob-chip img { width: 36px; height: 36px; }
   .ob-next { min-width: 128px; }
 }
-@media (orientation: landscape) and (max-height: 560px) {
+@media (orientation: landscape) and (max-height: 760px) {
+  .ob-panel { width: min(100%, 360px); aspect-ratio: auto; padding: var(--s-3); }
+}
+@media (orientation: landscape) and (max-height: 600px) {
   .intro > .sheet.ob { --ob-px: var(--s-5); padding: var(--s-3) var(--ob-px); gap: var(--s-2); --fs-title-l: 21px; --fs-body: 15px; }
   .ob-pic { width: min(100%, calc(30svh * 16 / 9)); margin-bottom: var(--s-2); }
   .ob-chip { width: 44px; height: 44px; } .ob-chip img { width: 30px; height: 30px; }
-  .ob-panel { width: 100%; aspect-ratio: auto; padding: 16px; }   /* 낮은 가로: 넷째 카드 판은 내용 높이만큼 */
+  .ob-panel { width: min(100%, 320px); padding: var(--s-2); }
+  .ob-slide p { max-width: 35em; line-height: 1.45; }
+}
+@media (orientation: landscape) and (max-height: 420px) {
+  .intro > .sheet.ob { padding-block: var(--s-2); gap: var(--s-1); }
+  .ob-foot { margin-top: 0; }
+  .ob-slide h3, .ob-slide p:not(:last-child) { margin-bottom: var(--s-1); }
+  .ob-pic { width: min(100%, 48svh); }
+  .ob-panel { width: min(100%, 320px); }
+  .ob-gear { flex-direction: row; }
+  .ob-gbtn { width: 44px; }
+  .ob-side { gap: var(--s-1); }
+  .ob-icons img { width: 30px; height: 30px; }
+}
+@media (orientation: landscape) and (max-height: 350px) {
+  .ob-pic:not(.ob-panel) { width: min(100%, 40svh); }
 }
