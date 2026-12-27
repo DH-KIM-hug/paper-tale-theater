@@ -409,6 +409,7 @@ const VOICE_LINES_EN = {
  "cut_quack": "audio/tc/ugly_duckling/en/hero_ce41d7a556.mp3"
 };
 const TEXT_EN = {
+ "첨벙!": "Splash!",
  "기뻐요": "Happy",
  "슬퍼요": "Sad",
  "무서워요": "Scared",

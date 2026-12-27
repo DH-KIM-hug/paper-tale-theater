@@ -32,13 +32,35 @@
    ]
   },
   {
-   "text": "어느 날 배들이 가라앉아, 가족은 시골 작은 집으로 갔어요.",
-   "en": "One day his ships sank, and the family moved to a little house in the country.",
+   "text": "언니들은 예쁜 옷과 반짝반짝 보석을 좋아했어요.",
+   "en": "The older sisters loved pretty dresses and shiny jewels.",
    "segs": [
     [
      "nar",
-     "One day his ships sank, and the family moved to a little house in the country.",
-     "sad"
+     "The older sisters loved pretty dresses and shiny jewels.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "어느 날, 아버지의 배들이 바다에서 돌아오지 않았어요.",
+   "en": "One day, Father's ships didn't come back from sea.",
+   "segs": [
+    [
+     "nar",
+     "One day, Father's ships didn't come back from sea.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "가족은 집을 팔고 작은 시골집으로 이사했어요.",
+   "en": "The family sold their house and moved to a little cottage in the country.",
+   "segs": [
+    [
+     "nar",
+     "The family sold their house and moved to a little cottage in the country.",
+     null
     ]
    ]
   },
@@ -54,13 +76,46 @@
    ]
   },
   {
-   "text": "배 한 척이 돌아왔대요! 아버지가 도시로 떠나요.",
-   "en": "One of the ships came back! Father is leaving for the city.",
+   "text": "벨은 싹싹 빗자루질을 하며 콧노래를 흥얼거렸어요.",
+   "en": "Belle swept the floor, swish, swish, humming a happy little tune.",
    "segs": [
     [
      "nar",
-     "One of the ships came back! Father is leaving for the city.",
-     "toneup"
+     "Belle swept the floor, swish, swish, humming a happy little tune.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "그러던 어느 날, 배 한 척이 돌아왔다는 소식이 왔어요!",
+   "en": "Then one day, good news came. One of the ships was back!",
+   "segs": [
+    [
+     "nar",
+     "Then one day, good news came. One of the ships was back!",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "아버지는 배에 실린 물건을 팔러 도시로 갈 채비를 했어요.",
+   "en": "Father got ready to go to the city to sell the goods on the ship.",
+   "segs": [
+    [
+     "nar",
+     "Father got ready to go to the city to sell the goods on the ship.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "얘들아, 돌아올 때 무슨 선물을 사다 줄까?",
+   "en": "Girls, what gifts shall I bring you when I come home?",
+   "segs": [
+    [
+     "father",
+     "Girls, what gifts shall I bring you when I come home?",
+     null
     ]
    ]
   },
@@ -77,6 +132,17 @@
      "sisb",
      "And rings and ribbons too!",
      "toneup"
+    ]
+   ]
+  },
+  {
+   "text": "벨, 너는 뭘 갖고 싶니?",
+   "en": "And you, Belle? What would you like?",
+   "segs": [
+    [
+     "father",
+     "And you, Belle? What would you like?",
+     null
     ]
    ]
   },
@@ -98,6 +164,17 @@
     [
      "father",
      "All right. I will be back soon.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "아버지는 말 등에 훌쩍 올라탔어요.",
+   "en": "Father hopped up, hup, onto the horse's back.",
+   "segs": [
+    [
+     "nar",
+     "Father hopped up, hup, onto the horse's back.",
      null
     ]
    ]
@@ -125,24 +202,57 @@
    ]
   },
   {
-   "text": "그런데 배의 짐은 남의 것이 되었어요.",
-   "en": "But the ship's goods now belonged to someone else.",
+   "text": "벨은 아버지가 보이지 않을 때까지 손을 흔들흔들 했어요.",
+   "en": "Belle waved and waved, until Father was out of sight.",
    "segs": [
     [
      "nar",
-     "But the ship's goods now belonged to someone else.",
-     "sad"
+     "Belle waved and waved, until Father was out of sight.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "하지만 배에 실린 물건은 이미 다른 사람의 것이었어요.",
+   "en": "But the goods on board already belonged to someone else.",
+   "segs": [
+    [
+     "nar",
+     "But the goods on board already belonged to someone else.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "아버지에겐 선물을 살 돈이 한 푼도 없었어요.",
+   "en": "Father had no money left to buy the gifts.",
+   "segs": [
+    [
+     "nar",
+     "Father had no money left to buy the gifts.",
+     null
     ]
    ]
   },
   {
    "text": "아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.",
-   "en": "Father came home with nothing and lost his way in a snowstorm.",
+   "en": "On his way home empty-handed, Father got lost in a snowstorm.",
    "segs": [
     [
      "nar",
-     "Father came home with nothing and lost his way in a snowstorm.",
+     "On his way home empty-handed, Father got lost in a snowstorm.",
      "sad"
+    ]
+   ]
+  },
+  {
+   "text": "눈이 펑펑 쏟아지고, 바람이 쌩쌩 불었어요.",
+   "en": "The snow came down thick and fast, and the wind blew, whoosh, whoosh.",
+   "segs": [
+    [
+     "nar",
+     "The snow came down thick and fast, and the wind blew, whoosh, whoosh.",
+     null
     ]
    ]
   },
@@ -158,13 +268,35 @@
    ]
   },
   {
-   "text": "커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.",
-   "en": "In a big palace, no one was there. Only a warm supper was on the table.",
+   "text": "불빛을 따라가 보니 커다란 궁전이 있었어요.",
+   "en": "Father followed the light and found a great big palace.",
    "segs": [
     [
      "nar",
-     "In a big palace, no one was there. Only a warm supper was on the table.",
-     "toneup"
+     "Father followed the light and found a great big palace.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "커다란 문이 저절로 스르르 열렸어요.",
+   "en": "The great big door swung open all by itself, creeeak.",
+   "segs": [
+    [
+     "nar",
+     "The great big door swung open all by itself, creeeak.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "안에는 아무도 보이지 않았어요. 따뜻한 저녁상만 차려져 있었지요.",
+   "en": "There was no one in sight. But a warm supper was waiting on the table.",
+   "segs": [
+    [
+     "nar",
+     "There was no one in sight. But a warm supper was waiting on the table.",
+     null
     ]
    ]
   },
@@ -180,6 +312,17 @@
    ]
   },
   {
+   "text": "냠냠, 쩝쩝! 따뜻한 수프와 빵이 정말 맛있었어요.",
+   "en": "Yum, yum, munch, munch! The warm soup and bread were so delicious.",
+   "segs": [
+    [
+     "nar",
+     "Yum, yum, munch, munch! The warm soup and bread were so delicious.",
+     null
+    ]
+   ]
+  },
+  {
    "text": "아버지는 배불리 먹고, 푹신한 의자에서 잠이 들었어요.",
    "en": "Father ate until he was full and fell asleep in a soft chair.",
    "segs": [
@@ -187,6 +330,18 @@
      "nar",
      "Father ate until he was full and fell asleep in a soft chair.",
      "tonedown"
+    ]
+   ]
+  },
+  {
+   "text": "잠에서 깬 아버지는 궁전 정원으로 나왔어요.",
+   "en": "Father woke up and went out into the palace garden.",
+   "segs": [
+    [
+     "nar",
+     "Father woke up and went out into the palace garden.",
+     null,
+     "[calm, warm storytelling]"
     ]
    ]
   },
@@ -268,12 +423,34 @@
    ]
   },
   {
+   "text": "그때 벨이 부탁한 선물이 생각났어요.",
+   "en": "Just then, Father remembered what Belle had asked for.",
+   "segs": [
+    [
+     "nar",
+     "Just then, Father remembered what Belle had asked for.",
+     null
+    ]
+   ]
+  },
+  {
    "text": "벨에게 줄 장미 한 송이만.",
    "en": "Just one rose, for Belle.",
    "segs": [
     [
      "father",
      "Just one rose, for Belle.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "아버지는 장미 한 송이를 똑 꺾었어요.",
+   "en": "Father snapped off a single rose, snip.",
+   "segs": [
+    [
+     "nar",
+     "Father snapped off a single rose, snip.",
      null
     ]
    ]
@@ -290,6 +467,17 @@
    ]
   },
   {
+   "text": "쿵, 쿵! 발소리에 땅이 흔들흔들했어요.",
+   "en": "Thump, thump! The ground shook with every footstep.",
+   "segs": [
+    [
+     "nar",
+     "Thump, thump! The ground shook with every footstep.",
+     null
+    ]
+   ]
+  },
+  {
    "text": "내 장미를 꺾었구나. 재워 주고 먹여 줬는데.",
    "en": "You picked my rose. After I gave you a bed and a meal.",
    "segs": [
@@ -297,6 +485,18 @@
      "beast",
      "You picked my rose. After I gave you a bed and a meal.",
      "sad"
+    ]
+   ]
+  },
+  {
+   "text": "놀란 아버지의 모자가 바닥에 툭 떨어졌어요.",
+   "en": "Father was so surprised that his hat fell off. Plop!",
+   "segs": [
+    [
+     "nar",
+     "Father was so surprised that his hat fell off. Plop!",
+     null,
+     "[calm, warm storytelling]"
     ]
    ]
   },
@@ -334,6 +534,17 @@
    ]
   },
   {
+   "text": "제가 꼭 돌아오겠습니다.",
+   "en": "I promise I will come back.",
+   "segs": [
+    [
+     "father",
+     "I promise I will come back.",
+     null
+    ]
+   ]
+  },
+  {
    "text": "아버지는 장미를 들고 집으로 돌아왔어요.",
    "en": "Father came home holding the rose.",
    "segs": [
@@ -341,6 +552,18 @@
      "nar",
      "Father came home holding the rose.",
      "sad"
+    ]
+   ]
+  },
+  {
+   "text": "작은 집에서 세 딸이 아버지의 이야기를 들었어요.",
+   "en": "Back at the house, the three daughters listened to Father.",
+   "segs": [
+    [
+     "nar",
+     "Back at the house, the three daughters listened to Father.",
+     null,
+     "[calm, warm storytelling]"
     ]
    ]
   },
@@ -357,6 +580,17 @@
      "father",
      "I must go back to the palace.",
      "sad"
+    ]
+   ]
+  },
+  {
+   "text": "언니들은 깜짝 놀라 입을 떡 벌렸어요.",
+   "en": "The sisters gasped, and their mouths fell wide open.",
+   "segs": [
+    [
+     "nar",
+     "The sisters gasped, and their mouths fell wide open.",
+     null
     ]
    ]
   },
@@ -383,12 +617,12 @@
    ]
   },
   {
-   "text": "괜찮아요. 제가 가고 싶어요.",
-   "en": "It's all right. I want to go.",
+   "text": "아버지, 이번엔 제가 아버지를 지켜 드릴래요.",
+   "en": "Father, this time I want to take care of you.",
    "segs": [
     [
      "belle",
-     "It's all right. I want to go.",
+     "Father, this time I want to take care of you.",
      null
     ]
    ]
@@ -405,6 +639,17 @@
    ]
   },
   {
+   "text": "벨의 가슴이 두근두근 뛰었어요.",
+   "en": "Belle's heart went thump, thump, thump.",
+   "segs": [
+    [
+     "nar",
+     "Belle's heart went thump, thump, thump.",
+     null
+    ]
+   ]
+  },
+  {
    "text": "스스로 온 거니?",
    "en": "Did you choose to come here?",
    "segs": [
@@ -416,23 +661,45 @@
    ]
   },
   {
-   "text": "네.",
-   "en": "Yes.",
+   "text": "네. 제가 아버지 대신 여기 남을게요.",
+   "en": "Yes. I'll stay here in Father's place.",
    "segs": [
     [
      "belle",
-     "Yes.",
+     "Yes. I'll stay here in Father's place.",
      null
     ]
    ]
   },
   {
-   "text": "착하구나. 아버지는 내일 아침 집으로 가거라.",
-   "en": "You are a good girl. Your father will go home tomorrow morning.",
+   "text": "네가 스스로 와 줬으니 약속은 지킨 거야.",
+   "en": "You chose to come. That means the promise is kept.",
    "segs": [
     [
      "beast",
-     "You are a good girl. Your father will go home tomorrow morning.",
+     "You chose to come. That means the promise is kept.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "아버지는 내일 아침 집으로 돌아가셔도 돼.",
+   "en": "Your father can go home in the morning.",
+   "segs": [
+    [
+     "beast",
+     "Your father can go home in the morning.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "벨, 넌 내 손님이야. 네 방을 준비해 뒀어.",
+   "en": "Belle, you're my guest. I've made a room ready for you.",
+   "segs": [
+    [
+     "beast",
+     "Belle, you're my guest. I've made a room ready for you.",
      null
     ]
    ]
@@ -548,6 +815,29 @@
    ]
   },
   {
+   "text": "어머, 내가 좋아하는 장미로 방을 꾸며 주셨네!",
+   "en": "Oh, he filled my room with roses! My favorite flowers!",
+   "segs": [
+    [
+     "belle",
+     "Oh, he filled my room with roses! My favorite flowers!",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "다음 날 아침, 아버지는 집으로 돌아갔어요.",
+   "en": "The next morning, Father went home.",
+   "segs": [
+    [
+     "nar",
+     "The next morning, Father went home.",
+     null,
+     "[calm, warm storytelling]"
+    ]
+   ]
+  },
+  {
    "text": "저녁마다 야수가 찾아왔어요.",
    "en": "Every evening, the Beast came to see her.",
    "segs": [
@@ -559,45 +849,78 @@
    ]
   },
   {
-   "text": "벨, 잘 지냈니? 나와 결혼해 줄래?",
-   "en": "Belle, how are you? Will you marry me?",
-   "segs": [
-    [
-     "beast",
-     "Belle, how are you? Will you marry me?",
-     null
-    ]
-   ]
-  },
-  {
-   "text": "아니요, 야수님. 하지만 친구로 좋아해요.",
-   "en": "No, Beast. But I like you very much as a friend.",
-   "segs": [
-    [
-     "belle",
-     "No, Beast. But I like you very much as a friend.",
-     null
-    ]
-   ]
-  },
-  {
-   "text": "그럼 내일 저녁에 또 올게.",
-   "en": "Then I will come again tomorrow evening.",
-   "segs": [
-    [
-     "beast",
-     "Then I will come again tomorrow evening.",
-     "sad"
-    ]
-   ]
-  },
-  {
-   "text": "벨은 날마다 친절하게 대답했고, 둘은 친구가 되었어요.",
-   "en": "Belle answered kindly every day, and the two became friends.",
+   "text": "야수는 조심조심, 벨의 맞은편에 살며시 앉았어요.",
+   "en": "The Beast sat down across from Belle, very carefully.",
    "segs": [
     [
      "nar",
-     "Belle answered kindly every day, and the two became friends.",
+     "The Beast sat down across from Belle, very carefully.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "벨, 오늘은 무슨 책을 읽었니?",
+   "en": "Belle, what did you read today?",
+   "segs": [
+    [
+     "beast",
+     "Belle, what did you read today?",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "토끼랑 거북이가 달리기 시합을 하는 이야기예요.",
+   "en": "A story about a rabbit and a turtle who ran a race.",
+   "segs": [
+    [
+     "belle",
+     "A story about a rabbit and a turtle who ran a race.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "내가 맞혀 볼까? 토끼가 이겼지?",
+   "en": "Let me guess. The rabbit won, didn't he?",
+   "segs": [
+    [
+     "beast",
+     "Let me guess. The rabbit won, didn't he?",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "아니요! 느릿느릿 거북이가 이겼어요!",
+   "en": "No! The slow little turtle won!",
+   "segs": [
+    [
+     "belle",
+     "No! The slow little turtle won!",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "두 사람은 마주 보고 한바탕 웃었어요.",
+   "en": "They looked at each other and burst out laughing.",
+   "segs": [
+    [
+     "nar",
+     "They looked at each other and burst out laughing.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "벨이 이야기를 들려줄 때마다 야수는 귀를 쫑긋 세웠어요.",
+   "en": "Every time Belle told a story, the Beast pricked up his ears to listen.",
+   "segs": [
+    [
+     "nar",
+     "Every time Belle told a story, the Beast pricked up his ears to listen.",
      null
     ]
    ]
@@ -680,13 +1003,101 @@
    ]
   },
   {
-   "text": "어느 날, 벨은 거울로 집을 보았어요.",
-   "en": "One day, Belle looked at her home through the magic mirror.",
+   "text": "둘은 단짝이 되었어요. 벨은 저녁이 빨리 왔으면 했어요.",
+   "en": "Soon they were best friends. Belle couldn't wait for suppertime.",
    "segs": [
     [
      "nar",
-     "One day, Belle looked at her home through the magic mirror.",
-     "tonedown"
+     "Soon they were best friends. Belle couldn't wait for suppertime.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "그렇게 여러 날이 지난 어느 저녁, 야수가 조심스레 물었어요.",
+   "en": "Many evenings later, the Beast shyly asked Belle a question.",
+   "segs": [
+    [
+     "nar",
+     "Many evenings later, the Beast shyly asked Belle a question.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "벨, 난 너랑 평생 이렇게 웃고 싶어. 나와 결혼해 줄래?",
+   "en": "Belle, I want to laugh with you like this forever. Will you marry me?",
+   "segs": [
+    [
+     "beast",
+     "Belle, I want to laugh with you like this forever. Will you marry me?",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "야수님, 전 아직 친구로 지내고 싶어요.",
+   "en": "I'd like us to stay friends for now, Beast.",
+   "segs": [
+    [
+     "belle",
+     "I'd like us to stay friends for now, Beast.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "그래, 벨. 내일도 재미있는 이야기 들려줄래?",
+   "en": "Of course, Belle. Will you tell me another story tomorrow?",
+   "segs": [
+    [
+     "beast",
+     "Of course, Belle. Will you tell me another story tomorrow?",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "그럼요! 재미있는 책을 골라 둘게요.",
+   "en": "Of course! I'll pick out a good book.",
+   "segs": [
+    [
+     "belle",
+     "Of course! I'll pick out a good book.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "어느 날, 벨은 문득 아버지가 보고 싶었어요.",
+   "en": "One day, Belle found herself missing her father.",
+   "segs": [
+    [
+     "nar",
+     "One day, Belle found herself missing her father.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "벨의 방에는 보고 싶은 사람을 보여 주는 마법 거울이 있었어요.",
+   "en": "In Belle's room was a magic mirror. It could show her anyone she wished to see.",
+   "segs": [
+    [
+     "nar",
+     "In Belle's room was a magic mirror. It could show her anyone she wished to see.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "거울 속에서 아버지가 콜록콜록 기침을 했어요.",
+   "en": "In the mirror, Father was coughing, cough, cough.",
+   "segs": [
+    [
+     "nar",
+     "In the mirror, Father was coughing, cough, cough.",
+     null
     ]
    ]
   },
@@ -702,45 +1113,67 @@
    ]
   },
   {
-   "text": "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요.",
-   "en": "Go to him. But please come back in one week.",
+   "text": "야수님, 집에 다녀와도 될까요?",
+   "en": "Beast, may I go home to see him?",
    "segs": [
     [
-     "beast",
-     "Go to him. But please come back in one week.",
-     "sad"
-    ]
-   ]
-  },
-  {
-   "text": "안 오면 나는 너무 슬플 거예요.",
-   "en": "If you do not, I will be so sad.",
-   "segs": [
-    [
-     "beast",
-     "If you do not, I will be so sad.",
-     "sad"
-    ]
-   ]
-  },
-  {
-   "text": "자기 전에 이 반지를 탁자에 놓아요.",
-   "en": "Put this ring on the table before you sleep.",
-   "segs": [
-    [
-     "beast",
-     "Put this ring on the table before you sleep.",
+     "belle",
+     "Beast, may I go home to see him?",
      null
     ]
    ]
   },
   {
-   "text": "그러면 아침에 여기로 돌아와요.",
-   "en": "Then in the morning, you will be back here.",
+   "text": "그럼, 어서 아버지 곁에 가 봐.",
+   "en": "Of course. Go and take care of your father.",
    "segs": [
     [
      "beast",
-     "Then in the morning, you will be back here.",
+     "Of course. Go and take care of your father.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "우리 일주일 뒤에 다시 만나자.",
+   "en": "Let's meet here again in a week.",
+   "segs": [
+    [
+     "beast",
+     "Let's meet here again in a week.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "이 반지를 끼고 자면 아침엔 집에 가 있을 거야.",
+   "en": "Wear this ring to bed, and you'll wake up at home.",
+   "segs": [
+    [
+     "beast",
+     "Wear this ring to bed, and you'll wake up at home.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "작은 금반지가 반짝반짝 빛났어요.",
+   "en": "The little gold ring sparkled, twinkle, twinkle.",
+   "segs": [
+    [
+     "nar",
+     "The little gold ring sparkled, twinkle, twinkle.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "궁전으로 돌아올 땐 반지를 탁자에 놓고 자면 돼.",
+   "en": "When you want to come back, just put the ring on the table before you go to sleep.",
+   "segs": [
+    [
+     "beast",
+     "When you want to come back, just put the ring on the table before you go to sleep.",
      null
     ]
    ]
@@ -768,6 +1201,18 @@
    ]
   },
   {
+   "text": "벨은 아픈 아버지를 정성껏 돌보았어요.",
+   "en": "Belle took gentle care of her sick father.",
+   "segs": [
+    [
+     "nar",
+     "Belle took gentle care of her sick father.",
+     null,
+     "[calm, warm storytelling]"
+    ]
+   ]
+  },
+  {
    "text": "네 덕분에 다 나았다.",
    "en": "Thanks to you, I am all better.",
    "segs": [
@@ -775,6 +1220,17 @@
      "father",
      "Thanks to you, I am all better.",
      "happy"
+    ]
+   ]
+  },
+  {
+   "text": "어느새 야수와 약속한 날이 되었어요.",
+   "en": "Soon it was time to go back to the Beast.",
+   "segs": [
+    [
+     "nar",
+     "Soon it was time to go back to the Beast.",
+     null
     ]
    ]
   },
@@ -806,24 +1262,68 @@
    ]
   },
   {
-   "text": "해가 뜨고 지고, 일주일이 훌쩍 지났어요. 어느 밤, 벨은 꿈을 꾸었어요.",
-   "en": "The sun rose and set, and a whole week slipped by. One night, Belle had a dream.",
+   "text": "하루만 더, 또 하루만 더. 약속한 날이 지나고 말았어요.",
+   "en": "Just one more day, then one more. Belle had stayed too long.",
    "segs": [
     [
      "nar",
-     "The sun rose and set, and a whole week slipped by. One night, Belle had a dream.",
-     "tonedown"
+     "Just one more day, then one more. Belle had stayed too long.",
+     null
     ]
    ]
   },
   {
-   "text": "야수님! 약속을 어겼어요. 돌아가야 해요.",
-   "en": "Beast! I broke my promise. I must go back.",
+   "text": "저녁이 되자 벨은 야수와 마주 앉아 웃던 때가 떠올랐어요.",
+   "en": "At suppertime, Belle remembered how she and the Beast used to laugh together.",
+   "segs": [
+    [
+     "nar",
+     "At suppertime, Belle remembered how she and the Beast used to laugh together.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "내 이야기에 귀를 쫑긋 세우던 야수님이 보고 싶어.",
+   "en": "I miss the Beast. I miss the way his ears perked up when I told him stories.",
    "segs": [
     [
      "belle",
-     "Beast! I broke my promise. I must go back.",
-     "toneup"
+     "I miss the Beast. I miss the way his ears perked up when I told him stories.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "그날 밤, 벨은 꿈을 꾸었어요.",
+   "en": "That night, Belle had a dream.",
+   "segs": [
+    [
+     "nar",
+     "That night, Belle had a dream.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "꿈속에서 야수가 샘가에 축 늘어져 있었어요.",
+   "en": "In her dream, the Beast lay by the spring, weak and still.",
+   "segs": [
+    [
+     "nar",
+     "In her dream, the Beast lay by the spring, weak and still.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "야수님! 제가 너무 늦었어요. 지금 갈게요!",
+   "en": "Oh, Beast! I'm so late. I'm coming!",
+   "segs": [
+    [
+     "belle",
+     "Oh, Beast! I'm so late. I'm coming!",
+     null
     ]
    ]
   },
@@ -846,6 +1346,17 @@
      "nar",
      "In the morning, Belle was in the palace garden. The Beast lay by the spring, weak and still.",
      "sad"
+    ]
+   ]
+  },
+  {
+   "text": "벨은 후다닥 달려가 야수 곁에 털썩 무릎을 꿇었어요.",
+   "en": "Belle ran over, pitter-patter, and dropped to her knees beside the Beast.",
+   "segs": [
+    [
+     "nar",
+     "Belle ran over, pitter-patter, and dropped to her knees beside the Beast.",
+     null
     ]
    ]
   },
@@ -878,6 +1389,28 @@
     [
      "beast",
      "Belle... you came back.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "너랑 이야기하던 저녁이 참 그리웠어.",
+   "en": "I missed our evening talks so much.",
+   "segs": [
+    [
+     "beast",
+     "I missed our evening talks so much.",
+     null
+    ]
+   ]
+  },
+  {
+   "text": "저도요. 이젠 매일 저녁 함께 웃고 싶어요.",
+   "en": "So did I. I want us to laugh together every evening.",
+   "segs": [
+    [
+     "belle",
+     "So did I. I want us to laugh together every evening.",
      null
     ]
    ]
@@ -934,6 +1467,17 @@
      "nar",
      "Father and her sisters came running too.",
      "happy"
+    ]
+   ]
+  },
+  {
+   "text": "벨과 왕자님은 장미가 활짝 핀 정원에서 결혼했어요.",
+   "en": "Belle and the prince got married in the garden, among the roses.",
+   "segs": [
+    [
+     "nar",
+     "Belle and the prince got married in the garden, among the roses.",
+     null
     ]
    ]
   },

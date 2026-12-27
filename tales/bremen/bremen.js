@@ -1083,7 +1083,7 @@
       const WAIT_W = { donkey: 200, dog: 135, cat: 105, rooster: 100 };
       const WTS = bgArt('house_wide') ? .36 : .72;
       const WT = bgArt('house_wide') ? wideTower() : { x: 615, y: 488, s: WTS };
-      const SPOTS = L([['cat', 560, 478, .95], ['dog', 300, 478, .95], ['donkey', 830, 486, .95], ['rooster', 780, 128, .95]], [['cat', 520, 478, .8], ['dog', 240, 478, .8], ['donkey', 700, 486, .8], ['rooster', 420, 128, .8]]); // 2026-10-29 그림 배경(br_bg_darkroom)에 맞춤: 고양이=아궁이 앞, 강아지=문 앞, 당나귀=짚더미, 닭=선반 들보 위
+      const SPOTS = L([['cat', 560, 478, 1.08], ['dog', 300, 478, 1.08], ['donkey', 825, 486, 1.04], ['rooster', 780, 128, 1.04]], [['cat', 520, 478, .8], ['dog', 240, 478, .8], ['donkey', 700, 486, .8], ['rooster', 420, 128, .8]]); // 2026-10-29 그림 배경(br_bg_darkroom)에 맞춤: 고양이=아궁이 앞, 강아지=문 앞, 당나귀=짚더미, 닭=선반 들보 위
       const STOPS = L([680, 420, 700, 640, 1150], [630, 350, 590, 520, 1150]); // 도둑이 눈빛(머리)을 가리지 않는 자리
       const SPOT5 = L({ donkey: [200, 1.05], dog: [420, 1.05], cat: [590, 1.05], rooster: [770, 1.05] }, { donkey: [390, .75], dog: [492, .75], cat: [584, .75], rooster: [648, .75] });
       const HOME = bgArt('morning')
@@ -1180,7 +1180,7 @@
         }
         if (k === 'dark') {
           darkRoomBG(T);
-          SPOTS.forEach(([q, x, y, s]) => { put(cast[q], x, y, s, q === 'rooster' ? 'left' : 'right'); cast[q].lean.style.filter = 'brightness(.14)'; doze(cast[q]); });
+          SPOTS.forEach(([q, x, y, s]) => { put(cast[q], x, y, s, q === 'rooster' ? 'left' : 'right'); cast[q].lean.style.filter = 'brightness(.44)'; doze(cast[q]); });
           const th = rRb[0]; put(th, 1100, 486, 1, 'left'); th.lean.style.filter = 'brightness(.6)'; th.parts.mouth.setAttribute('ry', 2);
           camSnap(500, 280, 1); return;
         }
@@ -1242,7 +1242,7 @@
         if (op === 'face') { a.face(a1); return; }
         if (op === 'hop') { if (n === 'miller') return; a.cry && a.cry(.8); a.hop(24, 320); return; }
         if (op === 'sing') { sing(a); return; }
-        if (op === 'doze') { if (key === 'dark') { a.lean.style.filter = 'brightness(.14)'; doze(a); } return; }
+        if (op === 'doze') { if (key === 'dark') { a.lean.style.filter = 'brightness(.44)'; doze(a); } return; }
         if (op === 'wake') { a.lean.style.filter = 'brightness(1)'; wake(a); a.cry(1); a.hop(24); return; }
         if (op === 'look') { if (a.parts && a.parts.art && LOOKS[n] && LOOKS[n][a1 === 'perch' ? 'perch' : 'home']) a.parts.look(a1 === 'perch' ? 'perch' : 'home'); return; }
         if (op === 'pose') {
@@ -1357,7 +1357,7 @@
           if (op === 'hit') {
             const idx = SPOTS.findIndex(q => q[0] === a1);
             const prev = SPOTS[idx - 1];
-            if (prev) { const p = cast[prev[0]]; p.lean.style.filter = 'brightness(.14)'; doze(p); }
+            if (prev) { const p = cast[prev[0]]; p.lean.style.filter = 'brightness(.44)'; doze(p); }
             if (idx >= 0) see([cast[a1], at(th, STOPS[idx])], null, 1000);   // 세로: 깨어날 친구와 도둑이 멈출 자리
             return (async () => {
               if (Math.abs(th.x - STOPS[idx]) > 4) await walk(th, STOPS[idx], 486, a1 === 'rooster' ? 900 : 700, false);
@@ -1412,7 +1412,9 @@
     homeL = [500, 280, 1];
     await (P() ? see([cast.donkey], [miller], 700) : camWide(700));
     await say('당나귀는 오랫동안 무거운 곡식 자루를 날랐어요. 이제는 힘이 없어요.');
+    await say('다리는 후들후들, 귀는 축 늘어졌지요.');
     await say('주인: "이제 일을 못 하겠구나. 너를 내보내야겠다."');
+    await say('당나귀는 잠깐 슬펐지만, 곧 귀를 쫑긋 세웠어요.');
     cast.donkey.pose(POSE.sad); cast.donkey.parts.head.style.transform = 'rotate(-14deg)';
     await sleep(500);
     cast.donkey.parts.head.style.transform = ''; cast.donkey.pose(POSE.stand);
@@ -1447,6 +1449,7 @@
     const DOGX = bgArt('road') ? L(560, 640) : L(560, 545);
     see([at(cast.dog, DOGX), cast.donkey], null, 1000);   // 세로: 나오는 강아지와 기다리는 당나귀를 함께
     await cast.dog.move(DOGX, 505, 900, 'ease-out');
+    await say('덤불 뒤에서 늙은 강아지가 엉금엉금 나왔어요.');
     cast.dog.parts.tongue.setAttribute('opacity', 1);
     const pant = setInterval(() => cast.dog.parts.tongue.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(4px)' }, { transform: 'translateY(0)' }], { duration: 300, iterations: 2 }), 700);
     T.pop(DOGX, 330, '헉헉!', C.persimmon);
@@ -1454,6 +1457,7 @@
     await say('강아지: "늙어서 사냥을 못 한다고 내보내졌어요."');
     clearInterval(pant); cast.dog.parts.tongue.setAttribute('opacity', 0);
     await say('당나귀: "그럼 우리 같이 브레멘에 가서 음악가가 되자!"');
+    await say('두 친구가 마을 길을 터벅터벅 걷는데, 담장 위에서 소리가 났어요.');
     cast.dog.cry(); cast.dog.hop(34); T.pop(DOGX, 330, '좋아!', C.pine);
     await sleep(450); // 장면 끝 (2026-10-29 대사 사이 기다림 줄임)
 
@@ -1479,6 +1483,7 @@
     await say('수염이 축 처진 고양이예요. "쥐를 못 잡는다고 내보내졌어."');
     see([cast.dog, cast.cat], [cast.donkey], 900);
     await say('강아지: "우리랑 같이 가자! 브레멘에서 노래하자!"');
+    await say('고양이: "야옹, 나도 노래라면 자신 있어!"');
     cast.cat.parts.whUp.setAttribute('opacity', 1); cast.cat.parts.whDown.setAttribute('opacity', 0); cast.cat.pose(POSE.stand);
     if (bgArt('wall')) { // 담장 위에 앉은 채 기지개 → 폴짝 뛰어내린다
       cast.cat.parts.look('perch'); cast.cat.pose(POSE.perch);
@@ -1520,6 +1525,7 @@
     flap(cast.rooster);
     await cast.rooster.move(roofArt ? L(530, 815) : L(530, 640), 550, 700, 'ease-in');
     cast.rooster.setScale(L(1.05, .9));
+    await say('닭은 푸드덕 날아 내려와 친구들 앞에 폴짝 섰어요.');
     await say('닭: "이제 나는 필요 없대. 꼬끼오…"');
     see([cast.donkey, cast.rooster], [cast.dog, cast.cat], 900);   // 세로: 당나귀~닭이 폭보다 조금 넓으면(폰 518 > 504) 가운데에 두어 양 끝 꼬리만 조금
     await say('당나귀: "우리랑 음악대 하자! 네 목소리 최고야!"');
@@ -1596,8 +1602,10 @@
     }, cast.dog.pos);
     S.CRY.owl();
     T.pop(OWX + (WALK ? 70 : 0), WALK ? 30 : 60, '부엉~', C.cream);
+    await say('노래 연습을 마친 친구 넷은 숲길로 들어섰어요.');
     await say('해가 지고 캄캄한 숲이 되었어요. 부엉이가 부엉부엉.');
     await say('숲을 지나가요.'); // 숲길은 저절로 쓱쓱 (2026-10-19)
+    await say('브레멘은 아직 멀었어요. 친구들은 다리가 아프고 배가 꼬르륵 고팠지요.');
     const area = el('rect', { x: 340, y: 150, width: 320, height: 360, fill: '#fff', opacity: 0 }, T.world); // 숲 한가운데 큼직한 톡 자리
     let tx = 0;
     const walkStep = i => {
@@ -1629,6 +1637,7 @@
     cast.rooster.cry(); T.pop(WALK ? 460 : L(700, 560), WALK ? 60 : 70, '불빛이다!', C.persimmon);
     lookout = true;
     await say('닭: "저기 불빛이 보여요! 집이 있어요!"');
+    await say('친구들은 불빛을 따라 살금살금 걸어갔어요.');
     lookout = false;
 
     /* ---------- 7. 창문 탑 쌓기 (로우앵글 · 메인) ---------- */
@@ -1758,6 +1767,7 @@
     clearInterval(countC); // 두목 목소리와 짤랑 합성음이 겹치지 않게
     T.pop(500, 170, '하하하!', C.bean); elfx('el_tiger_sneak', .6); // 도둑(악당) 살금 금관
     await say('도둑: "금화가 잔뜩이다! 하하하!"');
+    await say('닭이 친구들에게 소곤소곤 속삭였어요.');
     await say('닭: "우리 음악을 크게 들려주자!"');
 
     /* ---------- 9. 음악 대폭발 (창문 와이드 → 컷) ---------- */
@@ -1868,13 +1878,13 @@
     await say('친구 넷은 남은 음식을 냠냠 먹고, 불을 끄고 잠이 들었어요.');
 
     /* ---------- 10. 도둑의 정찰 (캄캄한 집 안, 눈만 보임) ---------- */
-    const SPOTS = L([['cat', 560, 478, .95], ['dog', 300, 478, .95], ['donkey', 830, 486, .95], ['rooster', 780, 128, .95]], [['cat', 520, 478, .8], ['dog', 240, 478, .8], ['donkey', 700, 486, .8], ['rooster', 420, 128, .8]]); // 2026-10-29 그림 배경(br_bg_darkroom)에 맞춤: 고양이=아궁이 앞, 강아지=문 앞, 당나귀=짚더미, 닭=선반 들보 위
+    const SPOTS = L([['cat', 560, 478, 1.08], ['dog', 300, 478, 1.08], ['donkey', 825, 486, 1.04], ['rooster', 780, 128, 1.04]], [['cat', 520, 478, .8], ['dog', 240, 478, .8], ['donkey', 700, 486, .8], ['rooster', 420, 128, .8]]); // 2026-10-29 그림 배경(br_bg_darkroom)에 맞춤: 고양이=아궁이 앞, 강아지=문 앞, 당나귀=짚더미, 닭=선반 들보 위
     const STOPS = L([680, 420, 700, 640, 1150], [630, 350, 590, 520, 1150]); // 도둑이 눈빛(머리)을 가리지 않는 자리
     const thief = rb[0];
     await T.sceneCard('캄캄한 밤', () => {
       amb('crickets_night_2', .25, 4);
       T.clear(); darkRoomBG(T);
-      SPOTS.forEach(([k, x, y, s]) => { put(cast[k], x, y, s, k === 'rooster' ? 'left' : 'right'); cast[k].lean.style.filter = 'brightness(.14)'; doze(cast[k]); });
+      SPOTS.forEach(([k, x, y, s]) => { put(cast[k], x, y, s, k === 'rooster' ? 'left' : 'right'); cast[k].lean.style.filter = 'brightness(.44)'; doze(cast[k]); });
       put(thief, 1100, 486, 1, 'left');
       thief.lean.style.filter = 'brightness(.6)'; thief.parts.mouth.setAttribute('ry', 2);
       camL(500, 280, 1);
@@ -1907,7 +1917,7 @@
       thief.hop(50, 420); T.shake();
       await sleep(500);
       await say(R.say);
-      a.lean.style.filter = 'brightness(.14)'; doze(a);
+      a.lean.style.filter = 'brightness(.44)'; doze(a);
       thief.parts.mouth.setAttribute('ry', 2);
       if (SPOTS[si + 1]) see([cast[SPOTS[si + 1][0]], at(thief, STOPS[si + 1])], null, 1000);   // 세로: 다음 반짝 자리로 도둑과 함께
       await walk(thief, STOPS[si + 1], 486, k === 'rooster' ? 900 : 700, false);
@@ -1923,6 +1933,7 @@
     });
     await walk(thief, L(700, 610), 470, 900, false);
     thief.parts.mouth.setAttribute('ry', 8);
+    await say('도둑은 숲으로 달아나 다른 도둑들에게 말했어요.');
     await say('도둑: "그 집엔 귀신이 할퀴고, 누가 다리를 콕 찌르고, 거인이 쿵 찼어!"');
     await say('도둑: "지붕에선 재판관이 도둑 잡아라! 소리쳤어!"');
     rb.forEach(r => { r.parts.mouth.setAttribute('ry', 9); r.hop(40, 380); });
@@ -1970,6 +1981,7 @@
     await say('아침이 밝았어요. 친구 넷은 이 집이 참 좋았어요.');
     see([cast.donkey], [cast.dog], 1200);   // 말하는 당나귀
     await say('"브레멘은 못 갔지만, 여기가 우리 집이야!"');
+    await say('당나귀: "다 같이 있으니까 하나도 안 무서워!"');
     T.finale();
     see([cast.dog, cast.rooster], [cast.donkey, cast.cat], 1200);
     await say('기쁨의 노래를 연주해요!'); // 따라 누르기 없이 들려주기만 (2026-10-19)

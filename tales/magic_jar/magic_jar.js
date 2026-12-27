@@ -292,11 +292,11 @@
     const loads = [...BGS.map(k => T.preload(bgSrc(k))), ...CUTS.map(k => T.preload(cutSrc(k)))];
     await Promise.race([Promise.all(loads), new Promise(r => setTimeout(r, 4000))]);
 
-    const farmer = mk(T, { hoe: ['farmer_hoe', 250, 'left'], pull: ['farmer_pull', 250, 'right'], amaze: ['farmer_amaze', 250, 'left'],
-      count: ['farmer_count', 250, 'left'], share: ['farmer_share', 200, 'left'], feast: ['farmer_feast', 250, 'left'] }); /* 2026-10-20 크기 일관성: 나눠 주기(share) 자세는 모자 폭이 다른 농부보다 22% 커서 250 → 200 */
-    const wife = mk(T, { clap: ['fwife', 250, 'left'], share: ['fwife_share', 250, 'left'] });
-    const rich = mk(T, { shout: ['rich_shout', 260, 'left'], grab: ['rich_grab', 260, 'left'], gold: ['rich_gold', 260, 'left'],
-      pinned: ['rich_pinned', 190, 'left'], hurry: ['rich_hurry', 240, 'left'] });
+    const farmer = mk(T, { hoe: ['farmer_hoe', 278, 'left'], pull: ['farmer_pull', 278, 'right'], amaze: ['farmer_amaze', 278, 'left'],
+      count: ['farmer_count', 278, 'left'], share: ['farmer_share', 222, 'left'], feast: ['farmer_feast', 278, 'left'] }); /* 2026-10-20 크기 일관성: 나눠 주기(share) 자세는 모자 폭이 다른 농부보다 22% 커서 250 → 200 */
+    const wife = mk(T, { clap: ['fwife', 278, 'left'], share: ['fwife_share', 278, 'left'] });
+    const rich = mk(T, { shout: ['rich_shout', 289, 'left'], grab: ['rich_grab', 289, 'left'], gold: ['rich_gold', 289, 'left'],
+      pinned: ['rich_pinned', 211, 'left'], hurry: ['rich_hurry', 266, 'left'] });
     const jar = prop(T, 'jar', 170), cracked = prop(T, 'jar_cracked', 130);
     const hoe = prop(T, 'hoe', 100); // 2026-10-20 새 괭이 그림은 정사각형 그림이라 높이를 키움
     const olds = Array.from({ length: 8 }, (_, i) => mk(T, { a: ['father_fightA', 210, 'left'], b: ['father_fightB', 210, 'left'] })   /* 진짜 아버지(peek 210)와 같은 얼굴 크기 — 180 은 너무 작음(2026-10-30 사용자) */);
@@ -508,9 +508,11 @@
     intro.go(); // 시작 음악 (놀이)
     await say('옛날 옛날에 마음씨 착한 농부가 살았어요.');
     await say('농부는 밭을 열심히 갈았어요.');   // 누르기 없이 저절로(2026-10-30 사용자: 첫 장면은 그냥 넘기기)
+    await say('영차, 영차! 이마에 땀방울이 송골송골 맺혔어요.');
     for (let i = 1; i <= 3; i++) { await plow(i); await sleep(450); }
     await T.cutImage([{ src: cutSrc('clink'), sfx: () => cue('ding_glock', .8) || AudioFX.sfx('pop'), hold: 2600 }], { hold: 2600 });
     await say('쨍! 괭이 끝에 뭔가 딱딱한 게 닿았어요.');
+    await say('"어? 이게 무슨 소리지?" 농부는 괭이질을 멈추고 고개를 갸웃했어요.');
 
     /* --- 2. 항아리 캐내기 --- */
     await T.sceneCard(tr('땅속'), () => {
@@ -532,6 +534,7 @@
     unbury(); jar.hop(40, 500); cue('pull_pop', .8);
     farmer.look('amaze');
     await say('쑥! 커다란 항아리가 나왔어요. 농부는 눈이 동그래졌어요.');
+    await say('항아리는 흙투성이였지만, 어디 하나 깨진 데가 없이 반들반들했어요.');
 
     /* --- 3. 괭이가 두 개? --- */
     await T.sceneCard(tr('마당'), () => {
@@ -543,6 +546,7 @@
     }, jar.pos);
     /* 세로: 항아리를 놓은 농부 → '아내도 구경하러' 에서 아내 쪽 → 괭이를 떨어뜨리는 농부 */
     await Promise.all([say('농부는 항아리를 집 마당에 놓았어요. 아내도 구경하러 나왔어요.'), (async () => { await sleep(1700); see([jar, wife], [farmer], 900); })()]);
+    await say('아내는 항아리를 요리조리 살펴보고, 똑똑 두드려 보았어요.');
     see([farmer, hoe, jar], [wife], 800);
     await say('농부가 괭이를 항아리 옆에 두려다 그만 항아리 속에 떨어뜨렸어요.');
     await sleep(500);
@@ -576,6 +580,7 @@
     });
     see([jar, wife], [...hoes], 800);
     await say(`괭이가 ${words(nHoe)}! 농부와 아내는 손뼉을 쳤어요.`);
+    await say('"이번에는 다른 것도 넣어 볼까?" 농부가 싱글벙글 웃으며 말했어요.');
     await wife.hop(30, 400);
 
     /* --- 4. 엽전 --- */
@@ -598,6 +603,7 @@
       });
       clinkSfx(T); jar.hop(16, 300);
     })()]);
+    await say('짤랑짤랑, 엽전이 마당에 데굴데굴 굴렀어요.');
     await sleep(400);
     burst.forEach(c => hide(c));   // 세기는 하나씩 다시 놓인다
     const csp = tight(T) ? (nCoin <= 5 ? 60 : 46) : (nCoin <= 5 ? 90 : 72);   // 엽전 사이 간격: 8개까지 가로·세로 화면 안에 들어오게(세로는 한눈에 세도록 좁힌 세기 줄)
@@ -609,6 +615,7 @@
       jar.hop(10, 220); note(i) || clinkSfx(T); vo('n' + i); jarGlint(); if (i === nCoin) later(500, 'tada', .7);
     });
     await say(`엽전이 ${words(nCoin)}! 이제 쌀도 사고 옷도 살 수 있어요.`);
+    await say('농부는 늘어난 돈으로 이웃에게 줄 쌀을 샀어요.');
 
     /* --- 5. 이웃에게 나눠 주기 --- */
     await T.sceneCard(tr('이웃 마을'), () => {
@@ -649,6 +656,7 @@
     see([farmer], null, 800);
     petals(T, 8);
     await say('다섯 집 모두 쌀을 받고 활짝 웃었어요. 마을이 함께 행복해졌어요.');
+    await say('그런데 마을에는 욕심이 산더미 같은 부자가 살고 있었어요.');
 
     /* --- 6. 욕심쟁이 부자 --- */
     await T.sceneCard(tr('부잣집'), () => {
@@ -667,6 +675,7 @@
     await jar.move(fx(T, 700), 520, 600); hide(jar);
     rich.look('grab', 'right'); see([rich], null, 700); elfx('el_tiger_sneak', .55); // 욕심쟁이 부자: 살금살금 악당 금관(2026-11-21)
     await say('"고맙네! 얼른 가져가야지, 헤헤." 부자는 항아리를 꼭 안고 달려갔어요.');
+    await say('부자는 뒤도 돌아보지 않고 헐레벌떡 집으로 내달렸어요.');
     cue('zip_away', .6); await rich.move(fx(T, 1200), 520, 1300, 'ease-in');
 
     /* --- 7. 금덩이 --- */
@@ -733,6 +742,7 @@
     rich.look('hurry', 'right');
     const dash = (async () => { await see([DASH], [olds[7]], 700); for (const x of [150, 330, 180, 300]) { rich.turn(x > rich.x ? 'right' : 'left'); await rich.move(fx(T, x), 505, 600); } })();
     await say('"배고프다! 밥 줘라!" 부자는 쟁반을 들고 이리저리 뛰어다녔어요.');
+    await say('아버지 여덟 명이 우르르 몰려다니며 왁자지껄 떠들었어요.');
     await dash; rich.look('shout', 'right');
 
     /* --- 9. 항아리가 깨졌어요 --- */
@@ -746,8 +756,11 @@
     view([father, cracked], [rich]);   // 세로: 깨진 항아리와 남은 진짜 아버지
     daeg(); // 소동이 끝난 뒤의 조용함 — 대금
     await say('쨍그랑! 항아리가 깨지자 일곱 명은 사라지고, 진짜 아버지만 남았어요.');
+    await say('방 안이 갑자기 조용해졌어요. 부자는 고개를 푹 숙였어요.');
     see([rich, father], null, 900);   // 세로: 아버지께 사과하는 부자와 아버지
     await say('"아버지, 죄송해요. 욕심을 부려서 소동이 났어요."');
+    await say('아버지는 부자의 어깨를 토닥토닥 두드려 주었어요.');
+    await say('소동이 끝난 뒤, 부자는 농부네 집으로 갔어요.');
     await Promise.all([rich.hop(24, 400), father.hop(20, 400)]);
 
     /* --- 10. 함께하는 잔치 --- */
@@ -768,6 +781,7 @@
     }
     feastSee(800);   // 세로: 고맙다고 말하는 부자와 농부·아내
     await say('"모두 고맙네!" 모두 둘러앉아 맛있게 먹었어요.');
+    await say('냠냠, 쩝쩝! 웃음소리가 마을 끝까지 울려 퍼졌어요.');
     await sleep(600);   /* 마지막 톡 없음: 만세는 저절로 */
     T.confetti(); finaleMusic(); feastSee(900);
     await Promise.all([farmer.hop(40, 500), wife.hop(30, 500), rich.hop(30, 500), father.hop(24, 500)]);

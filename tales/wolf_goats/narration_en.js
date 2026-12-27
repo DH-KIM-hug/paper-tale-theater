@@ -259,6 +259,9 @@ const NARRATION_CLIPS_EN = {
 };
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "쑥!": "Whoosh!",
+ "에취!": "Achoo!",
+ "슥삭!": "Snip!",
  "그림자 극장": "Shadow Theater",
  "꺄악!": "Eek!",
  "나무 아래 늑대": "The wolf under the tree",

@@ -277,6 +277,7 @@ const VOICE_LINES_EN = {
  ]
 };
 const TEXT_EN = {
+ "손녀야~!": "Sweetie!",
  "커다란 순무": "The Giant Turnip",
  "다 함께 영차!": "Heave-ho, everyone!",
  "무럭무럭": "Grow, grow!",

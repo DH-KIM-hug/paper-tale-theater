@@ -700,6 +700,7 @@
     amb('birds_chirp_1');
     intro.go(); // 시작 음악 (놀이)
     await say('연못에 아침이 왔어요. 아기 개구리들이 아직 쿨쿨 자고 있네요.');
+    await say('햇살이 반짝, 연잎 위에 이슬이 또르르 굴러요.');
     for (const [bi, b] of babies.entries()) {
       await see([b], [mom], 900);   // 세로: 누를 아기 쪽으로(오른쪽 끝 아기는 엄마와 함께)
       const wake = () => T.tap(b.pos, { prompt: '자고 있는 아기 개구리를 톡 눌러 봐요!' });
@@ -708,6 +709,7 @@
       await sleep(300);
     }
     see([mom], babies, 900);
+    await say('아기 개구리들이 기지개를 쭉, 눈을 깜빡깜빡 떴어요.');
     await say('엄마개구리가 말했어요. "얘들아, 멀리 가면 안 된다~"');
 
     /* --- 2. 풀밭 모험 --- */
@@ -736,6 +738,7 @@
       camSnap(500, 280, 1); seeReset(); ALL = [];   // 들여다보기 창은 무대 가운데(세로 전용 창·배지 자리는 고르기 배치라 그대로)
     }, babies[1].pos);
     await say('어? 눈앞에 커다란 무언가가 있어요!');
+    await say('아기 개구리들은 눈을 동그랗게 뜨고 멈춰 섰어요.');
     const quiz = [
       { part: 'tail', q: '이건 뭘까요? 꼬리일까요, 나무일까요?', ok: 'tail', no: 'tree', okName: '꼬리' },
       { part: 'hoof', q: '이번엔 뭘까요? 발굽일까요, 돌멩이일까요?', ok: 'hoof', no: 'rock', okName: '발굽' },
@@ -780,7 +783,9 @@
     });
     babies.forEach(b => b.hop(30));
     await cutArt(T, [['cut_monster', 'surprise']], 2600); // 그림 컷: 아기들이 본 '괴물' (대사와 겹치면 연출 카메라가 못 돌아온다 → 따로)
+    await say('아기 개구리들은 헐레벌떡 연못으로 돌아왔어요.');
     await say('"엄마! 산처럼 커다란 괴물을 봤어요!"');
+    await say('아기 개구리들은 부들부들, 아직도 다리가 후들거렸어요.');
     await say('엄마개구리가 말했어요. "흥, 얼마나 컸는데?"');
 
     /* --- 5. 누가 더 커요? (비교 놀이) --- */
@@ -954,6 +959,7 @@
     oxThud(); T.shake(); T.pop(oxActor.x, oxActor.y - 190, '쿵!'); vo('ox_thud');
     oxArt.set('stand');
     await say('쿵! 황소는 폴짝 뛰지 못했어요. 누가 더 멀리 뛸까요? 개구리!');
+    await say('아기 개구리들이 깔깔깔, 엄마개구리도 히히 웃었어요.');
     await cutArt(T, [['cut_jump', 'hop', 2600]]);
 
     /* --- 10. 밤 연못 합창 --- */

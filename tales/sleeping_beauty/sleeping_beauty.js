@@ -24,13 +24,13 @@
   ['mirror', 'heart', 'bubble', 'shoes', 'note', 'flute'].forEach(g => { ASP[`sb_prop_gift_${g}`] = 1.0; });
   /* 높이(SPEC §2-2): 사람·요정은 머리 지름 ≈ 80. 그림이 오면 같은 부위(얼굴 폭)를 재서 고친다 */
   const HT = {
-    sb_pr_stand: 205, sb_pr_climb: 205, sb_pr_reach: 205, sb_pr_yawn: 205, sb_pr_wave: 205, sb_pr_wake: 201, sb_pr_lie: 90,
+    sb_pr_stand: 205, sb_pr_climb: 205, sb_pr_reach: 205, sb_pr_yawn: 205, sb_pr_wave: 205, sb_pr_wake: 201, sb_pr_lie: 105,
     sb_king_joy: 215, sb_king_surprise: 215, sb_king_command: 215, sb_king_worry: 215, sb_queen_joy: 212, sb_queen_surprise: 212, sb_queen_worry: 212,
     sb_young_stand: 205, sb_young_wand: 215, sb_young_peek: 110, sb_old_stand: 200, sb_old_sulk: 200, sb_old_smile: 205, sb_granny_spin: 165, sb_granny_startle: 175,
     sb_prince_stand: 212, sb_prince_tiptoe: 212, sb_prince_wave: 212, sb_prince_kneel: 165, sb_grandpa_point: 208, sb_maid_stand: 210, sb_maid_sleep: 210,
     sb_guard_a_stand: 215, sb_guard_a_sleep: 215, sb_guard_b_stand: 215, sb_guard_b_sleep: 215, sb_cook_stand: 212, sb_cook_sleep: 212, sb_kid_stand: 195, sb_kid_sleep: 195,
     sb_dog_sleep: 56, sb_dog_wag: 72, sb_bird_sleep: 28,
-    sb_prop_cradle_sleep: 162, sb_prop_plate: 26, sb_prop_door_closed: 300, sb_prop_door_open: 300, sb_prop_curtain: 330, sb_prop_wheel: 150,
+    sb_prop_cradle_sleep: 180, sb_prop_plate: 26, sb_prop_door_closed: 300, sb_prop_door_open: 300, sb_prop_curtain: 330, sb_prop_wheel: 150,
     sb_prop_thread_short: 70, sb_prop_thread_mid: 120, sb_prop_thread_long: 176, sb_prop_bed: 240, sb_prop_candle_lit: 90, sb_prop_candle_out: 90,
     /* 레이어 소품(VISUAL_PLAN §5): 배경을 꾸미는 종이 조각. 누름을 받지 않는다 */
     sb_layer_chandelier: 150, sb_layer_flower_garland: 70, sb_layer_bunting: 70, sb_layer_candle_stand: 260, sb_layer_vase_roses: 120, sb_layer_rose_bush: 130, sb_layer_mushrooms: 60,
@@ -54,7 +54,7 @@
   const STEP_MS = 360;
   const hOf = f => HT[f] || 200;
   const artOK = {}, bgOK = {};
-  const SPINDLE = [-70, -128], REACH_TIP = [58, -128], BED_TOP = -95, WAND_TIP = [58, -222];
+  const SPINDLE = [-70, -128], REACH_TIP = [58, -128], BED_TOP = -81, WAND_TIP = [58, -222];
   const COLOR = ['#A93B32', '#E8703A', '#D9A94E', '#3F6B4F', '#3E7CB1', '#7A4E86'];
 
   /* ================= 자리표시(그림이 없을 때) ================= */
@@ -238,7 +238,7 @@
   }
   const prop = (T, f, h) => mk(T, { a: [f, h] });
   /* 실내 장면별 사람 배율(2026-11-01 사용자 크기 점검): 아기 방·부엌은 창·벽난로에 견줘 사람이 작아 보였다. 사람(a.big)만 키우고 소품은 그대로 */
-  const SCN = { sb_bg_room_v2: 1.12, sb_bg_kitchen_v2: 1.2 };   // 2026-12-08: 세로도 가로 자리 그대로라 같은 배율(예전엔 세로 전용 좁은 자리라 가로만 키웠다)
+  const SCN = { sb_bg_room_v2: 1.21, sb_bg_kitchen_v2: 1.2 };   // 2026-12-08: 세로도 가로 자리 그대로라 같은 배율(예전엔 세로 전용 좁은 자리라 가로만 키웠다)
   let SC = 1;
   function put(T, a, x, y, { look, to, s = 1 } = {}) {
     T.world.appendChild(a.pos); a.pos.getAnimations().forEach(n => n.cancel()); a.pos.style.display = ''; a.pos.style.opacity = ''; a.pos.style.translate = '';
@@ -657,6 +657,11 @@
       pr.look('stand', 'right'); pr.place(endX, endY);
     };
 
+    // 침대 오른쪽 끝의 경비병까지 무대 안에 들어오는 공통 자리.
+    const sleepRow = [[dog, 590, 'wag'], [maid, 709, 'stand'], [guardA, 770, 'stand'], [cook, 830, 'stand'], [kid, 889, 'stand'], [guardB, 948, 'stand']];
+    const lightCandle = () => put(T, candle, 205, FL, { look: 'lit' });
+    // 촛대부터 오른쪽 경비병까지 보이는 폭이면 한 화면에 담고, 좁을 때만 잠드는 인물을 따라간다.
+    const sleepFrame = (...focus) => T.viewWidth() >= 840 ? [[170, 990]] : focus;
     /* ===== 읽어 주기 (docs/READ_MODE.md §10) — 놀이판 장면·배우 함수를 동사 이름으로 감싼 것. 놀이판 흐름은 아래에서 그대로 ===== */
     const READ_ACTS = (() => {
       const inst = () => T.readInstant();
@@ -670,7 +675,6 @@
       let strips = [], gp = null, curF = null, night = null, climbing = null;
       const placeSet = (a, x, y, pose, to, s) => put(T, a, x, FL, { look: pose || undefined, to: to || undefined, s: s || 1 });
       const lieOnBed = () => { if (bed.pos.isConnected) put(T, pr, bed.x - 24, bed.y + BED_TOP, { look: 'lie', to: 'left' }); };
-      const sleepRow = [[dog, 590, 'wag'], [maid, 720, 'stand'], [guardA, 790, 'stand'], [cook, 860, 'stand'], [kid, 920, 'stand'], [guardB, 980, 'stand']];
       const leaveF = (f, i) => { f.look('stand'); f.move(50 + 70 * i, FL, 900, 'ease-out'); };
       /* ---- 세로 시점(읽어 주기) ----
          HOME(): 장면(대본 장면 번호 R01~R11 + 지금 배경)의 첫 시점 [꼭, 되도록, 선택]. 배우가 아직 안 놓였으면 놓일 자리(S_)로 잰다(가림막 뒤에서 미리 옮겨 두기) */
@@ -685,7 +689,7 @@
         if (cur === 'sb_bg_stairs') return [[pr]];
         if (cur === 'sb_bg_tower') return [[S_(pr, 380, 'stand'), S_(granny, 640, 'spin'), S_(wheel, 540)], null, { talk: 1.1 }];
         if (cur === 'sb_bg_bedroom_v2' && n === 7) return [[S_(queen, 700, 'worry'), S_(bed, 500)], [S_(king, 800, 'worry')]];
-        if (cur === 'sb_bg_bedroom_v2' && n === 8) return [[S_(young, 300, 'wand'), S_(bed, 500)]];
+        if (cur === 'sb_bg_bedroom_v2' && n === 8) return [sleepFrame(S_(young, 300, 'wand'), S_(bed, 500))];
         if (cur === 'sb_bg_outside_v2') return shown(grandpa) && grandpa.x > 0 ? [[grandpa, prince], [bush], { talk: 1.15 }] : [[S_(bush, 700, 'closed')]];
         if (cur === 'sb_bg_kitchen_v2') return [[S_(table, 300), S_(dog, 300, 'sleep')], [S_(cook, 560, 'sleep')]];
         if (cur === 'sb_bg_bedroom_v2') return [[S_(bed, 500), S_(prince, 660, 'kneel')], null, { talk: 1.15 }];
@@ -753,7 +757,7 @@
           },
           sleep_all: async () => {
             for (const [a] of sleepRow) {
-              see([a], [young], 600);   // 세로: 잠드는 사람을 차례로 훑는다(막내 요정 쪽으로 기울여)
+              see(sleepFrame(a), [young], 600);
               young.wiggle(3, 400); twinkle(T, young.x + WAND_TIP[0], FL + WAND_TIP[1], '#9CC7DD', 4, 30); sfx(T, 'doop', .35, () => T.tone([520, 380], .12, { vol: .12 }));
               await spellMote(T, young.x + WAND_TIP[0], FL + WAND_TIP[1], a.x, FL - a.h * .7, 450);
               twinkle(T, a.x, FL - a.h * .7, '#9CC7DD', 4, 30);
@@ -868,8 +872,8 @@
           return Promise.all([walk(T, king, 240, FL, 1400, { h: 6, hd: 320, vol: .35 }), walk(T, queen, 140, FL, 1400, { h: 6, hd: 320, snd: null })]);
         },
         candle(k) {
-          if (k === 'lit') { put(T, candle, 240, FL, { look: 'lit' }); rPlaced(); }
-          else { candle.look('out'); night = bedroomNight(T, inst()); if (BGM.cur === 'sb_bg_bedroom_v2') see([bed, candle], null, 800); }   // 세로: 잠든 공주·침대와 꺼지는 촛불
+          if (k === 'lit') { lightCandle(); rPlaced(); }
+          else { candle.look('out'); night = bedroomNight(T, inst()); if (BGM.cur === 'sb_bg_bedroom_v2') see(sleepFrame(bed, candle), null, 800); }
         },
         bed() { put(T, bed, 500, FL + 6); rPlaced(); },
         sleepers(verb) {
@@ -976,6 +980,7 @@
     const l2 = say(S.L2); king.hop(8, 300);
     [[L.bunting, 250], [L.bunting2, 750]].forEach(([g, x]) => { front(g, x, 70); sway(g); g.pos.animate([{ opacity: 0, translate: '0 -40px' }, { opacity: 1, translate: '0 0' }], 600); });
     await l2;
+    await say('요람이 흔들흔들, 방울이 딸랑딸랑 울렸어요.');
     const hintRock = cradle.body.animate([{ transform: 'rotate(-1.4deg)' }, { transform: 'rotate(1.4deg)' }], { duration: 1000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
     see([cradle], [king, queen], 700);   // 세로: 누를 요람
     try { await T.tap(cradleHit); } finally { hintRock.cancel(); cradleHit.remove(); }
@@ -985,6 +990,7 @@
     await rockCradle();
     popV(500, FL - 210, tr('새근새근'), '#705D89');
     await say(S.L3);
+    await say('잔칫날, 성 안 식탁에 손님 맞을 준비가 한창이었어요.');
     await sleep(SCENE_END);
 
     /* ===== 2. 접시 일곱, 요정 여덟 (배움 놀이 1: 많고 적음) ===== */
@@ -997,6 +1003,7 @@
       put(T, door, doorX, FL, { look: 'closed', s: RS });
     }, young.pos);
     await say(S.L4);
+    await say('요정들은 알록달록 고운 옷을 입고 나란히 서 있었어요.');
     door.look('open'); sfx(T, 'door', .5); L.chandelier2.wiggle(2, 600);
     put(T, old, P0 ? doorX + 20 : 1080, FL, { look: 'stand', to: 'left', s: RS });
     const entering = walk(T, old, SX(7), FL, WALK, { h: 3 * RS, hd: 560 });
@@ -1053,6 +1060,7 @@
       see([old], [curtain, young], 0);   // 세로: 문 앞에 토라져 선 늙은 요정부터
     }, old.pos);
     await say(S.L7);
+    await say('늙은 요정은 입을 삐죽 내밀고 접시를 두리번두리번 찾았어요.');
     const w8 = old.wiggle(2, 700); elfx('el_tiger_sneak', .55); // 토라진 요정: 악당 약음 금관(2026-11-21)
     await say(S.L8); await w8;
     /* 세로: 늙은 요정에게 미안하다는 왕(듣는 늙은 요정 쪽으로 기울여. 왕 그림 상자 양옆 빈 여백은 빼고 잰다).
@@ -1060,6 +1068,7 @@
     { const vw = T.viewWidth(); see([[king.x - 50, king.x + 50]], [old], 1100, { skip: vw >= 600 && vw < 700 ? [king, queen] : [king] }); }
     king.hop(6, 300);
     await say(S.L9);
+    await say('막내 요정은 살금살금 커튼 뒤로 숨었어요.');
     see([curtain, old], null, 1000, { skip: [young] });   // 세로: 커튼 뒤로 숨는 막내 요정(빼꼼 내다볼 자리와 늙은 요정)
     const hide3 = young.move(curtain.x + 10, FL, 900, 'ease-in');
     await Promise.all([say(S.L10), hide3]);
@@ -1098,6 +1107,7 @@
     }
     see([cradle, king, queen], null, 900);   // 세로: 별 아치 아래 요람과 왕·왕비(줄 선 요정들은 한쪽 끝에 걸릴 수 있다)
     await say(S.L17);
+    await say('여섯 요정이 선물을 주자 늙은 요정이 아기에게 말했어요.');
     await sleep(SCENE_END);
 
     /* ===== 5. 백 년 잠 ===== */
@@ -1114,6 +1124,7 @@
     }, old.pos);
     const w18 = old.wiggle(2, 800);
     await say(S.L18); await w18;
+    await say('왕과 왕비는 깜짝 놀라 부들부들 떨었어요.');
     young.look('stand'); young.place(curtain.x + PEEK_DX, FL);
     see([at(young, 620, 'wand'), cradle], [old], 1200, { skip: [young] });   // 세로: 커튼에서 나와 요람 앞으로
     await walk(T, young, 620, FL, 1200, { snd: null, ease: 'ease-out' });
@@ -1141,6 +1152,7 @@
     }, pr.pos);
     await say(S.L22);
     await Promise.all([say(S.L23), climbStairs()]);
+    await say('계단은 빙글빙글, 끝없이 위로 이어졌어요.');
     await sleep(400);
     const TY = FL - 150;
     const order = ['short', 'mid', 'long'].sort(() => Math.random() - .5);
@@ -1158,6 +1170,7 @@
     await say(S.L24);
     granny.wiggle(2, 600);
     await say(S.L25);
+    await say('물레가 빙글빙글 돌고, 실이 길게 짧게 늘어졌어요.');
     const showPair = async (k, target) => {
       const a = threads[k].pos, b = threads[target].pos, ax = threads[k].x, bx = threads[target].x;
       sfx(T, 'swish', .3);
@@ -1192,11 +1205,14 @@
     await sleep(500);
     pr.look('yawn'); popV(pr.x + 70, FL - 285, tr('하암'), '#8A7A60');
     await say(S.L27);
+    await say('공주님은 눈을 감고 스르르 잠이 들었어요.');
     /* 2026-11-02 그림·대사 맞춤: "큰일 났네!" 전에 공주가 물레 옆 바닥에 스르르 쓰러진다(누움, 머리 왼쪽) */
     pr.look('lie', 'left'); pr.place(pr.x - 70, FL); sfx(T, 'paper_down', .35);
     pr.body.animate([{ opacity: .3 }, { opacity: 1 }], 350);
     granny.look('startle'); granny.hop(6, 300);
     await say(S.L28);
+    await say('왕과 왕비가 허둥지둥 달려왔어요.');
+    await say('왕과 왕비는 잠든 공주님을 침실 침대에 눕혔어요.');
     put(T, king, -80, FL, { look: 'worry' });
     put(T, queen, -160, FL, { look: 'worry' });
     see([at(queen, 140, 'worry'), at(king, 240, 'worry'), pr], [granny], 1400, { skip: [king, queen] });   // 세로: 달려오는 왕·왕비와 쓰러진 공주
@@ -1204,7 +1220,7 @@
     await sleep(300);
     await veil(T, () => {
       setBg('sb_bg_bedroom_v2'); camHome();
-      put(T, candle, 240, FL, { look: 'lit' });
+      lightCandle();
       put(T, bed, 500, FL + 6);
       put(T, pr, bed.x - 24, bed.y + BED_TOP, { look: 'lie', to: 'left' });
       put(T, queen, 700, FL, { look: 'worry' });
@@ -1213,23 +1229,23 @@
     });
     const wq = queen.wiggle(2, 700);
     await say(S.L29); await wq;
+    await say('공주님의 침실에 온 막내 요정이 나직이 말했어요.');
     await sleep(SCENE_END);
 
     /* ===== 8. 모두 잠들어요 ===== */
-    const sleepers = [[dog, 590, 'wag'], [maid, 720, 'stand'], [guardA, 790, 'stand'], [cook, 860, 'stand'], [kid, 920, 'stand'], [guardB, 980, 'stand']];
     await T.sceneCard(tr('모두 잠들어요'), () => {
       scene('sb_bg_bedroom_v2');
-      put(T, candle, 240, FL, { look: 'lit' });
+      lightCandle();
       put(T, bed, 500, FL + 6);
       put(T, pr, bed.x - 24, bed.y + BED_TOP, { look: 'lie', to: 'left' });
-      sleepers.forEach(([a, x, lk]) => put(T, a, x, FL, { look: lk }));
+      sleepRow.forEach(([a, x, lk]) => put(T, a, x, FL, { look: lk }));
       put(T, young, 300, FL, { look: 'wand' });   // 침대 왼쪽: 요정이 잠든 공주를 가리지 않게(2026-10-24 검수)
-      see([young, bed], null, 0);   // 세로: 막내 요정과 잠든 공주
+      see(sleepFrame(young, bed), null, 0);
     }, young.pos);
     const l30 = say(S.L30); young.hop(6, 300); await l30;
     cue('sleepy_tuba', .5);
-    for (const [a] of sleepers) {
-      see([a], [young], 700);   // 세로: 잠드는 사람을 차례로 훑는다(막내 요정 쪽으로 기울여)
+    for (const [a] of sleepRow) {
+      see(sleepFrame(a), [young], 700);
       young.wiggle(3, 400); twinkle(T, young.x + WAND_TIP[0], FL + WAND_TIP[1], '#9CC7DD', 4, 30); sfx(T, 'doop', .35, () => T.tone([520, 380], .12, { vol: .12 }));
       await spellMote(T, young.x + WAND_TIP[0], FL + WAND_TIP[1], a.x, FL - a.h * .7, 700);
       twinkle(T, a.x, FL - a.h * .7, '#9CC7DD', 4, 30);
@@ -1238,7 +1254,7 @@
       await sleep(500);   /* 2026-10-29 1000→500 */
     }
     const l31 = say(S.L31);
-    see([bed, candle], null, 900);   // 세로: 잠든 공주·침대와 촛불로 돌아와 밤이 내리는 것을 본다
+    see(sleepFrame(bed, candle), null, 900);
     candle.look('out'); sfx(T, 'blow', .4);
     bedroomNight(T, false);   // 밤 빛 상자 침실로 2.4초 크로스페이드
     await sleep(2800);
@@ -1272,6 +1288,7 @@
       come.forEach(a => a.pos.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 2400 }));
     });
     await Promise.all([l32, sm]);
+    await say('나무는 쑥쑥 자라고, 가시덤불은 더욱 빽빽해졌어요.');
     put(T, grandpa, -100, FL, { look: 'point', to: 'right' });
     see([at(grandpa, 220, 'point'), at(prince, 340, 'stand')], null, WALK, { skip: [grandpa, prince] });   // 세로: 할아버지와 왕자가 만날 자리로
     const gp = walk(T, grandpa, 220, FL, WALK, { h: 3, hd: 560, snd: 'step_grass' });
@@ -1297,6 +1314,7 @@
     await walk(T, prince, 700, FL, 2200, { h: 4, hd: 420, snd: 'step_grass' });
     await fadeOut(T, prince, 500);
     await l35;
+    await say('가시덤불을 지나온 왕자님은 성 안 부엌으로 들어갔어요.');
     await sleep(SCENE_END);
 
     /* ===== 10. 잠든 궁전 (배움 놀이 3: 위·아래·옆) ===== */
@@ -1320,6 +1338,7 @@
     const l36 = say(S.L36); popV(prince.x, FL - 295, tr('쉿'), '#1F2A56'); await l36;
     see([cook, kid], [table, dog], 1300);   // 세로: 잠든 요리사들 쪽으로
     await say(S.L37);
+    await say('마침내 왕자님은 공주님이 잠든 침실에 도착했어요.');
     const OPT = { dog, bird, kid, guard: guardB };
     /* 세로: 묻는 것(정답)과 그 둘레의 다른 고르기 대상이 함께 보이게 옮긴다(무대 폭 전체는 다 안 들어온다) */
     const ASKV = { dog: [[dog, cook, kid], null], bird: [[shelf, bird], [kid, guardB]], kid: [[cook, kid], [table, dog]] };
@@ -1339,7 +1358,7 @@
     /* ===== 11. 깨어나요 (톡 3: 인사) ===== */
     await T.sceneCard(tr('깨어나요'), () => {
       scene('sb_bg_bedroom_v2'); amb('birds_chirp_2');
-      put(T, candle, 240, FL, { look: 'lit' });
+      lightCandle();
       put(T, bed, 500, FL + 6);
       put(T, pr, bed.x - 24, bed.y + BED_TOP, { look: 'lie', to: 'left' });
       put(T, prince, 660, FL, { look: 'kneel', to: 'left' });

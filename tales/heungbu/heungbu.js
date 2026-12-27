@@ -423,6 +423,8 @@
     await T.ask('흥부를 톡! 눌러서 인사해요.', () => T.tap(live(heung), { prompt: '흥부를 톡! 인사해요.' }));
     heung.hop(34, 400); sfx('pop'); T.pop(heung.x + 80, heung.y - 390, '안녕!'); falling('petal', 4, 22, { loop: false });
     await say('흥부는 활짝 웃으며 인사했어요.');
+    await say('흥부네 집은 작고 낡았지만, 아이들 웃음소리가 까르르 넘쳤지요.');
+    await say('놀부네 집은 크고 으리으리했지만, 놀부는 늘 흥, 하고 콧방귀만 뀌었어요.');
 
     /* 2. 형 집 */
     await T.sceneCard('형의 집', () => {
@@ -433,6 +435,7 @@
     see([h2, wife2], null, 0);   // 세로: 흥부와 형수(부엌문 앞)
     sfx('stomach_growl', .6);
     await say('흥부는 배가 고파서 형 집으로 밥을 얻으러 갔어요.');
+    await say('배에서 꼬르륵꼬르륵 소리가 났어요. "형수님, 밥 한 술만 주세요."');
     sfx('comic_brass', .6); // 심술쟁이 형수
     see([wife2], [h2], 900);   // 화난 형수
     await say('형수는 화가 난 얼굴로 말했어요. "밥이 어디 있어요! 저리 가요!"');
@@ -442,6 +445,7 @@
     see([h2], [wife2], 900);   // 볼에 밥알이 붙은 흥부
     await say('형수가 주걱을 휘두르자 흥부 볼에 밥알이 붙었어요. 흥부는 그 밥알을 맛있게 먹었어요.');
     await say('흥부는 웃으며 말했어요. "괜찮아요. 밥알도 맛있어요!"');
+    await say('흥부는 터벅터벅, 빈손으로 집에 돌아갔어요.');
     daeg(); // 빈손으로 돌아가는 흥부 — 대금
     await Promise.all([h2.move(fx(120), GROUND, 900), see([[20, 220]], null, 900, { skip: [h2] })]);   // 세로: 왼쪽으로 걸어 나가는 흥부를 따라간다
 
@@ -469,6 +473,7 @@
     await cut('fall', 'pop', 3200);
     await T.sceneCard('마당', () => { scene('yard', 500); });
     const hc = spr('heung_catch', 380, 340), fallen = spr('chick_fall', 560, 120, 470); /* 떨어진 채 마당 바닥에 누워 있다 */
+    await say('"아이고, 아프겠다!" 흥부는 아기 제비를 두 손으로 살포시 감쌌어요.');
     see([hc, fallen], null, 0);   // 세로: 흥부와 바닥의 아기 제비
     fallen.hop(10, 300); T.pop(fallen.x, fallen.y - 140, '아야!');
     const shiver = setInterval(() => fallen.hop(5, 220), 800); /* 다리를 다쳐서 바들바들 */
@@ -484,6 +489,7 @@
     see([fly], null, 0);   // 세로: 떠나는 제비
     sfx('harp_gliss', .5); // 시간이 흘러 가을
     await say('가을이 되자 제비 가족은 따뜻한 남쪽 나라로 떠났어요.');
+    await say('"잘 가, 내년에 또 보자!" 흥부는 손을 흔들흔들 흔들었어요.');
     await fly.move(1150, 240, 1400, 'ease-in');
     daeg(); // 제비가 떠난 가을 하늘 — 대금
     await cut('south', 'pop', 3200);
@@ -496,12 +502,14 @@
     await sw.move(fx(380), 280, 1300, 'ease-out'); /* 날아와서 머문다 */
     sfx('harp_gliss', .5); // 시간이 흘러 봄
     await say('봄이 되자 제비가 돌아와서 박씨 하나를 떨어뜨렸어요.');
+    await say('박씨가 흥부 손바닥에 또르르 굴러떨어졌어요.');
     await cut('seedback', 'pop', 3200);
     const seed = spr('seed', 380, 70, 280); seed.place(sw.x, 280);
     await seed.move(fx(560), 470, 600, 'ease-in'); sfx('ding'); sw.hop(16, 300); elfx('el_swallow_chirp', .6); /* 박씨를 준 제비 짹짹 */ falling('petal', 2, 22, { loop: false });
     sw.move(1150, 160, 1600, 'ease-in'); /* 박씨를 주고 날아간다 */
     see([hp], [[520, 600]], 900);   // 세로: 박씨를 심는 흥부
     await say('흥부는 박씨를 마당에 심었어요.');
+    await say('흥부는 날마다 물을 졸졸 주고, 흙을 토닥토닥 다독였지요.');
     for (let i = 1; i <= 3; i++) { /* 저절로 물을 줘요 (2026-10-20 톡 조작 정리) */
       hp.hop(14, 260); sfx('pop'); T.pop(hp.x - 60, hp.y - 280, ['쑥!', '쑥쑥!', '쑥쑥쑥!'][i - 1]); await sleep(600);
     }
@@ -554,6 +562,7 @@
     see([nol], [nw], 0);   // 세로: 놀부(형수도 들어가면 함께)
     sfx('comic_brass', .6); // 욕심쟁이 놀부
     await say('소문을 들은 놀부는 배가 아팠어요. "나도 부자가 될 거야!"');
+    await say('"여보, 제비부터 찾아요!" 형수도 눈을 반짝반짝 빛냈어요.');
     /* 대사와 함께: 처마 끝 제비집(배경 x≈890, y≈225) 밑으로 가서 흔들고, 아기 제비가 거기서 떨어진다(대사 뒤에 흔들던 것, 2026-11-02 싱크 점검) */
     const chick2 = spr('chick_fall', 880, 120, 250); chick2.place(NOL_NEST.chickX, NOL_NEST.chickY); chick2.show(false);
     await Promise.all([say('놀부는 제비집을 마구 흔들었어요. 아기 제비가 떨어졌어요!'), (async () => {
@@ -568,6 +577,7 @@
     await chick2.move(NOL_NEST.wrapX, NOL_NEST.wrapY, 500, 'ease-out'); sfx('ding'); chick2.hop(12, 260);
     setTimeout(() => { chick2.set('swallow_fly', 100); chick2.move(1150, 150, 1400, 'ease-in'); }, 3600);
     await say('놀부는 서둘러 천을 칭칭 감아 주었어요. "자, 이제 박씨를 가져와라!" 제비는 다치지 않고 날아갔어요.');
+    await say('그 뒤 놀부도 박씨를 얻어 자기 집 마당에 심었어요.');
     await T.sceneCard('놀부네 마당', () => { scene('nolyard', 560); });
     const ns = spr('nol_saw', 340, 290), ng = [0, 1, 2].map(i => spr('gourd', cl(620, i, 100), 140));
     see([[578, 862]], [ns], 0);   // 세로: 박 세 통(620·720·820), 놀부는 들어가는 만큼
@@ -589,6 +599,7 @@
     await cutSay('mud2', 'sad_trombone', '콸콸콸! 박에서 흙탕물이 쏟아져서 놀부가 흠뻑 젖었어요.'); // 욕심쟁이 놀부가 흠뻑
     await autoOpen(ng[1]);
     await cutSay('dokkaebi', 'surprise_sting', '이번에는 방망이를 든 도깨비가 쑥 나왔어요. "이 욕심쟁이야!" 도깨비는 놀부를 놀라게 하고 사라졌어요.');
+    await say('놀부는 덜덜 떨면서도 세 번째 박을 탔어요.');
     await autoOpen(ng[2]);
     wig('pine', 6, 600); // 와르르: 만화 소리
     { const c = cut('collapse', 'fall_crash'); ruin(); await say('와르르! 놀부의 집이 무너졌어요. 다행히 아무도 다치지 않았어요.'); await c; }
@@ -599,11 +610,13 @@
     ns2.set('nol_mud', 290); /* 흙투성이로 찾아온다(놀부네 마당의 흙탕물 자세·같은 크기 290), 고개 숙일 때 nol_shy 로(2026-11-02 싱크 점검) */
     see([ns2], [hg], 0);   // 세로: 찾아온 놀부(오른쪽)와 흥부
     await say('놀부는 흙투성이가 되어 흥부네 집을 찾아왔어요.');
+    await say('놀부는 머리를 긁적긁적, 발끝만 내려다보았어요.');
     ns2.set('nol_shy', 320);
     await say('놀부가 고개를 숙였어요. "동생아, 내가 잘못했다. 욕심을 부려서 미안하구나."');
     ns2.hop(10, 400);
     see([ns2], [hg], 900);   // 말하는 흥부와 듣는 놀부 한 화면(둘 폭 513 이 보이는 폭보다 조금 넓어 흥부 내민 손끝만 화면 끝에 닿는다. 흥부를 '꼭'으로 하면 아내 쪽으로 밀려 놀부가 빠진다)
     await say('흥부가 활짝 웃으며 말했어요. "형님, 괜찮아요. 우리 함께 살아요!"');
+    await say('놀부는 눈물이 핑 돌아 소매로 슥슥 닦았어요.');
     const bags = [0, 1, 2].map(i => spr('rice', cl(460, i, 80), 100, 500));
     see([[413, 667]], [ns2], 900);   // 세로: 쌀자루 세 개(460·540·620)와 받을 놀부
     for (let i = 0; i < 3; i++) {

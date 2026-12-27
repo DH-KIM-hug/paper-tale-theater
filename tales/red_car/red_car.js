@@ -966,6 +966,7 @@
     await T.curtain(true);
     intro.go(); // 시작 음악 (놀이)
     await say(S.L0);
+    await say('부릉부릉! 이현이는 날마다 자동차를 씽씽 굴리며 놀았어요.');
     see([[spots[0] - 60, spots[2] + 60]], null, 900);   // 세로: 고를 장난감 셋이 다 보이게
     await sleep(300);
     [red, block, duck].forEach(a => bob(a.pos));
@@ -1010,6 +1011,7 @@
     await say(S.L3);
     kid.look('point', 'right'); kid.hop(8, 300);
     await say(S.L4);
+    await say('나비가 팔랑팔랑 날아가자, 이현이는 폴짝폴짝 따라갔어요.');
     await sleep(1000);   // 나비가 저절로 날아가기 전 잠깐 쉼
     sfx('swish', .4); T.pop(bfly.x, bfly.y - 50, tr('팔랑팔랑'));
     const bflyGo = bfly.move(1150, 120, 2800, 'ease-in');
@@ -1045,6 +1047,7 @@
     const l8 = say(S.L8);
     const zoom = T.camTo(DROP, 470, 1 / S_TOY, 4000);
     await Promise.all([l8, zoom]);
+    await say('작은 바퀴가 덜덜 떨렸지만, 씩씩하게 데굴데굴 굴러갔어요.');
     { const g = LAYERS.grass_front[LAYERS.grass_front.length - 1]; g.move(g.x, g.y + 40, 400); }   // 줌이 끝나면 앞 풀이 내려가 자동차가 다 보인다
     red.look('run', 'right');   // 용기 있게 출발: 지친 얼굴 → 달리는 얼굴
     await sleep(1500);
@@ -1067,6 +1070,7 @@
     setTimeout(() => { T.pop(700, 250, tr('부릉부릉!')); cue('harp_gliss', .6) || sparkleSfx(T); pop3();   // 아치를 지나는 순간: 깃발·단추 꽃·링 탑이 차례로 톡톡
       if (!P()) T.camTo(700, 300, 1.12, 900).then(() => T.camTo(500, 280, 1, 1400)); }, 2700);
     await Promise.all([drive(red, 1150, FL, DRIVE), l9]);
+    await say('끼이익, 장난감 세상의 커다란 문이 열렸어요.');
     stopR3();
     await sleep(SCENE_END);
 
@@ -1086,6 +1090,7 @@
     stopR4();
     await say(S.L11);
     thiefA.look('hands'); thiefB.look('hands'); thiefA.hop(12, 320); thiefB.hop(12, 320); sfx('squeak', .5);
+    await say('도둑 장난감들이 깜짝 놀라 두 손을 번쩍 들었어요.');
     T.pop(police.x, FL - 150, tr('씽씽!'));
     await sleep(500);
     put(T, red, -120, FL, { look: 'run' });
@@ -1159,6 +1164,7 @@
     stopFire();   // 불이 다 꺼지면 타닥 소리도 멈춘다
     fire.look('run');
     await Promise.all(smokes);
+    await say('쉭쉭, 치익! 불꽃이 하나, 둘, 셋, 모두 꺼졌어요.');
     put(T, police, -200, FL, { look: 'run' }); put(T, red, -120, FL, { look: 'run' });
     const stopR5 = rattle(.25, 1200);
     see([[330 - LEN.red / 2, 330 + LEN.red / 2], fire], null, 2800, { at: [[police, 150], [red, 330]], z: 1.12 });   // 세로: 말하는 빨간 차와 듣는 소방차
@@ -1228,6 +1234,7 @@
     const E6 = chain(640, ['amb', 'red', 'police', 'fire'], 12);
     await Promise.all([drive(police, E6.police, FL, 4200, 'ease-out'), drive(red, E6.red, FL, 4200, 'ease-out'), drive(fire, E6.fire, FL, 4200, 'ease-out'), drive(amb, E6.amb, FL, 4200, 'ease-out'), l27]);
     stopR6c();
+    await say('병원을 떠난 친구 넷은 긴 길로 나왔어요.');
     await sleep(SCENE_END);
 
     /* 7·9장 긴 길: 뒤 기찻길 위로 장난감 기차가 천천히 지나가고(40초에 화면 한 번), 위에는 깃발 줄 두 장이 살랑 */
@@ -1262,6 +1269,7 @@
     track([red, police, fire, amb], 5000, { end: [red], endWant: [police] });
     await Promise.all([drive(red, C7.red + 110, FL, 5000, 'ease-out'), drive(police, C7.police + 110, FL, 5000, 'ease-out'), drive(fire, C7.fire + 110, FL, 5000, 'ease-out'), drive(amb, C7.amb + 110, FL, 5000, 'ease-out'), l29]);
     stopR7b();
+    await say('친구 넷은 씽씽, 바람을 가르며 신나게 달렸어요.');
     await sleep(SCENE_END);
 
     /* ===== 8. 에구구, 지쳤어요 (톡 2 — 고리) ===== */
@@ -1282,6 +1290,7 @@
     await l30;
     red.hop(4, 300); await say(S.L31);
     await say(S.L32);
+    await say('빨간 자동차는 헉헉, 엔진이 식어 축 늘어졌어요.');
     [police, fire, amb].forEach((c, i) => setTimeout(() => c.wiggle(2, 700), i * 300));
     const l33 = say(S.L33);
     put(T, tow, -300, LANE_T, { look: 'run' });
@@ -1307,6 +1316,7 @@
     T.pop(tow.x, FL - 170, tr('영차!')); setTimeout(() => T.pop(tow.x, FL - 170, tr('영차!')), 1100);
     await Promise.all([tow.move(tow.x + 60, tow.y, 3200, 'ease-in-out'), hook.move(hook.x + 60, hook.y, 3200, 'ease-in-out'), red.move(red.x + 60, red.y, 3200, 'ease-in-out'), l37]);
     await sleep(SCENE_END);
+    await say('"고마워, 견인차야! 이제 다시 갈 수 있어!"');
 
     /* ===== 9. 기차처럼 한 줄로 (배움 놀이 2: 맨 앞은 누구?) ===== */
     const MID3 = ['police', 'fire', 'amb'].sort(() => Math.random() - .5), ORD9 = ['tow', 'red', ...MID3];   // 줄 순서: 견인차·빨간 차는 고정, 나머지 셋은 매번 섞는다(10장도 같은 순서)
@@ -1393,6 +1403,7 @@
     T.confetti(); finaleMusic();
     for (let i = 0; i < 3; i++) await Promise.all([kid.hop(30, 480), ...CARS.map(c => c.hop(30, 480))]);
     await say(S.L44);
+    await say('자동차 친구들도 빵빵! 부릉부릉! 신이 나서 소리쳤어요.');
     await say(S.L45);
     T.pop(kid.x + -90, FL - 250, tr('빵빵!')); T.pop(kid.x + 90, FL - 250, tr('부릉부릉!'));
     elfx('el_toy_horn', .8); setTimeout(() => elfx('car_drive', .45), 700); // 빵빵(장난감 경적 녹음) · 부릉부릉

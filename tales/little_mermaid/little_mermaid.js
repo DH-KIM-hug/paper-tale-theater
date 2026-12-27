@@ -30,7 +30,7 @@
   const HT = { mer_swim: 205, mer_garden: 168, mer_peek: 140, mer_hide: 145, mer_hold: 130, mer_worry: 205, mer_resolve: 205, mer_sit_tail: 190,
     mer_stand: 205, mer_wobble_a: 205, mer_wobble_b: 205, mer_dance: 205, mer_sad: 205, mer_shake: 205, mer_throw: 210, mer_bubble: 260,
     sisters_long: 240, sisters_short: 130, king: 228, granny_talk: 230, granny_hand: 230,
-    prince_stand: 200, prince_float: 85, prince_lie: 82, prince_wake: 140, prince_dance: 200, prince_sleep: 130,
+    prince_stand: 200, prince_float: 85, prince_lie: 90, prince_wake: 155, prince_dance: 200, prince_sleep: 130,
     witch_stand: 235, witch_hand: 235, lady_stand: 208, lady_wed: 208, lady_sleep: 150, gull: 60, fish_a: 36, fish_b: 36, fish_c: 36 };
   /* 그림이 보는 쪽 ('left' | 'right' | 'front') */
   const NAT = { mer_swim: 'left', mer_garden: 'left', mer_peek: 'left', mer_hide: 'right', mer_hold: 'left', mer_worry: 'left', mer_resolve: 'left',
@@ -229,7 +229,7 @@
   const WY = 482;   /* 마녀 동굴: 마녀 발 (조개 문 앞 모래, 뒤쪽이라 원근 0.66배) */
   const SY = 404;   /* 계단 장면: 맨 윗단 위 (기둥 밑) */
   const GF = 514;   /* 정원 바닥 (화면 아래 가장자리에 발이 잘리지 않게) */
-  const SC = { steps: 0.8, garden: 1.2, deck: 1.5, witch: 0.66 };   /* 장면별 인물 확대 (모든 자세에 같은 배율, §4-1) */
+  const SC = { steps: 1.02, garden: 1.2, deck: 1.5, witch: 0.66 };   /* 장면별 인물 확대 (모든 자세에 같은 배율, §4-1) */
 
   /* 배우: 자세 그림 여러 장 중 하나만 보인다. poses = { 이름: 그림 } 또는 { 이름: [그림, 높이] }
      그림 파일이 없으면 자리표시. a.look(자세, 방향) — 그림이 보는 쪽과 원하는 쪽이 다르면 뒤집는다 (앞모습은 뒤집지 않는다) */
@@ -596,7 +596,7 @@
       { const say0 = T.say; T.say = function (...a) { rLine++; if (P()) { const f = (RLINE[sn] || {})[rLine]; if (f) try { f(); } catch (e) { /* 무시 */ } } return say0.apply(this, a); }; }
       const refront = () => { front(...frontList); };
       const NAMES = { mer, sisters, king, granny, prince, witch, lady };
-      const SCN = { 6: { witch: .66 }, 7: { _: .8 }, 8: { _: 1.2 }, 9: { _: 1.5 } };
+      const SCN = { 6: { witch: .66 }, 7: { _: SC.steps }, 8: { _: 1.2 }, 9: { _: 1.5 } };
       /* 대본 좌표는 놀이판과 바닥선·수면선이 달라서, 장면마다 놀이판 자리로 맞춘다 */
       const place = (nm, x, y) => {
         const sc = SCN[sn]; let s = sc ? (sc[nm] != null ? sc[nm] : (sc._ != null ? sc._ : 1)) : 1;
@@ -860,6 +860,7 @@
     await say('깊고 깊은 바다 밑에 인어 나라가 있었어요.');
     see([king, granny]);   // 세로: 바다 왕님과 할머니 쪽으로
     await say('바다 왕님과 할머니, 여섯 공주가 살았지요.');
+    await say('물고기들이 살랑살랑 헤엄치고, 보글보글 물방울이 올라갔어요.');
     glow(mer, 1200);
     see([mer, [mer.x - 110, mer.x]], [sisters]);   // 다시 막내 인어공주에게
     await say('막내 인어공주는 조용하고 생각이 많았어요.');
@@ -903,6 +904,7 @@
     granny.wiggle(3, 600);
     await say('조심해서 다녀오렴.');
     await say('네, 할머니. 다녀올게요!');
+    await say('인어공주는 꼬리를 살랑살랑 흔들며 위로, 위로 헤엄쳐 올라갔어요.');
     mer.turn('left'); sfx(T, 'bubbles'); bubblesUp(T, mer.x, mer.y - 60, 6, 220);
     await mer.move(mer.x + 40, -220, 2000, 'ease-in'); hide(mer);
     let sky;
@@ -917,6 +919,7 @@
     }, ship.pos);
     ship.pos.animate([{ translate: '0 0' }, { translate: '0 3px' }, { translate: '0 0' }], { duration: 2600, iterations: Infinity });
     await say('커다란 배가 있었어요. 오늘은 왕자님 생일이래요.');
+    await say('배에서는 둥둥 북소리와 하하 웃음소리가 흘러나왔어요.');
     await T.ask('하늘을 톡 눌러 봐요.', () => T.tap(sky, { prompt: '하늘을 톡 눌러 봐요.' }));
     sky.remove();
     const burst = async (f, x, y, h, snd, word) => {
@@ -944,6 +947,7 @@
     })();
     bob(mer, -3, 600, 3); prince.hop(8, 400);   /* 인어공주는 바다에 있으니 배 위로 뛰지 않고 물결에 흔들리기만 한다 */
     await say('펑! 펑! 불꽃이 하늘에 피었어요.');
+    await say('인어공주가 배 위의 왕자님을 보며 속삭였어요.');
     glow(prince, 1200); mer.wiggle(2, 700);
     await say('저 사람이 왕자님이구나.');
     await sleep(300);
@@ -964,6 +968,7 @@
     await sleep(1200); T.shake(); cue('thunder', .5) || sfx(T, 'thud'); ship.wiggle(4, 900);
     await sleep(1100); T.shake(); sfx(T, 'thud'); ship.wiggle(4, 900);
     await stormSay;
+    await say('쏴아쏴아, 파도가 높이 솟고 번쩍 번개가 쳤어요.');
     put(T, prince, ship.x - 120, ship.y + DECK_DY, { look: 'stand', to: 'left' });
     await prince.move(ship.x - 120, WATER - 40, 620, 'ease-in');
     if (cue('whistle_down', .6)) setTimeout(() => AudioFX.sfx('splash_big'), 550); else sfx(T, 'splash_big');
@@ -975,6 +980,7 @@
     rescueSee(HOLD_DX);   // 세로: 헤엄쳐 오는 인어공주와 왕자가 함께 갈 자리
     await Promise.all([say('내가 도와줄게요!'), mer.move(prince.x - HOLD_DX, WATER + 12, 1400)]);
     await Promise.all([say('인어공주는 왕자님의 머리를 물 위로 받쳐 주었어요.'), mer.move(mer.x + 60, mer.y, 2600, 'linear'), prince.move(prince.x + 60, prince.y, 2600, 'linear'), (async () => { glow(mer, 1200); })()]);
+    await say('인어공주는 첨벙첨벙 파도를 헤치고 밤새 헤엄쳤어요.');
     await Promise.all([fadeOut(T, mer, 500), fadeOut(T, prince, 500)]);
     await sleep(200);
 
@@ -999,6 +1005,7 @@
     mer.hop(6, 400);
     see([mer], [prince], 900);   // 세로: 바위 뒤에서 속삭이는 인어공주
     await say('왕자님이 깨어났어요. 다행이에요.');
+    await say('인어공주는 바위 뒤에서 살금살금 바다로 돌아갔어요.');
     await T.anim(mer.pos, [{ translate: '0 0', opacity: 1 }, { translate: '0 40px', opacity: 0 }], 600); hide(mer);
     prince.look('stand', 'right'); sfx(T, 'step_grass');
     await Promise.all([prince.move(1150, 510, 1800), lady.move(1180, 510, 1800)]);
@@ -1016,6 +1023,7 @@
     }, granny.pos);
     mer.hop(6, 400);
     classical('aquarium'); // 바다 밑 궁전 이야기: 생상스 〈동물의 사육제〉 중 수족관 18초
+    await say('궁전으로 돌아온 인어공주는 한숨을 폭폭 쉬었어요.');
     await say('할머니, 사람은 어떻게 살아요?');
     granny.look('hand'); bubblesUp(T, granny.x - 40, granny.y - 200, 3, 120);
     await say('사람은 땅 위에서 살고, 우리는 바다에서 살지.');
@@ -1037,6 +1045,7 @@
     }, cauldron.pos);
     put(T, mer, -150, 520, { look: 'swim', to: 'right' }); sfx(T, 'bubbles'); front(L.coralB);
     await Promise.all([say('인어공주는 소용돌이 너머 바다 마녀를 찾아갔어요.'), mer.move(290, 520, 1800)]);
+    await say('소용돌이가 빙글빙글 돌고, 가마솥이 보글보글 끓고 있었어요.');
     mer.look('worry', 'right');
     elfx('el_tiger_sneak', .5); // 바다 마녀: 살금살금 악당 금관(2026-11-21)
     witch.look('hand');
@@ -1055,6 +1064,7 @@
     sparkle(T, cauldron.x, cauldron.y - 120, 110, 20);
     put(T, potion, cauldron.x + 44, cauldron.y - 150, { look: 'empty' }); fadeIn(potion, 400);
     sleep(600).then(() => { potion.look('full'); glow(potion, 1000); sfx(T, 'sparkle'); });
+    await say('마녀가 가마솥을 휘휘 젓자, 반짝반짝 약이 생겼어요.');
     const pearl = T.el('image', { href: AS + 'mer_pearl.webp', x: -10, y: -10 * 600 / 596, width: 20, height: 20 * 600 / 596, preserveAspectRatio: 'none' }, T.world);   /* 목소리 진주 그림 (2026-10-29) */
     const mx = mer.x + mer.w * .28, my = mer.y - mer.h * .70;
     await T.anim(pearl, [{ transform: `translate(${mx}px,${my}px)` }, { transform: `translate(${mx + 90}px,${my - 120}px)` }], { duration: 500, easing: 'ease-out' });
@@ -1063,6 +1073,7 @@
     sfx(T, 'sparkle'); pearl.remove(); glow(shell, 1200); mer.look('worry', 'right'); mer.wiggle(2, 600);
     if (P()) { await sleep(500); see([mer], [cauldron], 900); }   // 다시 목소리를 잃은 인어공주에게
     await say('인어공주의 목소리가 작은 진주가 되어 마녀의 조개 속으로 쏙 들어갔어요. 이제 인어공주는 말을 할 수 없어요.');
+    await say('인어공주는 약을 가지고 사람들의 궁전으로 헤엄쳐 갔어요.');
     await potion.move(mer.x + 36, mer.y - 120, 700); hide(potion);
     await sleep(300);
 
@@ -1081,6 +1092,7 @@
     await T.anim(mer.pos, [{ opacity: 1 }, { opacity: .1 }], 400);
     mer.look('stand', 'right'); mer.pos.style.opacity = ''; fadeIn(mer, 500); glow(mer, 1400);
     await Promise.all([say('꼬리가 사라지고 다리가 생겼어요! 걸음은 흔들흔들.'), (async () => { await sleep(1800); pop(mer.x, mer.y - 250 * SC.steps, tr('흔들흔들')); await wobbleWalk(T, mer, 540, 1800, SY); })()]);
+    await say('뚜벅뚜벅, 누군가 계단을 내려왔어요. 왕자님이었어요!');
     put(T, prince, 1100, SY, { look: 'stand', to: 'left', s: SC.steps }); sfx(T, 'step_wood');
     see([mer, at(prince, 740)], null, 1300);   // 세로: 인어공주와 내려올 왕자가 설 자리
     await prince.move(740, SY, 1500);
@@ -1105,6 +1117,7 @@
       see([prince], [mer], 0);   // 세로: 먼저 말하는 왕자
     }, prince.pos);
     prince.hop(8, 360);
+    await say('인어공주는 날마다 왕자님과 정원을 사붓사붓 거닐었어요.');
     await say('정원에 바다 친구가 섞였네. 바다에 사는 친구를 찾아봐요.');
     if (P()) { prince.pos.style.opacity = '.35'; mer.pos.style.opacity = '.35'; }
     const ROUNDS = [{ ok: 'fish', opts: ['fish', 'butterfly', 'rabbit'] }, { ok: 'shell', opts: ['shell', 'flower', 'bird'] }, { ok: 'starfish', opts: ['starfish', 'tree', 'dog'] }];
@@ -1167,8 +1180,11 @@
       see([prince, lady], [mer], 0);   // 세로: 마주 보는 왕자와 공주
     }, prince.pos);
     sfx(T, 'bell'); sleep(600).then(() => { sfx(T, 'bell'); petals(T, 8, [60, 150, 260, 880, 960].map(x => vx(x, 510, .5)), 5000); }); prince.hop(10, 360);
+    await say('어느 날, 커다란 배에 꽃이 주렁주렁 걸렸어요.');
+    await say('그 배에 왕자님과 인어공주, 이웃 나라 공주님이 모였어요.');
     lady.hop(8, 360);
     await say('당신이 모래밭에서 저를 구해 준 분이군요!');
+    await say('왕자님은 하얀 집 아가씨를 보고 활짝 웃었어요.');
     mer.wiggle(2, 900);
     await say('왕자님은 이웃 나라 공주님과 결혼했어요.');
     see([mer, prince], [lady], 1200);   // 세로: 말없이 지켜보는 인어공주와 왕자
@@ -1190,6 +1206,7 @@
     }, sisters.pos);
     sfx(T, 'bubbles'); sisters.pos.style.opacity = ''; fadeIn(sisters, 900);
     await Promise.all([say('새벽, 배 옆에 언니들이 올라왔어요. 긴 머리가 짧아졌어요.'), sisters.move(250, WATER + 30, 1200, 'ease-out')]);
+    await say('언니들이 배 위의 인어공주에게 속삭였어요.');
     put(T, dagger, daggerX0(), WATER - 12); fadeIn(dagger, 300);
     sisters.hop(8, 400);
     await say('마녀에게 머리카락을 주고 이 단검을 받았어.', { simultaneous: true });
@@ -1200,6 +1217,7 @@
     dagger.body.style.rotate = '-90deg';   /* 칼집째 세워서(바닥 가운데를 축으로 돌면 가운데가 놓는 점) 두 손 높이에 — 머리·얼굴 위에 가로로 뜨던 것(2026-11-02 싱크 점검) */
     await dagger.move(mer.x + 33, mer.y - mer.h * .13, 900);
     await Promise.all([say('인어공주는 잠든 왕자님과 공주님을 보았어요. 그리고 고개를 저었지요.'), (async () => {
+    await say('인어공주는 왕자님이 행복하기를 마음속으로 조용조용 빌었어요.');
       see([mer, prince, lady], null, 1000); glow(prince, 1400); glow(lady, 1400); await sleep(2200);   // 세로: 인어공주가 바라보는 잠든 둘
       see([mer], [sisters], 1000, { skip: [sisters] }); mer.look('shake'); await mer.wiggle(4, 700); await mer.wiggle(4, 700);
     })()]);
@@ -1227,6 +1245,7 @@
     sfx(T, 'chime_up', () => sfx(T, 'slide_up')); bubblesUp(T, bx, by - 80, 8, 260); sparkle(T, bx, by - 110, 120, 12); sleep(250).then(() => sparkle(T, bx, by - 150, 160, 12, true));   /* 거품 반짝 2배 */
     sleep(1200).then(() => pop(bx + 40, 230, tr('둥실')));
     await Promise.all([say('인어공주는 반짝이는 거품이 되어 하늘로 둥실 올라갔어요.'), mer.move(bx + 40, 90, 3200, 'ease-in-out')]);
+    await say('거품은 햇살을 받아 알록달록 무지개빛으로 빛났어요.');
     fadeOut(T, sisters, 800); await fadeOut(T, mer, 600);
     await sleep(300);
 

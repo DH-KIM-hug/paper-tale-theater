@@ -834,6 +834,7 @@
     await T.curtain(true);
     intro();
     await say(S.L0);
+    await say('파란 하늘에 하얀 구름이 두둥실 떠가고, 풀잎은 살랑살랑 흔들렸어요.');
     see([PEEK.cloudHill], null, 1500);   // 세로: 아이가 바라는 하늘 쪽(구름 속 꼬리)
     await say(S.L1);
     see([kid, SPOTS], null, 1100);       // 세로: 꽃 고르기 — 아이와 꽃이 한 화면에
@@ -858,6 +859,7 @@
     await pickSay;
     kid.hop(10, 320);
     await say(S.L3);
+    await say('다현이는 간식 바구니를 들고 사뿐사뿐 언덕을 올라갔어요.');
     await sleep(SCENE_END);
 
     /* ===== 2. 구름 나라 (재미 톡 1: 구름) — 아이 눈높이, 가까이 ===== */
@@ -873,6 +875,7 @@
       VIEW.cloudland1();   // 세로: 구름 섬의 양(아이는 화면이 넓으면 같이)
     }, kid.pos);
     await say(S.L4);
+    await say('양은 길을 잃어 훌쩍훌쩍 울고 있었어요.');
     baa(.45);
     T.pop(sheep.x, POPY(sheep) - 90, tr('훌쩍…'), '#3E7CB1');
     await say(S.L5);
@@ -911,6 +914,7 @@
     see([[endX - 140 - 71, endX + 80]], [sheepHome], 2500);   // 세로: 함께 걸어가는 둘을 따라 양의 집 쪽으로
     await Promise.all([drive(kid, endX - 140, FL, 2500, 'linear', 5), drive(sheep, endX, FL, 2500, 'linear', 5)]);
     stop3(); await l9;
+    await say('구름 길은 폭신폭신, 걸을 때마다 발밑이 통통 튀었어요.');
     sheep.turn('left'); sheep.hop(18, 400); cue('ding_glock', .8) || sparkleSfx(T); baa(.55, 600);
     await say(S.L10);
     sheep.look('happy', 'right'); await sheep.move(790, FL, 600, 'ease-out');
@@ -929,6 +933,7 @@
     const l12 = say(S.L12);
     await stepTo(kid, 400, 1200);
     await l12;
+    await say('별빛이 반짝반짝, 나뭇잎 사이로 쏟아져 내렸어요.');
     see([kid, deer], [PEEK.tree], 900);   // 세로: 아파하는 사슴과 아이(가시를 뺄 자리)
     await say(S.L13);
     deer.hop(4, 500);
@@ -958,6 +963,7 @@
     await say(S.L15);
     deer.look('relief', 'left'); deer.hop(10, 400);
     await say(S.L16);
+    await say('가시를 뺀 뒤에도, 다현이는 숲에서 사슴 곁에 있었어요.');
     await sleep(SCENE_END);
 
     /* ===== 5. 사슴의 뿔 · 아쉬움 — 같은 세트, 가까이 ===== */
@@ -965,12 +971,14 @@
     await say(S.L17);
     await sleep(500);   // 뿔을 가만히 보는 쉼
     await say(S.L18);
+    await say('사슴은 고개를 끄덕끄덕 인사하고, 사뿐사뿐 숲속으로 돌아갔어요.');
     await sleep(SCENE_END);
 
     /* ===== 6. 무지개 폭포 — 옆에서 넓게. 폭포는 배경 안(PLAN §5) ===== */
     const falls = fallsL;
     await card(tr('무지개 폭포'), () => falls(60, false), kid.pos);
     await say(S.L19M);   // 밤이 지나 아침(폭포 그림은 낮, 뒤 '해가 지고'와 이어지게)
+    await say('쏴아아, 커다란 폭포 소리가 들려왔어요.');
     see([[179, 321]], [horse], 800);
     await stepTo(kid, 250, 800);
     put(T, basket, kid.x + 85, FL, { look: 'a' }); fadeIn(basket, 400); T.world.appendChild(FG.grass_flowers.pos);
@@ -979,6 +987,7 @@
        첫 문장은 말을 다 넣고 무지개를 되도록(폰 세로는 무지개 오른쪽 끝이 조금 잘림, 아이는 화면 밖), 둘째 문장 '말 한 마리가 서 있어요'(녹음 2.7초)에 맞춰 아이·말로 */
     see(...waterfallFirst(), 1600); setTimeout(() => see([kid, horse], null, 1600), 2300);
     await l19;
+    await say('물방울이 반짝반짝 튀고, 무지개는 알록달록 빛났지요.');
     horse.hop(6, 500); cue('stomach_growl', .6); T.pop(horse.x - 20, POPY(horse) - 40, tr('꼬르륵…'));
     await say(S.L20);
     await say(S.L21);
@@ -999,6 +1008,7 @@
     await say(S.L24);
     kid.look('sad', 'right');
     await say(S.L25);
+    await say('말은 히힝 인사하고, 다그닥다그닥 무지개 너머로 달려갔어요.');
     see([[700, 960]], null, 1400);   // 세로: 폭포 쪽(물보라 속에 숨은 유니콘)으로 갔다가(1.4초) 잠깐 본다
     await sleep(P ? 1900 : 600);
     see([kid], [horse], 1200);
@@ -1013,6 +1023,7 @@
     }, kid.pos);
     await sleep(1500);   // 조용한 빈 길(장면 박자)
     await say(S.L26);
+    await say('바람만 휘이잉, 마른 나뭇가지를 흔들고 지나갔어요.');
     await sleep(400);
     await say(S.L27);
     await sleep(400);
@@ -1020,6 +1031,7 @@
     see([[364, 496]], null, 3000);   // 세로: 터벅터벅 걷는 아이를 따라
     await drive(kid, 430, FL, 3000, 'linear', 2);       // 지친 걸음 110px/초(최대 3초)
     stop8(); await l28;
+    await say('다리는 무겁고, 눈은 자꾸 깜빡깜빡 감겼어요.');
     await sleep(SCENE_END + 500);
 
     /* ===== 9. 사박사박 — 아이 눈높이, 길모퉁이 ===== */
@@ -1035,6 +1047,7 @@
     see([[434, 566], [607, 900]], null, 1000);   // 세로: 아이가 걸어갈 자리와 뒤에서 나올 유니콘 자리(덤불 왼쪽)·'사박' 글자
     await drive(kid, 500, FL, 1000, 'linear', 2);
     stop9(); await l29;
+    await say('사박, 사박. 조용한 발소리가 점점 가까워졌어요.');
     await sleep(300);
     vo('steps');   // 녹음 한 조각에 '사박…' 세 번(0.2·1.6·3.0초) — 말풍선을 거기에 맞춘다(옛: 조각을 세 번 틀어 아홉 번)
     for (let i = 0; i < 3; i++) { T.pop(830, FL - 345, tr('사박, 사박')); await sleep(i < 2 ? 1400 : 1200); }
@@ -1069,8 +1082,10 @@
     await say(S.L31);
     await say(S.L32);
     await say(S.L33);
+    await say('양에게도, 사슴에게도, 말에게도 말이야.');
     kid.hop(18, 420); sfx('tada', .4);
     await say(S.L34);
+    await say('다현이의 눈이 반짝반짝 빛났어요. 가슴이 콩닥콩닥 뛰었지요.');
     hitBox(T, uni, H(260), H(300));
     bob(uni.pos);
     await T.ask(S.L35, () => T.tap(uni.hit, { prompt: S.L35 }));

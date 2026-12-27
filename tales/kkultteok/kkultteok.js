@@ -398,6 +398,14 @@
     /* 말하는 인물 얼굴(세로 휴대폰 대사 상자). dark = 아기 먹구름. 세로(2026-12-08): 배역 대사가 시작될 때 그 인물이 화면 밖이면 시점을 옮긴다(speakSee). 가로는 아무것도 안 한다 */
     T.faces({ nuna: () => (speakSee(nuna), nuna), oppa: () => (speakSee(oppa), oppa), agi: () => (speakSee(agi), agi), dark: () => (speakSee(baby), baby) });
     const allHide = () => [nuna, oppa, agi, dog, baby].forEach(hide);
+    // 가로 화면에서 두 줄 자막 아래로 먹구름의 얼굴과 누를 곳이 보이게 한다.
+    function stormClouds() {
+      const big = one(T, 'dark_bump', 150);
+      put(T, big, 760, 295);
+      put(T, baby, 420, 255, { look: 'up', to: 'right' });
+      return big;
+    }
+    const bumpCloud = ms => baby.move(620, 275, ms, 'ease-in');
 
     /* ================= 읽어 주기 (docs/READ_MODE.md): read_script_el.json 의 동사 → 아래 놀이판 연출을 누르기 없이 감싼 얇은 함수 =================
        장면 차리기(set)는 놀이판 그 장면의 자리·자세·소품을 그대로 놓는다. 같은 배경이 두 번 나오면(길·단추 방) 나온 차례로 구분.
@@ -503,8 +511,7 @@
         put(T, nuna, 680, G, { look: 'lookup', to: 'left' }); put(T, oppa, 800, G, { look: 'lookup', to: 'left' });
       },
       '12_storm'() {
-        const big = one(T, 'dark_bump', 150); put(T, big, 760, 210);
-        put(T, baby, 420, 170, { look: 'up', to: 'right' });
+        stormClouds();
         put(T, nuna, 380, G, { look: 'lookup', to: 'right' }); put(T, oppa, 470, G, { look: 'lookup', to: 'right' });
         put(T, agi, 550, G, { look: 'lookup', to: 'right' }); put(T, dog, 680, G, { look: 'wag', to: 'left' });
         startRain(0, 1000, -20, 14);
@@ -722,7 +729,7 @@
       },
       storm(verb) {
         if (verb === 'bump') {
-          rSee([at(baby, 620), [649, 871]], null, 900, { skip: [baby] }); baby.move(620, 190, 900, 'ease-in'); const my = live();
+          rSee([at(baby, 620), [649, 871]], null, 900, { skip: [baby] }); bumpCloud(900); const my = live();
           setTimeout(() => { if (my()) { T.shake(); AudioFX.sfx('bonk') || popSfx(T); morph(baby, 'sorry'); } }, 900);
           return;
         }
@@ -853,6 +860,7 @@
       if (first) intro.go(); // 시작 음악 (놀이)
       await say('해가 쨍쨍한 날, 다현이와 이현이와 은우는 꿀떡이랑 산책을 나가요.');
       await say('하늘에 구름이 둥실둥실.');
+      await say('햇살은 따끈따끈, 바람은 살랑살랑 기분 좋은 날이에요.');
       nuna.look('point'); oppa.look('lookup'); agi.look('lookup');
       await say('"구름은 어디서 올까?"');
       see([dog], [agi], 900);   // 세로: 킁킁 하는 꿀떡이
@@ -874,6 +882,7 @@
       });
       trail.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -72 }], { duration: 1200, iterations: Infinity });
       await say('킁킁킁! 꿀떡이가 무슨 냄새를 맡았어요.');
+      await say('꿀떡이 꼬리가 살랑살랑, 귀가 쫑긋!');
       await sleep(600); // 저절로 (2026-10-20 톡 조작 정리)
       popSfx(T); dog.look('run', 'right');
       // 냄새 길을 따라 언덕 위까지 달려가 멈추고, 뒤돌아 꼬리를 흔들며 기다린다 (사라지지 않는다)
@@ -911,6 +920,7 @@
       await say('언덕 너머에 커다란 굴뚝 하나.');
       amb('steam_hiss', { vol: .25, dur: 3 }); // 김 폴폴
       await say('굴뚝에서 하얀 김이 폴폴.');
+      await say('아이들은 눈을 동그랗게 뜨고 굴뚝을 올려다봐요.');
       const outs = [];
       const puffUp = i => {
         T.pop(C0[0] + 70, C0[1] + 60, tr(['폴폴', '뭉게', '퐁!'][i - 1]));
@@ -947,6 +957,7 @@
         kids[i].look('jump'); kids[i].hop(16, 320); await sleep(500); kids[i].look('lookup');
       }
       await morphLine;
+      await say('꿀떡이는 구름을 보고 멍멍! 짖었어요.');
       await sleep(900);
     });
     /* --- 4. 커다란 문 --- */
@@ -980,6 +991,7 @@
       see([[DX - 110, DX + 70]], [agi], 1500, { skip: [...kids, dog] });   // 세로: 아이들이 들어가는 문
       const inn = Promise.all([enter(dog, DX - 10, 0), ...kids.map((k, i) => enter(k, DX - 25 + i * 22, 900 + i * 450))]);
       await say('아이들은 살금살금 따라 들어가요.');
+      await say('안에서 쿵덕쿵덕, 신기한 소리가 들려와요.');
       await inn;
     });
     /* --- 5. 물방울과 바람 --- */
@@ -999,6 +1011,7 @@
       first.body.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(8px)' }, { transform: 'translateY(0)' }], { duration: 900, iterations: Infinity, easing: 'ease-in-out' });
       amb('water_drip', { vol: .25, dur: 3 }); // 물방울 똑똑
       await say('기다란 벨트 위로 물방울이 똑, 똑, 똑.');
+      await say('물방울들이 벨트를 따라 또르르, 또르르 굴러가요.');
       const fall = (d, x) => d.pos.animate([{ transform: `translate(${x}px,${d.y}px) scale(${d.flip * d.scale},${d.scale})` }, { transform: `translate(${x}px,${BY}px) scale(${d.flip * d.scale},${d.scale})` }], { duration: 500, easing: 'ease-in', fill: 'forwards' });
       const dropStep = i => {
         let d = first;
@@ -1010,6 +1023,7 @@
       await T.ask('물방울을 톡!', () => T.tap(hitC(DX0, FY + 62 - DH / 2, 80), { prompt: '물방울을 톡!' })); // 한 번 누르면 나머지는 저절로 (2026-10-20)
       for (let i = 1; i <= 3; i++) { dropStep(i); await sleep(500); }
       await say('이현이가 물방울에 손을 살짝 대 봐요.');
+      await say('"앗, 차가워! 진짜 물방울이야!"');
       oppa.hop(8, 260); T.pop(oppa.x + 40, oppa.y - 340, tr('앗, 차가워!'), '#4A90D9');
       await sleep(700);
       // 바람: 나팔을 톡톡톡 → 구름이 세 단계로 커진다
@@ -1068,6 +1082,7 @@
       await say('퐁! 토끼 구름. 퐁! 고래 구름.');
       see([[HOLES[2][0] - 70, HOLES[2][0] + 70]], [[HOLES[1][0] - 76, HOLES[1][0] + 76], agi], 1000);   // 세로: 강아지 구름 쪽으로(꿀떡이·셋째까지)
       await say('퐁! 이번엔 강아지 구름.');
+      await say('토끼 구름은 깡충, 고래 구름은 출렁, 강아지 구름은 멍멍!');
       // 강아지 구름이 벨트에서 바닥으로 사뿐 내려와 꿀떡이 쪽을 보고, 꿀떡이가 다가가 코끝을 맞댄다 (2026-11-02 싱크: 벨트 위 구름과 바닥의 개가 멀리 떨어져 있었음)
       const dcl = shapes[2], DCX = 560, DCY = G - 8, dcw = 110 * (ASP.cloud_dog || 1.2);
       dcl.flip = -1; dcl.place(dcl.x, dcl.y);   // 그림은 왼쪽을 본다 → 뒤집어 오른쪽(꿀떡이 쪽)을 보게
@@ -1111,6 +1126,7 @@
       await up.finished.catch(() => {}); hide(dc);
       popSfx(T); T.pop(FLX, 120, tr('퐁!'));
       await say('퐁! 하늘로 나갔어요.');
+      await say('아이들은 짝짝짝, 손뼉을 쳤어요.');
     });
     /* --- 8. 먹구름 방 --- */
     S(async () => {
@@ -1166,6 +1182,7 @@
       await see([baby], [dog], 1200);   // 세로: 종 쪽에서 구석의 아기 먹구름 쪽으로. 아이 셋이 붙어 서 있어 폰 세로 폭으로는 누구도 반만 걸리지 않는 자리가 없다 → 가장 덜 걸리는 자리(첫째 몸 끝이 조금 잘리고 둘째는 화면 밖)
       await say('구석에 아기 먹구름 하나가 혼자 웅크리고 있어요.');
       await say('"나는 안 나갈래. 다들 비를 싫어하잖아."');
+      await say('아기 먹구름 눈에서 눈물이 또르르.');
       /* 마음 카드: 가로는 330·670 그대로. 세로는 지금 보이는 화면(아기 먹구름 쪽) 가운데에서 양옆으로 — 두 장이 다 화면 안에 */
       const cv = camAim(), cOff = P() ? Math.min(170, T.viewWidth() / cv.z * .24) : 170, cC = P() ? cv.c : 500;
       const cSad = feelCard(cC - cOff, 140, 'sad', '슬퍼요'), cHappy = feelCard(cC + cOff, 140, 'happy', '기뻐요');
@@ -1194,6 +1211,7 @@
       };
       await sleep(400); // 저절로 (2026-10-20 톡 조작 정리)
       for (let i = 1; i <= 3; i++) { petStep(i); await sleep(600); }
+      await say('토닥토닥, 쓰담쓰담. 아기 먹구름이 조금씩 고개를 들어요.');
       see([nuna], [baby], 900);   // 세로: 말하는 첫째
       nuna.look('splash', 'left'); nuna.hop(18, 360);
       await say('"비 좋아! 장화 신고 첨벙첨벙!"');
@@ -1240,8 +1258,7 @@
       let big;
       await T.sceneCard('', () => {
         scene('12_storm', 520);
-        big = one(T, 'dark_bump', 150); put(T, big, 760, 210);
-        put(T, baby, 420, 170, { look: 'up', to: 'right' });
+        big = stormClouds();
         put(T, nuna, 380, G, { look: 'lookup', to: 'right' });
         put(T, oppa, 470, G, { look: 'lookup', to: 'right' });
         put(T, agi, 550, G, { look: 'lookup', to: 'right' });
@@ -1252,9 +1269,9 @@
       /* 2026-11-24 흐름 수정: 아기 먹구름이 큰 먹구름 곁으로 다가오면 아이가 아기 먹구름을 톡 → 쿵 → 번쩍 → 천둥 → 아이들이 껴안기까지 저절로.
          예전에는 부딪힌 뒤 번개 그림이 나와서 번개를 누를 때까지 번쩍임과 천둥이 기다렸다 */
       see([at(baby, 540)], [big], 900, { skip: [baby] });   // 세로: 큰 먹구름 곁으로 오는 아기 먹구름(누를 대상). 2026-12-09 재점검: 큰 먹구름까지 '꼭'이면 첫째가 반만 걸려서 큰 먹구름은 '되도록'
-      await baby.move(540, 185, 900, 'ease-out');
+      await baby.move(540, 270, 900, 'ease-out');
       await T.ask('아기 먹구름을 톡!', () => T.tap(baby.pos, { prompt: '아기 먹구름을 톡!' }));
-      await baby.move(620, 190, 380, 'ease-in'); T.shake(); AudioFX.sfx('bonk') || popSfx(T); morph(baby, 'sorry'); T.pop(690, 120, tr('쿵!'));
+      await bumpCloud(380); T.shake(); AudioFX.sfx('bonk') || popSfx(T); morph(baby, 'sorry'); T.pop(690, 205, tr('쿵!'));
       await say('하늘에서 아기 먹구름이 큰 먹구름과 쿵!');
       const fl = el('rect', { x: -40, y: -24, width: 1080, height: 620, fill: '#fff', opacity: 0 }, T.fx);
       fl.animate([{ opacity: 0 }, { opacity: .85 }, { opacity: 0 }, { opacity: .5 }, { opacity: 0 }], { duration: 700 }).onfinish = () => fl.remove();
@@ -1267,6 +1284,7 @@
       see([nuna, oppa], [dog], 0);   // 세로: 껴안은 아이들(컷 뒤라 바로)
       await say('"으악!" 아이들은 서로 꼭 껴안아요.');
       await say('"미안, 미안! 인사한 거야!"');
+      await say('아이들은 휴우, 가슴을 쓸어내리고 까르르 웃었어요.');
       see([dog], [oppa], 900);   // 세로: 꼬리 흔드는 꿀떡이
       dog.wiggle && dog.wiggle(8, 700);
       await say('꿀떡이는 꼬리를 살랑살랑 흔들어요.');
@@ -1304,6 +1322,7 @@
       see([agi], [oppa], 600);   // 세로: 제일 높이 뛰는 셋째
       agi.hop(46, 520); ring(agi.x, G + 4); AudioFX.sfx('splash_big') || popSfx(T);
       await say('"첨벙!" 은우가 제일 높이 뛰어요.');
+      await say('장화 속까지 철벅철벅, 그래도 신이 나요.');
     });
     /* --- 14. 쑥! 활짝! 빨갛게! (2026-10-22 VISUAL_PLAN §3: 새싹 1→5, 꽃 1→5→15송이, 딸기 포기 3 + 조각 6) ---
        흙 그림(14_soil_v2)의 심을 자리 7곳 중 가운데 5곳에서 새싹이 나고, 꽃은 인물 뒤(z)·양옆·발 아래 띠에만 핀다 */
@@ -1366,6 +1385,7 @@
       see([baby], [oppa, dog], 900);   // 세로: 내려다보는 아기 먹구름
       morph(baby, 'wide');
       await say('아기 먹구름이 내려다봐요. "어? 다들 웃고 있네!"');
+      await say('비가 그치자, 아이들과 꿀떡이는 하늘을 올려다봤어요.');
     });
     /* --- 15. 무지개 --- */
     S(async () => {

@@ -370,10 +370,10 @@
     const cutSay = async (k, line) => { const c = cut(k); await say(line); await c; };
     const stepLoop = (ms, vol, hopH, total) => { let on = true; (async () => { while (on) { AudioFX.sfx('step_grass', vol); await sleep(ms); } })(); return () => { on = false; }; };
 
-    const sch = mk(T, { walk: ['mg_scholar_walk', 240], wonder: ['mg_scholar_bow', 240], surprise: ['mg_scholar_surprise', 236],
-      ready: ['mg2_scholar_bow_ready', 240], draw: ['mg_scholar_bow_shoot', 232], release: ['mg2_scholar_bow_release', 240],
-      sit: ['mg2_scholar_sit_worry', 200], water: ['mg_scholar_water', 185] });
-    const lady = mk(T, { greet: ['mg2_lady_greet', 232], stern: ['mg2_lady_stern', 232], tail: ['mg2_lady_tail', 232] });
+    const sch = mk(T, { walk: ['mg_scholar_walk', 288], wonder: ['mg_scholar_bow', 288], surprise: ['mg_scholar_surprise', 283],
+      ready: ['mg2_scholar_bow_ready', 288], draw: ['mg_scholar_bow_shoot', 278], release: ['mg2_scholar_bow_release', 288],
+      sit: ['mg2_scholar_sit_worry', 240], water: ['mg_scholar_water', 222] });
+    const lady = mk(T, { greet: ['mg2_lady_greet', 278], stern: ['mg2_lady_stern', 278], tail: ['mg2_lady_tail', 278] });
     const snake = mk(T, { coil: ['mg_snake_coil', 150], flee: ['mg_snake_flee', 110] });
     const mom = mk(T, { sit: ['mg_mag_mom_sit', 154], fly: ['mg_mag_mom_fly', 197], tired: ['mg_mag_mom_tired', 133] });
     const dad = mk(T, { sit: ['mg_mag_dad_sit', 150], fly: ['mg_mag_dad_fly', 186], tired: ['mg_mag_dad_tired', 103] });
@@ -656,6 +656,8 @@
     await say(S.L0);
     const l1 = say(S.L1);
     await walk1; steps1(); await l1;
+    await say('그때 어디선가 까악까악, 다급한 까치 소리가 들렸어요.');
+    await say('선비가 소리를 따라 큰 소나무 아래로 달려갔어요.');
     await sleep(150);
     see([sch], [[840, 960]], 700);   // 세로: 까치 소리가 난 오른쪽으로 조금
     vo('caw'); popV(900, 230, tr('까악!'));
@@ -681,9 +683,11 @@
     see([TREE2], [sch, mom], 1000, { skip: [snake] });   // 세로: 구렁이가 올라가는 나무 기둥 쪽으로
     const climb = (async () => { await snake.move(800, snake.y, 500);   /* 지금 높이 그대로 옆으로만 가서 기둥 밑에 선다(아래로 내려가지 않게) */ await snake.move(800, 185, 2800, 'ease-in-out'); })();
     await say(S.L3); await climb; snake.look('coil');   /* 나무 위에 도착해 다시 똬리를 튼다 */
+    await say('엄마 까치는 둥지를 지키고, 아빠 까치는 둥지 둘레를 빙빙 돌며 울었어요.');
     sch.look('ready', 'right'); cue('pull_pop', .7);
     see([sch], [mom, dad, snake], 900);   // 세로: 활을 꺼낸 선비(누를 대상) 쪽으로
     await say(S.L4); await sleep(150);
+    await say('선비는 후우 숨을 고르고, 활시위를 팽팽 당겼어요.');
     bob(sch.pos);
     await T.ask(S.L5, () => T.tap(sch.pos, { prompt: '선비가 활을 꺼냈어요. 선비를 톡 눌러 봐요.' }));
     early = false;
@@ -703,6 +707,7 @@
     const run2 = snake.move(1150, FL + 8, 1800, 'ease-in');
     await run2; hide(snake);
     await cutSay('mg_cut_flee', S.L7);
+    await say('선비는 활을 내려놓고, 후유 하고 긴 숨을 쉬었어요.');
     sch.look('wonder');
     mom.setScale(1); mom.look('sit', 'right'); mom.turn('left'); mom.move(600, FL - 4, 1200);
     dad.setScale(1); dad.look('fly', 'right');
@@ -736,6 +741,7 @@
     }
     /* 둥지 앞테는 쓰지 않는다: 배경 둥지 안에 작은 둥지가 한 번 더 겹쳐 보이므로. 새끼는 배경 둥지의 오목한 자리에 앉는다 */
     await l9; await sleep(300);
+    await say('노란 부리를 벌리고, 아기 까치들이 짹짹 노래했어요.');
     const others = [1, 2, 3, 4, 5].filter(k => k !== N).sort(() => Math.random() - .5).slice(0, 2);
     const kinds = [N, ...others].sort(() => Math.random() - .5);
     /* 숫자 카드: 가로는 그대로([340, 540, 740], 크기 1). 세로는 같은 가운데(540)에 보이는 폭 안으로 간격만 맞추고, 화면에서 폭 84px 쯤 되게 키운다
@@ -767,6 +773,7 @@
     see([CH3], [mom], 800);
     const l11 = say(S.L11); chicks.slice(0, N).forEach(c => c.hop(12, 300)); await sleep(500); mom.hop(10, 320); await l11;
     await say(S.L12);
+    await say('선비는 저벅저벅 걸어가고, 까치 가족은 오래오래 바라보았어요.');
     await sleep(SCENE_END);
 
     /* ===== 4. 깊은 밤 (자동) ===== */
@@ -780,8 +787,10 @@
     const walk4 = sch.move(560, FL, 6000, 'linear');
     (async () => { for (let i = 0; i < 11; i++) { sch.hop(5, 480); await sleep(520); } })();
     await say(S.L13); await walk4; steps4();
+    await say('바람이 쏴아 불고, 나뭇잎이 바스락바스락, 선비는 조금 무서웠어요.');
     see([sch], [[750, 840]], 1200);   // 세로: 불빛이 보이는 오른쪽으로
     const l14 = say(S.L14); await sleep(3200); popV(790, 290, tr('반짝!')); sparkleSfx(T); await l14;
+    await say('선비는 불빛을 따라 외딴집 앞에 도착했어요.');
     sch.hop(8, 300);
     await sch.move(700, FL, 2000, 'linear'); await sleep(400);
     T.clear(); bgImage(T, 'mg_bg_porch'); dress(T, 'mg_bg_porch'); camSnap(500, 280, 1); camC = 500; camZ = 1;
@@ -800,6 +809,7 @@
     fadeOut(T, sch, 900); fadeOut(T, lady, 900);
     setTimeout(() => popV(555, 300, tr('쿨쿨')), 700);
     await say(S.L18);
+    await say('꿈속에서도 아기 까치들이 짹짹 웃고 있었지요.');
     await sleep(SCENE_END);
 
     /* ===== 5. 외딴집 (자동) ===== */
@@ -829,6 +839,8 @@
     const momGone = mom.move(WIN5.x + 640, WIN5.y - 260, 1600, 'ease-in').then(() => hide(mom));
     see([sch], [DOOR5], 1000, { skip: [mom] });
     await say(S.L26);
+    await say('선비는 무릎을 끌어안고 덜덜 떨며, 캄캄한 창밖만 바라보았어요.');
+    await say('선비가 갇힌 그 밤, 소나무 둥지로 가 볼까요?');
     await sleep(SCENE_END); await momGone;
 
     /* ===== 6. 달밤의 까치 (자동) ===== */
@@ -868,6 +880,7 @@
     });
     cue('wing_flap_1', .4) || sfx('whoosh', .3);
     await say(S.L31);
+    await say('달님이 까치들의 길을 환하게 비추고, 별들이 반짝반짝 빛났어요.');
     await cutSay('mg_cut_flock', S.L32);
     flock.forEach(hide); chicks.forEach(hide); hide(rim);
     await sleep(SCENE_END);
@@ -886,6 +899,7 @@
     await say(S.L33);
     see([dad, bell], null, 1200);   // 세로: 말하는 아빠 까치와 종(누를 것) 쪽으로
     const l34 = say(S.L34); dad.hop(10, 320); await l34;
+    await say('엄마 까치와 아빠 까치는 서로를 바라보고, 날개를 활짝 펴고 푸드덕 날았어요.');
     bob(bell.pos);
     await T.ask(S.L35, () => T.tap(bell.pos, { prompt: '종을 톡 눌러 봐요.' }));
     const hitL = 442, hitR = 558, backL = 330, backR = 670;
@@ -912,6 +926,7 @@
     [dad, mom].forEach(b => { fadeIn(b, 900); b.move(b.x, 480, 1600, 'ease-in'); });
     cue('whistle_down', .4) || sfx('paper_down', .4);
     await say(S.L40);
+    await say('까치들이 종을 울리는 동안, 선비는 외딴집 방 안에 있었어요.');
     await sleep(900); await sleep(SCENE_END);   /* 까치가 내려앉는(1.6초) 끝까지만 */
 
     /* ===== 8. 새벽 (자동) ===== */
@@ -942,6 +957,7 @@
     cue('zip_away', .5) || sfx('swish', .5); popV(snake.x + 40, FL - 130, tr('스르르'));
     const sl = snake.move(1150, FL + 8, 2200, 'ease-in');   /* 세로: 시점은 그대로(선비가 지켜보는 가운데 구렁이가 오른쪽 화면 밖으로 사라진다) */
     await say(S.L44); await sl; hide(snake);
+    await say('창밖이 조금씩 환해지고, 새들이 짹짹 지저귀기 시작했어요.');
     T.anim(dawn, [{ opacity: .28 }, { opacity: 0 }], 2000).then(() => dawn.setAttribute('opacity', 0));
     see([sch], [DOOR5]);
     const l45 = say(S.L45); sch.hop(10, 320); await l45;
@@ -973,6 +989,7 @@
     };
     const w9b = sch.move(720, FL, 2600, 'ease-out');
     await say(S.L47); await w9b;
+    await say('선비는 숨이 턱 막혀, 그 자리에 우뚝 멈춰 섰어요.');
     sch.look('surprise');
     await say(S.L48);
     sch.look('water', 'left'); sfx('splash', .35);
@@ -983,11 +1000,13 @@
     }
     popV(mom.x, 480 - 150, tr('똑똑!'));
     await say(S.L49);
+    await say('까치들의 날개가 파르르 떨리더니, 살며시 눈을 떴어요.');
     /* 물을 마시고 눈을 뜬다: 쓰러진(눈 감은) 자세 → 앉은 자세로, 선비 쪽(오른쪽)을 본다(끝까지 쓰러져 있어 죽은 듯 보이던 것, 2026-11-02 싱크 점검) */
     dad.look('sit', 'right'); mom.look('sit', 'right');
     glow(mom, 1000); glow(dad, 1000); sparkleSfx(T);
     mom.hop(10, 420); dad.hop(10, 420);
     await say(S.L50); await say(S.L51);
+    await say('"너희가 무사해서 정말 다행이야."');
     /* 아기 까치들이 둥지에서 날아와 엄마·아빠 왼쪽에 내려앉는다(대사와 함께) */
     vo('chirp2');
     cue('wing_flap_1', .35);

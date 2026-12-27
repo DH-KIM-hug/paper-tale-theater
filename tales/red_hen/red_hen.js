@@ -512,6 +512,7 @@
       await T.ask(line('B1a'), () => T.tap(S.sack, { prompt: line('B1a') }));
       sb.cancel(); cue('drum', .4) || cue('knock', .4);
       S.sack.style.display = 'none'; hen.look('hold_sack', 'right'); await sleep(500);
+      await T.say('암탉은 씨앗 자루를 열었어요.');
       /* 심기: 걸으며 씨를 뿌리고, 지나간 자리마다 싹 */
       hen.look('sow', 'right');
       const xs = ROW(), plants = [];

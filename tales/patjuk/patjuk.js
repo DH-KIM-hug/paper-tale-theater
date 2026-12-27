@@ -56,7 +56,7 @@
   /* 2026-10-23 배경·스케일 점검: 부엌(B1) 1.25 → 1.45 — 할멈 키가 부엌문 높이의 약 0.75, 마당(B2)과 같은 크기(§4-1).
      호랑이는 할멈보다 조금 크게(TIGER_K): 선 그림 키 105 → 116 (할멈 116)·몸길이는 할멈 폭의 2배, 부엌문보다는 작다 */
   /* 2026-11-01 사용자 크기 점검: 부엌 그림이 바뀌어 문이 높아져 할멈이 문의 0.6쯤으로 작아 보였다 → 부엌(B1) 1.45 → 1.8 (문의 약 0.75) */
-  const ACTOR_SCALE = { A: 2.1, B1: 1.8, B2: 1.45 };
+  const ACTOR_SCALE = { A: 2.28, B1: 1.96, B2: 1.45 };
   const TIGER_K = 1.1;
   /* 멍석말이 그림(마당에서만): 머리 크기를 마당의 선 호랑이와 같게 (볼 지름으로 잼: 멍석말이 그림 머리가 선 그림의 1.19배) */
   const ROLLED_S = ACTOR_SCALE.B2 * TIGER_K * 0.84;
@@ -895,6 +895,8 @@
         grannyMood('cook');
         await shot([300, 400, 1.3], [granny], null, 1100);
         await say(INTRO.opening[0]);
+        await say('팥밭에는 빨간 팥이 주렁주렁 열렸어요.');
+        await say('할멈은 호미로 콕콕 김을 매며 콧노래를 흥얼흥얼 불렀지요.');
       });
       // 2. 호랑이 등장 — 와이드로 빠졌다가 호랑이 쪽으로
       beats.push(async () => {
@@ -919,6 +921,7 @@
         if (P()) { await gBack; await sleep(500); }
         await camPair(P() ? 900 : 600); // 할멈이 떠는 모습과 호랑이를 함께 (가로는 확대 없이 와이드)
         await say(INTRO.opening[1]);
+        await say('할멈은 깜짝 놀라 호미를 떨어뜨렸어요. 다리가 후들후들 떨렸지요.');
       });
       // 3. 약속 — 와이드, 호랑이 퇴장
       beats.push(async () => {
@@ -943,6 +946,9 @@
           if (P()) see([granny], null, 0); else camSnap(240, 430, 1.6);
         }, granny.pos);
         await say(INTRO.opening[3]);
+        await say('보글보글, 구수한 팥죽 냄새가 부엌에 가득했지요.');
+        await say('"오늘 밤 호랑이가 오면 나는 어떡하지."');
+        await say('그때 부엌문 밖에서 작은 소리가 들렸어요.');
       });
       // 5~11. 친구들 등장 — 와이드로 입장을 보여주고 숨는 곳을 클로즈업
       FRIENDS.forEach(f => beats.push(async () => {
@@ -1030,6 +1036,7 @@
       see([tiger], null, 600); // 세로 화면: 문가의 호랑이
       grannyMood('scared'); granny.face('right');
       await arrive;
+      await say('"할멈, 약속대로 왔다. 팥죽을 먹고 나서 너를 잡아먹겠다!"');
       // 할멈의 말에 이끌려 호랑이가 아궁이로 가고, 그 틈에 할멈은 반대편 구석으로 피한다
       const lure = say(PROMPTS[0]);   // 할멈 대사로 시작: 세로에서는 director(speakSee)가 화면 밖 할멈 쪽으로 옮긴다
       await sleep(1400);
@@ -1303,6 +1310,8 @@
       tiger.pos.style.pointerEvents = 'none'; // 호랑이 그림이 친구 누름을 가로막지 않게
       T.finale();
       await say(LINES.happyEnd);
+      await say('"고맙다, 얘들아. 너희 덕분에 살았구나."');
+      await say('알밤도, 자라도, 쇠똥도, 송곳도, 절구도, 멍석도, 지게도 모두 후루룩 배불리 먹었지요.');
       // 잔치: 친구·할멈을 차례로 톡 하면 인사한다
       // 누르면 처음 등장 때와 같은 목소리로 인사
       const hello = k => { const u = Narrator.voiceLine(k); return u && AudioFX.voice(u); };

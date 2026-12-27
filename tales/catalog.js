@@ -332,7 +332,7 @@ const TALES = (() => {
       ${eye(71, 36, 1.5)}${eye(80, 36, 1.5)}<path d="M73 42 q3 2 6 0" stroke="${c.rd}" stroke-width="2" fill="none" stroke-linecap="round"/>
       <path d="M86 50 q14 -10 20 -24" stroke="${c.sk}" stroke-width="4" fill="none" stroke-linecap="round"/>
       <path d="M118 44 v16 m-8 -6 q8 10 16 0 m-8 -22 a3 3 0 1 0 0.1 0" stroke="${c.dk}" stroke-width="3" fill="none" stroke-linecap="round"/></g>` },
-  { id: 'beauty_beast', title: '미녀와 야수', origin: 'world', also: ['princess'], skills: ['size', 'position', 'order'], ready: true, read: true, readEn: true, readMin: 8,
+  { id: 'beauty_beast', title: '미녀와 야수', origin: 'world', also: ['princess'], skills: ['size', 'position', 'order'], ready: true, read: true, readEn: true, readMin: 9,
     line: '장미가 많은 덤불과 적은 덤불, 탁자 위·아래·옆, 아침·낮·밤. 겉모습이 아니라 마음을 봐요.',
     en: { title: 'Beauty and the Beast', line: 'More or fewer roses, on, under and beside the table, morning, noon and night. Look at the heart, not the looks.' },
     art: `<rect width="160" height="110" fill="${c.cr}"/>

@@ -234,6 +234,7 @@ const VOICE_LINES_EN = {
  "ox_thud": "audio/tc/frog/en/ox_52524550a9.mp3"
 };
 const TEXT_EN = {
+ "폴짝!": "Hop!",
  "황소와 개구리": "The Ox and the Frog",
  "누가 더 클까?": "Who is bigger?",
  "풀밭": "The Meadow",

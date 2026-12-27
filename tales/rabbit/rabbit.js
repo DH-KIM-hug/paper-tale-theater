@@ -1186,6 +1186,7 @@
     walk(2600);
     turtle.move(330, gy1, 2600, 'linear');
     await say('숲속 마을에 아침이 왔어요.');
+    await say('해님이 방긋 떠오르고, 새들이 짹짹 노래했어요.');
     await say('거북이가 엉금엉금 산책해요.');
     turtle.hop(16, 400);
     await tween(300, t => tp.neck(1 + t * .6)); // 인사는 거북이 목소리로 (겹치던 합성음 뺌)
@@ -1197,10 +1198,12 @@
     await say('깡충깡충 토끼도 왔어요.');
     AudioFX.hop(); rabbit.hop(50, 400);
     await say('"안녕! 나는 깡충 토끼야!"');
+    await say('토끼는 거북이의 짧은 다리를 보고 킥킥 웃었어요.');
     rabbit.hop(30, 300);
     await say('토끼가 말했어요. "느림보야, 나랑 달리기 할래?"');
     turtle.hop(12, 300);
     await say('거북이가 방긋 웃었어요. "좋아!"');
+    await say('"나는 느리지만, 끝까지 갈 거야."');
     await say('"숲속 친구들한테 응원해 달라고 하자!"');
 
     /* --- 2. 초대장 돌리기 --- */
@@ -1303,6 +1306,7 @@
     await sleep(700);
     see([[315 - 60, 700 + 60]], null, 1100); // 세로: 다시 가운데로
     await say('와, 신나는 응원 소리!');
+    await say('모두 응원석에 옹기종기 앉아 두근두근 경주를 기다렸지요.');
     KINDS.forEach(k => { aud[k].undone(); aud[k].sit(); });
 
     /* --- 4. 준비 운동 --- */
@@ -1347,6 +1351,7 @@
     });
     see([raccA], [turtle], 1100); // 세로: 북을 든 너구리 심판 쪽으로
     await say('너구리 심판이 커다란 북을 가져왔어요.');
+    await say('친구들은 모두 숨을 죽이고 두근두근 북을 바라보았어요.');
     await T.ask('준비~ 북을 톡 치면 출발해요!', () => T.tap(drum, { prompt: '큰 북을 톡 쳐 봐요!' }));
     bgmDip(1.6, .25); elfx('el_start_drum', 1, () => AudioFX.boom()); T.shake(); T.pop(...drumAt, '땅!', C.bean); // 큰 북 둥! (배경 음악 잠깐 낮춤)
     ['duck', 'cow', 'dog', 'rooster'].forEach((k, i) => setTimeout(() => aud[k].cheer('', true), i * 150)); // 응원 글자는 없이 소리·몸짓만 ('땅!'을 가리지 않게)
@@ -1442,6 +1447,7 @@
     await say('금세 언덕 위 나무 그늘까지 왔어요.');
     faceL(rabbit); rp.setEyes('open');
     await say('뒤를 돌아보니… 거북이는 안 보여요!');
+    await say('"거북이는 아직 한참 멀었겠지? 히히."');
     faceR(rabbit); rp.mouth('yawn'); rp.setEyes('half'); // 하품은 토끼 목소리로 (겹치던 합성음 뺌)
     classical('off');
     await say('"하암~ 한숨 자고 가도 되겠다~"');
@@ -1612,6 +1618,7 @@
       bar.show(true); setRace(race.r, race.t, 0);
     });
     await say('그동안 거북이는? 엉금엉금 걷고 있어요.');
+    await say('엉금엉금, 한 발 또 한 발. 거북이는 한 번도 쉬지 않았어요.');
     let st = 0;
     const stepWalk = i => {
       tp.step(st++ % 2); footstep(T); turtle.move(R9.x0 + i * R9.dx, R9.y, 380); follow(R9.x0 + 100 + i * R9.dx, 380);
@@ -1668,6 +1675,7 @@
     await T.ask('화면을 톡! 헤엄쳐요.', () => T.tap(wrap, { prompt: '화면을 톡 눌러 봐요!' })); // 한 번 누르면 나머지는 저절로 (2026-10-19)
     for (let i = 1; i <= 3; i++) { stepSwim(i); await sleep(700); }
     await swimQ; await sleep(600); clearInterval(sw); tp.step(0);
+    await say('첨벙첨벙, 거북이는 물살을 가르며 헤엄쳤어요.');
     await say('물고기랑 같이 개울을 건넜어요!');
     tp.swim(false);
 
@@ -1710,6 +1718,7 @@
     await sleep(500); climb.on = false; climb.cur = 1; turtle.place(...hillAt(1).slice(0, 2));
     tp.step(0);
     await say('영차! 언덕 꼭대기에 올라왔어요.');
+    await say('언덕을 오른 거북이가 토끼가 자는 나무 곁에 왔어요.');
 
     let guide;
     await scene('쉿, 살금살금', () => {
@@ -1792,6 +1801,7 @@
     aud.rooster.stand(); aud.rooster.cry(); aud.rooster.hop(20, 400);
     T.pop(500, 150, '꼬끼오!', C.bean);
     await sleep(1400); aud.rooster.sit();
+    await say('그때 닭이 큰 소리로 울었어요. 꼬끼오!');
     vo('wake_rabbit'); // 컷 속 토끼 외침 (말풍선 없음)
     await (cutArt(T, 'cut_wake', 'hop', 2200) || T.cut(svg => {
       const g = el('g', { transform: 'translate(170 330) scale(1.35)' }, svg);
@@ -1920,6 +1930,7 @@
     medal.remove(); tp.wearMedal(true); turtle.hop(24, 400);
     AudioFX.ding(); T.confetti();
     await say('반짝반짝, 금메달이에요!');
+    await say('거북이는 반짝반짝 메달을 목에 걸고 활짝 웃었어요.');
     rabbit.hop(10, 300);
     see([[330 - 80, 330 + 80], turtle], null, 1200, { skip: [rabbit] }); // 세로: 다가오는 토끼와 거북이
     await rabbit.move(330, 500, 1200);

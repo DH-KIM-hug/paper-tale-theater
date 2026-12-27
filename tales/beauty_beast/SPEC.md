@@ -131,9 +131,14 @@ post 가 끝나면 사람 그림마다 머리 높이(정수리~턱, px)와 그�
 
 ## 3. 장면별 상세
 
+2026-12-27 대사와 연출은 [기획서의 장면표](PLAN.md#장면표)와 [현재 대사표](#dialogue-20261227)를 따른다. 아래의 L 번호와 배치는 초판 제작 기록이다. 1·6·10장은 같은 시골집에서 이어진다. 10장은 아버지를 돌보는 낮, 해가 지는 저녁, 꿈을 꾸는 밤 순서다. 잠든 벨의 그림은 침대까지 포함하므로 누운 얼굴과 선 얼굴을 비교한다. 작은 탁자는 침대 오른쪽, 꿈속 야수는 얼굴 위쪽에 배치한다.
+
+[시골집 낮과 밤 원화 및 제작 기록](../../tools/app/gen/story_rooms_20261227.md)
+
+
 표기: `L(x)` 가로, `P(x)` 세로 좌표. 대사는 §6 표의 `L번호`. 효과음 이름은 `sounds/sfx/` 파일명(§7). 모든 장면은 `await T.sceneCard(tr('이름'), () => { … }, focus.pos)` 로 넘어간다(1장만 `T.curtain(true)`). 책장 넘기기 전환은 엔진 기본.
 
-### 장면 1. 가난해진 가족 (자동, 15초 안)
+### 장면 1. 가난해진 가족 (자동)
 - 배경 `cottage`. 배치: 아버지 `stand` L330/P400 · 벨 `broom` L560/P520 · 큰언니 `pout` L760/P630 · 작은언니 `pout` L870/P700(둘 다 `FL+4`). P: `camSnap(520, 280, 1)`.
 - 순서: `scene('cottage')` → 배치 → `await T.curtain(true)` → **L0** → **L1**(말하는 동안 아버지 `wiggle(4, 600)` 한 번) → 벨 `hop(10, 320)` + **L2** → 언니들 `hop(8, 300)` 둘 동시에 + `T.pop(언니 x 가운데, FL - 230, tr('힝…'))` + `sfx('womp', .4)` → `sleep(300)`.
 - 언니들 대사는 없다(2장에서 말한다). 첫 조작이 30초 안에 나오게 하기 위해 이 장면은 대사 3줄뿐이다.
@@ -143,7 +148,6 @@ post 가 끝나면 사람 그림마다 머리 높이(정수리~턱, px)와 그�
 - **L3** → 언니들 `hop(12, 360)` 차례로 + **L4**(큰언니·작은언니 두 클립이 이어진다) → 벨 `hop(8, 300)` + **L5** → 아버지 `hop(8, 300)` + **L6** → 아버지가 탄다: `hide(father); hide(horse); put(T, father, X(640, 600), FL, { look: 'ride', to: 'right' })`, `sfx('paper_up')`.
 - 말 들썩임(§2-6) → **L7**(안내) → `await T.tap(father.pos, { prompt: '말을 톡 눌러 봐요.' })`.
 - 톡 뒤: `AudioFX.sfx('step_grass')` 를 450ms 간격으로 6번(루프, 각 번 `father.hop(6, 420)`), `T.pop(father.x, FL - 260, tr('따각따각'))` 0ms 와 1300ms 두 번, 동시에 `father.move(1150, FL, 2800, 'linear')` 와 **L8**. 벨 `hop(10)`, 언니들 `wiggle(5, 500)`. `hide(father)`.
-- 시작 버튼부터 톡까지 목표 30초(§11 로 잰다. 넘으면 L0 를 "옛날에 상인에게 딸이 셋 있었어요. 막내 벨은 마음이 고와서 모두 미녀라고 불렀어요."로 줄여 다시 녹음하지 말고 — 녹음은 그대로 두고 — L1 뒤 `sleep` 을 없애고 1장의 `hop` 들을 대사와 겹쳐 돌린다).
 
 ### 장면 3. 눈보라 속 궁전 (자동, 두 컷)
 - 컷 A: `sceneCard(tr('눈보라 속 궁전'))`, 배경 `snow_forest`(밤·우상단 광원). `snowfall(T)`(§5-3) 를 켠다. 아버지 `ride` 를 L-150/P-150 에 두고 `to:'right'`. `sfx('blow_long', .4)`. **L9** 와 동시에 `father.move(X(480, 500), FL, 3200, 'linear')` + 600ms 마다 `hop(5, 400)`. 끝나면 `sleep(300)`, **L10**(말하는 동안 아버지 `hop(8)` 한 번: 불빛을 본다).
@@ -253,7 +257,155 @@ snow_white.js 꽃잎(533~538행)과 같은 방식. `T.world` 에 `circle r 4~7 f
 ### 5-5. 해와 밤 (10장)
 §3 장면 10 참고. 해 원은 `T.bg` 에(인물 뒤), tint 도 `T.bg`. 세 번 지난 뒤 밤 tint .35 유지.
 
-## 6. 대사 전체 (voice_script_el.json 과 글자 하나까지 같다)
+<a id="dialogue-20261227"></a>
+
+## 6. 장면별 대사
+
+2026-12-27 기준으로 109줄을 두 모드에서 함께 쓴다. 놀이에는 질문·오답·피드백을 포함해 24줄, 읽어 주기에는 화면 조작을 대신하는 묘사 4줄이 더 있다. 첫 열은 동화의 장면 번호다. 읽어 주기에서는 장미 정원과 야수의 등장을 한 장으로 묶고 왕자와의 대화를 마지막 장으로 나눈다. 놀이 중에는 아이가 고른 답에 해당하는 대사만 나온다. 마지막 화면의 숨김 문구는 낭독하지 않는다.
+
+| 장 | 읽기 장 | 배역 | 한국어 | 영어 | 모드 |
+|---|---|---|---|---|---|
+| 1 | 1 | 해설 | 옛날에 상인에게 딸이 셋 있었어요. | Once upon a time, a trader had three daughters. | 둘 다 |
+| 1 | 1 | 해설 | 막내 벨은 마음이 고와서 모두 '미녀'라고 불렀어요. | The youngest, Belle, was so kind that everyone called her Beauty. | 둘 다 |
+| 1 | 1 | 해설 | 언니들은 예쁜 옷과 반짝반짝 보석을 좋아했어요. | The older sisters loved pretty dresses and shiny jewels. | 둘 다 |
+| 1 | 1 | 해설 | 어느 날, 아버지의 배들이 바다에서 돌아오지 않았어요. | One day, Father's ships didn't come back from sea. | 둘 다 |
+| 1 | 1 | 해설 | 가족은 집을 팔고 작은 시골집으로 이사했어요. | The family sold their house and moved to a little cottage in the country. | 둘 다 |
+| 1 | 1 | 벨 | 괜찮아요, 제가 집안일을 할게요. | It's all right. I will do the housework. | 둘 다 |
+| 1 | 1 | 해설 | 벨은 싹싹 빗자루질을 하며 콧노래를 흥얼거렸어요. | Belle swept the floor, swish, swish, humming a happy little tune. | 둘 다 |
+| 2 | 2 | 해설 | 그러던 어느 날, 배 한 척이 돌아왔다는 소식이 왔어요! | Then one day, good news came. One of the ships was back! | 둘 다 |
+| 2 | 2 | 해설 | 아버지는 배에 실린 물건을 팔러 도시로 갈 채비를 했어요. | Father got ready to go to the city to sell the goods on the ship. | 둘 다 |
+| 2 | 2 | 아버지 | 얘들아, 돌아올 때 무슨 선물을 사다 줄까? | Girls, what gifts shall I bring you when I come home? | 둘 다 |
+| 2 | 2 | 큰언니·작은언니 | 비단옷이요! 반지랑 리본도요! | A silk dress for me! And rings and ribbons too! | 둘 다 |
+| 2 | 2 | 아버지 | 벨, 너는 뭘 갖고 싶니? | And you, Belle? What would you like? | 둘 다 |
+| 2 | 2 | 벨 | 저는 장미 한 송이면 돼요. | A single rose is all I need. | 둘 다 |
+| 2 | 2 | 아버지 | 그래, 다녀오마. | All right. I will be back soon. | 둘 다 |
+| 2 | 2 | 해설 | 아버지는 말 등에 훌쩍 올라탔어요. | Father hopped up, hup, onto the horse's back. | 둘 다 |
+| 2 | – | 해설 | 말을 톡 눌러 봐요. | Tap the horse. | 놀이 |
+| 2 | 2 | 해설 | 따각따각, 아버지가 도시로 떠났어요. | Clip-clop, clip-clop. Father rode off to the city. | 둘 다 |
+| 2 | 2 | 해설 | 벨은 아버지가 보이지 않을 때까지 손을 흔들흔들 했어요. | Belle waved and waved, until Father was out of sight. | 둘 다 |
+| 3 | 3 | 해설 | 하지만 배에 실린 물건은 이미 다른 사람의 것이었어요. | But the goods on board already belonged to someone else. | 둘 다 |
+| 3 | 3 | 해설 | 아버지에겐 선물을 살 돈이 한 푼도 없었어요. | Father had no money left to buy the gifts. | 둘 다 |
+| 3 | 3 | 해설 | 아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요. | On his way home empty-handed, Father got lost in a snowstorm. | 둘 다 |
+| 3 | 3 | 해설 | 눈이 펑펑 쏟아지고, 바람이 쌩쌩 불었어요. | The snow came down thick and fast, and the wind blew, whoosh, whoosh. | 둘 다 |
+| 3 | 3 | 해설 | 멀리 불빛! | A light far away! | 둘 다 |
+| 3 | 3 | 해설 | 불빛을 따라가 보니 커다란 궁전이 있었어요. | Father followed the light and found a great big palace. | 둘 다 |
+| 3 | 3 | 해설 | 커다란 문이 저절로 스르르 열렸어요. | The great big door swung open all by itself, creeeak. | 둘 다 |
+| 3 | 3 | 해설 | 안에는 아무도 보이지 않았어요. 따뜻한 저녁상만 차려져 있었지요. | There was no one in sight. But a warm supper was waiting on the table. | 둘 다 |
+| 3 | 3 | 아버지 | 누구 계세요? …고맙게 먹겠습니다. | Is anyone here? ... Thank you, I will gladly eat. | 둘 다 |
+| 3 | 3 | 해설 | 냠냠, 쩝쩝! 따뜻한 수프와 빵이 정말 맛있었어요. | Yum, yum, munch, munch! The warm soup and bread were so delicious. | 둘 다 |
+| 3 | 3 | 해설 | 아버지는 배불리 먹고, 푹신한 의자에서 잠이 들었어요. | Father ate until he was full and fell asleep in a soft chair. | 둘 다 |
+| 4 | 4 | 해설 | 잠에서 깬 아버지는 궁전 정원으로 나왔어요. | Father woke up and went out into the palace garden. | 둘 다 |
+| 4 | 4 | 해설 | 아침이 되자 눈 속에 장미가 활짝 피어 있었어요! | In the morning, roses were blooming in the snow! | 둘 다 |
+| 4 | – | 해설 | 장미가 많은 덤불은 어느 쪽일까요? | Which bush has MORE roses? | 놀이 |
+| 4 | – | 해설 | 그 덤불은 장미가 두 송이예요. 적어요. | That bush has two roses. That is fewer. | 놀이 |
+| 4 | – | 해설 | 그 덤불은 장미가 다섯 송이예요. 많아요. | That bush has five roses. That is more. | 놀이 |
+| 4 | – | 해설 | 맞아요, 다섯 송이! 장미가 많아요. | That's right, five roses! That bush has more. | 놀이 |
+| 4 | – | 해설 | 자리를 바꿨어요. 장미가 적은 덤불은 어느 쪽일까요? | They switched places! Which bush has FEWER roses? | 놀이 |
+| 4 | – | 해설 | 맞아요, 두 송이! 장미가 적어요. | That's right, two roses! That bush has fewer. | 놀이 |
+| 4 | 4 | 해설 | 덤불 하나엔 장미 다섯 송이, 다른 덤불엔 두 송이가 반짝반짝 빛났어요. | One bush had five roses, and the other had two, all sparkling in the snow. | 읽기 |
+| 4 | 4 | 해설 | 그때 벨이 부탁한 선물이 생각났어요. | Just then, Father remembered what Belle had asked for. | 둘 다 |
+| 4 | 4 | 아버지 | 벨에게 줄 장미 한 송이만. | Just one rose, for Belle. | 둘 다 |
+| 4 | 4 | 해설 | 아버지는 장미 한 송이를 똑 꺾었어요. | Father snapped off a single rose, snip. | 둘 다 |
+| 5 | 4 | 해설 | 그때 덤불 뒤에서 커다란 야수가 천천히 나왔어요. | Then, from behind the bush, a huge Beast slowly came out. | 둘 다 |
+| 5 | 4 | 해설 | 쿵, 쿵! 발소리에 땅이 흔들흔들했어요. | Thump, thump! The ground shook with every footstep. | 둘 다 |
+| 5 | 4 | 야수 | 내 장미를 꺾었구나. 재워 주고 먹여 줬는데. | You picked my rose. After I gave you a bed and a meal. | 둘 다 |
+| 5 | 4 | 해설 | 놀란 아버지의 모자가 바닥에 툭 떨어졌어요. | Father was so surprised that his hat fell off. Plop! | 둘 다 |
+| 5 | 4 | 아버지 | 죄송해요, 나리. 막내딸이 부탁한 거예요. | I am sorry, my lord. My youngest daughter asked for it. | 둘 다 |
+| 5 | 4 | 야수 | 나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해. | Do not call me lord. Call me Beast. You picked my rose, so you must be punished. | 둘 다 |
+| 5 | 4 | 야수 | 네가 돌아오든지, 딸 하나가 스스로 오든지. | Either you come back, or one of your daughters chooses to come here. | 둘 다 |
+| 5 | 4 | 아버지 | 제가 꼭 돌아오겠습니다. | I promise I will come back. | 둘 다 |
+| 6 | 5 | 해설 | 아버지는 장미를 들고 집으로 돌아왔어요. | Father came home holding the rose. | 둘 다 |
+| 6 | 5 | 해설 | 작은 집에서 세 딸이 아버지의 이야기를 들었어요. | Back at the house, the three daughters listened to Father. | 둘 다 |
+| 6 | 5 | 해설·아버지 | 아버지는 짐을 챙기며 말했어요. "내가 궁전으로 돌아가야 한단다." | Father packed his bag and said, "I must go back to the palace." | 둘 다 |
+| 6 | 5 | 해설 | 언니들은 깜짝 놀라 입을 떡 벌렸어요. | The sisters gasped, and their mouths fell wide open. | 둘 다 |
+| 6 | 5 | 벨 | 제 장미 때문이에요. 제가 갈게요. | It is because of my rose. I will go. | 둘 다 |
+| 6 | 5 | 아버지 | 안 된다, 벨. | No, Belle. | 둘 다 |
+| 6 | 5 | 벨 | 아버지, 이번엔 제가 아버지를 지켜 드릴래요. | Father, this time I want to take care of you. | 둘 다 |
+| 7 | 6 | 해설 | 아버지는 벨을 궁전까지 데려다주었어요. | Father brought Belle all the way to the palace. | 둘 다 |
+| 7 | 6 | 해설 | 벨의 가슴이 두근두근 뛰었어요. | Belle's heart went thump, thump, thump. | 둘 다 |
+| 7 | 6 | 야수 | 스스로 온 거니? | Did you choose to come here? | 둘 다 |
+| 7 | 6 | 벨 | 네. 제가 아버지 대신 여기 남을게요. | Yes. I'll stay here in Father's place. | 둘 다 |
+| 7 | 6 | 야수 | 네가 스스로 와 줬으니 약속은 지킨 거야. | You chose to come. That means the promise is kept. | 둘 다 |
+| 7 | 6 | 야수 | 아버지는 내일 아침 집으로 돌아가셔도 돼. | Your father can go home in the morning. | 둘 다 |
+| 7 | 6 | 야수 | 벨, 넌 내 손님이야. 네 방을 준비해 뒀어. | Belle, you're my guest. I've made a room ready for you. | 둘 다 |
+| 7 | 6 | 해설 | 방 문에 '벨의 방'이라고 쓰여 있어요. 책도 많고, 장미도 있어요. | On the door it says 'Belle's Room'. There are lots of books, and roses too. | 둘 다 |
+| 7 | – | 해설 | 탁자 위에 있는 장미를 찾아봐요. | Find the rose ON the table. | 놀이 |
+| 7 | – | 해설 | 탁자 아래에 있는 장미를 찾아봐요. | Find the rose UNDER the table. | 놀이 |
+| 7 | – | 해설 | 탁자 옆에 있는 장미를 찾아봐요. | Find the rose BESIDE the table. | 놀이 |
+| 7 | – | 해설 | 그건 탁자 위예요. | That one is on the table. | 놀이 |
+| 7 | – | 해설 | 그건 탁자 아래예요. | That one is under the table. | 놀이 |
+| 7 | – | 해설 | 그건 탁자 옆이에요. | That one is beside the table. | 놀이 |
+| 7 | – | 해설 | 맞아요, 탁자 위! | That's right, on the table! | 놀이 |
+| 7 | – | 해설 | 맞아요, 탁자 아래! | That's right, under the table! | 놀이 |
+| 7 | – | 해설 | 맞아요, 탁자 옆! | That's right, beside the table! | 놀이 |
+| 7 | 6 | 해설 | 탁자 위에도, 아래에도, 옆에도 장미가 활짝활짝 피어 있었어요. | Roses were blooming on the table, under it, and beside it. | 읽기 |
+| 7 | 6 | 벨 | 어머, 내가 좋아하는 장미로 방을 꾸며 주셨네! | Oh, he filled my room with roses! My favorite flowers! | 둘 다 |
+| 7 | 6 | 해설 | 다음 날 아침, 아버지는 집으로 돌아갔어요. | The next morning, Father went home. | 둘 다 |
+| 8 | 7 | 해설 | 저녁마다 야수가 찾아왔어요. | Every evening, the Beast came to see her. | 둘 다 |
+| 8 | 7 | 해설 | 야수는 조심조심, 벨의 맞은편에 살며시 앉았어요. | The Beast sat down across from Belle, very carefully. | 둘 다 |
+| 8 | 7 | 야수 | 벨, 오늘은 무슨 책을 읽었니? | Belle, what did you read today? | 둘 다 |
+| 8 | 7 | 벨 | 토끼랑 거북이가 달리기 시합을 하는 이야기예요. | A story about a rabbit and a turtle who ran a race. | 둘 다 |
+| 8 | 7 | 야수 | 내가 맞혀 볼까? 토끼가 이겼지? | Let me guess. The rabbit won, didn't he? | 둘 다 |
+| 8 | 7 | 벨 | 아니요! 느릿느릿 거북이가 이겼어요! | No! The slow little turtle won! | 둘 다 |
+| 8 | 7 | 해설 | 두 사람은 마주 보고 한바탕 웃었어요. | They looked at each other and burst out laughing. | 둘 다 |
+| 8 | 7 | 해설 | 벨이 이야기를 들려줄 때마다 야수는 귀를 쫑긋 세웠어요. | Every time Belle told a story, the Beast pricked up his ears to listen. | 둘 다 |
+| 8 | – | 해설 | 창밖은 아침, 낮, 밤으로 바뀌어요. 아침부터 차례로 눌러 봐요. | Outside the window, it goes morning, day, and night. Tap them in order, starting with morning. | 놀이 |
+| 8 | – | 해설 | 그건 낮이에요. 아침은 어디일까요? | That is daytime. Where is the morning? | 놀이 |
+| 8 | – | 해설 | 그건 밤이에요. 아침은 어디일까요? | That is night. Where is the morning? | 놀이 |
+| 8 | – | 해설 | 맞아요, 아침! 아침 다음은? | That's right, morning! What comes after morning? | 놀이 |
+| 8 | – | 해설 | 그건 밤이에요. 아침 다음은? | That is night. What comes after morning? | 놀이 |
+| 8 | – | 해설 | 맞아요, 낮! 낮 다음은? | That's right, daytime! What comes after daytime? | 놀이 |
+| 8 | – | 해설 | 맞아요, 밤! 아침, 낮, 밤. 하루가 이렇게 지나가요. | That's right, night! Morning, day, night. That is how a day goes by. | 놀이 |
+| 8 | 7 | 해설 | 창밖은 아침, 낮, 밤으로 바뀌고, 날들이 술술 흘러갔어요. | Outside the window, it turned morning, day, and night, and the days went by. | 읽기 |
+| 8 | 7 | 해설 | 둘은 단짝이 되었어요. 벨은 저녁이 빨리 왔으면 했어요. | Soon they were best friends. Belle couldn't wait for suppertime. | 둘 다 |
+| 8 | 7 | 해설 | 그렇게 여러 날이 지난 어느 저녁, 야수가 조심스레 물었어요. | Many evenings later, the Beast shyly asked Belle a question. | 둘 다 |
+| 8 | 7 | 야수 | 벨, 난 너랑 평생 이렇게 웃고 싶어. 나와 결혼해 줄래? | Belle, I want to laugh with you like this forever. Will you marry me? | 둘 다 |
+| 8 | 7 | 벨 | 야수님, 전 아직 친구로 지내고 싶어요. | I'd like us to stay friends for now, Beast. | 둘 다 |
+| 8 | 7 | 야수 | 그래, 벨. 내일도 재미있는 이야기 들려줄래? | Of course, Belle. Will you tell me another story tomorrow? | 둘 다 |
+| 8 | 7 | 벨 | 그럼요! 재미있는 책을 골라 둘게요. | Of course! I'll pick out a good book. | 둘 다 |
+| 9 | 8 | 해설 | 어느 날, 벨은 문득 아버지가 보고 싶었어요. | One day, Belle found herself missing her father. | 둘 다 |
+| 9 | 8 | 해설 | 벨의 방에는 보고 싶은 사람을 보여 주는 마법 거울이 있었어요. | In Belle's room was a magic mirror. It could show her anyone she wished to see. | 둘 다 |
+| 9 | 8 | 해설 | 거울 속에서 아버지가 콜록콜록 기침을 했어요. | In the mirror, Father was coughing, cough, cough. | 둘 다 |
+| 9 | 8 | 벨 | 아버지가 아파요… | Father is sick... | 둘 다 |
+| 9 | 8 | 벨 | 야수님, 집에 다녀와도 될까요? | Beast, may I go home to see him? | 둘 다 |
+| 9 | 8 | 야수 | 그럼, 어서 아버지 곁에 가 봐. | Of course. Go and take care of your father. | 둘 다 |
+| 9 | 8 | 야수 | 우리 일주일 뒤에 다시 만나자. | Let's meet here again in a week. | 둘 다 |
+| 9 | 8 | 야수 | 이 반지를 끼고 자면 아침엔 집에 가 있을 거야. | Wear this ring to bed, and you'll wake up at home. | 둘 다 |
+| 9 | 8 | 해설 | 작은 금반지가 반짝반짝 빛났어요. | The little gold ring sparkled, twinkle, twinkle. | 둘 다 |
+| 9 | 8 | 야수 | 궁전으로 돌아올 땐 반지를 탁자에 놓고 자면 돼. | When you want to come back, just put the ring on the table before you go to sleep. | 둘 다 |
+| 9 | 8 | 벨 | 꼭 돌아올게요, 약속해요. | I will come back. I promise. | 둘 다 |
+| 10 | 9 | 해설 | 다음 날 아침, 벨은 집에 와 있었어요. | The next morning, Belle was home. | 둘 다 |
+| 10 | 9 | 해설 | 벨은 아픈 아버지를 정성껏 돌보았어요. | Belle took gentle care of her sick father. | 둘 다 |
+| 10 | 9 | 아버지 | 네 덕분에 다 나았다. | Thanks to you, I am all better. | 둘 다 |
+| 10 | 9 | 해설 | 어느새 야수와 약속한 날이 되었어요. | Soon it was time to go back to the Beast. | 둘 다 |
+| 10 | 9 | 큰언니·작은언니 | 조금만 더 있다 가. 응? 조금만 더. | Stay just a little longer. Please? Just a little. | 둘 다 |
+| 10 | 9 | 벨 | 그럴까… | Maybe I could... | 둘 다 |
+| 10 | 9 | 해설 | 하루만 더, 또 하루만 더. 약속한 날이 지나고 말았어요. | Just one more day, then one more. Belle had stayed too long. | 둘 다 |
+| 10 | 9 | 해설 | 저녁이 되자 벨은 야수와 마주 앉아 웃던 때가 떠올랐어요. | At suppertime, Belle remembered how she and the Beast used to laugh together. | 둘 다 |
+| 10 | 9 | 벨 | 내 이야기에 귀를 쫑긋 세우던 야수님이 보고 싶어. | I miss the Beast. I miss the way his ears perked up when I told him stories. | 둘 다 |
+| 10 | 9 | 해설 | 그날 밤, 벨은 꿈을 꾸었어요. | That night, Belle had a dream. | 둘 다 |
+| 10 | 9 | 해설 | 꿈속에서 야수가 샘가에 축 늘어져 있었어요. | In her dream, the Beast lay by the spring, weak and still. | 둘 다 |
+| 10 | 9 | 벨 | 야수님! 제가 너무 늦었어요. 지금 갈게요! | Oh, Beast! I'm so late. I'm coming! | 둘 다 |
+| 10 | 9 | 해설 | 벨은 반지를 탁자에 놓고 다시 잠이 들었어요. | Belle put the ring on the table and fell asleep again. | 둘 다 |
+| 11 | 10 | 해설 | 아침이 되자 벨은 궁전 정원에 있었어요. 야수는 샘가에 힘없이 누워 있었어요. | In the morning, Belle was in the palace garden. The Beast lay by the spring, weak and still. | 둘 다 |
+| 11 | 10 | 해설 | 벨은 후다닥 달려가 야수 곁에 털썩 무릎을 꿇었어요. | Belle ran over, pitter-patter, and dropped to her knees beside the Beast. | 둘 다 |
+| 11 | 10 | 벨 | 야수님, 일어나요! | Beast, wake up! | 둘 다 |
+| 11 | – | 해설 | 샘물을 톡 눌러 봐요. | Tap the spring water. | 놀이 |
+| 11 | 10 | 해설 | 벨은 샘물을 두 손으로 떠서 야수에게 똑똑 떨어뜨려 주었어요. | Belle scooped up water with both hands and let it drip, drip on the Beast. | 읽기 |
+| 11 | 10 | 야수 | 벨… 돌아왔구나. | Belle... you came back. | 둘 다 |
+| 11 | 10 | 야수 | 너랑 이야기하던 저녁이 참 그리웠어. | I missed our evening talks so much. | 둘 다 |
+| 11 | 10 | 벨 | 저도요. 이젠 매일 저녁 함께 웃고 싶어요. | So did I. I want us to laugh together every evening. | 둘 다 |
+| 11 | 10 | 벨 | 사랑해요, 야수님. 제 남편이 되어 주세요. | I love you, Beast. Please be my husband. | 둘 다 |
+| 11 | 10 | 해설 | 그러자 반짝! 야수가 멋진 왕자님으로 변했어요. | And then, a flash of light! The Beast turned into a handsome prince. | 둘 다 |
+| 11 | 11 | 왕자 | 고마워요, 벨. 겉모습만 보지 않고 내 마음을 봐 줬어요. | Thank you, Belle. You did not judge me by my looks. You saw my heart. | 둘 다 |
+| 11 | 11 | 왕자 | 요정이 건 마법이 이제 풀렸어요. | The fairy's spell is broken at last. | 둘 다 |
+| 11 | 11 | 해설 | 아버지와 언니들도 달려왔어요. | Father and her sisters came running too. | 둘 다 |
+| 11 | 11 | 해설 | 벨과 왕자님은 장미가 활짝 핀 정원에서 결혼했어요. | Belle and the prince got married in the garden, among the roses. | 둘 다 |
+| 11 | 11 | 해설 | 모두 함께 궁전에서 행복하게 살았어요. | And they all lived happily together in the palace. | 둘 다 |
+
+<details>
+<summary>초판 연출의 L 번호 대조용 원고</summary>
+
 - `say()` 에 넘기는 한국어 문장은 아래 표의 문장과 **정확히** 같아야 녹음이 붙는다(한 글자라도 다르면 Typecast 클립이 없으므로 기계음도 없이 조용히 넘어간다 → §11 의 `_audio.json` 으로 빠짐을 잡는다).
 - 배역 이름: nar(해설) belle beast father sisa(큰언니) sisb(작은언니) prince. 왕자는 야수와 같은 목소리(George)를 일부러 쓴다(변신한 같은 사람).
 - 한 줄에 두 배역(L4, L63)은 말풍선 한 줄에 클립 두 개가 이어진다(엔진 지원).
@@ -341,6 +493,8 @@ snow_white.js 꽃잎(533~538행)과 같은 방식. `T.world` 에 `circle r 4~7 f
 | L76 | 11 | 해설 | 아버지와 언니들도 달려왔어요. | Father and her sisters came running too. |  |
 | L77 | 11 | 해설 | 모두 함께 궁전에서 행복하게 살았어요. | And they all lived happily together in the palace. |  |
 | L78 | 11 | 해설 | 겉모습이 아니라 마음을 봐요. | Look at the heart, not the looks. | 교훈 (run() 반환 문구와 같다) |
+
+</details>
 
 ## 7. 효과음 (sounds/sfx/<이름>.mp3, `AudioFX.sfx(name, vol)`)
 
@@ -434,7 +588,7 @@ snow_white.js 꽃잎(533~538행)과 같은 방식. `T.world` 에 `circle r 4~7 f
 
 가로 1366×1024
 - [ ] 끝까지 자동 재생되고 `errors` 에 404·예외가 없다(그림 경로·`ASP` 이름 오타).
-- [ ] 첫 조작(2장 말 톡)의 손 힌트가 **시작 버튼 뒤 30초 안**에 보인다(`_audio.json` 의 L7 '말을 톡 눌러 봐요' 시각 ≤ 28s). 넘으면 §3 장면 2 의 지시대로 줄인다.
+- [ ] 아버지가 세 딸에게 선물을 묻고 벨이 장미를 부탁한 다음 말을 누를 수 있다.
 - [ ] 전체 길이 7~10분(`_audio.json` 마지막 클립 시각 + 끝 화면). 10분을 넘으면 `say` 뒤 `sleep(500)` 을 350 으로, 7분이 안 되면 장면 사이 `sleep` 을 늘린다(대사는 건드리지 않는다).
 - [ ] 머리 크기: 1장(아버지·벨·언니들), 7장 A(야수·벨·아버지), 11장(왕자·벨·가족) 스크린샷에서 사람 머리 폭이 ±10% 안에 같고, 야수 머리는 벨의 1.2~1.4배, 야수 키는 벨의 약 1.5배. 틀리면 `HT`(§2-2).
 - [ ] 방향: 2장 말·아버지가 오른쪽(길 쪽)을 보고 오른쪽으로 나간다. 3장 눈길도 오른쪽으로 간다. 9장 벨은 거울(왼쪽)을 본다. 11장 벨은 오른쪽(야수)으로 달린다. 침대·눕기 그림이 뒤집히지 않았다.

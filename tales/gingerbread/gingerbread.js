@@ -48,7 +48,40 @@
   const G = .86;
   Object.keys(HT).forEach(k => { HT[k] = Math.round(HT[k] * G); });
   /* ASP.txt (post_tale.py, 2026-11-28). preload 가 실제 비율로 다시 덮는다 */
-  const ASP = {};
+  // 늦게 뜬 그림도 첫 장면부터 원래 종횡비로 배치한다. assets/v3w 원본의 폭 ÷ 높이.
+  const ASP = {
+    gb_cow_face: 0.915, gb_cow_graze: 1.81452, gb_cow_look_r: 1.33167, gb_cow_pant: 1.44667,
+    gb_cow_run: 1.36667, gb_cow_stand_l: 1.46, gb_fg_chair_back: 0.64667, gb_fg_fence_post: 0.64167,
+    gb_fg_fir_branch_l: 1.53322, gb_fg_fir_branch_r: 1.49667, gb_fg_fir_sil: 3.13589, gb_fg_garland_l: 1.44833,
+    gb_fg_haybale: 1.39833, gb_fg_reeds: 0.83833, gb_fg_snowbank: 4.5, gb_fox_block_front: 0.76833,
+    gb_fox_ear_up: 1.37167, gb_fox_face: 0.94667, gb_fox_lick: 0.815, gb_fox_lie: 2.15827,
+    gb_fox_mouth_open: 1.26333, gb_fox_run: 1.99557, gb_fox_stand_l: 1.37167, gb_fox_stretch: 1.31667,
+    gb_fox_walk_away: 1.17833, gb_grandpa_arm_granny: 0.61167, gb_grandpa_chair: 0.54, gb_grandpa_face: 0.86833,
+    gb_grandpa_laugh_front: 0.44167, gb_grandpa_pant: 0.54, gb_grandpa_point_r: 0.58833, gb_grandpa_reach_run: 0.755,
+    gb_grandpa_shrug_l: 0.62, gb_grandpa_sniff: 0.52333, gb_grandpa_stand_l: 0.46333, gb_grandpa_stand_r: 0.37667,
+    gb_granny_cutter: 0.55667, gb_granny_decorate: 0.67333, gb_granny_face: 0.69333, gb_granny_knead: 0.65,
+    gb_granny_oven_open: 0.66167, gb_granny_pant: 0.58667, gb_granny_point_tray: 0.59667, gb_granny_reach_run: 0.78333,
+    gb_granny_sad_window: 0.49833, gb_granny_shocked: 0.65, gb_granny_stand_l_sad: 0.50333, gb_granny_stand_r: 0.50333,
+    gb_man_caught_front: 0.775, gb_man_cheer_front: 0.77833, gb_man_dough: 0.71833, gb_man_dough_face: 0.71833,
+    gb_man_face: 0.72167, gb_man_jump_out: 0.83167, gb_man_look_down_tray: 0.67, gb_man_point_fox: 0.77333,
+    gb_man_run_a: 0.785, gb_man_run_b: 0.76333, gb_man_run_lookback: 0.725, gb_man_run_worried: 0.78667,
+    gb_man_skid: 0.76333, gb_man_stand_front: 0.72167, gb_man_stand_r: 0.46, gb_man_taunt_stand: 0.635,
+    gb_man_wave_back: 0.75333, gb_mower_a_look_r: 0.48, gb_mower_a_pant: 0.58, gb_mower_a_reach_run: 0.73667,
+    gb_mower_a_stand_l: 0.47333, gb_mower_a_work: 0.70167, gb_mower_b_look_r: 0.53833, gb_mower_b_pant: 0.63333,
+    gb_mower_b_reach_run: 0.78167, gb_mower_b_stand_l: 0.455, gb_mower_b_work: 0.77833, gb_mower_face: 0.835,
+    gb_pig_face: 1.075, gb_pig_jump_over: 1.51771, gb_pig_pant: 1.05167, gb_pig_peek_fence: 0.78167,
+    gb_pig_run: 1.47667, gb_pig_stand_l: 1.46, gb_prop_cutter: 0.84167, gb_prop_dish_candy: 1.22333,
+    gb_prop_dish_raisin: 1.22333, gb_prop_dish_sugar: 1.22333, gb_prop_fence_gate: 1.82556, gb_prop_flail_thrown: 1.40667,
+    gb_prop_flour_tin: 0.795, gb_prop_fox_tree: 0.83667, gb_prop_haybale: 1.39833, gb_prop_haystack_snow: 1.03833,
+    gb_prop_oven_closed: 0.81167, gb_prop_oven_glow: 1.13833, gb_prop_oven_open: 0.81167, gb_prop_piece_buttons: 0.71833,
+    gb_prop_piece_buttons_cut: 0.71833, gb_prop_piece_eyes: 0.715, gb_prop_piece_eyes_cut: 0.71833, gb_prop_piece_shoes: 1.56522,
+    gb_prop_piece_shoes_cut: 0.71833, gb_prop_piece_smile: 0.71667, gb_prop_piece_smile_cut: 0.71833, gb_prop_pigpen_fence: 1.81087,
+    gb_prop_rocking_chair: 0.82333, gb_prop_rolling_pin: 4.41176, gb_prop_scythe_down: 1.88679, gb_prop_sign_choice: 1.005,
+    gb_prop_smell: 0.73333, gb_prop_table: 1.77515, gb_prop_tray: 1.94805, gb_prop_wreath_door: 0.91333,
+    gb_thresher_a_look_r: 0.58, gb_thresher_a_pant: 0.59, gb_thresher_a_reach_run: 0.75, gb_thresher_a_stand_l: 0.57333,
+    gb_thresher_a_work: 0.855, gb_thresher_b_look_r: 0.61, gb_thresher_b_pant: 0.58, gb_thresher_b_reach_run: 0.755,
+    gb_thresher_b_stand_l: 0.61, gb_thresher_b_work: 0.74, gb_thresher_face: 0.78333,
+  };
   /* 보는 쪽(그림을 보고 정함, 2026-11-28). 정면은 방향을 못 바꾼다.
      주의: 탈곡 a·b, 풀 베는 a 의 'stand_l' 그림은 이름과 달리 오른쪽을 본다(_rej 원본을 뒤집은 판도 얼굴이 오른쪽). 4분의 3 얼굴이라 코드로 뒤집어 쓴다.
      돼지 jump_over 는 왼쪽을 본다(PLAN 은 오른쪽) → 코드로 뒤집는다 */
@@ -316,7 +349,7 @@
     const EXTRA = ['gb_prop_piece_smile_cut', 'gb_prop_piece_eyes_cut', 'gb_prop_piece_buttons_cut', 'gb_prop_piece_shoes_cut', 'gb_prop_tray', 'gb_prop_dish_raisin', 'gb_prop_dish_candy', 'gb_prop_dish_sugar', 'gb_prop_sign_choice', 'gb_prop_oven_glow'];
     const loads = [];
     [...BGS, ...EXTRA, ...Object.keys(HT)].forEach(k => { const pr = T.preload(src(k)); loads.push(pr.then(ok => { artOK[k] = ok; if (ok && pr.img && pr.img.naturalHeight) ASP[k] = pr.img.naturalWidth / pr.img.naturalHeight; })); });
-    await Promise.race([Promise.all(loads), sleep(6000)]);
+    await Promise.race([Promise.all(loads), new Promise(resolve => setTimeout(resolve, 6000))]);
 
     /* ---- 인물 ---- */
     const pz = (who, ps) => Object.fromEntries(ps.map(p => [p, `gb_${who}_${p}`]));

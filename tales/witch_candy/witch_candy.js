@@ -1270,6 +1270,7 @@
     cue('knock', .6); lit = true; K.flameS.style.display = 'none'; K.flameB.style.display = '';
     cue('fire_crackle', .7); cue('whoosh', .5); T.pop(K.wood.getBBox ? POT.cx : POT.cx, POT.cy + 20, tr('화르륵!'), '#E8703A');
     bubbles(); amb('pot_boil', .2, 6);
+    await say('다현이가 장작에 불씨를 톡 올렸어요.');
     await say(S.B3);
     cat.hop(8, 300); await say(S.B4);   // 효과음 고양이·말풍선 '냐옹!'은 뺐다 — 녹음 '냐옹!'과 겹쳐 두 번 울렸다(2026-10-29)
     FRS.forEach(f => f.hop(8, 300)); cue('pop', .4); await sleep(600);   // 친구들 '뽀글뽀글!' 뺌

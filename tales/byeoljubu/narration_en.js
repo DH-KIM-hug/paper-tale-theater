@@ -27,6 +27,7 @@ const NARRATION_CLIPS_EN = {
 };
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "깜짝!": "Oh!",
  "별주부전": "The Rabbit and the Terrapin",
  "달콤한 말에 덥석 따라가지 말아요. 어려울 땐 차분히 생각해요.": "Do not follow sweet words right away. When things are hard, stay calm and think.",
  "아픈 용왕님": "The Sick Dragon King",

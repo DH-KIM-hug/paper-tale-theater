@@ -49,10 +49,10 @@
   MATF.forEach(f => { FIXED_ASP[f] = MAT_W / MAT_H; });
   /* 높이 — 같은 부위(얼굴 폭) 크기가 같아지도록 정한 값. 그림이 오면 얼굴 폭을 재서 고친다(SPEC §2-2) */
   const HT = {
-    pp_princess_stand: 240, pp_princess_wet: 240, pp_princess_climb: 245, pp_princess_lie_a: 129, pp_princess_lie_b: 129, pp_princess_sleepy: 240, pp_princess_honest: 240, pp_princess_hold: 240, pp_princess_wave: 250,
-    pp_prince_sigh: 240, pp_prince_stand: 240, pp_prince_surprise: 245, pp_prince_joy: 255, pp_prince_hold: 240,
-    pp_queen_smile: 225, pp_queen_wink: 225, pp_queen_place: 200, pp_queen_lift: 250, pp_queen_hug: 225,
-    pp_king_lantern: 225,
+    pp_princess_stand: 257, pp_princess_wet: 257, pp_princess_climb: 245, pp_princess_lie_a: 129, pp_princess_lie_b: 129, pp_princess_sleepy: 257, pp_princess_honest: 257, pp_princess_hold: 257, pp_princess_wave: 268,
+    pp_prince_sigh: 257, pp_prince_stand: 257, pp_prince_surprise: 262, pp_prince_joy: 273, pp_prince_hold: 257,
+    pp_queen_smile: 241, pp_queen_wink: 241, pp_queen_place: 214, pp_queen_lift: 268, pp_queen_hug: 241,
+    pp_king_lantern: 241,
     pp_prop_duvet: 20, pp_prop_pillow: 40, pp_prop_bed_board: 30, pp_prop_ladder: 470,
     pp_prop_boat: 44, pp_prop_far_lands: 44, pp_prop_cloud: 70, pp_prop_lightning: 160, pp_prop_door_closed: 300, pp_prop_door_open: 300, pp_prop_case: 150, pp_prop_pea: 12,
     /* 레이어 소품(VISUAL_PLAN §5): 배경을 꾸미는 종이 조각. 누름을 받지 않는다 */
@@ -710,6 +710,7 @@
       see([at(boat, 900)], RIGHT_END, SAIL, { skip: [queen] });   // 세로: 배를 따라 창 오른쪽 끝까지(왕자는 반만 걸리지 않게 화면 밖으로. 375 폭 폰은 왕비 왼쪽 끝이 조금 잘린다)
       const t = boat.move(900, 300, SAIL, 'linear');
       await say('왕자는 배를 타고 온 세상을 돌아다녔어요.'); await t;
+      await say('파도가 출렁출렁, 배는 이 나라 저 나라로 둥실둥실 떠갔어요.');
       await sleep(500);
       boat.turn('left');
       see([prince, queen], [boat], SAIL);   // 세로: 돌아오는 배와 함께 왕자 쪽으로
@@ -720,6 +721,7 @@
     see([prince], [queen], 600);
     prince.wiggle(3, 500); pop(prince.x - 95, FL - 250, tr('휴우'), '#1F2A56');
     await say('온 세상을 다 가 봤지만, 진짜 공주인지 알 수 없었어요.');
+    await say('여행을 마친 왕자는 자기 성으로 돌아왔어요.');
     await sleep(SCENE_END);
 
     /* ===== 2. 폭풍우 밤 (자동) ===== */
@@ -743,6 +745,7 @@
         pop(250, 40, tr('우르릉'), '#1F2A56');
       })();
       await say('그날 밤, 비가 쏟아지고 천둥이 우르릉!'); await t;
+      await say('주룩주룩, 쏴아쏴아, 빗줄기가 성문을 두드렸어요.');
     }
     await sleep(600);
     doorC.wiggle(4, 300); sfx(T, 'knock', .6, () => T.tone([900, 400], .1, { vol: .2 })); pop(700, 150, tr('똑똑'));
@@ -776,6 +779,7 @@
     await say('비를 맞았지만 괜찮아요. 저는 진짜 공주예요!');
     queen.wiggle(3, 400);
     await say('어서 들어와 몸을 말리렴.');
+    await say('공주가 성 안으로 들어오자 왕비는 곰곰 생각했어요.');
     queen.look('wink'); pop(queen.x + 70, FL - 250, tr('찡긋'));
     await say('진짜 공주인지는… 살짝 알아볼까?');
     await T.anim(rain3, [{ opacity: 1 }, { opacity: 0 }], 600);
@@ -790,6 +794,7 @@
       see([matC, pillow, peaC], [queen], 0);
     }, peaC.pos);
     await say('왕비님은 손님방에 완두콩 한 알, 베개, 매트리스 한 장을 가져왔어요.');
+    await say('왕비님은 두리번두리번, 아무도 없는지 살폈어요.');
     cue('question', .6);
     await T.ask('셋 중에서 제일 작은 것은 뭘까요? 눌러 봐요.', () => T.choose([
       { el: peaC.hit, ok: true },
@@ -863,6 +868,8 @@
     rig.appendChild(peaB.pos);
     pop(TX, 150, tr('푹신푹신')); duvs.forEach(d => d.hop(6, 400));
     await say(QUILT);
+    await say('침대는 성의 지붕만큼 높아져서, 사다리가 필요했어요.');
+    await say('잠잘 시간이 되자 왕비가 공주를 손님방으로 데려왔어요.');
     await sleep(SCENE_END);
 
     /* ===== 6. 위? 아래? (배움 놀이 3: 위·아래) ===== */
@@ -911,6 +918,7 @@
       await Promise.all([pea.move(TX + 125, TOP20, CLIMB, 'linear'), rigTo(T, RIG_UP, CLIMB)]);
       climbing = false;
     }
+    await say('공주는 사다리를 영차영차, 한 칸 한 칸 올라갔어요.');
     pea.look('lie_a'); pea.place(TX, DUV_TOP); sfx(T, 'paper_down', .3); topStars(4, RIG_UP);
     await say('와, 높다! 잘 자요.');
     await sleep(SCENE_END);
@@ -940,6 +948,7 @@
     await sleep(600);   /* 2026-10-29 쉼 줄임: 2500→600, 뒤척 1600→900 */
     await rigTo(T, RIG_UP, 1600);
     pea.look('lie_b'); await sleep(900); pea.look('lie_a'); await sleep(900);
+    await say('공주는 밤새 뒤척뒤척, 한숨도 자지 못했어요.');
     await sleep(SCENE_END);
 
     /* ===== 8. 아침 인사 (자동) ===== */
@@ -963,6 +972,7 @@
     see([queen, prince], [pea]);   // 세로: 놀라 말하는 왕비와 왕자
     prince.look('surprise'); prince.hop(10, 320);
     await say('매트리스 스무 장 아래 완두콩을 느끼다니! 진짜 공주로구나!');
+    await say('왕자는 기뻐서 폴짝폴짝 뛰었어요.');
     queen.look('hug'); sfx(T, 'paper_up', .4);
     see([at(queen, pea.x - 85), pea], [prince], 700, { skip: [queen] });   // 세로: 공주에게 가는 왕비를 따라(도착 자리로 잰다), 왕자까지 되도록
     await queen.move(pea.x - 85, FL, 700, 'ease-out');
@@ -982,6 +992,7 @@
     await say('왕자와 공주는 손을 꼭 잡았어요.');
     prince.hop(8, 320); pea.hop(8, 320);
     await say('진짜 공주님을 드디어 찾았어요!');
+    await say('꽃잎이 팔랑팔랑 날리고, 모두 활짝 웃었어요.');
     petals(T);
     see([[kase.x - KASE_W / 2 - 1, kase.x + KASE_W / 2 + 1]], [pea, prince]);   // 세로: 유리 상자(누르는 자리까지) 쪽으로, 공주·왕자는 되도록
     await say('완두콩은 박물관에 갔대요.');

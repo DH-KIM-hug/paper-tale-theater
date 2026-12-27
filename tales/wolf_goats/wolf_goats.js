@@ -16,7 +16,7 @@
     wg_kid7_base: [435, 480], wg_kid7_joy: [408, 410],
   };
   const show = (n, on) => n.setAttribute('opacity', on ? 1 : 0);
-  const KX = i => 320 + 60 * i; // 아기 염소 일곱이 한 줄로 설 자리 (세로 화면에서도 보이는 가운데 폭 안)
+  const KX = i => 281 + 73 * i; // 아기 염소 일곱이 한 줄로 설 자리 (세로 화면에서도 보이는 가운데 폭 안)
 
   /* 2026-10-23 화려한 재기획(VISUAL_PLAN.md): 장면 키(읽어 주기 포함)는 그대로 그림만 v2·라이트박스.
      부엌 창·시계·난로, 집 안 문(문 밑 틈 369)·창·벤치, 어질러진 방 시계·의자·이불, 집 앞 문, 나무 기둥, 우물·울타리는 원본과 겹쳐 같은 자리.
@@ -132,7 +132,7 @@
     a.onfinish = () => t.remove();
   });
   const PAW_SPOTS = [[235, 470], [295, 505], [355, 462], [410, 520], [465, 478], [525, 512], [580, 468]]; // 하얀 발 장면: 문 쪽을 보는 아기 염소 자리
-  const mama = (T, x, y, h = 270, first = 'basket') => { const m = (LAST.mom = figure(T, x, y, h, {
+  const mama = (T, x, y, h = 302, first = 'basket') => { const m = (LAST.mom = figure(T, x, y, h, {
     basket: 'wg_mama_basket', warn: 'wg_mama_warn', surprise: 'wg_mama_surprise', scissors: 'wg_mama_scissors', dance: 'wg_mama_dance' }, first)); ACT.push(m); return m; };
   const prop = (T, f, x, y, h) => figure(T, x, y, h, { a: f }, 'a');
   const knock = () => { AudioFX.sfx('knock', .9); };
@@ -238,14 +238,14 @@
     };
     /* 화면을 돌리면: 세로가 되면 마지막 시점으로, 가로가 되면 무대 전체로 */
     try { matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(() => { if (P()) { if (lastSee) { const v = seeCZ(...lastSee); T.camSnap(v.c, 280, v.z); } } else T.camSnap(500, 280, 1); }, 120)); } catch (e) { /* 무시 */ }
-    const KIDS = [[277, 723]]; // 한 줄로 선 아기 염소 일곱(KX 320~680, 폭 약 86)
+    const KIDS = [[226, 774]]; // 한 줄로 선 아기 염소 일곱
     T.faceArt({ wolf: '../../assets/v3w/wg_wolf_face.webp' }); // 말풍선 얼굴 전용 그림(2026-11-22): 첫 그림이 얼굴이 아니거나 무대에 없을 때도 같은 얼굴
     T.faces({ mom: () => LAST.mom, wolf: () => LAST.wolf, kid: () => LAST.kid }); // 말하는 인물 얼굴(세로 휴대폰 대사 상자). 아기 염소는 가장 최근에 놓인 한 마리
     if (T.fx) T.fx.style.pointerEvents = 'none'; // 효과 글자(pop)가 누르는 대상을 덮어 누름을 가로채지 않게 (2026-10-22)
     const scene = (label, fn) => T.sceneCard(label, () => { T.clear(); ACT.length = 0; T.camSnap(500, 280, 1); fn(); });
     const hopAll = (list, h = 24) => Promise.all(list.map((a, i) => sleep(i * 70).then(() => a.hop(h, 360))));
     let kids;
-    const lineUp = (y = 520, h = 90) => { kids = [1, 2, 3, 4, 5, 6, 7].map((n, i) => kid(T, n, KX(i), y, h)); return kids; };
+    const lineUp = (y = 520, h = 111) => { kids = [1, 2, 3, 4, 5, 6, 7].map((n, i) => kid(T, n, KX(i), y, h)); return kids; };
 
     /* ================= 읽어 주기 (docs/READ_MODE.md): 대본 read_script_el.json 의 동사 → 놀이판 연출을 감싼 얇은 함수 =================
        장면 자리·크기·카메라는 놀이판 그 장면 그대로(대본 좌표는 놀이판 그림과 맞지 않아 쓰지 않는다). */
@@ -534,6 +534,7 @@
     await T.curtain(true);
     intro.go(); // 시작 음악 (놀이)
     await say('아주 먼 옛날, 엄마 염소와 일곱 마리 아기 염소가 살았어요.');
+    await say('아기 염소들은 날마다 깡충깡충, 집 안을 뛰어다녔지요.');
     await hopAll(kids); AudioFX.jingle();
     await say('어느 날, 엄마 염소가 바구니를 들고 말했어요.');
     await say('"엄마는 풀을 뜯으러 다녀올게. 늑대가 오면 문을 열어 주면 안 돼!"');
@@ -541,6 +542,7 @@
     mm.pose('warn'); mm.hop(14, 300);
     await say('"늑대는 목소리가 굵고 거칠고, 발이 시커멓단다. 꼭 기억해!"');
     await say('"네, 엄마!" 아기 염소들이 큰 소리로 대답했어요.');
+    await say('엄마는 문을 꼭 닫고, 터벅터벅 들판으로 나갔어요.');
     await hopAll(kids); mm.pose('basket');
     see(KIDS, [[1040, 1200]], 2600, { skip: [mm] });   // 세로: 문밖으로 나가는 엄마 쪽으로 조금
     await mm.move(1120, 478, 2600);
@@ -554,10 +556,12 @@
     await say('"얘들아, 엄마야. 문 열어 줘!" 굵고 거친 목소리였어요.');
     await cutArt(T, 'wg_cut_keyhole', 'surprise'); // 2026-10-22: 열쇠 구멍에 늑대 눈 하나만, 아기 염소들은 숨죽여 듣는다(늑대 한 마리). 옛 wg_cut_voice 는 늑대가 둘로 보여 뺐다
     await say('아기 염소들이 서로 쳐다보았어요.');
+    await say('귀를 쫑긋, 눈을 깜빡깜빡. 뭔가 이상했어요.');
     await sleep(500);
     kids[0].hop(20, 320);
     await say('"목소리가 굵고 거칠어. 우리 엄마가 아니야!" 첫째가 말했어요.');
     await say('"저리 가요, 늑대!" 아기 염소들이 소리쳤어요.');
+    await say('늑대는 투덜투덜, 문 앞에서 발길을 돌렸어요.');
     await hopAll(kids, 18);
 
     /* --- 3. 분필 먹은 늑대 --- */
@@ -565,6 +569,7 @@
     const wc = wolf(T, 500, 520, ['chalk', 'knock'], 'chalk');
     await say('늑대는 곰곰이 생각했어요.');
     await say('"목소리를 곱게 만들어야지. 분필을 먹어 볼까?"');
+    await say('와작와작, 늑대는 분필을 우적우적 씹어 먹었어요.');
     const chalk = i => { wc.hop(14, 240); T.pop(500 + (i % 2 ? 60 : -60), 170, '와작!'); AudioFX.sfx('crunch'); };
     await sleep(500); // 분필 씹기는 이야기 사건이라 아이가 누르지 않고 저절로 (2026-11-24 아스트라 C)
     for (let i = 1; i <= 3; i++) { await chalk(i); await sleep(500); }
@@ -578,6 +583,9 @@
     [['♪', '#7B4F8C', 470, 250], ['✦', '#D9A94E', 520, 205], ['♫', '#E8703A', 430, 215], ['✦', '#3E7CB1', 560, 265]].forEach(([c, col, x, y], i) => floaty(T, x, y, c, col, 40, i * 260));
     await say('"얘들아, 엄마야. 문 열어 줘~"');
     await say('"그럼 문틈으로 발을 보여 주세요!" 아기 염소들이 말했어요.');
+    await say('하지만 시커먼 발을 보고 아기 염소들은 문을 안 열었어요.');
+    await say('늑대는 방앗간으로 쪼르르 달려가 밀가루 자루를 찾았어요.');
+    await say('늑대는 다시 염소네 집 문 앞으로 돌아왔어요.');
 
     /* --- 4. 집 안: 문 밑으로 하얀 발 (2026-10-22: 커다란 창문 배경 대신 집 안. 문 밑 틈으로 밀가루 발만 쑥, 늑대 몸은 문밖) --- */
     await scene('하얀 발', () => { bg(T, 'house'); see([[8, 184]], [[192, 623]], 0); });   // 세로: 문 밑 틈(x 6~184)으로 나올 하얀 발과 문 쪽을 보는 아기 염소
@@ -638,11 +646,13 @@
     sfx('tiptoe_pizz', .6); // 늑대가 살금살금 뒤진다
     await wk.move(420, 540, 1600);
     await say('"어디 숨었나? 다 찾아낼 테다!" 늑대가 집 안을 뒤졌어요.');
+    await say('이불을 휙, 바구니를 뒤적뒤적. 늑대는 킁킁 냄새를 맡았어요.');
     wk.hop(30, 420); quilt.hop(14, 300); laundry.hop(14, 300); sfx('zip_away', .6); // 꿀꺽 대신 만화 소리 (2026-10-28)
     // 배 컷은 '꿀꺽' 줄과 함께 떠서 다음 줄(포근한 뱃속)까지 보인다 (2026-11-02 그림·대사 맞춤)
     const bellyCut = cutArt(T, 'wg_cut_belly', null, 8500);
     await say('늑대는 시계 속만 빼고, 아기 염소들을 모두 찾아내서 꿀꺽 삼켜 버렸어요.');
     await say('하지만 아기 염소들은 다치지 않았어요. 아주 따뜻하고 포근한 뱃속이었거든요.');
+    await say('늑대가 떠난 집 안에는 막내만 숨어 있었어요.');
     await bellyCut;
 
     /* --- 6. 엄마가 돌아왔어요 --- */
@@ -660,8 +670,10 @@
     await k7.move(480, 530, 700); clock2.pose('a'); k7.pose('joy');
     await say('"엄마!" 막내가 시계 속에서 폴짝 나왔어요.');
     await say('"늑대가 형들과 누나들을 꿀꺽 삼켰어요!"');
+    await say('막내는 엄마 품에 안겨 훌쩍훌쩍 울었어요.');
     mm2.pose('scissors');
     await say('"걱정 마. 엄마가 꼭 구해 줄게!" 엄마는 가위와 바늘을 챙겼어요.');
+    await say('엄마와 막내는 집을 나와 늑대가 있는 나무를 찾았어요.');
 
     /* --- 7. 나무 아래 늑대 (2026-10-22: 늑대를 서 있는 늑대와 같은 크기로, 오른쪽 큰 나무 밑 그늘에 눕힌다. 머리는 엄마가 오는 왼쪽) --- */
     await scene('나무 아래 늑대', () => { bg(T, 'tree'); see([[545, 830]], [[54, 301]], 0); });   // 세로: 나무 아래 잠든 늑대(엄마와 막내는 왼쪽 밖에서 걸어 들어온다)
@@ -673,6 +685,7 @@
     (async () => { while (snoring) { floaty(T, 560, 340, 'z', '#3F6B4F', 34); floaty(T, 585, 305, 'Z', '#3F6B4F', 44, 500); await sleep(2400); } })();
     sfx('sleepy_tuba', .5);
     await say('늑대는 배가 불러서, 나무 아래에서 쿨쿨 자고 있었어요.');
+    await say('드르렁 드르렁, 배가 불룩불룩 오르락내리락했지요.');
     T.pop(560, 250, '쿨쿨~', '#3F6B4F');
     /* 대사 동안 한 발씩 디디며 오른쪽으로 다가간다(2026-11-24 아스트라 B) */
     const creep = [0, 1, 2, 3, 4].map(k => sleep(k * 380).then(() => { mm3.hop(7, 220); sleep(120).then(() => k7b.hop(7, 220)); }));
@@ -681,6 +694,7 @@
     await sleep(500);
     mm3.hop(14, 300);
     await say('"쉿! 늑대가 깨지 않게, 살살 배에서 아기들을 꺼내 줄게."');
+    await say('"엄마, 조심조심이요." 막내가 소곤소곤 속삭였어요.');
 
     /* --- 8. 늑대 배에서 뿅! (2026-10-22 사용자 결정: 그림자 극장 대신 원작처럼 잠든 늑대 배에서 꺼낸다.
        가위질·가르는 순간은 엄마 몸이 배를 가려 보이지 않게, 피·상처 없음. 아기 염소가 배에서 튀어나오는 모습은 보여 준다) --- */
@@ -727,6 +741,7 @@
     see([wh], [[446, 690]], 0);
     await say('잠에서 깬 늑대가 비틀비틀 일어났어요.');
     await say('"아이고, 배가 무거워. 목이 말라!"');
+    await say('뒤뚱뒤뚱, 늑대는 무거운 배를 안고 우물로 갔어요.');
     if (P()) see([[585, 815]], [[446, 690]], 2600, { skip: [wh] }); else T.camTo(700, 280, 1, 2600);   // 세로: 우물로 가는 늑대를 따라간다
     await wh.move(700, 520, 2600);
     await say('"우물에서 물을 마셔야지."');
@@ -750,6 +765,7 @@
     see(kids, [md], 0);
     T.finale();
     await say('엄마와 일곱 아기 염소는 손을 잡고 신나게 춤을 추었어요.');
+    await say('빙글빙글, 깡충깡충! 웃음소리가 까르르 울려 퍼졌지요.');
     await hopAll(kids, 34); md.hop(30, 400); T.confetti(); finaleMusic(); // 맨 끝 축하 음악(2026-10-31 사용자)
     // 가운데 아기 염소를 톡톡: 누를 때마다 엄마와 아기 염소들이 차례로 폴짝 (자유 놀이 없음)
     const dance = () => { AudioFX.tap(); md.hop(30, 340); kids.forEach((k, j) => setTimeout(() => k.hop(30, 340), j * 70)); };

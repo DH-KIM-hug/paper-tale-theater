@@ -19,13 +19,13 @@
      - bowl / bowl_empty: 그림 속 김은 지우고(김은 코드가 그린다) 빈 그릇은 죽 자리를 그릇 안쪽 색으로
      - chair_small_back·seat·legL·legR: 작은 의자를 네 조각으로 (뿌지직 → 와르르, 고치기)
      - bed_*_blanket: 이불만 오린 한 장 (골디락스가 침대와 이불 사이에 눕는다)
-     - bed_small: 다시 뽑은 그림(큰·중간 침대처럼 위에서 본 모습). gl_bg_bed_top 새 그림은 여전히 지평선·언덕이 보여(위에서 본 바닥 아님) 안 바꿈
+     - bed_small: 다시 뽑은 그림(큰·중간 침대처럼 위에서 본 모습). 침대·이불과 별도로 바닥만 넣는다.
      - cut_crack: 의자 등판에 붙은 눈·볼을 지운 것. 치마 걸림 컷은 코드 그림 그대로 */
   const AS = '../../assets/';
   /* 화려한 다층 재기획(VISUAL_PLAN.md, 2026-10-23): 부엌·집 앞·침대 옆은 v2, 숲길은 새벽 라이트박스(통나무집 자리 그대로라 집 클립도 그대로),
      곰 가족이 돌아오는 첫 줄은 해 질 녘 집 앞 라이트박스(door_dusk). 집·문·창·난로·창문 자리는 옛 그림과 겹쳐 같음. 세기·고르기 장면(식탁·거실·침대 위)은 그대로 */
   const BG = { kitchen: 'v3w/gl_bg_kitchen_v2.webp', forest: 'v3w/gl_lb_forest_dawn.webp', door: 'v3w/gl_bg_door_v2.webp', door_dusk: 'v3w/gl_lb_door_dusk.webp', table: 'v3w/gl_bg_table.webp',
-    living: 'v3w/gl_bg_living.webp', bed_top: 'v3w/gl_bg_bed_top.webp', bed_side: 'v3w/gl_bg_bed_side_v2.webp' };
+    living: 'v3w/gl_bg_living.webp', bed_top: 'v3w/gl_bg_bed_floor.webp', bed_side: 'v3w/gl_bg_bed_side_v2.webp' };
   const ART = {};
   ['goldi_walk', 'goldi_walk_empty', 'goldi_pick', 'goldi_tongue', 'goldi_sorry', 'goldi_surprised', 'goldi_sit', 'goldi_side', 'goldi_side_sleep', 'goldi_lie', 'goldi_lie_sleep',
     'bear_dad', 'bear_mom', 'bear_baby', 'bear_baby_cry', 'bowl', 'bowl_empty', 'chair_big', 'chair_mid', 'chair_small',
@@ -63,7 +63,7 @@
   const CHAIR_SEAT = [153, 185, 168];                        // 앉는 자리 높이 (기준 크기)
   /* 침대: 베개 가운데 x · 이불 윗단 y (기준 크기). 그림 폭 200 × 1.5 (세로 화면도 같은 크기) */
   const BED_PILLOW = { big: [-1.2, -172], mid: [2.5, -142.8], small: [.6, -177.3] };
-  const GOLDI_LIE = .55;                                   // 침대에 누운 골디락스 크기 — 작은 침대에 쏙 들어가게
+  const GOLDI_BED = 1; // 서 있을 때와 누웠을 때 모두 머리 지름 93. 베개를 기준으로 눕힌다.
   const BOWL_RIM = () => (artUrl('bowl') ? 112 : 80);
   const TOPS5 = [[180, 420], [441, 614], [685, 806]];   // 5장 위에서 본 세 그릇의 가로 범위(숟가락 포함, 세로 시점용)
   function pic(T, g, key, { shadow = true, box } = {}) {
@@ -75,7 +75,7 @@
   }
   /* 배경 그림: 무대 1000×560을 덮고 가장자리를 조금 더 덮는다 (그림 비율 1760:992). 그림 밖은 끝 색으로 */
   const BG_EDGE = { kitchen: ['#bb783c', '#e0b085'], forest: ['#d2a458', '#c9a46d'], door: ['#8cc9eb', '#99925d'], door_dusk: ['#efbb60', '#724836'], table: ['#6d5131', '#6a3d27'],
-    living: ['#95633f', '#b58060'], bed_top: ['#573721', '#bd7d3d'], bed_side: ['#e6ab44', '#b36740'] };
+    living: ['#95633f', '#b58060'], bed_top: ['#bc7f45', '#bd7d3d'], bed_side: ['#e6ab44', '#b36740'] };
   /* 층 소품(gl_layer_*, 누름 없음): 폭/높이. 중간 층은 T.bg(배우 뒤), 앞 가림 층은 T.fx(배우 위). (cx, y) = 가운데·발끝, top 이면 윗변.
      세로 화면도 가로와 같은 자리(2026-12-08 세로 화면: 가로 좌표 그대로 + 부드러운 시점 이동) */
   const LASP = { fern_front: 1.0933, wildflowers_mid: 4.5226, branch_swirl: .7183, butterfly: 1.235, herb_garland: 1.325, quilt_curtain: .775, sil_branches: 1.0517 };
@@ -342,7 +342,7 @@
       el('rect', { x: cx + bx * k - 6, y: bottomY + by * k - 6, width: bw * k + 12, height: bh * k + 12, fill: '#fff', opacity: 0 }, blanket);
       const [px, py] = BED_PILLOW[bn];
       // 얼굴이 이불 윗단보다 22 위에 오게 (누운 그림의 얼굴 가운데 ≈ 발끝 기준 -106)
-      return { blanket, cx, s, headX: cx + px * k, headY: bottomY + py * k - 22 - 44 * GOLDI_LIE, bottomY, span: [cx + bx * k, cx + (bx + bw) * k] };
+      return { blanket, cx, s, headX: cx + px * k, headY: bottomY + py * k - 26 - 44 * GOLDI_BED, bottomY, span: [cx + bx * k, cx + (bx + bw) * k] };
     }
     const w = 200 * s, h = 300 * s, x0 = cx - w / 2, y0 = bottomY - h;
     paper(baseL, [['rect', { x: x0 - 10, y: y0 - 14, width: w + 20, height: h + 20, rx: 10, fill: s === 1 ? C.bark : s > .6 ? '#8E6240' : '#B0804F' }],
@@ -494,10 +494,10 @@
     T.paper(T.bg, [['ellipse', { cx: 500, cy: 520, rx: 420, ry: 40, fill: C.bean, opacity: .75 }]]);
   }
   function bedroomTopBG(T) {
-    /* 새 배경 그림엔 침대·양탄자가 이미 그려져 있어 침대 세 개와 겹친다 → 그림은 쓰지 않고 그 마룻바닥 색 + 마룻결로 그린다 */
+    if (bgImage(T, 'bed_top')) return;
     fill(T, '#C0833F');
     for (let i = 0; i < 12; i++) T.el('rect', { x: -40 + i * 90 + (i % 3) * 7, y: -400, width: 4, height: 1400, fill: '#8E5A28', opacity: .35 }, T.bg);
-    }
+  }
   function bedroomSideBG(T, wx = 80) {
     if (bgImage(T, 'bed_side', { dx: wx - 20 })) return; // 그림 속 창문(가운데 x≈95)이 wx+75에 오도록 민다
     logWall(T);
@@ -761,7 +761,7 @@
     const vo = k => { const u = Narrator.voiceLine(k); return u && AudioFX.voice(u); }; // 말풍선 없는 소리 대사
     const cutVo = k => setTimeout(() => vo(k), 380);
     const put = (a, x, y, s = 1, parent = T.world) => {
-      parent.appendChild(a.pos); a.setScale(s); a.place(x, y); a.pose(''); a.body.style.transform = ''; a.pos.style.opacity = '';
+      parent.appendChild(a.pos); a.setScale(B.includes(a) ? s * 1.08 : s); a.place(x, y); a.pose(''); a.body.style.transform = ''; a.pos.style.opacity = '';
       if (a.setFace) a.setFace('smile');
     };
     const headY = a => a.y - (a === goldi ? 150 : 215) * a.scale;
@@ -871,7 +871,7 @@
       },
       door1() {
         rs.door = doorBG(T).door;
-        rs.goldiFn = () => put(goldi, 740, 490, .8);
+        rs.goldiFn = () => put(goldi, 740, 490, 1);
         rs.goldiFn(); rView(() => [[goldi, [445, 546]]]);
       },
       table1() {
@@ -917,7 +917,7 @@
       living1() {
         livingBG(T);
         rs.chairs = [chair(T, T.world, 190, 500, SIZE[0]), chair(T, T.world, 480, 500, SIZE[1], { cushion: true }), chair(T, T.world, 790, 500, SIZE[2])];
-        rs.goldiFn = () => put(goldi, 640, 510, 1);
+        rs.goldiFn = () => put(goldi, 640, 510, 1.08);
         rs.goldiFn(); rView(() => [[rs.chairs[0], rs.chairs[1]], [goldi]]); SEEX = rs.chairs;
       },
       living2() {
@@ -933,7 +933,7 @@
         kitchenBG(T, true);
         const lx = [330, 500, 650, 770, 910];
         rs.bearsFn = () => { put(bears.dad, lx[4], 510, SIZE[0]); put(bears.mom, lx[3], 510, SIZE[1]); put(bears.baby, lx[2], 515, SIZE[2]); bears.baby.setFace('cry'); };
-        rs.goldiFn = () => { put(goldi, lx[0], 510, 1); goldi.setFace('sorry'); };
+        rs.goldiFn = () => { put(goldi, lx[0], 510, 1.08); goldi.setFace('sorry'); };
         rs.goldiFn();
         rs.fix = chair(T, T.world, lx[1], 510, SIZE[2]); rs.fix.setBroken(1);
         const hammer = rs.hammer = T.el('g', {}, T.fx);
@@ -948,13 +948,13 @@
         const bxs = [190, 470, 790];
         const bY = bgUrl('bed_top') && artUrl('bed_big') ? 545 : 470;
         rs.beds = [bedTop(T, baseL, topL, bxs[0], bY, SIZE[0], 'hard'), bedTop(T, baseL, topL, bxs[1], bY, SIZE[1], 'soft'), bedTop(T, baseL, topL, bxs[2], bY, SIZE[2], 'quilt')];
-        rs.goldiFn = () => put(goldi, 630, 540, .8, midL);
+        rs.goldiFn = () => put(goldi, 630, 540, GOLDI_BED, midL);
         rs.goldiFn(); rView(() => [[goldi], [rs.beds[1].span, rs.beds[2].span]]); SEEX = rs.beds.map(b => b.span);
       },
       bed_side2() {
         const winX = rs.rWinX = rWin();
         bedroomSideBG(T, winX); bedSide(T);
-        rs.goldiFn = () => { put(goldi, BED_SIDE_ART() ? 505 : 548, BED_SIDE_ART() ? 385 : 386, .85); goldi.pose('rotate(-90deg)'); goldi.setFace('sleep'); };
+        rs.goldiFn = () => { put(goldi, BED_SIDE_ART() ? 518 : 548, BED_SIDE_ART() ? 385 : 386, GOLDI_BED); goldi.pose('rotate(-90deg)'); goldi.setFace('sleep'); };
         rs.goldiFn();
         rs.blanket = blanketSide(T);
         rView(() => [[goldi], [bears.baby]]);
@@ -972,7 +972,7 @@
     const rBack = async () => {   // 앉거나 누워 있던 자리에서 일어선다
       if (rs.cush) { rs.cush.remove(); rs.cush = null; }
       if (rs.sitting) { rs.sitting = false; gmode('stand'); goldi.setFace('smile'); if (!rInst()) await goldi.move(640, 510, 400); else goldi.place(640, 510); }
-      if (rs.lying) { rs.lying = false; gmode('stand'); goldi.setScale(.8); goldi.setFace('smile'); goldi.place(630, 540); if (!rInst()) await sleep(200); }
+      if (rs.lying) { rs.lying = false; gmode('stand'); goldi.setScale(GOLDI_BED); goldi.setFace('smile'); goldi.place(630, 540); if (!rInst()) await sleep(200); }
     };
     const rSizeIdx = s => ({ big: 0, mid: 1, small: 2 }[s]);
     /* 세로: 장면의 기본 시점(rView 에 맡긴 꼭·되도록)으로. 읽어 주기 낭독은 카메라를 기다리지 않는다 */
@@ -1159,10 +1159,10 @@
         if (verb === 'lie') return (async () => {
           await rBack(); const i = rSizeIdx(a1), bd = rs.beds[i];
           rSee([bd.span], null, 600);
-          const s = goldi.art ? GOLDI_LIE : .8; gmode('lie'); goldi.setScale(s); goldi.place(bd.headX != null ? bd.headX : bd.cx, bd.headY + 150 * s); rs.lying = true;
+          const s = GOLDI_BED; gmode('lie'); goldi.setScale(s); goldi.place(bd.headX != null ? bd.headX : bd.cx, bd.headY + 150 * s); rs.lying = true;
           goldi.setFace(i === 2 ? 'happy' : 'o');
           if (i === 0) { await goldi.hop(40, 380); AudioFX.bonk(); await goldi.hop(20, 300); AudioFX.bonk(); }
-          if (i === 1) { goldi.body.animate([{ transform: 'scale(1)' }, { transform: 'scale(.8)' }, { transform: 'scale(.85)' }], { duration: 700, fill: 'forwards' }); AudioFX.cushion(); await sleep(700); goldi.body.getAnimations().forEach(a => a.cancel()); }
+          if (i === 1) { goldi.body.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(9px)' }, { transform: 'translateY(4px)' }], { duration: 700, fill: 'forwards' }); AudioFX.cushion(); await sleep(700); goldi.body.getAnimations().forEach(a => a.cancel()); }
         })();
         if (verb === 'sleep') { if (rs.tag === 'bed_side2') { if (rs.goldiFn) rs.goldiFn(); } else { goldi.setFace('sleep'); if (!rInst()) cue('sleepy_tuba', .6); } return; }
         if (verb === 'wake') return (async () => {
@@ -1260,8 +1260,10 @@
     for (let i = 1; i <= 6; i++) { await blowStep(i); await sleep(450); }
     await sleep(400);
     see([bears.mom], [bears.dad, bears.baby], 800);
+    await say('후후, 후후! 곰 세 식구가 김이 모락모락 나는 죽을 불었어요.');
     await say('김이 줄었지만, 아직 뜨거워요.');
     await say('아빠 곰: "죽이 식을 동안 산책 다녀오자!"');
+    await say('곰 가족은 뚜벅뚜벅, 사이좋게 숲으로 나갔어요.');
     B.forEach((b, i) => setTimeout(() => b.move(b.x + 900, b.y, 1400, 'ease-in'), i * 150));
     AudioFX.sfx('step_wood', .5);
     await sleep(1400);
@@ -1287,6 +1289,8 @@
       view([goldi], [[90, 150]]);   // 세로: 골디락스와 나비
     }, goldi.pos);
     await say('숲속에는 금빛 머리 골디락스가 살았어요.');
+    await say('골디락스는 콧노래를 흥얼흥얼, 깡충깡충 숲길을 걸었어요.');
+    await say('꽃향기가 솔솔, 나비가 팔랑팔랑 날아다녔어요.');
     const NUM = ['하나', '둘', '셋'];
     // 걸어와 멈추면 발치에 꽃이 피고, 허리를 숙여 꺾으면 손으로 쏙 올라간다
     const pickFlower = async (nx, i) => {
@@ -1339,9 +1343,10 @@
     let door;
     await T.sceneCard('똑똑똑', () => {
       T.clear(); door = doorBG(T).door;
-      put(goldi, 740, 490, .8); // 새 문은 작아져서 골디락스도 작게
+      put(goldi, 740, 490, 1);
       view([goldi, [445, 546]]);   // 세로: 골디락스와 문
     }, goldi.pos);
+    await say('골디락스는 통나무집 문 앞으로 다가갔어요.');
     await T.ask('우와, 커다란 문이에요. 문을 톡 두드려 봐요.', () => T.tap(door, { prompt: '문을 톡! 똑똑 두드려요.' }));
     for (let k = 0; k < 2; k++) { knock(T); pop(560, 200 + k * 60, '똑똑!', C.bark); await sleep(650); }
     await say('골디락스: "계세요?"');
@@ -1378,12 +1383,14 @@
     await T.ask(q5, () => T.choose([
       { el: tops[0], ok: false, onWrong: async () => {
         see([TOPS5[0]], [goldi], 600);
+        await say('골디락스는 제일 큰 그릇을 한 입 호록!');
         goldi.setFace('tongue'); hot(T); goldi.hop(30, 400); pop(300, 150, '앗 뜨거!', C.bean);
         if (!cutHot) { cutHot = true; await sleep(500); cutVo('cut_hot'); await cutArt('cut_hot', svg => cutFace(T, svg, 'tongue', '앗 뜨거!'), { hold: 2000 }); }
         await say('펄펄 너무 뜨거워요!'); giggle(T); goldi.setFace('smile');
       } },
       { el: tops[1], ok: false, onWrong: async () => {
         see([TOPS5[1], goldi], null, 600);
+        await say('이번엔 중간 그릇을 한 입 호록!');
         goldi.setFace('brr'); brr(T); goldi.wiggle(6, 400); pop(500, 120, '으 차가워!', C.indigo);
         if (!cutCold) { cutCold = true; await sleep(500); cutVo('cut_cold'); await cutArt('cut_cold', svg => cutFace(T, svg, 'brr', '부르르!'), { hold: 2000 }); }
         await say('얼음처럼 너무 차가워요!'); giggle(T); goldi.setFace('smile');
@@ -1404,7 +1411,7 @@
     await T.sceneCard('의자 세 개', () => {
       T.clear(); livingBG(T);
       chairs = [chair(T, T.world, 190, 500, SIZE[0]), chair(T, T.world, 480, 500, SIZE[1], { cushion: true }), chair(T, T.world, 790, 500, SIZE[2])];
-      put(goldi, 640, 510, 1);
+      put(goldi, 640, 510, 1.08);
       view([chairs[0], chairs[1]], [goldi]);   // 세로: 큰·중간 의자부터
     }, goldi.pos);
     SEEX = chairs;
@@ -1419,6 +1426,7 @@
         goldi.setFace('o');
         goldi.legs.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(14deg)' }, { transform: 'rotate(-14deg)' }, { transform: 'rotate(0deg)' }], { duration: 600, iterations: 3 });
         pop(chairs[0].x, 120, '달랑달랑~', C.persimmon);
+        await say('영차! 골디락스는 제일 큰 의자에 기어올랐어요.');
         await say('너무 높아요! 다리가 달랑달랑.'); giggle(T); await back();
       } },
       { el: chairs[1].g, ok: false, onWrong: async () => {
@@ -1428,6 +1436,7 @@
         cushFront.style.opacity = '0'; cushFront.style.transition = 'opacity .4s'; void cushFront.getBoundingClientRect(); cushFront.style.opacity = '1';
         await goldi.move(chairs[1].x, goldi.y + 46, 600, 'ease-in');
         pop(chairs[1].x, 180, '폭신~', C.persimmon);
+        await say('중간 의자에는 털썩! 앉아 보았어요.');
         await say('너무 푹신해서 쏙 파묻혔어요!'); giggle(T);
         cushFront.remove(); await back();
       } },
@@ -1435,6 +1444,7 @@
     ], { prompt: q6, where: '너무 크지도, 너무 푹신하지도 않은 의자예요.', who: '작은 의자예요! 반짝이는 의자를 눌러요.' }));
     see([chairs[2]], null, 600);
     sitOn(chairs[2]); goldi.hop(16, 300); goldi.setFace('happy');
+    await say('골디락스는 작은 의자에도 사뿐 앉아 보았어요.');
     await say('딱 맞아요! 그런데…');
     await sleep(300);
     cutVo('cut_crack');
@@ -1452,14 +1462,14 @@
 
     /* ---------- 7. 침대 세 개 (2층 하이앵글) ---------- */
     let beds = [], baseL, topL;
-    const lieIn = bd => { const s = goldi.art ? GOLDI_LIE : .8; gmode('lie'); goldi.setScale(s); goldi.place(bd.headX != null ? bd.headX : bd.cx, bd.headY + 150 * s); };
+    const lieIn = bd => { const s = GOLDI_BED; gmode('lie'); goldi.setScale(s); goldi.place(bd.headX != null ? bd.headX : bd.cx, bd.headY + 150 * s); };
     await T.sceneCard('침대 세 개', () => {
       T.clear(); bedroomTopBG(T);
       baseL = el('g', {}, T.world); const midL = el('g', {}, T.world); topL = el('g', {}, T.world);
       const bxs = [190, 470, 790];   // 세로도 가로와 같은 자리·크기(예전 세로 전용 자리와 1.35배는 없앰)
       const bY = bgUrl('bed_top') && artUrl('bed_big') ? 545 : 470; // 그림: 침대 머리맡이 벽 쪽 바닥선에 닿게 조금 아래로
       beds = [bedTop(T, baseL, topL, bxs[0], bY, SIZE[0], 'hard'), bedTop(T, baseL, topL, bxs[1], bY, SIZE[1], 'soft'), bedTop(T, baseL, topL, bxs[2], bY, SIZE[2], 'quilt')];
-      put(goldi, 630, 540, .8, midL);
+      put(goldi, 630, 540, GOLDI_BED, midL);
       view([goldi], [beds[1].span, beds[2].span]);   // 세로: 말하는 골디락스와 중간·작은 침대
     }, goldi.pos);
     goldi.setFace('yawn');
@@ -1468,7 +1478,7 @@
     SEEX = beds.map(b => b.span);
     await tour([[[beds[0].span], [beds[1].span], 400], [[goldi], [beds[1].span, beds[2].span], 100]]);   // 세로: 큰 침대도 보여 주고 돌아온다(고르기는 아래 카드)
     const q7 = '딱 좋은 침대는 어느 걸까요?';
-    const backBed = async () => { gmode('stand'); goldi.setScale(.8); goldi.setFace('smile'); goldi.place(630, 540); see([goldi], [beds[1].span, beds[2].span], 600); await sleep(200); };
+    const backBed = async () => { gmode('stand'); goldi.setScale(GOLDI_BED); goldi.setFace('smile'); goldi.place(630, 540); see([goldi], [beds[1].span, beds[2].span], 600); await sleep(200); };
     await T.ask(q7, () => T.choose([
       { el: beds[0].blanket, ok: false, onWrong: async () => {
         see([beds[0].span], null, 600);
@@ -1480,7 +1490,7 @@
       { el: beds[1].blanket, ok: false, onWrong: async () => {
         see([beds[1].span], [goldi], 600);
         lieIn(beds[1]); goldi.setFace('o');
-        goldi.body.animate([{ transform: 'scale(1)' }, { transform: 'scale(.8)' }, { transform: 'scale(.85)' }], { duration: 700, fill: 'forwards' });
+        goldi.body.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(9px)' }, { transform: 'translateY(4px)' }], { duration: 700, fill: 'forwards' });
         AudioFX.cushion(); pop(beds[1].cx, 150, '푹신푹신~', C.persimmon);
         await say('너무 푹신해요!'); giggle(T);
         goldi.body.getAnimations().forEach(a => a.cancel()); await backBed();
@@ -1532,6 +1542,7 @@
     }
     bears.dad.setFace('o');
     await say('아빠 곰: "누가 내 죽을 먹었지?"');
+    await say('엄마 곰도 그릇을 들여다보며 고개를 갸웃갸웃 기울였어요.');
     bears.dad.setFace('smile');
     see([[360, 640]], B, 800);   // 세로: 탁자 위 뒤죽박죽 빈 그릇(곰은 반만 걸리지 않게 다 넣거나 다 뺀다)
     await say('그릇이 뒤죽박죽이에요. 주인을 찾아 줘요!');
@@ -1571,6 +1582,7 @@
       view(B, [ch9[2]]);   // 세로: 곰 가족(되도록 부서진 의자도)
     }, bears.baby.pos);
     SEEX = ch9;
+    await say('의자도 뒤죽박죽! 아빠 곰이 으음, 눈살을 찌푸렸어요.');
     await say('의자도 누구 건지 찾아 줘요.');
     for (let i = 0; i < 2; i++) {
       const c = ch9[i];
@@ -1597,6 +1609,7 @@
     B.forEach(b => b.setFace('o'));
     see(B, null, 800);
     await say('그런데 위층에서 쿨쿨 소리가 나요.');
+    await say('곰 세 식구는 소리를 따라 위층으로 올라갔어요.');
 
     /* ---------- 10. 누가 내 침대에? (아기 곰 시점, 침대 머리맡) ---------- */
     let blanket, paw;
@@ -1604,7 +1617,7 @@
     await T.sceneCard('누가 내 침대에?', () => {
       T.clear(); bedroomSideBG(T, winX);
       bedSide(T);
-      put(goldi, BED_SIDE_ART() ? 505 : 548, BED_SIDE_ART() ? 385 : 386, .85); // 그림 침대: 머리가 베개(x≈385) 위에
+      put(goldi, BED_SIDE_ART() ? 518 : 548, BED_SIDE_ART() ? 385 : 386, GOLDI_BED); // 그림 침대: 머리가 베개(x≈385) 위에
       goldi.pose('rotate(-90deg)'); goldi.setFace('sleep');
       blanket = blanketSide(T);
       const pwx = 700;
@@ -1632,6 +1645,7 @@
     cutVo('cut_eyes');
     await cutArt('cut_eyes', svg => cutEyes(T, svg), { hold: 2400 });
     await say('골디락스와 곰 세 마리 눈이 딱 마주쳤어요!');
+    await say('깜짝! 골디락스는 후다닥 창문으로 달려갔어요.');
     if (cue('zip_away', .7) === false) AudioFX.whoosh();
     see([at(goldi, winX + 75), [winX + 10, winX + 160]], null, 700);   // 세로: 창문으로 달려가는 골디락스
     await goldi.move(winX + 75, 470, 700, 'ease-in');
@@ -1652,7 +1666,7 @@
       T.clear(); kitchenBG(T, true);
       const lx = [330, 500, 650, 770, 910];   // 세로도 가로와 같은 자리(골디락스 · 부서진 의자 · 아기 · 엄마 · 아빠)
       put(bears.dad, lx[4], 510, SIZE[0]); put(bears.mom, lx[3], 510, SIZE[1]);
-      put(goldi, lx[0], 510, 1); goldi.setFace('sorry');
+      put(goldi, lx[0], 510, 1.08); goldi.setFace('sorry');
       fix = chair(T, T.world, lx[1], 510, SIZE[2]); fix.setBroken(1);
       put(bears.baby, lx[2], 515, SIZE[2]); bears.baby.setFace('cry');
       hammer = T.el('g', {}, T.fx);
@@ -1686,6 +1700,7 @@
     if (cue('ding_glock', .8) === false) AudioFX.sfx('ding') || AudioFX.ding();
     pop(fix.x, 130, '짠!', C.persimmon);
     goldi.setFace('happy'); bears.baby.setFace('happy');
+    await say('뚝딱뚝딱, 쿵쿵! 골디락스와 곰 가족이 함께 의자를 고쳤어요.');
     await say('짠! 의자가 다 고쳐졌어요.');
     await say('아기 곰: "고마워! 우리 친구 하자!"');
 

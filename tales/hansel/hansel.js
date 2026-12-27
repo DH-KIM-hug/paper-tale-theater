@@ -302,12 +302,12 @@
 
     /* 크기(CLAUDE.md §4-1, 2026-10-22 실측): 눈 조각 넓이의 제곱근 × 화면 높이 ÷ 그림 몸 높이 = 화면 눈 크기를 사람 모두 4.7 로 맞춘다
        (아빠 wood 240 기준. hans_crumb 는 그림 속 머리가 walk 보다 1.28배 커서 200 → 177, 계모 3자세 252, 아빠 worry 245) */
-    const hans = mk(T, { walk: ['hans_walk', 200, 'right'], crumb: ['hans_crumb', 177, 'right'], doze: ['hans_doze', 175, 'left'], eat: ['hans_eat', 200, 'left'],
-      cage: ['hans_cage', 395, 'left'], joy: ['hans_joy', 200, 'left'] });
-    const gret = mk(T, { walk: ['gret_walk', 190, 'right'], doze: ['gret_doze', 170, 'left'], eat: ['gret_eat', 190, 'left'], clever: ['gret_clever', 195, 'left'],
-      push: ['gret_push', 195, 'right'], key: ['gret_key', 195, 'left'] });
-    const father = mk(T, { wood: ['father_wood', 240, 'right'], hug: ['father', 240, 'left'], worry: ['father_worry', 245, 'left'] });
-    const step = mk(T, { stand: ['step_stand', 252, 'right'], point: ['step_point', 252, 'right', .16], arms: ['step_arms', 252, 'right'] });
+    const hans = mk(T, { walk: ['hans_walk', 212, 'right'], crumb: ['hans_crumb', 188, 'right'], doze: ['hans_doze', 186, 'left'], eat: ['hans_eat', 212, 'left'],
+      cage: ['hans_cage', 419, 'left'], joy: ['hans_joy', 212, 'left'] });
+    const gret = mk(T, { walk: ['gret_walk', 201, 'right'], doze: ['gret_doze', 180, 'left'], eat: ['gret_eat', 201, 'left'], clever: ['gret_clever', 207, 'left'],
+      push: ['gret_push', 207, 'right'], key: ['gret_key', 207, 'left'] });
+    const father = mk(T, { wood: ['father_wood', 266, 'right'], hug: ['father', 266, 'left'], worry: ['father_worry', 272, 'left'] });
+    const step = mk(T, { stand: ['step_stand', 280, 'right'], point: ['step_point', 280, 'right', .16], arms: ['step_arms', 280, 'right'] });
     /* 배경 hg_bg_house_night 의 문틀(세계 좌표): 왼쪽 기둥 853~891, 문 구멍 위 18, 문간 바닥 378. 문짝은 오른쪽(화면 밖)에 경첩, 왼쪽 가장자리 935 까지 닫혀 문틈이 생긴다 */
     const DOOR = { post: 853, open: 891, top: 18, sill: 378, edge: 935 };
     const door = prop(T, 'prop_door', DOOR.sill - DOOR.top, 'right');
@@ -637,6 +637,7 @@
     await sleep(300); hans.hop(6, 260); /* 헨젤이 깜짝 — 들었어요 */
     sfx('drum', .25); // 콩닥, 작은 북으로
     await say('헨젤은 가슴이 콩닥콩닥 뛰었어요. 그래도 꼭 참고 생각했지요.');
+    await say('그날 밤, 헨젤은 집으로 돌아올 길을 표시할 생각이었어요.');
     hans.hop(6, 260);
     sfx('ding_glock', .5); // 좋은 생각
     await say('"그래, 좋은 생각이 났어!" 헨젤이 작게 속삭였어요.');
@@ -742,6 +743,7 @@
     await say('"얘들아, 숲에 산딸기 따러 가자!" 아빠가 말했어요.');
     see([hans], [gret, father], 900);
     await say('헨젤은 빵 부스러기로 길을 표시하기로 했어요.');
+    await say('다음 날, 아빠와 두 아이는 다시 숲으로 향했어요.');
     popSfx(T); hans.hop(20, 300);
     see([at(gret, gret.x + 50), at(hans, hans.x + 50)], [at(father, father.x + 50)], 900);
     await Promise.all([gret.move(gret.x + 50, GROUND, 900), hans.move(hans.x + 50, GROUND, 900), father.move(father.x + 50, GROUND, 900)]);
@@ -794,17 +796,20 @@
       put(T, hans, 430, GROUND + 6, { look: 'doze' }); put(T, gret, 540, GROUND + 6, { look: 'doze' });
       await dozing;
     }
+    await say('아이들이 잠든 사이 아빠는 혼자 집으로 돌아갔어요.');
     await sleep(900);
     AudioFX.animal('owl', .3); // 밤 숲 부엉부엉
     put(T, hans, 430, GROUND, { look: 'walk', to: 'right' }); put(T, gret, 540, GROUND, { look: 'walk', to: 'left' }); /* 눈을 떠 보니 — 대사와 함께 깬다 */
     await say('눈을 떠 보니 아빠가 보이지 않았어요. 둘은 길을 잃었어요.');
     await say('그레텔은 마음이 조금 무서웠어요.');
+    await say('깜깜한 숲에서 부엉이가 부엉부엉 울었거든요.');
     await say('"오빠, 무서워…" 그레텔이 헨젤의 손을 꼭 잡았어요.');
     await sleep(700); /* 저절로 */
     popSfx(T); gret.hop(14, 300); hans.move(gret.x - 46, GROUND, 420); pop(gret.x, gret.y - 215, tr('꼭!'));
     [-26, 0, 26].forEach((dx, k) => { const h = T.el('g', { 'pointer-events': 'none', transform: `translate(${gret.x + dx - 22},${gret.y - 150})` }, T.world); pic('wc_prop_fx_heart', -15, -17, 30, 27, h);
       h.animate([{ translate: '0 0', opacity: 0 }, { opacity: 1, offset: .2 }, { translate: `${dx / 2}px -60px`, opacity: 0 }], { duration: 1100, delay: k * 140, easing: 'ease-out', fill: 'both' }); setTimeout(() => h.remove(), 1600); });
     await say('"괜찮아, 빵 부스러기 길을 따라가자!" 헨젤이 말했어요.');
+    await say('헨젤과 그레텔은 왔던 숲길로 발길을 돌렸어요.');
 
     /* --- 4. 땅바닥: 새가 부스러기를 먹었어요 --- */
     await sleep(REST); /* 장면 끝 쉼 */
@@ -905,6 +910,7 @@
     sfx('latch_click', .7);
     see([witch, hans], [gret], 800); // 마녀가 말한다(새장 속 헨젤도)
     await say('마녀는 헨젤을 새장에 쏙 넣어 버렸어요. "과자 값을 낼 때까지 여기 있어!"');
+    await say('새장에 갇힌 헨젤 곁에서 그레텔은 빠져나갈 방법을 찾았어요.');
     gret.hop(10, 260);
     see([gret, hans], [witch], 800); // 그레텔이 새장 속 오빠에게
     await say('그레텔은 눈물이 그렁그렁했어요. "오빠, 내가 꼭 꺼내 줄게!"');
@@ -954,6 +960,7 @@
     see([at(witch, 640), gret], [hans], 1000); // 쿵쿵 걸어오는 마녀와 그레텔
     await witch.move(640, GROUND, 1000);
     amb('fire_crackle', { vol: .25, dur: 4 }); // 화덕 타닥
+    await say('새장에서 나온 헨젤은 그레텔과 화덕 곁에 있었어요.');
     await say('그때 마녀가 일어나 쿵쿵 걸어왔어요. 눈이 나빠서 더듬더듬 찾았어요.');
     see([gret], [witch], 900); // 그레텔이 말한다
     await say('그레텔은 꾀가 났어요. "마녀님, 화덕 안에 반짝이는 게 있어요!"');
@@ -1019,6 +1026,7 @@
     })();
     await say('둘은 오리 등에 폴짝 올라탔어요. 오리는 둥실둥실 강을 건넜지요.');
     await say('오리가 둘을 태우고 강을 건너 주었어요. "고마워, 오리야!"');
+    await say('강을 건넌 두 아이는 숲길을 따라 계속 걸었어요.');
     await cross;
 
     /* --- 11. 우리 집: 아빠와 만나요 --- */
@@ -1039,6 +1047,7 @@
     see([at(father, 450), gret], [hans], 800); // 아빠가 달려온다
     await father.move(450, GROUND, 800);
     await say('"헨젤! 그레텔!" 아빠가 달려왔어요.');
+    await say('아빠는 두 아이를 번쩍 안아 올려 빙글빙글 돌았어요.');
     await sleep(700); /* 저절로 */
     popSfx(T); father.hop(20, 300);
     await T.cutImage([{ src: cutSrc('hug'), sfx: 'pop', hold: 3000 }], { hold: 3000 });

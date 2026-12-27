@@ -1140,6 +1140,7 @@
     amb('birds_chirp_1');
     intro.go(); // 시작 음악 (놀이)
     await say('봄이 왔어요. 할아버지가 텃밭에 구멍을 팠어요.');
+    await say('할아버지 손바닥 위에 작은 씨앗 하나가 또르르 굴렀어요.');
     await ask('"순무야, 크게 자라라." 씨앗을 톡 눌러 봐요!', () => T.tap(seed, { prompt: '씨앗을 톡 눌러 봐요!' }));
     await T.anim(seed, [{ transform: 'translate(496px,378px)' }, { transform: 'translate(462px,330px)' }, { transform: 'translate(430px,468px) scale(.6)' }], { duration: 600, easing: 'ease-in' });
     seed.remove();
@@ -1157,6 +1158,7 @@
       see([cast.grandpa, [300, 560]], null, 0); // 세로: 할아버지와 다 자란 순무 잎(264~598)·물뿌리개(292~412)가 들어오는 자리
     }, cast.grandpa.pos);
     await say('파란 싹이 났어요! 물도 주고 햇볕도 줘요.'); // 물주기는 저절로 (2026-10-19)
+    await say('할아버지는 날마다 텃밭에 나와 싹을 요리조리 들여다보았어요.');
     const can = el('g', { opacity: 0 }, T.fx);
     const canArt = pic(T, can, 'watering_can', -60, -50, 120, 120 / 1.226); // 샤워기 머리 가운데 ≈ (46,-7). 그림 속 물방울(오른쪽 아래)은 코드 물방울과 겹치니 오려 낸다
     if (canArt) {
@@ -1197,6 +1199,7 @@
     await sleep(600);
     turnip.body.style.transition = ''; turnip.body.style.transform = ''; turnip.setScale(1);
     await say('여름이 되었어요. 순무 잎이 할아버지 키만큼 자랐어요!');
+    await say('땅속 뿌리도 무럭무럭, 커다랗게 자랐지요.');
 
     /* --- 3. 영차! 혼자서 (옆모습 텃밭) ---
        2026-12-08 사용자 "할아버지 혼자 순무 뽑는 배경 이상해": 벌레 눈높이 로우앵글(거대한 콩 넝쿨·달팽이 앞에서 할아버지가 벌레처럼 작아 보임) 대신
@@ -1225,7 +1228,7 @@
 
     /* --- 4. 할머니~! (오두막 문 앞 → 텃밭) --- */
     let door;
-    const GPX = 720, GMX = 560, DGY = 450, DS = .8; // 새 그림은 문이 작다(높이 121) → 사람도 줄여 앞마당에 세운다. 세로도 같은 자리(2026-12-08)
+    const GPX = 720, GMX = 560, DGY = 482, DS = 1.04; // 문에서 마당 앞으로 걸어 나온 두 사람
     await T.sceneCard('할머니~!', () => {
       T.clear(); door = doorBG(T);
       put(cast.grandpa, GPX, DGY, DS, 'stand');
@@ -1276,6 +1279,7 @@
       cast.girl.look('pull'); cast.girl.pose(POSE.pull(4));
     })()]);
     await pullRound(3, 12, '순무를 톡 눌러서 영차!');
+    await say('세 사람이 영차영차 당겨도 순무는 땅속에 꼭 박혀 있었어요.');
     await say('조금 더 올라왔어요! 누가 더 도와줄까요?');
 
     /* --- 6. 멍멍! (울타리 너머 강아지 눈높이) --- */
@@ -1309,6 +1313,7 @@
     T.pop(vx(560), 330, '꼭!', C.bean);
     await say('강아지가 손녀 치마를 꼭 붙잡았어요. 영차!');
     await pullRound(4, 12, '순무를 톡 눌러서 영차!');
+    await say('순무가 꿈틀, 조금 더 올라왔지만 아직도 뽑히지 않았어요.');
 
     /* --- 7. 야옹! (헛간 지붕 로우앵글) --- */
     await T.sceneCard('야옹!', () => {
@@ -1353,6 +1358,7 @@
     cast.cat.place(cast.cat.x - 45, cast.cat.y); cast.dog.face('left'); cast.cat.look('pull'); cast.cat.pose(POSE.pull(4)); // 다시 줄을 서서 꼬리를 잡는다
     await say('"흥, 알았어!" 그래도 고양이가 강아지 꼬리를 꼭 잡았어요.');
     await pullRound(5, 10, '순무를 톡 눌러서 영차!');
+    await say('다섯이 영차영차 당겨도 순무는 꼼짝하지 않았어요.');
 
     /* --- 8. 아주 작은 생쥐 (생쥐 눈높이) --- */
     for (let k = 0; k < 5; k++) line[k].sitDown();
@@ -1447,6 +1453,7 @@
     see(line, null, 1000, LN); // 세로: 만세 하는 여섯(생쥐까지)
     await sleep(900);
     await say('작은 생쥐까지 모두 힘을 모았더니 뽑혔어요!');
+    await say('"고맙다, 얘들아! 생쥐야, 너도 정말 고맙구나."');
 
     /* --- 10. 순무 잔치 (노을 식탁) --- */
     const FX = [110, 220, 330, 670, 780, 890];
@@ -1471,6 +1478,7 @@
     const steam = setInterval(() => { const s = el('circle', { cx: 480 + Math.random() * 40, cy: 330, r: 8, fill: C.snow, opacity: .7 }, T.fx); s.animate([{ transform: 'translateY(0)', opacity: .7 }, { transform: 'translateY(-60px)', opacity: 0 }], { duration: 1400 }).finished.then(() => s.remove()); }, 400);
     see([POT], [seats[2], seats[3]], 1500); // 세로: 왼쪽 셋 → 솥
     await say('맛있는 순무국을 끓였어요.');
+    await say('보글보글, 구수한 냄새가 온 집 안에 퍼졌어요.');
     /* 차례대로 톡 (order): 틀리면 "나는 다음이야~" 하고 다음 차례가 반짝인다.
        세로 화면은 여섯이 한 화면에 다 안 들어온다 → 고르기는 화면 아래 카드로 하고(엔진 #choiceTray, 5장 넘으면 두 줄: trayFit), 시점은 방금 맞힌 인물 쪽 자리(왼쪽 셋·오른쪽 셋)에 둔다 */
     const done = new Set();

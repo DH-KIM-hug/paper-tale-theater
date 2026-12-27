@@ -41,7 +41,7 @@
   };
   const FL = 505;                                                    // 바닥(발끝 y)
   /* 실내(오두막·탑 안)는 배경 가구가 커서 사람이 작아 보였다(2026-10-31 사용자) → 사람·사람 소품만 실내에서 키운다. setBg 가 정하고 put 이 쓴다 */
-  const INDOOR = { rp_bg_cottage: 1.4, rp_bg_room_v2: 1.5, rp_bg_forest_day_v2: .65, rp_bg_forest_dusk_v2: .65 };   // 탑 밖은 멀리서 본 장면이라 사람·말을 줄인다(원근)
+  const INDOOR = { rp_bg_cottage: 1.57, rp_bg_room_v2: 1.58, rp_bg_forest_day_v2: .65, rp_bg_forest_dusk_v2: .65 };   // 탑 밖은 멀리서 본 장면이라 사람·말을 줄인다(원근)
   let IN_S = 1;
   /* 탑 좌표계(2026-10-31 다시): 탑은 꼭대기가 화면 위로 나가는 굵은 몸통(rp_prop_tower_v3, 폭 172·높이 526, 발끝 FL+10).
      창 안쪽은 y 34~154, 창턱 153~169. WIN_DY = 창턱 가운데(161) - FL. 땋은 머리는 창턱에서 바닥까지 344. 새는 창 아치 위(BIRD_Y) */
@@ -717,8 +717,10 @@
     await say('옛날에 아기를 기다리는 부부가 살았어요. 아기가 곧 올 거예요.');
     setTimeout(() => popV(760, 120, tr('반짝!')), 1500);
     await say('담 너머 텃밭은 마녀 고텔의 마법 텃밭이라 아무도 들어가지 못했어요.');
+    await say('텃밭에는 초록 라푼젤 풀이 싱싱하게 쑥쑥 자라고 있었어요.');
     mother.hop(6, 400);
     await say('저 라푼젤 풀이 너무너무 먹고 싶어요.');
+    await say('엄마는 창가에서 텃밭을 보며 꿀꺽 침을 삼켰어요.');
     father.hop(8, 300);
     await say('내가 가져올게요.');
     await sleep(SCENE_END);
@@ -765,6 +767,7 @@
       await walk(gothel, 1150, FL, WALK, 'linear');
     })();
     await say('아기가 태어났어요. 마녀 고텔은 아기를 데려가 라푼젤이라고 이름 짓고 정성껏 키웠어요.');
+    await say('고텔은 아기를 토닥토닥 재우고, 맛있는 죽도 보글보글 끓여 주었어요.');
     await walkOut;
     await sleep(SCENE_END);
 
@@ -794,6 +797,7 @@
     gothel.look('stand');
     bird.hop(6, 300); setTimeout(() => rabbit.hop(6, 300), 1800);
     await say('창문 위에는 새 한 마리, 탑 아래에는 토끼 한 마리가 있어요.');
+    await say('그 뒤로 고텔은 찾아올 때마다 탑 아래에서 외쳤어요.');
     hitBox(T, bird, H(90), H(90)); hitBox(T, rabbit, H(90), H(90));
     if (P() && bird.hitRect) { const r = bird.hitRect, top = -bird.y + 4; if (+r.getAttribute('y') < top) r.setAttribute('y', top); }   // 세로: 키운 새 누름판이 무대 위로 넘지 않게(무대 안으로 내림)
     const Q1 = '탑 위에 있는 새를 톡, 눌러 봐요.', Q2 = '이번엔 탑 아래에 있는 토끼를 톡, 눌러 봐요.';
@@ -828,6 +832,7 @@
     await gothel.move(TX + HOOK_DX + 2, FL, 900, 'ease-in-out');
     gothel.look('climb');
     await Promise.all([climb(gothel, true), cutSay('rp_cut_climb', () => AudioFX.sfx('paper_up', .4), '고텔은 머리를 잡고 천천히 올라가요.')]);
+    await say('고텔이 돌아가면 탑 꼭대기 방은 조용해졌어요.');
     await braidUp();
     await rap.hop(6, 300);
     await sleep(SCENE_END);
@@ -844,6 +849,7 @@
       see([rap], [[rap.x - 210, rap.x]], 0);   // 세로: 창가에서 노래하는 라푼젤(리본은 고를 때 그쪽으로)
     }, rap.pos);
     await say('라푼젤은 혼자 있을 때면 창가에서 노래를 불렀어요.');
+    await say('라라라, 고운 노랫소리가 창밖으로 두둥실 퍼져 나갔어요.');
     await hum(rap.x - 150, FL - 300);
     rap.hop(6, 400);
     await say('내 노래가 숲 끝까지 닿았으면.');
@@ -901,11 +907,13 @@
     await hum(TX - 160, 140);
     prince.hop(6, 400);
     await say('어디서 이렇게 고운 노래가 들리지?');
+    await say('왕자는 말에서 내려 노랫소리가 나는 탑으로 다가갔어요.');
     hide(prince); put(T, horse, HX, FL);
     put(T, prince, PXS, FL, { look: 'stand' }); T.world.insertBefore(prince.pos, tower.pos);
     see([prince, TOWER], [horse], 900);
     const loop = (async () => { see([TOWER, at(prince, TX + 130)], null, 1400, { skip: [prince] }); await walk(prince, TX + 130, FL, 1800, 'ease-in-out'); await sleep(300); see([at(prince, PXS), TOWER], [horse], 1400, { skip: [prince] }); await walk(prince, PXS, FL, 1800, 'linear'); })();
     await say('왕자는 탑을 한 바퀴 돌았지만 문이 없었어요.');
+    await say('왕자는 고개를 갸웃갸웃, 탑을 올려다보았어요.');
     await loop;
     const gwalk = (async () => { put(T, gothel, -100, FL, { look: 'stand' }); await walk(gothel, 470, FL, WALK, 'linear'); })();
     T.world.appendChild(prince.pos); prince.look('hide', 'right');
@@ -961,10 +969,12 @@
     await say('놀라게 해서 미안해요. 노래가 너무 고와서 왔어요. 저와 함께 성으로 가요.');
     rap.look('joy'); rap.hop(12, 320);
     await say('좋아요. 비단실을 가져오면 사다리를 엮을게요.');
+    await say('왕자는 바깥세상 이야기를 조잘조잘 들려주었어요.');
     rap.look('stand');
     setTimeout(() => { put(T, silks[1], prince.x + 100, FL); fadeIn(silks[1], 400); }, 1200);
     setTimeout(() => { put(T, silks[2], prince.x + 130, FL); fadeIn(silks[2], 400); }, 2400);
     await say('그날부터 왕자는 저녁마다 비단실을 가져왔어요.');
+    await say('비단실이 차곡차곡 쌓이고, 두 사람은 날마다 도란도란 이야기를 나눴어요.');
     await sleep(SCENE_END);
 
     /* ===== 8. 싹둑 (자동) ===== */
@@ -980,6 +990,7 @@
     await say('할머니, 할머니는 왜 왕자님보다 훨씬 무거워요?');
     gothel.hop(10, 300); gothel.wiggle(4, 500);
     await say('뭐라고? 왕자라니!');
+    await say('고텔은 부들부들 떨며 커다란 가위를 꺼냈어요.');
     await gothel.move(rap.x - 80 * IN_S, FL, 700, 'ease-in-out');
     gothel.look('scissors', 'right');
     see([gothel, rap], [[HOOKX - 20, HOOKX + 20]], 700);
@@ -999,6 +1010,7 @@
       magic(480, FL - 200);
     })();
     await cutSay('rp_cut_snip', () => elfx('el_scissor_snip', .8, () => AudioFX.sfx('chop', .5)), '마녀는 가위 한 번으로 라푼젤의 머리를 자르고, 지팡이를 톡 두드려 먼 들판의 작은 오두막으로 데려갔어요.');
+    await say('라푼젤은 짧아진 머리를 만지며 훌쩍훌쩍 울었어요.');
     await l35;
     rap.wiggle(3, 600);
     await sleep(SCENE_END);
@@ -1011,6 +1023,7 @@
       see([prince, TOWER], null, 0);
     }, prince.pos);
     await say('그날 저녁, 왕자는 아무것도 모르고 탑에 왔어요.');
+    await say('탑은 텅 비고, 바람만 휘잉 지나갔어요.');
     prince.hop(6, 400);
     await say('라푼젤, 라푼젤, 머리를 내려 줘요!');
     const down9 = braidDown();
@@ -1060,6 +1073,7 @@
     forestNight(false);
     see([[220, 300]], null, 6000);   // 세로: 숲을 걸어 나가는 왼쪽으로 천천히(가로는 그대로)
     await Promise.all([say('왕자는 슬픈 얼굴로 숲을 걷고 또 걸었어요.'), off, stepper2]);
+    await say('터벅터벅, 왕자의 발걸음은 무겁기만 했어요.');
     await sleep(SCENE_END);
 
     /* ===== 10. 노래를 따라서 (톡 3 — 마지막 인사: 손잡기) ===== */
@@ -1073,6 +1087,7 @@
     sleep(1400).then(() => see([at(prince, 330), rap], null, 1800, { skip: [prince] }));   // 세로: 걸어오는 왕자까지
     classical('songs_without_words'); // 들판 오두막 노래에도 숲에서 들리던 같은 곡(2026-10-31 사용자: 오두막에서 부를 땐 배경음이 안 나옴)
     await say('그때, 바람을 타고 노랫소리가 들려왔어요.');
+    await say('왕자의 귀가 쫑긋, 발걸음이 점점 빨라졌어요.');
     await hum(rap.x - 150, FL - 300);
     await come;
     prince.look('stand'); prince.hop(12, 320);

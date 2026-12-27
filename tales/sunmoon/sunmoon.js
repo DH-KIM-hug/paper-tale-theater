@@ -879,7 +879,7 @@
         const doorArt = doorBG(T);
         tigerShadow(T, doorArt);
         el('rect', { x: -1400, y: -1400, width: 3800, height: 3400, fill: C.amber, opacity: .12 }, T.fx);
-        boy = mkBoy(T, T.world, 200, 540); girl = mkGirl(T, T.world, 340, 540);
+        boy = mkBoy(T, T.world, 196, 540, 1.18); girl = mkGirl(T, T.world, 351, 540, 1.1);
         SH.doorKids(0);
       },
       backyard() {
@@ -1438,6 +1438,8 @@
     await T.curtain(true);
     intro.go(); // 시작 음악 (놀이)
     await say('옛날 옛날 산골 오막살이에 엄마와 오누이가 살았어요.');
+    await say('오빠는 씩씩하고, 동생은 까르르 웃음이 많았지요.');
+    await say('아침 해가 반짝 뜨자, 엄마는 부지런히 일하러 나갈 채비를 했어요.');
     for (const [ki, k] of [boy, girl].entries()) {
       const greet = () => T.tap(k.pos, { prompt: '오빠랑 동생을 톡 눌러서 "다녀오세요!" 해 봐요!' });
       await (ki === 0 ? T.ask('엄마가 일하러 가요. 오누이를 톡 눌러서 인사해요!', greet) : greet());
@@ -1447,6 +1449,7 @@
     wave(T, mom);
     see([mom], [boy, girl], 900);   // 세로: 말하는 엄마 쪽으로(오누이도 들어가면 함께)
     await say('엄마가 말했어요. "문 꼭 잠그고 엄마 기다려라~"');
+    await say('"다녀오세요!" 오누이는 손을 흔들흔들 인사했어요.');
     mom.face('right');
     await mom.move(1180, 500, 1800);
 
@@ -1628,6 +1631,7 @@
     }
 
     /* --- 5. 떡이 떨어지자 (원작: 엄마를 잡아먹는다 — 화면에는 보여주지 않는다) --- */
+    await say('엄마는 텅 빈 바구니를 꼭 끌어안고 부들부들 떨었어요.');
     await say('떡이 다 떨어지자 호랑이가 말했어요. "떡이 없으면 너를 잡아먹어야지!"');
     T.shake(); // 기계음 으르렁 대신 컷의 호랑이 목소리 "어흥!"
     await (cutArt(T, 'cut_roar', 'boom', 2400, () => cutVoice('cut_roar')) || T.cut(svg => {
@@ -1669,13 +1673,15 @@
       // 문밖 호랑이 그림자: 그림 문이면 오른쪽 가운데 문 창호지(무대 x 512~692)에 비친다
       tigerShadow(T, doorArt);
       el('rect', { x: -1400, y: -1400, width: 3800, height: 3400, fill: C.amber, opacity: .12 }, T.fx);
-      T.world.appendChild(boy.pos); boy.place(200, 540);
-      T.world.appendChild(girl.pos); girl.place(340, 540);
+      T.world.appendChild(boy.pos); boy.setScale(1.18); boy.place(196, 540);
+      T.world.appendChild(girl.pos); girl.setScale(1.1); girl.place(351, 540);
       SH.doorShadow(0);   // 세로: 먼저 창호지에 비친 호랑이 그림자(오누이가 다 들어가면 함께)
     });
     AudioFX.thud(); await sleep(250); AudioFX.thud(); // (기계음 호랑이 소리는 뺐다: 호랑이 목소리와 겹침)
     [0, 260, 520].forEach(t => setTimeout(() => AudioFX.sfx('knock'), t));
+    await say('집에서는 오누이가 엄마를 기다리고 있었어요. 등잔불이 가물가물 흔들렸지요.');
     await say('똑똑똑. "얘들아~ 엄마 왔다. 문 열어라~" 걸걸한 목소리예요.');
+    await say('오누이는 고개를 갸웃갸웃했어요. 엄마 목소리는 다정하고 부드러운데 말이에요.');
     SH.doorKids(1100);   // 세로: 귀 기울이는 오누이 쪽으로
     await say('두 목소리를 들어 봐요. 하나는 진짜 엄마, 하나는 가짜예요.');
     /* 진짜 목소리로 고르기: 엄마(재선)와 엄마 흉내 내는 호랑이(학철)가 같은 말을 한다.
@@ -1890,6 +1896,8 @@
     })();
     await say('앗, 호랑이가 오는 소리! 커다란 장독 뒤로 숨어요!');
     await hiding;
+    await say('오누이는 숨을 꼭 참고 장독 뒤에 납작 붙어 있었어요. 가슴이 콩닥콩닥 뛰었지요.');
+    await say('"오빠, 무서워…" 동생이 덜덜 떨며 오빠 손을 꼭 잡았어요.');
     prowl = mkTiger(T, yard, YJ.prowl[0], 530, 1);
     prowl.P.wear('scarf'); prowl.P.setBelly(2.4); prowl.face('right');
     yardShot.prowl(yard, YJ);   // 세로: 마당으로 들어오는 호랑이와 장독
@@ -2131,6 +2139,7 @@
     boy.P.pose('hug'); girl.P.pose('hug');
     const tr3 = tremble(boy), tr4 = tremble(girl);
     daeg(); // 하늘에 비는 오누이 — 대금
+    await say('나무 꼭대기에서 오누이는 서로 꼭 붙어 있었어요.');
     await say('호랑이가 점점 가까이 올라와요. 오누이는 두 손을 모았어요.');
     await say('"하늘님, 튼튼한 동아줄을 내려 주세요!"');
     tr3.cancel(); tr4.cancel();
@@ -2356,6 +2365,7 @@
     await say('하늘 나라에 간 오빠는 해님이, 동생은 달님이 되었어요.');
     await say('동생이 말했어요. "오빠, 나는 밤이 무서워요."');
     await say('"그럼 우리 바꾸자!"');
+    await say('오빠는 싱긋 웃으며 기꺼이 자리를 바꿔 주었어요.');
     AudioFX.swish(); sfx('shimmer', .6);
     await Promise.all([sunKid.move(OX[1], 170, 1000), moonKid.move(OX[0], 170, 1000)]);
     sunKid.P.set(false); moonKid.P.set(true);

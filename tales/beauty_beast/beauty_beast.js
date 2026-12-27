@@ -3,7 +3,7 @@
    사람은 모두 머리 크기가 같다(HT). 야수만 머리 1.3배, 키 1.5배. 그림: assets/v3w/bb_*.webp (목록 tools/app/gen/jobs_beauty_beast.json)
    시안(목업) 모드: 그림 파일이 아직 없으면 같은 크기·자리에 종이 자리표시(색 도형 + 한글 이름표)를 그린다.
    파일이 생기면 코드를 고치지 않아도 그림으로 바뀐다 (ASP 표만 실제 비율로 갱신).
-   화려하게 다시 그리기(VISUAL_PLAN.md, 2026-10-22): 궁전 장면만 배경 v2 + 층 소품 bb_layer_*(누름 없음, 후처리 post_v2.py), 11장 끝 봄 정원 크로스페이드. 시골집은 그대로. */
+   화려하게 다시 그리기(VISUAL_PLAN.md, 2026-10-22): 궁전 장면만 배경 v2 + 층 소품 bb_layer_*(누름 없음, 후처리 post_v2.py), 11장 끝 봄 정원 크로스페이드. 시골집은 낮·밤 두 장을 겹쳐 해가 지도록 한다. */
 (() => {
   const AS = '../../assets/v3w/';
   /* 그림 폭/높이 비율 (tales/beauty_beast/ASP.txt 에서 옮김) */
@@ -22,18 +22,21 @@
   };
   /* 사람 그림 높이 (머리 크기를 벨 서기 200 과 맞춘 값. 야수는 머리 약 1.4배·키 1.15배 — 갈기가 커서 머리 1.3배를 지키면 벨보다 작아진다) */
   const HT = { beast_stand: 235, beast_ring: 235, beast_sit: 193, beast_lie: 141, beast_lie_eyes: 141,
-    father_stand: 212, father_ride: 300, father_eat: 215, father_sleep: 192, father_shock: 205, father_rose: 212, father_bed: 130, father_well: 205,
+    father_stand: 212, father_ride: 300, father_eat: 215, father_sleep: 192, father_shock: 205, father_rose: 212, father_bed: 158, father_well: 205,
     prince_stand: 212, sisa_pout: 210, sisa_plead: 210, sisa_gasp: 210, sisa_joy: 204, sisb_pout: 204, sisb_plead: 204, sisb_gasp: 204, sisb_joy: 200,
-    belle_sit: 190, belle_sleep: 105, belle_kneel: 165, belle_run: 195, horse_stand: 230 };
+    belle_sit: 190, belle_sleep: 125, belle_kneel: 165, belle_run: 195, horse_stand: 230 };
   /* 그림이 보는 쪽 ('left' | 'right' | 'front') — 그림을 직접 보고 정함 */
   const NAT = { belle_point: 'right', belle_run: 'right', belle_kneel: 'right', belle_sleep: 'left', father_bed: 'left',
     beast_lie: 'left', beast_lie_eyes: 'left', beast_ring: 'left', father_ride: 'right', horse_stand: 'right' };
   const FL = 528;                    // 바닥(발끝 y)
-  /* 실내 배경은 문·책장·촛대가 커서 사람이 작아 보인다(2026-11-01 사용자): 장면마다 사람·식탁만 키운다(발끝 기준). 소품은 그대로 */
-  const SCN = { cottage: 1.15, room_v2: 1.35, dining_v2: 1.3 };
+  /* 실내 배경은 문·책장·촛대가 커서 사람이 작아 보인다(2026-11-01 사용자): 인물은 발끝 기준으로 키우고 식탁은 앉은 자세에 맞춰 따로 잡는다 */
+  const SCN = { cottage: 1.5, room_v2: 1.42, dining_v2: 1.4 };
+  // 집에 벨만 남으면 침대와 탁자를 가까이서 본다. 누운 자세는 침대가 그림에 포함돼 있다.
+  const BED_X = 445, SIDE_X = 687, SIDE_H = 98, DREAM_X = 623;
+  const NIGHT_SCALE = 1.85;
   let SC = 1;
   /* 사람 세계(시골집)는 그대로, 야수의 궁전 장면만 다층 v2 (VISUAL_PLAN) */
-  const BGS = ['cottage', 'cottage_front', 'snow_forest_lb', 'dining_v2', 'garden_v2', 'garden_bloom_v2', 'room_v2'];
+  const BGS = ['cottage_day', 'cottage_night', 'cottage_front', 'snow_forest_lb', 'dining_v2', 'garden_v2', 'garden_bloom_v2', 'room_v2'];
   /* 2026-10-28 사용자 결정(§7-1 빛 예외): 눈보라 숲은 성문에서 내려오던 불투명 크림 빛 띠 두 줄을 뺀 _glow 그림(같은 구도). 성문·창 둘레의 반투명 빛이 언덕을 따라 흐려진다 */
   const GLOW = { snow_forest_lb: 1 };
   const bgSrc = k => AS + 'bb_bg_' + k + (GLOW[k] ? '_glow' : '') + '.webp', artSrc = k => AS + 'bb_' + k + '.webp';
@@ -143,6 +146,7 @@
   };
   ['snow_forest', 'dining', 'garden', 'room'].forEach(k => { BGPH[k + '_v2'] = BGPH[k]; }); BGPH.snow_forest_lb = BGPH.snow_forest; BGPH.garden_bloom_v2 = BGPH.garden;
   function bgImage(T, key) {
+    if (key === 'cottage' && bgOK.cottage_day) key = 'cottage_day';
     if (bgOK[key]) return T.el('image', { href: bgSrc(key), x: BGBOX.x, y: BGBOX.y, width: BGBOX.w, height: BGBOX.h, preserveAspectRatio: 'none' }, T.bg);
     const d = BGPH[key], g = T.el('g', {}, T.bg);
     T.el('rect', { x: BGBOX.x, y: BGBOX.y, width: BGBOX.w, height: BGBOX.h, fill: d.sky }, g);
@@ -299,7 +303,7 @@
     if (AudioFX.preloadMusic) AudioFX.preloadMusic(['magic_awaken']);
     if (T.fx) T.fx.style.pointerEvents = 'none';   // 효과 글자(pop)가 누르는 대상을 덮지 않게
     const { sleep, camSnap, tr } = T;
-    let gap = 150;                                  // 대사 사이 숨 (첫 조작 전에는 짧게: 시작 후 30초 안에 첫 톡)
+    let gap = 150;                                  // 대사 사이 숨 (말이 출발하기 전에는 짧게)
     const say = async text => { await T.say(text); await sleep(gap); };
     /* 소리 큐: 놀이에서만 만화 소리, 읽어 주기에서는 장면 시작 배경 소리(낮은 볼륨·4초 이내)만 */
     const amb = (name, v = .28, d = 4) => { try { const rd = T.reading(); AudioFX.ambient(name, { vol: rd ? Math.min(v, .18) : v, dur: rd ? Math.min(d, 4) : d }); } catch (e) { /* 소리 없이 */ } };
@@ -433,7 +437,7 @@
     const tableS = prop(T, 'prop_table_small', 110), tableL = prop(T, 'prop_table_long', 170);
     const mirror = prop(T, 'prop_mirror', 200), ring = prop(T, 'prop_ring', 22), dream = prop(T, 'prop_dream', 150);
     const spring = prop(T, 'prop_spring', 90), shine = prop(T, 'prop_glow', 220), hat = prop(T, 'prop_hat', 34);
-    [belle, beast, prince, father, sisa, sisb, tableL].forEach(a => { a.big = 1; });
+    [belle, beast, prince, father, sisa, sisb].forEach(a => { a.big = 1; });
     const ALL = [belle, beast, prince, father, sisa, sisb, horse, bush5, bush2, rose, ...vases, tableS, tableL, mirror, ring, dream, spring, shine, hat];
     ALL.forEach(hide);
     /* ---- 층 소품 (VISUAL_PLAN §4): 누름을 받지 않는다. 같은 소품은 어느 장면이든 같은 높이 ---- */
@@ -442,13 +446,14 @@
       curtain: [D('curtain', 520), D('curtain', 520)], feast: D('feast', 70), topiary: D('topiary_snow', 200), rose: D('rosebush_front', 150) };
     Object.values(L).flat().forEach(hide);
     /* 3장 눈보라 숲은 빛 상자(snow_forest_lb, VISUAL_PLAN 재기획 2 A): 앞 전나무·덤불은 낮 색이라 밤빛 실루엣처럼 낮춘다(이 소품은 3장에만 쓴다) */
-    L.feast.big = 1;
     [L.fir[0], L.fir[1], L.sbush].forEach(a => { a.pos.style.filter = 'brightness(.42) saturate(.55)'; });   // put() 이 body 필터를 비우므로 pos 에
     const front = (...as) => as.forEach(a => { if (a.pos.style.display !== 'none') T.world.appendChild(a.pos); });
     /* 연회장(3B·8장): 샹들리에(중간·위) → 배우·식탁 → 잔칫상(식탁 위) → 휘장 둘(앞) */
     const diningBack = () => { put(T, L.chand, 500, 180); };
-    const diningFront = () => {
-      put(T, L.feast, tableL.x, FL + 4 - 170 * .72 * SC);
+    // 앉은 두 사람 얼굴 아래로 상차림이 보이도록 탁자와 음식을 같은 기준으로 놓는다.
+    const diningFront = x => {
+      put(T, tableL, x, FL + 4);
+      put(T, L.feast, x, tableL.y - tableL.h * .72);
       put(T, L.curtain[0], 25, 580); put(T, L.curtain[1], 975, 580, { to: 'right' });
       front(L.curtain[0], L.curtain[1]);
     };
@@ -468,6 +473,39 @@
     /* 7장 탁자 옆 화병: 넓힌 누름 자리(짧은 변 88px)까지 화면 안에 들어오게 그 폭으로 잰다 */
     const VASE2 = () => { const h = Math.max(30, 50 / UPX()); return [vases[2].x - h, vases[2].x + h]; };
     const BUSH4 = () => (P() && T.viewWidth() < 560 ? [[360, .85], [640, .85]] : [[330, 1], [690, 1]]);
+
+    // 가족의 만류에 하루씩 더 머물다가, 저녁에 벨만 남아 야수를 떠올린다.
+    const bedside = () => {
+      put(T, tableS, SIDE_X, FL, { s: SIDE_H / 110 });
+      fadeIn(tableS);
+    };
+    const showDream = () => {
+      put(T, dream, DREAM_X, FL - 246, { s: 1.35 }); fadeIn(dream, 600);
+      put(T, beast, dream.x, dream.y - 60, { look: 'lie', s: .42 }); fadeIn(beast, 600);
+      see([belle, tableS, dream], null, 900);
+    };
+    // 낮과 같은 선반·창문 위치를 유지한다. 밤 그림이 없으면 원래 방식으로 낮 그림을 어둡게 한다.
+    const nightLayer = () => bgOK.cottage_night ? bgImage(T, 'cottage_night') : tint(T, '#1F2A56', .35);
+    const daysAtHome = async () => {
+      SC = NIGHT_SCALE;
+      if (T.reading() && (document.hidden || T.readInstant())) {
+        [father, sisa, sisb, belle].forEach(hide);
+        nightLayer();
+        return;
+      }
+      const sun = T.el('image', { href: SUN, x: -44, y: -44 * 619 / 632, width: 88, height: 88 * 619 / 632, preserveAspectRatio: 'none' }, T.bg);
+      const nt = nightLayer();
+      const nightOpacity = Number(nt.getAttribute('opacity') || 1);
+      nt.setAttribute('opacity', 0);
+      sun.animate([{ translate: '120px 170px' }, { translate: '500px 50px' }, { translate: '880px 170px' }], { duration: 1700, iterations: 3 });
+      // 마지막 해가 질 때는 밤을 유지한다. 화면을 끈 채 다음 장으로 넘어가면 뒤늦게 배우를 숨기지 않는다.
+      nt.animate([0, 1, 0, 1, 0, 1].map(k => ({ opacity: k * nightOpacity })), 5100);
+      await sleep(5100);
+      if (!nt.isConnected) return;
+      nt.setAttribute('opacity', nightOpacity);
+      sun.remove();
+      await Promise.all([father, sisa, sisb, belle].map(a => fadeOut(T, a, 400)));
+    };
 
     /* ================= 읽어 주기 (docs/READ_MODE.md): read_script_el.json 의 동사 → 아래 놀이판 연출을 감싼 얇은 함수 =================
        set 은 놀이판 장면의 배경·층 소품(전나무·샹들리에·휘장·토피어리·앞 장미 덤불)을 그대로 깐다. 같은 배경이 여러 번 나오므로
@@ -495,7 +533,7 @@
           case 'R06b': return [[tableS, vases[2]], [belle]];
           case 'R07': return [[belle, beast], null, { talk: 1.15 }];
           case 'R08': return [[mirror, belle], [beast]];
-          case 'R09': return belle.cur === 'sleep' ? [[belle, tableS]] : [[father, belle], [sisa]];
+          case 'R09': return on(father) ? [[father, belle], [sisa]] : [[belle], [tableS, dream]];
           case 'R10': return on(belle) && belle.x > 300 ? [[belle, spring, beast, bush5]] : [[spring, beast, bush5], [at(belle, 430, 'run')], { skip: [belle] }];
           case 'R11': return [[belle, prince], null, { talk: 1.15 }];
           default: return null;
@@ -546,7 +584,7 @@
               if (name === 'father' && look === 'ride' && tag === 'R02') bob(a.pos);
               if (name === 'prince' && !inst()) { fadeIn(a, 500); glow(a, 1400); rosePetals(T, a.x, FL - 100, 10); bloomNow(); }
               if (name === 'prince' && inst()) bloomNow();
-              if (name === 'belle' && look === 'sleep' && tag === 'R09' && !on(tableS)) { put(T, tableS, 720, FL); fadeIn(tableS); }
+              if (name === 'belle' && look === 'sleep' && tag === 'R09' && !on(tableS)) { bedside(); }
               if (name === 'belle' && tag === 'R09') home(900);   // 세로: 잠든 벨과 탁자 / 깨어난 벨
               return null;
             }
@@ -634,7 +672,7 @@
           cue('whistle_down', .6) || sfx(T, 'paper_down'); return null;
         },
         table: op => {
-          if (op === 'long') { put(T, tableL, tag === 'R07' ? 570 : 560, FL + 4); diningFront(); home(0); }
+          if (op === 'long') { diningFront(tag === 'R07' ? 570 : 688); home(0); }
           else put(T, tableS, tag === 'R08' ? 880 : 500, FL);
           return null;
         },
@@ -657,21 +695,13 @@
         },
         ring: op => {
           if (op === 'show') { put(T, ring, beast.x - beast.w * .28, FL - beast.h * .48); fadeIn(ring); return null; }
-          if (op === 'give') return ring.move(belle.x + 22, FL - 100, 900);
-          return (async () => { put(T, ring, belle.x + 22, FL - 100); fadeIn(ring); await ring.move(tableS.x, FL - 110 + 4, 900); sparkle(T, tableS.x, FL - 120, 60, 8); })();
+          if (op === 'give') return ring.move(belle.x + 36, FL - 138, 900);
+          return (async () => { put(T, ring, belle.x + 35, FL - 160); fadeIn(ring); await ring.move(tableS.x, FL - SIDE_H + 4, 900); sparkle(T, tableS.x, FL - SIDE_H - 10, 60, 8); })();
         },
-        sun: () => {
-          const sun = T.el('image', { href: SUN, x: -44, y: -44 * 619 / 632, width: 88, height: 88 * 619 / 632, preserveAspectRatio: 'none' }, T.bg);   /* 얼굴 없는 해 그림 (2026-10-29) */
-          sun.animate([{ translate: '120px 170px' }, { translate: '500px 50px' }, { translate: '880px 170px' }], { duration: 1700, iterations: 3 });
-          const nt = tint(T, '#1F2A56', 0);
-          nt.animate([{ opacity: 0 }, { opacity: .35, offset: .5 }, { opacity: 0 }], { duration: 1700, iterations: 3 }).finished.then(() => { nt.setAttribute('opacity', .35); sun.remove(); }, () => {});
-          cyc = (async () => { await sleep(5100); await Promise.all([fadeOut(T, father, 400), fadeOut(T, sisa, 400), fadeOut(T, sisb, 400), fadeOut(T, belle, 400)]); })();
-          return null;
-        },
+        sun: () => { cyc = daysAtHome(); return null; },
         dream: op => {
           if (op === 'hide') { hide(dream); hide(beast); return null; }
-          put(T, dream, belle.x + 170, FL - 250); fadeIn(dream, 600); see([belle, tableS, dream], null, 900);
-          put(T, beast, dream.x, dream.y - 45, { look: 'lie', s: .38 }); fadeIn(beast, 600); return null;
+          showDream(); return null;
         },
         spring: () => { put(T, spring, 520, FL + 10); return null; },
         drops: () => { drops(T, belle.x + 40, FL - 85, beast.x - beast.w * .3, FL - 60); return null; },
@@ -703,23 +733,26 @@
 
     /* ===== 1. 가난해진 가족 ===== */
     scene('cottage');
-    put(T, father, 330, FL, { look: 'stand' });
-    put(T, belle, 560, FL, { look: 'broom' });
-    put(T, sisa, 760, FL + 4, { look: 'pout' });
-    put(T, sisb, 870, FL + 4, { look: 'pout' });
+    put(T, father, 260, FL, { look: 'stand' });
+    put(T, belle, 485, FL, { look: 'broom' });
+    put(T, sisa, 700, FL + 4, { look: 'pout' });
+    put(T, sisb, 866, FL + 4, { look: 'pout' });
     see([father, belle], null, 0);   // 세로: 상인(아버지)과 막내 벨부터
     await T.curtain(true);
     intro.go(); // 시작 음악 (놀이)
     see([belle, sisa, sisb], null, 2600);   // 세로: "딸이 셋" 동안 세 딸 쪽으로 천천히
     await say('옛날에 상인에게 딸이 셋 있었어요.');
     await say('막내 벨은 마음이 고와서 모두 \'미녀\'라고 불렀어요.');
+    await say('언니들은 예쁜 옷과 반짝반짝 보석을 좋아했어요.');
     see([father, belle], null, 1300);   // 세로: 아버지 쪽으로
     const w1 = father.wiggle(4, 600);
-    await say('어느 날 배들이 가라앉아, 가족은 시골 작은 집으로 갔어요.');
+    await say('어느 날, 아버지의 배들이 바다에서 돌아오지 않았어요.');
+    await say('가족은 집을 팔고 작은 시골집으로 이사했어요.');
     await w1;
     see([belle, father], null, 800, { talk: 1.15 });   // 세로: 벨이 아버지에게(둘을 살짝 당겨서)
     belle.hop(10, 320);
     await say('괜찮아요, 제가 집안일을 할게요.');
+    await say('벨은 싹싹 빗자루질을 하며 콧노래를 흥얼거렸어요.');
     see([sisa, sisb], [belle], 900);   // 세로: 뾰로통한 언니들
     Promise.all([sisa.hop(8, 300), sisb.hop(8, 300)]);
     popV((sisa.x + sisb.x) / 2, FL - 230, tr('힝…')); sfx(T, 'womp', .4);
@@ -734,11 +767,14 @@
       put(T, father, 560, FL, { look: 'stand' });
       see([father, horse], [belle], 0);   // 세로: 떠날 채비를 하는 아버지와 말
     }, horse.pos);
-    await say('배 한 척이 돌아왔대요! 아버지가 도시로 떠나요.');
+    await say('그러던 어느 날, 배 한 척이 돌아왔다는 소식이 왔어요!');
+    await say('아버지는 배에 실린 물건을 팔러 도시로 갈 채비를 했어요.');
+    await say('얘들아, 돌아올 때 무슨 선물을 사다 줄까?');
     see([sisb, sisa], [belle], 1000);   // 세로: 조르는 언니들
     await sisa.hop(12, 360); sisb.hop(12, 360);
     await say('비단옷이요! 반지랑 리본도요!');
     see([belle, father, horse], null, 1000, { talk: 1.15 });   // 세로: 벨과 아버지, 곧 누를 말까지(살짝 당겨서)
+    await say('벨, 너는 뭘 갖고 싶니?');
     belle.hop(8, 300);
     await say('저는 장미 한 송이면 돼요.');
     father.hop(8, 300);
@@ -746,6 +782,7 @@
     hide(father); hide(horse);
     put(T, father, 640, FL, { look: 'ride', to: 'right' }); sfx(T, 'paper_up');
     see([father], [belle], 800);   // 세로: 누를 말(말 탄 아버지)이 다 보이게
+    await say('아버지는 말 등에 훌쩍 올라탔어요.');
     padP(father.pos);
     bob(father.pos);
     await T.ask('말을 톡 눌러 봐요.', () => T.tap(father.pos, { prompt: '말을 톡 눌러 봐요.' }));
@@ -757,6 +794,7 @@
     belle.hop(10); sisa.wiggle(5, 500); sisb.wiggle(5, 500);
     await Promise.all([father.move(1150, FL, 2800, 'linear'), say('따각따각, 아버지가 도시로 떠났어요.')]);
     hide(father);
+    await say('벨은 아버지가 보이지 않을 때까지 손을 흔들흔들 했어요.');
 
     /* ===== 3. 눈보라 속 궁전 ===== */
     await T.sceneCard(tr('눈보라 속 궁전'), () => {
@@ -766,26 +804,28 @@
       see([[0, 200]], null, 0, { skip: [father] });   // 세로: 아버지가 들어올 왼쪽 숲
     }, father.pos);
     (async () => { for (let i = 0; i < 6; i++) { father.hop(5, 400); await sleep(600); } })();
-    see([at(father, 480, 'ride')], null, 3200, { skip: [father] });   /* 세로: 아버지를 따라가며 궁전(빛나는 창·문)이 화면에 들어온다 */
-    await Promise.all([father.move(480, FL, 3200, 'linear'), (async () => { await say('그런데 배의 짐은 남의 것이 되었어요.'); await say('아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.'); })()]);
-    await sleep(300);
-    const h10 = father.hop(8, 400);
-    cue('door_heavy_1', .5);
+    see([at(father, 480, 'ride')], null, 3200, { skip: [father] });
+    await Promise.all([father.move(480, FL, 3200, 'linear'), say('하지만 배에 실린 물건은 이미 다른 사람의 것이었어요.')]);
+    await say('아버지에겐 선물을 살 돈이 한 푼도 없었어요.');
+    await say('아버지는 빈손으로 돌아오다 눈보라에 길을 잃었어요.');
+    await say('눈이 펑펑 쏟아지고, 바람이 쌩쌩 불었어요.');
+    father.hop(8, 400);
     await say('멀리 불빛!');
-    await say('커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.');
-    await h10;
+    await say('불빛을 따라가 보니 커다란 궁전이 있었어요.');
+    cue('door_heavy_1', .5);
+    await say('커다란 문이 저절로 스르르 열렸어요.');
     SC = SCN.dining_v2; T.clear(); bgImage(T, 'dining_v2'); camHome();
     diningBack();
     // 아버지는 식탁 왼쪽 끝에 앉는다: 식탁 한가운데 뒤에 앉으면 과일 그릇·케이크가 얼굴을 가린다 (2026-11-02)
     put(T, father, 540, FL, { look: 'eat' });
-    put(T, tableL, 720, FL + 4);
-    diningFront();
+    diningFront(688);
     see([father, tableL], null, 0);   // 세로: 저녁상 앞의 아버지
+    await say('안에는 아무도 보이지 않았어요. 따뜻한 저녁상만 차려져 있었지요.');
     await say('누구 계세요? …고맙게 먹겠습니다.');
     sfx(T, 'chomp'); father.hop(8, 300); popV(father.x, FL - 330, tr('냠냠!'));
     await sleep(700);
     sfx(T, 'chomp'); father.hop(8, 300); popV(father.x, FL - 330, tr('냠냠!'));
-    await sleep(700);
+    await say('냠냠, 쩝쩝! 따뜻한 수프와 빵이 정말 맛있었어요.');
     see([at(father, 300, 'sleep')], [[60, 100]], 1100, { skip: [father] });   // 세로: 아버지가 잠드는 푹신한 의자 쪽으로(긴 식탁이 반만 걸리지 않게 왼쪽으로)
     await fadeOut(T, father, 400);
     put(T, father, 300, FL, { look: 'sleep' }); fadeIn(father); front(L.curtain[0], L.curtain[1]);
@@ -804,6 +844,7 @@
       put(T, father, 880, FL, { look: 'stand', to: 'left' });
       see([bush5, bush2], null, 0);   // 세로: 고를 두 덤불(아버지는 화면 밖 오른쪽에서 기다린다)
     }, bush5.pos);
+    await say('잠에서 깬 아버지는 궁전 정원으로 나왔어요.');
     await say('아침이 되자 눈 속에 장미가 활짝 피어 있었어요!');
     bush5.hop(8, 360); await sleep(150); bush2.hop(8, 360);
     cue('question', .6);
@@ -820,13 +861,12 @@
     glow(bush2, 1200); bush2.hop(14, 400); cue('ding_glock', .8) || sparkleSfx(T); popV(bush2.x, FL - 260, tr('반짝!'));
     await say('맞아요, 두 송이! 장미가 적어요.');
     see([bush5, at(father, bush5.x + 110)], null, 1200, { skip: [father] });   // 세로: 다섯 송이 덤불로 걸어오는 아버지
-    await father.move(bush5.x + 110, FL, 1200);
-    put(T, rose, bush5.x + 30, FL - 120);
-    const rm = rose.move(father.x - 28, FL - 108, 700);
+    await Promise.all([father.move(bush5.x + 110, FL, 1200), say('그때 벨이 부탁한 선물이 생각났어요.')]);
     await say('벨에게 줄 장미 한 송이만.');
-    await rm;
+    put(T, rose, bush5.x + 30, FL - 120);
+    await rose.move(father.x - 28, FL - 108, 700);
     hide(rose); father.look('rose'); cue('pull_pop', .8) || sfx(T, 'pop'); popV(father.x, FL - 240, tr('톡!'));
-    await sleep(500);
+    await say('아버지는 장미 한 송이를 똑 꺾었어요.');
 
     /* ===== 5. 야수 ===== */
     await T.sceneCard(tr('야수'), () => {
@@ -845,39 +885,44 @@
     setTimeout(() => { elfx('el_big_steps', .85, () => sfx(T, 'thud', .45)); popV(beast.x + 40, FL - 330, tr('쿵')); }, 700);
     await say('그때 덤불 뒤에서 커다란 야수가 천천히 나왔어요.');
     await appear.finished.catch(() => {});
+    await say('쿵, 쿵! 발소리에 땅이 흔들흔들했어요.');
     see([beast, father], [[300, 310]], 900, { talk: 1.15 });   // 세로: 마주 선 야수와 아버지(덤불이 반만 걸리지 않으면 살짝 당겨서)
     await say('내 장미를 꺾었구나. 재워 주고 먹여 줬는데.');
     put(T, hat, father.x, FL - 212 + 12); father.look('shock'); front(L.rose);
     hat.pos.animate([{ translate: '0 0', rotate: '0deg' }, { translate: '40px 200px', rotate: '70deg' }], { duration: 600, easing: 'ease-in', fill: 'forwards' });
     cue('whistle_down', .6) || sfx(T, 'paper_down'); popV(father.x + 40, FL - 40, tr('툭!'));
     const w5 = father.wiggle(4, 500);
+    await say('놀란 아버지의 모자가 바닥에 툭 떨어졌어요.');
     await say('죄송해요, 나리. 막내딸이 부탁한 거예요.');
     await w5;
     beast.hop(6, 500);
     await say('나리가 아니라 야수라고 불러라. 장미를 꺾었으니 벌을 받아야 해.');
     await say('네가 돌아오든지, 딸 하나가 스스로 오든지.');
+    await say('제가 꼭 돌아오겠습니다.');
     await sleep(500);
 
     /* ===== 6. 벨의 결심 ===== */
     await T.sceneCard(tr('벨의 결심'), () => {
       scene('cottage');
-      put(T, father, 380, FL, { look: 'rose' });
-      put(T, belle, 560, FL, { look: 'resolve' });
-      put(T, sisa, 740, FL + 4, { look: 'gasp' });
-      put(T, sisb, 850, FL + 8, { look: 'gasp' });
+      put(T, father, 270, FL, { look: 'rose' });
+      put(T, belle, 478, FL, { look: 'resolve' });
+      put(T, sisa, 696, FL + 4, { look: 'gasp' });
+      put(T, sisb, 862, FL + 8, { look: 'gasp' });
       see([father, belle], [sisa, sisb], 0);   // 세로: 장미를 든 아버지와 벨(남는 폭은 놀란 언니들 쪽)
     }, belle.pos);
     await say('아버지는 장미를 들고 집으로 돌아왔어요.');
+    await say('작은 집에서 세 딸이 아버지의 이야기를 들었어요.');
     see([father, belle], null, 1000, { talk: 1.15 });   // 세로: 아버지와 벨의 이야기(살짝 당겨서)
     father.wiggle(3, 600);
     /* 2026-11-24 흐름 수정: 야수는 '네가 돌아오든지, 딸 하나가 스스로 오든지'라고 했다. 아버지가 스스로 돌아갈 채비를 하고, 그 모습을 본 벨이 나선다 */
     await say('아버지는 짐을 챙기며 말했어요. "내가 궁전으로 돌아가야 한단다."');
+    await say('언니들은 깜짝 놀라 입을 떡 벌렸어요.');
     belle.hop(10, 320);
     await say('제 장미 때문이에요. 제가 갈게요.');
     father.hop(8, 300);
     await say('안 된다, 벨.');
     belle.hop(12, 340);
-    await say('괜찮아요. 제가 가고 싶어요.');
+    await say('아버지, 이번엔 제가 아버지를 지켜 드릴래요.');
     await sleep(400);
 
     /* ===== 7. 궁전의 손님 (배움 놀이 2: 위·아래·옆) ===== */
@@ -891,12 +936,15 @@
     }, beast.pos);
     (async () => { await Promise.all([father.move(650, FL, 1800), belle.move(520, FL, 1800)]); })();
     await say('아버지는 벨을 궁전까지 데려다주었어요.');
+    await say('벨의 가슴이 두근두근 뛰었어요.');
     see([beast, belle], [father], 900);   // 세로: 야수와 벨(아버지도 되도록)
     beast.hop(6, 500);
     await say('스스로 온 거니?');
     belle.hop(8, 300);
-    await say('네.');
-    await say('착하구나. 아버지는 내일 아침 집으로 가거라.');
+    await say('네. 제가 아버지 대신 여기 남을게요.');
+    await say('네가 스스로 와 줬으니 약속은 지킨 거야.');
+    await say('아버지는 내일 아침 집으로 돌아가셔도 돼.');
+    await say('벨, 넌 내 손님이야. 네 방을 준비해 뒀어.');
     await sleep(400);
     let plate;
     await T.sceneCard(tr('벨의 방'), () => {
@@ -933,7 +981,9 @@
       await sleep(300);
     }
     hits.forEach(c => c.remove()); tableS.pos.style.pointerEvents = '';
-    await sleep(400);
+    see([belle], [tableS, vases[2]], 800);
+    await say('어머, 내가 좋아하는 장미로 방을 꾸며 주셨네!');
+    await say('다음 날 아침, 아버지는 집으로 돌아갔어요.');
 
     /* ===== 8. 저녁마다 (배움 놀이 3: 아침·낮·밤) ===== */
     await T.sceneCard(tr('저녁마다'), () => {
@@ -941,20 +991,24 @@
       diningBack();
       put(T, belle, 440, FL, { look: 'sit' });
       put(T, beast, 700, FL, { look: 'sit' });
-      put(T, tableL, 570, FL + 4);
-      diningFront();
+      diningFront(570);
       see([belle, beast], null, 0);   // 세로: 식탁에 마주 앉은 벨과 야수
     }, belle.pos);
     classical('pachelbel_canon'); // 저녁마다 다정한 식탁: 파헬벨 〈캐논〉(제목에 피아노와 현악이라고 적힌 녹음) 18초
     await say('저녁마다 야수가 찾아왔어요.');
     see([beast, belle], null, 1000, { talk: 1.15 });   // 세로: 둘의 이야기(살짝 당겨서)
     beast.hop(6, 500);
-    await say('벨, 잘 지냈니? 나와 결혼해 줄래?');
+    await say('야수는 조심조심, 벨의 맞은편에 살며시 앉았어요.');
+    await say('벨, 오늘은 무슨 책을 읽었니?');
     belle.hop(8, 300);
-    await say('아니요, 야수님. 하지만 친구로 좋아해요.');
-    beast.wiggle(3, 600);
-    await say('그럼 내일 저녁에 또 올게.');
-    await say('벨은 날마다 친절하게 대답했고, 둘은 친구가 되었어요.');
+    await say('토끼랑 거북이가 달리기 시합을 하는 이야기예요.');
+    beast.hop(6, 500);
+    await say('내가 맞혀 볼까? 토끼가 이겼지?');
+    belle.hop(8, 300);
+    await say('아니요! 느릿느릿 거북이가 이겼어요!');
+    belle.hop(8, 300); beast.hop(6, 500);
+    await say('두 사람은 마주 보고 한바탕 웃었어요.');
+    await say('벨이 이야기를 들려줄 때마다 야수는 귀를 쫑긋 세웠어요.');
     /* 아침·낮·밤 카드: 세로는 세 장이 한 화면에 들어오게 가까이(세로 전용 배치, 그대로 둠) */
     const cardS = P() ? Math.max(118, Math.ceil(90 / UPX())) : 170, cardY = P() ? 360 : 380, cardX = P() ? [500 - cardS - 10, 500, 500 + cardS + 10] : [250, 500, 750];   // 세로: 카드 짧은 변 90px 이상(375x667 은 1단위 0.6px)
     const kinds = ['morning', 'noon', 'night'].sort(() => Math.random() - .5);
@@ -991,8 +1045,19 @@
     await say('맞아요, 밤! 아침, 낮, 밤. 하루가 이렇게 지나가요.');
     await Promise.all(cards.map(c => T.anim(c.g, [{ opacity: 1 }, { opacity: 0 }], 400)));
     cards.forEach(c => c.g.remove());
+    SKY.remove();
     belle.pos.style.opacity = ''; beast.pos.style.opacity = '';
-    await sleep(400);
+    see([belle, beast], null, 1000, { talk: 1.15 });
+    await say('둘은 단짝이 되었어요. 벨은 저녁이 빨리 왔으면 했어요.');
+    await say('그렇게 여러 날이 지난 어느 저녁, 야수가 조심스레 물었어요.');
+    beast.hop(6, 500);
+    await say('벨, 난 너랑 평생 이렇게 웃고 싶어. 나와 결혼해 줄래?');
+    belle.hop(8, 300);
+    await say('야수님, 전 아직 친구로 지내고 싶어요.');
+    beast.hop(6, 500);
+    await say('그래, 벨. 내일도 재미있는 이야기 들려줄래?');
+    belle.hop(8, 300);
+    await say('그럼요! 재미있는 책을 골라 둘게요.');
 
     /* ===== 9. 거울과 반지 ===== */
     let mf;
@@ -1005,19 +1070,23 @@
       mf = mirrorFace(T, mirror.x, FL - 200 * .6, 58);
       see([mirror, belle], [beast], 0);   // 세로: 거울과 그 앞의 벨
     }, belle.pos);
+    await say('어느 날, 벨은 문득 아버지가 보고 싶었어요.');
+    await say('벨의 방에는 보고 싶은 사람을 보여 주는 마법 거울이 있었어요.');
     sfx(T, 'sparkle'); mf.show();
-    await say('어느 날, 벨은 거울로 집을 보았어요.');
+    await say('거울 속에서 아버지가 콜록콜록 기침을 했어요.');
     belle.wiggle(3, 500);
     await say('아버지가 아파요…');
     see([beast, belle], null, 1000, { talk: 1.18 });   // 세로: 야수와 벨(거울·탁자가 반만 걸리지 않게 1.18 까지 살짝 당겨서)
+    await say('야수님, 집에 다녀와도 될까요?');
     beast.hop(6, 500);
-    await say('다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요.');
-    await say('안 오면 나는 너무 슬플 거예요.');
+    await say('그럼, 어서 아버지 곁에 가 봐.');
+    await say('우리 일주일 뒤에 다시 만나자.');
     put(T, ring, beast.x - beast.w * .28, FL - beast.h * .48); fadeIn(ring);
-    const rg = (async () => { await sleep(1500); const m = ring.move(belle.x + 22, FL - 100, 900); glow(ring, 1200); sparkleSfx(T); await m; })();
-    await say('자기 전에 이 반지를 탁자에 놓아요.');
-    await say('그러면 아침에 여기로 돌아와요.');
-    await rg;
+    await say('이 반지를 끼고 자면 아침엔 집에 가 있을 거야.');
+    await ring.move(belle.x + 36, FL - 138, 900);
+    glow(ring, 1200); sparkleSfx(T);
+    await say('작은 금반지가 반짝반짝 빛났어요.');
+    await say('궁전으로 돌아올 땐 반지를 탁자에 놓고 자면 돼.');
     mf.hide();
     await say('꼭 돌아올게요, 약속해요.');
     hide(ring);
@@ -1026,47 +1095,44 @@
     /* ===== 10. 집에서 늦어진 날들 ===== */
     await T.sceneCard(tr('집에서'), () => {
       scene('cottage');
-      put(T, father, 330, FL, { look: 'well' });
-      put(T, belle, 520, FL, { look: 'stand' });
-      put(T, sisa, 700, FL + 4, { look: 'plead' });
-      put(T, sisb, 800, FL + 8, { look: 'plead' });
+      put(T, father, 246, FL, { look: 'bed', to: 'right' });
+      put(T, belle, 490, FL, { look: 'stand' });
+      put(T, sisa, 695, FL + 4, { look: 'plead' });
+      put(T, sisb, 865, FL + 8, { look: 'plead' });
       see([father, belle], [sisa], 0);   // 세로: 집에 돌아온 벨과 아버지
     }, belle.pos);
     await say('다음 날 아침, 벨은 집에 와 있었어요.');
     see([father, belle], null, 900, { talk: 1.15 });   // 세로: 아버지와 벨(살짝 당겨서)
-    father.hop(10, 320);
+    await say('벨은 아픈 아버지를 정성껏 돌보았어요.');
+    put(T, father, 255, FL, { look: 'well' }); fadeIn(father);
     await say('네 덕분에 다 나았다.');
+    await say('어느새 야수와 약속한 날이 되었어요.');
     see([sisa, sisb], [belle], 1000);   // 세로: 벨을 붙잡는 언니들
     await sisa.hop(10, 340); sisb.hop(10, 340);
     await say('조금만 더 있다 가. 응? 조금만 더.');
     belle.wiggle(3, 500);
     await say('그럴까…');
-    {
-      const sun = T.el('image', { href: SUN, x: -44, y: -44 * 619 / 632, width: 88, height: 88 * 619 / 632, preserveAspectRatio: 'none' }, T.bg);   /* 얼굴 없는 해 그림 (2026-10-29) */
-      sun.animate([{ translate: '120px 170px' }, { translate: '500px 50px' }, { translate: '880px 170px' }], { duration: 1700, iterations: 3 });
-      const nt = tint(T, '#1F2A56', 0);
-      nt.animate([{ opacity: 0 }, { opacity: .35, offset: .5 }, { opacity: 0 }], { duration: 1700, iterations: 3 }).finished.then(() => { nt.setAttribute('opacity', .35); sun.remove(); }, () => {});
-      const sp = say('해가 뜨고 지고, 일주일이 훌쩍 지났어요. 어느 밤, 벨은 꿈을 꾸었어요.');
-      await sleep(5100);
-      await Promise.all([fadeOut(T, father, 400), fadeOut(T, sisa, 400), fadeOut(T, sisb, 400), fadeOut(T, belle, 400)]);
-      put(T, belle, 520, FL + 6, { look: 'sleep' }); fadeIn(belle);
-      put(T, tableS, 720, FL); fadeIn(tableS);
-      put(T, dream, belle.x + 170, FL - 250); fadeIn(dream, 600);
-      see([belle, tableS, dream], null, 900);   // 세로: 잠든 벨과 꿈 구름·탁자
-      popV(belle.x - 60, FL - 150, tr('새근새근'));
-      put(T, beast, dream.x, dream.y - 45, { look: 'lie', s: .38 }); fadeIn(beast, 600);
-      sfx(T, 'xylo_down', .5);
-      await sp;
-    }
+    await Promise.all([daysAtHome(), say('하루만 더, 또 하루만 더. 약속한 날이 지나고 말았어요.')]);
+    put(T, belle, 490, FL, { look: 'worry', to: 'right' }); fadeIn(belle);
+    see([belle], null, 900);
+    await say('저녁이 되자 벨은 야수와 마주 앉아 웃던 때가 떠올랐어요.');
+    await say('내 이야기에 귀를 쫑긋 세우던 야수님이 보고 싶어.');
+    put(T, belle, BED_X, FL + 6, { look: 'sleep', to: 'right' }); fadeIn(belle);
+    bedside();
+    popV(belle.x - 85, FL - 260, tr('새근새근'));
+    await say('그날 밤, 벨은 꿈을 꾸었어요.');
+    showDream();
+    sfx(T, 'xylo_down', .5);
+    await say('꿈속에서 야수가 샘가에 축 늘어져 있었어요.');
     hide(dream); hide(beast);
-    put(T, belle, 560, FL, { look: 'worry', to: 'right' }); fadeIn(belle);
-    const sayB = say('야수님! 약속을 어겼어요. 돌아가야 해요.');
-    await sayB;
-    put(T, ring, belle.x + 22, FL - 100); fadeIn(ring);
-    await ring.move(tableS.x, FL - 110 + 4, 900);
-    sparkle(T, tableS.x, FL - 120, 60, 8);
-    put(T, belle, 520, FL + 6, { look: 'sleep' }); fadeIn(belle);
-    await say('벨은 반지를 탁자에 놓고 다시 잠이 들었어요.');
+    put(T, belle, 530, FL, { look: 'worry', to: 'right' }); fadeIn(belle);
+    await say('야수님! 제가 너무 늦었어요. 지금 갈게요!');
+    const backToSleep = say('벨은 반지를 탁자에 놓고 다시 잠이 들었어요.');
+    put(T, ring, belle.x + 35, FL - 160); fadeIn(ring);
+    await ring.move(tableS.x, FL - SIDE_H + 4, 900);
+    sparkle(T, tableS.x, FL - SIDE_H - 10, 60, 8);
+    put(T, belle, BED_X, FL + 6, { look: 'sleep', to: 'right' }); fadeIn(belle);
+    await backToSleep;
     await sleep(600);
 
     /* ===== 11. 샘가의 야수 (톡 2) ===== */
@@ -1086,6 +1152,7 @@
     await run11;
     belle.look('kneel', 'right');
     see([belle, spring, beast, bush5], null, 700);   // 세로: 무릎 꿇은 벨·누를 샘물·야수(덤불까지 다 들어온다)
+    await say('벨은 후다닥 달려가 야수 곁에 털썩 무릎을 꿇었어요.');
     await say('야수님, 일어나요!');
     padP(spring.pos);
     bob(spring.pos);
@@ -1095,6 +1162,8 @@
     await sleep(700);
     beast.look('eyes'); glow(beast, 1000); sfx(T, 'sparkle');
     await say('벨… 돌아왔구나.');
+    await say('너랑 이야기하던 저녁이 참 그리웠어.');
+    await say('저도요. 이젠 매일 저녁 함께 웃고 싶어요.');
     belle.hop(8, 300);
     await say('사랑해요, 야수님. 제 남편이 되어 주세요.');
     put(T, shine, beast.x - 40, FL - 10); T.world.insertBefore(shine.pos, beast.pos); fadeIn(shine, 500);
@@ -1129,6 +1198,7 @@
     finaleMusic();
     T.confetti();
     [belle, prince, father, sisa, sisb].forEach((a, i) => setTimeout(() => a.hop(16 + (i % 3) * 2, 460), i * 120));
+    await say('벨과 왕자님은 장미가 활짝 핀 정원에서 결혼했어요.');
     await say('모두 함께 궁전에서 행복하게 살았어요.');
     await finaleWait(); bgmOff(2); try { AudioFX.stopAmbient(.5); } catch (e) { /* */ }
     T.finale(); await sleep(1500);

@@ -253,6 +253,7 @@ const VOICE_LINES_EN = {
  "yum_butterfly": "audio/tc/fox_crane/en/butterfly_12dd134ee9.mp3"
 };
 const TEXT_EN = {
+ "반짝": "Sparkle",
  "여우와 두루미": "The Fox and the Crane",
  "누구에게 어떤 그릇이 좋을까?": "Which dish is best for whom?",
  "여우의 부엌": "Fox's Kitchen",

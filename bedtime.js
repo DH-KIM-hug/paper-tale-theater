@@ -403,7 +403,7 @@
   function msMeta(t) {
     if (!MS || typeof MediaMetadata !== 'function') return;
     try {
-      MS.metadata = new MediaMetadata({ title: title(t), artist: L('종이 동화극장 · 잠자리', 'Paper Tale Theater · Bedtime'),
+      MS.metadata = new MediaMetadata({ title: title(t), artist: L('톡톡 동화극장 · 잠자리', 'Toki Toki Tale · Bedtime'),
         artwork: [{ src: new URL(`assets/thumbs/${t.id}_tile.webp`, location.href).href, sizes: '512x512', type: 'image/webp' }] });
     } catch (e) { /* 무시 */ }
   }

@@ -1,6 +1,6 @@
 {
   "name": "paper-tale-theater",
-  "version": "1.01",
+  "version": "1.02",
   "private": true,
   "scripts": {
     "build:www": "bash tools/app/build_www.sh",

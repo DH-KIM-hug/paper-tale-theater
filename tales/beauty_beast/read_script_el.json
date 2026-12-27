@@ -5,7 +5,7 @@
  "title": "미녀와 야수",
  "voices_from": "voice_script_el.json",
  "moral": "겉모습이 아니라 마음을 봐요.",
- "notes": "읽어 주기 모드 대본(docs/READ_MODE.md). 조작 안내(말·샘물 누르기)와 배움 놀이 셋(장미 많고 적음 고르기, 탁자 위·아래·옆 고르기, 아침·낮·밤 차례 고르기)과 그 오답·정답 대사를 모두 뺐다. 그 장면의 그림(장미 덤불 둘, 화병 셋, 창밖의 하루)은 묘사 한 줄씩으로 남겼다. 놀이판 11장 → 읽기 11장(장미 정원+야수를 한 장으로, 샘가의 야수→샘가의 야수+왕자님). src: reuse = 기존 줄·녹음 그대로, new = 새 문장(녹음 필요, 모두 내레이터, 장면마다 의성어·의태어 2개 이상). 순화는 놀이판·PLAN.md 그대로: 언니들은 \"조금만 더 있다 가\"라고 조르는 정도이고 돌 조각상 결말은 없다, 마지막에 가족이 함께 달려와 기뻐한다, 노래·요정 대모·키스 없음(요정의 마법이 풀렸다는 왕자의 한 줄은 원작 그대로). Typecast(tc) 배역 없음.",
+ "notes": "놀이와 읽어 주기의 이야기를 함께 쓴다. 장미 수와 위치, 하루 순서, 샘물은 읽어 주기에서만 행동을 말로 옮긴다. 말 출발은 두 모드가 같은 소리로 잇는다. 장미 정원과 야수는 한 장, 샘가와 왕자는 두 장으로 나눈다. 실제 조작 안내와 정오답 대사는 놀이에서만 쓴다.",
  "acts": {
   "set:<cottage|cottage_front|snow_forest|dining|garden|room>": "장면 배경(scene(key)). scenes[].set 으로 자동 호출, 장면 안에서 배경을 바꿀 때는 before 에 둔다",
   "tint:<hex>,<op> | snowfall | cam:<x,y,z> | follow:<x>": "색 겹·눈 내림·카메라",
@@ -27,9 +27,9 @@
    "card": "가난해진 가족",
    "set": "cottage",
    "enter": [
-    "father:at:330,505:stand",
-    "belle:at:560,505:broom",
-    "sisters:at:760,870",
+    "father:at:260,505:stand",
+    "belle:at:485,505:broom",
+    "sisters:at:700,866",
     "sisa:look:pout",
     "sisb:look:pout",
     "cam:500,280,1"
@@ -61,7 +61,7 @@
     },
     {
      "text": "언니들은 예쁜 옷과 반짝반짝 보석을 좋아했어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -75,14 +75,14 @@
      ]
     },
     {
-     "text": "어느 날 배들이 가라앉아, 가족은 시골 작은 집으로 갔어요.",
+     "text": "어느 날, 아버지의 배들이 바다에서 돌아오지 않았어요.",
      "src": "reuse",
      "segs": [
       [
        "nar",
-       "어느 날 배들이 가라앉아, 가족은 시골 작은 집으로 갔어요.",
-       "sad",
-       "[gentle, a little sad, storytelling]"
+       "어느 날, 아버지의 배들이 바다에서 돌아오지 않았어요.",
+       null,
+       "[soft, worried]"
       ]
      ],
      "before": [
@@ -90,27 +90,14 @@
      ]
     },
     {
-     "text": "집은 작고, 바람이 휘휘 새어 들어왔어요.",
-     "src": "new",
+     "text": "가족은 집을 팔고 작은 시골집으로 이사했어요.",
+     "src": "reuse",
      "segs": [
       [
        "nar",
-       "집은 작고, 바람이 휘휘 새어 들어왔어요.",
+       "가족은 집을 팔고 작은 시골집으로 이사했어요.",
        null,
-       "[gentle, a little sad]"
-      ]
-     ]
-    },
-    {
-     "text": "벨이 아버지에게 다정하게 말했어요.",
-     "src": "new",
-     "needs_audio": true,
-     "segs": [
-      [
-       "nar",
-       "벨이 아버지에게 다정하게 말했어요.",
-       null,
-       "[calm, warm storytelling]"
+       "[gently, wistful]"
       ]
      ]
     },
@@ -131,7 +118,7 @@
     },
     {
      "text": "벨은 싹싹 빗자루질을 하며 콧노래를 흥얼거렸어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -142,7 +129,7 @@
      ],
      "after": [
       "sisters:hop",
-      "pop:815,275,힝…",
+      "pop:783,275,힝…",
       "fx:womp"
      ]
     }
@@ -163,41 +150,42 @@
    ],
    "lines": [
     {
-     "text": "작은 집 앞에 아버지와 세 딸이 모였어요.",
-     "src": "new",
-     "needs_audio": true,
-     "segs": [
-      [
-       "nar",
-       "작은 집 앞에 아버지와 세 딸이 모였어요.",
-       null,
-       "[calm, warm storytelling]"
-      ]
-     ]
-    },
-    {
-     "text": "배 한 척이 돌아왔대요! 아버지가 도시로 떠나요.",
+     "text": "그러던 어느 날, 배 한 척이 돌아왔다는 소식이 왔어요!",
      "src": "reuse",
      "segs": [
       [
        "nar",
-       "배 한 척이 돌아왔대요! 아버지가 도시로 떠나요.",
-       "toneup",
-       "[excited, bright news, storytelling]"
+       "그러던 어느 날, 배 한 척이 돌아왔다는 소식이 왔어요!",
+       null,
+       "[bright, glad]"
       ]
      ]
     },
     {
-     "text": "언니들은 아버지에게 선물을 부탁했어요.",
-     "src": "new",
-     "needs_audio": true,
+     "text": "아버지는 배에 실린 물건을 팔러 도시로 갈 채비를 했어요.",
+     "src": "reuse",
      "segs": [
       [
        "nar",
-       "언니들은 아버지에게 선물을 부탁했어요.",
+       "아버지는 배에 실린 물건을 팔러 도시로 갈 채비를 했어요.",
        null,
-       "[calm, warm storytelling]"
+       "[warm storytelling]"
       ]
+     ]
+    },
+    {
+     "text": "얘들아, 돌아올 때 무슨 선물을 사다 줄까?",
+     "src": "reuse",
+     "segs": [
+      [
+       "father",
+       "얘들아, 돌아올 때 무슨 선물을 사다 줄까?",
+       null,
+       "[cheerful, fatherly]"
+      ]
+     ],
+     "before": [
+      "father:hop"
      ]
     },
     {
@@ -222,16 +210,18 @@
      ]
     },
     {
-     "text": "벨도 아버지에게 조용히 부탁했어요.",
-     "src": "new",
-     "needs_audio": true,
+     "text": "벨, 너는 뭘 갖고 싶니?",
+     "src": "reuse",
      "segs": [
       [
-       "nar",
-       "벨도 아버지에게 조용히 부탁했어요.",
+       "father",
+       "벨, 너는 뭘 갖고 싶니?",
        null,
-       "[calm, warm storytelling]"
+       "[warm, curious]"
       ]
+     ],
+     "before": [
+      "father:hop"
      ]
     },
     {
@@ -266,7 +256,7 @@
     },
     {
      "text": "아버지는 말 등에 훌쩍 올라탔어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -299,7 +289,7 @@
     },
     {
      "text": "벨은 아버지가 보이지 않을 때까지 손을 흔들흔들 했어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -326,18 +316,31 @@
    ],
    "lines": [
     {
-     "text": "그런데 배의 짐은 남의 것이 되었어요.",
+     "text": "하지만 배에 실린 물건은 이미 다른 사람의 것이었어요.",
      "src": "reuse",
      "segs": [
       [
        "nar",
-       "그런데 배의 짐은 남의 것이 되었어요.",
-       "sad",
-       "[gentle, worried, storytelling, slow]"
+       "하지만 배에 실린 물건은 이미 다른 사람의 것이었어요.",
+       null,
+       "[gentle, concerned]"
       ]
      ],
      "before": [
-      "fx:blow_long"
+      "fx:blow_long",
+      "father:move:480,505,3200"
+     ]
+    },
+    {
+     "text": "아버지에겐 선물을 살 돈이 한 푼도 없었어요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "nar",
+       "아버지에겐 선물을 살 돈이 한 푼도 없었어요.",
+       null,
+       "[disappointed, gentle]"
+      ]
      ]
     },
     {
@@ -350,27 +353,11 @@
        "sad",
        "[gentle, worried, storytelling, slow]"
       ]
-     ],
-     "after": [
-      "father:move:480,505,3200"
-     ]
-    },
-    {
-     "text": "아버지가 말을 타고 지나던 숲은 어두워졌어요.",
-     "src": "new",
-     "needs_audio": true,
-     "segs": [
-      [
-       "nar",
-       "아버지가 말을 타고 지나던 숲은 어두워졌어요.",
-       null,
-       "[calm, warm storytelling]"
-      ]
      ]
     },
     {
      "text": "눈이 펑펑 쏟아지고, 바람이 쌩쌩 불었어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -396,20 +383,20 @@
      ]
     },
     {
-     "text": "커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.",
+     "text": "불빛을 따라가 보니 커다란 궁전이 있었어요.",
      "src": "reuse",
      "segs": [
       [
        "nar",
-       "커다란 궁전에 아무도 없고, 따뜻한 저녁상만 차려져 있었어요.",
-       "toneup",
-       "[hushed wonder, relieved, storytelling]"
+       "불빛을 따라가 보니 커다란 궁전이 있었어요.",
+       null,
+       "[hushed wonder]"
       ]
      ]
     },
     {
      "text": "커다란 문이 저절로 스르르 열렸어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -420,7 +407,7 @@
      ],
      "after": [
       "set:dining",
-      "father:at:560,505:eat",
+      "father:at:540,505:eat",
       "table:long"
      ],
      "before": [
@@ -428,15 +415,14 @@
      ]
     },
     {
-     "text": "아버지는 궁전 안 식탁 앞으로 들어갔어요.",
-     "src": "new",
-     "needs_audio": true,
+     "text": "안에는 아무도 보이지 않았어요. 따뜻한 저녁상만 차려져 있었지요.",
+     "src": "reuse",
      "segs": [
       [
        "nar",
-       "아버지는 궁전 안 식탁 앞으로 들어갔어요.",
+       "안에는 아무도 보이지 않았어요. 따뜻한 저녁상만 차려져 있었지요.",
        null,
-       "[calm, warm storytelling]"
+       "[hushed wonder]"
       ]
      ]
     },
@@ -454,7 +440,7 @@
     },
     {
      "text": "냠냠, 쩝쩝! 따뜻한 수프와 빵이 정말 맛있었어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -502,8 +488,7 @@
    "lines": [
     {
      "text": "잠에서 깬 아버지는 궁전 정원으로 나왔어요.",
-     "src": "new",
-     "needs_audio": true,
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -542,6 +527,18 @@
      ]
     },
     {
+     "text": "그때 벨이 부탁한 선물이 생각났어요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "nar",
+       "그때 벨이 부탁한 선물이 생각났어요.",
+       null,
+       "[bright, warm]"
+      ]
+     ]
+    },
+    {
      "text": "벨에게 줄 장미 한 송이만.",
      "src": "reuse",
      "segs": [
@@ -559,7 +556,7 @@
     },
     {
      "text": "아버지는 장미 한 송이를 똑 꺾었어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -595,7 +592,7 @@
     },
     {
      "text": "쿵, 쿵! 발소리에 땅이 흔들흔들했어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -622,6 +619,23 @@
      ]
     },
     {
+     "text": "놀란 아버지의 모자가 바닥에 툭 떨어졌어요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "nar",
+       "놀란 아버지의 모자가 바닥에 툭 떨어졌어요.",
+       null,
+       "[calm, warm storytelling]"
+      ]
+     ],
+     "before": [
+      "father:look:shock",
+      "hat:drop",
+      "pop:740,465,툭!"
+     ]
+    },
+    {
      "text": "죄송해요, 나리. 막내딸이 부탁한 거예요.",
      "src": "reuse",
      "segs": [
@@ -633,25 +647,7 @@
       ]
      ],
      "before": [
-      "father:look:shock",
-      "hat:drop",
-      "pop:740,465,툭!"
-     ],
-     "after": [
       "father:wiggle"
-     ]
-    },
-    {
-     "text": "놀란 아버지의 모자가 바닥에 툭 떨어졌어요.",
-     "src": "new",
-     "needs_audio": true,
-     "segs": [
-      [
-       "nar",
-       "놀란 아버지의 모자가 바닥에 툭 떨어졌어요.",
-       null,
-       "[calm, warm storytelling]"
-      ]
      ]
     },
     {
@@ -682,18 +678,18 @@
      ]
     },
     {
-     "text": "아버지는 덜덜 떨며 고개를 끄덕끄덕했어요.",
-     "src": "new",
+     "text": "제가 꼭 돌아오겠습니다.",
+     "src": "reuse",
      "segs": [
       [
-       "nar",
-       "아버지는 덜덜 떨며 고개를 끄덕끄덕했어요.",
+       "father",
+       "제가 꼭 돌아오겠습니다.",
        null,
-       "[quiet, worried]"
+       "[solemn, steady]"
       ]
      ],
      "before": [
-      "father:wiggle"
+      "father:hop"
      ]
     }
    ]
@@ -703,9 +699,9 @@
    "card": "벨의 결심",
    "set": "cottage",
    "enter": [
-    "father:at:380,505:rose",
-    "belle:at:560,505:resolve",
-    "sisters:at:740,850",
+    "father:at:270,505:rose",
+    "belle:at:478,505:resolve",
+    "sisters:at:696,862",
     "sisa:look:gasp",
     "sisb:look:gasp",
     "cam:500,280,1"
@@ -725,8 +721,7 @@
     },
     {
      "text": "작은 집에서 세 딸이 아버지의 이야기를 들었어요.",
-     "src": "new",
-     "needs_audio": true,
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -738,7 +733,7 @@
     },
     {
      "text": "아버지는 짐을 챙기며 말했어요. \"내가 궁전으로 돌아가야 한단다.\"",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -759,7 +754,7 @@
     },
     {
      "text": "언니들은 깜짝 놀라 입을 떡 벌렸어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -803,30 +798,18 @@
      ]
     },
     {
-     "text": "괜찮아요. 제가 가고 싶어요.",
+     "text": "아버지, 이번엔 제가 아버지를 지켜 드릴래요.",
      "src": "reuse",
      "segs": [
       [
        "belle",
-       "괜찮아요. 제가 가고 싶어요.",
+       "아버지, 이번엔 제가 아버지를 지켜 드릴래요.",
        null,
-       "[warm, steady, reassuring smile]"
+       "[soft, determined]"
       ]
      ],
      "before": [
       "belle:hop"
-     ]
-    },
-    {
-     "text": "벨은 아버지의 손을 꼭 잡고 방긋 웃었어요.",
-     "src": "new",
-     "segs": [
-      [
-       "nar",
-       "벨은 아버지의 손을 꼭 잡고 방긋 웃었어요.",
-       null,
-       "[warm, steady, tender]"
-      ]
      ]
     }
    ]
@@ -860,21 +843,8 @@
      ]
     },
     {
-     "text": "정원에서는 야수가 두 사람을 기다리고 있었어요.",
-     "src": "new",
-     "needs_audio": true,
-     "segs": [
-      [
-       "nar",
-       "정원에서는 야수가 두 사람을 기다리고 있었어요.",
-       null,
-       "[calm, warm storytelling]"
-      ]
-     ]
-    },
-    {
      "text": "벨의 가슴이 두근두근 뛰었어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -900,14 +870,14 @@
      ]
     },
     {
-     "text": "네.",
+     "text": "네. 제가 아버지 대신 여기 남을게요.",
      "src": "reuse",
      "segs": [
       [
        "belle",
-       "네.",
+       "네. 제가 아버지 대신 여기 남을게요.",
        null,
-       "[small but brave, clear]"
+       "[steady, brave]"
       ]
      ],
      "before": [
@@ -915,28 +885,42 @@
      ]
     },
     {
-     "text": "착하구나. 아버지는 내일 아침 집으로 가거라.",
+     "text": "네가 스스로 와 줬으니 약속은 지킨 거야.",
      "src": "reuse",
      "segs": [
       [
        "beast",
-       "착하구나. 아버지는 내일 아침 집으로 가거라.",
+       "네가 스스로 와 줬으니 약속은 지킨 거야.",
        null,
-       "[deep, kind, slow, warm]"
+       "[gentle, relieved]"
       ]
      ]
     },
     {
-     "text": "벨은 궁전 안에 마련된 자기 방으로 갔어요.",
-     "src": "new",
-     "needs_audio": true,
+     "text": "아버지는 내일 아침 집으로 돌아가셔도 돼.",
+     "src": "reuse",
      "segs": [
       [
-       "nar",
-       "벨은 궁전 안에 마련된 자기 방으로 갔어요.",
+       "beast",
+       "아버지는 내일 아침 집으로 돌아가셔도 돼.",
        null,
-       "[calm, warm storytelling]"
+       "[deep, gentle, warm]"
       ]
+     ]
+    },
+    {
+     "text": "벨, 넌 내 손님이야. 네 방을 준비해 뒀어.",
+     "src": "reuse",
+     "segs": [
+      [
+       "beast",
+       "벨, 넌 내 손님이야. 네 방을 준비해 뒀어.",
+       null,
+       "[deep, gentle, warm]"
+      ]
+     ],
+     "before": [
+      "beast:hop"
      ]
     },
     {
@@ -974,15 +958,33 @@
      ]
     },
     {
-     "text": "벨은 폭신한 침대에 풀썩 누워 책을 펼쳤어요.",
-     "src": "new",
+     "text": "어머, 내가 좋아하는 장미로 방을 꾸며 주셨네!",
+     "src": "reuse",
+     "segs": [
+      [
+       "belle",
+       "어머, 내가 좋아하는 장미로 방을 꾸며 주셨네!",
+       null,
+       "[delighted, surprised]"
+      ]
+     ],
+     "before": [
+      "belle:hop"
+     ]
+    },
+    {
+     "text": "다음 날 아침, 아버지는 집으로 돌아갔어요.",
+     "src": "reuse",
      "segs": [
       [
        "nar",
-       "벨은 폭신한 침대에 풀썩 누워 책을 펼쳤어요.",
+       "다음 날 아침, 아버지는 집으로 돌아갔어요.",
        null,
-       "[warm, cozy]"
+       "[calm, warm storytelling]"
       ]
+     ],
+     "before": [
+      "classical:pachelbel_canon"
      ]
     }
    ]
@@ -999,35 +1001,6 @@
    ],
    "lines": [
     {
-     "text": "다음 날 아침, 아버지는 집으로 돌아갔어요.",
-     "src": "new",
-     "needs_audio": true,
-     "segs": [
-      [
-       "nar",
-       "다음 날 아침, 아버지는 집으로 돌아갔어요.",
-       null,
-       "[calm, warm storytelling]"
-      ]
-     ],
-     "before": [
-      "classical:pachelbel_canon"
-     ]
-    },
-    {
-     "text": "궁전에 남은 벨은 저녁이면 식탁에 앉았어요.",
-     "src": "new",
-     "needs_audio": true,
-     "segs": [
-      [
-       "nar",
-       "궁전에 남은 벨은 저녁이면 식탁에 앉았어요.",
-       null,
-       "[calm, warm storytelling]"
-      ]
-     ]
-    },
-    {
      "text": "저녁마다 야수가 찾아왔어요.",
      "src": "reuse",
      "segs": [
@@ -1037,11 +1010,14 @@
        null,
        "[calm, warm storytelling]"
       ]
+     ],
+     "before": [
+      "classical:pachelbel_canon"
      ]
     },
     {
      "text": "야수는 조심조심, 벨의 맞은편에 살며시 앉았어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -1055,26 +1031,29 @@
      ]
     },
     {
-     "text": "벨, 잘 지냈니? 나와 결혼해 줄래?",
+     "text": "벨, 오늘은 무슨 책을 읽었니?",
      "src": "reuse",
      "segs": [
       [
        "beast",
-       "벨, 잘 지냈니? 나와 결혼해 줄래?",
+       "벨, 오늘은 무슨 책을 읽었니?",
        null,
-       "[deep, shy, gentle, hopeful, slow]"
+       "[warm, curious]"
       ]
+     ],
+     "before": [
+      "beast:hop"
      ]
     },
     {
-     "text": "아니요, 야수님. 하지만 친구로 좋아해요.",
+     "text": "토끼랑 거북이가 달리기 시합을 하는 이야기예요.",
      "src": "reuse",
      "segs": [
       [
        "belle",
-       "아니요, 야수님. 하지만 친구로 좋아해요.",
+       "토끼랑 거북이가 달리기 시합을 하는 이야기예요.",
        null,
-       "[kind, gentle, honest, warm]"
+       "[bright, playful]"
       ]
      ],
      "before": [
@@ -1082,30 +1061,64 @@
      ]
     },
     {
-     "text": "그럼 내일 저녁에 또 올게.",
+     "text": "내가 맞혀 볼까? 토끼가 이겼지?",
      "src": "reuse",
      "segs": [
       [
        "beast",
-       "그럼 내일 저녁에 또 올게.",
-       "sad",
-       "[deep, a little sad but accepting, gentle]"
+       "내가 맞혀 볼까? 토끼가 이겼지?",
+       null,
+       "[playful, curious]"
       ]
      ],
      "before": [
-      "beast:wiggle"
+      "beast:hop"
      ]
     },
     {
-     "text": "벨은 날마다 친절하게 대답했고, 둘은 친구가 되었어요.",
+     "text": "아니요! 느릿느릿 거북이가 이겼어요!",
+     "src": "reuse",
+     "segs": [
+      [
+       "belle",
+       "아니요! 느릿느릿 거북이가 이겼어요!",
+       null,
+       "[giggling, playful]"
+      ]
+     ],
+     "before": [
+      "belle:hop"
+     ]
+    },
+    {
+     "text": "두 사람은 마주 보고 한바탕 웃었어요.",
      "src": "reuse",
      "segs": [
       [
        "nar",
-       "벨은 날마다 친절하게 대답했고, 둘은 친구가 되었어요.",
+       "두 사람은 마주 보고 한바탕 웃었어요.",
        null,
-       "[warm, gentle storytelling]"
+       "[smiling, warm]"
       ]
+     ],
+     "before": [
+      "beast:hop",
+      "belle:hop"
+     ]
+    },
+    {
+     "text": "벨이 이야기를 들려줄 때마다 야수는 귀를 쫑긋 세웠어요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "nar",
+       "벨이 이야기를 들려줄 때마다 야수는 귀를 쫑긋 세웠어요.",
+       null,
+       "[warm, playful]"
+      ]
+     ],
+     "before": [
+      "beast:hop"
      ]
     },
     {
@@ -1118,6 +1131,93 @@
        null,
        "[calm, gentle, passing of time]"
       ]
+     ]
+    },
+    {
+     "text": "둘은 단짝이 되었어요. 벨은 저녁이 빨리 왔으면 했어요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "nar",
+       "둘은 단짝이 되었어요. 벨은 저녁이 빨리 왔으면 했어요.",
+       null,
+       "[gentle, smiling]"
+      ]
+     ],
+     "before": [
+      "belle:hop"
+     ]
+    },
+    {
+     "text": "그렇게 여러 날이 지난 어느 저녁, 야수가 조심스레 물었어요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "nar",
+       "그렇게 여러 날이 지난 어느 저녁, 야수가 조심스레 물었어요.",
+       null,
+       "[quiet, tender]"
+      ]
+     ]
+    },
+    {
+     "text": "벨, 난 너랑 평생 이렇게 웃고 싶어. 나와 결혼해 줄래?",
+     "src": "reuse",
+     "segs": [
+      [
+       "beast",
+       "벨, 난 너랑 평생 이렇게 웃고 싶어. 나와 결혼해 줄래?",
+       null,
+       "[deep, shy, hopeful]"
+      ]
+     ],
+     "before": [
+      "beast:hop"
+     ]
+    },
+    {
+     "text": "야수님, 전 아직 친구로 지내고 싶어요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "belle",
+       "야수님, 전 아직 친구로 지내고 싶어요.",
+       null,
+       "[kind, honest]"
+      ]
+     ],
+     "before": [
+      "belle:hop"
+     ]
+    },
+    {
+     "text": "그래, 벨. 내일도 재미있는 이야기 들려줄래?",
+     "src": "reuse",
+     "segs": [
+      [
+       "beast",
+       "그래, 벨. 내일도 재미있는 이야기 들려줄래?",
+       null,
+       "[reassuring, kind]"
+      ]
+     ],
+     "before": [
+      "beast:hop"
+     ]
+    },
+    {
+     "text": "그럼요! 재미있는 책을 골라 둘게요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "belle",
+       "그럼요! 재미있는 책을 골라 둘게요.",
+       null,
+       "[bright, relieved]"
+      ]
+     ],
+     "before": [
+      "belle:hop"
      ]
     }
    ]
@@ -1136,50 +1236,32 @@
    ],
    "lines": [
     {
-     "text": "어느 저녁, 야수는 벨의 방에 함께 있었어요.",
-     "src": "new",
-     "needs_audio": true,
-     "segs": [
-      [
-       "nar",
-       "어느 저녁, 야수는 벨의 방에 함께 있었어요.",
-       null,
-       "[calm, warm storytelling]"
-      ]
-     ]
-    },
-    {
-     "text": "어느 날, 벨은 거울로 집을 보았어요.",
+     "text": "어느 날, 벨은 문득 아버지가 보고 싶었어요.",
      "src": "reuse",
      "segs": [
       [
        "nar",
-       "어느 날, 벨은 거울로 집을 보았어요.",
-       "tonedown",
-       "[soft, mysterious, gentle wonder]"
+       "어느 날, 벨은 문득 아버지가 보고 싶었어요.",
+       null,
+       "[soft, wistful]"
       ]
-     ],
-     "before": [
-      "fx:sparkle",
-      "mirror:face:show"
      ]
     },
     {
-     "text": "그 거울은 멀리 있는 집도 보여 주는 신기한 거울이었어요.",
-     "src": "new",
-     "needs_audio": true,
+     "text": "벨의 방에는 보고 싶은 사람을 보여 주는 마법 거울이 있었어요.",
+     "src": "reuse",
      "segs": [
       [
        "nar",
-       "그 거울은 멀리 있는 집도 보여 주는 신기한 거울이었어요.",
+       "벨의 방에는 보고 싶은 사람을 보여 주는 마법 거울이 있었어요.",
        null,
-       "[calm, warm storytelling]"
+       "[gentle wonder]"
       ]
      ]
     },
     {
      "text": "거울 속에서 아버지가 콜록콜록 기침을 했어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -1187,6 +1269,10 @@
        null,
        "[soft, worried]"
       ]
+     ],
+     "before": [
+      "fx:sparkle",
+      "mirror:face:show"
      ]
     },
     {
@@ -1205,27 +1291,29 @@
      ]
     },
     {
-     "text": "야수가 걱정하는 벨에게 말했어요.",
-     "src": "new",
-     "needs_audio": true,
+     "text": "야수님, 집에 다녀와도 될까요?",
+     "src": "reuse",
      "segs": [
       [
-       "nar",
-       "야수가 걱정하는 벨에게 말했어요.",
+       "belle",
+       "야수님, 집에 다녀와도 될까요?",
        null,
-       "[calm, warm storytelling]"
+       "[worried, tender]"
       ]
+     ],
+     "before": [
+      "belle:hop"
      ]
     },
     {
-     "text": "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요.",
+     "text": "그럼, 어서 아버지 곁에 가 봐.",
      "src": "reuse",
      "segs": [
       [
        "beast",
-       "다녀와요. 하지만 일주일 뒤엔 꼭 돌아와요.",
-       "sad",
-       "[deep, gentle, caring, a little sad, slow]"
+       "그럼, 어서 아버지 곁에 가 봐.",
+       null,
+       "[gentle, concerned]"
       ]
      ],
      "before": [
@@ -1233,42 +1321,30 @@
      ]
     },
     {
-     "text": "안 오면 나는 너무 슬플 거예요.",
+     "text": "우리 일주일 뒤에 다시 만나자.",
      "src": "reuse",
      "segs": [
       [
        "beast",
-       "안 오면 나는 너무 슬플 거예요.",
-       "sad",
-       "[deep, gentle, caring, a little sad, slow]"
+       "우리 일주일 뒤에 다시 만나자.",
+       null,
+       "[warm, hopeful]"
       ]
      ]
     },
     {
-     "text": "자기 전에 이 반지를 탁자에 놓아요.",
+     "text": "이 반지를 끼고 자면 아침엔 집에 가 있을 거야.",
      "src": "reuse",
      "segs": [
       [
        "beast",
-       "자기 전에 이 반지를 탁자에 놓아요.",
+       "이 반지를 끼고 자면 아침엔 집에 가 있을 거야.",
        null,
-       "[deep, calm, explaining kindly]"
+       "[deep, reassuring]"
       ]
      ],
      "before": [
       "ring:show"
-     ]
-    },
-    {
-     "text": "그러면 아침에 여기로 돌아와요.",
-     "src": "reuse",
-     "segs": [
-      [
-       "beast",
-       "그러면 아침에 여기로 돌아와요.",
-       null,
-       "[deep, calm, explaining kindly]"
-      ]
      ],
      "after": [
       "ring:give",
@@ -1278,7 +1354,7 @@
     },
     {
      "text": "작은 금반지가 반짝반짝 빛났어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -1289,6 +1365,18 @@
      ],
      "after": [
       "mirror:face:hide"
+     ]
+    },
+    {
+     "text": "궁전으로 돌아올 땐 반지를 탁자에 놓고 자면 돼.",
+     "src": "reuse",
+     "segs": [
+      [
+       "beast",
+       "궁전으로 돌아올 땐 반지를 탁자에 놓고 자면 돼.",
+       null,
+       "[deep, reassuring]"
+      ]
      ]
     },
     {
@@ -1310,9 +1398,9 @@
    "card": "집에서",
    "set": "cottage",
    "enter": [
-    "father:at:330,505:well",
-    "belle:at:520,505:stand",
-    "sisters:at:700,800",
+    "father:at:246,505:bed:right",
+    "belle:at:490,505:stand",
+    "sisters:at:695,865",
     "sisa:look:plead",
     "sisb:look:plead",
     "cam:500,280,1"
@@ -1332,8 +1420,7 @@
     },
     {
      "text": "벨은 아픈 아버지를 정성껏 돌보았어요.",
-     "src": "new",
-     "needs_audio": true,
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -1355,19 +1442,19 @@
       ]
      ],
      "before": [
+      "father:at:255,505:well",
       "father:hop"
      ]
     },
     {
-     "text": "아버지가 나아지자 언니들이 벨을 붙잡았어요.",
-     "src": "new",
-     "needs_audio": true,
+     "text": "어느새 야수와 약속한 날이 되었어요.",
+     "src": "reuse",
      "segs": [
       [
        "nar",
-       "아버지가 나아지자 언니들이 벨을 붙잡았어요.",
+       "어느새 야수와 약속한 날이 되었어요.",
        null,
-       "[calm, warm storytelling]"
+       "[quiet, thoughtful]"
       ]
      ]
     },
@@ -1408,29 +1495,66 @@
      ]
     },
     {
-     "text": "해가 뜨고 지고, 일주일이 훌쩍 지났어요. 어느 밤, 벨은 꿈을 꾸었어요.",
+     "text": "하루만 더, 또 하루만 더. 약속한 날이 지나고 말았어요.",
      "src": "reuse",
      "segs": [
       [
        "nar",
-       "해가 뜨고 지고, 일주일이 훌쩍 지났어요. 어느 밤, 벨은 꿈을 꾸었어요.",
-       "tonedown",
-       "[calm, slow, storytelling, a touch of worry]"
+       "하루만 더, 또 하루만 더. 약속한 날이 지나고 말았어요.",
+       null,
+       "[gentle, wistful]"
       ]
      ],
      "before": [
       "sun:cycle"
+     ]
+    },
+    {
+     "text": "저녁이 되자 벨은 야수와 마주 앉아 웃던 때가 떠올랐어요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "nar",
+       "저녁이 되자 벨은 야수와 마주 앉아 웃던 때가 떠올랐어요.",
+       null,
+       "[soft, wistful]"
+      ]
      ],
-     "after": [
-      "belle:at:520,511:sleep",
-      "pop:460,355,새근새근",
-      "dream:show",
-      "fx:xylo_down"
+     "before": [
+      "belle:at:490,505:worry:right"
+     ]
+    },
+    {
+     "text": "내 이야기에 귀를 쫑긋 세우던 야수님이 보고 싶어.",
+     "src": "reuse",
+     "segs": [
+      [
+       "belle",
+       "내 이야기에 귀를 쫑긋 세우던 야수님이 보고 싶어.",
+       null,
+       "[wistful, tender]"
+      ]
+     ]
+    },
+    {
+     "text": "그날 밤, 벨은 꿈을 꾸었어요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "nar",
+       "그날 밤, 벨은 꿈을 꾸었어요.",
+       null,
+       "[soft, hushed]"
+      ]
+     ],
+     "before": [
+      "belle:at:445,511:sleep:right",
+      "pop:360,245,새근새근"
      ]
     },
     {
      "text": "꿈속에서 야수가 샘가에 축 늘어져 있었어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -1438,22 +1562,26 @@
        null,
        "[soft, worried, slow]"
       ]
+     ],
+     "before": [
+      "dream:show",
+      "fx:xylo_down"
      ]
     },
     {
-     "text": "야수님! 약속을 어겼어요. 돌아가야 해요.",
+     "text": "야수님! 제가 너무 늦었어요. 지금 갈게요!",
      "src": "reuse",
      "segs": [
       [
        "belle",
-       "야수님! 약속을 어겼어요. 돌아가야 해요.",
-       "toneup",
-       "[waking with a gasp, worried, urgent but soft]"
+       "야수님! 제가 너무 늦었어요. 지금 갈게요!",
+       null,
+       "[worried, urgent]"
       ]
      ],
      "before": [
       "dream:hide",
-      "belle:at:560,505:worry:right"
+      "belle:at:530,505:worry:right"
      ]
     },
     {
@@ -1468,8 +1596,10 @@
       ]
      ],
      "before": [
-      "ring:table",
-      "belle:at:520,511:sleep"
+      "ring:table"
+     ],
+     "after": [
+      "belle:at:445,511:sleep:right"
      ]
     }
    ]
@@ -1498,15 +1628,13 @@
       ]
      ],
      "before": [
-      "fx:step_grass"
-     ],
-     "after": [
+      "fx:step_grass",
       "belle:move:430,505,2000"
      ]
     },
     {
      "text": "벨은 후다닥 달려가 야수 곁에 털썩 무릎을 꿇었어요.",
-     "src": "new",
+     "src": "reuse",
      "segs": [
       [
        "nar",
@@ -1566,6 +1694,33 @@
      ]
     },
     {
+     "text": "너랑 이야기하던 저녁이 참 그리웠어.",
+     "src": "reuse",
+     "segs": [
+      [
+       "beast",
+       "너랑 이야기하던 저녁이 참 그리웠어.",
+       null,
+       "[soft, weak, relieved]"
+      ]
+     ]
+    },
+    {
+     "text": "저도요. 이젠 매일 저녁 함께 웃고 싶어요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "belle",
+       "저도요. 이젠 매일 저녁 함께 웃고 싶어요.",
+       null,
+       "[tender, sincere]"
+      ]
+     ],
+     "before": [
+      "belle:hop"
+     ]
+    },
+    {
      "text": "사랑해요, 야수님. 제 남편이 되어 주세요.",
      "src": "reuse",
      "segs": [
@@ -1617,31 +1772,6 @@
    ],
    "lines": [
     {
-     "text": "같은 정원에서 벨은 왕자님을 바라보았어요.",
-     "src": "new",
-     "needs_audio": true,
-     "segs": [
-      [
-       "nar",
-       "같은 정원에서 벨은 왕자님을 바라보았어요.",
-       null,
-       "[calm, warm storytelling]"
-      ]
-     ]
-    },
-    {
-     "text": "벨은 눈을 비비고 또 비볐어요. 야수가 정말 왕자님이 된 거예요!",
-     "src": "new",
-     "segs": [
-      [
-       "nar",
-       "벨은 눈을 비비고 또 비볐어요. 야수가 정말 왕자님이 된 거예요!",
-       null,
-       "[amazed, bright]"
-      ]
-     ]
-    },
-    {
      "text": "고마워요, 벨. 겉모습만 보지 않고 내 마음을 봐 줬어요.",
      "src": "reuse",
      "segs": [
@@ -1669,22 +1799,6 @@
      ]
     },
     {
-     "text": "두 사람은 손을 꼭 잡고 빙글빙글 돌았어요.",
-     "src": "new",
-     "segs": [
-      [
-       "nar",
-       "두 사람은 손을 꼭 잡고 빙글빙글 돌았어요.",
-       null,
-       "[joyful, warm]"
-      ]
-     ],
-     "before": [
-      "belle:hop",
-      "prince:hop"
-     ]
-    },
-    {
      "text": "아버지와 언니들도 달려왔어요.",
      "src": "reuse",
      "segs": [
@@ -1697,6 +1811,22 @@
      ],
      "before": [
       "family:run"
+     ]
+    },
+    {
+     "text": "벨과 왕자님은 장미가 활짝 핀 정원에서 결혼했어요.",
+     "src": "reuse",
+     "segs": [
+      [
+       "nar",
+       "벨과 왕자님은 장미가 활짝 핀 정원에서 결혼했어요.",
+       null,
+       "[warm, joyful]"
+      ]
+     ],
+     "before": [
+      "belle:hop",
+      "prince:hop"
      ]
     },
     {

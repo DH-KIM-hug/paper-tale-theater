@@ -377,6 +377,7 @@
     intro.go(); // 시작 음악 (놀이)
     await say('옛날 옛날에 마음씨 고운 콩쥐가 살았어요.');
     await say('콩쥐는 새엄마, 팥쥐와 함께 살았어요.');
+    await say('팥쥐는 날마다 뒹굴뒹굴 놀고, 떡을 냠냠 먹기만 했지요.');
     elfx('el_tiger_sneak', .55); // 심술 새엄마: 살금살금 악당 금관(2026-11-21, 트롬본은 악당만)
     await say('"콩쥐야, 마당을 쓸어라!" 새엄마가 말했어요.');
     const sweep = i => {
@@ -384,6 +385,7 @@
     };
     await T.ask('콩쥐를 톡! 눌러서 마당을 쓸어 봐요!', () => T.tap(kong.pos, { prompt: '콩쥐를 톡! 마당을 쓸어요.' })); // 한 번 누르면 나머지는 저절로 (2026-10-19)
     for (let i = 1; i <= 3; i++) { await sweep(i); await sleep(450); }
+    await say('콩쥐는 빗자루를 들고 싹싹, 마당을 쓸었어요.');
     await say('마당이 깨끗해졌어요. 콩쥐는 방긋 웃었어요.');
 
     /* --- 2. 소가 밭을 갈아요 --- */
@@ -394,6 +396,7 @@
     }, kong.pos);
     await say('"이 밭을 다 갈아 놓아라!" 새엄마가 말했어요.');
     await say('밭은 너무 넓어서 콩쥐는 한숨이 나왔어요.');
+    await say('콩쥐는 호미로 땅을 콕콕 파기 시작했어요. 땀이 뚝뚝 떨어졌지요.');
     putAt(ox, 'field', 'ox', { to: 'left' }); ox.pos.animate([{ opacity: 0 }, { opacity: 1 }], 400);
     AudioFX.animal('cow', .5);
     await say('그때 검은 소가 나타났어요. "음메~ 내가 도와줄게!"');
@@ -402,6 +405,7 @@
     await T.cutImage([{ src: cutSrc('ox'), sfx: 'pop', hold: 2600 }], { hold: 2600 });
     sfx('dig_soil', .4);
     await say('소가 쑥쑥 밭을 갈아 주었어요. "고마워, 소야!"');
+    await say('밭일을 마친 콩쥐는 집 우물가로 돌아왔어요.');
 
     /* --- 3. 깨진 독 --- */
     await T.sceneCard(tr('우물가'), () => {
@@ -419,6 +423,7 @@
     put(T, kong, 400, 505, { look: 'wet', to: 'right' }); put(T, jar, 560, 505);
     amb('stream_2', { vol: .25, dur: 3 }); // 물이 줄줄
     await say('앗! 독 밑에 구멍이 나서 물이 줄줄 새어 나왔어요.');
+    await say('부어도 부어도 독은 텅텅 비었어요. 콩쥐는 울상이 되었지요.');
     await T.sceneCard(tr('독 안'), () => {
       scene('jarbottom');
       put(T, toad, ...TOAD_SIDE, { look: 'idle', to: 'left' });
@@ -428,6 +433,7 @@
     toad.look('plug'); toad.hop(40, 420); sfx('boing', .6); await toad.move(...TOAD_HOLE, 420); popSfx(T);
     await T.cutImage([{ src: cutSrc('toad'), sfx: 'pop', hold: 2600 }], { hold: 2600 });
     await say('두꺼비가 구멍에 쏙! 이제 물이 새지 않아요.');
+    await say('콩쥐는 다시 물을 콸콸 부었어요. 독이 찰랑찰랑 차올랐지요.');
     scene('jar');
     put(T, kong, 400, 505, { look: 'pour', to: 'right' }); put(T, jar, 560, 505); put(T, pail, 480, 520);
     const water = waterTop(jar);
@@ -438,6 +444,7 @@
     // 저절로 (2026-10-19 톡 조작 정리)
     for (let i = 1; i <= 3; i++) { await refill(i); await sleep(500); }
     await say('독이 물로 가득 찼어요. "고마워, 두꺼비야!"');
+    await say('물을 다 채운 콩쥐에게 새엄마가 곡식을 가져왔어요.');
 
     /* --- 4. 참새와 곡식 --- */
     await T.sceneCard(tr('멍석'), () => {
@@ -472,6 +479,7 @@
       sfx('marimba_' + i, .6) || popSfx(T); sayNum(T, i); T.pop(s.x, s.y - 162, tr(NUM[i - 1]));
     });
     await say('참새가 하나, 둘, 셋, 넷, 다섯! 쌀이 금방 하얗게 되었어요.');
+    await say('"고마워, 참새들아!" 콩쥐는 참새들에게 손을 흔들었어요.');
 
     /* --- 5. 선녀와 고운 옷 --- */
     await T.sceneCard(tr('베틀'), () => {
@@ -481,6 +489,7 @@
     amb('loom_spin', { vol: .22, dur: 4 }); // 베틀 찰칵
     daeg(); // 밤늦도록 베를 짜는 콩쥐 — 대금
     await say('이제 콩쥐는 베를 짜야 했어요. 콩쥐는 열심히 베를 짰어요.');
+    await say('찰칵찰칵, 베틀 소리가 밤늦도록 이어졌지요.');
     putAt(fairy, 'loom', 'fairy', { look: 'float', to: 'left' }); fairy.pos.animate([{ opacity: 0 }, { opacity: 1 }], 500);
     sfx('shimmer', .4); // 원작의 선녀: 반짝 한 번
     await say('그때 하늘에서 선녀가 내려왔어요. "착한 콩쥐야, 선물을 줄게!"');
@@ -491,6 +500,7 @@
     putAt(kong, 'loom', 'kongGift', { look: 'shoes', to: 'right' }); putAt(fairy, 'loom', 'fairyGive', { look: 'give', to: 'left' });
     sfx('chime_up', .5); // 선물을 받아 옷이 바뀐다
     await say('콩쥐는 곱디고운 옷과 나비 꽃신을 받았어요. "고맙습니다, 선녀님!"');
+    await say('꽃신은 반짝반짝, 나비가 팔랑팔랑 날아갈 것만 같았어요.');
     await kong.hop(30, 400);
 
     /* --- 6. 개울에서 꽃신이 풍덩 --- */
@@ -513,6 +523,7 @@
     put(T, kong, STONES[3], STONE_Y, { look: 'oneshoe', to: 'right' }); // 2026-10-30 꽃신 한 짝을 잃고 버선발로 서서 물을 바라봄
     sfx('whistle_down', .5); setTimeout(() => sfx('splash', .35), 450); // 꽃신이 퐁당
     const drift = driftShoe();
+    await say('징검다리를 폴짝, 폴짝, 폴짝! 개울물은 졸졸 흘렀어요.');
     await say('풍덩! 꽃신 한 짝이 개울에 빠졌어요. 꽃신은 둥둥 떠내려갔어요.');
     await drift;
     await say('콩쥐는 아쉬웠지만 한 짝만 신고 잔치로 갔어요.');
@@ -532,6 +543,7 @@
     AudioFX.sfx('drum') || T.tone([200, 150], .25, { vol: .22 }); buk.hop(14, 240); T.pop(buk.x, buk.y - 360, tr('덩!'));
     await sleep(500);
     clinkSfx(T); gong.hop(14, 240); T.pop(gong.x, gong.y - 360, tr('꽹!'));
+    await say('둥둥! 덩덩! 꽹꽹! 어깨가 절로 들썩들썩했지요.');
     await say('모두 신나게 춤을 추었어요. 새엄마와 팥쥐도 곱게 차려입고 왔어요.');
     await T.cutImage([{ src: cutSrc('shy'), sfx: 'pop', hold: 2600 }], { hold: 2600 });
     await say('콩쥐를 본 새엄마와 팥쥐는 부끄러워서 부채로 얼굴을 가렸어요.');
@@ -543,6 +555,7 @@
       put(T, shoeP, 380, 545); put(T, shoeB, 500, 545); put(T, shoeM, 620, 545);
     }, won.pos);
     await say('개울에 빠진 꽃신은 원님에게 닿았어요. "이 꽃신의 주인을 찾아요!"');
+    await say('마을 처녀들이 줄줄이 와서 꽃신을 신어 보았지만, 아무에게도 맞지 않았어요.');
     sfx('question', .6);
     const got = await T.ask('꽃신 세 짝 중에서 나비가 그려진 꽃신을 찾아봐요.', () => T.choose([
       { key: 'p', el: shoeP.pos, ok: false }, { key: 'b', el: shoeB.pos, ok: true }, { key: 'm', el: shoeM.pos, ok: false }],
@@ -579,6 +592,7 @@
     };
     // 저절로 (2026-10-19 톡 조작 정리)
     for (let i = 1; i <= eaters.length; i++) { await feed(i); await sleep(500); }
+    await say('쫀득쫀득 떡을 냠냠, 웃음소리가 하하 호호 울려 퍼졌어요.');
     await T.ask('모두 둘러앉아 맛있게 먹었어요. 콩쥐를 톡! 모두 함께 만세!', () => T.tap(kong.pos, { prompt: '콩쥐를 톡! 모두 함께 만세!' }));
     T.confetti(); finaleMusic();
     await Promise.all([kong.hop(40, 500), won.hop(30, 500), step.hop(24, 500), pat.hop(24, 500)]);

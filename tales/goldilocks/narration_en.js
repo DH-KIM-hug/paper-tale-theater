@@ -427,6 +427,7 @@ const VOICE_LINES_EN = {
  "cut_skirt": "audio/tc/goldilocks/en/goldi_2151581498.mp3"
 };
 const TEXT_EN = {
+ "보글보글": "Bubble, bubble",
  "골디락스와 곰 세 마리": "Goldilocks and the Three Bears",
  "크다, 중간, 작다!": "Big, medium, small!",
  "\"미안해요\" 하면 다시 친구가 될 수 있어요!": "Say \"I'm sorry\" and you can be friends again!",

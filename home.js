@@ -328,7 +328,7 @@
     restoreShelf(rotationSpots.get(viewOf(curTab)));
   });
   const lastKey = 'paperTheater.last', recentKey = 'paperTheater.recent', recentReadKey = 'paperTheater.recentRead';
-  const APP_VERSION = '1.01';   // 보호자 영역 ‘정보’와 문의 메일에 표시하는 출시 버전
+  const APP_VERSION = '1.02';   // 보호자 영역 ‘정보’와 문의 메일에 표시하는 출시 버전
   const readList = k => { try { const a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string') : []; } catch (e) { return []; } };
   function pushRecent(id) {
     try { localStorage.setItem(recentKey, JSON.stringify([id, ...readList(recentKey).filter(x => x !== id)].slice(0, 8))); } catch (e) { /* 기억 못 해도 동화는 열린다 */ }

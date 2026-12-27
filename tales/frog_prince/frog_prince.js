@@ -18,9 +18,9 @@
   };
   /* 높이: 사람은 얼굴 폭, 개구리는 눈 폭으로 맞춘다(SPEC §2-2). 그림이 오면 다시 잰다 */
   const HT = {
-    fp_prin_stand: 230, fp_prin_ball: 238, fp_prin_cry: 230, fp_prin_run: 225, fp_prin_refuse: 230, fp_prin_sorry: 222, fp_prin_sit: 236, fp_prin_throw: 230, fp_prin_hand: 230,
-    fp_king_stand: 245, fp_prince_stand: 240, fp_prince_hand: 240,
-    fp_frog_sit: 90, fp_frog_ball: 90, fp_frog_hop: 104, fp_frog_fly: 89, fp_frog_surprise: 99,
+    fp_prin_stand: 255, fp_prin_ball: 264, fp_prin_cry: 255, fp_prin_run: 250, fp_prin_refuse: 255, fp_prin_sorry: 246, fp_prin_sit: 262, fp_prin_throw: 255, fp_prin_hand: 255,
+    fp_king_stand: 272, fp_prince_stand: 266, fp_prince_hand: 266,
+    fp_frog_sit: 100, fp_frog_ball: 100, fp_frog_hop: 115, fp_frog_fly: 99, fp_frog_surprise: 110,
     fp_prop_ball: 48, fp_prop_table: 150, fp_prop_plate: 40, fp_prop_bread: 34, fp_prop_pillow: 70,
     /* 레이어 소품(VISUAL_PLAN §5): 배경을 꾸미는 종이 조각. 누름을 받지 않는다 */
     fp_layer_rose_arch: 300, fp_layer_flowerbed: 110, fp_layer_topiary: 200, fp_layer_lily_pads: 50, fp_layer_reeds: 190, fp_layer_butterfly: 34,
@@ -644,6 +644,7 @@
     }, prin.pos);
     await sleep(LOOK);
     await say(S.L3);
+    await say('샘물은 맑고, 물속에서 물고기가 살랑살랑 헤엄쳤어요.');
     bn.cancel();
     for (let i = 0; i < 2; i++) {
       ball.hop(90, 700); bounceSfx(T, .6);
@@ -679,8 +680,10 @@
       hide(ball); ball.pos.getAnimations().forEach(n => n.cancel()); ball.pos.style.opacity = '';
     })();
     await say(S.L5); await t3;
+    await say('물결이 동글동글 퍼지고, 금공은 보이지 않았어요.');
     prin.look('cry'); pop(prin.x - 90, FL - 270, tr('엉엉'), '#1F2A56');
     await say(S.L6);
+    await say('공주는 샘가에 주저앉아 훌쩍훌쩍 울었어요.');
     await sleep(SCENE_END);
 
     /* ===== 4. 개구리의 약속 ===== */
@@ -697,6 +700,7 @@
     frog.hop(6, 300); await say(S.L8);
     prin.look('stand'); await say(S.L9);
     frog.hop(6, 300); await say(S.L10);
+    await say('공주는 눈물을 쓱쓱 닦고 고개를 끄덕끄덕했어요.');
     prin.hop(14, 360); await say(S.L11);
     await sleep(SCENE_END);
 
@@ -732,6 +736,8 @@
     })();
     await say(S.L14); await t5b;
     frog.wiggle(4, 500); await say(S.L15);
+    await say('개구리는 샘가에 혼자 남아 눈만 끔뻑끔뻑했어요.');
+    await say('혼자 남았던 개구리도 공주를 따라 성까지 찾아왔어요.');
     await sleep(SCENE_END);
 
     /* ===== 6. 문 앞의 개구리 ===== */
@@ -757,9 +763,11 @@
     pop(DOOR.x + 30, DOOR_Y - 110, tr('폴짝'));
     await hops(T, frog, DOOR.x + 45, 2, 420);
     frog.look('sit');
+    await say('개구리가 폴짝폴짝, 문턱을 넘어 들어왔어요.');
     frog.hop(8, 300); await say(S.L17);
     prin.look('refuse', 'left'); prin.move(prin.x + 40, FL, 500, 'ease-out');
     await say(S.L18);
+    await say('공주는 팔짱을 끼고 홱 돌아섰어요.');
     frog.wiggle(4, 500);
     await sleep(SCENE_END);
 
@@ -780,6 +788,7 @@
     prin.look('sorry'); await say(S.L21);
     king.hop(6, 300); await say(S.L22);
     await say(S.L23);
+    await say('공주는 입을 삐죽 내밀었지만, 개구리 쪽으로 돌아섰어요.');
     const t7b = (async () => {
       prin.look('stand');
       frog.look('hop', 'right');
@@ -807,6 +816,7 @@
     }, plate.pos);
     await sleep(LOOK);
     await say(S.L25);
+    await say('접시에는 노릇노릇 구운 빵이 놓여 있었어요.');
     bob(plate.pos);
     see([[400, 600]], [frog, prin], 1000);   // 세로: 누를 접시와 빵(개구리는 되도록)
     await T.ask(S.L26, () => T.tap(plate.hit, { prompt: S.L26 }));
@@ -816,6 +826,7 @@
       await sleep(1500);
     }
     prin.hop(8, 300); see([prin], [[400, 600]], 900); await say(S.L27);
+    await say('개구리가 빵을 한 입 냠 베어 물었어요.');
     see([frog], [[400, 600]], 700);   // 세로: 빵을 먹는 개구리(대사도 개구리)
     await breads[0].move(frog.x + 6, TABLE_TOP - 34, 500, 'ease-in');
     sfx('chomp', .5); fadeOut(T, breads[0], 300); frog.hop(10, 320); pop(frog.x, TABLE_TOP - 150, tr('냠냠'));
@@ -823,6 +834,7 @@
     await breads[1].move(prin.x - 60, FL - 150, 500, 'ease-in');
     sfx('chomp', .5); fadeOut(T, breads[1], 300); prin.hop(8, 300);
     frog.wiggle(4, 500); await say(S.L28);
+    await say('공주도 빵을 한 입 베어 물고, 피식 웃음이 나왔어요.');
     await sleep(SCENE_END);
 
     /* ===== 9. 베개 위로 폴짝 ===== */
@@ -886,6 +898,7 @@
     for (let i = 0; i < 2; i++) await Promise.all([prin.hop(16, 360), prince.hop(16, 360)]);
     petals(T);
     await say(S.L37);
+    await say('금공이 통통, 두 사람 사이를 오락가락했어요.');
     const tb = (async () => {
       await ball.move(prince.x + 30, FL - 110, 600, 'ease-out'); bounceSfx(T, .6);
       await ball.move(prin.x - 30, FL - 110, 600, 'ease-in-out'); bounceSfx(T, .6);

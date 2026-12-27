@@ -2848,7 +2848,8 @@ const Tale = (() => {
       try {
         const ttl = ($('#startScreen .ttl') && $('#startScreen .ttl').textContent.trim()) || document.title;
         const art = ROOT_URL + 'assets/thumbs/' + taleId() + '_tile.webp';
-        if (typeof MediaMetadata === 'function') ms.metadata = new MediaMetadata({ title: ttl, artist: tr('종이 동화극장 · 읽어 주기'), artwork: [{ src: new URL(art, location.href).href, sizes: '512x512', type: 'image/webp' }] });
+        const artist = englishOn() ? 'Toki Toki Tale · Read to me' : '톡톡 동화극장 · 읽어 주기';
+        if (typeof MediaMetadata === 'function') ms.metadata = new MediaMetadata({ title: ttl, artist, artwork: [{ src: new URL(art, location.href).href, sizes: '512x512', type: 'image/webp' }] });
         ms.playbackState = 'playing';
         ms.setActionHandler('pause', () => { held = true; AudioFX.narHold && AudioFX.narHold(true); ms.playbackState = 'paused'; });
         ms.setActionHandler('play', () => { held = false; AudioFX.narHold && AudioFX.narHold(false); ms.playbackState = 'playing'; if (unhold) { const r = unhold; unhold = null; r(); } });

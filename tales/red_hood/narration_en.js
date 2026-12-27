@@ -236,6 +236,8 @@ const NARRATION_CLIPS_EN = {
 };
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "심부름": "The Errand",
+ "냠냠!": "Yum yum!",
  "할머니 댁 가는 숲길": "The Forest Path to Grandma's House",
  "긴 입!": "Long mouth!",
  "꺄르르!": "Giggle!",

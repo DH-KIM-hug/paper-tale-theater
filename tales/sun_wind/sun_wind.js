@@ -1012,6 +1012,8 @@
     intro.go(); // 시작 음악 (놀이)
     const intro1 = P() && seenPart([W1]) < .8 ? setTimeout(() => see([W1], [S1], 1500), 1400) : 0;   // 세로 폰: 첫 줄 동안 바람까지 소개
     await say('하늘 높이 해님과 바람이 살았어요.');
+    await say('구름은 두둥실, 새들은 짹짹 하늘을 날아다녔어요.');
+    await say('해님은 방긋방긋 웃고, 바람은 볼을 빵빵하게 부풀렸어요.');
     clearTimeout(intro1);
     if (seenPart([S1]) < .8) await see([S1], [W1], 1200);
     await sleep(500); // 해님은 저절로 반짝 (2026-10-20)
@@ -1045,6 +1047,7 @@
     const walk = N.body.animate([{ translate: '0 0' }, { translate: '0 -4px' }, { translate: '0 0' }], { duration: 360, iterations: Infinity });
     const walking = walkPath(T, N, HB.path, 7400);
     await say('저 아래 길로 나그네가 걸어가요.');
+    await say('나그네는 터벅터벅, 느릿느릿 길을 걸었어요.');
     await camTo(HB.art ? 510 : 530, 300, 1.3, 1400);   // 걷는 나그네 가까이(가로·세로 같은 확대)
     await say('나그네는 두툼한 외투를 입었어요.');
     await walking; walk.cancel();
@@ -1110,6 +1113,7 @@
         await camTo(P() ? N.x : 430, 300, 1.2, 800); // 단추 가까이(가로·세로 같은 확대). 가로: 왼쪽 바람이 잘리지 않게
         for (let i = 0; i < 4; i++) { N.P.buttons[i].setAttribute('opacity', 1); AudioFX.sfx('pop', .5) || AudioFX.pop(); await sleep(260); }
         await say('단추까지 꼭꼭 채웠어요. 외투는 꼼짝도 안 해요!');
+        await say('나그네는 몸을 웅크리고 비틀비틀 걸어갔어요.');
       },
     ];
     for (let k = 1; k <= 5; k++) {
@@ -1196,6 +1200,7 @@
     for (let i = 3; i >= 0; i--) { N.P.buttons[i].setAttribute('opacity', 0); T.tone(700 + i * 90, .1, { type: 'triangle', vol: .12 }); await sleep(220); }
     setOutfit(N.P, 'coat', 'down');
     await say('"아, 따뜻하다~" 나그네가 단추를 풀었어요.');
+    await say('햇살이 점점 쨍쨍, 나그네 이마에 땀이 송골송골 맺혔어요.');
     await holdOnce(1, null);
     setOutfit(N.P, 'coat', 'fan'); N.P.sweat.setAttribute('opacity', 1); N.P.face('o');
     T.pop(popX(N.x + 20), N.y - 350, '팔랑팔랑', C.bark); // 부채질하는 모자 위
@@ -1245,6 +1250,7 @@
     await say('바람이 불 때, 나그네는 외투를 꽉 여몄어요.');
     T.world.__LR[1].hop(20);
     await say('해님이 비출 때는 외투를 벗었지요.');
+    await say('바람은 머리를 긁적긁적, 해님은 싱글벙글 웃었어요.');
     const q1 = '누가 외투를 벗게 했을까요? 해님일까요, 바람일까요?';
     await T.ask(q1, () => T.choose([
       { el: Sr.pos, ok: true },
@@ -1308,6 +1314,7 @@
     await say('나그네는 개울가에서 쉬어요.');
     AudioFX.splash(); T.pop(popX(N.x + 150), N.y + 30, '퐁당!', C.indigo); // 발 옆 물 위 (다리를 가리지 않게)
     await say('시원한 물에 발을 퐁당 담갔어요.');
+    await say('졸졸졸 흐르는 물소리에 나그네는 콧노래를 흥얼흥얼.');
     const blowStep = i => {
       WW.p.setMouth('blow'); WW.p.puffCheeks(1.1); SND.breeze(T);
       // 그림: 바람(가운데 위)이 왼쪽 나그네 쪽으로 분다 → 바람 줄기도 왼쪽으로. 도형: 바람이 왼쪽에 있어 오른쪽으로
@@ -1339,6 +1346,7 @@
       return [w, s];
     }, { hold: 2400, sfx: 'ding' }));
     await say('"우리, 사이좋게 지내자!"');
+    await say('해님은 반짝반짝, 바람은 살랑살랑, 하늘이 환해졌어요.');
     clearInterval(babble);
 
     /* --- 8. 날씨 놀이: 해·비구름·바람·눈구름을 차례로 톡 (자유 놀이 없음) --- */

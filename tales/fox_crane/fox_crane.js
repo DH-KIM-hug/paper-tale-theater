@@ -1236,7 +1236,9 @@
     amb('birds_chirp_1');
     intro.go(); // 시작 음악 (놀이)
     await say('숲속에 여우랑 두루미가 살았어요.');
+    await say('여우는 꼬리가 복슬복슬, 두루미는 다리가 길쭉길쭉했어요.');
     await say('여우가 초대장을 가져왔어요.'); // 초대장은 저절로 두루미에게 (2026-10-19)
+    await say('"두루미야, 내일 우리 집에 밥 먹으러 와!"');
     await sleep(300);
     await giveInvite(inv);
     craneCall(T);
@@ -1252,6 +1254,7 @@
       T.clear(); setDen2();
     }, fox.pos);
     await say('여우가 맛있는 수프를 끓여요.');
+    await say('보글보글, 구수한 냄새가 솔솔 퍼졌어요.');
     const stirStep = i => {
       const st = pot.parts.stir || 22;
       pot.parts.spoon.animate([{ transform: 'rotate(0deg)' }, { transform: `rotate(${-st}deg)` }, { transform: `rotate(${st}deg)` }, { transform: 'rotate(0deg)' }], { duration: 420 });
@@ -1298,6 +1301,7 @@
     growlSnd();
     T.pop(popX(crane.x - 20), 200, '꼬르륵', C.indigo);
     await say('여우는 혀로 핥핥, 다 먹었어요. 두루미는 배가 꼬르륵, 속상했어요.');
+    await say('두루미는 고개를 푹 숙이고 터덜터덜 집으로 돌아갔어요.');
 
     /* --- 4. 두루미네 집 (멀리) --- */
     await T.sceneCard('두루미네 집', () => {
@@ -1316,6 +1320,7 @@
     clearInterval(steps);
     await fox.hop(40);
     await say('여우가 신이 났어요. "좋아! 맛있는 거 먹어야지!"');
+    await say('여우는 꼬리를 살랑살랑 흔들며 총총 달려갔어요.');
 
     /* --- 5. 긴 병 (두루미 방, 가까이 낮은 눈높이) --- */
     let bottle;
@@ -1348,6 +1353,7 @@
     setTimeout(growlSnd, 1600);
     const t5 = setTimeout(() => see([fox], [dspan(bottle)], 1200), 2600);   // 세로: '여우는 배가 꼬르륵' 쪽으로
     await say('두루미는 긴 부리로 쪽쪽 먹었어요. 여우는 배가 꼬르륵, 속상했어요.');
+    await say('식사를 마친 두루미와 배고픈 여우는 그릇을 바라보았어요.');
     clearTimeout(t5);
     await sipping;
 
@@ -1361,6 +1367,7 @@
     cue('question', .7);
     const t6 = setTimeout(() => see([crane], [dspan(sp.plateL)], 1600), 1400);   // 세로: 방 하나 폭을 건너는 긴 이동이라 1.6초로 천천히
     await say('여우도 두루미도 친구 집에 간 날은 배가 고팠어요. 왜 그랬을까요?');
+    await say('둘은 서로의 입 모양을 가만가만 들여다보았어요.');
     clearTimeout(t6);
     const qs = [
       { who: () => crane, q: '두루미는 부리가 길쭉해요. 어떤 그릇이 좋을까요?', ok: 'bottle', no: 'plate',
@@ -1404,6 +1411,7 @@
     }, fox.pos);
     { const hc = hosts.crane; hosts.fox.hop(24); setTimeout(() => hc.hop(24), 300); }
     await say('여우랑 두루미가 함께 잔치를 열었어요. 손님들도 와요!');
+    await say('꽥꽥! 오리가 뒤뚱뒤뚱, 팔랑팔랑! 나비가 사뿐사뿐 날아왔어요.');
     await say('입 모양을 잘 보고, 알맞은 그릇을 골라 줘요!');
     const ROUNDS = [
       { key: 'crane', ok: 'bottle', opts: ['bottle', 'plate', 'bowl'], q: '두루미는 부리가 길쭉해요. 어떤 그릇이 좋을까요?', where: '길쭉한 부리가 쏙 들어가는 걸 찾아봐요!' },
@@ -1492,6 +1500,7 @@
       await eat(T, party[k], plates[k]);
     }
     await Promise.race([yumChain, T.sleep(4000)]);
+    await say('쪽쪽, 핥핥, 냠냠! 모두 맛있게 먹었어요.');
     T.confetti(); finaleMusic(); // 합성 팡파르 대신 끝 축하 음악(2026-10-31 사용자)
     await say('배부르게 먹고, 모두 행복하게 웃었답니다.');
     await finaleWait(); bgmOff(2); stopAmb();

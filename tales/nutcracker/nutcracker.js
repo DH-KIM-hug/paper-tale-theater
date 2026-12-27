@@ -54,7 +54,41 @@
   Object.entries(R).forEach(([who, t]) => { const [bp, bh] = BASE[who]; Object.entries(t).forEach(([p, r]) => { HT[fileOf(who, p)] = Math.round(bh * t[bp] / r); }); });
   HT[DRESSED.doll.tucked] = 58;   // 누운 인형: 모자 크기를 선 인형의 모자 크기에 맞춤(길이 약 100, 줄 세운 사진으로 확인)
   /* post_tale.py 가 쓴 비율(ASP.txt). preload 가 실제 비율로 다시 덮는다 */
-  const ASP = {};
+  // 늦게 뜬 그림도 첫 장면부터 원래 종횡비로 배치한다. assets/v3w 원본의 폭 ÷ 높이.
+  const ASP = {
+    nc_clara_amaze: 0.49333, nc_clara_clap: 0.49333, nc_clara_cradle: 0.58833, nc_clara_doze: 0.76,
+    nc_clara_face: 1.08667, nc_clara_kneel_hug: 0.64167, nc_clara_laugh: 0.47167, nc_clara_listen: 0.53,
+    nc_clara_meet: 0.47167, nc_clara_reach: 0.615, nc_clara_receive: 0.58, nc_clara_snow: 0.59333,
+    nc_clara_stretch: 0.78333, nc_clara_tie: 0.655, nc_clara_toss: 0.63333, nc_clara_turn: 0.495,
+    nc_clara_wave: 0.575, nc_clara_worry: 0.57167, nc_clara_yawn: 0.52, nc_doll_brace: 0.35167,
+    nc_doll_brace_scarf: 0.345, nc_doll_face: 0.71833, nc_doll_lead: 0.51, nc_doll_lead_scarf: 0.50333,
+    nc_doll_loose: 0.385, nc_doll_nestle: 0.53667, nc_doll_nestle_scarf: 0.52333, nc_doll_open: 0.41667,
+    nc_doll_relax: 0.35333, nc_doll_relax_scarf: 0.34667, nc_doll_rest: 0.35, nc_doll_rise: 0.68833,
+    nc_doll_rise_scarf: 0.67667, nc_doll_thanks: 0.395, nc_doll_thanks_scarf: 0.39, nc_doll_tied: 0.37667,
+    nc_doll_tucked: 1.72414, nc_doll_tucked_scarf: 1.73077, nc_fairy_bud: 0.44833, nc_fairy_curtsy: 0.62333,
+    nc_fairy_face: 1.08, nc_fairy_finish: 0.45333, nc_fairy_listen: 0.56, nc_fairy_turn: 0.67667,
+    nc_fairy_welcome: 0.71167, nc_fg_floor: 5.6962, nc_fg_petals: 1.41, nc_fg_pine: 1.52027,
+    nc_fg_snow: 1.80723, nc_fg_table: 3.87931, nc_fritz_face: 0.98667, nc_fritz_flinch: 0.40833,
+    nc_fritz_listen: 0.4, nc_fritz_nudge: 0.525, nc_fritz_peek: 0.53, nc_fritz_press: 0.44667,
+    nc_fritz_show: 0.535, nc_fritz_sorry: 0.39333, nc_fritz_wait: 0.39667, nc_godfather_arrive: 0.48,
+    nc_godfather_face: 1.145, nc_godfather_nod: 0.48667, nc_godfather_offer: 0.66333, nc_godfather_pause: 0.43,
+    nc_godfather_point: 0.545, nc_godfather_smile: 0.415, nc_guard_flat_march_a: 0.44333, nc_guard_flat_march_b: 0.44333,
+    nc_guard_flat_stand: 0.345, nc_guard_round_march_a: 0.49, nc_guard_round_march_b: 0.48667, nc_guard_round_stand: 0.36833,
+    nc_king_beckon: 1.435, nc_king_call: 1.01, nc_king_face: 1.21667, nc_king_peek: 2.04545,
+    nc_king_startle: 1.21333, nc_king_turn: 1.94384, nc_mouse_brown_freeze: 1.29167, nc_mouse_brown_in: 2.08333,
+    nc_mouse_brown_out: 2.11268, nc_mouse_brown_sniff: 0.77333, nc_mouse_grey_ear: 0.94333, nc_mouse_grey_in: 2.18978,
+    nc_mouse_grey_jump: 1.45333, nc_mouse_grey_out: 2.27273, nc_prince_bow: 0.475, nc_prince_bow_scarf: 0.46667,
+    nc_prince_cross: 0.59, nc_prince_cross_scarf: 0.56833, nc_prince_face: 1.04833, nc_prince_follow_flake: 0.395,
+    nc_prince_follow_flake_scarf: 0.39, nc_prince_gate: 0.59, nc_prince_gate_scarf: 0.58667, nc_prince_guest: 0.46,
+    nc_prince_guest_scarf: 0.455, nc_prince_guide: 0.59, nc_prince_guide_scarf: 0.58333, nc_prince_invite: 0.62833,
+    nc_prince_invite_scarf: 0.62, nc_prince_knot: 0.46, nc_prince_knot_scarf: 0.445, nc_prince_listen: 0.54,
+    nc_prince_listen_scarf: 0.54, nc_prince_petal: 0.50167, nc_prince_petal_scarf: 0.49333, nc_prop_basket: 2.0316,
+    nc_prop_box: 1.27333, nc_prop_bridge: 2.4, nc_prop_chair: 0.82833, nc_prop_cloth_blue: 1.75097,
+    nc_prop_cloth_knot: 1.91489, nc_prop_cloth_yellow: 1.75781, nc_prop_door: 0.49333, nc_prop_flake: 0.88167,
+    nc_prop_flower_bud: 0.73333, nc_prop_flower_open: 0.72833, nc_prop_lid: 1.71103, nc_prop_nut: 1.03833,
+    nc_prop_slipper: 2.05479, nc_prop_snow_branch: 2.5788, nc_prop_stand: 0.705, nc_prop_tree: 0.63333,
+    nc_prop_wafer_gate: 0.70667,
+  };
   /* 보는 쪽(그림을 보고 정함, 2026-11-28). front 는 뒤집지 않는다 */
   const NAT = {
     clara: { amaze: 'front', clap: 'right', cradle: 'right', doze: 'right', kneel_hug: 'right', laugh: 'right', listen: 'left', meet: 'right', reach: 'right', receive: 'right', snow: 'left', stretch: 'front', tie: 'right', toss: 'right', turn: 'right', wave: 'right', worry: 'right', yawn: 'front' },
@@ -243,7 +277,7 @@
     const BGS = ['nc_bg_party', 'nc_bg_table', 'nc_bg_chair_evening', 'nc_bg_parlor_night', 'nc_bg_floor_night', 'nc_bg_snow', 'nc_bg_snow_lb', 'nc_bg_sweets', 'nc_bg_morning'];
     const loads = [];
     [...BGS, ...ALLF].forEach(k => { const pr = T.preload(src(k)); loads.push(pr.then(ok => { artOK[k] = ok; if (ok && pr.img && pr.img.naturalHeight) ASP[k] = pr.img.naturalWidth / pr.img.naturalHeight; })); });
-    await Promise.race([Promise.all(loads), sleep(6000)]);
+    await Promise.race([Promise.all(loads), new Promise(resolve => setTimeout(resolve, 6000))]);
 
     /* ---- 인물 ---- */
     const C = {

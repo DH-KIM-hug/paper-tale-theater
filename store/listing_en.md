@@ -68,6 +68,16 @@ Toki Toki Tale — storybook app for ages 2 to 5
 - Contact: hello@ddoystory.com
 ```
 
+## What's New (1.02)
+
+```
+In Beauty and the Beast, we’ve expanded the conversation about gifts between Belle, her sisters and their father. You’ll also see how Belle and the Beast grow closer over time.
+
+As children play along, they’ll hear more expressions from Read to Me, like “Clomp, clomp!” and “Bang, bang! Tap, tap!”
+
+We fixed scenes where characters seemed to shrink as they fell asleep. We also corrected speech bubbles that appeared in Korean when English was selected.
+```
+
 ## What's New (1.01)
 
 - All three Christmas tales are now free to play and listen to.

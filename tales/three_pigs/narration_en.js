@@ -228,6 +228,11 @@ const NARRATION_CLIPS_EN = {
 };
 const VOICE_LINES_EN = {};
 const TEXT_EN = {
+ "삐리리~": "Toot, toot!",
+ "깽깽~": "Fiddle-dee-dee!",
+ "영차!": "Heave-ho!",
+ "덜덜": "Shiver, shiver",
+ "누구일까요?": "Who is it?",
  "끄떡없어!": "Not even a wobble!",
  "하나": "One",
  "둘": "Two",

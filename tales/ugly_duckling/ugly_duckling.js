@@ -1414,6 +1414,7 @@
     amb('birds_chirp_1', { vol: .25, dur: 4 }); // 여름 아침 새소리
     intro.go(); // 시작 음악 (놀이)
     await say('따뜻한 여름날, 엄마 오리가 둥지에서 알을 품고 있었어요.');
+    await say('엄마 오리는 알을 토닥토닥 다독이며 노래를 불렀지요.');
     for (const e of eggs) { // 2026-10-20 작은 알 넷은 저절로 차례로 깨어난다 (톡 없음)
       await sleep(600);
       crack(T);
@@ -1430,6 +1431,7 @@
     await sleep(500);
     sfx('duckling_peep', .5);
     await say('노란 아기 오리 넷이 나왔어요. 삐약삐약!');
+    await say('제일 큰 알은 꿈틀꿈틀, 한참을 흔들거렸어요.');
     await T.ask('어? 제일 큰 알은 아직이에요. 톡! 두드려 볼까요?', () => T.tap(hero.pos, { prompt: '큰 알을 톡!' })); // 한 번 톡 하면 금이 저절로 간다
     for (let i = 1; i <= 6; i++) {
       crack(T);
@@ -1488,6 +1490,7 @@
     }
     await sleep(900);
     see([hero], [...sibs, mom], 700);
+    await say('첨벙첨벙! 아기 오리들이 물장구를 쳤어요.');
     await say('회색 아기 오리는 헤엄을 제일 잘해요! 쏙 들어갔다가 퐁!');
     await say('그런데 늘 줄 맨 끝에서 혼자 따라가요.');
     unfloat();
@@ -1553,6 +1556,7 @@
     }, hero.pos);
     amb('rustle_1', { vol: .25, dur: 3 }); // 갈대 바스락
     await say('갈대가 아기 오리 머리보다 훨씬 높아요.');
+    await say('갈대 사이로 햇살이 반짝반짝 비쳤어요.');
     let off = 0;
     await T.ask('톡! 눌러서 갈대를 헤쳐 봐요.', () => T.tap(T.root.querySelector('#stageWrap'), { prompt: '톡! 갈대를 헤쳐요.' })); // 한 번 톡 하면 나머지는 저절로
     for (let n = 0; n < 3; n++) {
@@ -1565,6 +1569,7 @@
       await sleep(750);
     }
     await sleep(300);
+    await say('바스락바스락, 아기 오리는 갈대를 헤치며 나아갔어요.');
     await say('뒤뚱뒤뚱, 갈대숲을 지나 넓은 늪에 닿았어요.');
 
     /* --- 5. 기러기 친구 (감정 2 · 늪 와이드) --- */
@@ -1663,6 +1668,7 @@
     }, hero.pos);
     sfx('harp_gliss', .5); // 시간이 흘러 가을
     await say('어느덧 가을이 되었어요. 아기 오리는 조금 더 자라 어린 새가 되었어요.');
+    await say('알록달록 나뭇잎이 팔랑팔랑 떨어졌어요.');
     await say('하늘 높이 하얀 새들이 줄지어 날아가요.');
     swanCall(T);
     T.pop(560, 250, '뿌우~', C.indigo);
@@ -1699,6 +1705,7 @@
     amb('winter_wind_1', { vol: .25, dur: 4 }); // 찬바람
     classical('vivaldi_winter'); // 꽁꽁 언 호수에서 덜덜: 비발디 〈사계〉 겨울 1악장(현악 합주) 18초
     await say('추운 겨울이 왔어요. 호수가 꽁꽁 얼어서 발이 얼음에 붙어 버렸어요.');
+    await say('찬 바람이 쌩쌩 불고, 아기 오리는 오들오들 떨었어요.');
     await say('아기 오리가 날개로 몸을 감싸서 따뜻하게!');
     let warmed = false;
     for (let i = 1; i <= 4; i++) { // 2026-10-20 톡 없이 저절로
@@ -1744,6 +1751,8 @@
     const hugY = farmer.y - 85, hugX = farmer.x - 80; // 그림 농부: 앞으로 뻗은 두 손(발끝에서 -80,-121) 높이 = 아기 오리 가슴(옛 -57 은 옆에 서 있는 것처럼 보였다)
     hero.face('right'); hero.setScale(1); hero.move(hugX, hugY, 600).then(() => hero.face('left')); // 가는 동안은 오른쪽(이동 방향), 안긴 뒤 할아버지와 같은 쪽(가는 쪽)을 본다
     await say('농부 할아버지가 아기 오리를 품에 폭 안았어요. 따뜻한 집으로 가요!');
+    await say('할아버지 품은 포근포근, 아기 오리는 스르르 눈을 감았어요.');
+    await say('농부 할아버지는 아기 오리를 할머니가 있는 집에 데려다주었어요.');
     // 농부는 왼쪽을 보고 서 있으니 보는 쪽(왼쪽)으로 걸어 나간다 (뒷걸음 X)
     await Promise.all([farmer.move(-260, farmer.y, 1900), hero.move(hugX - 900, hugY, 1900)]);
     clearInterval(snowT); snowT = null;
@@ -1762,6 +1771,7 @@
     }, hero.pos);
     amb('fire_crackle', { vol: .25, dur: 4 }); // 난로 타닥
     await say('할머니 집은 난로가 있어 따뜻했어요. 고양이와 암탉도 함께 살았어요.');
+    await say('난로 불이 타닥타닥, 아기 오리 깃털이 보송보송 말랐어요.');
     meow(T); cat.hop(14);
     sfx('cat_purr', .4);
     await say('고양이가 말했어요. "야옹. 너, 가르릉 할 줄 아니?"');
@@ -1828,6 +1838,7 @@
       await sleep(450);
     }
     T.pop(hero.x - 170, hero.y - 250, '활짝!', C.persimmon); // 머리를 가리지 않게 옆으로 T.tone([523, 784], .35, { type: 'triangle', vol: .14 });
+    await say('아기 오리는 기지개를 쭉 켜고 날개를 활짝 펼쳤어요.');
     await say('와, 날개가 이렇게 커졌어요!');
     const y0 = hero.y; // 2026-10-20 날기도 저절로 (톡 없음)
     let flying = false;
@@ -1930,6 +1941,7 @@
       if (i === dancers.length - 1) swanCall(T);
       await sleep(500);
     }
+    await say('백조들은 둥실둥실 물 위에서 함께 춤을 췄어요.');
     T.confetti(); finaleMusic();
     see([hero, swans[0], swans[1]], null, 900);
     await say('다르게 생겼던 아기 오리는 이렇게 멋진 백조로 자랐답니다.');

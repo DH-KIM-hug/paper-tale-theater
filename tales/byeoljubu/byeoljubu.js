@@ -845,6 +845,7 @@
     await T.curtain(true);
     intro();
     await say(S.L1);
+    await say('산호 기둥 사이로 물방울이 보글보글 올라가요.');
     B.cough();
     await say(S.L2);
     await see([king], [pot], 800);       // 세로: 말하는 용왕
@@ -852,6 +853,7 @@
     await see([doctor], [king], 900);    // 세로: 말하는 잉어 의원(용왕 쪽으로 기울여)
     B.doctorBow();
     await say(S.L4);
+    await say('용왕님은 신하들을 모두 큰 방으로 불렀어요.');
     await sleep(SCENE_END);
 
     /* ===== 2. 누가 갈까요? — 용궁 대전, 멀리 넓게 (배움: 바다·뭍 가르기) ===== */
@@ -916,6 +918,7 @@
     const l14 = say(S.L14);
     await B.crawlUp(); await l14;
     await say(S.L15);
+    await say('처음 보는 뭍에서 자라는 두리번두리번 길을 찾았어요.');
     await B.show();
     await say(S.L16);
     await B.gullPoint();
@@ -946,6 +949,7 @@
     await say(S.L24);
     const l25 = say(S.L25);
     await B.compare(); await l25;
+    await say('자라는 공손하게 인사하고 달콤한 말을 꺼냈어요.');
     await sleep(SCENE_END);
 
     /* ===== 5. 달콤한 말 — 같은 숲, 가까이 둘만 ===== */
@@ -953,10 +957,12 @@
     await say(S.L26);
     await B.perk();
     await say(S.L27);
+    await say('토끼는 벼슬 모자와 떡을 떠올리며 싱글벙글 웃었어요.');
     await B.tempted();
     await say(S.L28);
     await B.grab();
     await say(S.L29);
+    await say('해가 뉘엿뉘엿 질 무렵, 둘은 바닷가에 닿았어요.');
     await sleep(SCENE_END);
 
     /* ===== 6. 풍덩, 바다 속으로 (재미 톡) ===== */
@@ -972,6 +978,7 @@
     if (curLay !== 'dive') B.toDive();
     const l31 = say(S.L31);
     await B.descend(); await l31;
+    await say('물고기 떼가 반짝반짝 지나가고, 미역이 살랑살랑 흔들렸어요.');
     await B.fishLook();
     await say(S.L32);
     await sleep(SCENE_END);
@@ -1022,6 +1029,7 @@
     await T.sceneCard(tr('간을 다오'), () => lay('throne'), rabbit.pos);
     await B.kingAsks();
     await say(S.L37);
+    await say('토끼는 깜짝 놀라 뒤로 벌러덩 넘어졌어요.');
     await B.cards();
     const fo = ['shock', 'happy'].map(k => ({ el: hitBox(faces[k], 120, 120), ok: k === 'shock', onWrong: async () => { sfx('pop_out', .4); await tsay(S.W_FACE); } }));
     await T.ask(S.ASK_FACE, () => T.choose(fo, { prompt: S.ASK_FACE }));
@@ -1044,6 +1052,7 @@
     await B.nod();
     await say(S.L43);
     await say(S.L44);
+    await say('토끼는 속으로 휴, 하고 숨을 내쉬었어요.');
     await B.jaraDoubt();
     await B.jaraBow();
     await say(S.L45);
@@ -1064,6 +1073,7 @@
     unhit(rabbit);
     await B.wave();
     await say(S.L50);
+    await say('토끼는 숲으로 깡충깡충 달아났어요.');
     await T.cutImage([{ src: src('bj_cut_hop'), hold: 2600 }]);
     await B.runAway();
     await sleep(SCENE_END);
@@ -1082,6 +1092,7 @@
     await say(S.L55);
     const l56 = say(S.L56);
     await B.swimHome(); await l56;
+    await say('자라는 용궁으로 돌아와 용왕님께 약을 드렸어요.');
     await T.sceneCard('', () => lay('healed'), king.pos);
     B.bubbles();
     await sleep(500);

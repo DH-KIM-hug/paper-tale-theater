@@ -35,6 +35,9 @@
   const BGBOX = { x: -40, y: -24, w: 1080, h: 1080 * 992 / 1760 };
   const C = { bean: '#A93B32', ink: '#2E241C' };
   /* 할머니 사진 소품: 침실 그림 속 빈 액자(무대 x 752~899, y 2~154)를 덮는다 [가운데 x, 아래 y, 크기] (2026-10-23, 옛 805,278 은 액자 아래 벽에 떠 있었다) */
+  // 베개 위에 누운 늑대의 바닥점. 읽어 주기와 귀·눈·입 놀이에서 같은 자리를 쓴다.
+  const BED_WOLF = [365, 302, { look: 'granny', to: 'left' }];
+  const BED_HOOD = [640, 510, { look: 'wonderL', to: 'left' }];
   const FRAME = [825, 162, .88];
 
   /* 여러 자세를 겹쳐 두고 look()으로 하나만 보인다. 자세: [파일, 키, 그림이 원래 보는 쪽] — 발끝 가운데가 (0,0) */
@@ -481,6 +484,7 @@
         wolf: { wolf: [650, 500, { look: 'peek', to: 'left' }], hood: [400, 510, { look: 'wonder', to: 'right' }] },
         flowers: { hood: [RP ? 340 : 270, 330, { look: 'pick', to: 'right', s: .75 }] },
         split: { hood: [500, 268, { look: 'pick', to: 'right', s: .62 }], wolf: [-200, 535, { look: 'run', to: 'right' }] },
+        bed: { wolf: BED_WOLF, hood: BED_HOOD },
         cottage: { hood: [470, 366, { look: 'knock', to: 'left', s: .34 }] },
         table: { granny: [RP ? 625 : 650, 510, { look: 'tea', to: 'left', s: RP ? .8 : 1 }], hood: [RP ? 385 : 400, 510, { look: 'joy', to: 'right', s: RP ? .8 : 1 }], hunter: [RP ? 712 : 770, 510, { look: 'laugh', to: 'left', s: RP ? .8 : 1 }] },   // 2026-12-08 세로 사냥꾼도 .8(크기 일관성), 커진 만큼 오른쪽으로(할머니와 덜 겹치게)
       };
@@ -513,7 +517,7 @@
         if (k === 'table') { put(T, bread, 480, 296); put(T, milk, 555, 296); put(T, apple, 630, 296); }
         /* 2026-12-14 원작 결말(놀이판과 같은 자리) */
         if (k === 'gulp') {   // 8장 끝 그대로: 침대 속 늑대 할머니와 놀란 빨간 모자 → 첫 줄에서 암전
-          put(T, frame, FRAME[0], FRAME[1], { s: FRAME[2] }); put(T, wolf, 335, 400, { look: 'granny', to: 'left' }); put(T, hood, 640, 510, { look: 'surprise', to: 'left' });
+          put(T, frame, FRAME[0], FRAME[1], { s: FRAME[2] }); put(T, wolf, ...BED_WOLF); put(T, hood, 640, 510, { look: 'surprise', to: 'left' });
           see([wolf, hood], null, 0);
         }
         if (k === 'hunter') { roomWolf('full'); put(T, hunter, 1150, 510, { look: 'walk', to: 'left' }); see([[428, 580], [702, 925]], null, 0, { skip: [wolf] }); }
@@ -684,6 +688,7 @@
     put(T, bread, 370, TABLE_Y); put(T, milk, 440, TABLE_Y); put(T, apple, 510, TABLE_Y);
     await T.curtain(true);
     intro.go(); // 시작 음악 (놀이)
+    await say('어느 날, 집에서 엄마가 빨간 모자에게 바구니를 건넸어요.');
     await say('엄마가 빨간 모자에게 말했어요. "할머니가 아프시단다. 맛있는 걸 가져다 드리렴."');
     let askG1 = '빵, 우유, 사과를 바구니에 담아요!'; // 안내는 첫 번째 누름에만 (T.ask)
     const askOnce1 = f => { const g = askG1; askG1 = null; return g ? T.ask(g, f) : f(); };
@@ -697,6 +702,7 @@
     }
     await say('셋! 바구니가 가득 찼어요.');
     await say('엄마가 빨간 모자를 머리에 씌워 주었어요. 빨간 모자가 한 번 빙글 돌았어요.');
+    await say('할머니 댁은 숲 건너 저쪽, 꼬불꼬불 숲길 끝에 있었지요.');
     await hood.hop(40, 500);
 
     /* --- 2. 약속 --- */
@@ -712,6 +718,7 @@
     lyHop('bird', 10, 300); setTimeout(() => lyHop('bird', 10, 300), 320);
     await Promise.all([hood.move(535, 510, 500, 'ease-out'), hood.hop(36, 450), mama.hop(20, 450)]);   // 2026-11-02 싱크: 새끼손가락이 닿게 엄마 곁으로
     await say('엄마와 빨간 모자는 새끼손가락을 걸었어요.');
+    await say('빨간 모자는 바구니를 달랑달랑 흔들며 집을 나섰어요.');
 
     /* --- 3. 숲길 --- */
     await T.sceneCard('숲길', () => {
@@ -721,6 +728,7 @@
     amb('birds_chirp_1', { vol: .25, dur: 4 }); // 숲 새소리
     classical('moment_musical3'); // 콧노래 부르며 숲길 산책: 슈베르트 〈악흥의 순간〉 3번(피아노) 18초
     await say('빨간 모자는 콧노래를 부르며 숲길을 걸어요.'); // 숲길은 저절로 (2026-10-19)
+    await say('새들은 짹짹, 다람쥐는 쪼르르! 숲은 참 평화로웠지요.');
     let step = 0;
     const trailStep = _ => {
       step++; hood.look(step % 2 ? 'walk2' : 'walk');
@@ -742,10 +750,12 @@
     elfx('el_tiger_sneak', .6) || sfx('tiptoe_pizz', .6); // 늑대가 슬그머니 (악당 약음 금관 녹음, 2026-11-21)
     await say('나무 옆에서 늑대가 슬그머니 나왔어요. "빨간 모자 아가씨, 어디 가니?"');
     await say('"할머니 댁에 가요." 빨간 모자가 대답했어요.');
+    await say('늑대는 입맛을 쩝쩝 다시며 눈을 번뜩였어요.');
     await Promise.all([T.cutImage([{ src: cutSrc('whisper'), hold: 2600 }], { hold: 2600 }), say('"꽃을 따 가면 할머니가 참 좋아하실 텐데~"')]);
     hood.look('joy'); await hood.hop(34, 420);
     sfx('ding_glock', .5); // 꽃을 따 가자는 생각
     await say('"좋은 생각이에요!" 빨간 모자는 엄마와 한 약속을 깜빡하고 말았어요.');
+    await say('빨간 모자는 숲길을 벗어나 꽃밭으로 들어갔어요.');
 
     /* --- 5. 꽃밭: 같은 색 꽃병에 --- */
     await T.sceneCard('꽃밭', () => {
@@ -802,10 +812,12 @@
     await Promise.all([say('위에서는 빨간 모자가 꽃을 따요. 아래에서는 늑대가 지름길로 달려가요!'), wolf.move(1200, 535, 2400, 'ease-in')]);
     await T.cutImage([{ src: cutSrc('dash'), sfx: 'zip_away', hold: 2400 }], { hold: 2400 });
     await T.sceneCard('', () => { T.clear(); bgImage(T, 'cottage'); dress(T, 'cottage', P); lastSee = null; camSnap(480, (T.viewWidth() < 990) ? 310 : 300, (T.viewWidth() < 990) ? 2.2 : 1.3); hide(hood); hide(wolf); }, wolf.pos); // 꿀꺽: 새는 놀라 날아간 뒤라 없다
+    await say('늑대는 빨간 모자보다 먼저 할머니 집에 가려 했어요.');
     knock(T); setTimeout(() => sfx('whistle_down', .5), 1300); // 똑똑똑, 꿀꺽은 만화 소리로
     await Promise.all([say('똑똑똑… 문이 닫히고… 꿀꺽!'), T.cutImage([{ src: cutSrc('gulp'), hold: 2600 }], { hold: 2600 })]);   // 2026-11-02 싱크: 꿀꺽 컷이 대사 동안
-    await T.sceneCard('', () => { scene('bed', 590); put(T, frame, FRAME[0], FRAME[1], { s: FRAME[2] }); put(T, wolf, 430, 470, { look: 'granny', to: 'left' }); see([wolf], null, 0); }, wolf.pos);   // 빈 액자 안에 할머니 사진(뒤 장면과 같게). 세로: 침대 속 늑대가 온전히(액자는 반만 걸리지 않게 화면 밖으로)
+    await T.sceneCard('', () => { scene('bed', 590); put(T, frame, FRAME[0], FRAME[1], { s: FRAME[2] }); put(T, wolf, ...BED_WOLF); see([wolf], null, 0); }, wolf.pos);   // 빈 액자 안에 할머니 사진(뒤 장면과 같게). 세로: 침대 속 늑대가 온전히(액자는 반만 걸리지 않게 화면 밖으로)
     await say('늑대는 할머니의 잠옷을 입고 침대에 누웠어요.');
+    await say('"흐흐, 이제 빨간 모자만 기다리면 되겠군." 늑대는 이불을 코까지 끌어올렸어요.');
 
     /* --- 7. 할머니 집 --- */
     await T.sceneCard('', () => {
@@ -814,23 +826,25 @@
       put(T, hood, 470, 366, { look: 'knock', to: 'left', s: .34 });
     }, wolf.pos);
     /* 누르는 영역(2026-11-24 아스트라 A): 눈에 보이는 문짝 전체와 빨간 모자를 함께 덮는 투명 영역 하나. 문을 눌러도, 빨간 모자를 눌러도 노크가 난다 (세로 휴대폰에서도 짧은 변 80px 이상) */
+    await say('꽃을 다 딴 빨간 모자는 다시 숲길을 걸어갔어요.');
     const doorHot = hotRect(T, 438, 262, 112, 108);
     await T.ask('빨간 모자는 숲속 할머니 집에 도착했어요. 문을 톡 두드려요!', () => T.tap(doorHot, { prompt: '문을 톡! 똑똑똑 두드려요.' }));
     doorHot.remove();
     for (let k = 0; k < 3; k++) { knock(T); T.pop(560, 250, '똑!'); lyHop('bird', 6, 250); await hood.hop(8, 200); }
     await say('"들어오렴~" 안에서 쉰 목소리가 들렸어요.');
+    await say('빨간 모자는 문을 열고 침대 곁으로 다가갔어요.');
 
     /* --- 8. 이상한 할머니 --- */
     await T.cutImage([{ src: cutSrc('granwolf'), hold: 2600 }], { hold: 2600 });
     await T.sceneCard('이상해요', () => {
       scene('bed', P ? 470 : 590);
-      put(T, wolf, 335, 400, { look: 'granny', to: 'left' }); /* 침대 매트리스 위로(2026-11-24 아스트라 C: 양탄자 앞이 아니라 침대 속 할머니로 읽히게) */
+      put(T, wolf, ...BED_WOLF); /* 침대 매트리스 위로(2026-11-24 아스트라 C: 양탄자 앞이 아니라 침대 속 할머니로 읽히게) */
       put(T, frame, FRAME[0], FRAME[1], { s: FRAME[2] }); // 그림 속 빈 액자 안에 진짜 할머니 사진
-      put(T, hood, 640, 510, { look: 'wonderL', to: 'left' }); // 왼쪽 침대 속 늑대를 본다
+      put(T, hood, ...BED_HOOD); // 왼쪽 침대 속 늑대를 본다
       see([wolf, hood], null, 0);   // 세로: 침대 속 늑대와 빨간 모자를 한 화면에(2026-12-08)
     }, wolf.pos);
     await say('"할머니, 저 왔어요!" 그런데 침대에 누운 할머니가 어딘가 이상해요.');
-    const WX = 335, WHt = 405 * RS.wolf_granny, WW = WHt * ASP.wolf_granny, WG = 400; // 2026-10-20 새 늑대 그림(오른쪽을 봄)에 맞춰 귀·눈·입 자리를 다시 잡음
+    const [WX, WG] = BED_WOLF, WHt = 405 * RS.wolf_granny, WW = WHt * ASP.wolf_granny;
     const px = f => WX - WW / 2 + f * WW, py = f => WG - WHt + f * WHt;
     const parts = {
       ear: { at: [px(.35), py(.14)], r: 32, q: '"할머니, 귀가 왜 이렇게 커요?"', a: '"네 말을 잘 들으려고 그렇지~"', w: '뾰족 귀!' },
@@ -857,14 +871,14 @@
       left.splice(left.indexOf(got.key), 1);
       ring(T, p.at[0], p.at[1], p.r + 8);
       /* 세로(2026-12-08): 부위로 2배 당기면 빨간 모자가 화면 밖으로 나가 묻는 사람이 안 보였다 → 세로는 확대 없이 늑대와 빨간 모자를 함께 둔다. 가로는 그대로 */
-      if (P) await endTour(); else await T.camTo(500, 300, 1.3, 600);
-      popSfx(T); T.pop(p.at[0], p.at[1] - 70, p.w);
+      if (P) await endTour(); else await T.camTo(475, 276, 1.1, 600);
+      popSfx(T); T.pop(WX + WW / 2 + 100, p.at[1] + 55, p.w);
       await say(p.q); await say(p.a);
       if (P) await see([wolf, hood], null, 500); else await T.camTo(590, 280, 1, 500);
       if (!left.length) break;
       await say('빨간 모자는 고개를 갸웃했어요. 또 이상한 곳이 있나 봐요.');
     }
-    wolf.wiggle(8, 500); T.pop(WX, WG - WHt - 20, '어흥!');
+    wolf.wiggle(8, 500); T.pop(WX + WW / 2 + 100, py(.40) + 55, '어흥!');
     await say('"어흥! 내가 누군지 알겠니?"'); /* 세 곳을 모두 찾은 뒤에 정체를 드러낸다(2026-11-24 아스트라) */
     hood.look('surprise'); hood.hop(30, 350);
     await say('빨간 모자는 깜짝 놀랐어요. 이 사람은 할머니가 아니에요!');

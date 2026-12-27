@@ -454,6 +454,7 @@ const VOICE_LINES_EN = {
  "cut_shiver": "audio/tc/ant_grasshopper/en/hop_259b911c9b.mp3"
 };
 const TEXT_EN = {
+ "짝짝짝!": "Clap, clap, clap!",
  "개미와 베짱이": "The Ant and the Grasshopper",
  "사계절 이야기": "A Story of Four Seasons",
  "먹이 나르기": "Carrying Food",

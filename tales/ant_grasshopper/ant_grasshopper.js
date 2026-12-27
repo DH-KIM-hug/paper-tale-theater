@@ -881,7 +881,7 @@
         }
         if (k === 'winter_high') {
           W = winterHighBG(T);
-          (artUrl('ant_stand') ? [470, 590] : [440, 510]).forEach(x => { const a = ant(T, T.world, x, 440, .8); a.face('right'); a.pos.style.pointerEvents = 'none'; crew.push(a); });
+          (artUrl('ant_stand') ? [470, 590] : [440, 510]).forEach(x => { const a = ant(T, T.world, x, 440, .96); a.face('right'); a.pos.style.pointerEvents = 'none'; crew.push(a); });
           bgm('winter_high'); camSnap(500, 280, 1); return;
         }
         if (k === 'door') {
@@ -1028,7 +1028,7 @@
           if (!lead) lead = ant(T, T.world, 0, 0, 1.1);
           lead.pos.style.pointerEvents = 'none';
           const [x, y, sc] = String(a1).split(',').map(Number);
-          T.world.appendChild(lead.pos); lead.setScale(key === 'winter_high' ? 1.05 : 1.1);
+          T.world.appendChild(lead.pos); lead.setScale(key === 'winter_high' ? 1.28 : 1.1);
           lead.place(x, y); lead.face('right'); wear(lead.p, []); carry(lead.p, false);
         },
         host(op) {
@@ -1134,6 +1134,8 @@
     amb('birds_chirp_1', { vol: .25, dur: 4 }); // 여름 아침 새소리
     intro.go(); // 시작 음악 (놀이)
     await say('여름이에요. 개미들이 줄지어 먹이를 날라요.'); // 개미 영차·베짱이 연주는 저절로 (2026-10-19)
+    await say('영차영차! 개미들은 땀을 뻘뻘 흘리며 곡식을 날랐어요.');
+    await say('그 옆에서 베짱이는 풀잎 그늘에 벌렁 누워 있었지요.');
     SND.yeongcha(T, 3); ants.forEach((a, i) => setTimeout(() => a.hop(18, 300), i * 90));
     T.pop(605, 330, '영차!', C.bean);
     await sleep(700);
@@ -1160,6 +1162,7 @@
     else T.paper(pile, [[0, 0], [60, 0], [120, 0], [30, -24], [90, -24], [60, -48]].map(([dx, dy]) => ['ellipse', { cx: PX + dx, cy: 478 + dy, rx: 32, ry: 16, fill: C.gold }]));
     const boss = ant(T, T.world, 190, 496, 1.05); boss.face('right');
     await say('개미 눈으로 보면 풀잎이 나무처럼 커다래요!');
+    await say('노란 곡식 알갱이도 개미한테는 커다란 바위 같았지요.');
     let stored = 0;
     let numQ = Promise.resolve(); // 곡식 한 알마다 숫자를 소리로 센다 (2026-10-20): 겹치지 않게 한 개씩 차례로 끝까지 듣고 다음
     const sayNum = k => { numQ = numQ.then(async () => { try { await Narrator.speak(NUM[k]); } catch (e) { /* 소리 없이도 진행 */ } await sleep(250); }); };
@@ -1201,6 +1204,7 @@
     SND.tune(T);
     await sleep(900);
     await say('"같이 놀자~ 띠리링!" 베짱이가 노래해요.');
+    await say('꽃들이 살랑살랑, 나비가 팔랑팔랑 춤을 췄어요.');
     // 봄 노래는 저절로 (2026-10-20 톡 없이): 〈사계〉 봄 3악장이 흐르는 동안 음표·꽃·활이 알아서 움직인다
     const bowTap = ms => hop.p.bow.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-14deg)' }, { transform: 'rotate(0deg)' }], ms);
     const leafTargets = [fl[0], hop.pos, fl[1]];
@@ -1214,6 +1218,7 @@
     see([[245, 495]], [hop], 1500); // 세로: 걸어 들어오는 개미들이 멈출 자리와 베짱이
     await say('지나가던 개미들이 말했어요. "우린 겨울 준비해야 해!"');
     await say('"겨울은 아직 멀었는걸~" 베짱이는 또 노래했어요.');
+    await say('개미들은 고개를 절레절레 흔들며 지나갔어요.');
 
     /* --- 4. 소나기 (들판 와이드 비) --- */
     let rain, leafU;
@@ -1256,6 +1261,7 @@
     SND.sparkle(T); T.pop(605, 250, '펼쳐라!', C.pine);
     shelterAnts.forEach(a => { a.p.mouth.setAttribute('d', 'M-28 -82 Q-22 -76 -15 -81'); a.hop(14); });
     await say('잎 우산 아래 개미들은 뽀송뽀송해요.');
+    await say('빗방울이 베짱이 머리 위로 주룩주룩 쏟아졌어요.');
     hopWet(hop.p, true);
     SND.drip(T);
     see([hop], shelterAnts, 600); // 세로: 혼자 젖은 베짱이(되도록 우산 아래 개미들도)
@@ -1334,14 +1340,15 @@
     }, { hold: 2000 });
     await T.sceneCard('첫눈', () => {
       T.clear(); W = winterHighBG(T);
-      T.world.appendChild(lead.pos); lead.place(330, 470); lead.setScale(1.05); lead.face('right'); wear(lead.p, []);
-      (artUrl('ant_stand') ? [470, 590] : [440, 510]).forEach(x => { const a = ant(T, T.world, x, 440, .8); a.face('right'); crew.push(a); }); // 그림 개미는 옆으로 길어 간격을 벌린다
+      T.world.appendChild(lead.pos); lead.place(330, 470); lead.setScale(1.28); lead.face('right'); wear(lead.p, []);
+      (artUrl('ant_stand') ? [470, 590] : [440, 510]).forEach(x => { const a = ant(T, T.world, x, 440, .96); a.face('right'); crew.push(a); }); // 그림 개미는 옆으로 길어 간격을 벌린다
       snow = precip(T, 'snow', 40);
       see([lead, ...crew], null, 0); // 세로: 개미 셋
     }, lead.pos);
     SND.shiver(T); amb('winter_wind_1', { vol: .25, dur: 4 }); // 겨울 바람
     playBgm('vivaldi_winter1', .3, 26, 2); // 〈사계〉 겨울 1악장
     await say('하얀 눈이 펑펑! 겨울이 왔어요. 호호, 추워라.');
+    await say('개미들은 오들오들 떨며 서로 꼭 붙었어요.');
     const [bWarm, bTee2, bSwim] = choiceBadges(T, [CLOTH.warm, CLOTH.tee, CLOTH.swim], 190);
     sfx('question', .6);
     await T.ask('겨울엔 무엇을 입을까?', () => T.choose([
@@ -1389,6 +1396,7 @@
     }, hop.pos);
     const shiverA = hop.body.animate([{ translate: '0 0' }, { translate: '4px 0' }, { translate: '-4px 0' }], { duration: 130, iterations: Infinity });
     SND.shiver(T);
+    await say('먹이를 모아 두지 않은 베짱이는 배가 꼬르륵 고팠어요.');
     await say('눈 오는 날, 베짱이가 오들오들 떨며 창고 문을 두드렸어요.');
     SND.knock(T); T.pop(D.knock[0], D.knock[1], '똑똑!', C.bark);
     await sleep(700);
@@ -1402,6 +1410,7 @@
     await say('개미가 물었어요. "여름엔 뭘 했니?"');
     await say('"노래했지. 띠리링~"');
     await say('"그럼 겨울엔 춤이나 추렴!"');
+    await say('베짱이는 고개를 푹 숙이고 훌쩍훌쩍 울었어요.');
     SND.creak(T);
     await T.anim(D.door, [{ transform: 'scaleX(.45)' }, { transform: 'scaleX(.85)' }], 900);
     baby.hop(20);
@@ -1441,9 +1450,11 @@
       FRIENDS.forEach((f, i) => { const a = mk(T, T.world, 760 + i * (artUrl(f.key) ? 96 : 72), K.snowY, f.draw, f.s * .8); a.f = f; guests.push(a); });
       see([hop, ...home], null, 0); // 세로: 큰 방의 개미 가족과 베짱이(눈 위 손님이 반만 걸리지 않게)
     }, hop.pos);
+    await say('베짱이는 개미들을 따라 따뜻한 창고 안으로 들어갔어요.');
     await say('창고 안이 곡식이랑 도토리로 가득해요! 여름부터 미리 모은 덕분이에요.');
     hopWarm(hop.p, true); hop.hop(20); sparkles(T, hop.x, hop.y - 90);
     await say('베짱이에게 목도리와 털모자도 나눠 줬어요.');
+    await say('베짱이는 따뜻한 수프를 후루룩 마시고 배를 통통 두드렸어요.');
     await say('먹을 게 이렇게 많으니 친구들도 불러요!'); // 손님은 하나둘 저절로 들어온다 (2026-10-19)
     const cnt = counter(T, FRIENDS.length, 470, 150, K.art ? 36 : 96); // 그림: 손님이 눈 위(y 140)에서 기다려서 세로 화면 세기 판을 더 위로
     const seats = (K.art ? [345, 425, 575, 655] : [335, 410, 595, 665]).map((x, i) => [x, K.seatY[i]]);
@@ -1499,6 +1510,7 @@
     }
     SND.tune(T); sfx('applause_1', .35);
     dancers.forEach((a, i) => setTimeout(() => a.hop(16, 360), i * 80));
+    await say('띠리링~ 친구들은 어깨를 들썩들썩, 발을 콩콩 굴렀어요.');
     await say('띠리링~ 짝짝짝! 겨울이 하나도 춥지 않았어요.');
 
     /* --- 10. 봄 (새싹 들판 와이드) --- */
@@ -1527,6 +1539,7 @@
     for (let i = 1; i <= 4; i++) { await carryStep(i); await sleep(650); }
     await sleep(600);
     await say('"영차! 여름엔 노래하고, 일도 함께 할래요!"');
+    await say('개미들은 베짱이를 보고 방긋방긋 웃었어요.');
     stopBgm(1); stopAmb(.8);
 
     // 끝 놀이: 계절 카드 순서대로

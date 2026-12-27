@@ -22,7 +22,7 @@
     layer_vase: 0.6933, layer_garland: 3.2491, layer_lantern_post: 0.2483, layer_rose_urn: 0.95, layer_moonflowers: 0.87,
     layer_pumpkin_vine: 1.365, layer_star_burst: 0.9683, layer_basket_veg: 1.15 };
   /* 사람 그림 높이: 자세마다 그림 속 머리 크기가 달라서, 나란히 놓고 머리가 같은 크기로 보이게 맞춘 높이 (앉은 자세는 낮게, 어른은 조금 높게) */
-  const HT = { cind_cry: 165, cind_sit: 178, step_stand: 212, step_point: 212, prince_stand: 210, prince_dance: 210, prince_slipper: 210, fairy_appear: 205, fairy_wand: 205 };
+  const HT = { cind_cry: 194, cind_sit: 178, step_stand: 212, step_point: 212, prince_stand: 210, prince_dance: 210, prince_slipper: 210, fairy_appear: 205, fairy_wand: 205 };
   /* 그림이 보는 쪽 ('left' | 'right' | 'front') */
   const NAT = { cind_braid: 'right', cind_dance: 'right', cind_give: 'left', cind_run: 'left', cind_sit: 'right', step_point: 'right',
     sis1_foot: 'right', sis2_foot: 'right', fairy_wand: 'right', prince_dance: 'left', prince_slipper: 'right',
@@ -832,6 +832,7 @@
     amb('fire_crackle', { vol: .25, dur: 4 }); // 아궁이 타닥
     intro.go(); // 시작 음악 (놀이)
     await say('옛날에 마음씨 고운 아가씨가 살았어요.');
+    await say('아가씨는 새엄마와 두 언니와 함께 살았지요.');
     step.hop(10, 320); see([step, cind], null, 900);   // 새엄마가 아가씨에게
     await say('넌 부엌 일을 해!');
     const tease = (async () => { for (let i = 0; i < 2; i++) { await Promise.all([sis1.hop(12, 380), sis2.hop(12, 380)]); await sleep(150); } })();
@@ -857,6 +858,7 @@
     letter.pos.animate([{ translate: '0 -30px', opacity: 0 }, { translate: '0 0', opacity: 1 }], 600);
     sfx(T, 'swish'); sparkleRing(T, letter.x, 300 - 35, 60, 6, ['#EBD08A']);
     await say('어느 날, 궁전에서 무도회 편지가 왔어요.');
+    await say('언니들은 신이 나서 폴짝폴짝 뛰며 호들갑을 떨었어요.');
     fadeOut(T, letter, 400);
     sis1.look('proud'); sis1.hop(10, 320); see([sis1, cind], [sis2], 900);   // 언니가 신데렐라를 부른다(둘 다)
     await say('신데렐라, 내 머리 좀 예쁘게 해 줘!');
@@ -867,6 +869,7 @@
     await T.ask('언니 머리를 톡 눌러 봐요.', () => T.tap(sis1.pos, { prompt: '언니 머리를 톡 눌러 봐요.' }));
     hair.remove();
     put(T, ribbon, sis1.x + 6, FL - sh + 14); ribbon.pos.animate([{ transform: `translate(${sis1.x + 6}px,${FL - sh + 14}px) scale(.2)` }, { transform: `translate(${sis1.x + 6}px,${FL - sh + 14}px) scale(1.25)` }, { transform: `translate(${sis1.x + 6}px,${FL - sh + 14}px) scale(1)` }], 420);
+    await say('신데렐라는 언니 머리를 정성껏 땋고, 리본을 퐁 달아 주었어요.');
     popSfx(T); setTimeout(() => T.pop(sis1.x, FL - sh - 30, tr('퐁!')), 260); /* 리본이 커진 뒤에 띄워 엔진이 리본·머리를 피해 놓게 */
     cind.hop(8, 300); await sis1.hop(16, 380);
     await say('어머, 예쁘다!');
@@ -885,6 +888,7 @@
     const sob = cind.pos.animate([{ translate: '0 0' }, { translate: '0 -3px' }, { translate: '0 0' }], { duration: 700, iterations: 6 });
     await say('혼자 남은 신데렐라는 훌쩍훌쩍 울었어요.');
     await say('나도 무도회에 가고 싶어요.');
+    await say('그때 부엌에 환한 빛이 반짝반짝 비치더니, 누군가 사뿐 내려섰어요.');
     sob.cancel();
     /* 요정 등장 3단: ① 별 비 → ② 별빛 판이 요정 뒤에서 → ③ 반짝 */
     const fx0 = 700;
@@ -904,6 +908,7 @@
     see([cind, fairy], null, 700);   // 신데렐라와 나타난 요정 대모(408~795)
     await say('그때 요정 대모가 나타났어요.');
     await say('울지 마렴. 너도 무도회에 가고 싶지? 내가 도와주마.');
+    await say('신데렐라는 요정 대모와 집 밖 텃밭으로 나갔어요.');
     cind.look('joy'); cind.hop(12, 340);
     T.anim(L.burst.pos, [{ opacity: 1 }, { opacity: 0 }], 800).then(() => hide(L.burst));
     await sleep(300);
@@ -936,6 +941,7 @@
     await cutArt(T, 'coach', () => { sparkleSfx(T); setTimeout(() => AudioFX.sfx('whoosh'), 500); });
     cind.look('surprise', 'right');
     await say('호박이 황금 마차가 되었어요!');
+    await say('텃밭의 마차 곁에서 요정 대모가 쥐덫을 살펴보았어요.');
     cind.look('joy'); cind.hop(12, 340);
 
     /* ===== 5. 생쥐 여섯 마리 (배움 놀이: 세기 — 덫을 톡 할 때마다 한 마리, 1~6) ===== */
@@ -982,6 +988,7 @@
     trapHit.remove();
     see([trap, [MX[0] - 30, MX[5] + 30]], null, 600, { skip: [coach] });   // 여섯 마리 모두
     await say('생쥐가 여섯 마리! 하얀 말 여섯 마리가 되었어요.');
+    await say('하얀 말들이 히힝! 마차 앞에 나란히 섰어요.');
     /* 생쥐가 반짝 → 말 여섯 마리가 마차 앞에 두 줄로 */
     sparkle(T, 620, FL - 40, 200, 16);
     await Promise.all(mice.map(m => fadeOut(T, m, 400)));
@@ -1045,6 +1052,8 @@
     see([[cind.x + 140 - 86, cind.x + 140 + 86]], [coach], 900, { skip: [cind] });   // 마차 쪽으로 걸어가는 신데렐라
     await cind.move(cind.x + 140, FL, 900);
     await fadeOut(T, cind, 300);
+    await say('신데렐라는 마차에 올라탔어요.');
+    await say('황금 마차가 달그락달그락, 궁전으로 달려갔어요.');
 
     /* ===== 7. 첫째 밤 ===== */
     let clock;
@@ -1066,6 +1075,7 @@
     amb('crowd_murmur_1', { vol: .2, dur: 4 }); // 무도회장 웅성웅성
     classical('blue_danube_box'); // 첫째 밤 무도회: 슈트라우스 〈푸른 도나우〉(오르골 판) 18초
     await say('궁전에 가니 모두 신데렐라를 바라보았어요.');
+    await say('왕자님이 성큼성큼 다가와 손을 내밀었어요.');
     await say('함께 춤춰요.');
     /* 빙글빙글 (서로 손을 잡은 채 좌우로 오간다) */
     for (let i = 0; i < 2; i++) {
@@ -1107,6 +1117,7 @@
       see([cind, prince], [[CL.x - CL.d / 2, CL.x + CL.d / 2]], 0);   // 세로: 춤추는 두 사람과 벽시계
     }, cind.pos);
     await say('다음 날 밤에도 무도회가 열렸어요.');
+    await say('신데렐라는 다시 궁전으로 가서 왕자님과 춤을 추었어요.');
     const spin = (async () => {
       for (let i = 0; i < 2; i++) {
         await Promise.all([cind.move(cind.x - 30, FL, 550), prince.move(prince.x - 30, FL, 550)]);
@@ -1162,6 +1173,7 @@
     sx('xylo_down', .5); // 계단을 달려 내려간다
     await cind.move(-120, FL, 1100, 'ease-in');
     hide(cind);
+    await say('"잠깐만요! 가지 마세요!"');
     /* 계단: 위 오른쪽에서 아래 왼쪽으로 달려 내려가며 구두 한 짝이 떨어진다 */
     const ST = [[860, 185], [640, 262], [430, 335], [220, 410], [-150, 440]], SS = .75; /* 그림 속 계단 위끝 → 아래끝 */
     await T.sceneCard(tr('궁전 계단'), () => {
@@ -1187,11 +1199,14 @@
     const runOff = (async () => { await cind.move(ST[2][0], ST[2][1], 700, 'linear'); await cind.move(ST[3][0], ST[3][1], 1300, 'linear'); await cind.move(ST[4][0], ST[4][1], 1300, 'linear'); hide(cind); })();
     await say('신데렐라는 계단을 달려 내려가다 유리 구두 한 짝을 떨어뜨렸어요.');
     await runOff;
+    await say('열두 시가 지나자 황금 마차는 펑! 다시 호박이 되었어요.');
+    await say('신데렐라는 재 묻은 옷차림으로 집에 돌아갔어요.');
     put(T, prince, 980, ST[0][1] - 10, { look: 'stand', to: 'left', s: SS });
     see([slipper, at(prince, ST[1][0] + 60, SS)], [[940, 1000]], 900, { skip: [prince] });   // 남은 구두와 주우러 오는 왕자
     await prince.move(ST[1][0] + 60, ST[1][1] - 6, 1300);
     hide(slipper);
     prince.look('slipper', 'left'); glow(prince, 900);
+    await say('왕자님은 계단에 남은 유리 구두를 살며시 주워 들었어요.');
     await say('이 구두가 꼭 맞는 사람을 찾을 거예요.');
     await sleep(300);
 
@@ -1208,6 +1223,7 @@
     }, prince.pos);
     sx('knock', .6); // 집집마다 똑똑
     await say('왕자님이 유리 구두를 들고 집집마다 찾아다녔어요.');
+    await say('마침내 왕자님은 신데렐라의 집에 도착했어요.');
     sis1.look('foot', 'right'); sis1.wiggle(5, 500); see([sis1, prince], null, 700);   // 발을 내민 큰언니(그림이 넓어진다)와 구두를 든 왕자
     await say('내 발이 들어갈 거야!');
     T.pop(sis1.x + 50, FL - sis1.h - 80, tr('끙!'));
@@ -1296,6 +1312,7 @@
       see([sis1, sis2, cind], null, 0);   // 세로: 사과하는 두 언니와 이름이 불리는 신데렐라(335~814)
     }, cind.pos);
     await say('신데렐라, 그동안 미안해. 정말 미안해.');
+    await say('신데렐라는 언니들을 꼬옥 안아 주었어요.');
     cind.look('hug'); cind.hop(10, 340);
     await say('괜찮아요. 우리 함께 행복해요.');
     sis1.look('stand', 'left'); sis2.look('stand', 'left');

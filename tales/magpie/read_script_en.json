@@ -626,7 +626,9 @@
      ],
      "before": [
       "tint:.3",
-      "pop:380,245,쿨쿨"
+      "lady:fade:out",
+      "sch:hide",
+      "pop:555,300,쿨쿨"
      ]
     },
     {

@@ -23,7 +23,8 @@
     layer_bluebells: .8117, layer_fern_front: 1.1017, layer_flowers_front: 1.07, layer_flowers_mid: 2.3316, layer_branch: 1.07,
     layer_bird_blue: 1.0083, layer_bird_robin: 1.0017, layer_rabbit: .6517, layer_fawn: 1.2617, layer_butterfly: 1.205 };
   const BGS = ['queen_room_v2', 'forest_v2', 'house_front_v2', 'house_table2', 'house_bed2', 'hill_v2'];   /* 성·숲·집 앞·빈터는 v2(다층) */
-  const bgSrc = k => AS + 'sw_bg_' + k + '.webp', artSrc = k => AS + 'sw_' + k + '.webp';
+  const ROOM_ART = { house_bed2: 'house_bed3', house_table2: 'house_table3' };
+  const bgSrc = k => AS + 'sw_bg_' + (ROOM_ART[k] || k) + '.webp', artSrc = k => AS + 'sw_' + k + '.webp';
   const BGBOX = { x: -40, y: -24, w: 1080, h: 1080 * 992 / 1760 }; /* 1600×902 그림이 무대 1000×560을 덮게 */
   const H_SNOW = 205;  /* 백설 키 (서기 기준). 어른(왕비·사냥꾼·할머니·왕자)은 조금 더 크고, 난쟁이는 백설 허리 조금 위 */
   /* 작은 침대 높이(5·6장). 침대에 누운 백설 그림(침대째 그림)도 이 침대 크기에 맞추면 백설이 서 있을 때와 같은 크기가 된다 */
@@ -430,7 +431,7 @@
       receive: ['snow_receive', H_SNOW, 'front'], awake: ['snow_awake', 152, 'front'],
       chair: ['snow_chair_small', 170, 'right'],                 /* 작은 의자째 그린 앉은 그림 (의자는 그림 왼쪽, 얼굴은 오른쪽) */
       /* 작은 침대째 그린 누운 그림 3장: 침대 부분이 BED_H 침대와 같은 크기가 되는 높이 */
-      bedknees: ['snow_bedknees', 140, 'front'], bedtoes: ['snow_bedtoes', 140, 'front'], bedcurl: ['snow_bedcurl', 146, 'front'],
+      bedknees: ['snow_bedknees', 157, 'front'], bedtoes: ['snow_bedtoes', 157, 'front'], bedcurl: ['snow_bedcurl', 164, 'front'],
       coffin: ['snow_bedsleep', 98, 'left'] });
     const BED_DX = { bedknees: 0, bedtoes: 0, bedcurl: 0 };   /* 그림 속 침대 가운데를 침대 자리에 */
     const queen = mk(T, { mirror: ['queen_mirror', 240, 'right'], fist: ['queen_fist', 240, 'right'] }); // 그림은 오른쪽을 본다 → 왼쪽 거울을 보게 뒤집는다 (2026-10-20)
@@ -564,10 +565,10 @@
       const crewN = crew(T, { lanterns: true }), crewE = crew(T); hide(crewN); hide(crewE); ROWS.push(crewN, crewE);
       const crewCur = () => (R.set === 'hill' ? crewE : crewN);
       /* 작은 침대 (놀이판 5장과 같은 자리) */
-      const BS = BED_H / 100, BY_B = 468, BY_F = 556;
+      const BS = BED_H / 100, BY_B = 438, BY_F = 556;
       const BPOS = { 2: [170, BY_B], 3: [390, BY_B], 4: [610, BY_B], 5: [830, BY_B], 0: [160, BY_F], 1: [500, BY_F], 6: [840, BY_F] };
-      const layBeds = () => { [2, 3, 4, 5, 0, 1, 6].forEach(i => put(T, beds[i], BPOS[i][0], BPOS[i][1], { s: BS })); };
-      const bedX = i => [BPOS[i][0] - 111, BPOS[i][0] + 111];   /* 세로 시점: 작은 침대 i 의 자리(폭 222) */
+      const layBeds = () => { [2, 3, 4, 5, 0, 1, 6].forEach(i => put(T, beds[i], BPOS[i][0], BPOS[i][1], { s: BPOS[i][1] === BY_F ? BS * 1.12 : BS })); };
+      const bedX = i => [BPOS[i][0] - 125, BPOS[i][0] + 125];   /* 세로 시점: 앞줄 작은 침대 i의 자리 */
       let lying = -1;
       /* 세로: 장면을 차린 뒤(cam 동사) 처음 볼 곳. 놀이판의 장면 시작 see 와 같은 자리 */
       const sceneSee = (dur = 0) => {
@@ -929,6 +930,7 @@
     await say('왕비님도 예쁘지만, 백설공주가 더 예뻐요.');
     queen.look('fist'); T.shake(); cue('surprise_sting', .7) || sfx(T, 'thud'); queen.hop(16, 320); chandJolt();
     await say('왕비는 샘이 나서 얼굴이 빨개졌어요.');
+    await say('왕비는 발을 쿵쿵 구르며 거울을 노려보았어요.');
     mf.hide();
     queen.hop(12, 300);
     await say('내가 제일이어야 해! 사냥꾼을 불러라!');
@@ -956,6 +958,7 @@
       ffly = fireflies(T, 14, P() ? viewSpan() : null);
     }, hunter.pos);
     await say('사냥꾼은 백설공주를 깊은 숲으로 데려갔어요.');
+    await say('사냥꾼의 손이 부들부들 떨렸어요.');
     const shakeHead = (async () => { await sleep(300); for (let i = 0; i < 3; i++) await hunter.wiggle(5, 520); })();
     await say('공주님, 저는 도저히 못 하겠어요. 멀리멀리 달아나세요.');
     await shakeHead;
@@ -964,6 +967,7 @@
     L.fern[0].wiggle(4, 500);
     ffly.flies.slice(0, 2).forEach(({ f }) => f.parentNode && f.animate([{ translate: '0 0' }, { translate: '-300px 40px' }], { duration: 1600, fill: 'forwards', easing: 'ease-in', composite: 'add' }));
     see([[10, 380]], null, 2200, { skip: [snow] });   // 세로: 달아나는 백설을 따라 숲 왼쪽 끝으로
+    await say('가시덤불에 치마가 북북 걸리고, 부엉이가 부엉부엉 울었어요.');
     await Promise.all([say('백설공주는 어두운 숲을 혼자 달리고 또 달렸어요.'),
       (async () => { await snow.move(-120, 530, 3000, 'linear'); hide(snow); })()]);
 
@@ -981,18 +985,21 @@
     }, door.pos);
     see([DOORX, [360, 440]], [WINX], 1700, { ...HOUSE3, skip: [snow] });   // 세로: 문 앞으로 다가가는 백설을 따라 창문·문 쪽으로
     await Promise.all([say('날이 저물 무렵, 백설공주는 숲속에서 아주 작은 집을 찾았어요.'), snow.move(410, 352, 1800)]);
+    await say('굴뚝도 작고, 창문도 작고, 문도 아주 작았어요.');
     /* 문 바로 옆까지 다가가 두드린다 (문을 연 사람처럼 문 가까이 서서 열리는 문을 본다) */
     await Promise.all([say('어머, 정말 작은 집이네. 계세요? 아무도 안 계세요?'), snow.move(388, 352, 1200)]);
     snow.turn('left');
     door.front.animate([{ translate: '0 0' }, { translate: '0 -3px' }, { translate: '0 0' }], { duration: 900, iterations: 3, easing: 'ease-in-out' });
     await T.ask('문을 톡 두드려 볼까요?', () => T.tap(door.pos, { prompt: '문을 톡 두드려 볼까요?' }));
     sfx(T, 'knock', () => T.tone([180, 90], .12, { type: 'square', vol: .12 })); T.pop(314, 170, tr('똑똑!'));
+    await say('백설공주는 문을 똑똑 두드렸어요. 아무 대답이 없었어요.');
     await sleep(700);
     sfx(T, 'creak', () => sfx(T, 'door'));
     door.front.getAnimations().forEach(n => n.cancel());
     /* 문이 왼쪽 경첩을 축으로 안쪽(방 안)으로 열린다: 문짝은 돌 테 뒤에서 좁아지고, 오른쪽 구멍으로 창빛·식탁이 있는 방이 보인다 */
     await door.open(() => T.pop(314, 150, tr('삐걱!')));
     await say('삐걱, 문이 열렸어요. 집 안에는 아무도 없었어요.');
+    await say('백설공주는 살금살금 집 안으로 들어갔어요.');
     /* 문 안으로 들어간다: 문 앞까지 걸어가 문지방에 올라서며(안쪽으로 한 걸음, 원근만큼 작아짐) →
        문틀·벽 조각 뒤(slot)로 옮겨 문 구멍 안에서만 보이게 → 어두운 방 안쪽으로 멀어지며 어두워지다 사라진다.
        문지방 위 크기 .44×FAR 는 문 구멍(열린 문짝 오른쪽 x 307~344, 아치 꼭대기 245)에 몸이 다 들어가는 크기라 옮길 때 잘림이 없다 */
@@ -1050,14 +1057,16 @@
     await sit;
     cue('sleepy_tuba', .6);
     await say('하아암, 너무 졸려요.');
+    await say('백설공주는 눈을 비비며 꾸벅꾸벅 졸았어요.');
+    await say('졸린 백설공주는 식탁을 떠나 침대가 있는 방으로 갔어요.');
     await sleep(300);
 
     /* ===== 5. 일곱 번째 침대 ===== */
     /* 작은 침대 일곱 개를 두 줄로: 뒷줄 3·4·5·6, 앞줄 1·2·7 (백설이 누워 보는 침대는 앞줄이라 가리지 않는다) */
-    const BS = BED_H / 100, BY_B = 468, BY_F = 556;
+    const BS = BED_H / 100, BY_B = 438, BY_F = 556;
     const BPOS = { 2: [170, BY_B], 3: [390, BY_B], 4: [610, BY_B], 5: [830, BY_B], 0: [160, BY_F], 1: [500, BY_F], 6: [840, BY_F] };
-    const layBeds = () => { [2, 3, 4, 5, 0, 1, 6].forEach(i => put(T, beds[i], BPOS[i][0], BPOS[i][1], { s: BS })); };
-    const bedX = i => [BPOS[i][0] - 111, BPOS[i][0] + 111];   /* 세로 시점: 작은 침대 i 의 자리(폭 222) */
+    const layBeds = () => { [2, 3, 4, 5, 0, 1, 6].forEach(i => put(T, beds[i], BPOS[i][0], BPOS[i][1], { s: BPOS[i][1] === BY_F ? BS * 1.12 : BS })); };
+    const bedX = i => [BPOS[i][0] - 125, BPOS[i][0] + 125];   /* 세로 시점: 앞줄 작은 침대 i의 자리 */
     /* 누운 백설: 침대째 그린 그림으로 그 침대를 바꿔 끼운다 (침대가 짧아 무릎이 올라오고 발끝이 닿는다) */
     let lying = -1;
     const onBed = (i, look) => {
@@ -1080,6 +1089,7 @@
     see([bedX(6)], null, 1100); onBed(6, 'bedcurl');   // 세로: 일곱째 침대 쪽으로
     sfx(T, 'paper_down', () => popSfx(T)); T.pop(840, BY_F - 230, tr('쏙!'));
     await say('몸을 동그랗게 웅크리면… 조금 작지만 포근해요. 잘 자요…');
+    await say('이불은 포근포근, 베개는 말랑말랑했어요.');
     T.pop(790, BY_F - 230, tr('새근새근'));
     await say('백설공주는 스르르 잠이 들었어요.');
     await sleep(600);
@@ -1097,6 +1107,7 @@
     cue('tiptoe_pizz', .7) || sfx(T, 'step_wood');
     see([dwSpan(crewN, 0, 6, 330)], null, 1700, { skip: [crewN] });   // 세로: 들어오는 일곱 난쟁이 쪽으로 (설 자리)
     await Promise.all([say('밤이 되자, 산에서 일하던 일곱 난쟁이가 집으로 돌아왔어요.'), crewN.move(330, 560, 2200)]);
+    await say('난쟁이들은 집 안을 둘러보며 한 명씩 말했어요.');
     const WHO = ['누가 내 의자에 앉았지?', '누가 내 접시에서 먹었지?', '누가 내 빵을 먹었지?', '누가 내 숟가락을 썼지?',
       '누가 내 포크를 썼지?', '누가 내 컵으로 마셨지?', '어? 내 침대에 누가 자고 있어!'];
     /* 세로 화면: 말하는 난쟁이가 화면 밖이면 줄을 따라가고(이미 보이면 그대로), 일곱째에서 백설이 자는 침대까지 함께 보이게 옮긴다 */
@@ -1134,6 +1145,7 @@
       see([snow, plankD], [hammerD], 0);   // 세로: 백설과 널빤지, 난쟁이
     }, planks.pos);
     await say('백설공주는 집안일을 하고, 난쟁이들은 산에서 일했어요. 모두 사이좋게 지냈어요.');
+    await say('백설공주는 싹싹 쓸고 닦고, 보글보글 국도 끓였어요.');
     hammerD.hop(10, 360); plankD.hop(10, 360);
     see([hammerD, plankD], [snow], 1200);   // 세로: 침대를 만드는 난쟁이 둘 쪽으로
     await say('백설공주에게는 우리 침대가 너무 작아. 큰 침대를 만들어 주자!');
@@ -1215,6 +1227,7 @@
     if (snow.pos.style.display !== 'none') { put(T, snow, bigBed.x - 5, bigBed.y - 48, { look: 'coffin', to: 'left' }); T.pop(bigBed.x, bigBed.y - 150, tr('새근새근')); }
     see([bigBed], [SMALLX], 1300);   // 세로: 큰 침대에 누운 백설 쪽으로
     await say('모두 잘 자요. 함께 지내서 행복해요.');
+    await say('한편, 궁 안의 왕비는 다시 거울 앞에 섰어요.');
     await sleep(400);
 
     /* ===== 9. 할머니와 사과 ===== */
@@ -1223,6 +1236,7 @@
     await say('거울아, 거울아, 이 나라에서 누가 제일 예쁘니?');
     BGK.fx('el_mirror_magic', .8, () => sfx(T, 'sparkle')); mf.show(); mirrorShine(); // 거울이 깨어나는 반짝(2026-11-21)
     await say('숲속 일곱 난쟁이 집의 백설공주가 제일 예뻐요.');
+    await say('왕비는 부들부들 떨며 나쁜 꾀를 생각해 냈어요.');
     queen.look('fist'); T.shake(); cue('surprise_sting', .7) || sfx(T, 'thud'); queen.hop(14, 300); chandJolt();
     await sleep(500);
     /* 난쟁이 집 앞. 백설은 문을 열지 않고 집 안에서 창문으로 내다보며 사과를 받는다 (원작: 문은 열지 않음).
@@ -1250,6 +1264,7 @@
     snow.wiggle(4, 500);
     await say('문은 열면 안 돼요. 난쟁이들과 약속했거든요.');
     await say('그럼 창문으로 하나만 맛보렴.');
+    await say('사과는 새빨갛고 반질반질, 아주 맛있어 보였어요.');
     apple.setScale(.5); await apple.move(WX + 6, SILL - 8, 800);
     sfx(T, 'pop');
     await sleep(400);
@@ -1279,6 +1294,7 @@
     await say('저녁에 돌아온 난쟁이들은 깜짝 놀랐어요.');
     worry.hop(8, 300);
     await say('백설공주님, 일어나요! 일어나세요…');
+    await say('난쟁이들은 훌쩍훌쩍 울며 백설공주를 안아 들었어요.');
     await sleep(300);
     const CX = 500, CY = 530;
     /* 유리관 속 백설: 관 그림(뒤) → 백설 → 같은 관 그림을 옅게 한 장(유리) + 꽃 장식 받침만 오린 한 장(앞).
@@ -1328,6 +1344,7 @@
         { duration: 6500, delay: 600 + i * 1500, fill: 'forwards', easing: 'ease-in-out' });
     }
     await say('난쟁이들은 백설공주를 맑은 유리관에 눕히고, 날마다 곁을 지켰어요.');
+    await say('유리관은 햇빛을 받아 반짝반짝 빛나고, 새들도 포르르 날아와 곁에 앉았어요.');
     put(T, prince, 1100, 540); prince.face('left');
     front(L.branch[0], L.branch[1], L.blue, L.robin, ...L.bf, ...L.ffront);
     await Promise.all([say('어느 날, 이웃 나라 왕자님이 숲을 지나가다 백설공주를 보았어요.'), prince.move(770, 540, 2200), see([[728, 812]], [coffin], 2200, { skip: [prince] })]);   // 세로: 걸어오는 왕자가 설 자리와 유리관
@@ -1345,6 +1362,7 @@
       T.pop(mouthX - 70, 470, tr('툭!'));
     })();
     await say('그런데 관을 옮기다가 덜컹! 목에 걸렸던 사과 조각이 툭 빠졌어요.');
+    await say('백설공주의 손가락이 꼼지락꼼지락 움직였어요.');
     await jolt;
     await sleep(600);
 
@@ -1401,6 +1419,7 @@
     crewE.hopAll(18, 420);
     cheerSee(crewE);
     await say('만세! 백설공주가 깨어났다!');
+    await say('난쟁이들은 깡충깡충 뛰며 손뼉을 짝짝 쳤어요.');
     await sleep(300);
     see([snow, prince], [crewE], 1300);   // 세로: 깨어난 백설과 왕자 (곁의 난쟁이까지)
     await say('왕비는 멀리 떠났어요');

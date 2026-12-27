@@ -873,6 +873,7 @@
     intro.go(); // 시작 음악 (놀이)
     snore(T);
     await say('나무 그늘에서 사자가 쿨쿨 낮잠을 자요.');
+    await say('쿨쿨, 드르렁! 사자 코 고는 소리가 풀밭에 울렸어요.');
     await sleep(1600); // 콧방울은 저절로 퐁 (2026-10-19: 톡 조작 줄임)
     breathe.cancel();
     T.tone([200, 600], .9, { type: 'sine', vol: .12 });
@@ -912,6 +913,7 @@
     squeak(T);
     classical('bach_cello_pizz'); // 생쥐의 폴짝폴짝 산책: 바흐 첼로 모음곡 1번 쿠랑트(제목에 피치카토라고 적힌 편곡) 18초
     await say('작은 생쥐가 산책을 나왔어요. 풀이 숲처럼 커다래요!');
+    await say('폴짝폴짝, 생쥐는 풀 사이를 신나게 뛰어다녔어요.');
     let q = Promise.resolve();
     const follow = (x, dur) => { if (T.portrait()) camTo(x, 280, 1, dur); };
     const hopTo = (x, y, dur = 380) => { q = q.then(() => { squeak(T, 1400 + Math.random() * 300); mouse.hop(40, dur); follow(x + 60, dur); return mouse.move(x, y, dur); }); return q; };
@@ -984,12 +986,14 @@
     squeak(T, 1600); mouse.hop(16);
     T.pop(880, 380, '제발요~', C.pine);
     await say('생쥐가 두 손을 모았어요. "제발요, 사자님~"');
+    await say('"저는 작지만 이빨이 아주 튼튼하다고요!"');
 
     /* --- 4. 하하하 (사자 클로즈업 → 컷) --- */
     /* 세로: 확대 1 그대로 사자 얼굴과 생쥐를 함께(예전 1.6배 확대는 생쥐가 잘렸다). 가로 1.3배 클로즈업은 그대로 */
     ALL = [mouse];
     await (P() ? see([lionHead(lion)], [mouse], 900) : camTo(610, 320, 1.3, 900));
     await say('"네가? 나를 도와준다고?"');
+    await say('사자는 배를 잡고 껄껄, 땅이 쿵쿵 울리도록 웃었어요.');
     cutVo('cut_laugh');
     await (cutArt('cut_laugh', { hold: 2200 }) || T.cut(svg => {
       const g = el('g', { transform: 'translate(200,160) scale(1.25)' }, svg);
@@ -1019,6 +1023,7 @@
     see([at(mouse, 960)], [lionHead(lion, .6)], 500); // 세로: 빠져나온 생쥐 자리(무대 오른쪽 끝)까지
     await mouse.move(960, 498, 500, 'ease-in');
     await say('생쥐가 쏙 빠져나왔어요. "고맙습니다, 사자님!"');
+    await say('생쥐는 꼬리를 흔들며 다다다, 풀숲으로 달려갔어요.');
     squeak(T);
     if (mouse.parts.look) mouse.parts.look('run'); // 쪼르르 달려 나간다
     await mouse.move(1250, 498, 700, 'ease-in');
@@ -1158,6 +1163,7 @@
     }, { hold: 2000 }));
     AudioFX.sfx('step_grass', .15);
     await say('사자가 버둥버둥, 그래도 그물이 풀리지 않아요.');
+    await say('어흥, 어흥! 사자가 슬픈 목소리로 크게 울었어요.');
     /* 세로: 확대 1 그대로 생쥐 쪽으로(예전 2.4배 확대 대신) — 생쥐와 그물 속 사자 얼굴이 한 화면에 든다. 가로 1.3배는 그대로 */
     ALL = [mouse];
     await (P() ? see([mouse], [lionHead(lion)], 1000) : camTo(390, 340, 1.3, 1000));
@@ -1228,6 +1234,7 @@
     cnt.remove();
     await (cutArt('cut_gnaw', { sfx: () => gnaw(T), hold: 1600 }) || Promise.resolve()); // 싹둑! (그림 컷만)
     await say('하나, 둘, 셋… 열! 그물 줄 열 개를 다 끊었어요!');
+    await say('마지막 줄이 툭! 끊어지자 그물이 스르르 풀렸어요.');
     // 사자가 풀려난다
     await Promise.all([hRopes, ...ropes.map(r => r.g)].map(n => T.anim(n, [{ opacity: n.getAttribute('opacity') || 1 }, { opacity: 0 }], 600)));
     lion.pos.remove();
@@ -1282,6 +1289,7 @@
       await sleep(950);
     }
     await sleep(900);
+    await say('다다다! 사자가 바람처럼 달리고, 생쥐는 갈기를 꼭 붙잡았어요.');
     await say('바람을 가르며 초원을 달려요! 신난다!');
     T.finale();
     /* 먼저 누른 동물이 먼저 인사한다(2026-11-24). 사자 쪽 누름은 같은 입력 하나로 넘겨 받는다(동시에 두 입력을 열면 앞 입력이 끝날 때 뒤 입력이 막힌다) */
