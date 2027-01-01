@@ -81,7 +81,9 @@
       });
     } catch (e) { /* 클립 표가 없으면 소리 없이 */ }
   })();
-  const sayNum = (T, i) => { if (!(T.reading() && T.readInstant())) try { Narrator.speak(NUM[i - 1]); } catch (e) { /* 무시 */ } };
+  const sayNum = async i => {
+    try { await Narrator.speak(NUM[i - 1]); } catch (e) { /* 소리 없이도 다음 참새로 */ }
+  };
   /* 2026-10-24 독 안(옛 그림 kj_bg_jarbottom): 바닥 구멍은 (467~536, 540~557). 두꺼비는 구멍 옆에 폴짝 나타났다가, 톡 하면 구멍 위로 폴짝 올라가 막는다 */
   const TOAD_SIDE = [350, 534], TOAD_HOLE = [500, 562];
 
@@ -120,7 +122,11 @@
     /* 한 번 누르면 나머지 단계는 저절로 이어 간다(2026-11-24 아스트라 검수): 안내와 누르기 동시 */
     const askSteps = async (text, target, count, prompt, onStep, gap = 450) => {
       await T.ask(text, () => T.tap(target, { prompt }));
-      for (let i = 1; i <= count; i++) { try { AudioFX.countBeat && count >= 3 && AudioFX.countBeat(i); } catch (e) { /* 무시 */ } onStep(i); if (i < count) await sleep(gap); }
+      for (let i = 1; i <= count; i++) {
+        try { AudioFX.countBeat && count >= 3 && AudioFX.countBeat(i); } catch (e) { /* 무시 */ }
+        // 마지막 숫자도 끝까지 기다려야 다음 대사가 '다섯!'을 끊지 않는다.
+        await Promise.all([onStep(i), i < count ? sleep(gap) : null]);
+      }
     };
     /* 효과음 (2026-10-28): 시간·장소 단서만 실제 소리, 나머지는 만화·악기 소리. 읽어 주기에서는 부드러운 배경 소리만(vol ≤ .2, dur ≤ 4) */
     const sfx = (n, v) => { try { return AudioFX.sfx(n, v); } catch (e) { return false; } };
@@ -313,16 +319,18 @@
             popSfx(T); return sleep(700);
           }
         },
-        sparrows(op, n) {
+        async sparrows(op, n) {
           const sp = sparrows.slice(0, +n);
-          return (async () => {
-            for (let i = 1; i <= sp.length; i++) {
-              const s = sp[i - 1]; put(T, s, 410 + i * 52, 440 - (i % 2) * 26, { to: 'left' });
-              s.pos.animate([{ opacity: 0, translate: '0 -30px' }, { opacity: 1, translate: '0 0' }], 260); s.hop(10, 240); popSfx(T);
-              sayNum(T, i); T.pop(s.x, s.y - 190, tr(NUM[i - 1]));
-              await sleep(rI() ? 0 : 750);
-            }
-          })();
+          // 화면이 꺼지면 읽기 엔진이 연출을 기다리지 않으므로 뒤늦게 숫자가 낭독을 끊지 않게 한다.
+          const instant = rI() || document.hidden;
+          for (let i = 1; i <= sp.length; i++) {
+            const s = sp[i - 1]; put(T, s, 410 + i * 52, 440 - (i % 2) * 26, { to: 'left' });
+            if (instant) continue;
+            s.pos.animate([{ opacity: 0, translate: '0 -30px' }, { opacity: 1, translate: '0 0' }], 260); s.hop(10, 240); popSfx(T);
+            sfx('marimba_' + i, .5);
+            T.pop(s.x, s.y - 190, tr(NUM[i - 1]));
+            await Promise.all([sayNum(i), sleep(750)]);
+          }
         },
         shoe(op) {
           if (op === 'drift') { // 떠내려간다 (이어서 다음 줄을 읽는다)
@@ -467,7 +475,8 @@
     // 한 번 톡하면 보이는 다섯 마리가 그대로 뛴다. 새 사이의 여백도 같은 누름 영역.
     const row = T.el('g', {}, T.world);
     const center = P ? 500 : 580, gap = P ? 78 : 100, feet = P ? 258 : 340;
-    T.el('rect', { x: center - gap * 2.5, y: feet - 90, width: gap * 5, height: 100, fill: 'transparent' }, row);
+    const hitH = Math.max(100, Math.ceil(80 / (row.getScreenCTM()?.d || 1)));
+    T.el('rect', { x: center - gap * 2.5, y: feet - 40 - hitH / 2, width: gap * 5, height: hitH, fill: 'transparent' }, row);
     sparrows.forEach((s, i) => {
       put(T, s, center + (i - 2) * gap, feet, { to: i < 2 ? 'right' : 'left', s: P ? 1 : 1.32 });
       row.appendChild(s.pos);
@@ -476,7 +485,9 @@
     await askSteps('참새를 톡 눌러 봐요. 한 마리씩 세어요!', row, sparrows.length, '참새를 톡! 하나씩 세어요.', i => {
       const s = sparrows[i - 1];
       s.hop(24, 360);
-      sfx('marimba_' + i, .6) || popSfx(T); sayNum(T, i); T.pop(s.x, s.y - 162, tr(NUM[i - 1]));
+      sfx('marimba_' + i, .6) || popSfx(T);
+      T.pop(s.x, s.y - 162, tr(NUM[i - 1]));
+      return sayNum(i);
     });
     await say('참새가 하나, 둘, 셋, 넷, 다섯! 쌀이 금방 하얗게 되었어요.');
     await say('"고마워, 참새들아!" 콩쥐는 참새들에게 손을 흔들었어요.');

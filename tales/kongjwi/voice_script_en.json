@@ -191,7 +191,6 @@
     ]
    ],
    "before": [
-    "sfxs:marimba_1,marimba_2,marimba_3,marimba_4,marimba_5:420:.5",
     "sparrows:peck:5"
    ]
   },
